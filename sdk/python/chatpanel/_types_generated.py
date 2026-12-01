@@ -1,6 +1,26 @@
 # GENERATED FROM openapi/chatpanel-gateway.yaml BY tools/gen-core.mjs — DO NOT EDIT. Edit the spec, run `npm run gen:core`.
 from typing import Any, Dict, List, Literal, NotRequired, TypedDict, Union
 
+class Context(TypedDict, total=False):
+    """Context"""
+    id: str
+    title: str
+    color: Literal["blue", "orange", "green", "purple", "pink", "teal", "gray"]
+    about: str
+    keywords: List[str]
+    counts: NotRequired[Dict[str, Any]]
+    last: NotRequired[int]  # The newest item's time (ms).
+    updatedAt: int
+
+
+class ContextEdit(TypedDict, total=False):
+    """ContextEdit"""
+    name: NotRequired[str]
+    color: NotRequired[Literal["blue", "orange", "green", "purple", "pink", "teal", "gray"]]
+    about: NotRequired[str]
+    keywords: NotRequired[List[str]]
+
+
 AnyObject = Dict[str, Any]
 """A domain object whose shape is owned by `@chatpanel/events`; the SDK carries it as-is."""
 

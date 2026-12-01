@@ -120,6 +120,14 @@ OPERATIONS: Dict[str, Operation] = {
     "skills.list": Operation(id="skills.list", method="GET", path="/skills", auth="open", since="0.6.64", stream=None, path_params=(), query_params=("workdir",)),
     "skills.get": Operation(id="skills.get", method="GET", path="/skills/{skillId}", auth="open", since="0.6.67", stream=None, path_params=("skillId",), query_params=("workdir",)),
     "skills.file": Operation(id="skills.file", method="GET", path="/skills/{skillId}/file/{path}", auth="open", since="0.11.4", stream=None, path_params=("skillId", "path",), query_params=("workdir",)),
+    "contexts.list": Operation(id="contexts.list", method="GET", path="/v1/contexts", auth="open", since="0.141.0", stream=None, path_params=(), query_params=()),
+    "contexts.create": Operation(id="contexts.create", method="POST", path="/v1/contexts", auth="token", since="0.141.0", stream=None, path_params=(), query_params=()),
+    "contexts.suggest": Operation(id="contexts.suggest", method="POST", path="/v1/contexts/suggest", auth="open", since="0.141.0", stream=None, path_params=(), query_params=()),
+    "contexts.get": Operation(id="contexts.get", method="GET", path="/v1/contexts/{contextId}", auth="open", since="0.141.0", stream=None, path_params=("contextId",), query_params=()),
+    "contexts.remove": Operation(id="contexts.remove", method="DELETE", path="/v1/contexts/{contextId}", auth="token", since="0.141.0", stream=None, path_params=("contextId",), query_params=()),
+    "contexts.edit": Operation(id="contexts.edit", method="PATCH", path="/v1/contexts/{contextId}", auth="token", since="0.141.0", stream=None, path_params=("contextId",), query_params=()),
+    "contexts.items": Operation(id="contexts.items", method="POST", path="/v1/contexts/{contextId}/items", auth="token", since="0.141.0", stream=None, path_params=("contextId",), query_params=()),
+    "contexts.scope": Operation(id="contexts.scope", method="GET", path="/v1/contexts/{contextId}/scope", auth="open", since="0.141.0", stream=None, path_params=("contextId",), query_params=()),
     "fusions.list": Operation(id="fusions.list", method="GET", path="/v1/fusions", auth="open", since="0.33.0", stream=None, path_params=(), query_params=()),
     "browser.status": Operation(id="browser.status", method="GET", path="/v1/browser", auth="token", since="0.59.0", stream=None, path_params=(), query_params=()),
     "browser.call": Operation(id="browser.call", method="POST", path="/v1/browser/call", auth="token", since="0.59.0", stream=None, path_params=(), query_params=()),
@@ -734,6 +742,45 @@ class A2aApi:
         return self._rt.request(OPERATIONS["a2a.agents"], path={}, query=None, headers=headers, body=None, timeout=timeout)
 
 
+class ContextsApi:
+    """What chats, notes and meetings are about, across kinds — made, filed and suggested."""
+
+    def __init__(self, rt: Runtime) -> None:
+        self._rt = rt
+
+    def list(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """The person's contexts — what their chats, notes and meetings are about — with what each holds. A context groups chats, notes and meetings across kinds ("Product launch", "Kitchen remodel"). It is a record in the library every client syncs, so one made here appears in the panel, the desktop and the phones on their next pull. Busiest first. — Gateway 0.141.0+."""
+        return self._rt.request(OPERATIONS["contexts.list"], path={}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def create(self, body: "T.ContextEdit", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Make a context. — Requires the gateway token. Gateway 0.141.0+."""
+        return self._rt.request(OPERATIONS["contexts.create"], path={}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def suggest(self, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself. By words — the item's title and text against each context's name, keywords and what it already holds. Pass an item's `id`, or a `title` and `text` for something not saved yet. — Gateway 0.141.0+."""
+        return self._rt.request(OPERATIONS["contexts.suggest"], path={}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def get(self, context_id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """A context and what it holds — each item by id, kind and title, never its body. — Gateway 0.141.0+."""
+        return self._rt.request(OPERATIONS["contexts.get"], path={"contextId": context_id}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def remove(self, context_id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Delete a context. Its chats, notes and meetings stay. — Requires the gateway token. Gateway 0.141.0+."""
+        return self._rt.request(OPERATIONS["contexts.remove"], path={"contextId": context_id}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def edit(self, context_id: str, body: "T.ContextEdit", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Rename a context, or change its colour, what it is about or its keywords. — Requires the gateway token. Gateway 0.141.0+."""
+        return self._rt.request(OPERATIONS["contexts.edit"], path={"contextId": context_id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def items(self, context_id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Put chats, notes or meetings in a context, or take them out — the items themselves are untouched. One write to the context, never to the items; each item keeps its own clock there, so two devices filing at once both count. — Requires the gateway token. Gateway 0.141.0+."""
+        return self._rt.request(OPERATIONS["contexts.items"], path={"contextId": context_id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def scope(self, context_id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """What a turn inside a context searches (its item ids) and the one line it is told. — Gateway 0.141.0+."""
+        return self._rt.request(OPERATIONS["contexts.scope"], path={"contextId": context_id}, query=None, headers=headers, body=None, timeout=timeout)
+
+
 class FusionsApi:
     """Several models as one — union, draft + target, fallback."""
 
@@ -834,6 +881,7 @@ class Api:
         self.engines = EnginesApi(rt)
         self.skills = SkillsApi(rt)
         self.a2a = A2aApi(rt)
+        self.contexts = ContextsApi(rt)
         self.fusions = FusionsApi(rt)
         self.browser = BrowserApi(rt)
         self.link = LinkApi(rt)

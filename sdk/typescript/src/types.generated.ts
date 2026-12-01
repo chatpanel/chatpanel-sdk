@@ -1,6 +1,30 @@
 // GENERATED FROM openapi/chatpanel-gateway.yaml BY tools/gen-core.mjs — DO NOT EDIT. Edit the spec, run `npm run gen:core`.
 /* eslint-disable */
 
+export interface Context {
+  id: string;
+  title: string;
+  color: "blue" | "orange" | "green" | "purple" | "pink" | "teal" | "gray";
+  about: string;
+  keywords: Array<string>;
+  counts?: {
+    chat?: number;
+    note?: number;
+    meeting?: number;
+    brief?: number;
+  };
+  /** The newest item's time (ms). */
+  last?: number;
+  updatedAt: number;
+}
+
+export interface ContextEdit {
+  name?: string;
+  color?: "blue" | "orange" | "green" | "purple" | "pink" | "teal" | "gray";
+  about?: string;
+  keywords?: Array<string>;
+}
+
 /** A domain object whose shape is owned by `@chatpanel/events`; the SDK carries it as-is. */
 export interface AnyObject {
   [key: string]: unknown;
