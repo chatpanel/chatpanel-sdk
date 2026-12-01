@@ -122,4 +122,44 @@ open class AudioAPI {
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
+
+    /**
+     A voice clip's speaker fingerprint — for a client that enrols and matches its own voice print.
+     
+     - parameter body: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: VoiceEmbed200Response
+     */
+    open class func voiceEmbed(body: URL, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> VoiceEmbed200Response {
+        return try await voiceEmbedWithRequestBuilder(body: body, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     A voice clip's speaker fingerprint — for a client that enrols and matches its own voice print.
+     - POST /v1/voice/embed
+     - The body is raw 32-bit float little-endian samples, 16 kHz mono, no header — the format of a transcription session's audio chunk (`audio/pcm` or `application/octet-stream`), a quarter of a second to a minute (at most 3,840,000 bytes). The answer is the L2-normalised speaker embedding from the gateway's speaker model (the one its diarizing transcription sessions use, averaged over 2 s windows), so a print enrolled from these matches what those sessions report. The audio is embedded and dropped; the gateway keeps no print — the client holds it. 413 past a minute, 400 under a quarter second, 415 for any other content type, 403 when transcription or the speaker model is switched off in the gateway's config, 503 (`speaker_not_ready`, with the reason) when the speaker model cannot be loaded. 
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter body: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<VoiceEmbed200Response> 
+     */
+    open class func voiceEmbedWithRequestBuilder(body: URL, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<VoiceEmbed200Response> {
+        let localVariablePath = "/v1/voice/embed"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = ["body": body]
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "audio/pcm",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<VoiceEmbed200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
 }

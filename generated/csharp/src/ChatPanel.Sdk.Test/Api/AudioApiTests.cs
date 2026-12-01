@@ -77,5 +77,17 @@ namespace ChatPanel.Sdk.Test.Api
             var model = response.Ok();
             Assert.IsType<ChatPanel.Sdk.Model.Transcription>(model);
         }
+
+        /// <summary>
+        /// Test VoiceEmbed
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task VoiceEmbedAsyncTest()
+        {
+            ChatPanel.Sdk.Client.FileParameter body = default!;
+            var response = await _instance.VoiceEmbedAsync(body);
+            var model = response.Ok();
+            Assert.IsType<ChatPanel.Sdk.Model.VoiceEmbed200Response>(model);
+        }
     }
 }

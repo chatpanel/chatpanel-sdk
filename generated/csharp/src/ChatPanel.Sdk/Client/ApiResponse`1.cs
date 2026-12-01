@@ -281,26 +281,6 @@ namespace ChatPanel.Sdk.Client
     /// An interface for responses of type 
     /// </summary>
     /// <typeparam name="TType"></typeparam>
-    public interface IHttpStatusCode5XX<TType> : IApiResponse
-    {
-        /// <summary>
-        /// Deserializes the response if the response is HttpStatusCode5XX
-        /// </summary>
-        /// <returns></returns>
-        TType HttpStatusCode5XX();
-
-        /// <summary>
-        /// Returns true if the response is HttpStatusCode5XX and the deserialized response is not null
-        /// </summary>
-        /// <param name="result"></param>
-        /// <returns></returns>
-        bool TryHttpStatusCode5XX([NotNullWhen(true)]out TType? result);
-    }
-
-    /// <summary>
-    /// An interface for responses of type 
-    /// </summary>
-    /// <typeparam name="TType"></typeparam>
     public interface IContentTooLarge<TType> : IApiResponse
     {
         /// <summary>
@@ -315,6 +295,26 @@ namespace ChatPanel.Sdk.Client
         /// <param name="result"></param>
         /// <returns></returns>
         bool TryContentTooLarge([NotNullWhen(true)]out TType? result);
+    }
+
+    /// <summary>
+    /// An interface for responses of type 
+    /// </summary>
+    /// <typeparam name="TType"></typeparam>
+    public interface IHttpStatusCode5XX<TType> : IApiResponse
+    {
+        /// <summary>
+        /// Deserializes the response if the response is HttpStatusCode5XX
+        /// </summary>
+        /// <returns></returns>
+        TType HttpStatusCode5XX();
+
+        /// <summary>
+        /// Returns true if the response is HttpStatusCode5XX and the deserialized response is not null
+        /// </summary>
+        /// <param name="result"></param>
+        /// <returns></returns>
+        bool TryHttpStatusCode5XX([NotNullWhen(true)]out TType? result);
     }
 
     /// <summary>

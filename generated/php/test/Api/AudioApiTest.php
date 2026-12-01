@@ -94,4 +94,16 @@ class AudioApiTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test case for voiceEmbed
+     *
+     * A voice clip's speaker fingerprint — for a client that enrols and matches its own voice print..
+     *
+     */
+    public function testVoiceEmbed()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

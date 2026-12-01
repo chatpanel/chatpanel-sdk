@@ -22,6 +22,7 @@ import net.chatpanel.sdk.model.AudioSpeechRequest;
 import net.chatpanel.sdk.model.ErrorResponse;
 import java.io.File;
 import net.chatpanel.sdk.model.Transcription;
+import net.chatpanel.sdk.model.VoiceEmbed200Response;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -461,6 +462,129 @@ public class AudioApi {
     localVarRequestBuilder
         .header("Content-Type", entity.getContentType().getValue())
         .method("POST", formDataPublisher);
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * A voice clip&#39;s speaker fingerprint — for a client that enrols and matches its own voice print.
+   * The body is raw 32-bit float little-endian samples, 16 kHz mono, no header — the format of a transcription session&#39;s audio chunk (&#x60;audio/pcm&#x60; or &#x60;application/octet-stream&#x60;), a quarter of a second to a minute (at most 3,840,000 bytes). The answer is the L2-normalised speaker embedding from the gateway&#39;s speaker model (the one its diarizing transcription sessions use, averaged over 2 s windows), so a print enrolled from these matches what those sessions report. The audio is embedded and dropped; the gateway keeps no print — the client holds it. 413 past a minute, 400 under a quarter second, 415 for any other content type, 403 when transcription or the speaker model is switched off in the gateway&#39;s config, 503 (&#x60;speaker_not_ready&#x60;, with the reason) when the speaker model cannot be loaded. 
+   * @param body  (required)
+   * @return VoiceEmbed200Response
+   * @throws ApiException if fails to make API call
+   */
+  public VoiceEmbed200Response voiceEmbed(@jakarta.annotation.Nonnull File body) throws ApiException {
+    return voiceEmbed(body, null);
+  }
+
+  /**
+   * A voice clip&#39;s speaker fingerprint — for a client that enrols and matches its own voice print.
+   * The body is raw 32-bit float little-endian samples, 16 kHz mono, no header — the format of a transcription session&#39;s audio chunk (&#x60;audio/pcm&#x60; or &#x60;application/octet-stream&#x60;), a quarter of a second to a minute (at most 3,840,000 bytes). The answer is the L2-normalised speaker embedding from the gateway&#39;s speaker model (the one its diarizing transcription sessions use, averaged over 2 s windows), so a print enrolled from these matches what those sessions report. The audio is embedded and dropped; the gateway keeps no print — the client holds it. 413 past a minute, 400 under a quarter second, 415 for any other content type, 403 when transcription or the speaker model is switched off in the gateway&#39;s config, 503 (&#x60;speaker_not_ready&#x60;, with the reason) when the speaker model cannot be loaded. 
+   * @param body  (required)
+   * @param headers Optional headers to include in the request
+   * @return VoiceEmbed200Response
+   * @throws ApiException if fails to make API call
+   */
+  public VoiceEmbed200Response voiceEmbed(@jakarta.annotation.Nonnull File body, Map<String, String> headers) throws ApiException {
+    ApiResponse<VoiceEmbed200Response> localVarResponse = voiceEmbedWithHttpInfo(body, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * A voice clip&#39;s speaker fingerprint — for a client that enrols and matches its own voice print.
+   * The body is raw 32-bit float little-endian samples, 16 kHz mono, no header — the format of a transcription session&#39;s audio chunk (&#x60;audio/pcm&#x60; or &#x60;application/octet-stream&#x60;), a quarter of a second to a minute (at most 3,840,000 bytes). The answer is the L2-normalised speaker embedding from the gateway&#39;s speaker model (the one its diarizing transcription sessions use, averaged over 2 s windows), so a print enrolled from these matches what those sessions report. The audio is embedded and dropped; the gateway keeps no print — the client holds it. 413 past a minute, 400 under a quarter second, 415 for any other content type, 403 when transcription or the speaker model is switched off in the gateway&#39;s config, 503 (&#x60;speaker_not_ready&#x60;, with the reason) when the speaker model cannot be loaded. 
+   * @param body  (required)
+   * @return ApiResponse&lt;VoiceEmbed200Response&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<VoiceEmbed200Response> voiceEmbedWithHttpInfo(@jakarta.annotation.Nonnull File body) throws ApiException {
+    return voiceEmbedWithHttpInfo(body, null);
+  }
+
+  /**
+   * A voice clip&#39;s speaker fingerprint — for a client that enrols and matches its own voice print.
+   * The body is raw 32-bit float little-endian samples, 16 kHz mono, no header — the format of a transcription session&#39;s audio chunk (&#x60;audio/pcm&#x60; or &#x60;application/octet-stream&#x60;), a quarter of a second to a minute (at most 3,840,000 bytes). The answer is the L2-normalised speaker embedding from the gateway&#39;s speaker model (the one its diarizing transcription sessions use, averaged over 2 s windows), so a print enrolled from these matches what those sessions report. The audio is embedded and dropped; the gateway keeps no print — the client holds it. 413 past a minute, 400 under a quarter second, 415 for any other content type, 403 when transcription or the speaker model is switched off in the gateway&#39;s config, 503 (&#x60;speaker_not_ready&#x60;, with the reason) when the speaker model cannot be loaded. 
+   * @param body  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;VoiceEmbed200Response&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<VoiceEmbed200Response> voiceEmbedWithHttpInfo(@jakarta.annotation.Nonnull File body, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = voiceEmbedRequestBuilder(body, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("voiceEmbed", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<VoiceEmbed200Response>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        VoiceEmbed200Response responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<VoiceEmbed200Response>() {});
+        
+
+        return new ApiResponse<VoiceEmbed200Response>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder voiceEmbedRequestBuilder(@jakarta.annotation.Nonnull File body, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'body' is set
+    if (body == null) {
+      throw new ApiException(400, "Missing the required parameter 'body' when calling voiceEmbed");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/v1/voice/embed";
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "audio/pcm");
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(body);
+      localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }

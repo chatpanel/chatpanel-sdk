@@ -8,6 +8,7 @@ All URIs are relative to http://127.0.0.1:4320, except if the operation defines 
 | ------------- | ------------- | ------------- |
 | [**audioSpeech()**](AudioApi.md#audioSpeech) | **POST** /v1/audio/speech | Text to speech (OpenAI-compatible) — a WAV back. |
 | [**audioTranscribe()**](AudioApi.md#audioTranscribe) | **POST** /v1/audio/transcriptions | Transcribe an audio file (OpenAI-compatible). |
+| [**voiceEmbed()**](AudioApi.md#voiceEmbed) | **POST** /v1/voice/embed | A voice clip&#39;s speaker fingerprint — for a client that enrols and matches its own voice print. |
 
 
 ## `audioSpeech()`
@@ -133,6 +134,66 @@ try {
 
 - **Content-Type**: `multipart/form-data`
 - **Accept**: `application/json`, `text/plain`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `voiceEmbed()`
+
+```php
+voiceEmbed($body): \ChatPanelSdk\Model\VoiceEmbed200Response
+```
+
+A voice clip's speaker fingerprint — for a client that enrols and matches its own voice print.
+
+The body is raw 32-bit float little-endian samples, 16 kHz mono, no header — the format of a transcription session's audio chunk (`audio/pcm` or `application/octet-stream`), a quarter of a second to a minute (at most 3,840,000 bytes). The answer is the L2-normalised speaker embedding from the gateway's speaker model (the one its diarizing transcription sessions use, averaged over 2 s windows), so a print enrolled from these matches what those sessions report. The audio is embedded and dropped; the gateway keeps no print — the client holds it. 413 past a minute, 400 under a quarter second, 415 for any other content type, 403 when transcription or the speaker model is switched off in the gateway's config, 503 (`speaker_not_ready`, with the reason) when the speaker model cannot be loaded.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: gatewayToken
+$config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new ChatPanelSdk\Api\AudioApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$body = '/path/to/file.txt'; // \SplFileObject
+
+try {
+    $result = $apiInstance->voiceEmbed($body);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling AudioApi->voiceEmbed: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **body** | **\SplFileObject****\SplFileObject**|  | |
+
+### Return type
+
+[**\ChatPanelSdk\Model\VoiceEmbed200Response**](../Model/VoiceEmbed200Response.md)
+
+### Authorization
+
+[gatewayToken](../../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: `audio/pcm`, `application/octet-stream`
+- **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)

@@ -152,6 +152,8 @@ Class | Method | HTTP request | Description
 *AudioApi* | [**audioSpeechWithHttpInfo**](docs/AudioApi.md#audioSpeechWithHttpInfo) | **POST** /v1/audio/speech | Text to speech (OpenAI-compatible) — a WAV back.
 *AudioApi* | [**audioTranscribe**](docs/AudioApi.md#audioTranscribe) | **POST** /v1/audio/transcriptions | Transcribe an audio file (OpenAI-compatible).
 *AudioApi* | [**audioTranscribeWithHttpInfo**](docs/AudioApi.md#audioTranscribeWithHttpInfo) | **POST** /v1/audio/transcriptions | Transcribe an audio file (OpenAI-compatible).
+*AudioApi* | [**voiceEmbed**](docs/AudioApi.md#voiceEmbed) | **POST** /v1/voice/embed | A voice clip&#39;s speaker fingerprint — for a client that enrols and matches its own voice print.
+*AudioApi* | [**voiceEmbedWithHttpInfo**](docs/AudioApi.md#voiceEmbedWithHttpInfo) | **POST** /v1/voice/embed | A voice clip&#39;s speaker fingerprint — for a client that enrols and matches its own voice print.
 *BrowserApi* | [**browserAnnounce**](docs/BrowserApi.md#browserAnnounce) | **POST** /v1/browser/announce | The browser says what it offers — its page tool spec and guidance.
 *BrowserApi* | [**browserAnnounceWithHttpInfo**](docs/BrowserApi.md#browserAnnounceWithHttpInfo) | **POST** /v1/browser/announce | The browser says what it offers — its page tool spec and guidance.
 *BrowserApi* | [**browserCall**](docs/BrowserApi.md#browserCall) | **POST** /v1/browser/call | Run one page action in the person&#39;s browser and wait for its result.
@@ -658,6 +660,7 @@ Class | Method | HTTP request | Description
  - [ThreadsSendRequestFrom](docs/ThreadsSendRequestFrom.md)
  - [Transcription](docs/Transcription.md)
  - [TranscriptionSegmentsInner](docs/TranscriptionSegmentsInner.md)
+ - [VoiceEmbed200Response](docs/VoiceEmbed200Response.md)
  - [WebSearchRequest](docs/WebSearchRequest.md)
  - [WebSearchResponse](docs/WebSearchResponse.md)
  - [WebSearchResult](docs/WebSearchResult.md)

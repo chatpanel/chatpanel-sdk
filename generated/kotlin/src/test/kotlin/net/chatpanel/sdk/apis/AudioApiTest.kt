@@ -30,6 +30,7 @@ import net.chatpanel.sdk.apis.AudioApi
 import net.chatpanel.sdk.models.AudioSpeechRequest
 import net.chatpanel.sdk.models.ErrorResponse
 import net.chatpanel.sdk.models.Transcription
+import net.chatpanel.sdk.models.VoiceEmbed200Response
 
 class AudioApiTest : ShouldSpec() {
     init {
@@ -53,6 +54,14 @@ class AudioApiTest : ShouldSpec() {
             //val responseFormat : kotlin.String = responseFormat_example // kotlin.String | 
             //val diarize : kotlin.String = diarize_example // kotlin.String | A speaker per segment (verbose_json).
             //val result : Transcription = apiInstance.audioTranscribe(file, model, language, responseFormat, diarize)
+            //result shouldBe ("TODO")
+        }
+
+        // to test voiceEmbed
+        should("test voiceEmbed") {
+            // uncomment below to test voiceEmbed
+            //val body : java.io.File = BINARY_DATA_HERE // java.io.File | 
+            //val result : VoiceEmbed200Response = apiInstance.voiceEmbed(body)
             //result shouldBe ("TODO")
         }
 

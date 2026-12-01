@@ -111,6 +111,7 @@ Class | Method | HTTP request | Description
 *AgentsApi* | [**agentsScorecards**](docs/Api/AgentsApi.md#agentsscorecards) | **GET** /v1/agents/scorecards | Every agent&#39;s scorecard.
 *AudioApi* | [**audioSpeech**](docs/Api/AudioApi.md#audiospeech) | **POST** /v1/audio/speech | Text to speech (OpenAI-compatible) — a WAV back.
 *AudioApi* | [**audioTranscribe**](docs/Api/AudioApi.md#audiotranscribe) | **POST** /v1/audio/transcriptions | Transcribe an audio file (OpenAI-compatible).
+*AudioApi* | [**voiceEmbed**](docs/Api/AudioApi.md#voiceembed) | **POST** /v1/voice/embed | A voice clip&#39;s speaker fingerprint — for a client that enrols and matches its own voice print.
 *BrowserApi* | [**browserAnnounce**](docs/Api/BrowserApi.md#browserannounce) | **POST** /v1/browser/announce | The browser says what it offers — its page tool spec and guidance.
 *BrowserApi* | [**browserCall**](docs/Api/BrowserApi.md#browsercall) | **POST** /v1/browser/call | Run one page action in the person&#39;s browser and wait for its result.
 *BrowserApi* | [**browserResult**](docs/Api/BrowserApi.md#browserresult) | **POST** /v1/browser/result | The browser answers a call it ran. Only the session the call went to may answer it.
@@ -495,6 +496,7 @@ Class | Method | HTTP request | Description
 - [ThreadsSendRequestFrom](docs/Model/ThreadsSendRequestFrom.md)
 - [Transcription](docs/Model/Transcription.md)
 - [TranscriptionSegmentsInner](docs/Model/TranscriptionSegmentsInner.md)
+- [VoiceEmbed200Response](docs/Model/VoiceEmbed200Response.md)
 - [WebSearchRequest](docs/Model/WebSearchRequest.md)
 - [WebSearchResponse](docs/Model/WebSearchResponse.md)
 - [WebSearchResult](docs/Model/WebSearchResult.md)

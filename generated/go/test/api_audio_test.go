@@ -46,4 +46,16 @@ func Test_chatpanel_AudioAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test AudioAPIService VoiceEmbed", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.AudioAPI.VoiceEmbed(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 }

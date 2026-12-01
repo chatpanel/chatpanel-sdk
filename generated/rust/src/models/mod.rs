@@ -518,6 +518,8 @@ pub mod transcription;
 pub use self::transcription::Transcription;
 pub mod transcription_segments_inner;
 pub use self::transcription_segments_inner::TranscriptionSegmentsInner;
+pub mod voice_embed_200_response;
+pub use self::voice_embed_200_response::VoiceEmbed200Response;
 pub mod web_search_request;
 pub use self::web_search_request::WebSearchRequest;
 pub mod web_search_response;

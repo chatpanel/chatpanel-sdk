@@ -2985,6 +2985,51 @@ paths:
         '400': { $ref: '#/components/responses/Error' }
         '503': { $ref: '#/components/responses/Error' }
 
+  /v1/voice/embed:
+    post:
+      operationId: voice.embed
+      tags: [audio]
+      summary: A voice clip's speaker fingerprint — for a client that enrols and matches its own voice print.
+      description: |
+        The body is raw 32-bit float little-endian samples, 16 kHz mono, no header — the format
+        of a transcription session's audio chunk (`audio/pcm` or `application/octet-stream`), a
+        quarter of a second to a minute (at most 3,840,000 bytes). The answer is the
+        L2-normalised speaker embedding from the gateway's speaker model (the one its diarizing
+        transcription sessions use, averaged over 2 s windows), so a print enrolled from these
+        matches what those sessions report. The audio is embedded and dropped; the gateway keeps
+        no print — the client holds it. 413 past a minute, 400 under a quarter second, 415 for
+        any other content type, 403 when transcription or the speaker model is switched off in
+        the gateway's config, 503 (`speaker_not_ready`, with the reason) when the speaker model
+        cannot be loaded.
+      x-chatpanel-since: '0.140.0'
+      x-chatpanel-auth: open
+      x-chatpanel-sdk: manual
+      x-chatpanel-scope: on this machine — the audio never leaves it
+      requestBody:
+        required: true
+        content:
+          audio/pcm:
+            schema: { type: string, format: binary }
+          application/octet-stream:
+            schema: { type: string, format: binary }
+      responses:
+        '200':
+          description: The fingerprint.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [vec, seconds, model]
+                properties:
+                  vec: { type: array, items: { type: number }, description: 'Unit length, five decimals. Its length is the model''s (256 for the default).' }
+                  seconds: { type: number, description: 'How much audio was embedded.' }
+                  model: { type: string, description: 'The speaker model that made it — a print from one model does not match another''s.' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '413': { $ref: '#/components/responses/Error' }
+        '415': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+
   # ── fusions ────────────────────────────────────────────────────────────────────────────
   /v1/fusions:
     get:

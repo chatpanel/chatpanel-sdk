@@ -6,6 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**AudioSpeech**](AudioAPI.md#AudioSpeech) | **Post** /v1/audio/speech | Text to speech (OpenAI-compatible) — a WAV back.
 [**AudioTranscribe**](AudioAPI.md#AudioTranscribe) | **Post** /v1/audio/transcriptions | Transcribe an audio file (OpenAI-compatible).
+[**VoiceEmbed**](AudioAPI.md#VoiceEmbed) | **Post** /v1/voice/embed | A voice clip&#39;s speaker fingerprint — for a client that enrols and matches its own voice print.
 
 
 
@@ -143,6 +144,72 @@ Name | Type | Description  | Notes
 
 - **Content-Type**: multipart/form-data
 - **Accept**: application/json, text/plain
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## VoiceEmbed
+
+> VoiceEmbed200Response VoiceEmbed(ctx).Body(body).Execute()
+
+A voice clip's speaker fingerprint — for a client that enrols and matches its own voice print.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	body := os.NewFile(1234, "some_file") // *os.File | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AudioAPI.VoiceEmbed(context.Background()).Body(body).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AudioAPI.VoiceEmbed``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `VoiceEmbed`: VoiceEmbed200Response
+	fmt.Fprintf(os.Stdout, "Response from `AudioAPI.VoiceEmbed`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiVoiceEmbedRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | ***os.File** |  | 
+
+### Return type
+
+[**VoiceEmbed200Response**](VoiceEmbed200Response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: audio/pcm, application/octet-stream
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)

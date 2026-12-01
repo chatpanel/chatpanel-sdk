@@ -77,6 +77,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | *AgentsApi* | [**agentsScorecards**](docs/AgentsApi.md#agentsscorecards) | **GET** /v1/agents/scorecards | Every agent's scorecard. |
 | *AudioApi* | [**audioSpeech**](docs/AudioApi.md#audiospeech) | **POST** /v1/audio/speech | Text to speech (OpenAI-compatible) — a WAV back. |
 | *AudioApi* | [**audioTranscribe**](docs/AudioApi.md#audiotranscribe) | **POST** /v1/audio/transcriptions | Transcribe an audio file (OpenAI-compatible). |
+| *AudioApi* | [**voiceEmbed**](docs/AudioApi.md#voiceembed) | **POST** /v1/voice/embed | A voice clip's speaker fingerprint — for a client that enrols and matches its own voice print. |
 | *BrowserApi* | [**browserAnnounce**](docs/BrowserApi.md#browserannounce) | **POST** /v1/browser/announce | The browser says what it offers — its page tool spec and guidance. |
 | *BrowserApi* | [**browserCall**](docs/BrowserApi.md#browsercall) | **POST** /v1/browser/call | Run one page action in the person's browser and wait for its result. |
 | *BrowserApi* | [**browserResult**](docs/BrowserApi.md#browserresult) | **POST** /v1/browser/result | The browser answers a call it ran. Only the session the call went to may answer it. |
@@ -463,6 +464,7 @@ All URIs are relative to *http://127.0.0.1:4320*
  - [net.chatpanel.sdk.models.ThreadsSendRequestFrom](docs/ThreadsSendRequestFrom.md)
  - [net.chatpanel.sdk.models.Transcription](docs/Transcription.md)
  - [net.chatpanel.sdk.models.TranscriptionSegmentsInner](docs/TranscriptionSegmentsInner.md)
+ - [net.chatpanel.sdk.models.VoiceEmbed200Response](docs/VoiceEmbed200Response.md)
  - [net.chatpanel.sdk.models.WebSearchRequest](docs/WebSearchRequest.md)
  - [net.chatpanel.sdk.models.WebSearchResponse](docs/WebSearchResponse.md)
  - [net.chatpanel.sdk.models.WebSearchResult](docs/WebSearchResult.md)

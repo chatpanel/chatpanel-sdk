@@ -30,6 +30,7 @@ import okhttp3.HttpUrl
 import net.chatpanel.sdk.models.AudioSpeechRequest
 import net.chatpanel.sdk.models.ErrorResponse
 import net.chatpanel.sdk.models.Transcription
+import net.chatpanel.sdk.models.VoiceEmbed200Response
 
 import com.squareup.moshi.Json
 
@@ -247,6 +248,80 @@ open class AudioApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/audio/transcriptions",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/voice/embed
+     * A voice clip&#39;s speaker fingerprint — for a client that enrols and matches its own voice print.
+     * The body is raw 32-bit float little-endian samples, 16 kHz mono, no header — the format of a transcription session&#39;s audio chunk (&#x60;audio/pcm&#x60; or &#x60;application/octet-stream&#x60;), a quarter of a second to a minute (at most 3,840,000 bytes). The answer is the L2-normalised speaker embedding from the gateway&#39;s speaker model (the one its diarizing transcription sessions use, averaged over 2 s windows), so a print enrolled from these matches what those sessions report. The audio is embedded and dropped; the gateway keeps no print — the client holds it. 413 past a minute, 400 under a quarter second, 415 for any other content type, 403 when transcription or the speaker model is switched off in the gateway&#39;s config, 503 (&#x60;speaker_not_ready&#x60;, with the reason) when the speaker model cannot be loaded. 
+     * @param body 
+     * @return VoiceEmbed200Response
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun voiceEmbed(body: java.io.File) : VoiceEmbed200Response {
+        val localVarResponse = voiceEmbedWithHttpInfo(body = body)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as VoiceEmbed200Response
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/voice/embed
+     * A voice clip&#39;s speaker fingerprint — for a client that enrols and matches its own voice print.
+     * The body is raw 32-bit float little-endian samples, 16 kHz mono, no header — the format of a transcription session&#39;s audio chunk (&#x60;audio/pcm&#x60; or &#x60;application/octet-stream&#x60;), a quarter of a second to a minute (at most 3,840,000 bytes). The answer is the L2-normalised speaker embedding from the gateway&#39;s speaker model (the one its diarizing transcription sessions use, averaged over 2 s windows), so a print enrolled from these matches what those sessions report. The audio is embedded and dropped; the gateway keeps no print — the client holds it. 413 past a minute, 400 under a quarter second, 415 for any other content type, 403 when transcription or the speaker model is switched off in the gateway&#39;s config, 503 (&#x60;speaker_not_ready&#x60;, with the reason) when the speaker model cannot be loaded. 
+     * @param body 
+     * @return ApiResponse<VoiceEmbed200Response?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun voiceEmbedWithHttpInfo(body: java.io.File) : ApiResponse<VoiceEmbed200Response?> {
+        val localVariableConfig = voiceEmbedRequestConfig(body = body)
+
+        return request<java.io.File, VoiceEmbed200Response>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation voiceEmbed
+     *
+     * @param body 
+     * @return RequestConfig
+     */
+    fun voiceEmbedRequestConfig(body: java.io.File) : RequestConfig<java.io.File> {
+        val localVariableBody = body
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/octet-stream"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/voice/embed",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

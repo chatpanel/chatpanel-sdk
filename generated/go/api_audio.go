@@ -59,6 +59,30 @@ is on the gateway's PATH, else 415 says so. Beyond OpenAI: `diarize=true` puts a
 	// AudioTranscribeExecute executes the request
 	//  @return Transcription
 	AudioTranscribeExecute(r ApiAudioTranscribeRequest) (*Transcription, *http.Response, error)
+
+	/*
+	VoiceEmbed A voice clip's speaker fingerprint — for a client that enrols and matches its own voice print.
+
+	The body is raw 32-bit float little-endian samples, 16 kHz mono, no header — the format
+of a transcription session's audio chunk (`audio/pcm` or `application/octet-stream`), a
+quarter of a second to a minute (at most 3,840,000 bytes). The answer is the
+L2-normalised speaker embedding from the gateway's speaker model (the one its diarizing
+transcription sessions use, averaged over 2 s windows), so a print enrolled from these
+matches what those sessions report. The audio is embedded and dropped; the gateway keeps
+no print — the client holds it. 413 past a minute, 400 under a quarter second, 415 for
+any other content type, 403 when transcription or the speaker model is switched off in
+the gateway's config, 503 (`speaker_not_ready`, with the reason) when the speaker model
+cannot be loaded.
+
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiVoiceEmbedRequest
+	*/
+	VoiceEmbed(ctx context.Context) ApiVoiceEmbedRequest
+
+	// VoiceEmbedExecute executes the request
+	//  @return VoiceEmbed200Response
+	VoiceEmbedExecute(r ApiVoiceEmbedRequest) (*VoiceEmbed200Response, *http.Response, error)
 }
 
 // AudioAPIService AudioAPI service
@@ -376,6 +400,180 @@ func (a *AudioAPIService) AudioTranscribeExecute(r ApiAudioTranscribeRequest) (*
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 415 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiVoiceEmbedRequest struct {
+	ctx context.Context
+	ApiService AudioAPI
+	body *os.File
+}
+
+func (r ApiVoiceEmbedRequest) Body(body *os.File) ApiVoiceEmbedRequest {
+	r.body = body
+	return r
+}
+
+func (r ApiVoiceEmbedRequest) Execute() (*VoiceEmbed200Response, *http.Response, error) {
+	return r.ApiService.VoiceEmbedExecute(r)
+}
+
+/*
+VoiceEmbed A voice clip's speaker fingerprint — for a client that enrols and matches its own voice print.
+
+The body is raw 32-bit float little-endian samples, 16 kHz mono, no header — the format
+of a transcription session's audio chunk (`audio/pcm` or `application/octet-stream`), a
+quarter of a second to a minute (at most 3,840,000 bytes). The answer is the
+L2-normalised speaker embedding from the gateway's speaker model (the one its diarizing
+transcription sessions use, averaged over 2 s windows), so a print enrolled from these
+matches what those sessions report. The audio is embedded and dropped; the gateway keeps
+no print — the client holds it. 413 past a minute, 400 under a quarter second, 415 for
+any other content type, 403 when transcription or the speaker model is switched off in
+the gateway's config, 503 (`speaker_not_ready`, with the reason) when the speaker model
+cannot be loaded.
+
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiVoiceEmbedRequest
+*/
+func (a *AudioAPIService) VoiceEmbed(ctx context.Context) ApiVoiceEmbedRequest {
+	return ApiVoiceEmbedRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return VoiceEmbed200Response
+func (a *AudioAPIService) VoiceEmbedExecute(r ApiVoiceEmbedRequest) (*VoiceEmbed200Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *VoiceEmbed200Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AudioAPIService.VoiceEmbed")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/voice/embed"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.body == nil {
+		return localVarReturnValue, nil, reportError("body is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"audio/pcm", "application/octet-stream"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.body
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 413 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 415 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 503 {
 			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {

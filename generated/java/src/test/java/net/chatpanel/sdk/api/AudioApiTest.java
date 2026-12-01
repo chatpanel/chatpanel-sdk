@@ -18,6 +18,7 @@ import net.chatpanel.sdk.model.AudioSpeechRequest;
 import net.chatpanel.sdk.model.ErrorResponse;
 import java.io.File;
 import net.chatpanel.sdk.model.Transcription;
+import net.chatpanel.sdk.model.VoiceEmbed200Response;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -71,6 +72,23 @@ public class AudioApiTest {
         String diarize = null;
         Transcription response = 
         api.audioTranscribe(_file, model, language, responseFormat, diarize);
+        
+        // TODO: test validations
+    }
+    
+    /**
+     * A voice clip&#39;s speaker fingerprint — for a client that enrols and matches its own voice print.
+     *
+     * The body is raw 32-bit float little-endian samples, 16 kHz mono, no header — the format of a transcription session&#39;s audio chunk (&#x60;audio/pcm&#x60; or &#x60;application/octet-stream&#x60;), a quarter of a second to a minute (at most 3,840,000 bytes). The answer is the L2-normalised speaker embedding from the gateway&#39;s speaker model (the one its diarizing transcription sessions use, averaged over 2 s windows), so a print enrolled from these matches what those sessions report. The audio is embedded and dropped; the gateway keeps no print — the client holds it. 413 past a minute, 400 under a quarter second, 415 for any other content type, 403 when transcription or the speaker model is switched off in the gateway&#39;s config, 503 (&#x60;speaker_not_ready&#x60;, with the reason) when the speaker model cannot be loaded. 
+     *
+     * @throws ApiException
+     *          if the Api call fails
+     */
+    @Test
+    public void voiceEmbedTest() throws ApiException {
+        File body = null;
+        VoiceEmbed200Response response = 
+        api.voiceEmbed(body);
         
         // TODO: test validations
     }

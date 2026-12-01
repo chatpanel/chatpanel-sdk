@@ -6,6 +6,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 |--------|--------------|-------------|
 | [**AudioSpeech**](AudioApi.md#audiospeech) | **POST** /v1/audio/speech | Text to speech (OpenAI-compatible) — a WAV back. |
 | [**AudioTranscribe**](AudioApi.md#audiotranscribe) | **POST** /v1/audio/transcriptions | Transcribe an audio file (OpenAI-compatible). |
+| [**VoiceEmbed**](AudioApi.md#voiceembed) | **POST** /v1/voice/embed | A voice clip&#39;s speaker fingerprint — for a client that enrols and matches its own voice print. |
 
 <a id="audiospeech"></a>
 # **AudioSpeech**
@@ -85,6 +86,47 @@ OpenAI's shape over the gateway's own transcriber — the in-process whisper, or
 | **400** | An error, in the gateway&#39;s words. |  -  |
 | **403** | An error, in the gateway&#39;s words. |  -  |
 | **415** | An error, in the gateway&#39;s words. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="voiceembed"></a>
+# **VoiceEmbed**
+> VoiceEmbed200Response VoiceEmbed (System.IO.Stream body)
+
+A voice clip's speaker fingerprint — for a client that enrols and matches its own voice print.
+
+The body is raw 32-bit float little-endian samples, 16 kHz mono, no header — the format of a transcription session's audio chunk (`audio/pcm` or `application/octet-stream`), a quarter of a second to a minute (at most 3,840,000 bytes). The answer is the L2-normalised speaker embedding from the gateway's speaker model (the one its diarizing transcription sessions use, averaged over 2 s windows), so a print enrolled from these matches what those sessions report. The audio is embedded and dropped; the gateway keeps no print — the client holds it. 413 past a minute, 400 under a quarter second, 415 for any other content type, 403 when transcription or the speaker model is switched off in the gateway's config, 503 (`speaker_not_ready`, with the reason) when the speaker model cannot be loaded. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **body** | **System.IO.Stream****System.IO.Stream** |  |  |
+
+### Return type
+
+[**VoiceEmbed200Response**](VoiceEmbed200Response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: audio/pcm, application/octet-stream
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The fingerprint. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **403** | An error, in the gateway&#39;s words. |  -  |
+| **413** | An error, in the gateway&#39;s words. |  -  |
+| **415** | An error, in the gateway&#39;s words. |  -  |
+| **503** | An error, in the gateway&#39;s words. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 

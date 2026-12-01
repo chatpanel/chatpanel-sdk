@@ -304,6 +304,7 @@ namespace ChatPanel.Sdk.Client
             _jsonOptions.Converters.Add(new ThreadsSendRequestFromJsonConverter());
             _jsonOptions.Converters.Add(new TranscriptionJsonConverter());
             _jsonOptions.Converters.Add(new TranscriptionSegmentsInnerJsonConverter());
+            _jsonOptions.Converters.Add(new VoiceEmbed200ResponseJsonConverter());
             _jsonOptions.Converters.Add(new WebSearchRequestJsonConverter());
             _jsonOptions.Converters.Add(new WebSearchResponseJsonConverter());
             _jsonOptions.Converters.Add(new WebSearchResultJsonConverter());

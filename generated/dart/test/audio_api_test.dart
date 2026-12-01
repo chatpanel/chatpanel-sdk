@@ -25,5 +25,14 @@ void main() {
       // TODO
     });
 
+    // A voice clip's speaker fingerprint — for a client that enrols and matches its own voice print.
+    //
+    // The body is raw 32-bit float little-endian samples, 16 kHz mono, no header — the format of a transcription session's audio chunk (`audio/pcm` or `application/octet-stream`), a quarter of a second to a minute (at most 3,840,000 bytes). The answer is the L2-normalised speaker embedding from the gateway's speaker model (the one its diarizing transcription sessions use, averaged over 2 s windows), so a print enrolled from these matches what those sessions report. The audio is embedded and dropped; the gateway keeps no print — the client holds it. 413 past a minute, 400 under a quarter second, 415 for any other content type, 403 when transcription or the speaker model is switched off in the gateway's config, 503 (`speaker_not_ready`, with the reason) when the speaker model cannot be loaded. 
+    //
+    //Future<VoiceEmbed200Response> voiceEmbed(MultipartFile body) async
+    test('test voiceEmbed', () async {
+      // TODO
+    });
+
   });
 }

@@ -120,6 +120,7 @@ Class | Method | HTTP request | Description
 *ChatPanel::AgentsApi* | [**agents_scorecards**](docs/AgentsApi.md#agents_scorecards) | **GET** /v1/agents/scorecards | Every agent's scorecard.
 *ChatPanel::AudioApi* | [**audio_speech**](docs/AudioApi.md#audio_speech) | **POST** /v1/audio/speech | Text to speech (OpenAI-compatible) — a WAV back.
 *ChatPanel::AudioApi* | [**audio_transcribe**](docs/AudioApi.md#audio_transcribe) | **POST** /v1/audio/transcriptions | Transcribe an audio file (OpenAI-compatible).
+*ChatPanel::AudioApi* | [**voice_embed**](docs/AudioApi.md#voice_embed) | **POST** /v1/voice/embed | A voice clip's speaker fingerprint — for a client that enrols and matches its own voice print.
 *ChatPanel::BrowserApi* | [**browser_announce**](docs/BrowserApi.md#browser_announce) | **POST** /v1/browser/announce | The browser says what it offers — its page tool spec and guidance.
 *ChatPanel::BrowserApi* | [**browser_call**](docs/BrowserApi.md#browser_call) | **POST** /v1/browser/call | Run one page action in the person's browser and wait for its result.
 *ChatPanel::BrowserApi* | [**browser_result**](docs/BrowserApi.md#browser_result) | **POST** /v1/browser/result | The browser answers a call it ran. Only the session the call went to may answer it.
@@ -505,6 +506,7 @@ Class | Method | HTTP request | Description
  - [ChatPanel::ThreadsSendRequestFrom](docs/ThreadsSendRequestFrom.md)
  - [ChatPanel::Transcription](docs/Transcription.md)
  - [ChatPanel::TranscriptionSegmentsInner](docs/TranscriptionSegmentsInner.md)
+ - [ChatPanel::VoiceEmbed200Response](docs/VoiceEmbed200Response.md)
  - [ChatPanel::WebSearchRequest](docs/WebSearchRequest.md)
  - [ChatPanel::WebSearchResponse](docs/WebSearchResponse.md)
  - [ChatPanel::WebSearchResult](docs/WebSearchResult.md)

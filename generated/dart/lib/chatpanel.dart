@@ -294,6 +294,7 @@ export 'package:chatpanel/src/model/threads_send_request.dart';
 export 'package:chatpanel/src/model/threads_send_request_from.dart';
 export 'package:chatpanel/src/model/transcription.dart';
 export 'package:chatpanel/src/model/transcription_segments_inner.dart';
+export 'package:chatpanel/src/model/voice_embed200_response.dart';
 export 'package:chatpanel/src/model/web_search_request.dart';
 export 'package:chatpanel/src/model/web_search_response.dart';
 export 'package:chatpanel/src/model/web_search_result.dart';

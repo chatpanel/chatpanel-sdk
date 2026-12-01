@@ -6,6 +6,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | ------ | ------------ | ----------- |
 | [**audio_speech**](AudioApi.md#audio_speech) | **POST** /v1/audio/speech | Text to speech (OpenAI-compatible) — a WAV back. |
 | [**audio_transcribe**](AudioApi.md#audio_transcribe) | **POST** /v1/audio/transcriptions | Transcribe an audio file (OpenAI-compatible). |
+| [**voice_embed**](AudioApi.md#voice_embed) | **POST** /v1/voice/embed | A voice clip&#39;s speaker fingerprint — for a client that enrols and matches its own voice print. |
 
 
 ## audio_speech
@@ -154,4 +155,73 @@ end
 
 - **Content-Type**: multipart/form-data
 - **Accept**: application/json, text/plain
+
+
+## voice_embed
+
+> <VoiceEmbed200Response> voice_embed(body)
+
+A voice clip's speaker fingerprint — for a client that enrols and matches its own voice print.
+
+The body is raw 32-bit float little-endian samples, 16 kHz mono, no header — the format of a transcription session's audio chunk (`audio/pcm` or `application/octet-stream`), a quarter of a second to a minute (at most 3,840,000 bytes). The answer is the L2-normalised speaker embedding from the gateway's speaker model (the one its diarizing transcription sessions use, averaged over 2 s windows), so a print enrolled from these matches what those sessions report. The audio is embedded and dropped; the gateway keeps no print — the client holds it. 413 past a minute, 400 under a quarter second, 415 for any other content type, 403 when transcription or the speaker model is switched off in the gateway's config, 503 (`speaker_not_ready`, with the reason) when the speaker model cannot be loaded. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::AudioApi.new
+body = File.new('/path/to/some/file') # File | 
+
+begin
+  # A voice clip's speaker fingerprint — for a client that enrols and matches its own voice print.
+  result = api_instance.voice_embed(body)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling AudioApi->voice_embed: #{e}"
+end
+```
+
+#### Using the voice_embed_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<VoiceEmbed200Response>, Integer, Hash)> voice_embed_with_http_info(body)
+
+```ruby
+begin
+  # A voice clip's speaker fingerprint — for a client that enrols and matches its own voice print.
+  data, status_code, headers = api_instance.voice_embed_with_http_info(body)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <VoiceEmbed200Response>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling AudioApi->voice_embed_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **body** | **File** |  |  |
+
+### Return type
+
+[**VoiceEmbed200Response**](VoiceEmbed200Response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: audio/pcm, application/octet-stream
+- **Accept**: application/json
 

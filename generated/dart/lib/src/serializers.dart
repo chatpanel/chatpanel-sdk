@@ -274,6 +274,7 @@ import 'package:chatpanel/src/model/threads_send_request.dart';
 import 'package:chatpanel/src/model/threads_send_request_from.dart';
 import 'package:chatpanel/src/model/transcription.dart';
 import 'package:chatpanel/src/model/transcription_segments_inner.dart';
+import 'package:chatpanel/src/model/voice_embed200_response.dart';
 import 'package:chatpanel/src/model/web_search_request.dart';
 import 'package:chatpanel/src/model/web_search_response.dart';
 import 'package:chatpanel/src/model/web_search_result.dart';
@@ -542,6 +543,7 @@ part 'serializers.g.dart';
   ThreadsSendRequestFrom,
   Transcription,
   TranscriptionSegmentsInner,
+  VoiceEmbed200Response,
   WebSearchRequest,
   WebSearchResponse,
   WebSearchResult,
