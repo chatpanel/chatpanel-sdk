@@ -39,7 +39,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 ## teamsAnswer
 
-> InlineObject teamsAnswer(runId, teamsAnswerRequest)
+> InlineObject1 teamsAnswer(runId, teamsAnswerRequest)
 
 A person answers an ask on the board.
 
@@ -67,7 +67,7 @@ public class Example {
         String runId = "runId_example"; // String | 
         TeamsAnswerRequest teamsAnswerRequest = new TeamsAnswerRequest(); // TeamsAnswerRequest | 
         try {
-            InlineObject result = apiInstance.teamsAnswer(runId, teamsAnswerRequest);
+            InlineObject1 result = apiInstance.teamsAnswer(runId, teamsAnswerRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling TeamsApi#teamsAnswer");
@@ -90,7 +90,7 @@ public class Example {
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 
 ### Authorization
@@ -110,7 +110,7 @@ public class Example {
 
 ## teamsAnswerWithHttpInfo
 
-> ApiResponse<InlineObject> teamsAnswerWithHttpInfo(runId, teamsAnswerRequest)
+> ApiResponse<InlineObject1> teamsAnswerWithHttpInfo(runId, teamsAnswerRequest)
 
 A person answers an ask on the board.
 
@@ -139,7 +139,7 @@ public class Example {
         String runId = "runId_example"; // String | 
         TeamsAnswerRequest teamsAnswerRequest = new TeamsAnswerRequest(); // TeamsAnswerRequest | 
         try {
-            ApiResponse<InlineObject> response = apiInstance.teamsAnswerWithHttpInfo(runId, teamsAnswerRequest);
+            ApiResponse<InlineObject1> response = apiInstance.teamsAnswerWithHttpInfo(runId, teamsAnswerRequest);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -164,7 +164,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**InlineObject**](InlineObject.md)>
+ApiResponse<[**InlineObject1**](InlineObject1.md)>
 
 
 ### Authorization
@@ -185,7 +185,7 @@ ApiResponse<[**InlineObject**](InlineObject.md)>
 
 ## teamsAppendRunEvents
 
-> InlineObject teamsAppendRunEvents(runId, teamsAppendRunEventsRequest)
+> InlineObject1 teamsAppendRunEvents(runId, teamsAppendRunEventsRequest)
 
 The running client appends events.
 
@@ -213,7 +213,7 @@ public class Example {
         String runId = "runId_example"; // String | 
         TeamsAppendRunEventsRequest teamsAppendRunEventsRequest = new TeamsAppendRunEventsRequest(); // TeamsAppendRunEventsRequest | 
         try {
-            InlineObject result = apiInstance.teamsAppendRunEvents(runId, teamsAppendRunEventsRequest);
+            InlineObject1 result = apiInstance.teamsAppendRunEvents(runId, teamsAppendRunEventsRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling TeamsApi#teamsAppendRunEvents");
@@ -236,7 +236,7 @@ public class Example {
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 
 ### Authorization
@@ -256,7 +256,7 @@ public class Example {
 
 ## teamsAppendRunEventsWithHttpInfo
 
-> ApiResponse<InlineObject> teamsAppendRunEventsWithHttpInfo(runId, teamsAppendRunEventsRequest)
+> ApiResponse<InlineObject1> teamsAppendRunEventsWithHttpInfo(runId, teamsAppendRunEventsRequest)
 
 The running client appends events.
 
@@ -285,7 +285,7 @@ public class Example {
         String runId = "runId_example"; // String | 
         TeamsAppendRunEventsRequest teamsAppendRunEventsRequest = new TeamsAppendRunEventsRequest(); // TeamsAppendRunEventsRequest | 
         try {
-            ApiResponse<InlineObject> response = apiInstance.teamsAppendRunEventsWithHttpInfo(runId, teamsAppendRunEventsRequest);
+            ApiResponse<InlineObject1> response = apiInstance.teamsAppendRunEventsWithHttpInfo(runId, teamsAppendRunEventsRequest);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -310,7 +310,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**InlineObject**](InlineObject.md)>
+ApiResponse<[**InlineObject1**](InlineObject1.md)>
 
 
 ### Authorization
@@ -473,7 +473,7 @@ ApiResponse<[**TeamsCheckpoint200Response**](TeamsCheckpoint200Response.md)>
 
 ## teamsClaim
 
-> InlineObject teamsClaim(runId, teamsClaimRequest)
+> InlineObject1 teamsClaim(runId, teamsClaimRequest)
 
 A client takes a stopped or stale run over.
 
@@ -501,7 +501,7 @@ public class Example {
         String runId = "runId_example"; // String | 
         TeamsClaimRequest teamsClaimRequest = new TeamsClaimRequest(); // TeamsClaimRequest | 
         try {
-            InlineObject result = apiInstance.teamsClaim(runId, teamsClaimRequest);
+            InlineObject1 result = apiInstance.teamsClaim(runId, teamsClaimRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling TeamsApi#teamsClaim");
@@ -524,7 +524,7 @@ public class Example {
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 
 ### Authorization
@@ -544,7 +544,7 @@ public class Example {
 
 ## teamsClaimWithHttpInfo
 
-> ApiResponse<InlineObject> teamsClaimWithHttpInfo(runId, teamsClaimRequest)
+> ApiResponse<InlineObject1> teamsClaimWithHttpInfo(runId, teamsClaimRequest)
 
 A client takes a stopped or stale run over.
 
@@ -573,7 +573,7 @@ public class Example {
         String runId = "runId_example"; // String | 
         TeamsClaimRequest teamsClaimRequest = new TeamsClaimRequest(); // TeamsClaimRequest | 
         try {
-            ApiResponse<InlineObject> response = apiInstance.teamsClaimWithHttpInfo(runId, teamsClaimRequest);
+            ApiResponse<InlineObject1> response = apiInstance.teamsClaimWithHttpInfo(runId, teamsClaimRequest);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -598,7 +598,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**InlineObject**](InlineObject.md)>
+ApiResponse<[**InlineObject1**](InlineObject1.md)>
 
 
 ### Authorization
@@ -619,7 +619,7 @@ ApiResponse<[**InlineObject**](InlineObject.md)>
 
 ## teamsCreateRun
 
-> InlineObject teamsCreateRun(teamRunCreate)
+> InlineObject1 teamsCreateRun(teamRunCreate)
 
 Open a run record.
 
@@ -646,7 +646,7 @@ public class Example {
         TeamsApi apiInstance = new TeamsApi(defaultClient);
         TeamRunCreate teamRunCreate = new TeamRunCreate(); // TeamRunCreate | 
         try {
-            InlineObject result = apiInstance.teamsCreateRun(teamRunCreate);
+            InlineObject1 result = apiInstance.teamsCreateRun(teamRunCreate);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling TeamsApi#teamsCreateRun");
@@ -668,7 +668,7 @@ public class Example {
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 
 ### Authorization
@@ -688,7 +688,7 @@ public class Example {
 
 ## teamsCreateRunWithHttpInfo
 
-> ApiResponse<InlineObject> teamsCreateRunWithHttpInfo(teamRunCreate)
+> ApiResponse<InlineObject1> teamsCreateRunWithHttpInfo(teamRunCreate)
 
 Open a run record.
 
@@ -716,7 +716,7 @@ public class Example {
         TeamsApi apiInstance = new TeamsApi(defaultClient);
         TeamRunCreate teamRunCreate = new TeamRunCreate(); // TeamRunCreate | 
         try {
-            ApiResponse<InlineObject> response = apiInstance.teamsCreateRunWithHttpInfo(teamRunCreate);
+            ApiResponse<InlineObject1> response = apiInstance.teamsCreateRunWithHttpInfo(teamRunCreate);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -740,7 +740,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**InlineObject**](InlineObject.md)>
+ApiResponse<[**InlineObject1**](InlineObject1.md)>
 
 
 ### Authorization
@@ -761,7 +761,7 @@ ApiResponse<[**InlineObject**](InlineObject.md)>
 
 ## teamsDecide
 
-> InlineObject teamsDecide(runId, teamsDecideRequest)
+> InlineObject1 teamsDecide(runId, teamsDecideRequest)
 
 Approve or reject a post.
 
@@ -789,7 +789,7 @@ public class Example {
         String runId = "runId_example"; // String | 
         TeamsDecideRequest teamsDecideRequest = new TeamsDecideRequest(); // TeamsDecideRequest | 
         try {
-            InlineObject result = apiInstance.teamsDecide(runId, teamsDecideRequest);
+            InlineObject1 result = apiInstance.teamsDecide(runId, teamsDecideRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling TeamsApi#teamsDecide");
@@ -812,7 +812,7 @@ public class Example {
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 
 ### Authorization
@@ -832,7 +832,7 @@ public class Example {
 
 ## teamsDecideWithHttpInfo
 
-> ApiResponse<InlineObject> teamsDecideWithHttpInfo(runId, teamsDecideRequest)
+> ApiResponse<InlineObject1> teamsDecideWithHttpInfo(runId, teamsDecideRequest)
 
 Approve or reject a post.
 
@@ -861,7 +861,7 @@ public class Example {
         String runId = "runId_example"; // String | 
         TeamsDecideRequest teamsDecideRequest = new TeamsDecideRequest(); // TeamsDecideRequest | 
         try {
-            ApiResponse<InlineObject> response = apiInstance.teamsDecideWithHttpInfo(runId, teamsDecideRequest);
+            ApiResponse<InlineObject1> response = apiInstance.teamsDecideWithHttpInfo(runId, teamsDecideRequest);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -886,7 +886,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**InlineObject**](InlineObject.md)>
+ApiResponse<[**InlineObject1**](InlineObject1.md)>
 
 
 ### Authorization
@@ -1047,7 +1047,7 @@ ApiResponse<[**PrefsDelete200Response**](PrefsDelete200Response.md)>
 
 ## teamsGetRun
 
-> InlineObject teamsGetRun(runId, events)
+> InlineObject1 teamsGetRun(runId, events)
 
 One run, optionally with its events.
 
@@ -1075,7 +1075,7 @@ public class Example {
         String runId = "runId_example"; // String | 
         Boolean events = true; // Boolean | 
         try {
-            InlineObject result = apiInstance.teamsGetRun(runId, events);
+            InlineObject1 result = apiInstance.teamsGetRun(runId, events);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling TeamsApi#teamsGetRun");
@@ -1098,7 +1098,7 @@ public class Example {
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 
 ### Authorization
@@ -1118,7 +1118,7 @@ public class Example {
 
 ## teamsGetRunWithHttpInfo
 
-> ApiResponse<InlineObject> teamsGetRunWithHttpInfo(runId, events)
+> ApiResponse<InlineObject1> teamsGetRunWithHttpInfo(runId, events)
 
 One run, optionally with its events.
 
@@ -1147,7 +1147,7 @@ public class Example {
         String runId = "runId_example"; // String | 
         Boolean events = true; // Boolean | 
         try {
-            ApiResponse<InlineObject> response = apiInstance.teamsGetRunWithHttpInfo(runId, events);
+            ApiResponse<InlineObject1> response = apiInstance.teamsGetRunWithHttpInfo(runId, events);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1172,7 +1172,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**InlineObject**](InlineObject.md)>
+ApiResponse<[**InlineObject1**](InlineObject1.md)>
 
 
 ### Authorization
@@ -1193,7 +1193,7 @@ ApiResponse<[**InlineObject**](InlineObject.md)>
 
 ## teamsHandoff
 
-> InlineObject teamsHandoff(runId, teamsHandoffRequest)
+> InlineObject1 teamsHandoff(runId, teamsHandoffRequest)
 
 Continue a task on another model.
 
@@ -1221,7 +1221,7 @@ public class Example {
         String runId = "runId_example"; // String | 
         TeamsHandoffRequest teamsHandoffRequest = new TeamsHandoffRequest(); // TeamsHandoffRequest | 
         try {
-            InlineObject result = apiInstance.teamsHandoff(runId, teamsHandoffRequest);
+            InlineObject1 result = apiInstance.teamsHandoff(runId, teamsHandoffRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling TeamsApi#teamsHandoff");
@@ -1244,7 +1244,7 @@ public class Example {
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 
 ### Authorization
@@ -1264,7 +1264,7 @@ public class Example {
 
 ## teamsHandoffWithHttpInfo
 
-> ApiResponse<InlineObject> teamsHandoffWithHttpInfo(runId, teamsHandoffRequest)
+> ApiResponse<InlineObject1> teamsHandoffWithHttpInfo(runId, teamsHandoffRequest)
 
 Continue a task on another model.
 
@@ -1293,7 +1293,7 @@ public class Example {
         String runId = "runId_example"; // String | 
         TeamsHandoffRequest teamsHandoffRequest = new TeamsHandoffRequest(); // TeamsHandoffRequest | 
         try {
-            ApiResponse<InlineObject> response = apiInstance.teamsHandoffWithHttpInfo(runId, teamsHandoffRequest);
+            ApiResponse<InlineObject1> response = apiInstance.teamsHandoffWithHttpInfo(runId, teamsHandoffRequest);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1318,7 +1318,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**InlineObject**](InlineObject.md)>
+ApiResponse<[**InlineObject1**](InlineObject1.md)>
 
 
 ### Authorization
@@ -1483,7 +1483,7 @@ ApiResponse<[**TeamsListRuns200Response**](TeamsListRuns200Response.md)>
 
 ## teamsPost
 
-> InlineObject teamsPost(runId, teamsPostRequest)
+> InlineObject1 teamsPost(runId, teamsPostRequest)
 
 Post a note to a thread.
 
@@ -1511,7 +1511,7 @@ public class Example {
         String runId = "runId_example"; // String | 
         TeamsPostRequest teamsPostRequest = new TeamsPostRequest(); // TeamsPostRequest | 
         try {
-            InlineObject result = apiInstance.teamsPost(runId, teamsPostRequest);
+            InlineObject1 result = apiInstance.teamsPost(runId, teamsPostRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling TeamsApi#teamsPost");
@@ -1534,7 +1534,7 @@ public class Example {
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 
 ### Authorization
@@ -1554,7 +1554,7 @@ public class Example {
 
 ## teamsPostWithHttpInfo
 
-> ApiResponse<InlineObject> teamsPostWithHttpInfo(runId, teamsPostRequest)
+> ApiResponse<InlineObject1> teamsPostWithHttpInfo(runId, teamsPostRequest)
 
 Post a note to a thread.
 
@@ -1583,7 +1583,7 @@ public class Example {
         String runId = "runId_example"; // String | 
         TeamsPostRequest teamsPostRequest = new TeamsPostRequest(); // TeamsPostRequest | 
         try {
-            ApiResponse<InlineObject> response = apiInstance.teamsPostWithHttpInfo(runId, teamsPostRequest);
+            ApiResponse<InlineObject1> response = apiInstance.teamsPostWithHttpInfo(runId, teamsPostRequest);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1608,7 +1608,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**InlineObject**](InlineObject.md)>
+ApiResponse<[**InlineObject1**](InlineObject1.md)>
 
 
 ### Authorization
@@ -1629,7 +1629,7 @@ ApiResponse<[**InlineObject**](InlineObject.md)>
 
 ## teamsRemoveThread
 
-> InlineObject teamsRemoveThread(runId, threadId)
+> InlineObject1 teamsRemoveThread(runId, threadId)
 
 A person removes a thread from the board.
 
@@ -1657,7 +1657,7 @@ public class Example {
         String runId = "runId_example"; // String | 
         String threadId = "threadId_example"; // String | 
         try {
-            InlineObject result = apiInstance.teamsRemoveThread(runId, threadId);
+            InlineObject1 result = apiInstance.teamsRemoveThread(runId, threadId);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling TeamsApi#teamsRemoveThread");
@@ -1680,7 +1680,7 @@ public class Example {
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 
 ### Authorization
@@ -1700,7 +1700,7 @@ public class Example {
 
 ## teamsRemoveThreadWithHttpInfo
 
-> ApiResponse<InlineObject> teamsRemoveThreadWithHttpInfo(runId, threadId)
+> ApiResponse<InlineObject1> teamsRemoveThreadWithHttpInfo(runId, threadId)
 
 A person removes a thread from the board.
 
@@ -1729,7 +1729,7 @@ public class Example {
         String runId = "runId_example"; // String | 
         String threadId = "threadId_example"; // String | 
         try {
-            ApiResponse<InlineObject> response = apiInstance.teamsRemoveThreadWithHttpInfo(runId, threadId);
+            ApiResponse<InlineObject1> response = apiInstance.teamsRemoveThreadWithHttpInfo(runId, threadId);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1754,7 +1754,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**InlineObject**](InlineObject.md)>
+ApiResponse<[**InlineObject1**](InlineObject1.md)>
 
 
 ### Authorization
@@ -1921,7 +1921,7 @@ ApiResponse<**String**>
 
 ## teamsStopRun
 
-> InlineObject teamsStopRun(runId)
+> InlineObject1 teamsStopRun(runId)
 
 Ask the running client to stop.
 
@@ -1948,7 +1948,7 @@ public class Example {
         TeamsApi apiInstance = new TeamsApi(defaultClient);
         String runId = "runId_example"; // String | 
         try {
-            InlineObject result = apiInstance.teamsStopRun(runId);
+            InlineObject1 result = apiInstance.teamsStopRun(runId);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling TeamsApi#teamsStopRun");
@@ -1970,7 +1970,7 @@ public class Example {
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 
 ### Authorization
@@ -1990,7 +1990,7 @@ public class Example {
 
 ## teamsStopRunWithHttpInfo
 
-> ApiResponse<InlineObject> teamsStopRunWithHttpInfo(runId)
+> ApiResponse<InlineObject1> teamsStopRunWithHttpInfo(runId)
 
 Ask the running client to stop.
 
@@ -2018,7 +2018,7 @@ public class Example {
         TeamsApi apiInstance = new TeamsApi(defaultClient);
         String runId = "runId_example"; // String | 
         try {
-            ApiResponse<InlineObject> response = apiInstance.teamsStopRunWithHttpInfo(runId);
+            ApiResponse<InlineObject1> response = apiInstance.teamsStopRunWithHttpInfo(runId);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -2042,7 +2042,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**InlineObject**](InlineObject.md)>
+ApiResponse<[**InlineObject1**](InlineObject1.md)>
 
 
 ### Authorization

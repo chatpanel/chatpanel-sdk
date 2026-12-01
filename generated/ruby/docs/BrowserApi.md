@@ -13,7 +13,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 ## browser_announce
 
-> <BrowserAnnounce200Response> browser_announce(browser_announce)
+> <ContextsRemove200Response> browser_announce(browser_announce)
 
 The browser says what it offers — its page tool spec and guidance.
 
@@ -49,7 +49,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<BrowserAnnounce200Response>, Integer, Hash)> browser_announce_with_http_info(browser_announce)
+> <Array(<ContextsRemove200Response>, Integer, Hash)> browser_announce_with_http_info(browser_announce)
 
 ```ruby
 begin
@@ -57,7 +57,7 @@ begin
   data, status_code, headers = api_instance.browser_announce_with_http_info(browser_announce)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <BrowserAnnounce200Response>
+  p data # => <ContextsRemove200Response>
 rescue ChatPanel::ApiError => e
   puts "Error when calling BrowserApi->browser_announce_with_http_info: #{e}"
 end
@@ -71,7 +71,7 @@ end
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 
@@ -159,7 +159,7 @@ end
 
 ## browser_result
 
-> <BrowserAnnounce200Response> browser_result(browser_result)
+> <ContextsRemove200Response> browser_result(browser_result)
 
 The browser answers a call it ran. Only the session the call went to may answer it.
 
@@ -195,7 +195,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<BrowserAnnounce200Response>, Integer, Hash)> browser_result_with_http_info(browser_result)
+> <Array(<ContextsRemove200Response>, Integer, Hash)> browser_result_with_http_info(browser_result)
 
 ```ruby
 begin
@@ -203,7 +203,7 @@ begin
   data, status_code, headers = api_instance.browser_result_with_http_info(browser_result)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <BrowserAnnounce200Response>
+  p data # => <ContextsRemove200Response>
 rescue ChatPanel::ApiError => e
   puts "Error when calling BrowserApi->browser_result_with_http_info: #{e}"
 end
@@ -217,7 +217,7 @@ end
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 

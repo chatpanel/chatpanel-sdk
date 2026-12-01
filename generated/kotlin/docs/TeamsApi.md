@@ -23,7 +23,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 <a id="teamsAnswer"></a>
 # **teamsAnswer**
-> InlineObject teamsAnswer(runId, teamsAnswerRequest)
+> InlineObject1 teamsAnswer(runId, teamsAnswerRequest)
 
 A person answers an ask on the board.
 
@@ -37,7 +37,7 @@ val apiInstance = TeamsApi()
 val runId : kotlin.String = runId_example // kotlin.String | 
 val teamsAnswerRequest : TeamsAnswerRequest =  // TeamsAnswerRequest | 
 try {
-    val result : InlineObject = apiInstance.teamsAnswer(runId, teamsAnswerRequest)
+    val result : InlineObject1 = apiInstance.teamsAnswer(runId, teamsAnswerRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TeamsApi#teamsAnswer")
@@ -56,7 +56,7 @@ try {
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -77,7 +77,7 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="teamsAppendRunEvents"></a>
 # **teamsAppendRunEvents**
-> InlineObject teamsAppendRunEvents(runId, teamsAppendRunEventsRequest)
+> InlineObject1 teamsAppendRunEvents(runId, teamsAppendRunEventsRequest)
 
 The running client appends events.
 
@@ -91,7 +91,7 @@ val apiInstance = TeamsApi()
 val runId : kotlin.String = runId_example // kotlin.String | 
 val teamsAppendRunEventsRequest : TeamsAppendRunEventsRequest =  // TeamsAppendRunEventsRequest | 
 try {
-    val result : InlineObject = apiInstance.teamsAppendRunEvents(runId, teamsAppendRunEventsRequest)
+    val result : InlineObject1 = apiInstance.teamsAppendRunEvents(runId, teamsAppendRunEventsRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TeamsApi#teamsAppendRunEvents")
@@ -110,7 +110,7 @@ try {
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -183,7 +183,7 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="teamsClaim"></a>
 # **teamsClaim**
-> InlineObject teamsClaim(runId, teamsClaimRequest)
+> InlineObject1 teamsClaim(runId, teamsClaimRequest)
 
 A client takes a stopped or stale run over.
 
@@ -197,7 +197,7 @@ val apiInstance = TeamsApi()
 val runId : kotlin.String = runId_example // kotlin.String | 
 val teamsClaimRequest : TeamsClaimRequest =  // TeamsClaimRequest | 
 try {
-    val result : InlineObject = apiInstance.teamsClaim(runId, teamsClaimRequest)
+    val result : InlineObject1 = apiInstance.teamsClaim(runId, teamsClaimRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TeamsApi#teamsClaim")
@@ -216,7 +216,7 @@ try {
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -237,7 +237,7 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="teamsCreateRun"></a>
 # **teamsCreateRun**
-> InlineObject teamsCreateRun(teamRunCreate)
+> InlineObject1 teamsCreateRun(teamRunCreate)
 
 Open a run record.
 
@@ -250,7 +250,7 @@ Open a run record.
 val apiInstance = TeamsApi()
 val teamRunCreate : TeamRunCreate =  // TeamRunCreate | 
 try {
-    val result : InlineObject = apiInstance.teamsCreateRun(teamRunCreate)
+    val result : InlineObject1 = apiInstance.teamsCreateRun(teamRunCreate)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TeamsApi#teamsCreateRun")
@@ -268,7 +268,7 @@ try {
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -289,7 +289,7 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="teamsDecide"></a>
 # **teamsDecide**
-> InlineObject teamsDecide(runId, teamsDecideRequest)
+> InlineObject1 teamsDecide(runId, teamsDecideRequest)
 
 Approve or reject a post.
 
@@ -303,7 +303,7 @@ val apiInstance = TeamsApi()
 val runId : kotlin.String = runId_example // kotlin.String | 
 val teamsDecideRequest : TeamsDecideRequest =  // TeamsDecideRequest | 
 try {
-    val result : InlineObject = apiInstance.teamsDecide(runId, teamsDecideRequest)
+    val result : InlineObject1 = apiInstance.teamsDecide(runId, teamsDecideRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TeamsApi#teamsDecide")
@@ -322,7 +322,7 @@ try {
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -395,7 +395,7 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="teamsGetRun"></a>
 # **teamsGetRun**
-> InlineObject teamsGetRun(runId, events)
+> InlineObject1 teamsGetRun(runId, events)
 
 One run, optionally with its events.
 
@@ -409,7 +409,7 @@ val apiInstance = TeamsApi()
 val runId : kotlin.String = runId_example // kotlin.String | 
 val events : kotlin.Boolean = true // kotlin.Boolean | 
 try {
-    val result : InlineObject = apiInstance.teamsGetRun(runId, events)
+    val result : InlineObject1 = apiInstance.teamsGetRun(runId, events)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TeamsApi#teamsGetRun")
@@ -428,7 +428,7 @@ try {
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -449,7 +449,7 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="teamsHandoff"></a>
 # **teamsHandoff**
-> InlineObject teamsHandoff(runId, teamsHandoffRequest)
+> InlineObject1 teamsHandoff(runId, teamsHandoffRequest)
 
 Continue a task on another model.
 
@@ -463,7 +463,7 @@ val apiInstance = TeamsApi()
 val runId : kotlin.String = runId_example // kotlin.String | 
 val teamsHandoffRequest : TeamsHandoffRequest =  // TeamsHandoffRequest | 
 try {
-    val result : InlineObject = apiInstance.teamsHandoff(runId, teamsHandoffRequest)
+    val result : InlineObject1 = apiInstance.teamsHandoff(runId, teamsHandoffRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TeamsApi#teamsHandoff")
@@ -482,7 +482,7 @@ try {
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -557,7 +557,7 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="teamsPost"></a>
 # **teamsPost**
-> InlineObject teamsPost(runId, teamsPostRequest)
+> InlineObject1 teamsPost(runId, teamsPostRequest)
 
 Post a note to a thread.
 
@@ -571,7 +571,7 @@ val apiInstance = TeamsApi()
 val runId : kotlin.String = runId_example // kotlin.String | 
 val teamsPostRequest : TeamsPostRequest =  // TeamsPostRequest | 
 try {
-    val result : InlineObject = apiInstance.teamsPost(runId, teamsPostRequest)
+    val result : InlineObject1 = apiInstance.teamsPost(runId, teamsPostRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TeamsApi#teamsPost")
@@ -590,7 +590,7 @@ try {
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -611,7 +611,7 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="teamsRemoveThread"></a>
 # **teamsRemoveThread**
-> InlineObject teamsRemoveThread(runId, threadId)
+> InlineObject1 teamsRemoveThread(runId, threadId)
 
 A person removes a thread from the board.
 
@@ -625,7 +625,7 @@ val apiInstance = TeamsApi()
 val runId : kotlin.String = runId_example // kotlin.String | 
 val threadId : kotlin.String = threadId_example // kotlin.String | 
 try {
-    val result : InlineObject = apiInstance.teamsRemoveThread(runId, threadId)
+    val result : InlineObject1 = apiInstance.teamsRemoveThread(runId, threadId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TeamsApi#teamsRemoveThread")
@@ -644,7 +644,7 @@ try {
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -719,7 +719,7 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="teamsStopRun"></a>
 # **teamsStopRun**
-> InlineObject teamsStopRun(runId)
+> InlineObject1 teamsStopRun(runId)
 
 Ask the running client to stop.
 
@@ -732,7 +732,7 @@ Ask the running client to stop.
 val apiInstance = TeamsApi()
 val runId : kotlin.String = runId_example // kotlin.String | 
 try {
-    val result : InlineObject = apiInstance.teamsStopRun(runId)
+    val result : InlineObject1 = apiInstance.teamsStopRun(runId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TeamsApi#teamsStopRun")
@@ -750,7 +750,7 @@ try {
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 

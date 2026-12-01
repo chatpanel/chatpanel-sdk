@@ -10,7 +10,7 @@ import 'package:dio/dio.dart';
 
 import 'dart:typed_data';
 import 'package:chatpanel/src/api_util.dart';
-import 'package:chatpanel/src/model/browser_announce200_response.dart';
+import 'package:chatpanel/src/model/contexts_remove200_response.dart';
 import 'package:chatpanel/src/model/error_response.dart';
 import 'package:chatpanel/src/model/link_answer_approval_request.dart';
 import 'package:chatpanel/src/model/link_approvals200_response.dart';
@@ -42,9 +42,9 @@ class LinkApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [BrowserAnnounce200Response] as data
+  /// Returns a [Future] containing a [Response] with a [ContextsRemove200Response] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<BrowserAnnounce200Response>> linkAnswerApproval({ 
+  Future<Response<ContextsRemove200Response>> linkAnswerApproval({ 
     required String approvalId,
     required LinkAnswerApprovalRequest linkAnswerApprovalRequest,
     CancelToken? cancelToken,
@@ -106,14 +106,14 @@ class LinkApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    BrowserAnnounce200Response? _responseData;
+    ContextsRemove200Response? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(BrowserAnnounce200Response),
-      ) as BrowserAnnounce200Response;
+        specifiedType: const FullType(ContextsRemove200Response),
+      ) as ContextsRemove200Response;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -125,7 +125,7 @@ class LinkApi {
       );
     }
 
-    return Response<BrowserAnnounce200Response>(
+    return Response<ContextsRemove200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -314,9 +314,9 @@ class LinkApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [BrowserAnnounce200Response] as data
+  /// Returns a [Future] containing a [Response] with a [ContextsRemove200Response] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<BrowserAnnounce200Response>> linkDeleteFile({ 
+  Future<Response<ContextsRemove200Response>> linkDeleteFile({ 
     required String path,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -357,14 +357,14 @@ class LinkApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    BrowserAnnounce200Response? _responseData;
+    ContextsRemove200Response? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(BrowserAnnounce200Response),
-      ) as BrowserAnnounce200Response;
+        specifiedType: const FullType(ContextsRemove200Response),
+      ) as ContextsRemove200Response;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -376,7 +376,7 @@ class LinkApi {
       );
     }
 
-    return Response<BrowserAnnounce200Response>(
+    return Response<ContextsRemove200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -674,9 +674,9 @@ class LinkApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [BrowserAnnounce200Response] as data
+  /// Returns a [Future] containing a [Response] with a [ContextsRemove200Response] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<BrowserAnnounce200Response>> linkRemoveDevice({ 
+  Future<Response<ContextsRemove200Response>> linkRemoveDevice({ 
     required String deviceId,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -717,14 +717,14 @@ class LinkApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    BrowserAnnounce200Response? _responseData;
+    ContextsRemove200Response? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(BrowserAnnounce200Response),
-      ) as BrowserAnnounce200Response;
+        specifiedType: const FullType(ContextsRemove200Response),
+      ) as ContextsRemove200Response;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -736,7 +736,7 @@ class LinkApi {
       );
     }
 
-    return Response<BrowserAnnounce200Response>(
+    return Response<ContextsRemove200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

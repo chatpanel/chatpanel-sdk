@@ -1,0 +1,245 @@
+# \ContextsApi
+
+All URIs are relative to *http://127.0.0.1:4320*
+
+Method | HTTP request | Description
+------------- | ------------- | -------------
+[**contexts_create**](ContextsApi.md#contexts_create) | **POST** /v1/contexts | Make a context.
+[**contexts_edit**](ContextsApi.md#contexts_edit) | **PATCH** /v1/contexts/{contextId} | Rename a context, or change its colour, what it is about or its keywords.
+[**contexts_get**](ContextsApi.md#contexts_get) | **GET** /v1/contexts/{contextId} | A context and what it holds — each item by id, kind and title, never its body.
+[**contexts_items**](ContextsApi.md#contexts_items) | **POST** /v1/contexts/{contextId}/items | Put chats, notes or meetings in a context, or take them out — the items themselves are untouched.
+[**contexts_list**](ContextsApi.md#contexts_list) | **GET** /v1/contexts | The person's contexts — what their chats, notes and meetings are about — with what each holds.
+[**contexts_remove**](ContextsApi.md#contexts_remove) | **DELETE** /v1/contexts/{contextId} | Delete a context. Its chats, notes and meetings stay.
+[**contexts_scope**](ContextsApi.md#contexts_scope) | **GET** /v1/contexts/{contextId}/scope | What a turn inside a context searches (its item ids) and the one line it is told.
+[**contexts_suggest**](ContextsApi.md#contexts_suggest) | **POST** /v1/contexts/suggest | Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself.
+
+
+
+## contexts_create
+
+> models::InlineObject contexts_create(context_edit)
+Make a context.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**context_edit** | [**ContextEdit**](ContextEdit.md) |  | [required] |
+
+### Return type
+
+[**models::InlineObject**](inline_object.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## contexts_edit
+
+> models::InlineObject contexts_edit(context_id, context_edit)
+Rename a context, or change its colour, what it is about or its keywords.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**context_id** | **String** |  | [required] |
+**context_edit** | [**ContextEdit**](ContextEdit.md) |  | [required] |
+
+### Return type
+
+[**models::InlineObject**](inline_object.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## contexts_get
+
+> models::ContextsGet200Response contexts_get(context_id)
+A context and what it holds — each item by id, kind and title, never its body.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**context_id** | **String** |  | [required] |
+
+### Return type
+
+[**models::ContextsGet200Response**](contexts_get_200_response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## contexts_items
+
+> models::InlineObject contexts_items(context_id, contexts_items_request)
+Put chats, notes or meetings in a context, or take them out — the items themselves are untouched.
+
+One write to the context, never to the items; each item keeps its own clock there, so two devices filing at once both count. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**context_id** | **String** |  | [required] |
+**contexts_items_request** | [**ContextsItemsRequest**](ContextsItemsRequest.md) |  | [required] |
+
+### Return type
+
+[**models::InlineObject**](inline_object.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## contexts_list
+
+> models::ContextsList200Response contexts_list()
+The person's contexts — what their chats, notes and meetings are about — with what each holds.
+
+A context groups chats, notes and meetings across kinds (\"Product launch\", \"Kitchen remodel\"). It is a record in the library every client syncs, so one made here appears in the panel, the desktop and the phones on their next pull. Busiest first. 
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**models::ContextsList200Response**](contexts_list_200_response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## contexts_remove
+
+> models::ContextsRemove200Response contexts_remove(context_id)
+Delete a context. Its chats, notes and meetings stay.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**context_id** | **String** |  | [required] |
+
+### Return type
+
+[**models::ContextsRemove200Response**](contexts_remove_200_response.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## contexts_scope
+
+> models::ContextsScope200Response contexts_scope(context_id)
+What a turn inside a context searches (its item ids) and the one line it is told.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**context_id** | **String** |  | [required] |
+
+### Return type
+
+[**models::ContextsScope200Response**](contexts_scope_200_response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## contexts_suggest
+
+> models::ContextsSuggest200Response contexts_suggest(contexts_suggest_request)
+Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself.
+
+By words — the item's title and text against each context's name, keywords and what it already holds. Pass an item's `id`, or a `title` and `text` for something not saved yet. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**contexts_suggest_request** | [**ContextsSuggestRequest**](ContextsSuggestRequest.md) |  | [required] |
+
+### Return type
+
+[**models::ContextsSuggest200Response**](contexts_suggest_200_response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+

@@ -19,7 +19,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 ## browserAnnounce
 
-> BrowserAnnounce200Response browserAnnounce(browserAnnounce)
+> ContextsRemove200Response browserAnnounce(browserAnnounce)
 
 The browser says what it offers — its page tool spec and guidance.
 
@@ -52,7 +52,7 @@ public class Example {
         BrowserApi apiInstance = new BrowserApi(defaultClient);
         BrowserAnnounce browserAnnounce = new BrowserAnnounce(); // BrowserAnnounce | 
         try {
-            BrowserAnnounce200Response result = apiInstance.browserAnnounce(browserAnnounce);
+            ContextsRemove200Response result = apiInstance.browserAnnounce(browserAnnounce);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling BrowserApi#browserAnnounce");
@@ -74,7 +74,7 @@ public class Example {
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 
 ### Authorization
@@ -96,7 +96,7 @@ public class Example {
 
 ## browserAnnounceWithHttpInfo
 
-> ApiResponse<BrowserAnnounce200Response> browserAnnounceWithHttpInfo(browserAnnounce)
+> ApiResponse<ContextsRemove200Response> browserAnnounceWithHttpInfo(browserAnnounce)
 
 The browser says what it offers — its page tool spec and guidance.
 
@@ -130,7 +130,7 @@ public class Example {
         BrowserApi apiInstance = new BrowserApi(defaultClient);
         BrowserAnnounce browserAnnounce = new BrowserAnnounce(); // BrowserAnnounce | 
         try {
-            ApiResponse<BrowserAnnounce200Response> response = apiInstance.browserAnnounceWithHttpInfo(browserAnnounce);
+            ApiResponse<ContextsRemove200Response> response = apiInstance.browserAnnounceWithHttpInfo(browserAnnounce);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -154,7 +154,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)>
+ApiResponse<[**ContextsRemove200Response**](ContextsRemove200Response.md)>
 
 
 ### Authorization
@@ -341,7 +341,7 @@ ApiResponse<[**BrowserCallResult**](BrowserCallResult.md)>
 
 ## browserResult
 
-> BrowserAnnounce200Response browserResult(browserResult)
+> ContextsRemove200Response browserResult(browserResult)
 
 The browser answers a call it ran. Only the session the call went to may answer it.
 
@@ -374,7 +374,7 @@ public class Example {
         BrowserApi apiInstance = new BrowserApi(defaultClient);
         BrowserResult browserResult = new BrowserResult(); // BrowserResult | 
         try {
-            BrowserAnnounce200Response result = apiInstance.browserResult(browserResult);
+            ContextsRemove200Response result = apiInstance.browserResult(browserResult);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling BrowserApi#browserResult");
@@ -396,7 +396,7 @@ public class Example {
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 
 ### Authorization
@@ -418,7 +418,7 @@ public class Example {
 
 ## browserResultWithHttpInfo
 
-> ApiResponse<BrowserAnnounce200Response> browserResultWithHttpInfo(browserResult)
+> ApiResponse<ContextsRemove200Response> browserResultWithHttpInfo(browserResult)
 
 The browser answers a call it ran. Only the session the call went to may answer it.
 
@@ -452,7 +452,7 @@ public class Example {
         BrowserApi apiInstance = new BrowserApi(defaultClient);
         BrowserResult browserResult = new BrowserResult(); // BrowserResult | 
         try {
-            ApiResponse<BrowserAnnounce200Response> response = apiInstance.browserResultWithHttpInfo(browserResult);
+            ApiResponse<ContextsRemove200Response> response = apiInstance.browserResultWithHttpInfo(browserResult);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -476,7 +476,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)>
+ApiResponse<[**ContextsRemove200Response**](ContextsRemove200Response.md)>
 
 
 ### Authorization

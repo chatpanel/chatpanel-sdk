@@ -1,0 +1,578 @@
+# ChatPanel::ContextsApi
+
+All URIs are relative to *http://127.0.0.1:4320*
+
+| Method | HTTP request | Description |
+| ------ | ------------ | ----------- |
+| [**contexts_create**](ContextsApi.md#contexts_create) | **POST** /v1/contexts | Make a context. |
+| [**contexts_edit**](ContextsApi.md#contexts_edit) | **PATCH** /v1/contexts/{contextId} | Rename a context, or change its colour, what it is about or its keywords. |
+| [**contexts_get**](ContextsApi.md#contexts_get) | **GET** /v1/contexts/{contextId} | A context and what it holds — each item by id, kind and title, never its body. |
+| [**contexts_items**](ContextsApi.md#contexts_items) | **POST** /v1/contexts/{contextId}/items | Put chats, notes or meetings in a context, or take them out — the items themselves are untouched. |
+| [**contexts_list**](ContextsApi.md#contexts_list) | **GET** /v1/contexts | The person&#39;s contexts — what their chats, notes and meetings are about — with what each holds. |
+| [**contexts_remove**](ContextsApi.md#contexts_remove) | **DELETE** /v1/contexts/{contextId} | Delete a context. Its chats, notes and meetings stay. |
+| [**contexts_scope**](ContextsApi.md#contexts_scope) | **GET** /v1/contexts/{contextId}/scope | What a turn inside a context searches (its item ids) and the one line it is told. |
+| [**contexts_suggest**](ContextsApi.md#contexts_suggest) | **POST** /v1/contexts/suggest | Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself. |
+
+
+## contexts_create
+
+> <InlineObject> contexts_create(context_edit)
+
+Make a context.
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::ContextsApi.new
+context_edit = ChatPanel::ContextEdit.new # ContextEdit | 
+
+begin
+  # Make a context.
+  result = api_instance.contexts_create(context_edit)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling ContextsApi->contexts_create: #{e}"
+end
+```
+
+#### Using the contexts_create_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<InlineObject>, Integer, Hash)> contexts_create_with_http_info(context_edit)
+
+```ruby
+begin
+  # Make a context.
+  data, status_code, headers = api_instance.contexts_create_with_http_info(context_edit)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <InlineObject>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling ContextsApi->contexts_create_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **context_edit** | [**ContextEdit**](ContextEdit.md) |  |  |
+
+### Return type
+
+[**InlineObject**](InlineObject.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## contexts_edit
+
+> <InlineObject> contexts_edit(context_id, context_edit)
+
+Rename a context, or change its colour, what it is about or its keywords.
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::ContextsApi.new
+context_id = 'context_id_example' # String | 
+context_edit = ChatPanel::ContextEdit.new # ContextEdit | 
+
+begin
+  # Rename a context, or change its colour, what it is about or its keywords.
+  result = api_instance.contexts_edit(context_id, context_edit)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling ContextsApi->contexts_edit: #{e}"
+end
+```
+
+#### Using the contexts_edit_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<InlineObject>, Integer, Hash)> contexts_edit_with_http_info(context_id, context_edit)
+
+```ruby
+begin
+  # Rename a context, or change its colour, what it is about or its keywords.
+  data, status_code, headers = api_instance.contexts_edit_with_http_info(context_id, context_edit)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <InlineObject>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling ContextsApi->contexts_edit_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **context_id** | **String** |  |  |
+| **context_edit** | [**ContextEdit**](ContextEdit.md) |  |  |
+
+### Return type
+
+[**InlineObject**](InlineObject.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## contexts_get
+
+> <ContextsGet200Response> contexts_get(context_id)
+
+A context and what it holds — each item by id, kind and title, never its body.
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::ContextsApi.new
+context_id = 'context_id_example' # String | 
+
+begin
+  # A context and what it holds — each item by id, kind and title, never its body.
+  result = api_instance.contexts_get(context_id)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling ContextsApi->contexts_get: #{e}"
+end
+```
+
+#### Using the contexts_get_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ContextsGet200Response>, Integer, Hash)> contexts_get_with_http_info(context_id)
+
+```ruby
+begin
+  # A context and what it holds — each item by id, kind and title, never its body.
+  data, status_code, headers = api_instance.contexts_get_with_http_info(context_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ContextsGet200Response>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling ContextsApi->contexts_get_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **context_id** | **String** |  |  |
+
+### Return type
+
+[**ContextsGet200Response**](ContextsGet200Response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## contexts_items
+
+> <InlineObject> contexts_items(context_id, contexts_items_request)
+
+Put chats, notes or meetings in a context, or take them out — the items themselves are untouched.
+
+One write to the context, never to the items; each item keeps its own clock there, so two devices filing at once both count. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::ContextsApi.new
+context_id = 'context_id_example' # String | 
+contexts_items_request = ChatPanel::ContextsItemsRequest.new # ContextsItemsRequest | 
+
+begin
+  # Put chats, notes or meetings in a context, or take them out — the items themselves are untouched.
+  result = api_instance.contexts_items(context_id, contexts_items_request)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling ContextsApi->contexts_items: #{e}"
+end
+```
+
+#### Using the contexts_items_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<InlineObject>, Integer, Hash)> contexts_items_with_http_info(context_id, contexts_items_request)
+
+```ruby
+begin
+  # Put chats, notes or meetings in a context, or take them out — the items themselves are untouched.
+  data, status_code, headers = api_instance.contexts_items_with_http_info(context_id, contexts_items_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <InlineObject>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling ContextsApi->contexts_items_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **context_id** | **String** |  |  |
+| **contexts_items_request** | [**ContextsItemsRequest**](ContextsItemsRequest.md) |  |  |
+
+### Return type
+
+[**InlineObject**](InlineObject.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## contexts_list
+
+> <ContextsList200Response> contexts_list
+
+The person's contexts — what their chats, notes and meetings are about — with what each holds.
+
+A context groups chats, notes and meetings across kinds (\"Product launch\", \"Kitchen remodel\"). It is a record in the library every client syncs, so one made here appears in the panel, the desktop and the phones on their next pull. Busiest first. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::ContextsApi.new
+
+begin
+  # The person's contexts — what their chats, notes and meetings are about — with what each holds.
+  result = api_instance.contexts_list
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling ContextsApi->contexts_list: #{e}"
+end
+```
+
+#### Using the contexts_list_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ContextsList200Response>, Integer, Hash)> contexts_list_with_http_info
+
+```ruby
+begin
+  # The person's contexts — what their chats, notes and meetings are about — with what each holds.
+  data, status_code, headers = api_instance.contexts_list_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ContextsList200Response>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling ContextsApi->contexts_list_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**ContextsList200Response**](ContextsList200Response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## contexts_remove
+
+> <ContextsRemove200Response> contexts_remove(context_id)
+
+Delete a context. Its chats, notes and meetings stay.
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::ContextsApi.new
+context_id = 'context_id_example' # String | 
+
+begin
+  # Delete a context. Its chats, notes and meetings stay.
+  result = api_instance.contexts_remove(context_id)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling ContextsApi->contexts_remove: #{e}"
+end
+```
+
+#### Using the contexts_remove_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ContextsRemove200Response>, Integer, Hash)> contexts_remove_with_http_info(context_id)
+
+```ruby
+begin
+  # Delete a context. Its chats, notes and meetings stay.
+  data, status_code, headers = api_instance.contexts_remove_with_http_info(context_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ContextsRemove200Response>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling ContextsApi->contexts_remove_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **context_id** | **String** |  |  |
+
+### Return type
+
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## contexts_scope
+
+> <ContextsScope200Response> contexts_scope(context_id)
+
+What a turn inside a context searches (its item ids) and the one line it is told.
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::ContextsApi.new
+context_id = 'context_id_example' # String | 
+
+begin
+  # What a turn inside a context searches (its item ids) and the one line it is told.
+  result = api_instance.contexts_scope(context_id)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling ContextsApi->contexts_scope: #{e}"
+end
+```
+
+#### Using the contexts_scope_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ContextsScope200Response>, Integer, Hash)> contexts_scope_with_http_info(context_id)
+
+```ruby
+begin
+  # What a turn inside a context searches (its item ids) and the one line it is told.
+  data, status_code, headers = api_instance.contexts_scope_with_http_info(context_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ContextsScope200Response>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling ContextsApi->contexts_scope_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **context_id** | **String** |  |  |
+
+### Return type
+
+[**ContextsScope200Response**](ContextsScope200Response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## contexts_suggest
+
+> <ContextsSuggest200Response> contexts_suggest(contexts_suggest_request)
+
+Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself.
+
+By words — the item's title and text against each context's name, keywords and what it already holds. Pass an item's `id`, or a `title` and `text` for something not saved yet. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::ContextsApi.new
+contexts_suggest_request = ChatPanel::ContextsSuggestRequest.new # ContextsSuggestRequest | 
+
+begin
+  # Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself.
+  result = api_instance.contexts_suggest(contexts_suggest_request)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling ContextsApi->contexts_suggest: #{e}"
+end
+```
+
+#### Using the contexts_suggest_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ContextsSuggest200Response>, Integer, Hash)> contexts_suggest_with_http_info(contexts_suggest_request)
+
+```ruby
+begin
+  # Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself.
+  data, status_code, headers = api_instance.contexts_suggest_with_http_info(contexts_suggest_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ContextsSuggest200Response>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling ContextsApi->contexts_suggest_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **contexts_suggest_request** | [**ContextsSuggestRequest**](ContextsSuggestRequest.md) |  |  |
+
+### Return type
+
+[**ContextsSuggest200Response**](ContextsSuggest200Response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+

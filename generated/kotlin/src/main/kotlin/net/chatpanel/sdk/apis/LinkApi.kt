@@ -27,7 +27,7 @@ import java.io.IOException
 import okhttp3.Call
 import okhttp3.HttpUrl
 
-import net.chatpanel.sdk.models.BrowserAnnounce200Response
+import net.chatpanel.sdk.models.ContextsRemove200Response
 import net.chatpanel.sdk.models.ErrorResponse
 import net.chatpanel.sdk.models.LinkAnswerApprovalRequest
 import net.chatpanel.sdk.models.LinkApprovals200Response
@@ -68,7 +68,7 @@ open class LinkApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      * No answer within the agent&#39;s own wait (10 minutes) is a no; revoking the partner denies what it waits on.
      * @param approvalId 
      * @param linkAnswerApprovalRequest 
-     * @return BrowserAnnounce200Response
+     * @return ContextsRemove200Response
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -77,11 +77,11 @@ open class LinkApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun linkAnswerApproval(approvalId: kotlin.String, linkAnswerApprovalRequest: LinkAnswerApprovalRequest) : BrowserAnnounce200Response {
+    fun linkAnswerApproval(approvalId: kotlin.String, linkAnswerApprovalRequest: LinkAnswerApprovalRequest) : ContextsRemove200Response {
         val localVarResponse = linkAnswerApprovalWithHttpInfo(approvalId = approvalId, linkAnswerApprovalRequest = linkAnswerApprovalRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as BrowserAnnounce200Response
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ContextsRemove200Response
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -101,16 +101,16 @@ open class LinkApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      * No answer within the agent&#39;s own wait (10 minutes) is a no; revoking the partner denies what it waits on.
      * @param approvalId 
      * @param linkAnswerApprovalRequest 
-     * @return ApiResponse<BrowserAnnounce200Response?>
+     * @return ApiResponse<ContextsRemove200Response?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun linkAnswerApprovalWithHttpInfo(approvalId: kotlin.String, linkAnswerApprovalRequest: LinkAnswerApprovalRequest) : ApiResponse<BrowserAnnounce200Response?> {
+    fun linkAnswerApprovalWithHttpInfo(approvalId: kotlin.String, linkAnswerApprovalRequest: LinkAnswerApprovalRequest) : ApiResponse<ContextsRemove200Response?> {
         val localVariableConfig = linkAnswerApprovalRequestConfig(approvalId = approvalId, linkAnswerApprovalRequest = linkAnswerApprovalRequest)
 
-        return request<LinkAnswerApprovalRequest, BrowserAnnounce200Response>(
+        return request<LinkAnswerApprovalRequest, ContextsRemove200Response>(
             localVariableConfig
         )
     }
@@ -284,7 +284,7 @@ open class LinkApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      * Remove a file from the partner&#39;s folder (never a folder).
      * 
      * @param path Relative to the partner&#39;s folder — data/…, .claude/skills/…, .agents/skills/…, .claude/agents/&lt;name&gt;.md, CLAUDE.md or AGENTS.md. Slashes may be sent encoded (%2F).
-     * @return BrowserAnnounce200Response
+     * @return ContextsRemove200Response
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -293,11 +293,11 @@ open class LinkApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun linkDeleteFile(path: kotlin.String) : BrowserAnnounce200Response {
+    fun linkDeleteFile(path: kotlin.String) : ContextsRemove200Response {
         val localVarResponse = linkDeleteFileWithHttpInfo(path = path)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as BrowserAnnounce200Response
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ContextsRemove200Response
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -316,16 +316,16 @@ open class LinkApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      * Remove a file from the partner&#39;s folder (never a folder).
      * 
      * @param path Relative to the partner&#39;s folder — data/…, .claude/skills/…, .agents/skills/…, .claude/agents/&lt;name&gt;.md, CLAUDE.md or AGENTS.md. Slashes may be sent encoded (%2F).
-     * @return ApiResponse<BrowserAnnounce200Response?>
+     * @return ApiResponse<ContextsRemove200Response?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun linkDeleteFileWithHttpInfo(path: kotlin.String) : ApiResponse<BrowserAnnounce200Response?> {
+    fun linkDeleteFileWithHttpInfo(path: kotlin.String) : ApiResponse<ContextsRemove200Response?> {
         val localVariableConfig = linkDeleteFileRequestConfig(path = path)
 
-        return request<Unit, BrowserAnnounce200Response>(
+        return request<Unit, ContextsRemove200Response>(
             localVariableConfig
         )
     }
@@ -574,7 +574,7 @@ open class LinkApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      * Remove a paired device now — its relay room, its key and its open connection.
      * 
      * @param deviceId The device&#39;s &#x60;id&#x60; from &#x60;link.status&#x60;.
-     * @return BrowserAnnounce200Response
+     * @return ContextsRemove200Response
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -583,11 +583,11 @@ open class LinkApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun linkRemoveDevice(deviceId: kotlin.String) : BrowserAnnounce200Response {
+    fun linkRemoveDevice(deviceId: kotlin.String) : ContextsRemove200Response {
         val localVarResponse = linkRemoveDeviceWithHttpInfo(deviceId = deviceId)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as BrowserAnnounce200Response
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ContextsRemove200Response
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -606,16 +606,16 @@ open class LinkApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
      * Remove a paired device now — its relay room, its key and its open connection.
      * 
      * @param deviceId The device&#39;s &#x60;id&#x60; from &#x60;link.status&#x60;.
-     * @return ApiResponse<BrowserAnnounce200Response?>
+     * @return ApiResponse<ContextsRemove200Response?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun linkRemoveDeviceWithHttpInfo(deviceId: kotlin.String) : ApiResponse<BrowserAnnounce200Response?> {
+    fun linkRemoveDeviceWithHttpInfo(deviceId: kotlin.String) : ApiResponse<ContextsRemove200Response?> {
         val localVariableConfig = linkRemoveDeviceRequestConfig(deviceId = deviceId)
 
-        return request<Unit, BrowserAnnounce200Response>(
+        return request<Unit, ContextsRemove200Response>(
             localVariableConfig
         )
     }

@@ -22,7 +22,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 <a id="teamsanswer"></a>
 # **TeamsAnswer**
-> InlineObject TeamsAnswer (string runId, TeamsAnswerRequest teamsAnswerRequest)
+> InlineObject1 TeamsAnswer (string runId, TeamsAnswerRequest teamsAnswerRequest)
 
 A person answers an ask on the board.
 
@@ -36,7 +36,7 @@ A person answers an ask on the board.
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -58,7 +58,7 @@ A person answers an ask on the board.
 
 <a id="teamsappendrunevents"></a>
 # **TeamsAppendRunEvents**
-> InlineObject TeamsAppendRunEvents (string runId, TeamsAppendRunEventsRequest teamsAppendRunEventsRequest)
+> InlineObject1 TeamsAppendRunEvents (string runId, TeamsAppendRunEventsRequest teamsAppendRunEventsRequest)
 
 The running client appends events.
 
@@ -72,7 +72,7 @@ The running client appends events.
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -129,7 +129,7 @@ What a client needs to resume a run whose client went away.
 
 <a id="teamsclaim"></a>
 # **TeamsClaim**
-> InlineObject TeamsClaim (string runId, TeamsClaimRequest teamsClaimRequest)
+> InlineObject1 TeamsClaim (string runId, TeamsClaimRequest teamsClaimRequest)
 
 A client takes a stopped or stale run over.
 
@@ -143,7 +143,7 @@ A client takes a stopped or stale run over.
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -165,7 +165,7 @@ A client takes a stopped or stale run over.
 
 <a id="teamscreaterun"></a>
 # **TeamsCreateRun**
-> InlineObject TeamsCreateRun (TeamRunCreate teamRunCreate)
+> InlineObject1 TeamsCreateRun (TeamRunCreate teamRunCreate)
 
 Open a run record.
 
@@ -178,7 +178,7 @@ Open a run record.
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -200,7 +200,7 @@ Open a run record.
 
 <a id="teamsdecide"></a>
 # **TeamsDecide**
-> InlineObject TeamsDecide (string runId, TeamsDecideRequest teamsDecideRequest)
+> InlineObject1 TeamsDecide (string runId, TeamsDecideRequest teamsDecideRequest)
 
 Approve or reject a post.
 
@@ -214,7 +214,7 @@ Approve or reject a post.
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -270,7 +270,7 @@ Remove a run; a live one is stopped first.
 
 <a id="teamsgetrun"></a>
 # **TeamsGetRun**
-> InlineObject TeamsGetRun (string runId, bool events = null)
+> InlineObject1 TeamsGetRun (string runId, bool events = null)
 
 One run, optionally with its events.
 
@@ -284,7 +284,7 @@ One run, optionally with its events.
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -306,7 +306,7 @@ One run, optionally with its events.
 
 <a id="teamshandoff"></a>
 # **TeamsHandoff**
-> InlineObject TeamsHandoff (string runId, TeamsHandoffRequest teamsHandoffRequest)
+> InlineObject1 TeamsHandoff (string runId, TeamsHandoffRequest teamsHandoffRequest)
 
 Continue a task on another model.
 
@@ -320,7 +320,7 @@ Continue a task on another model.
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -377,7 +377,7 @@ The board — recent runs, newest first.
 
 <a id="teamspost"></a>
 # **TeamsPost**
-> InlineObject TeamsPost (string runId, TeamsPostRequest teamsPostRequest)
+> InlineObject1 TeamsPost (string runId, TeamsPostRequest teamsPostRequest)
 
 Post a note to a thread.
 
@@ -391,7 +391,7 @@ Post a note to a thread.
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -413,7 +413,7 @@ Post a note to a thread.
 
 <a id="teamsremovethread"></a>
 # **TeamsRemoveThread**
-> InlineObject TeamsRemoveThread (string runId, string threadId)
+> InlineObject1 TeamsRemoveThread (string runId, string threadId)
 
 A person removes a thread from the board.
 
@@ -427,7 +427,7 @@ A person removes a thread from the board.
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -485,7 +485,7 @@ Tail a run — the record first, replay from `after`, then live.
 
 <a id="teamsstoprun"></a>
 # **TeamsStopRun**
-> InlineObject TeamsStopRun (string runId)
+> InlineObject1 TeamsStopRun (string runId)
 
 Ask the running client to stop.
 
@@ -498,7 +498,7 @@ Ask the running client to stop.
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 

@@ -19,7 +19,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 ## projects_append_events
 
-> <InlineObject1> projects_append_events(project_id, teams_append_run_events_request)
+> <InlineObject2> projects_append_events(project_id, teams_append_run_events_request)
 
 The executive loop appends (status, run.linked, run.spent, decision, report).
 
@@ -51,7 +51,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject1>, Integer, Hash)> projects_append_events_with_http_info(project_id, teams_append_run_events_request)
+> <Array(<InlineObject2>, Integer, Hash)> projects_append_events_with_http_info(project_id, teams_append_run_events_request)
 
 ```ruby
 begin
@@ -59,7 +59,7 @@ begin
   data, status_code, headers = api_instance.projects_append_events_with_http_info(project_id, teams_append_run_events_request)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <InlineObject1>
+  p data # => <InlineObject2>
 rescue ChatPanel::ApiError => e
   puts "Error when calling ProjectsApi->projects_append_events_with_http_info: #{e}"
 end
@@ -74,7 +74,7 @@ end
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -163,7 +163,7 @@ end
 
 ## projects_create
 
-> <InlineObject1> projects_create(projects_create_request)
+> <InlineObject2> projects_create(projects_create_request)
 
 Open a record (idempotent) or update the page.
 
@@ -194,7 +194,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject1>, Integer, Hash)> projects_create_with_http_info(projects_create_request)
+> <Array(<InlineObject2>, Integer, Hash)> projects_create_with_http_info(projects_create_request)
 
 ```ruby
 begin
@@ -202,7 +202,7 @@ begin
   data, status_code, headers = api_instance.projects_create_with_http_info(projects_create_request)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <InlineObject1>
+  p data # => <InlineObject2>
 rescue ChatPanel::ApiError => e
   puts "Error when calling ProjectsApi->projects_create_with_http_info: #{e}"
 end
@@ -216,7 +216,7 @@ end
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -368,7 +368,7 @@ end
 
 ## projects_get
 
-> <InlineObject1> projects_get(project_id, opts)
+> <InlineObject2> projects_get(project_id, opts)
 
 The record — jobs, runs, spend, decisions, report.
 
@@ -402,7 +402,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject1>, Integer, Hash)> projects_get_with_http_info(project_id, opts)
+> <Array(<InlineObject2>, Integer, Hash)> projects_get_with_http_info(project_id, opts)
 
 ```ruby
 begin
@@ -410,7 +410,7 @@ begin
   data, status_code, headers = api_instance.projects_get_with_http_info(project_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <InlineObject1>
+  p data # => <InlineObject2>
 rescue ChatPanel::ApiError => e
   puts "Error when calling ProjectsApi->projects_get_with_http_info: #{e}"
 end
@@ -425,7 +425,7 @@ end
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -574,7 +574,7 @@ end
 
 ## projects_patch_job
 
-> <InlineObject1> projects_patch_job(project_id, job_id, projects_patch_job_request)
+> <InlineObject2> projects_patch_job(project_id, job_id, projects_patch_job_request)
 
 Move a job along its state machine.
 
@@ -607,7 +607,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject1>, Integer, Hash)> projects_patch_job_with_http_info(project_id, job_id, projects_patch_job_request)
+> <Array(<InlineObject2>, Integer, Hash)> projects_patch_job_with_http_info(project_id, job_id, projects_patch_job_request)
 
 ```ruby
 begin
@@ -615,7 +615,7 @@ begin
   data, status_code, headers = api_instance.projects_patch_job_with_http_info(project_id, job_id, projects_patch_job_request)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <InlineObject1>
+  p data # => <InlineObject2>
 rescue ChatPanel::ApiError => e
   puts "Error when calling ProjectsApi->projects_patch_job_with_http_info: #{e}"
 end
@@ -631,7 +631,7 @@ end
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -645,7 +645,7 @@ end
 
 ## projects_post_job
 
-> <InlineObject1> projects_post_job(project_id, projects_post_job_request)
+> <InlineObject2> projects_post_job(project_id, projects_post_job_request)
 
 Post a job.
 
@@ -677,7 +677,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject1>, Integer, Hash)> projects_post_job_with_http_info(project_id, projects_post_job_request)
+> <Array(<InlineObject2>, Integer, Hash)> projects_post_job_with_http_info(project_id, projects_post_job_request)
 
 ```ruby
 begin
@@ -685,7 +685,7 @@ begin
   data, status_code, headers = api_instance.projects_post_job_with_http_info(project_id, projects_post_job_request)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <InlineObject1>
+  p data # => <InlineObject2>
 rescue ChatPanel::ApiError => e
   puts "Error when calling ProjectsApi->projects_post_job_with_http_info: #{e}"
 end
@@ -700,7 +700,7 @@ end
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 

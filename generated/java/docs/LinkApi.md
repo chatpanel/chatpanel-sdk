@@ -31,7 +31,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 ## linkAnswerApproval
 
-> BrowserAnnounce200Response linkAnswerApproval(approvalId, linkAnswerApprovalRequest)
+> ContextsRemove200Response linkAnswerApproval(approvalId, linkAnswerApprovalRequest)
 
 The owner&#39;s answer — once, this action for the rest of the conversation, everything in it, or no.
 
@@ -67,7 +67,7 @@ public class Example {
         String approvalId = "approvalId_example"; // String | 
         LinkAnswerApprovalRequest linkAnswerApprovalRequest = new LinkAnswerApprovalRequest(); // LinkAnswerApprovalRequest | 
         try {
-            BrowserAnnounce200Response result = apiInstance.linkAnswerApproval(approvalId, linkAnswerApprovalRequest);
+            ContextsRemove200Response result = apiInstance.linkAnswerApproval(approvalId, linkAnswerApprovalRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling LinkApi#linkAnswerApproval");
@@ -90,7 +90,7 @@ public class Example {
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 
 ### Authorization
@@ -112,7 +112,7 @@ public class Example {
 
 ## linkAnswerApprovalWithHttpInfo
 
-> ApiResponse<BrowserAnnounce200Response> linkAnswerApprovalWithHttpInfo(approvalId, linkAnswerApprovalRequest)
+> ApiResponse<ContextsRemove200Response> linkAnswerApprovalWithHttpInfo(approvalId, linkAnswerApprovalRequest)
 
 The owner&#39;s answer — once, this action for the rest of the conversation, everything in it, or no.
 
@@ -149,7 +149,7 @@ public class Example {
         String approvalId = "approvalId_example"; // String | 
         LinkAnswerApprovalRequest linkAnswerApprovalRequest = new LinkAnswerApprovalRequest(); // LinkAnswerApprovalRequest | 
         try {
-            ApiResponse<BrowserAnnounce200Response> response = apiInstance.linkAnswerApprovalWithHttpInfo(approvalId, linkAnswerApprovalRequest);
+            ApiResponse<ContextsRemove200Response> response = apiInstance.linkAnswerApprovalWithHttpInfo(approvalId, linkAnswerApprovalRequest);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -174,7 +174,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)>
+ApiResponse<[**ContextsRemove200Response**](ContextsRemove200Response.md)>
 
 
 ### Authorization
@@ -493,7 +493,7 @@ ApiResponse<**String**>
 
 ## linkDeleteFile
 
-> BrowserAnnounce200Response linkDeleteFile(path)
+> ContextsRemove200Response linkDeleteFile(path)
 
 Remove a file from the partner&#39;s folder (never a folder).
 
@@ -526,7 +526,7 @@ public class Example {
         LinkApi apiInstance = new LinkApi(defaultClient);
         String path = "path_example"; // String | Relative to the partner's folder — data/…, .claude/skills/…, .agents/skills/…, .claude/agents/<name>.md, CLAUDE.md or AGENTS.md. Slashes may be sent encoded (%2F).
         try {
-            BrowserAnnounce200Response result = apiInstance.linkDeleteFile(path);
+            ContextsRemove200Response result = apiInstance.linkDeleteFile(path);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling LinkApi#linkDeleteFile");
@@ -548,7 +548,7 @@ public class Example {
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 
 ### Authorization
@@ -570,7 +570,7 @@ public class Example {
 
 ## linkDeleteFileWithHttpInfo
 
-> ApiResponse<BrowserAnnounce200Response> linkDeleteFileWithHttpInfo(path)
+> ApiResponse<ContextsRemove200Response> linkDeleteFileWithHttpInfo(path)
 
 Remove a file from the partner&#39;s folder (never a folder).
 
@@ -604,7 +604,7 @@ public class Example {
         LinkApi apiInstance = new LinkApi(defaultClient);
         String path = "path_example"; // String | Relative to the partner's folder — data/…, .claude/skills/…, .agents/skills/…, .claude/agents/<name>.md, CLAUDE.md or AGENTS.md. Slashes may be sent encoded (%2F).
         try {
-            ApiResponse<BrowserAnnounce200Response> response = apiInstance.linkDeleteFileWithHttpInfo(path);
+            ApiResponse<ContextsRemove200Response> response = apiInstance.linkDeleteFileWithHttpInfo(path);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -628,7 +628,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)>
+ApiResponse<[**ContextsRemove200Response**](ContextsRemove200Response.md)>
 
 
 ### Authorization
@@ -1127,7 +1127,7 @@ ApiResponse<[**File**](File.md)>
 
 ## linkRemoveDevice
 
-> BrowserAnnounce200Response linkRemoveDevice(deviceId)
+> ContextsRemove200Response linkRemoveDevice(deviceId)
 
 Remove a paired device now — its relay room, its key and its open connection.
 
@@ -1160,7 +1160,7 @@ public class Example {
         LinkApi apiInstance = new LinkApi(defaultClient);
         String deviceId = "deviceId_example"; // String | The device's `id` from `link.status`.
         try {
-            BrowserAnnounce200Response result = apiInstance.linkRemoveDevice(deviceId);
+            ContextsRemove200Response result = apiInstance.linkRemoveDevice(deviceId);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling LinkApi#linkRemoveDevice");
@@ -1182,7 +1182,7 @@ public class Example {
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 
 ### Authorization
@@ -1203,7 +1203,7 @@ public class Example {
 
 ## linkRemoveDeviceWithHttpInfo
 
-> ApiResponse<BrowserAnnounce200Response> linkRemoveDeviceWithHttpInfo(deviceId)
+> ApiResponse<ContextsRemove200Response> linkRemoveDeviceWithHttpInfo(deviceId)
 
 Remove a paired device now — its relay room, its key and its open connection.
 
@@ -1237,7 +1237,7 @@ public class Example {
         LinkApi apiInstance = new LinkApi(defaultClient);
         String deviceId = "deviceId_example"; // String | The device's `id` from `link.status`.
         try {
-            ApiResponse<BrowserAnnounce200Response> response = apiInstance.linkRemoveDeviceWithHttpInfo(deviceId);
+            ApiResponse<ContextsRemove200Response> response = apiInstance.linkRemoveDeviceWithHttpInfo(deviceId);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1261,7 +1261,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)>
+ApiResponse<[**ContextsRemove200Response**](ContextsRemove200Response.md)>
 
 
 ### Authorization

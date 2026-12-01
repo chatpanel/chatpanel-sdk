@@ -28,11 +28,11 @@ import okhttp3.Call
 import okhttp3.HttpUrl
 
 import net.chatpanel.sdk.models.BrowserAnnounce
-import net.chatpanel.sdk.models.BrowserAnnounce200Response
 import net.chatpanel.sdk.models.BrowserCall
 import net.chatpanel.sdk.models.BrowserCallResult
 import net.chatpanel.sdk.models.BrowserResult
 import net.chatpanel.sdk.models.BrowserStatus
+import net.chatpanel.sdk.models.ContextsRemove200Response
 import net.chatpanel.sdk.models.ErrorResponse
 
 import com.squareup.moshi.Json
@@ -64,7 +64,7 @@ open class BrowserApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * The browser says what it offers — its page tool spec and guidance.
      * 
      * @param browserAnnounce 
-     * @return BrowserAnnounce200Response
+     * @return ContextsRemove200Response
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -73,11 +73,11 @@ open class BrowserApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun browserAnnounce(browserAnnounce: BrowserAnnounce) : BrowserAnnounce200Response {
+    fun browserAnnounce(browserAnnounce: BrowserAnnounce) : ContextsRemove200Response {
         val localVarResponse = browserAnnounceWithHttpInfo(browserAnnounce = browserAnnounce)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as BrowserAnnounce200Response
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ContextsRemove200Response
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -96,16 +96,16 @@ open class BrowserApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * The browser says what it offers — its page tool spec and guidance.
      * 
      * @param browserAnnounce 
-     * @return ApiResponse<BrowserAnnounce200Response?>
+     * @return ApiResponse<ContextsRemove200Response?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun browserAnnounceWithHttpInfo(browserAnnounce: BrowserAnnounce) : ApiResponse<BrowserAnnounce200Response?> {
+    fun browserAnnounceWithHttpInfo(browserAnnounce: BrowserAnnounce) : ApiResponse<ContextsRemove200Response?> {
         val localVariableConfig = browserAnnounceRequestConfig(browserAnnounce = browserAnnounce)
 
-        return request<BrowserAnnounce, BrowserAnnounce200Response>(
+        return request<BrowserAnnounce, ContextsRemove200Response>(
             localVariableConfig
         )
     }
@@ -212,7 +212,7 @@ open class BrowserApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * The browser answers a call it ran. Only the session the call went to may answer it.
      * 
      * @param browserResult 
-     * @return BrowserAnnounce200Response
+     * @return ContextsRemove200Response
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -221,11 +221,11 @@ open class BrowserApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun browserResult(browserResult: BrowserResult) : BrowserAnnounce200Response {
+    fun browserResult(browserResult: BrowserResult) : ContextsRemove200Response {
         val localVarResponse = browserResultWithHttpInfo(browserResult = browserResult)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as BrowserAnnounce200Response
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ContextsRemove200Response
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -244,16 +244,16 @@ open class BrowserApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * The browser answers a call it ran. Only the session the call went to may answer it.
      * 
      * @param browserResult 
-     * @return ApiResponse<BrowserAnnounce200Response?>
+     * @return ApiResponse<ContextsRemove200Response?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun browserResultWithHttpInfo(browserResult: BrowserResult) : ApiResponse<BrowserAnnounce200Response?> {
+    fun browserResultWithHttpInfo(browserResult: BrowserResult) : ApiResponse<ContextsRemove200Response?> {
         val localVariableConfig = browserResultRequestConfig(browserResult = browserResult)
 
-        return request<BrowserResult, BrowserAnnounce200Response>(
+        return request<BrowserResult, ContextsRemove200Response>(
             localVariableConfig
         )
     }

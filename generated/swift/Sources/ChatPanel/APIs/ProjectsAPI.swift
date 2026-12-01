@@ -15,9 +15,9 @@ open class ProjectsAPI {
      - parameter projectId: (path)  
      - parameter teamsAppendRunEventsRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: InlineObject1
+     - returns: InlineObject2
      */
-    open class func projectsAppendEvents(projectId: String, teamsAppendRunEventsRequest: TeamsAppendRunEventsRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject1 {
+    open class func projectsAppendEvents(projectId: String, teamsAppendRunEventsRequest: TeamsAppendRunEventsRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject2 {
         return try await projectsAppendEventsWithRequestBuilder(projectId: projectId, teamsAppendRunEventsRequest: teamsAppendRunEventsRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -30,9 +30,9 @@ open class ProjectsAPI {
      - parameter projectId: (path)  
      - parameter teamsAppendRunEventsRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<InlineObject1> 
+     - returns: RequestBuilder<InlineObject2> 
      */
-    open class func projectsAppendEventsWithRequestBuilder(projectId: String, teamsAppendRunEventsRequest: TeamsAppendRunEventsRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject1> {
+    open class func projectsAppendEventsWithRequestBuilder(projectId: String, teamsAppendRunEventsRequest: TeamsAppendRunEventsRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject2> {
         var localVariablePath = "/v1/projects/{projectId}/events"
         let projectIdPreEscape = "\(APIHelper.mapValueToPathItem(projectId))"
         let projectIdPostEscape = projectIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -48,7 +48,7 @@ open class ProjectsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<InlineObject1>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<InlineObject2>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -113,9 +113,9 @@ open class ProjectsAPI {
      
      - parameter projectsCreateRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: InlineObject1
+     - returns: InlineObject2
      */
-    open class func projectsCreate(projectsCreateRequest: ProjectsCreateRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject1 {
+    open class func projectsCreate(projectsCreateRequest: ProjectsCreateRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject2 {
         return try await projectsCreateWithRequestBuilder(projectsCreateRequest: projectsCreateRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -127,9 +127,9 @@ open class ProjectsAPI {
        - name: gatewayToken
      - parameter projectsCreateRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<InlineObject1> 
+     - returns: RequestBuilder<InlineObject2> 
      */
-    open class func projectsCreateWithRequestBuilder(projectsCreateRequest: ProjectsCreateRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject1> {
+    open class func projectsCreateWithRequestBuilder(projectsCreateRequest: ProjectsCreateRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject2> {
         let localVariablePath = "/v1/projects"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: projectsCreateRequest, codableHelper: apiConfiguration.codableHelper)
@@ -142,7 +142,7 @@ open class ProjectsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<InlineObject1>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<InlineObject2>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -242,9 +242,9 @@ open class ProjectsAPI {
      - parameter projectId: (path)  
      - parameter events: (query)  (optional)
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: InlineObject1
+     - returns: InlineObject2
      */
-    open class func projectsGet(projectId: String, events: Bool? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject1 {
+    open class func projectsGet(projectId: String, events: Bool? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject2 {
         return try await projectsGetWithRequestBuilder(projectId: projectId, events: events, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -257,9 +257,9 @@ open class ProjectsAPI {
      - parameter projectId: (path)  
      - parameter events: (query)  (optional)
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<InlineObject1> 
+     - returns: RequestBuilder<InlineObject2> 
      */
-    open class func projectsGetWithRequestBuilder(projectId: String, events: Bool? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject1> {
+    open class func projectsGetWithRequestBuilder(projectId: String, events: Bool? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject2> {
         var localVariablePath = "/v1/projects/{projectId}"
         let projectIdPreEscape = "\(APIHelper.mapValueToPathItem(projectId))"
         let projectIdPostEscape = projectIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -278,7 +278,7 @@ open class ProjectsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<InlineObject1>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<InlineObject2>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -372,9 +372,9 @@ open class ProjectsAPI {
      - parameter jobId: (path)  
      - parameter projectsPatchJobRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: InlineObject1
+     - returns: InlineObject2
      */
-    open class func projectsPatchJob(projectId: String, jobId: String, projectsPatchJobRequest: ProjectsPatchJobRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject1 {
+    open class func projectsPatchJob(projectId: String, jobId: String, projectsPatchJobRequest: ProjectsPatchJobRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject2 {
         return try await projectsPatchJobWithRequestBuilder(projectId: projectId, jobId: jobId, projectsPatchJobRequest: projectsPatchJobRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -388,9 +388,9 @@ open class ProjectsAPI {
      - parameter jobId: (path)  
      - parameter projectsPatchJobRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<InlineObject1> 
+     - returns: RequestBuilder<InlineObject2> 
      */
-    open class func projectsPatchJobWithRequestBuilder(projectId: String, jobId: String, projectsPatchJobRequest: ProjectsPatchJobRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject1> {
+    open class func projectsPatchJobWithRequestBuilder(projectId: String, jobId: String, projectsPatchJobRequest: ProjectsPatchJobRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject2> {
         var localVariablePath = "/v1/projects/{projectId}/jobs/{jobId}"
         let projectIdPreEscape = "\(APIHelper.mapValueToPathItem(projectId))"
         let projectIdPostEscape = projectIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -409,7 +409,7 @@ open class ProjectsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<InlineObject1>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<InlineObject2>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -420,9 +420,9 @@ open class ProjectsAPI {
      - parameter projectId: (path)  
      - parameter projectsPostJobRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: InlineObject1
+     - returns: InlineObject2
      */
-    open class func projectsPostJob(projectId: String, projectsPostJobRequest: ProjectsPostJobRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject1 {
+    open class func projectsPostJob(projectId: String, projectsPostJobRequest: ProjectsPostJobRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject2 {
         return try await projectsPostJobWithRequestBuilder(projectId: projectId, projectsPostJobRequest: projectsPostJobRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -435,9 +435,9 @@ open class ProjectsAPI {
      - parameter projectId: (path)  
      - parameter projectsPostJobRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<InlineObject1> 
+     - returns: RequestBuilder<InlineObject2> 
      */
-    open class func projectsPostJobWithRequestBuilder(projectId: String, projectsPostJobRequest: ProjectsPostJobRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject1> {
+    open class func projectsPostJobWithRequestBuilder(projectId: String, projectsPostJobRequest: ProjectsPostJobRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject2> {
         var localVariablePath = "/v1/projects/{projectId}/jobs"
         let projectIdPreEscape = "\(APIHelper.mapValueToPathItem(projectId))"
         let projectIdPostEscape = projectIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -453,7 +453,7 @@ open class ProjectsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<InlineObject1>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<InlineObject2>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }

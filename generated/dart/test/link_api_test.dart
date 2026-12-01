@@ -11,7 +11,7 @@ void main() {
     //
     // No answer within the agent's own wait (10 minutes) is a no; revoking the partner denies what it waits on.
     //
-    //Future<BrowserAnnounce200Response> linkAnswerApproval(String approvalId, LinkAnswerApprovalRequest linkAnswerApprovalRequest) async
+    //Future<ContextsRemove200Response> linkAnswerApproval(String approvalId, LinkAnswerApprovalRequest linkAnswerApprovalRequest) async
     test('test linkAnswerApproval', () async {
       // TODO
     });
@@ -34,7 +34,7 @@ void main() {
 
     // Remove a file from the partner's folder (never a folder).
     //
-    //Future<BrowserAnnounce200Response> linkDeleteFile(String path) async
+    //Future<ContextsRemove200Response> linkDeleteFile(String path) async
     test('test linkDeleteFile', () async {
       // TODO
     });
@@ -68,7 +68,7 @@ void main() {
 
     // Remove a paired device now — its relay room, its key and its open connection.
     //
-    //Future<BrowserAnnounce200Response> linkRemoveDevice(String deviceId) async
+    //Future<ContextsRemove200Response> linkRemoveDevice(String deviceId) async
     test('test linkRemoveDevice', () async {
       // TODO
     });

@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 ## BrowserAnnounce
 
-> BrowserAnnounce200Response BrowserAnnounce(ctx).BrowserAnnounce(browserAnnounce).Execute()
+> ContextsRemove200Response BrowserAnnounce(ctx).BrowserAnnounce(browserAnnounce).Execute()
 
 The browser says what it offers — its page tool spec and guidance.
 
@@ -40,7 +40,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `BrowserAPI.BrowserAnnounce``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `BrowserAnnounce`: BrowserAnnounce200Response
+	// response from `BrowserAnnounce`: ContextsRemove200Response
 	fmt.Fprintf(os.Stdout, "Response from `BrowserAPI.BrowserAnnounce`: %v\n", resp)
 }
 ```
@@ -60,7 +60,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 
@@ -144,7 +144,7 @@ Name | Type | Description  | Notes
 
 ## BrowserResult
 
-> BrowserAnnounce200Response BrowserResult(ctx).BrowserResult(browserResult).Execute()
+> ContextsRemove200Response BrowserResult(ctx).BrowserResult(browserResult).Execute()
 
 The browser answers a call it ran. Only the session the call went to may answer it.
 
@@ -170,7 +170,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `BrowserAPI.BrowserResult``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `BrowserResult`: BrowserAnnounce200Response
+	// response from `BrowserResult`: ContextsRemove200Response
 	fmt.Fprintf(os.Stdout, "Response from `BrowserAPI.BrowserResult`: %v\n", resp)
 }
 ```
@@ -190,7 +190,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 

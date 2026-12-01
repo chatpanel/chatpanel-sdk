@@ -28,7 +28,7 @@ import okhttp3.Call
 import okhttp3.HttpUrl
 
 import net.chatpanel.sdk.models.ErrorResponse
-import net.chatpanel.sdk.models.InlineObject
+import net.chatpanel.sdk.models.InlineObject1
 import net.chatpanel.sdk.models.PrefsDelete200Response
 import net.chatpanel.sdk.models.TeamRunCreate
 import net.chatpanel.sdk.models.TeamsAnswerRequest
@@ -70,7 +70,7 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param runId 
      * @param teamsAnswerRequest 
-     * @return InlineObject
+     * @return InlineObject1
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -79,11 +79,11 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun teamsAnswer(runId: kotlin.String, teamsAnswerRequest: TeamsAnswerRequest) : InlineObject {
+    fun teamsAnswer(runId: kotlin.String, teamsAnswerRequest: TeamsAnswerRequest) : InlineObject1 {
         val localVarResponse = teamsAnswerWithHttpInfo(runId = runId, teamsAnswerRequest = teamsAnswerRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject1
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -103,16 +103,16 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param runId 
      * @param teamsAnswerRequest 
-     * @return ApiResponse<InlineObject?>
+     * @return ApiResponse<InlineObject1?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun teamsAnswerWithHttpInfo(runId: kotlin.String, teamsAnswerRequest: TeamsAnswerRequest) : ApiResponse<InlineObject?> {
+    fun teamsAnswerWithHttpInfo(runId: kotlin.String, teamsAnswerRequest: TeamsAnswerRequest) : ApiResponse<InlineObject1?> {
         val localVariableConfig = teamsAnswerRequestConfig(runId = runId, teamsAnswerRequest = teamsAnswerRequest)
 
-        return request<TeamsAnswerRequest, InlineObject>(
+        return request<TeamsAnswerRequest, InlineObject1>(
             localVariableConfig
         )
     }
@@ -147,7 +147,7 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param runId 
      * @param teamsAppendRunEventsRequest 
-     * @return InlineObject
+     * @return InlineObject1
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -156,11 +156,11 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun teamsAppendRunEvents(runId: kotlin.String, teamsAppendRunEventsRequest: TeamsAppendRunEventsRequest) : InlineObject {
+    fun teamsAppendRunEvents(runId: kotlin.String, teamsAppendRunEventsRequest: TeamsAppendRunEventsRequest) : InlineObject1 {
         val localVarResponse = teamsAppendRunEventsWithHttpInfo(runId = runId, teamsAppendRunEventsRequest = teamsAppendRunEventsRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject1
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -180,16 +180,16 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param runId 
      * @param teamsAppendRunEventsRequest 
-     * @return ApiResponse<InlineObject?>
+     * @return ApiResponse<InlineObject1?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun teamsAppendRunEventsWithHttpInfo(runId: kotlin.String, teamsAppendRunEventsRequest: TeamsAppendRunEventsRequest) : ApiResponse<InlineObject?> {
+    fun teamsAppendRunEventsWithHttpInfo(runId: kotlin.String, teamsAppendRunEventsRequest: TeamsAppendRunEventsRequest) : ApiResponse<InlineObject1?> {
         val localVariableConfig = teamsAppendRunEventsRequestConfig(runId = runId, teamsAppendRunEventsRequest = teamsAppendRunEventsRequest)
 
-        return request<TeamsAppendRunEventsRequest, InlineObject>(
+        return request<TeamsAppendRunEventsRequest, InlineObject1>(
             localVariableConfig
         )
     }
@@ -297,7 +297,7 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param runId 
      * @param teamsClaimRequest 
-     * @return InlineObject
+     * @return InlineObject1
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -306,11 +306,11 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun teamsClaim(runId: kotlin.String, teamsClaimRequest: TeamsClaimRequest) : InlineObject {
+    fun teamsClaim(runId: kotlin.String, teamsClaimRequest: TeamsClaimRequest) : InlineObject1 {
         val localVarResponse = teamsClaimWithHttpInfo(runId = runId, teamsClaimRequest = teamsClaimRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject1
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -330,16 +330,16 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param runId 
      * @param teamsClaimRequest 
-     * @return ApiResponse<InlineObject?>
+     * @return ApiResponse<InlineObject1?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun teamsClaimWithHttpInfo(runId: kotlin.String, teamsClaimRequest: TeamsClaimRequest) : ApiResponse<InlineObject?> {
+    fun teamsClaimWithHttpInfo(runId: kotlin.String, teamsClaimRequest: TeamsClaimRequest) : ApiResponse<InlineObject1?> {
         val localVariableConfig = teamsClaimRequestConfig(runId = runId, teamsClaimRequest = teamsClaimRequest)
 
-        return request<TeamsClaimRequest, InlineObject>(
+        return request<TeamsClaimRequest, InlineObject1>(
             localVariableConfig
         )
     }
@@ -373,7 +373,7 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * Open a run record.
      * 
      * @param teamRunCreate 
-     * @return InlineObject
+     * @return InlineObject1
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -382,11 +382,11 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun teamsCreateRun(teamRunCreate: TeamRunCreate) : InlineObject {
+    fun teamsCreateRun(teamRunCreate: TeamRunCreate) : InlineObject1 {
         val localVarResponse = teamsCreateRunWithHttpInfo(teamRunCreate = teamRunCreate)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject1
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -405,16 +405,16 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * Open a run record.
      * 
      * @param teamRunCreate 
-     * @return ApiResponse<InlineObject?>
+     * @return ApiResponse<InlineObject1?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun teamsCreateRunWithHttpInfo(teamRunCreate: TeamRunCreate) : ApiResponse<InlineObject?> {
+    fun teamsCreateRunWithHttpInfo(teamRunCreate: TeamRunCreate) : ApiResponse<InlineObject1?> {
         val localVariableConfig = teamsCreateRunRequestConfig(teamRunCreate = teamRunCreate)
 
-        return request<TeamRunCreate, InlineObject>(
+        return request<TeamRunCreate, InlineObject1>(
             localVariableConfig
         )
     }
@@ -448,7 +448,7 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param runId 
      * @param teamsDecideRequest 
-     * @return InlineObject
+     * @return InlineObject1
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -457,11 +457,11 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun teamsDecide(runId: kotlin.String, teamsDecideRequest: TeamsDecideRequest) : InlineObject {
+    fun teamsDecide(runId: kotlin.String, teamsDecideRequest: TeamsDecideRequest) : InlineObject1 {
         val localVarResponse = teamsDecideWithHttpInfo(runId = runId, teamsDecideRequest = teamsDecideRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject1
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -481,16 +481,16 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param runId 
      * @param teamsDecideRequest 
-     * @return ApiResponse<InlineObject?>
+     * @return ApiResponse<InlineObject1?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun teamsDecideWithHttpInfo(runId: kotlin.String, teamsDecideRequest: TeamsDecideRequest) : ApiResponse<InlineObject?> {
+    fun teamsDecideWithHttpInfo(runId: kotlin.String, teamsDecideRequest: TeamsDecideRequest) : ApiResponse<InlineObject1?> {
         val localVariableConfig = teamsDecideRequestConfig(runId = runId, teamsDecideRequest = teamsDecideRequest)
 
-        return request<TeamsDecideRequest, InlineObject>(
+        return request<TeamsDecideRequest, InlineObject1>(
             localVariableConfig
         )
     }
@@ -598,7 +598,7 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param runId 
      * @param events  (optional)
-     * @return InlineObject
+     * @return InlineObject1
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -607,11 +607,11 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun teamsGetRun(runId: kotlin.String, events: kotlin.Boolean? = null) : InlineObject {
+    fun teamsGetRun(runId: kotlin.String, events: kotlin.Boolean? = null) : InlineObject1 {
         val localVarResponse = teamsGetRunWithHttpInfo(runId = runId, events = events)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject1
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -631,16 +631,16 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param runId 
      * @param events  (optional)
-     * @return ApiResponse<InlineObject?>
+     * @return ApiResponse<InlineObject1?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun teamsGetRunWithHttpInfo(runId: kotlin.String, events: kotlin.Boolean?) : ApiResponse<InlineObject?> {
+    fun teamsGetRunWithHttpInfo(runId: kotlin.String, events: kotlin.Boolean?) : ApiResponse<InlineObject1?> {
         val localVariableConfig = teamsGetRunRequestConfig(runId = runId, events = events)
 
-        return request<Unit, InlineObject>(
+        return request<Unit, InlineObject1>(
             localVariableConfig
         )
     }
@@ -679,7 +679,7 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param runId 
      * @param teamsHandoffRequest 
-     * @return InlineObject
+     * @return InlineObject1
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -688,11 +688,11 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun teamsHandoff(runId: kotlin.String, teamsHandoffRequest: TeamsHandoffRequest) : InlineObject {
+    fun teamsHandoff(runId: kotlin.String, teamsHandoffRequest: TeamsHandoffRequest) : InlineObject1 {
         val localVarResponse = teamsHandoffWithHttpInfo(runId = runId, teamsHandoffRequest = teamsHandoffRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject1
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -712,16 +712,16 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param runId 
      * @param teamsHandoffRequest 
-     * @return ApiResponse<InlineObject?>
+     * @return ApiResponse<InlineObject1?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun teamsHandoffWithHttpInfo(runId: kotlin.String, teamsHandoffRequest: TeamsHandoffRequest) : ApiResponse<InlineObject?> {
+    fun teamsHandoffWithHttpInfo(runId: kotlin.String, teamsHandoffRequest: TeamsHandoffRequest) : ApiResponse<InlineObject1?> {
         val localVariableConfig = teamsHandoffRequestConfig(runId = runId, teamsHandoffRequest = teamsHandoffRequest)
 
-        return request<TeamsHandoffRequest, InlineObject>(
+        return request<TeamsHandoffRequest, InlineObject1>(
             localVariableConfig
         )
     }
@@ -840,7 +840,7 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param runId 
      * @param teamsPostRequest 
-     * @return InlineObject
+     * @return InlineObject1
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -849,11 +849,11 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun teamsPost(runId: kotlin.String, teamsPostRequest: TeamsPostRequest) : InlineObject {
+    fun teamsPost(runId: kotlin.String, teamsPostRequest: TeamsPostRequest) : InlineObject1 {
         val localVarResponse = teamsPostWithHttpInfo(runId = runId, teamsPostRequest = teamsPostRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject1
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -873,16 +873,16 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param runId 
      * @param teamsPostRequest 
-     * @return ApiResponse<InlineObject?>
+     * @return ApiResponse<InlineObject1?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun teamsPostWithHttpInfo(runId: kotlin.String, teamsPostRequest: TeamsPostRequest) : ApiResponse<InlineObject?> {
+    fun teamsPostWithHttpInfo(runId: kotlin.String, teamsPostRequest: TeamsPostRequest) : ApiResponse<InlineObject1?> {
         val localVariableConfig = teamsPostRequestConfig(runId = runId, teamsPostRequest = teamsPostRequest)
 
-        return request<TeamsPostRequest, InlineObject>(
+        return request<TeamsPostRequest, InlineObject1>(
             localVariableConfig
         )
     }
@@ -917,7 +917,7 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param runId 
      * @param threadId 
-     * @return InlineObject
+     * @return InlineObject1
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -926,11 +926,11 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun teamsRemoveThread(runId: kotlin.String, threadId: kotlin.String) : InlineObject {
+    fun teamsRemoveThread(runId: kotlin.String, threadId: kotlin.String) : InlineObject1 {
         val localVarResponse = teamsRemoveThreadWithHttpInfo(runId = runId, threadId = threadId)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject1
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -950,16 +950,16 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param runId 
      * @param threadId 
-     * @return ApiResponse<InlineObject?>
+     * @return ApiResponse<InlineObject1?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun teamsRemoveThreadWithHttpInfo(runId: kotlin.String, threadId: kotlin.String) : ApiResponse<InlineObject?> {
+    fun teamsRemoveThreadWithHttpInfo(runId: kotlin.String, threadId: kotlin.String) : ApiResponse<InlineObject1?> {
         val localVariableConfig = teamsRemoveThreadRequestConfig(runId = runId, threadId = threadId)
 
-        return request<Unit, InlineObject>(
+        return request<Unit, InlineObject1>(
             localVariableConfig
         )
     }
@@ -1073,7 +1073,7 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * Ask the running client to stop.
      * 
      * @param runId 
-     * @return InlineObject
+     * @return InlineObject1
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -1082,11 +1082,11 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun teamsStopRun(runId: kotlin.String) : InlineObject {
+    fun teamsStopRun(runId: kotlin.String) : InlineObject1 {
         val localVarResponse = teamsStopRunWithHttpInfo(runId = runId)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject1
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -1105,16 +1105,16 @@ open class TeamsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * Ask the running client to stop.
      * 
      * @param runId 
-     * @return ApiResponse<InlineObject?>
+     * @return ApiResponse<InlineObject1?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun teamsStopRunWithHttpInfo(runId: kotlin.String) : ApiResponse<InlineObject?> {
+    fun teamsStopRunWithHttpInfo(runId: kotlin.String) : ApiResponse<InlineObject1?> {
         val localVariableConfig = teamsStopRunRequestConfig(runId = runId)
 
-        return request<Unit, InlineObject>(
+        return request<Unit, InlineObject1>(
             localVariableConfig
         )
     }

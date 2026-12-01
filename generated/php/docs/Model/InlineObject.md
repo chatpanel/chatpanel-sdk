@@ -5,6 +5,6 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ok** | **bool** |  |
-**run** | [**\ChatPanelSdk\Model\TeamRun**](TeamRun.md) |  |
+**context** | [**\ChatPanelSdk\Model\Context**](Context.md) |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

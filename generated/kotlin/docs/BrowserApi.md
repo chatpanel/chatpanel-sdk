@@ -13,7 +13,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 <a id="browserAnnounce"></a>
 # **browserAnnounce**
-> BrowserAnnounce200Response browserAnnounce(browserAnnounce)
+> ContextsRemove200Response browserAnnounce(browserAnnounce)
 
 The browser says what it offers — its page tool spec and guidance.
 
@@ -26,7 +26,7 @@ The browser says what it offers — its page tool spec and guidance.
 val apiInstance = BrowserApi()
 val browserAnnounce : BrowserAnnounce =  // BrowserAnnounce | 
 try {
-    val result : BrowserAnnounce200Response = apiInstance.browserAnnounce(browserAnnounce)
+    val result : ContextsRemove200Response = apiInstance.browserAnnounce(browserAnnounce)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BrowserApi#browserAnnounce")
@@ -44,7 +44,7 @@ try {
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 
@@ -125,7 +125,7 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="browserResult"></a>
 # **browserResult**
-> BrowserAnnounce200Response browserResult(browserResult)
+> ContextsRemove200Response browserResult(browserResult)
 
 The browser answers a call it ran. Only the session the call went to may answer it.
 
@@ -138,7 +138,7 @@ The browser answers a call it ran. Only the session the call went to may answer 
 val apiInstance = BrowserApi()
 val browserResult : BrowserResult =  // BrowserResult | 
 try {
-    val result : BrowserAnnounce200Response = apiInstance.browserResult(browserResult)
+    val result : ContextsRemove200Response = apiInstance.browserResult(browserResult)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling BrowserApi#browserResult")
@@ -156,7 +156,7 @@ try {
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 

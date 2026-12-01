@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 ## browser_announce
 
-> models::BrowserAnnounce200Response browser_announce(browser_announce)
+> models::ContextsRemove200Response browser_announce(browser_announce)
 The browser says what it offers — its page tool spec and guidance.
 
 ### Parameters
@@ -26,7 +26,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::BrowserAnnounce200Response**](browser_announce_200_response.md)
+[**models::ContextsRemove200Response**](contexts_remove_200_response.md)
 
 ### Authorization
 
@@ -72,7 +72,7 @@ Name | Type | Description  | Required | Notes
 
 ## browser_result
 
-> models::BrowserAnnounce200Response browser_result(browser_result)
+> models::ContextsRemove200Response browser_result(browser_result)
 The browser answers a call it ran. Only the session the call went to may answer it.
 
 ### Parameters
@@ -84,7 +84,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::BrowserAnnounce200Response**](browser_announce_200_response.md)
+[**models::ContextsRemove200Response**](contexts_remove_200_response.md)
 
 ### Authorization
 

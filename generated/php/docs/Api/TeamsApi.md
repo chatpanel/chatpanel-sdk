@@ -26,7 +26,7 @@ All URIs are relative to http://127.0.0.1:4320, except if the operation defines 
 ## `teamsAnswer()`
 
 ```php
-teamsAnswer($run_id, $teams_answer_request): \ChatPanelSdk\Model\InlineObject
+teamsAnswer($run_id, $teams_answer_request): \ChatPanelSdk\Model\InlineObject1
 ```
 
 A person answers an ask on the board.
@@ -68,7 +68,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\InlineObject**](../Model/InlineObject.md)
+[**\ChatPanelSdk\Model\InlineObject1**](../Model/InlineObject1.md)
 
 ### Authorization
 
@@ -86,7 +86,7 @@ try {
 ## `teamsAppendRunEvents()`
 
 ```php
-teamsAppendRunEvents($run_id, $teams_append_run_events_request): \ChatPanelSdk\Model\InlineObject
+teamsAppendRunEvents($run_id, $teams_append_run_events_request): \ChatPanelSdk\Model\InlineObject1
 ```
 
 The running client appends events.
@@ -128,7 +128,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\InlineObject**](../Model/InlineObject.md)
+[**\ChatPanelSdk\Model\InlineObject1**](../Model/InlineObject1.md)
 
 ### Authorization
 
@@ -204,7 +204,7 @@ try {
 ## `teamsClaim()`
 
 ```php
-teamsClaim($run_id, $teams_claim_request): \ChatPanelSdk\Model\InlineObject
+teamsClaim($run_id, $teams_claim_request): \ChatPanelSdk\Model\InlineObject1
 ```
 
 A client takes a stopped or stale run over.
@@ -246,7 +246,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\InlineObject**](../Model/InlineObject.md)
+[**\ChatPanelSdk\Model\InlineObject1**](../Model/InlineObject1.md)
 
 ### Authorization
 
@@ -264,7 +264,7 @@ try {
 ## `teamsCreateRun()`
 
 ```php
-teamsCreateRun($team_run_create): \ChatPanelSdk\Model\InlineObject
+teamsCreateRun($team_run_create): \ChatPanelSdk\Model\InlineObject1
 ```
 
 Open a run record.
@@ -304,7 +304,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\InlineObject**](../Model/InlineObject.md)
+[**\ChatPanelSdk\Model\InlineObject1**](../Model/InlineObject1.md)
 
 ### Authorization
 
@@ -322,7 +322,7 @@ try {
 ## `teamsDecide()`
 
 ```php
-teamsDecide($run_id, $teams_decide_request): \ChatPanelSdk\Model\InlineObject
+teamsDecide($run_id, $teams_decide_request): \ChatPanelSdk\Model\InlineObject1
 ```
 
 Approve or reject a post.
@@ -364,7 +364,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\InlineObject**](../Model/InlineObject.md)
+[**\ChatPanelSdk\Model\InlineObject1**](../Model/InlineObject1.md)
 
 ### Authorization
 
@@ -440,7 +440,7 @@ try {
 ## `teamsGetRun()`
 
 ```php
-teamsGetRun($run_id, $events): \ChatPanelSdk\Model\InlineObject
+teamsGetRun($run_id, $events): \ChatPanelSdk\Model\InlineObject1
 ```
 
 One run, optionally with its events.
@@ -482,7 +482,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\InlineObject**](../Model/InlineObject.md)
+[**\ChatPanelSdk\Model\InlineObject1**](../Model/InlineObject1.md)
 
 ### Authorization
 
@@ -500,7 +500,7 @@ try {
 ## `teamsHandoff()`
 
 ```php
-teamsHandoff($run_id, $teams_handoff_request): \ChatPanelSdk\Model\InlineObject
+teamsHandoff($run_id, $teams_handoff_request): \ChatPanelSdk\Model\InlineObject1
 ```
 
 Continue a task on another model.
@@ -542,7 +542,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\InlineObject**](../Model/InlineObject.md)
+[**\ChatPanelSdk\Model\InlineObject1**](../Model/InlineObject1.md)
 
 ### Authorization
 
@@ -620,7 +620,7 @@ try {
 ## `teamsPost()`
 
 ```php
-teamsPost($run_id, $teams_post_request): \ChatPanelSdk\Model\InlineObject
+teamsPost($run_id, $teams_post_request): \ChatPanelSdk\Model\InlineObject1
 ```
 
 Post a note to a thread.
@@ -662,7 +662,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\InlineObject**](../Model/InlineObject.md)
+[**\ChatPanelSdk\Model\InlineObject1**](../Model/InlineObject1.md)
 
 ### Authorization
 
@@ -680,7 +680,7 @@ try {
 ## `teamsRemoveThread()`
 
 ```php
-teamsRemoveThread($run_id, $thread_id): \ChatPanelSdk\Model\InlineObject
+teamsRemoveThread($run_id, $thread_id): \ChatPanelSdk\Model\InlineObject1
 ```
 
 A person removes a thread from the board.
@@ -722,7 +722,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\InlineObject**](../Model/InlineObject.md)
+[**\ChatPanelSdk\Model\InlineObject1**](../Model/InlineObject1.md)
 
 ### Authorization
 
@@ -800,7 +800,7 @@ try {
 ## `teamsStopRun()`
 
 ```php
-teamsStopRun($run_id): \ChatPanelSdk\Model\InlineObject
+teamsStopRun($run_id): \ChatPanelSdk\Model\InlineObject1
 ```
 
 Ask the running client to stop.
@@ -840,7 +840,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\InlineObject**](../Model/InlineObject.md)
+[**\ChatPanelSdk\Model\InlineObject1**](../Model/InlineObject1.md)
 
 ### Authorization
 

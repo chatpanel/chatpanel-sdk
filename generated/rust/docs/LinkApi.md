@@ -20,7 +20,7 @@ Method | HTTP request | Description
 
 ## link_answer_approval
 
-> models::BrowserAnnounce200Response link_answer_approval(approval_id, link_answer_approval_request)
+> models::ContextsRemove200Response link_answer_approval(approval_id, link_answer_approval_request)
 The owner's answer — once, this action for the rest of the conversation, everything in it, or no.
 
 No answer within the agent's own wait (10 minutes) is a no; revoking the partner denies what it waits on.
@@ -35,7 +35,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::BrowserAnnounce200Response**](browser_announce_200_response.md)
+[**models::ContextsRemove200Response**](contexts_remove_200_response.md)
 
 ### Authorization
 
@@ -103,7 +103,7 @@ This endpoint does not need any parameter.
 
 ## link_delete_file
 
-> models::BrowserAnnounce200Response link_delete_file(path)
+> models::ContextsRemove200Response link_delete_file(path)
 Remove a file from the partner's folder (never a folder).
 
 ### Parameters
@@ -115,7 +115,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::BrowserAnnounce200Response**](browser_announce_200_response.md)
+[**models::ContextsRemove200Response**](contexts_remove_200_response.md)
 
 ### Authorization
 
@@ -218,7 +218,7 @@ Name | Type | Description  | Required | Notes
 
 ## link_remove_device
 
-> models::BrowserAnnounce200Response link_remove_device(device_id)
+> models::ContextsRemove200Response link_remove_device(device_id)
 Remove a paired device now — its relay room, its key and its open connection.
 
 ### Parameters
@@ -230,7 +230,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::BrowserAnnounce200Response**](browser_announce_200_response.md)
+[**models::ContextsRemove200Response**](contexts_remove_200_response.md)
 
 ### Authorization
 

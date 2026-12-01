@@ -23,7 +23,7 @@ Method | HTTP request | Description
 
 
 # **linkAnswerApproval**
-> BrowserAnnounce200Response linkAnswerApproval(approvalId, linkAnswerApprovalRequest)
+> ContextsRemove200Response linkAnswerApproval(approvalId, linkAnswerApprovalRequest)
 
 The owner's answer — once, this action for the rest of the conversation, everything in it, or no.
 
@@ -58,7 +58,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 
@@ -156,7 +156,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **linkDeleteFile**
-> BrowserAnnounce200Response linkDeleteFile(path)
+> ContextsRemove200Response linkDeleteFile(path)
 
 Remove a file from the partner's folder (never a folder).
 
@@ -187,7 +187,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 
@@ -338,7 +338,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **linkRemoveDevice**
-> BrowserAnnounce200Response linkRemoveDevice(deviceId)
+> ContextsRemove200Response linkRemoveDevice(deviceId)
 
 Remove a paired device now — its relay room, its key and its open connection.
 
@@ -369,7 +369,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 

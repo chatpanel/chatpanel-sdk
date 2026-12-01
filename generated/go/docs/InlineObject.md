@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Ok** | **bool** |  | 
-**Run** | [**TeamRun**](TeamRun.md) |  | 
+**Context** | [**Context**](Context.md) |  | 
 
 ## Methods
 
 ### NewInlineObject
 
-`func NewInlineObject(ok bool, run TeamRun, ) *InlineObject`
+`func NewInlineObject(ok bool, context Context, ) *InlineObject`
 
 NewInlineObject instantiates a new InlineObject object
 This constructor will assign default values to properties that have it defined,
@@ -46,24 +46,24 @@ and a boolean to check if the value has been set.
 SetOk sets Ok field to given value.
 
 
-### GetRun
+### GetContext
 
-`func (o *InlineObject) GetRun() TeamRun`
+`func (o *InlineObject) GetContext() Context`
 
-GetRun returns the Run field if non-nil, zero value otherwise.
+GetContext returns the Context field if non-nil, zero value otherwise.
 
-### GetRunOk
+### GetContextOk
 
-`func (o *InlineObject) GetRunOk() (*TeamRun, bool)`
+`func (o *InlineObject) GetContextOk() (*Context, bool)`
 
-GetRunOk returns a tuple with the Run field if it's non-nil, zero value otherwise
+GetContextOk returns a tuple with the Context field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetRun
+### SetContext
 
-`func (o *InlineObject) SetRun(v TeamRun)`
+`func (o *InlineObject) SetContext(v Context)`
 
-SetRun sets Run field to given value.
+SetContext sets Context field to given value.
 
 
 

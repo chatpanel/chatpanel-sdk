@@ -9,7 +9,7 @@ void main() {
   group(BrowserApi, () {
     // The browser says what it offers — its page tool spec and guidance.
     //
-    //Future<BrowserAnnounce200Response> browserAnnounce(BrowserAnnounce browserAnnounce) async
+    //Future<ContextsRemove200Response> browserAnnounce(BrowserAnnounce browserAnnounce) async
     test('test browserAnnounce', () async {
       // TODO
     });
@@ -25,7 +25,7 @@ void main() {
 
     // The browser answers a call it ran. Only the session the call went to may answer it.
     //
-    //Future<BrowserAnnounce200Response> browserResult(BrowserResult browserResult) async
+    //Future<ContextsRemove200Response> browserResult(BrowserResult browserResult) async
     test('test browserResult', () async {
       // TODO
     });

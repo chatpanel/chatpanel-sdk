@@ -19,7 +19,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 <a id="linkAnswerApproval"></a>
 # **linkAnswerApproval**
-> BrowserAnnounce200Response linkAnswerApproval(approvalId, linkAnswerApprovalRequest)
+> ContextsRemove200Response linkAnswerApproval(approvalId, linkAnswerApprovalRequest)
 
 The owner&#39;s answer — once, this action for the rest of the conversation, everything in it, or no.
 
@@ -35,7 +35,7 @@ val apiInstance = LinkApi()
 val approvalId : kotlin.String = approvalId_example // kotlin.String | 
 val linkAnswerApprovalRequest : LinkAnswerApprovalRequest =  // LinkAnswerApprovalRequest | 
 try {
-    val result : BrowserAnnounce200Response = apiInstance.linkAnswerApproval(approvalId, linkAnswerApprovalRequest)
+    val result : ContextsRemove200Response = apiInstance.linkAnswerApproval(approvalId, linkAnswerApprovalRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling LinkApi#linkAnswerApproval")
@@ -54,7 +54,7 @@ try {
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 
@@ -184,7 +184,7 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="linkDeleteFile"></a>
 # **linkDeleteFile**
-> BrowserAnnounce200Response linkDeleteFile(path)
+> ContextsRemove200Response linkDeleteFile(path)
 
 Remove a file from the partner&#39;s folder (never a folder).
 
@@ -197,7 +197,7 @@ Remove a file from the partner&#39;s folder (never a folder).
 val apiInstance = LinkApi()
 val path : kotlin.String = path_example // kotlin.String | Relative to the partner's folder — data/…, .claude/skills/…, .agents/skills/…, .claude/agents/<name>.md, CLAUDE.md or AGENTS.md. Slashes may be sent encoded (%2F).
 try {
-    val result : BrowserAnnounce200Response = apiInstance.linkDeleteFile(path)
+    val result : ContextsRemove200Response = apiInstance.linkDeleteFile(path)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling LinkApi#linkDeleteFile")
@@ -215,7 +215,7 @@ try {
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 
@@ -407,7 +407,7 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="linkRemoveDevice"></a>
 # **linkRemoveDevice**
-> BrowserAnnounce200Response linkRemoveDevice(deviceId)
+> ContextsRemove200Response linkRemoveDevice(deviceId)
 
 Remove a paired device now — its relay room, its key and its open connection.
 
@@ -420,7 +420,7 @@ Remove a paired device now — its relay room, its key and its open connection.
 val apiInstance = LinkApi()
 val deviceId : kotlin.String = deviceId_example // kotlin.String | The device's `id` from `link.status`.
 try {
-    val result : BrowserAnnounce200Response = apiInstance.linkRemoveDevice(deviceId)
+    val result : ContextsRemove200Response = apiInstance.linkRemoveDevice(deviceId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling LinkApi#linkRemoveDevice")
@@ -438,7 +438,7 @@ try {
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 

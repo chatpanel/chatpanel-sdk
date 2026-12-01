@@ -9,14 +9,14 @@ void main() {
   group(TeamsApi, () {
     // A person answers an ask on the board.
     //
-    //Future<InlineObject> teamsAnswer(String runId, TeamsAnswerRequest teamsAnswerRequest) async
+    //Future<InlineObject1> teamsAnswer(String runId, TeamsAnswerRequest teamsAnswerRequest) async
     test('test teamsAnswer', () async {
       // TODO
     });
 
     // The running client appends events.
     //
-    //Future<InlineObject> teamsAppendRunEvents(String runId, TeamsAppendRunEventsRequest teamsAppendRunEventsRequest) async
+    //Future<InlineObject1> teamsAppendRunEvents(String runId, TeamsAppendRunEventsRequest teamsAppendRunEventsRequest) async
     test('test teamsAppendRunEvents', () async {
       // TODO
     });
@@ -30,21 +30,21 @@ void main() {
 
     // A client takes a stopped or stale run over.
     //
-    //Future<InlineObject> teamsClaim(String runId, TeamsClaimRequest teamsClaimRequest) async
+    //Future<InlineObject1> teamsClaim(String runId, TeamsClaimRequest teamsClaimRequest) async
     test('test teamsClaim', () async {
       // TODO
     });
 
     // Open a run record.
     //
-    //Future<InlineObject> teamsCreateRun(TeamRunCreate teamRunCreate) async
+    //Future<InlineObject1> teamsCreateRun(TeamRunCreate teamRunCreate) async
     test('test teamsCreateRun', () async {
       // TODO
     });
 
     // Approve or reject a post.
     //
-    //Future<InlineObject> teamsDecide(String runId, TeamsDecideRequest teamsDecideRequest) async
+    //Future<InlineObject1> teamsDecide(String runId, TeamsDecideRequest teamsDecideRequest) async
     test('test teamsDecide', () async {
       // TODO
     });
@@ -58,14 +58,14 @@ void main() {
 
     // One run, optionally with its events.
     //
-    //Future<InlineObject> teamsGetRun(String runId, { bool events }) async
+    //Future<InlineObject1> teamsGetRun(String runId, { bool events }) async
     test('test teamsGetRun', () async {
       // TODO
     });
 
     // Continue a task on another model.
     //
-    //Future<InlineObject> teamsHandoff(String runId, TeamsHandoffRequest teamsHandoffRequest) async
+    //Future<InlineObject1> teamsHandoff(String runId, TeamsHandoffRequest teamsHandoffRequest) async
     test('test teamsHandoff', () async {
       // TODO
     });
@@ -79,14 +79,14 @@ void main() {
 
     // Post a note to a thread.
     //
-    //Future<InlineObject> teamsPost(String runId, TeamsPostRequest teamsPostRequest) async
+    //Future<InlineObject1> teamsPost(String runId, TeamsPostRequest teamsPostRequest) async
     test('test teamsPost', () async {
       // TODO
     });
 
     // A person removes a thread from the board.
     //
-    //Future<InlineObject> teamsRemoveThread(String runId, String threadId) async
+    //Future<InlineObject1> teamsRemoveThread(String runId, String threadId) async
     test('test teamsRemoveThread', () async {
       // TODO
     });
@@ -100,7 +100,7 @@ void main() {
 
     // Ask the running client to stop.
     //
-    //Future<InlineObject> teamsStopRun(String runId) async
+    //Future<InlineObject1> teamsStopRun(String runId) async
     test('test teamsStopRun', () async {
       // TODO
     });

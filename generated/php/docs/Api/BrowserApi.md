@@ -16,7 +16,7 @@ All URIs are relative to http://127.0.0.1:4320, except if the operation defines 
 ## `browserAnnounce()`
 
 ```php
-browserAnnounce($browser_announce): \ChatPanelSdk\Model\BrowserAnnounce200Response
+browserAnnounce($browser_announce): \ChatPanelSdk\Model\ContextsRemove200Response
 ```
 
 The browser says what it offers — its page tool spec and guidance.
@@ -61,7 +61,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\BrowserAnnounce200Response**](../Model/BrowserAnnounce200Response.md)
+[**\ChatPanelSdk\Model\ContextsRemove200Response**](../Model/ContextsRemove200Response.md)
 
 ### Authorization
 
@@ -144,7 +144,7 @@ try {
 ## `browserResult()`
 
 ```php
-browserResult($browser_result): \ChatPanelSdk\Model\BrowserAnnounce200Response
+browserResult($browser_result): \ChatPanelSdk\Model\ContextsRemove200Response
 ```
 
 The browser answers a call it ran. Only the session the call went to may answer it.
@@ -189,7 +189,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\BrowserAnnounce200Response**](../Model/BrowserAnnounce200Response.md)
+[**\ChatPanelSdk\Model\ContextsRemove200Response**](../Model/ContextsRemove200Response.md)
 
 ### Authorization
 

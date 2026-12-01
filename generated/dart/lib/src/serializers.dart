@@ -37,7 +37,6 @@ import 'package:chatpanel/src/model/agents_scorecards200_response.dart';
 import 'package:chatpanel/src/model/audio_speech_request.dart';
 import 'package:chatpanel/src/model/audit.dart';
 import 'package:chatpanel/src/model/browser_announce.dart';
-import 'package:chatpanel/src/model/browser_announce200_response.dart';
 import 'package:chatpanel/src/model/browser_call.dart';
 import 'package:chatpanel/src/model/browser_call_result.dart';
 import 'package:chatpanel/src/model/browser_call_result_result.dart';
@@ -61,6 +60,18 @@ import 'package:chatpanel/src/model/chat_content_part.dart';
 import 'package:chatpanel/src/model/chat_message.dart';
 import 'package:chatpanel/src/model/chat_message_content.dart';
 import 'package:chatpanel/src/model/cloud_event.dart';
+import 'package:chatpanel/src/model/context.dart';
+import 'package:chatpanel/src/model/context_counts.dart';
+import 'package:chatpanel/src/model/context_edit.dart';
+import 'package:chatpanel/src/model/contexts_get200_response.dart';
+import 'package:chatpanel/src/model/contexts_get200_response_items_inner.dart';
+import 'package:chatpanel/src/model/contexts_items_request.dart';
+import 'package:chatpanel/src/model/contexts_list200_response.dart';
+import 'package:chatpanel/src/model/contexts_remove200_response.dart';
+import 'package:chatpanel/src/model/contexts_scope200_response.dart';
+import 'package:chatpanel/src/model/contexts_suggest200_response.dart';
+import 'package:chatpanel/src/model/contexts_suggest200_response_suggestions_inner.dart';
+import 'package:chatpanel/src/model/contexts_suggest_request.dart';
 import 'package:chatpanel/src/model/decide_answer.dart';
 import 'package:chatpanel/src/model/decide_answer_option.dart';
 import 'package:chatpanel/src/model/decide_option.dart';
@@ -118,6 +129,7 @@ import 'package:chatpanel/src/model/ingest_request.dart';
 import 'package:chatpanel/src/model/ingest_request_upserts_inner.dart';
 import 'package:chatpanel/src/model/inline_object.dart';
 import 'package:chatpanel/src/model/inline_object1.dart';
+import 'package:chatpanel/src/model/inline_object2.dart';
 import 'package:chatpanel/src/model/kb_access.dart';
 import 'package:chatpanel/src/model/kb_access_agents.dart';
 import 'package:chatpanel/src/model/kb_access_request.dart';
@@ -306,7 +318,6 @@ part 'serializers.g.dart';
   AudioSpeechRequest,
   Audit,
   BrowserAnnounce,
-  BrowserAnnounce200Response,
   BrowserCall,
   BrowserCallResult,
   BrowserCallResultResult,
@@ -330,6 +341,18 @@ part 'serializers.g.dart';
   ChatMessage,
   ChatMessageContent,
   CloudEvent,
+  Context,
+  ContextCounts,
+  ContextEdit,
+  ContextsGet200Response,
+  ContextsGet200ResponseItemsInner,
+  ContextsItemsRequest,
+  ContextsList200Response,
+  ContextsRemove200Response,
+  ContextsScope200Response,
+  ContextsSuggest200Response,
+  ContextsSuggest200ResponseSuggestionsInner,
+  ContextsSuggestRequest,
   DecideAnswer,
   DecideAnswerOption,
   DecideOption,
@@ -387,6 +410,7 @@ part 'serializers.g.dart';
   IngestRequestUpsertsInner,
   InlineObject,
   InlineObject1,
+  InlineObject2,
   KbAccess,
   KbAccessAgents,
   KbAccessRequest,
@@ -687,6 +711,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<SearchHit>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ContextsGet200ResponseItemsInner)]),
+        () => ListBuilder<ContextsGet200ResponseItemsInner>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbResearchResponseHitsInner)]),
         () => ListBuilder<KbResearchResponseHitsInner>(),
       )
@@ -709,6 +737,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbAddResponseSkippedInner)]),
         () => ListBuilder<KbAddResponseSkippedInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(Context)]),
+        () => ListBuilder<Context>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(Capability)]),
@@ -765,6 +797,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType(DecideQuestion)]),
         () => MapBuilder<String, DecideQuestion>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ContextsSuggest200ResponseSuggestionsInner)]),
+        () => ListBuilder<ContextsSuggest200ResponseSuggestionsInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbOutlineOutlineInner)]),

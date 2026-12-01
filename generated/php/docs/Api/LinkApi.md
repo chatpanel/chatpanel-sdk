@@ -22,7 +22,7 @@ All URIs are relative to http://127.0.0.1:4320, except if the operation defines 
 ## `linkAnswerApproval()`
 
 ```php
-linkAnswerApproval($approval_id, $link_answer_approval_request): \ChatPanelSdk\Model\BrowserAnnounce200Response
+linkAnswerApproval($approval_id, $link_answer_approval_request): \ChatPanelSdk\Model\ContextsRemove200Response
 ```
 
 The owner's answer — once, this action for the rest of the conversation, everything in it, or no.
@@ -71,7 +71,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\BrowserAnnounce200Response**](../Model/BrowserAnnounce200Response.md)
+[**\ChatPanelSdk\Model\ContextsRemove200Response**](../Model/ContextsRemove200Response.md)
 
 ### Authorization
 
@@ -211,7 +211,7 @@ This endpoint does not need any parameter.
 ## `linkDeleteFile()`
 
 ```php
-linkDeleteFile($path): \ChatPanelSdk\Model\BrowserAnnounce200Response
+linkDeleteFile($path): \ChatPanelSdk\Model\ContextsRemove200Response
 ```
 
 Remove a file from the partner's folder (never a folder).
@@ -256,7 +256,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\BrowserAnnounce200Response**](../Model/BrowserAnnounce200Response.md)
+[**\ChatPanelSdk\Model\ContextsRemove200Response**](../Model/ContextsRemove200Response.md)
 
 ### Authorization
 
@@ -466,7 +466,7 @@ try {
 ## `linkRemoveDevice()`
 
 ```php
-linkRemoveDevice($device_id): \ChatPanelSdk\Model\BrowserAnnounce200Response
+linkRemoveDevice($device_id): \ChatPanelSdk\Model\ContextsRemove200Response
 ```
 
 Remove a paired device now — its relay room, its key and its open connection.
@@ -511,7 +511,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\BrowserAnnounce200Response**](../Model/BrowserAnnounce200Response.md)
+[**\ChatPanelSdk\Model\ContextsRemove200Response**](../Model/ContextsRemove200Response.md)
 
 ### Authorization
 

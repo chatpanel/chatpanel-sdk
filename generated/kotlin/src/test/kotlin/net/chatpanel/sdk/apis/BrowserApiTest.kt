@@ -28,11 +28,11 @@ import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.apis.BrowserApi
 import net.chatpanel.sdk.models.BrowserAnnounce
-import net.chatpanel.sdk.models.BrowserAnnounce200Response
 import net.chatpanel.sdk.models.BrowserCall
 import net.chatpanel.sdk.models.BrowserCallResult
 import net.chatpanel.sdk.models.BrowserResult
 import net.chatpanel.sdk.models.BrowserStatus
+import net.chatpanel.sdk.models.ContextsRemove200Response
 import net.chatpanel.sdk.models.ErrorResponse
 
 class BrowserApiTest : ShouldSpec() {
@@ -44,7 +44,7 @@ class BrowserApiTest : ShouldSpec() {
         should("test browserAnnounce") {
             // uncomment below to test browserAnnounce
             //val browserAnnounce : BrowserAnnounce =  // BrowserAnnounce | 
-            //val result : BrowserAnnounce200Response = apiInstance.browserAnnounce(browserAnnounce)
+            //val result : ContextsRemove200Response = apiInstance.browserAnnounce(browserAnnounce)
             //result shouldBe ("TODO")
         }
 
@@ -60,7 +60,7 @@ class BrowserApiTest : ShouldSpec() {
         should("test browserResult") {
             // uncomment below to test browserResult
             //val browserResult : BrowserResult =  // BrowserResult | 
-            //val result : BrowserAnnounce200Response = apiInstance.browserResult(browserResult)
+            //val result : ContextsRemove200Response = apiInstance.browserResult(browserResult)
             //result shouldBe ("TODO")
         }
 

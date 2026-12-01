@@ -23,7 +23,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 ## teams_answer
 
-> <InlineObject> teams_answer(run_id, teams_answer_request)
+> <InlineObject1> teams_answer(run_id, teams_answer_request)
 
 A person answers an ask on the board.
 
@@ -55,7 +55,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject>, Integer, Hash)> teams_answer_with_http_info(run_id, teams_answer_request)
+> <Array(<InlineObject1>, Integer, Hash)> teams_answer_with_http_info(run_id, teams_answer_request)
 
 ```ruby
 begin
@@ -63,7 +63,7 @@ begin
   data, status_code, headers = api_instance.teams_answer_with_http_info(run_id, teams_answer_request)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <InlineObject>
+  p data # => <InlineObject1>
 rescue ChatPanel::ApiError => e
   puts "Error when calling TeamsApi->teams_answer_with_http_info: #{e}"
 end
@@ -78,7 +78,7 @@ end
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -92,7 +92,7 @@ end
 
 ## teams_append_run_events
 
-> <InlineObject> teams_append_run_events(run_id, teams_append_run_events_request)
+> <InlineObject1> teams_append_run_events(run_id, teams_append_run_events_request)
 
 The running client appends events.
 
@@ -124,7 +124,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject>, Integer, Hash)> teams_append_run_events_with_http_info(run_id, teams_append_run_events_request)
+> <Array(<InlineObject1>, Integer, Hash)> teams_append_run_events_with_http_info(run_id, teams_append_run_events_request)
 
 ```ruby
 begin
@@ -132,7 +132,7 @@ begin
   data, status_code, headers = api_instance.teams_append_run_events_with_http_info(run_id, teams_append_run_events_request)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <InlineObject>
+  p data # => <InlineObject1>
 rescue ChatPanel::ApiError => e
   puts "Error when calling TeamsApi->teams_append_run_events_with_http_info: #{e}"
 end
@@ -147,7 +147,7 @@ end
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -228,7 +228,7 @@ end
 
 ## teams_claim
 
-> <InlineObject> teams_claim(run_id, teams_claim_request)
+> <InlineObject1> teams_claim(run_id, teams_claim_request)
 
 A client takes a stopped or stale run over.
 
@@ -260,7 +260,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject>, Integer, Hash)> teams_claim_with_http_info(run_id, teams_claim_request)
+> <Array(<InlineObject1>, Integer, Hash)> teams_claim_with_http_info(run_id, teams_claim_request)
 
 ```ruby
 begin
@@ -268,7 +268,7 @@ begin
   data, status_code, headers = api_instance.teams_claim_with_http_info(run_id, teams_claim_request)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <InlineObject>
+  p data # => <InlineObject1>
 rescue ChatPanel::ApiError => e
   puts "Error when calling TeamsApi->teams_claim_with_http_info: #{e}"
 end
@@ -283,7 +283,7 @@ end
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -297,7 +297,7 @@ end
 
 ## teams_create_run
 
-> <InlineObject> teams_create_run(team_run_create)
+> <InlineObject1> teams_create_run(team_run_create)
 
 Open a run record.
 
@@ -328,7 +328,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject>, Integer, Hash)> teams_create_run_with_http_info(team_run_create)
+> <Array(<InlineObject1>, Integer, Hash)> teams_create_run_with_http_info(team_run_create)
 
 ```ruby
 begin
@@ -336,7 +336,7 @@ begin
   data, status_code, headers = api_instance.teams_create_run_with_http_info(team_run_create)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <InlineObject>
+  p data # => <InlineObject1>
 rescue ChatPanel::ApiError => e
   puts "Error when calling TeamsApi->teams_create_run_with_http_info: #{e}"
 end
@@ -350,7 +350,7 @@ end
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -364,7 +364,7 @@ end
 
 ## teams_decide
 
-> <InlineObject> teams_decide(run_id, teams_decide_request)
+> <InlineObject1> teams_decide(run_id, teams_decide_request)
 
 Approve or reject a post.
 
@@ -396,7 +396,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject>, Integer, Hash)> teams_decide_with_http_info(run_id, teams_decide_request)
+> <Array(<InlineObject1>, Integer, Hash)> teams_decide_with_http_info(run_id, teams_decide_request)
 
 ```ruby
 begin
@@ -404,7 +404,7 @@ begin
   data, status_code, headers = api_instance.teams_decide_with_http_info(run_id, teams_decide_request)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <InlineObject>
+  p data # => <InlineObject1>
 rescue ChatPanel::ApiError => e
   puts "Error when calling TeamsApi->teams_decide_with_http_info: #{e}"
 end
@@ -419,7 +419,7 @@ end
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -500,7 +500,7 @@ end
 
 ## teams_get_run
 
-> <InlineObject> teams_get_run(run_id, opts)
+> <InlineObject1> teams_get_run(run_id, opts)
 
 One run, optionally with its events.
 
@@ -534,7 +534,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject>, Integer, Hash)> teams_get_run_with_http_info(run_id, opts)
+> <Array(<InlineObject1>, Integer, Hash)> teams_get_run_with_http_info(run_id, opts)
 
 ```ruby
 begin
@@ -542,7 +542,7 @@ begin
   data, status_code, headers = api_instance.teams_get_run_with_http_info(run_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <InlineObject>
+  p data # => <InlineObject1>
 rescue ChatPanel::ApiError => e
   puts "Error when calling TeamsApi->teams_get_run_with_http_info: #{e}"
 end
@@ -557,7 +557,7 @@ end
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -571,7 +571,7 @@ end
 
 ## teams_handoff
 
-> <InlineObject> teams_handoff(run_id, teams_handoff_request)
+> <InlineObject1> teams_handoff(run_id, teams_handoff_request)
 
 Continue a task on another model.
 
@@ -603,7 +603,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject>, Integer, Hash)> teams_handoff_with_http_info(run_id, teams_handoff_request)
+> <Array(<InlineObject1>, Integer, Hash)> teams_handoff_with_http_info(run_id, teams_handoff_request)
 
 ```ruby
 begin
@@ -611,7 +611,7 @@ begin
   data, status_code, headers = api_instance.teams_handoff_with_http_info(run_id, teams_handoff_request)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <InlineObject>
+  p data # => <InlineObject1>
 rescue ChatPanel::ApiError => e
   puts "Error when calling TeamsApi->teams_handoff_with_http_info: #{e}"
 end
@@ -626,7 +626,7 @@ end
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -711,7 +711,7 @@ end
 
 ## teams_post
 
-> <InlineObject> teams_post(run_id, teams_post_request)
+> <InlineObject1> teams_post(run_id, teams_post_request)
 
 Post a note to a thread.
 
@@ -743,7 +743,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject>, Integer, Hash)> teams_post_with_http_info(run_id, teams_post_request)
+> <Array(<InlineObject1>, Integer, Hash)> teams_post_with_http_info(run_id, teams_post_request)
 
 ```ruby
 begin
@@ -751,7 +751,7 @@ begin
   data, status_code, headers = api_instance.teams_post_with_http_info(run_id, teams_post_request)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <InlineObject>
+  p data # => <InlineObject1>
 rescue ChatPanel::ApiError => e
   puts "Error when calling TeamsApi->teams_post_with_http_info: #{e}"
 end
@@ -766,7 +766,7 @@ end
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -780,7 +780,7 @@ end
 
 ## teams_remove_thread
 
-> <InlineObject> teams_remove_thread(run_id, thread_id)
+> <InlineObject1> teams_remove_thread(run_id, thread_id)
 
 A person removes a thread from the board.
 
@@ -812,7 +812,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject>, Integer, Hash)> teams_remove_thread_with_http_info(run_id, thread_id)
+> <Array(<InlineObject1>, Integer, Hash)> teams_remove_thread_with_http_info(run_id, thread_id)
 
 ```ruby
 begin
@@ -820,7 +820,7 @@ begin
   data, status_code, headers = api_instance.teams_remove_thread_with_http_info(run_id, thread_id)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <InlineObject>
+  p data # => <InlineObject1>
 rescue ChatPanel::ApiError => e
   puts "Error when calling TeamsApi->teams_remove_thread_with_http_info: #{e}"
 end
@@ -835,7 +835,7 @@ end
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -920,7 +920,7 @@ end
 
 ## teams_stop_run
 
-> <InlineObject> teams_stop_run(run_id)
+> <InlineObject1> teams_stop_run(run_id)
 
 Ask the running client to stop.
 
@@ -951,7 +951,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject>, Integer, Hash)> teams_stop_run_with_http_info(run_id)
+> <Array(<InlineObject1>, Integer, Hash)> teams_stop_run_with_http_info(run_id)
 
 ```ruby
 begin
@@ -959,7 +959,7 @@ begin
   data, status_code, headers = api_instance.teams_stop_run_with_http_info(run_id)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <InlineObject>
+  p data # => <InlineObject1>
 rescue ChatPanel::ApiError => e
   puts "Error when calling TeamsApi->teams_stop_run_with_http_info: #{e}"
 end
@@ -973,7 +973,7 @@ end
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 

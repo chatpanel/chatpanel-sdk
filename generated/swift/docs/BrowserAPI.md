@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 # **browserAnnounce**
 ```swift
-    open class func browserAnnounce(browserAnnounce: BrowserAnnounce, completion: @escaping (_ data: BrowserAnnounce200Response?, _ error: Error?) -> Void)
+    open class func browserAnnounce(browserAnnounce: BrowserAnnounce, completion: @escaping (_ data: ContextsRemove200Response?, _ error: Error?) -> Void)
 ```
 
 The browser says what it offers — its page tool spec and guidance.
@@ -46,7 +46,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 
@@ -111,7 +111,7 @@ Name | Type | Description  | Notes
 
 # **browserResult**
 ```swift
-    open class func browserResult(browserResult: BrowserResult, completion: @escaping (_ data: BrowserAnnounce200Response?, _ error: Error?) -> Void)
+    open class func browserResult(browserResult: BrowserResult, completion: @escaping (_ data: ContextsRemove200Response?, _ error: Error?) -> Void)
 ```
 
 The browser answers a call it ran. Only the session the call went to may answer it.
@@ -144,7 +144,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 

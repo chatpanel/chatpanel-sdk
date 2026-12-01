@@ -3,7 +3,7 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:chatpanel/src/model/team_run.dart';
+import 'package:chatpanel/src/model/context.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -13,14 +13,14 @@ part 'inline_object.g.dart';
 ///
 /// Properties:
 /// * [ok] 
-/// * [run] 
+/// * [context] 
 @BuiltValue()
 abstract class InlineObject implements Built<InlineObject, InlineObjectBuilder> {
   @BuiltValueField(wireName: r'ok')
   bool get ok;
 
-  @BuiltValueField(wireName: r'run')
-  TeamRun get run;
+  @BuiltValueField(wireName: r'context')
+  Context get context;
 
   InlineObject._();
 
@@ -50,10 +50,10 @@ class _$InlineObjectSerializer implements PrimitiveSerializer<InlineObject> {
       object.ok,
       specifiedType: const FullType(bool),
     );
-    yield r'run';
+    yield r'context';
     yield serializers.serialize(
-      object.run,
-      specifiedType: const FullType(TeamRun),
+      object.context,
+      specifiedType: const FullType(Context),
     );
   }
 
@@ -85,12 +85,12 @@ class _$InlineObjectSerializer implements PrimitiveSerializer<InlineObject> {
           ) as bool;
           result.ok = valueDes;
           break;
-        case r'run':
+        case r'context':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(TeamRun),
-          ) as TeamRun;
-          result.run = valueDes;
+            specifiedType: const FullType(Context),
+          ) as Context;
+          result.context.replace(valueDes);
           break;
         default:
           unhandled.add(key);

@@ -102,6 +102,10 @@ if (!existsSync(join(GATEWAY, 'src', 'server.js'))) {
     ['/v1/link/files/{path}', /pathname\.startsWith\('\/v1\/link\/files\/'\)/.test(src)],
     // The knowledge base (0.101.0): every route under /v1/kb/<id> is one family, src/kb.js decides the sub-route.
     ['/v1/kb/{id}', /pathname\.startsWith\('\/v1\/kb\/'\)/.test(src)],
+    // Contexts (0.141.0): one family, src/contexts-api.js decides the sub-route.
+    ['/v1/contexts', /pathname\.startsWith\('\/v1\/contexts'\)/.test(src)],
+    ['/v1/contexts/suggest', /pathname\.startsWith\('\/v1\/contexts'\)/.test(src)],
+    ['/v1/contexts/{contextId}', /pathname\.startsWith\('\/v1\/contexts'\)/.test(src)],
   ];
   console.log(`contract: gateway ${GATEWAY} — ${literal.size} literal routes, ${regexRoutes.filter(([, on]) => on).length} regex families`);
   for (const p of literal) {

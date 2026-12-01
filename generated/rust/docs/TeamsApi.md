@@ -24,7 +24,7 @@ Method | HTTP request | Description
 
 ## teams_answer
 
-> models::InlineObject teams_answer(run_id, teams_answer_request)
+> models::InlineObject1 teams_answer(run_id, teams_answer_request)
 A person answers an ask on the board.
 
 ### Parameters
@@ -37,7 +37,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::InlineObject**](inline_object.md)
+[**models::InlineObject1**](inline_object_1.md)
 
 ### Authorization
 
@@ -53,7 +53,7 @@ Name | Type | Description  | Required | Notes
 
 ## teams_append_run_events
 
-> models::InlineObject teams_append_run_events(run_id, teams_append_run_events_request)
+> models::InlineObject1 teams_append_run_events(run_id, teams_append_run_events_request)
 The running client appends events.
 
 ### Parameters
@@ -66,7 +66,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::InlineObject**](inline_object.md)
+[**models::InlineObject1**](inline_object_1.md)
 
 ### Authorization
 
@@ -110,7 +110,7 @@ Name | Type | Description  | Required | Notes
 
 ## teams_claim
 
-> models::InlineObject teams_claim(run_id, teams_claim_request)
+> models::InlineObject1 teams_claim(run_id, teams_claim_request)
 A client takes a stopped or stale run over.
 
 ### Parameters
@@ -123,7 +123,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::InlineObject**](inline_object.md)
+[**models::InlineObject1**](inline_object_1.md)
 
 ### Authorization
 
@@ -139,7 +139,7 @@ Name | Type | Description  | Required | Notes
 
 ## teams_create_run
 
-> models::InlineObject teams_create_run(team_run_create)
+> models::InlineObject1 teams_create_run(team_run_create)
 Open a run record.
 
 ### Parameters
@@ -151,7 +151,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::InlineObject**](inline_object.md)
+[**models::InlineObject1**](inline_object_1.md)
 
 ### Authorization
 
@@ -167,7 +167,7 @@ Name | Type | Description  | Required | Notes
 
 ## teams_decide
 
-> models::InlineObject teams_decide(run_id, teams_decide_request)
+> models::InlineObject1 teams_decide(run_id, teams_decide_request)
 Approve or reject a post.
 
 ### Parameters
@@ -180,7 +180,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::InlineObject**](inline_object.md)
+[**models::InlineObject1**](inline_object_1.md)
 
 ### Authorization
 
@@ -224,7 +224,7 @@ Name | Type | Description  | Required | Notes
 
 ## teams_get_run
 
-> models::InlineObject teams_get_run(run_id, events)
+> models::InlineObject1 teams_get_run(run_id, events)
 One run, optionally with its events.
 
 ### Parameters
@@ -237,7 +237,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::InlineObject**](inline_object.md)
+[**models::InlineObject1**](inline_object_1.md)
 
 ### Authorization
 
@@ -253,7 +253,7 @@ Name | Type | Description  | Required | Notes
 
 ## teams_handoff
 
-> models::InlineObject teams_handoff(run_id, teams_handoff_request)
+> models::InlineObject1 teams_handoff(run_id, teams_handoff_request)
 Continue a task on another model.
 
 ### Parameters
@@ -266,7 +266,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::InlineObject**](inline_object.md)
+[**models::InlineObject1**](inline_object_1.md)
 
 ### Authorization
 
@@ -311,7 +311,7 @@ Name | Type | Description  | Required | Notes
 
 ## teams_post
 
-> models::InlineObject teams_post(run_id, teams_post_request)
+> models::InlineObject1 teams_post(run_id, teams_post_request)
 Post a note to a thread.
 
 ### Parameters
@@ -324,7 +324,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::InlineObject**](inline_object.md)
+[**models::InlineObject1**](inline_object_1.md)
 
 ### Authorization
 
@@ -340,7 +340,7 @@ Name | Type | Description  | Required | Notes
 
 ## teams_remove_thread
 
-> models::InlineObject teams_remove_thread(run_id, thread_id)
+> models::InlineObject1 teams_remove_thread(run_id, thread_id)
 A person removes a thread from the board.
 
 ### Parameters
@@ -353,7 +353,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::InlineObject**](inline_object.md)
+[**models::InlineObject1**](inline_object_1.md)
 
 ### Authorization
 
@@ -398,7 +398,7 @@ Name | Type | Description  | Required | Notes
 
 ## teams_stop_run
 
-> models::InlineObject teams_stop_run(run_id)
+> models::InlineObject1 teams_stop_run(run_id)
 Ask the running client to stop.
 
 ### Parameters
@@ -410,7 +410,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::InlineObject**](inline_object.md)
+[**models::InlineObject1**](inline_object_1.md)
 
 ### Authorization
 

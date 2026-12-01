@@ -22,7 +22,7 @@ All URIs are relative to http://127.0.0.1:4320, except if the operation defines 
 ## `projectsAppendEvents()`
 
 ```php
-projectsAppendEvents($project_id, $teams_append_run_events_request): \ChatPanelSdk\Model\InlineObject1
+projectsAppendEvents($project_id, $teams_append_run_events_request): \ChatPanelSdk\Model\InlineObject2
 ```
 
 The executive loop appends (status, run.linked, run.spent, decision, report).
@@ -64,7 +64,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\InlineObject1**](../Model/InlineObject1.md)
+[**\ChatPanelSdk\Model\InlineObject2**](../Model/InlineObject2.md)
 
 ### Authorization
 
@@ -146,7 +146,7 @@ try {
 ## `projectsCreate()`
 
 ```php
-projectsCreate($projects_create_request): \ChatPanelSdk\Model\InlineObject1
+projectsCreate($projects_create_request): \ChatPanelSdk\Model\InlineObject2
 ```
 
 Open a record (idempotent) or update the page.
@@ -186,7 +186,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\InlineObject1**](../Model/InlineObject1.md)
+[**\ChatPanelSdk\Model\InlineObject2**](../Model/InlineObject2.md)
 
 ### Authorization
 
@@ -322,7 +322,7 @@ try {
 ## `projectsGet()`
 
 ```php
-projectsGet($project_id, $events): \ChatPanelSdk\Model\InlineObject1
+projectsGet($project_id, $events): \ChatPanelSdk\Model\InlineObject2
 ```
 
 The record — jobs, runs, spend, decisions, report.
@@ -364,7 +364,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\InlineObject1**](../Model/InlineObject1.md)
+[**\ChatPanelSdk\Model\InlineObject2**](../Model/InlineObject2.md)
 
 ### Authorization
 
@@ -497,7 +497,7 @@ try {
 ## `projectsPatchJob()`
 
 ```php
-projectsPatchJob($project_id, $job_id, $projects_patch_job_request): \ChatPanelSdk\Model\InlineObject1
+projectsPatchJob($project_id, $job_id, $projects_patch_job_request): \ChatPanelSdk\Model\InlineObject2
 ```
 
 Move a job along its state machine.
@@ -541,7 +541,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\InlineObject1**](../Model/InlineObject1.md)
+[**\ChatPanelSdk\Model\InlineObject2**](../Model/InlineObject2.md)
 
 ### Authorization
 
@@ -559,7 +559,7 @@ try {
 ## `projectsPostJob()`
 
 ```php
-projectsPostJob($project_id, $projects_post_job_request): \ChatPanelSdk\Model\InlineObject1
+projectsPostJob($project_id, $projects_post_job_request): \ChatPanelSdk\Model\InlineObject2
 ```
 
 Post a job.
@@ -601,7 +601,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\InlineObject1**](../Model/InlineObject1.md)
+[**\ChatPanelSdk\Model\InlineObject2**](../Model/InlineObject2.md)
 
 ### Authorization
 

@@ -9,7 +9,7 @@ void main() {
   group(ProjectsApi, () {
     // The executive loop appends (status, run.linked, run.spent, decision, report).
     //
-    //Future<InlineObject1> projectsAppendEvents(String projectId, TeamsAppendRunEventsRequest teamsAppendRunEventsRequest) async
+    //Future<InlineObject2> projectsAppendEvents(String projectId, TeamsAppendRunEventsRequest teamsAppendRunEventsRequest) async
     test('test projectsAppendEvents', () async {
       // TODO
     });
@@ -23,7 +23,7 @@ void main() {
 
     // Open a record (idempotent) or update the page.
     //
-    //Future<InlineObject1> projectsCreate(ProjectsCreateRequest projectsCreateRequest) async
+    //Future<InlineObject2> projectsCreate(ProjectsCreateRequest projectsCreateRequest) async
     test('test projectsCreate', () async {
       // TODO
     });
@@ -44,7 +44,7 @@ void main() {
 
     // The record — jobs, runs, spend, decisions, report.
     //
-    //Future<InlineObject1> projectsGet(String projectId, { bool events }) async
+    //Future<InlineObject2> projectsGet(String projectId, { bool events }) async
     test('test projectsGet', () async {
       // TODO
     });
@@ -65,14 +65,14 @@ void main() {
 
     // Move a job along its state machine.
     //
-    //Future<InlineObject1> projectsPatchJob(String projectId, String jobId, ProjectsPatchJobRequest projectsPatchJobRequest) async
+    //Future<InlineObject2> projectsPatchJob(String projectId, String jobId, ProjectsPatchJobRequest projectsPatchJobRequest) async
     test('test projectsPatchJob', () async {
       // TODO
     });
 
     // Post a job.
     //
-    //Future<InlineObject1> projectsPostJob(String projectId, ProjectsPostJobRequest projectsPostJobRequest) async
+    //Future<InlineObject2> projectsPostJob(String projectId, ProjectsPostJobRequest projectsPostJobRequest) async
     test('test projectsPostJob', () async {
       // TODO
     });

@@ -23,7 +23,7 @@
 
 package net.chatpanel.sdk.models
 
-import net.chatpanel.sdk.models.TeamRun
+import net.chatpanel.sdk.models.Context
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -32,7 +32,7 @@ import com.squareup.moshi.JsonClass
  * 
  *
  * @param ok 
- * @param run 
+ * @param context 
  */
 
 
@@ -41,8 +41,8 @@ data class InlineObject (
     @Json(name = "ok")
     val ok: kotlin.Boolean,
 
-    @Json(name = "run")
-    val run: TeamRun
+    @Json(name = "context")
+    val context: Context
 
 ) {
 

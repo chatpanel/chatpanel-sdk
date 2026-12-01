@@ -15,9 +15,9 @@ open class LinkAPI {
      - parameter approvalId: (path)  
      - parameter linkAnswerApprovalRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: BrowserAnnounce200Response
+     - returns: ContextsRemove200Response
      */
-    open class func linkAnswerApproval(approvalId: String, linkAnswerApprovalRequest: LinkAnswerApprovalRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> BrowserAnnounce200Response {
+    open class func linkAnswerApproval(approvalId: String, linkAnswerApprovalRequest: LinkAnswerApprovalRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> ContextsRemove200Response {
         return try await linkAnswerApprovalWithRequestBuilder(approvalId: approvalId, linkAnswerApprovalRequest: linkAnswerApprovalRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -34,9 +34,9 @@ open class LinkAPI {
      - parameter approvalId: (path)  
      - parameter linkAnswerApprovalRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<BrowserAnnounce200Response> 
+     - returns: RequestBuilder<ContextsRemove200Response> 
      */
-    open class func linkAnswerApprovalWithRequestBuilder(approvalId: String, linkAnswerApprovalRequest: LinkAnswerApprovalRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<BrowserAnnounce200Response> {
+    open class func linkAnswerApprovalWithRequestBuilder(approvalId: String, linkAnswerApprovalRequest: LinkAnswerApprovalRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<ContextsRemove200Response> {
         var localVariablePath = "/v1/link/approvals/{approvalId}"
         let approvalIdPreEscape = "\(APIHelper.mapValueToPathItem(approvalId))"
         let approvalIdPostEscape = approvalIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -52,7 +52,7 @@ open class LinkAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<BrowserAnnounce200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<ContextsRemove200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -143,9 +143,9 @@ open class LinkAPI {
      
      - parameter path: (path) Relative to the partner&#39;s folder — data/…, .claude/skills/…, .agents/skills/…, .claude/agents/&lt;name&gt;.md, CLAUDE.md or AGENTS.md. Slashes may be sent encoded (%2F). 
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: BrowserAnnounce200Response
+     - returns: ContextsRemove200Response
      */
-    open class func linkDeleteFile(path: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> BrowserAnnounce200Response {
+    open class func linkDeleteFile(path: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> ContextsRemove200Response {
         return try await linkDeleteFileWithRequestBuilder(path: path, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -160,9 +160,9 @@ open class LinkAPI {
        - name: gatewayToken
      - parameter path: (path) Relative to the partner&#39;s folder — data/…, .claude/skills/…, .agents/skills/…, .claude/agents/&lt;name&gt;.md, CLAUDE.md or AGENTS.md. Slashes may be sent encoded (%2F). 
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<BrowserAnnounce200Response> 
+     - returns: RequestBuilder<ContextsRemove200Response> 
      */
-    open class func linkDeleteFileWithRequestBuilder(path: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<BrowserAnnounce200Response> {
+    open class func linkDeleteFileWithRequestBuilder(path: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<ContextsRemove200Response> {
         var localVariablePath = "/v1/link/files/{path}"
         let pathPreEscape = "\(APIHelper.mapValueToPathItem(path))"
         let pathPostEscape = pathPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -178,7 +178,7 @@ open class LinkAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<BrowserAnnounce200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<ContextsRemove200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -318,9 +318,9 @@ open class LinkAPI {
      
      - parameter deviceId: (path) The device&#39;s &#x60;id&#x60; from &#x60;link.status&#x60;. 
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: BrowserAnnounce200Response
+     - returns: ContextsRemove200Response
      */
-    open class func linkRemoveDevice(deviceId: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> BrowserAnnounce200Response {
+    open class func linkRemoveDevice(deviceId: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> ContextsRemove200Response {
         return try await linkRemoveDeviceWithRequestBuilder(deviceId: deviceId, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -335,9 +335,9 @@ open class LinkAPI {
        - name: gatewayToken
      - parameter deviceId: (path) The device&#39;s &#x60;id&#x60; from &#x60;link.status&#x60;. 
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<BrowserAnnounce200Response> 
+     - returns: RequestBuilder<ContextsRemove200Response> 
      */
-    open class func linkRemoveDeviceWithRequestBuilder(deviceId: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<BrowserAnnounce200Response> {
+    open class func linkRemoveDeviceWithRequestBuilder(deviceId: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<ContextsRemove200Response> {
         var localVariablePath = "/v1/link/devices/{deviceId}"
         let deviceIdPreEscape = "\(APIHelper.mapValueToPathItem(deviceId))"
         let deviceIdPostEscape = deviceIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -353,7 +353,7 @@ open class LinkAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<BrowserAnnounce200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<ContextsRemove200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }

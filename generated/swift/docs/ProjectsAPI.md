@@ -19,7 +19,7 @@ Method | HTTP request | Description
 
 # **projectsAppendEvents**
 ```swift
-    open class func projectsAppendEvents(projectId: String, teamsAppendRunEventsRequest: TeamsAppendRunEventsRequest, completion: @escaping (_ data: InlineObject1?, _ error: Error?) -> Void)
+    open class func projectsAppendEvents(projectId: String, teamsAppendRunEventsRequest: TeamsAppendRunEventsRequest, completion: @escaping (_ data: InlineObject2?, _ error: Error?) -> Void)
 ```
 
 The executive loop appends (status, run.linked, run.spent, decision, report).
@@ -54,7 +54,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -123,7 +123,7 @@ Name | Type | Description  | Notes
 
 # **projectsCreate**
 ```swift
-    open class func projectsCreate(projectsCreateRequest: ProjectsCreateRequest, completion: @escaping (_ data: InlineObject1?, _ error: Error?) -> Void)
+    open class func projectsCreate(projectsCreateRequest: ProjectsCreateRequest, completion: @escaping (_ data: InlineObject2?, _ error: Error?) -> Void)
 ```
 
 Open a record (idempotent) or update the page.
@@ -156,7 +156,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -269,7 +269,7 @@ Name | Type | Description  | Notes
 
 # **projectsGet**
 ```swift
-    open class func projectsGet(projectId: String, events: Bool? = nil, completion: @escaping (_ data: InlineObject1?, _ error: Error?) -> Void)
+    open class func projectsGet(projectId: String, events: Bool? = nil, completion: @escaping (_ data: InlineObject2?, _ error: Error?) -> Void)
 ```
 
 The record — jobs, runs, spend, decisions, report.
@@ -304,7 +304,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -413,7 +413,7 @@ Name | Type | Description  | Notes
 
 # **projectsPatchJob**
 ```swift
-    open class func projectsPatchJob(projectId: String, jobId: String, projectsPatchJobRequest: ProjectsPatchJobRequest, completion: @escaping (_ data: InlineObject1?, _ error: Error?) -> Void)
+    open class func projectsPatchJob(projectId: String, jobId: String, projectsPatchJobRequest: ProjectsPatchJobRequest, completion: @escaping (_ data: InlineObject2?, _ error: Error?) -> Void)
 ```
 
 Move a job along its state machine.
@@ -450,7 +450,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -465,7 +465,7 @@ Name | Type | Description  | Notes
 
 # **projectsPostJob**
 ```swift
-    open class func projectsPostJob(projectId: String, projectsPostJobRequest: ProjectsPostJobRequest, completion: @escaping (_ data: InlineObject1?, _ error: Error?) -> Void)
+    open class func projectsPostJob(projectId: String, projectsPostJobRequest: ProjectsPostJobRequest, completion: @escaping (_ data: InlineObject2?, _ error: Error?) -> Void)
 ```
 
 Post a job.
@@ -500,7 +500,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 

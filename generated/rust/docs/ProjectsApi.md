@@ -20,7 +20,7 @@ Method | HTTP request | Description
 
 ## projects_append_events
 
-> models::InlineObject1 projects_append_events(project_id, teams_append_run_events_request)
+> models::InlineObject2 projects_append_events(project_id, teams_append_run_events_request)
 The executive loop appends (status, run.linked, run.spent, decision, report).
 
 ### Parameters
@@ -33,7 +33,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::InlineObject1**](inline_object_1.md)
+[**models::InlineObject2**](inline_object_2.md)
 
 ### Authorization
 
@@ -80,7 +80,7 @@ Name | Type | Description  | Required | Notes
 
 ## projects_create
 
-> models::InlineObject1 projects_create(projects_create_request)
+> models::InlineObject2 projects_create(projects_create_request)
 Open a record (idempotent) or update the page.
 
 ### Parameters
@@ -92,7 +92,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::InlineObject1**](inline_object_1.md)
+[**models::InlineObject2**](inline_object_2.md)
 
 ### Authorization
 
@@ -165,7 +165,7 @@ Name | Type | Description  | Required | Notes
 
 ## projects_get
 
-> models::InlineObject1 projects_get(project_id, events)
+> models::InlineObject2 projects_get(project_id, events)
 The record — jobs, runs, spend, decisions, report.
 
 ### Parameters
@@ -178,7 +178,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::InlineObject1**](inline_object_1.md)
+[**models::InlineObject2**](inline_object_2.md)
 
 ### Authorization
 
@@ -248,7 +248,7 @@ Name | Type | Description  | Required | Notes
 
 ## projects_patch_job
 
-> models::InlineObject1 projects_patch_job(project_id, job_id, projects_patch_job_request)
+> models::InlineObject2 projects_patch_job(project_id, job_id, projects_patch_job_request)
 Move a job along its state machine.
 
 ### Parameters
@@ -262,7 +262,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::InlineObject1**](inline_object_1.md)
+[**models::InlineObject2**](inline_object_2.md)
 
 ### Authorization
 
@@ -278,7 +278,7 @@ Name | Type | Description  | Required | Notes
 
 ## projects_post_job
 
-> models::InlineObject1 projects_post_job(project_id, projects_post_job_request)
+> models::InlineObject2 projects_post_job(project_id, projects_post_job_request)
 Post a job.
 
 ### Parameters
@@ -291,7 +291,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::InlineObject1**](inline_object_1.md)
+[**models::InlineObject2**](inline_object_2.md)
 
 ### Authorization
 

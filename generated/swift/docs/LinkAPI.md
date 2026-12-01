@@ -19,7 +19,7 @@ Method | HTTP request | Description
 
 # **linkAnswerApproval**
 ```swift
-    open class func linkAnswerApproval(approvalId: String, linkAnswerApprovalRequest: LinkAnswerApprovalRequest, completion: @escaping (_ data: BrowserAnnounce200Response?, _ error: Error?) -> Void)
+    open class func linkAnswerApproval(approvalId: String, linkAnswerApprovalRequest: LinkAnswerApprovalRequest, completion: @escaping (_ data: ContextsRemove200Response?, _ error: Error?) -> Void)
 ```
 
 The owner's answer — once, this action for the rest of the conversation, everything in it, or no.
@@ -56,7 +56,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 
@@ -161,7 +161,7 @@ This endpoint does not need any parameter.
 
 # **linkDeleteFile**
 ```swift
-    open class func linkDeleteFile(path: String, completion: @escaping (_ data: BrowserAnnounce200Response?, _ error: Error?) -> Void)
+    open class func linkDeleteFile(path: String, completion: @escaping (_ data: ContextsRemove200Response?, _ error: Error?) -> Void)
 ```
 
 Remove a file from the partner's folder (never a folder).
@@ -194,7 +194,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 
@@ -355,7 +355,7 @@ Name | Type | Description  | Notes
 
 # **linkRemoveDevice**
 ```swift
-    open class func linkRemoveDevice(deviceId: String, completion: @escaping (_ data: BrowserAnnounce200Response?, _ error: Error?) -> Void)
+    open class func linkRemoveDevice(deviceId: String, completion: @escaping (_ data: ContextsRemove200Response?, _ error: Error?) -> Void)
 ```
 
 Remove a paired device now — its relay room, its key and its open connection.
@@ -388,7 +388,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 

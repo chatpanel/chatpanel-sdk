@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.47.0
+- API version: 0.48.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.47.0</version>
+  <version>0.48.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.47.0"
+compile "net.chatpanel:chatpanel-sdk:0.48.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.47.0.jar`
+- `target/chatpanel-sdk-0.48.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -176,6 +176,22 @@ Class | Method | HTTP request | Description
 *CapabilitiesApi* | [**capabilitiesRerankWithHttpInfo**](docs/CapabilitiesApi.md#capabilitiesRerankWithHttpInfo) | **POST** /v1/rerank | Order documents by relevance to a query — a cross-encoder, no language model.
 *ChatApi* | [**chatCompletions**](docs/ChatApi.md#chatCompletions) | **POST** /v1/chat/completions | One chat turn through the gateway (OpenAI-compatible).
 *ChatApi* | [**chatCompletionsWithHttpInfo**](docs/ChatApi.md#chatCompletionsWithHttpInfo) | **POST** /v1/chat/completions | One chat turn through the gateway (OpenAI-compatible).
+*ContextsApi* | [**contextsCreate**](docs/ContextsApi.md#contextsCreate) | **POST** /v1/contexts | Make a context.
+*ContextsApi* | [**contextsCreateWithHttpInfo**](docs/ContextsApi.md#contextsCreateWithHttpInfo) | **POST** /v1/contexts | Make a context.
+*ContextsApi* | [**contextsEdit**](docs/ContextsApi.md#contextsEdit) | **PATCH** /v1/contexts/{contextId} | Rename a context, or change its colour, what it is about or its keywords.
+*ContextsApi* | [**contextsEditWithHttpInfo**](docs/ContextsApi.md#contextsEditWithHttpInfo) | **PATCH** /v1/contexts/{contextId} | Rename a context, or change its colour, what it is about or its keywords.
+*ContextsApi* | [**contextsGet**](docs/ContextsApi.md#contextsGet) | **GET** /v1/contexts/{contextId} | A context and what it holds — each item by id, kind and title, never its body.
+*ContextsApi* | [**contextsGetWithHttpInfo**](docs/ContextsApi.md#contextsGetWithHttpInfo) | **GET** /v1/contexts/{contextId} | A context and what it holds — each item by id, kind and title, never its body.
+*ContextsApi* | [**contextsItems**](docs/ContextsApi.md#contextsItems) | **POST** /v1/contexts/{contextId}/items | Put chats, notes or meetings in a context, or take them out — the items themselves are untouched.
+*ContextsApi* | [**contextsItemsWithHttpInfo**](docs/ContextsApi.md#contextsItemsWithHttpInfo) | **POST** /v1/contexts/{contextId}/items | Put chats, notes or meetings in a context, or take them out — the items themselves are untouched.
+*ContextsApi* | [**contextsList**](docs/ContextsApi.md#contextsList) | **GET** /v1/contexts | The person&#39;s contexts — what their chats, notes and meetings are about — with what each holds.
+*ContextsApi* | [**contextsListWithHttpInfo**](docs/ContextsApi.md#contextsListWithHttpInfo) | **GET** /v1/contexts | The person&#39;s contexts — what their chats, notes and meetings are about — with what each holds.
+*ContextsApi* | [**contextsRemove**](docs/ContextsApi.md#contextsRemove) | **DELETE** /v1/contexts/{contextId} | Delete a context. Its chats, notes and meetings stay.
+*ContextsApi* | [**contextsRemoveWithHttpInfo**](docs/ContextsApi.md#contextsRemoveWithHttpInfo) | **DELETE** /v1/contexts/{contextId} | Delete a context. Its chats, notes and meetings stay.
+*ContextsApi* | [**contextsScope**](docs/ContextsApi.md#contextsScope) | **GET** /v1/contexts/{contextId}/scope | What a turn inside a context searches (its item ids) and the one line it is told.
+*ContextsApi* | [**contextsScopeWithHttpInfo**](docs/ContextsApi.md#contextsScopeWithHttpInfo) | **GET** /v1/contexts/{contextId}/scope | What a turn inside a context searches (its item ids) and the one line it is told.
+*ContextsApi* | [**contextsSuggest**](docs/ContextsApi.md#contextsSuggest) | **POST** /v1/contexts/suggest | Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself.
+*ContextsApi* | [**contextsSuggestWithHttpInfo**](docs/ContextsApi.md#contextsSuggestWithHttpInfo) | **POST** /v1/contexts/suggest | Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself.
 *EnginesApi* | [**enginesAppendEntry**](docs/EnginesApi.md#enginesAppendEntry) | **POST** /v1/engines/{engineKey}/entries | Append a ledger entry for an engine.
 *EnginesApi* | [**enginesAppendEntryWithHttpInfo**](docs/EnginesApi.md#enginesAppendEntryWithHttpInfo) | **POST** /v1/engines/{engineKey}/entries | Append a ledger entry for an engine.
 *EnginesApi* | [**enginesCard**](docs/EnginesApi.md#enginesCard) | **GET** /v1/engines/{engineKey}/card | One engine&#39;s card, optionally with entries.
@@ -423,7 +439,6 @@ Class | Method | HTTP request | Description
  - [AudioSpeechRequest](docs/AudioSpeechRequest.md)
  - [Audit](docs/Audit.md)
  - [BrowserAnnounce](docs/BrowserAnnounce.md)
- - [BrowserAnnounce200Response](docs/BrowserAnnounce200Response.md)
  - [BrowserCall](docs/BrowserCall.md)
  - [BrowserCallResult](docs/BrowserCallResult.md)
  - [BrowserCallResultResult](docs/BrowserCallResultResult.md)
@@ -447,6 +462,18 @@ Class | Method | HTTP request | Description
  - [ChatMessage](docs/ChatMessage.md)
  - [ChatMessageContent](docs/ChatMessageContent.md)
  - [CloudEvent](docs/CloudEvent.md)
+ - [Context](docs/Context.md)
+ - [ContextCounts](docs/ContextCounts.md)
+ - [ContextEdit](docs/ContextEdit.md)
+ - [ContextsGet200Response](docs/ContextsGet200Response.md)
+ - [ContextsGet200ResponseItemsInner](docs/ContextsGet200ResponseItemsInner.md)
+ - [ContextsItemsRequest](docs/ContextsItemsRequest.md)
+ - [ContextsList200Response](docs/ContextsList200Response.md)
+ - [ContextsRemove200Response](docs/ContextsRemove200Response.md)
+ - [ContextsScope200Response](docs/ContextsScope200Response.md)
+ - [ContextsSuggest200Response](docs/ContextsSuggest200Response.md)
+ - [ContextsSuggest200ResponseSuggestionsInner](docs/ContextsSuggest200ResponseSuggestionsInner.md)
+ - [ContextsSuggestRequest](docs/ContextsSuggestRequest.md)
  - [DecideAnswer](docs/DecideAnswer.md)
  - [DecideAnswerOption](docs/DecideAnswerOption.md)
  - [DecideOption](docs/DecideOption.md)
@@ -504,6 +531,7 @@ Class | Method | HTTP request | Description
  - [IngestRequestUpsertsInner](docs/IngestRequestUpsertsInner.md)
  - [InlineObject](docs/InlineObject.md)
  - [InlineObject1](docs/InlineObject1.md)
+ - [InlineObject2](docs/InlineObject2.md)
  - [KbAccess](docs/KbAccess.md)
  - [KbAccessAgents](docs/KbAccessAgents.md)
  - [KbAccessRequest](docs/KbAccessRequest.md)

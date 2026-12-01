@@ -14,9 +14,9 @@ open class BrowserAPI {
      
      - parameter browserAnnounce: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: BrowserAnnounce200Response
+     - returns: ContextsRemove200Response
      */
-    open class func browserAnnounce(browserAnnounce: BrowserAnnounce, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> BrowserAnnounce200Response {
+    open class func browserAnnounce(browserAnnounce: BrowserAnnounce, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> ContextsRemove200Response {
         return try await browserAnnounceWithRequestBuilder(browserAnnounce: browserAnnounce, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -31,9 +31,9 @@ open class BrowserAPI {
        - name: gatewayToken
      - parameter browserAnnounce: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<BrowserAnnounce200Response> 
+     - returns: RequestBuilder<ContextsRemove200Response> 
      */
-    open class func browserAnnounceWithRequestBuilder(browserAnnounce: BrowserAnnounce, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<BrowserAnnounce200Response> {
+    open class func browserAnnounceWithRequestBuilder(browserAnnounce: BrowserAnnounce, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<ContextsRemove200Response> {
         let localVariablePath = "/v1/browser/announce"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: browserAnnounce, codableHelper: apiConfiguration.codableHelper)
@@ -46,7 +46,7 @@ open class BrowserAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<BrowserAnnounce200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<ContextsRemove200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -99,9 +99,9 @@ open class BrowserAPI {
      
      - parameter browserResult: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: BrowserAnnounce200Response
+     - returns: ContextsRemove200Response
      */
-    open class func browserResult(browserResult: BrowserResult, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> BrowserAnnounce200Response {
+    open class func browserResult(browserResult: BrowserResult, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> ContextsRemove200Response {
         return try await browserResultWithRequestBuilder(browserResult: browserResult, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -116,9 +116,9 @@ open class BrowserAPI {
        - name: gatewayToken
      - parameter browserResult: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<BrowserAnnounce200Response> 
+     - returns: RequestBuilder<ContextsRemove200Response> 
      */
-    open class func browserResultWithRequestBuilder(browserResult: BrowserResult, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<BrowserAnnounce200Response> {
+    open class func browserResultWithRequestBuilder(browserResult: BrowserResult, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<ContextsRemove200Response> {
         let localVariablePath = "/v1/browser/result"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: browserResult, codableHelper: apiConfiguration.codableHelper)
@@ -131,7 +131,7 @@ open class BrowserAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<BrowserAnnounce200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<ContextsRemove200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }

@@ -23,7 +23,7 @@ Method | HTTP request | Description
 
 # **teamsAnswer**
 ```swift
-    open class func teamsAnswer(runId: String, teamsAnswerRequest: TeamsAnswerRequest, completion: @escaping (_ data: InlineObject?, _ error: Error?) -> Void)
+    open class func teamsAnswer(runId: String, teamsAnswerRequest: TeamsAnswerRequest, completion: @escaping (_ data: InlineObject1?, _ error: Error?) -> Void)
 ```
 
 A person answers an ask on the board.
@@ -58,7 +58,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -73,7 +73,7 @@ Name | Type | Description  | Notes
 
 # **teamsAppendRunEvents**
 ```swift
-    open class func teamsAppendRunEvents(runId: String, teamsAppendRunEventsRequest: TeamsAppendRunEventsRequest, completion: @escaping (_ data: InlineObject?, _ error: Error?) -> Void)
+    open class func teamsAppendRunEvents(runId: String, teamsAppendRunEventsRequest: TeamsAppendRunEventsRequest, completion: @escaping (_ data: InlineObject1?, _ error: Error?) -> Void)
 ```
 
 The running client appends events.
@@ -108,7 +108,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -171,7 +171,7 @@ Name | Type | Description  | Notes
 
 # **teamsClaim**
 ```swift
-    open class func teamsClaim(runId: String, teamsClaimRequest: TeamsClaimRequest, completion: @escaping (_ data: InlineObject?, _ error: Error?) -> Void)
+    open class func teamsClaim(runId: String, teamsClaimRequest: TeamsClaimRequest, completion: @escaping (_ data: InlineObject1?, _ error: Error?) -> Void)
 ```
 
 A client takes a stopped or stale run over.
@@ -206,7 +206,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -221,7 +221,7 @@ Name | Type | Description  | Notes
 
 # **teamsCreateRun**
 ```swift
-    open class func teamsCreateRun(teamRunCreate: TeamRunCreate, completion: @escaping (_ data: InlineObject?, _ error: Error?) -> Void)
+    open class func teamsCreateRun(teamRunCreate: TeamRunCreate, completion: @escaping (_ data: InlineObject1?, _ error: Error?) -> Void)
 ```
 
 Open a run record.
@@ -254,7 +254,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -269,7 +269,7 @@ Name | Type | Description  | Notes
 
 # **teamsDecide**
 ```swift
-    open class func teamsDecide(runId: String, teamsDecideRequest: TeamsDecideRequest, completion: @escaping (_ data: InlineObject?, _ error: Error?) -> Void)
+    open class func teamsDecide(runId: String, teamsDecideRequest: TeamsDecideRequest, completion: @escaping (_ data: InlineObject1?, _ error: Error?) -> Void)
 ```
 
 Approve or reject a post.
@@ -304,7 +304,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -367,7 +367,7 @@ Name | Type | Description  | Notes
 
 # **teamsGetRun**
 ```swift
-    open class func teamsGetRun(runId: String, events: Bool? = nil, completion: @escaping (_ data: InlineObject?, _ error: Error?) -> Void)
+    open class func teamsGetRun(runId: String, events: Bool? = nil, completion: @escaping (_ data: InlineObject1?, _ error: Error?) -> Void)
 ```
 
 One run, optionally with its events.
@@ -402,7 +402,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -417,7 +417,7 @@ Name | Type | Description  | Notes
 
 # **teamsHandoff**
 ```swift
-    open class func teamsHandoff(runId: String, teamsHandoffRequest: TeamsHandoffRequest, completion: @escaping (_ data: InlineObject?, _ error: Error?) -> Void)
+    open class func teamsHandoff(runId: String, teamsHandoffRequest: TeamsHandoffRequest, completion: @escaping (_ data: InlineObject1?, _ error: Error?) -> Void)
 ```
 
 Continue a task on another model.
@@ -452,7 +452,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -517,7 +517,7 @@ Name | Type | Description  | Notes
 
 # **teamsPost**
 ```swift
-    open class func teamsPost(runId: String, teamsPostRequest: TeamsPostRequest, completion: @escaping (_ data: InlineObject?, _ error: Error?) -> Void)
+    open class func teamsPost(runId: String, teamsPostRequest: TeamsPostRequest, completion: @escaping (_ data: InlineObject1?, _ error: Error?) -> Void)
 ```
 
 Post a note to a thread.
@@ -552,7 +552,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -567,7 +567,7 @@ Name | Type | Description  | Notes
 
 # **teamsRemoveThread**
 ```swift
-    open class func teamsRemoveThread(runId: String, threadId: String, completion: @escaping (_ data: InlineObject?, _ error: Error?) -> Void)
+    open class func teamsRemoveThread(runId: String, threadId: String, completion: @escaping (_ data: InlineObject1?, _ error: Error?) -> Void)
 ```
 
 A person removes a thread from the board.
@@ -602,7 +602,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 
@@ -667,7 +667,7 @@ Name | Type | Description  | Notes
 
 # **teamsStopRun**
 ```swift
-    open class func teamsStopRun(runId: String, completion: @escaping (_ data: InlineObject?, _ error: Error?) -> Void)
+    open class func teamsStopRun(runId: String, completion: @escaping (_ data: InlineObject1?, _ error: Error?) -> Void)
 ```
 
 Ask the running client to stop.
@@ -700,7 +700,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject**](InlineObject.md)
+[**InlineObject1**](InlineObject1.md)
 
 ### Authorization
 

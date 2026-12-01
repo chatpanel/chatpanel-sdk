@@ -27,7 +27,7 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.apis.LinkApi
-import net.chatpanel.sdk.models.BrowserAnnounce200Response
+import net.chatpanel.sdk.models.ContextsRemove200Response
 import net.chatpanel.sdk.models.ErrorResponse
 import net.chatpanel.sdk.models.LinkAnswerApprovalRequest
 import net.chatpanel.sdk.models.LinkApprovals200Response
@@ -48,7 +48,7 @@ class LinkApiTest : ShouldSpec() {
             // uncomment below to test linkAnswerApproval
             //val approvalId : kotlin.String = approvalId_example // kotlin.String | 
             //val linkAnswerApprovalRequest : LinkAnswerApprovalRequest =  // LinkAnswerApprovalRequest | 
-            //val result : BrowserAnnounce200Response = apiInstance.linkAnswerApproval(approvalId, linkAnswerApprovalRequest)
+            //val result : ContextsRemove200Response = apiInstance.linkAnswerApproval(approvalId, linkAnswerApprovalRequest)
             //result shouldBe ("TODO")
         }
 
@@ -70,7 +70,7 @@ class LinkApiTest : ShouldSpec() {
         should("test linkDeleteFile") {
             // uncomment below to test linkDeleteFile
             //val path : kotlin.String = path_example // kotlin.String | Relative to the partner's folder — data/…, .claude/skills/…, .agents/skills/…, .claude/agents/<name>.md, CLAUDE.md or AGENTS.md. Slashes may be sent encoded (%2F).
-            //val result : BrowserAnnounce200Response = apiInstance.linkDeleteFile(path)
+            //val result : ContextsRemove200Response = apiInstance.linkDeleteFile(path)
             //result shouldBe ("TODO")
         }
 
@@ -101,7 +101,7 @@ class LinkApiTest : ShouldSpec() {
         should("test linkRemoveDevice") {
             // uncomment below to test linkRemoveDevice
             //val deviceId : kotlin.String = deviceId_example // kotlin.String | The device's `id` from `link.status`.
-            //val result : BrowserAnnounce200Response = apiInstance.linkRemoveDevice(deviceId)
+            //val result : ContextsRemove200Response = apiInstance.linkRemoveDevice(deviceId)
             //result shouldBe ("TODO")
         }
 

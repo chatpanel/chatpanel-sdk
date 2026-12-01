@@ -28,7 +28,7 @@ import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.apis.TeamsApi
 import net.chatpanel.sdk.models.ErrorResponse
-import net.chatpanel.sdk.models.InlineObject
+import net.chatpanel.sdk.models.InlineObject1
 import net.chatpanel.sdk.models.PrefsDelete200Response
 import net.chatpanel.sdk.models.TeamRunCreate
 import net.chatpanel.sdk.models.TeamsAnswerRequest
@@ -50,7 +50,7 @@ class TeamsApiTest : ShouldSpec() {
             // uncomment below to test teamsAnswer
             //val runId : kotlin.String = runId_example // kotlin.String | 
             //val teamsAnswerRequest : TeamsAnswerRequest =  // TeamsAnswerRequest | 
-            //val result : InlineObject = apiInstance.teamsAnswer(runId, teamsAnswerRequest)
+            //val result : InlineObject1 = apiInstance.teamsAnswer(runId, teamsAnswerRequest)
             //result shouldBe ("TODO")
         }
 
@@ -59,7 +59,7 @@ class TeamsApiTest : ShouldSpec() {
             // uncomment below to test teamsAppendRunEvents
             //val runId : kotlin.String = runId_example // kotlin.String | 
             //val teamsAppendRunEventsRequest : TeamsAppendRunEventsRequest =  // TeamsAppendRunEventsRequest | 
-            //val result : InlineObject = apiInstance.teamsAppendRunEvents(runId, teamsAppendRunEventsRequest)
+            //val result : InlineObject1 = apiInstance.teamsAppendRunEvents(runId, teamsAppendRunEventsRequest)
             //result shouldBe ("TODO")
         }
 
@@ -76,7 +76,7 @@ class TeamsApiTest : ShouldSpec() {
             // uncomment below to test teamsClaim
             //val runId : kotlin.String = runId_example // kotlin.String | 
             //val teamsClaimRequest : TeamsClaimRequest =  // TeamsClaimRequest | 
-            //val result : InlineObject = apiInstance.teamsClaim(runId, teamsClaimRequest)
+            //val result : InlineObject1 = apiInstance.teamsClaim(runId, teamsClaimRequest)
             //result shouldBe ("TODO")
         }
 
@@ -84,7 +84,7 @@ class TeamsApiTest : ShouldSpec() {
         should("test teamsCreateRun") {
             // uncomment below to test teamsCreateRun
             //val teamRunCreate : TeamRunCreate =  // TeamRunCreate | 
-            //val result : InlineObject = apiInstance.teamsCreateRun(teamRunCreate)
+            //val result : InlineObject1 = apiInstance.teamsCreateRun(teamRunCreate)
             //result shouldBe ("TODO")
         }
 
@@ -93,7 +93,7 @@ class TeamsApiTest : ShouldSpec() {
             // uncomment below to test teamsDecide
             //val runId : kotlin.String = runId_example // kotlin.String | 
             //val teamsDecideRequest : TeamsDecideRequest =  // TeamsDecideRequest | 
-            //val result : InlineObject = apiInstance.teamsDecide(runId, teamsDecideRequest)
+            //val result : InlineObject1 = apiInstance.teamsDecide(runId, teamsDecideRequest)
             //result shouldBe ("TODO")
         }
 
@@ -110,7 +110,7 @@ class TeamsApiTest : ShouldSpec() {
             // uncomment below to test teamsGetRun
             //val runId : kotlin.String = runId_example // kotlin.String | 
             //val events : kotlin.Boolean = true // kotlin.Boolean | 
-            //val result : InlineObject = apiInstance.teamsGetRun(runId, events)
+            //val result : InlineObject1 = apiInstance.teamsGetRun(runId, events)
             //result shouldBe ("TODO")
         }
 
@@ -119,7 +119,7 @@ class TeamsApiTest : ShouldSpec() {
             // uncomment below to test teamsHandoff
             //val runId : kotlin.String = runId_example // kotlin.String | 
             //val teamsHandoffRequest : TeamsHandoffRequest =  // TeamsHandoffRequest | 
-            //val result : InlineObject = apiInstance.teamsHandoff(runId, teamsHandoffRequest)
+            //val result : InlineObject1 = apiInstance.teamsHandoff(runId, teamsHandoffRequest)
             //result shouldBe ("TODO")
         }
 
@@ -137,7 +137,7 @@ class TeamsApiTest : ShouldSpec() {
             // uncomment below to test teamsPost
             //val runId : kotlin.String = runId_example // kotlin.String | 
             //val teamsPostRequest : TeamsPostRequest =  // TeamsPostRequest | 
-            //val result : InlineObject = apiInstance.teamsPost(runId, teamsPostRequest)
+            //val result : InlineObject1 = apiInstance.teamsPost(runId, teamsPostRequest)
             //result shouldBe ("TODO")
         }
 
@@ -146,7 +146,7 @@ class TeamsApiTest : ShouldSpec() {
             // uncomment below to test teamsRemoveThread
             //val runId : kotlin.String = runId_example // kotlin.String | 
             //val threadId : kotlin.String = threadId_example // kotlin.String | 
-            //val result : InlineObject = apiInstance.teamsRemoveThread(runId, threadId)
+            //val result : InlineObject1 = apiInstance.teamsRemoveThread(runId, threadId)
             //result shouldBe ("TODO")
         }
 
@@ -163,7 +163,7 @@ class TeamsApiTest : ShouldSpec() {
         should("test teamsStopRun") {
             // uncomment below to test teamsStopRun
             //val runId : kotlin.String = runId_example // kotlin.String | 
-            //val result : InlineObject = apiInstance.teamsStopRun(runId)
+            //val result : InlineObject1 = apiInstance.teamsStopRun(runId)
             //result shouldBe ("TODO")
         }
 

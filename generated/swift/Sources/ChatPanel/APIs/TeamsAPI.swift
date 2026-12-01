@@ -15,9 +15,9 @@ open class TeamsAPI {
      - parameter runId: (path)  
      - parameter teamsAnswerRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: InlineObject
+     - returns: InlineObject1
      */
-    open class func teamsAnswer(runId: String, teamsAnswerRequest: TeamsAnswerRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject {
+    open class func teamsAnswer(runId: String, teamsAnswerRequest: TeamsAnswerRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject1 {
         return try await teamsAnswerWithRequestBuilder(runId: runId, teamsAnswerRequest: teamsAnswerRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -30,9 +30,9 @@ open class TeamsAPI {
      - parameter runId: (path)  
      - parameter teamsAnswerRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<InlineObject> 
+     - returns: RequestBuilder<InlineObject1> 
      */
-    open class func teamsAnswerWithRequestBuilder(runId: String, teamsAnswerRequest: TeamsAnswerRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject> {
+    open class func teamsAnswerWithRequestBuilder(runId: String, teamsAnswerRequest: TeamsAnswerRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject1> {
         var localVariablePath = "/v1/teams/runs/{runId}/answer"
         let runIdPreEscape = "\(APIHelper.mapValueToPathItem(runId))"
         let runIdPostEscape = runIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -48,7 +48,7 @@ open class TeamsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<InlineObject>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<InlineObject1>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -59,9 +59,9 @@ open class TeamsAPI {
      - parameter runId: (path)  
      - parameter teamsAppendRunEventsRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: InlineObject
+     - returns: InlineObject1
      */
-    open class func teamsAppendRunEvents(runId: String, teamsAppendRunEventsRequest: TeamsAppendRunEventsRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject {
+    open class func teamsAppendRunEvents(runId: String, teamsAppendRunEventsRequest: TeamsAppendRunEventsRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject1 {
         return try await teamsAppendRunEventsWithRequestBuilder(runId: runId, teamsAppendRunEventsRequest: teamsAppendRunEventsRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -74,9 +74,9 @@ open class TeamsAPI {
      - parameter runId: (path)  
      - parameter teamsAppendRunEventsRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<InlineObject> 
+     - returns: RequestBuilder<InlineObject1> 
      */
-    open class func teamsAppendRunEventsWithRequestBuilder(runId: String, teamsAppendRunEventsRequest: TeamsAppendRunEventsRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject> {
+    open class func teamsAppendRunEventsWithRequestBuilder(runId: String, teamsAppendRunEventsRequest: TeamsAppendRunEventsRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject1> {
         var localVariablePath = "/v1/teams/runs/{runId}/events"
         let runIdPreEscape = "\(APIHelper.mapValueToPathItem(runId))"
         let runIdPostEscape = runIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -92,7 +92,7 @@ open class TeamsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<InlineObject>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<InlineObject1>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -145,9 +145,9 @@ open class TeamsAPI {
      - parameter runId: (path)  
      - parameter teamsClaimRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: InlineObject
+     - returns: InlineObject1
      */
-    open class func teamsClaim(runId: String, teamsClaimRequest: TeamsClaimRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject {
+    open class func teamsClaim(runId: String, teamsClaimRequest: TeamsClaimRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject1 {
         return try await teamsClaimWithRequestBuilder(runId: runId, teamsClaimRequest: teamsClaimRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -160,9 +160,9 @@ open class TeamsAPI {
      - parameter runId: (path)  
      - parameter teamsClaimRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<InlineObject> 
+     - returns: RequestBuilder<InlineObject1> 
      */
-    open class func teamsClaimWithRequestBuilder(runId: String, teamsClaimRequest: TeamsClaimRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject> {
+    open class func teamsClaimWithRequestBuilder(runId: String, teamsClaimRequest: TeamsClaimRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject1> {
         var localVariablePath = "/v1/teams/runs/{runId}/claim"
         let runIdPreEscape = "\(APIHelper.mapValueToPathItem(runId))"
         let runIdPostEscape = runIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -178,7 +178,7 @@ open class TeamsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<InlineObject>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<InlineObject1>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -188,9 +188,9 @@ open class TeamsAPI {
      
      - parameter teamRunCreate: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: InlineObject
+     - returns: InlineObject1
      */
-    open class func teamsCreateRun(teamRunCreate: TeamRunCreate, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject {
+    open class func teamsCreateRun(teamRunCreate: TeamRunCreate, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject1 {
         return try await teamsCreateRunWithRequestBuilder(teamRunCreate: teamRunCreate, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -202,9 +202,9 @@ open class TeamsAPI {
        - name: gatewayToken
      - parameter teamRunCreate: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<InlineObject> 
+     - returns: RequestBuilder<InlineObject1> 
      */
-    open class func teamsCreateRunWithRequestBuilder(teamRunCreate: TeamRunCreate, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject> {
+    open class func teamsCreateRunWithRequestBuilder(teamRunCreate: TeamRunCreate, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject1> {
         let localVariablePath = "/v1/teams/runs"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: teamRunCreate, codableHelper: apiConfiguration.codableHelper)
@@ -217,7 +217,7 @@ open class TeamsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<InlineObject>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<InlineObject1>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -228,9 +228,9 @@ open class TeamsAPI {
      - parameter runId: (path)  
      - parameter teamsDecideRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: InlineObject
+     - returns: InlineObject1
      */
-    open class func teamsDecide(runId: String, teamsDecideRequest: TeamsDecideRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject {
+    open class func teamsDecide(runId: String, teamsDecideRequest: TeamsDecideRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject1 {
         return try await teamsDecideWithRequestBuilder(runId: runId, teamsDecideRequest: teamsDecideRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -243,9 +243,9 @@ open class TeamsAPI {
      - parameter runId: (path)  
      - parameter teamsDecideRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<InlineObject> 
+     - returns: RequestBuilder<InlineObject1> 
      */
-    open class func teamsDecideWithRequestBuilder(runId: String, teamsDecideRequest: TeamsDecideRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject> {
+    open class func teamsDecideWithRequestBuilder(runId: String, teamsDecideRequest: TeamsDecideRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject1> {
         var localVariablePath = "/v1/teams/runs/{runId}/decide"
         let runIdPreEscape = "\(APIHelper.mapValueToPathItem(runId))"
         let runIdPostEscape = runIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -261,7 +261,7 @@ open class TeamsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<InlineObject>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<InlineObject1>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -314,9 +314,9 @@ open class TeamsAPI {
      - parameter runId: (path)  
      - parameter events: (query)  (optional)
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: InlineObject
+     - returns: InlineObject1
      */
-    open class func teamsGetRun(runId: String, events: Bool? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject {
+    open class func teamsGetRun(runId: String, events: Bool? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject1 {
         return try await teamsGetRunWithRequestBuilder(runId: runId, events: events, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -329,9 +329,9 @@ open class TeamsAPI {
      - parameter runId: (path)  
      - parameter events: (query)  (optional)
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<InlineObject> 
+     - returns: RequestBuilder<InlineObject1> 
      */
-    open class func teamsGetRunWithRequestBuilder(runId: String, events: Bool? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject> {
+    open class func teamsGetRunWithRequestBuilder(runId: String, events: Bool? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject1> {
         var localVariablePath = "/v1/teams/runs/{runId}"
         let runIdPreEscape = "\(APIHelper.mapValueToPathItem(runId))"
         let runIdPostEscape = runIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -350,7 +350,7 @@ open class TeamsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<InlineObject>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<InlineObject1>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -361,9 +361,9 @@ open class TeamsAPI {
      - parameter runId: (path)  
      - parameter teamsHandoffRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: InlineObject
+     - returns: InlineObject1
      */
-    open class func teamsHandoff(runId: String, teamsHandoffRequest: TeamsHandoffRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject {
+    open class func teamsHandoff(runId: String, teamsHandoffRequest: TeamsHandoffRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject1 {
         return try await teamsHandoffWithRequestBuilder(runId: runId, teamsHandoffRequest: teamsHandoffRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -376,9 +376,9 @@ open class TeamsAPI {
      - parameter runId: (path)  
      - parameter teamsHandoffRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<InlineObject> 
+     - returns: RequestBuilder<InlineObject1> 
      */
-    open class func teamsHandoffWithRequestBuilder(runId: String, teamsHandoffRequest: TeamsHandoffRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject> {
+    open class func teamsHandoffWithRequestBuilder(runId: String, teamsHandoffRequest: TeamsHandoffRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject1> {
         var localVariablePath = "/v1/teams/runs/{runId}/handoff"
         let runIdPreEscape = "\(APIHelper.mapValueToPathItem(runId))"
         let runIdPostEscape = runIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -394,7 +394,7 @@ open class TeamsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<InlineObject>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<InlineObject1>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -450,9 +450,9 @@ open class TeamsAPI {
      - parameter runId: (path)  
      - parameter teamsPostRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: InlineObject
+     - returns: InlineObject1
      */
-    open class func teamsPost(runId: String, teamsPostRequest: TeamsPostRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject {
+    open class func teamsPost(runId: String, teamsPostRequest: TeamsPostRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject1 {
         return try await teamsPostWithRequestBuilder(runId: runId, teamsPostRequest: teamsPostRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -465,9 +465,9 @@ open class TeamsAPI {
      - parameter runId: (path)  
      - parameter teamsPostRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<InlineObject> 
+     - returns: RequestBuilder<InlineObject1> 
      */
-    open class func teamsPostWithRequestBuilder(runId: String, teamsPostRequest: TeamsPostRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject> {
+    open class func teamsPostWithRequestBuilder(runId: String, teamsPostRequest: TeamsPostRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject1> {
         var localVariablePath = "/v1/teams/runs/{runId}/post"
         let runIdPreEscape = "\(APIHelper.mapValueToPathItem(runId))"
         let runIdPostEscape = runIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -483,7 +483,7 @@ open class TeamsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<InlineObject>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<InlineObject1>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -494,9 +494,9 @@ open class TeamsAPI {
      - parameter runId: (path)  
      - parameter threadId: (path)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: InlineObject
+     - returns: InlineObject1
      */
-    open class func teamsRemoveThread(runId: String, threadId: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject {
+    open class func teamsRemoveThread(runId: String, threadId: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject1 {
         return try await teamsRemoveThreadWithRequestBuilder(runId: runId, threadId: threadId, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -509,9 +509,9 @@ open class TeamsAPI {
      - parameter runId: (path)  
      - parameter threadId: (path)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<InlineObject> 
+     - returns: RequestBuilder<InlineObject1> 
      */
-    open class func teamsRemoveThreadWithRequestBuilder(runId: String, threadId: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject> {
+    open class func teamsRemoveThreadWithRequestBuilder(runId: String, threadId: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject1> {
         var localVariablePath = "/v1/teams/runs/{runId}/threads/{threadId}"
         let runIdPreEscape = "\(APIHelper.mapValueToPathItem(runId))"
         let runIdPostEscape = runIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -530,7 +530,7 @@ open class TeamsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<InlineObject>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<InlineObject1>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -587,9 +587,9 @@ open class TeamsAPI {
      
      - parameter runId: (path)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: InlineObject
+     - returns: InlineObject1
      */
-    open class func teamsStopRun(runId: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject {
+    open class func teamsStopRun(runId: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject1 {
         return try await teamsStopRunWithRequestBuilder(runId: runId, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -601,9 +601,9 @@ open class TeamsAPI {
        - name: gatewayToken
      - parameter runId: (path)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<InlineObject> 
+     - returns: RequestBuilder<InlineObject1> 
      */
-    open class func teamsStopRunWithRequestBuilder(runId: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject> {
+    open class func teamsStopRunWithRequestBuilder(runId: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject1> {
         var localVariablePath = "/v1/teams/runs/{runId}/stop"
         let runIdPreEscape = "\(APIHelper.mapValueToPathItem(runId))"
         let runIdPostEscape = runIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -619,7 +619,7 @@ open class TeamsAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<InlineObject>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<InlineObject1>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }

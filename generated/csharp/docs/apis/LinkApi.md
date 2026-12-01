@@ -18,7 +18,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 <a id="linkanswerapproval"></a>
 # **LinkAnswerApproval**
-> BrowserAnnounce200Response LinkAnswerApproval (string approvalId, LinkAnswerApprovalRequest linkAnswerApprovalRequest)
+> ContextsRemove200Response LinkAnswerApproval (string approvalId, LinkAnswerApprovalRequest linkAnswerApprovalRequest)
 
 The owner's answer — once, this action for the rest of the conversation, everything in it, or no.
 
@@ -34,7 +34,7 @@ No answer within the agent's own wait (10 minutes) is a no; revoking the partner
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 
@@ -122,7 +122,7 @@ This endpoint does not need any parameter.
 
 <a id="linkdeletefile"></a>
 # **LinkDeleteFile**
-> BrowserAnnounce200Response LinkDeleteFile (string path)
+> ContextsRemove200Response LinkDeleteFile (string path)
 
 Remove a file from the partner's folder (never a folder).
 
@@ -135,7 +135,7 @@ Remove a file from the partner's folder (never a folder).
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 
@@ -271,7 +271,7 @@ The raw bytes (`application/octet-stream`). `path` is relative to the folder; sl
 
 <a id="linkremovedevice"></a>
 # **LinkRemoveDevice**
-> BrowserAnnounce200Response LinkRemoveDevice (string deviceId)
+> ContextsRemove200Response LinkRemoveDevice (string deviceId)
 
 Remove a paired device now — its relay room, its key and its open connection.
 
@@ -284,7 +284,7 @@ Remove a paired device now — its relay room, its key and its open connection.
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 

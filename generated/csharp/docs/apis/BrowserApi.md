@@ -12,7 +12,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 <a id="browserannounce"></a>
 # **BrowserAnnounce**
-> BrowserAnnounce200Response BrowserAnnounce (BrowserAnnounce browserAnnounce)
+> ContextsRemove200Response BrowserAnnounce (BrowserAnnounce browserAnnounce)
 
 The browser says what it offers — its page tool spec and guidance.
 
@@ -25,7 +25,7 @@ The browser says what it offers — its page tool spec and guidance.
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 
@@ -89,7 +89,7 @@ Carried to the connected browser, which runs it on the task's own tab through th
 
 <a id="browserresult"></a>
 # **BrowserResult**
-> BrowserAnnounce200Response BrowserResult (BrowserResult browserResult)
+> ContextsRemove200Response BrowserResult (BrowserResult browserResult)
 
 The browser answers a call it ran. Only the session the call went to may answer it.
 
@@ -102,7 +102,7 @@ The browser answers a call it ran. Only the session the call went to may answer 
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 

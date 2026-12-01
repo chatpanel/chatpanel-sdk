@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **ok** | **Boolean** |  |  |
-| **project** | [**Project**](Project.md) |  |  |
+| **run** | [**TeamRun**](TeamRun.md) |  |  |
 
 ## Example
 
@@ -14,7 +14,7 @@ require 'chatpanel'
 
 instance = ChatPanel::InlineObject1.new(
   ok: null,
-  project: null
+  run: null
 )
 ```
 

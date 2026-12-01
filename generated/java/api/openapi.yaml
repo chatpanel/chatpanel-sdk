@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.47.0
+  version: 0.48.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -34,6 +34,9 @@ security:
 tags:
 - description: "Liveness, identity and pairing."
   name: gateway
+- description: "What chats, notes and meetings are about, across kinds — made, filed\
+    \ and suggested."
+  name: contexts
 - description: What the gateway can route to.
   name: models
 - description: "Several models as one — union, draft + target, fallback."
@@ -4660,6 +4663,226 @@ paths:
       x-accepts:
       - application/json
       - audio/wav
+  /v1/contexts:
+    get:
+      description: |
+        A context groups chats, notes and meetings across kinds ("Product launch", "Kitchen remodel"). It
+        is a record in the library every client syncs, so one made here appears in the panel, the desktop
+        and the phones on their next pull. Busiest first.
+      operationId: contexts.list
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/contexts_list_200_response"
+          description: The contexts.
+      summary: "The person's contexts — what their chats, notes and meetings are about\
+        \ — with what each holds."
+      tags:
+      - contexts
+      x-chatpanel-since: 0.141.0
+      x-chatpanel-auth: open
+      x-chatpanel-scope: on this machine
+      x-accepts:
+      - application/json
+    post:
+      operationId: contexts.create
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContextEdit"
+        required: true
+      responses:
+        "200":
+          $ref: "#/components/responses/ContextResult"
+        "400":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: Make a context.
+      tags:
+      - contexts
+      x-chatpanel-since: 0.141.0
+      x-chatpanel-auth: token
+      x-chatpanel-scope: on this machine
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /v1/contexts/suggest:
+    post:
+      description: |
+        By words — the item's title and text against each context's name, keywords and what it already
+        holds. Pass an item's `id`, or a `title` and `text` for something not saved yet.
+      operationId: contexts.suggest
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/contexts_suggest_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/contexts_suggest_200_response"
+          description: "The suggestions, best first."
+      summary: "Which contexts a chat, note or meeting probably belongs to — a suggestion,\
+        \ never filed by itself."
+      tags:
+      - contexts
+      x-chatpanel-since: 0.141.0
+      x-chatpanel-auth: open
+      x-chatpanel-scope: on this machine
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /v1/contexts/{contextId}:
+    delete:
+      operationId: contexts.remove
+      parameters:
+      - $ref: "#/components/parameters/ContextId"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/contexts_remove_200_response"
+          description: Deleted.
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/Error"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: "Delete a context. Its chats, notes and meetings stay."
+      tags:
+      - contexts
+      x-chatpanel-since: 0.141.0
+      x-chatpanel-auth: token
+      x-chatpanel-scope: on this machine
+      x-accepts:
+      - application/json
+    get:
+      operationId: contexts.get
+      parameters:
+      - $ref: "#/components/parameters/ContextId"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/contexts_get_200_response"
+          description: "The context and its items, newest first."
+        "404":
+          $ref: "#/components/responses/Error"
+      summary: "A context and what it holds — each item by id, kind and title, never\
+        \ its body."
+      tags:
+      - contexts
+      x-chatpanel-since: 0.141.0
+      x-chatpanel-auth: open
+      x-chatpanel-scope: on this machine
+      x-accepts:
+      - application/json
+    parameters:
+    - $ref: "#/components/parameters/ContextId"
+    patch:
+      operationId: contexts.edit
+      parameters:
+      - $ref: "#/components/parameters/ContextId"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContextEdit"
+        required: true
+      responses:
+        "200":
+          $ref: "#/components/responses/ContextResult"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/Error"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: "Rename a context, or change its colour, what it is about or its keywords."
+      tags:
+      - contexts
+      x-chatpanel-since: 0.141.0
+      x-chatpanel-auth: token
+      x-chatpanel-scope: on this machine
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /v1/contexts/{contextId}/items:
+    parameters:
+    - $ref: "#/components/parameters/ContextId"
+    post:
+      description: |
+        One write to the context, never to the items; each item keeps its own clock there, so two devices
+        filing at once both count.
+      operationId: contexts.items
+      parameters:
+      - $ref: "#/components/parameters/ContextId"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/contexts_items_request"
+        required: true
+      responses:
+        "200":
+          $ref: "#/components/responses/ContextResult"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/Error"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: "Put chats, notes or meetings in a context, or take them out — the\
+        \ items themselves are untouched."
+      tags:
+      - contexts
+      x-chatpanel-since: 0.141.0
+      x-chatpanel-auth: token
+      x-chatpanel-scope: on this machine
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /v1/contexts/{contextId}/scope:
+    get:
+      operationId: contexts.scope
+      parameters:
+      - $ref: "#/components/parameters/ContextId"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/contexts_scope_200_response"
+          description: The scope.
+        "404":
+          $ref: "#/components/responses/Error"
+      summary: What a turn inside a context searches (its item ids) and the one line
+        it is told.
+      tags:
+      - contexts
+      x-chatpanel-since: 0.141.0
+      x-chatpanel-auth: open
+      x-chatpanel-scope: on this machine
+      x-accepts:
+      - application/json
+    parameters:
+    - $ref: "#/components/parameters/ContextId"
   /v1/voice/embed:
     post:
       description: |
@@ -4844,7 +5067,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/browser_announce_200_response"
+                $ref: "#/components/schemas/contexts_remove_200_response"
           description: Accepted.
         "400":
           $ref: "#/components/responses/Error"
@@ -4877,7 +5100,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/browser_announce_200_response"
+                $ref: "#/components/schemas/contexts_remove_200_response"
           description: Accepted.
         "400":
           $ref: "#/components/responses/Error"
@@ -5032,7 +5255,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/browser_announce_200_response"
+                $ref: "#/components/schemas/contexts_remove_200_response"
           description: Removed.
         "403":
           $ref: "#/components/responses/Forbidden"
@@ -5130,7 +5353,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/browser_announce_200_response"
+                $ref: "#/components/schemas/contexts_remove_200_response"
           description: Answered; the agent carries on.
         "400":
           $ref: "#/components/responses/Error"
@@ -5191,7 +5414,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/browser_announce_200_response"
+                $ref: "#/components/schemas/contexts_remove_200_response"
           description: Removed.
         "400":
           $ref: "#/components/responses/Error"
@@ -5291,6 +5514,15 @@ paths:
       - application/json
 components:
   parameters:
+    ContextId:
+      explode: false
+      in: path
+      name: contextId
+      required: true
+      schema:
+        pattern: "^context:[A-Za-z0-9_-]{1,80}$"
+        type: string
+      style: simple
     LinkFilePath:
       description: "Relative to the partner's folder — data/…, .claude/skills/…, .agents/skills/…\
         , .claude/agents/<name>.md, CLAUDE.md or AGENTS.md. Slashes may be sent encoded\
@@ -5353,6 +5585,12 @@ components:
         type: string
       style: simple
   responses:
+    ContextResult:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/inline_object"
+      description: The context as it now stands.
     Error:
       content:
         application/json:
@@ -5375,15 +5613,112 @@ components:
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/inline_object"
+            $ref: "#/components/schemas/inline_object_1"
       description: The run as it now stands.
     ProjectResult:
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/inline_object_1"
+            $ref: "#/components/schemas/inline_object_2"
       description: The project as it now stands.
   schemas:
+    Context:
+      example:
+        id: id
+        title: title
+        color: blue
+        about: about
+        keywords:
+        - keywords
+        - keywords
+        - keywords
+        - keywords
+        - keywords
+        counts:
+          chat: 0
+          note: 6
+          meeting: 1
+          brief: 5
+        last: 5
+        updatedAt: 2
+      properties:
+        id:
+          pattern: "^context:"
+          type: string
+        title:
+          maxLength: 80
+          type: string
+        color:
+          enum:
+          - blue
+          - orange
+          - green
+          - purple
+          - pink
+          - teal
+          - gray
+          type: string
+        about:
+          maxLength: 600
+          type: string
+        keywords:
+          items:
+            maxLength: 40
+            type: string
+          maxItems: 16
+          type: array
+          default: null
+        counts:
+          $ref: "#/components/schemas/Context_counts"
+        last:
+          description: The newest item's time (ms).
+          format: int64
+          type: integer
+        updatedAt:
+          format: int64
+          type: integer
+      required:
+      - about
+      - color
+      - id
+      - keywords
+      - title
+      - updatedAt
+    ContextEdit:
+      example:
+        name: name
+        color: blue
+        about: about
+        keywords:
+        - keywords
+        - keywords
+        - keywords
+        - keywords
+        - keywords
+      properties:
+        name:
+          maxLength: 80
+          type: string
+        color:
+          enum:
+          - blue
+          - orange
+          - green
+          - purple
+          - pink
+          - teal
+          - gray
+          type: string
+        about:
+          maxLength: 600
+          type: string
+        keywords:
+          items:
+            maxLength: 40
+            type: string
+          maxItems: 16
+          type: array
+          default: null
     AnyObject:
       additionalProperties: true
       description: A domain object whose shape is owned by `@chatpanel/events`; the
@@ -12281,6 +12616,229 @@ components:
           type: string
       required:
       - input
+    contexts_list_200_response:
+      example:
+        ok: true
+        contexts:
+        - id: id
+          title: title
+          color: blue
+          about: about
+          keywords:
+          - keywords
+          - keywords
+          - keywords
+          - keywords
+          - keywords
+          counts:
+            chat: 0
+            note: 6
+            meeting: 1
+            brief: 5
+          last: 5
+          updatedAt: 2
+        - id: id
+          title: title
+          color: blue
+          about: about
+          keywords:
+          - keywords
+          - keywords
+          - keywords
+          - keywords
+          - keywords
+          counts:
+            chat: 0
+            note: 6
+            meeting: 1
+            brief: 5
+          last: 5
+          updatedAt: 2
+      properties:
+        ok:
+          type: boolean
+        contexts:
+          items:
+            $ref: "#/components/schemas/Context"
+          type: array
+          default: null
+      required:
+      - contexts
+      - ok
+    contexts_suggest_request:
+      properties:
+        id:
+          maxLength: 220
+          type: string
+        title:
+          maxLength: 400
+          type: string
+        text:
+          maxLength: 20000
+          type: string
+        limit:
+          default: 3
+          maximum: 8
+          minimum: 1
+          type: integer
+    contexts_suggest_200_response_suggestions_inner:
+      example:
+        id: id
+        title: title
+        score: 0.8008281904610115
+        why: why
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        score:
+          type: number
+        why:
+          type: string
+      required:
+      - id
+      - score
+      - title
+      - why
+    contexts_suggest_200_response:
+      example:
+        ok: true
+        suggestions:
+        - id: id
+          title: title
+          score: 0.8008281904610115
+          why: why
+        - id: id
+          title: title
+          score: 0.8008281904610115
+          why: why
+      properties:
+        ok:
+          type: boolean
+        suggestions:
+          items:
+            $ref: "#/components/schemas/contexts_suggest_200_response_suggestions_inner"
+          type: array
+          default: null
+      required:
+      - ok
+      - suggestions
+    contexts_get_200_response_items_inner:
+      example:
+        id: id
+        kind: chat
+        title: title
+        updatedAt: 0
+      properties:
+        id:
+          type: string
+        kind:
+          enum:
+          - chat
+          - note
+          - meeting
+          - brief
+          type: string
+        title:
+          type: string
+        updatedAt:
+          format: int64
+          type: integer
+      required:
+      - id
+      - kind
+      - title
+      - updatedAt
+    contexts_get_200_response:
+      example:
+        ok: true
+        context:
+          id: id
+          title: title
+          color: blue
+          about: about
+          keywords:
+          - keywords
+          - keywords
+          - keywords
+          - keywords
+          - keywords
+          counts:
+            chat: 0
+            note: 6
+            meeting: 1
+            brief: 5
+          last: 5
+          updatedAt: 2
+        items:
+        - id: id
+          kind: chat
+          title: title
+          updatedAt: 0
+        - id: id
+          kind: chat
+          title: title
+          updatedAt: 0
+      properties:
+        ok:
+          type: boolean
+        context:
+          $ref: "#/components/schemas/Context"
+        items:
+          items:
+            $ref: "#/components/schemas/contexts_get_200_response_items_inner"
+          type: array
+          default: null
+      required:
+      - context
+      - items
+      - ok
+    contexts_remove_200_response:
+      example:
+        ok: true
+      properties:
+        ok:
+          type: boolean
+      required:
+      - ok
+    contexts_items_request:
+      properties:
+        add:
+          items:
+            pattern: "^(chat|note|meeting|brief):"
+            type: string
+          maxItems: 500
+          type: array
+          default: null
+        remove:
+          items:
+            pattern: "^(chat|note|meeting|brief):"
+            type: string
+          maxItems: 500
+          type: array
+          default: null
+    contexts_scope_200_response:
+      example:
+        ok: true
+        ids:
+        - ids
+        - ids
+        line: line
+      properties:
+        ok:
+          type: boolean
+        ids:
+          items:
+            type: string
+          type: array
+          default: null
+        line:
+          type: string
+      required:
+      - ids
+      - line
+      - ok
     voice_embed_200_response:
       example:
         vec:
@@ -12307,14 +12865,6 @@ components:
       - model
       - seconds
       - vec
-    browser_announce_200_response:
-      example:
-        ok: true
-      properties:
-        ok:
-          type: boolean
-      required:
-      - ok
     link_approvals_200_response:
       example:
         pending:
@@ -12375,6 +12925,21 @@ components:
           default: null
       required:
       - files
+    Context_counts:
+      example:
+        chat: 0
+        note: 6
+        meeting: 1
+        brief: 5
+      properties:
+        chat:
+          type: integer
+        note:
+          type: integer
+        meeting:
+          type: integer
+        brief:
+          type: integer
     ErrorResponse_error_oneOf:
       properties:
         message:
@@ -13534,6 +14099,35 @@ components:
     inline_object:
       example:
         ok: true
+        context:
+          id: id
+          title: title
+          color: blue
+          about: about
+          keywords:
+          - keywords
+          - keywords
+          - keywords
+          - keywords
+          - keywords
+          counts:
+            chat: 0
+            note: 6
+            meeting: 1
+            brief: 5
+          last: 5
+          updatedAt: 2
+      properties:
+        ok:
+          type: boolean
+        context:
+          $ref: "#/components/schemas/Context"
+      required:
+      - context
+      - ok
+    inline_object_1:
+      example:
+        ok: true
         run:
           id: id
           client: client
@@ -13559,7 +14153,7 @@ components:
       required:
       - ok
       - run
-    inline_object_1:
+    inline_object_2:
       example:
         ok: true
         project:

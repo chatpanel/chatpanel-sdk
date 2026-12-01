@@ -28,7 +28,7 @@ import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.apis.ProjectsApi
 import net.chatpanel.sdk.models.ErrorResponse
-import net.chatpanel.sdk.models.InlineObject1
+import net.chatpanel.sdk.models.InlineObject2
 import net.chatpanel.sdk.models.PrefsDelete200Response
 import net.chatpanel.sdk.models.ProjectsCreateRequest
 import net.chatpanel.sdk.models.ProjectsJobBoard200Response
@@ -48,7 +48,7 @@ class ProjectsApiTest : ShouldSpec() {
             // uncomment below to test projectsAppendEvents
             //val projectId : kotlin.String = projectId_example // kotlin.String | 
             //val teamsAppendRunEventsRequest : TeamsAppendRunEventsRequest =  // TeamsAppendRunEventsRequest | 
-            //val result : InlineObject1 = apiInstance.projectsAppendEvents(projectId, teamsAppendRunEventsRequest)
+            //val result : InlineObject2 = apiInstance.projectsAppendEvents(projectId, teamsAppendRunEventsRequest)
             //result shouldBe ("TODO")
         }
 
@@ -67,7 +67,7 @@ class ProjectsApiTest : ShouldSpec() {
         should("test projectsCreate") {
             // uncomment below to test projectsCreate
             //val projectsCreateRequest : ProjectsCreateRequest =  // ProjectsCreateRequest | 
-            //val result : InlineObject1 = apiInstance.projectsCreate(projectsCreateRequest)
+            //val result : InlineObject2 = apiInstance.projectsCreate(projectsCreateRequest)
             //result shouldBe ("TODO")
         }
 
@@ -93,7 +93,7 @@ class ProjectsApiTest : ShouldSpec() {
             // uncomment below to test projectsGet
             //val projectId : kotlin.String = projectId_example // kotlin.String | 
             //val events : kotlin.Boolean = true // kotlin.Boolean | 
-            //val result : InlineObject1 = apiInstance.projectsGet(projectId, events)
+            //val result : InlineObject2 = apiInstance.projectsGet(projectId, events)
             //result shouldBe ("TODO")
         }
 
@@ -119,7 +119,7 @@ class ProjectsApiTest : ShouldSpec() {
             //val projectId : kotlin.String = projectId_example // kotlin.String | 
             //val jobId : kotlin.String = jobId_example // kotlin.String | 
             //val projectsPatchJobRequest : ProjectsPatchJobRequest =  // ProjectsPatchJobRequest | 
-            //val result : InlineObject1 = apiInstance.projectsPatchJob(projectId, jobId, projectsPatchJobRequest)
+            //val result : InlineObject2 = apiInstance.projectsPatchJob(projectId, jobId, projectsPatchJobRequest)
             //result shouldBe ("TODO")
         }
 
@@ -128,7 +128,7 @@ class ProjectsApiTest : ShouldSpec() {
             // uncomment below to test projectsPostJob
             //val projectId : kotlin.String = projectId_example // kotlin.String | 
             //val projectsPostJobRequest : ProjectsPostJobRequest =  // ProjectsPostJobRequest | 
-            //val result : InlineObject1 = apiInstance.projectsPostJob(projectId, projectsPostJobRequest)
+            //val result : InlineObject2 = apiInstance.projectsPostJob(projectId, projectsPostJobRequest)
             //result shouldBe ("TODO")
         }
 

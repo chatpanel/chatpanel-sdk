@@ -17,7 +17,7 @@ Method | HTTP request | Description
 
 
 # **browserAnnounce**
-> BrowserAnnounce200Response browserAnnounce(browserAnnounce)
+> ContextsRemove200Response browserAnnounce(browserAnnounce)
 
 The browser says what it offers — its page tool spec and guidance.
 
@@ -48,7 +48,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 
@@ -109,7 +109,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **browserResult**
-> BrowserAnnounce200Response browserResult(browserResult)
+> ContextsRemove200Response browserResult(browserResult)
 
 The browser answers a call it ran. Only the session the call went to may answer it.
 
@@ -140,7 +140,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 

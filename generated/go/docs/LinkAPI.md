@@ -20,7 +20,7 @@ Method | HTTP request | Description
 
 ## LinkAnswerApproval
 
-> BrowserAnnounce200Response LinkAnswerApproval(ctx, approvalId).LinkAnswerApprovalRequest(linkAnswerApprovalRequest).Execute()
+> ContextsRemove200Response LinkAnswerApproval(ctx, approvalId).LinkAnswerApprovalRequest(linkAnswerApprovalRequest).Execute()
 
 The owner's answer — once, this action for the rest of the conversation, everything in it, or no.
 
@@ -49,7 +49,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `LinkAPI.LinkAnswerApproval``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `LinkAnswerApproval`: BrowserAnnounce200Response
+	// response from `LinkAnswerApproval`: ContextsRemove200Response
 	fmt.Fprintf(os.Stdout, "Response from `LinkAPI.LinkAnswerApproval`: %v\n", resp)
 }
 ```
@@ -74,7 +74,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 
@@ -212,7 +212,7 @@ Other parameters are passed through a pointer to a apiLinkApprovalsStreamRequest
 
 ## LinkDeleteFile
 
-> BrowserAnnounce200Response LinkDeleteFile(ctx, path).Execute()
+> ContextsRemove200Response LinkDeleteFile(ctx, path).Execute()
 
 Remove a file from the partner's folder (never a folder).
 
@@ -238,7 +238,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `LinkAPI.LinkDeleteFile``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `LinkDeleteFile`: BrowserAnnounce200Response
+	// response from `LinkDeleteFile`: ContextsRemove200Response
 	fmt.Fprintf(os.Stdout, "Response from `LinkAPI.LinkDeleteFile`: %v\n", resp)
 }
 ```
@@ -262,7 +262,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 
@@ -477,7 +477,7 @@ Name | Type | Description  | Notes
 
 ## LinkRemoveDevice
 
-> BrowserAnnounce200Response LinkRemoveDevice(ctx, deviceId).Execute()
+> ContextsRemove200Response LinkRemoveDevice(ctx, deviceId).Execute()
 
 Remove a paired device now — its relay room, its key and its open connection.
 
@@ -503,7 +503,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `LinkAPI.LinkRemoveDevice``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `LinkRemoveDevice`: BrowserAnnounce200Response
+	// response from `LinkRemoveDevice`: ContextsRemove200Response
 	fmt.Fprintf(os.Stdout, "Response from `LinkAPI.LinkRemoveDevice`: %v\n", resp)
 }
 ```
@@ -527,7 +527,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 

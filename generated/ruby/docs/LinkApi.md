@@ -19,7 +19,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 ## link_answer_approval
 
-> <BrowserAnnounce200Response> link_answer_approval(approval_id, link_answer_approval_request)
+> <ContextsRemove200Response> link_answer_approval(approval_id, link_answer_approval_request)
 
 The owner's answer — once, this action for the rest of the conversation, everything in it, or no.
 
@@ -58,7 +58,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<BrowserAnnounce200Response>, Integer, Hash)> link_answer_approval_with_http_info(approval_id, link_answer_approval_request)
+> <Array(<ContextsRemove200Response>, Integer, Hash)> link_answer_approval_with_http_info(approval_id, link_answer_approval_request)
 
 ```ruby
 begin
@@ -66,7 +66,7 @@ begin
   data, status_code, headers = api_instance.link_answer_approval_with_http_info(approval_id, link_answer_approval_request)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <BrowserAnnounce200Response>
+  p data # => <ContextsRemove200Response>
 rescue ChatPanel::ApiError => e
   puts "Error when calling LinkApi->link_answer_approval_with_http_info: #{e}"
 end
@@ -81,7 +81,7 @@ end
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 
@@ -235,7 +235,7 @@ This endpoint does not need any parameter.
 
 ## link_delete_file
 
-> <BrowserAnnounce200Response> link_delete_file(path)
+> <ContextsRemove200Response> link_delete_file(path)
 
 Remove a file from the partner's folder (never a folder).
 
@@ -271,7 +271,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<BrowserAnnounce200Response>, Integer, Hash)> link_delete_file_with_http_info(path)
+> <Array(<ContextsRemove200Response>, Integer, Hash)> link_delete_file_with_http_info(path)
 
 ```ruby
 begin
@@ -279,7 +279,7 @@ begin
   data, status_code, headers = api_instance.link_delete_file_with_http_info(path)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <BrowserAnnounce200Response>
+  p data # => <ContextsRemove200Response>
 rescue ChatPanel::ApiError => e
   puts "Error when calling LinkApi->link_delete_file_with_http_info: #{e}"
 end
@@ -293,7 +293,7 @@ end
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 
@@ -528,7 +528,7 @@ end
 
 ## link_remove_device
 
-> <BrowserAnnounce200Response> link_remove_device(device_id)
+> <ContextsRemove200Response> link_remove_device(device_id)
 
 Remove a paired device now — its relay room, its key and its open connection.
 
@@ -564,7 +564,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<BrowserAnnounce200Response>, Integer, Hash)> link_remove_device_with_http_info(device_id)
+> <Array(<ContextsRemove200Response>, Integer, Hash)> link_remove_device_with_http_info(device_id)
 
 ```ruby
 begin
@@ -572,7 +572,7 @@ begin
   data, status_code, headers = api_instance.link_remove_device_with_http_info(device_id)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <BrowserAnnounce200Response>
+  p data # => <ContextsRemove200Response>
 rescue ChatPanel::ApiError => e
   puts "Error when calling LinkApi->link_remove_device_with_http_info: #{e}"
 end
@@ -586,7 +586,7 @@ end
 
 ### Return type
 
-[**BrowserAnnounce200Response**](BrowserAnnounce200Response.md)
+[**ContextsRemove200Response**](ContextsRemove200Response.md)
 
 ### Authorization
 
