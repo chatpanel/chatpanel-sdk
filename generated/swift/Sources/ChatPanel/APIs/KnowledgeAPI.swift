@@ -905,4 +905,52 @@ open class KnowledgeAPI {
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
+
+    /**
+     Keep a folder in a base — read only what is new or changed, drop what is gone.
+     
+     - parameter id: (path) The base id — a client keys a folder&#39;s base by its path (events chat-folders.js folderKbId). 
+     - parameter knowledgeSyncRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: KnowledgeSync200Response
+     */
+    open class func knowledgeSync(id: String, knowledgeSyncRequest: KnowledgeSyncRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> KnowledgeSync200Response {
+        return try await knowledgeSyncWithRequestBuilder(id: id, knowledgeSyncRequest: knowledgeSyncRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Keep a folder in a base — read only what is new or changed, drop what is gone.
+     - POST /v1/kb/{id}/sync
+     - A folder becomes a SOURCE of its base (events kb-folder-sync.js). The first sync makes the base when it does not exist (named after the folder) and reads every file once; each later sync lists the folder — sizes and times, nothing opened — and reads only new and changed files, a changed file REPLACING its document (its id is fixed by its path), a deleted one leaving the base. The walk refuses what a first add refuses: credential stores named as withheld, links out of the folder, the size and count limits. A path is a read on this machine, so this is the owner's only. 
+     - API Key:
+       - type: apiKey X-ChatPanel-Token (HEADER)
+       - name: tokenHeader
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter id: (path) The base id — a client keys a folder&#39;s base by its path (events chat-folders.js folderKbId). 
+     - parameter knowledgeSyncRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<KnowledgeSync200Response> 
+     */
+    open class func knowledgeSyncWithRequestBuilder(id: String, knowledgeSyncRequest: KnowledgeSyncRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<KnowledgeSync200Response> {
+        var localVariablePath = "/v1/kb/{id}/sync"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: knowledgeSyncRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<KnowledgeSync200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
 }

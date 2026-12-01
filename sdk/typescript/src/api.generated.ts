@@ -102,6 +102,7 @@ export const OPERATIONS = {
   "knowledge.access": { id: "knowledge.access", method: "GET", path: "/v1/kb/{id}/access", auth: "open", since: "0.101.1", stream: null, pathParams: ["id"], queryParams: [] },
   "knowledge.setAccess": { id: "knowledge.setAccess", method: "POST", path: "/v1/kb/{id}/access", auth: "token", since: "0.101.1", stream: null, pathParams: ["id"], queryParams: [] },
   "knowledge.embed": { id: "knowledge.embed", method: "POST", path: "/v1/kb/{id}/embed", auth: "open", since: "0.101.0", stream: null, pathParams: ["id"], queryParams: [] },
+  "knowledge.sync": { id: "knowledge.sync", method: "POST", path: "/v1/kb/{id}/sync", auth: "token", since: "0.142.0", stream: null, pathParams: ["id"], queryParams: [] },
   "retrieval.read": { id: "retrieval.read", method: "POST", path: "/v1/read", auth: "open", since: "0.14.0", stream: null, pathParams: [], queryParams: [] },
   "retrieval.readAlias": { id: "retrieval.readAlias", method: "GET", path: "/v1/read/{url}", auth: "open", since: "0.14.0", stream: null, pathParams: ["url"], queryParams: [] },
   "engines.list": { id: "engines.list", method: "GET", path: "/v1/engines", auth: "open", since: "0.6.89", stream: null, pathParams: [], queryParams: ["minCalls"] },
@@ -862,6 +863,44 @@ export class KnowledgeApi {
   /** Embed every passage that has no vector yet, and say where the embedder stands. — Gateway 0.101.0+. */
   embed(id: string, body: Record<string, never>, opts?: RequestOptions): Promise<T.KbEmbedResponse> {
     return this.rt.request(OPERATIONS["knowledge.embed"], { path: { id }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Keep a folder in a base — read only what is new or changed, drop what is gone. A folder becomes a SOURCE of its base (events kb-folder-sync.js). The first sync makes the base when it does not exist (named after the folder) and reads every file once; each later sync lists the folder — sizes and times, nothing opened — and reads only new and changed files, a changed file REPLACING its document (its id is fixed by its path), a deleted one leaving the base. The walk refuses what a first add refuses: credential stores named as withheld, links out of the folder, the size and count limits. A path is a read on this machine, so this is the owner's only. — Requires the gateway token. Gateway 0.142.0+. */
+  sync(id: string, body: {
+    /** The folder (absolute */
+    path: string;
+    /** Only these file types, e.g. ["md", "pdf"]. */
+    include?: Array<string>;
+    /** The base's name when the sync makes it. */
+    name?: string;
+  }, opts?: RequestOptions): Promise<{
+    /** The folder as resolved (its real path). */
+    folder: string;
+    /** Files read for the first time: { id, title, pages, chunks, path }. */
+    added: Array<{
+      [key: string]: unknown;
+    }>;
+    /** Files read again because their size or time moved: { id, title, pages, chunks, replaced, path }. */
+    changed: Array<{
+      [key: string]: unknown;
+    }>;
+    /** Files gone from the folder */
+    removed: Array<string>;
+    /** Files unchanged — not opened. */
+    same: number;
+    /** Files left out and why: { path, why }. */
+    skipped?: Array<{
+      [key: string]: unknown;
+    }>;
+    embedded?: number;
+    /** True when this sync made the base. */
+    made?: boolean;
+    /** The base's status after the sync. */
+    kb: {
+      [key: string]: unknown;
+    };
+    ms?: number;
+  }> {
+    return this.rt.request(OPERATIONS["knowledge.sync"], { path: { id }, query: undefined, headers: opts?.headers, body: body, opts });
   }
 }
 

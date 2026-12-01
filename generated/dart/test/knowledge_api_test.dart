@@ -161,5 +161,14 @@ void main() {
       // TODO
     });
 
+    // Keep a folder in a base — read only what is new or changed, drop what is gone.
+    //
+    // A folder becomes a SOURCE of its base (events kb-folder-sync.js). The first sync makes the base when it does not exist (named after the folder) and reads every file once; each later sync lists the folder — sizes and times, nothing opened — and reads only new and changed files, a changed file REPLACING its document (its id is fixed by its path), a deleted one leaving the base. The walk refuses what a first add refuses: credential stores named as withheld, links out of the folder, the size and count limits. A path is a read on this machine, so this is the owner's only. 
+    //
+    //Future<KnowledgeSync200Response> knowledgeSync(String id, KnowledgeSyncRequest knowledgeSyncRequest) async
+    test('test knowledgeSync', () async {
+      // TODO
+    });
+
   });
 }

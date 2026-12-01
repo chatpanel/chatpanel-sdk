@@ -24,6 +24,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**KnowledgeSearch**](KnowledgeApi.md#knowledgesearch) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation. |
 | [**KnowledgeSetAccess**](KnowledgeApi.md#knowledgesetaccess) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act. |
 | [**KnowledgeStatus**](KnowledgeApi.md#knowledgestatus) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections. |
+| [**KnowledgeSync**](KnowledgeApi.md#knowledgesync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone. |
 
 <a id="knowledgeaccess"></a>
 # **KnowledgeAccess**
@@ -762,6 +763,45 @@ What a base holds — its documents, passages, notes, vectors, entities and conn
 |-------------|-------------|------------------|
 | **200** | The base. |  -  |
 | **404** | An error, in the gateway&#39;s words. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="knowledgesync"></a>
+# **KnowledgeSync**
+> KnowledgeSync200Response KnowledgeSync (string id, KnowledgeSyncRequest knowledgeSyncRequest)
+
+Keep a folder in a base — read only what is new or changed, drop what is gone.
+
+A folder becomes a SOURCE of its base (events kb-folder-sync.js). The first sync makes the base when it does not exist (named after the folder) and reads every file once; each later sync lists the folder — sizes and times, nothing opened — and reads only new and changed files, a changed file REPLACING its document (its id is fixed by its path), a deleted one leaving the base. The walk refuses what a first add refuses: credential stores named as withheld, links out of the folder, the size and count limits. A path is a read on this machine, so this is the owner's only. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **id** | **string** | The base id — a client keys a folder&#39;s base by its path (events chat-folders.js folderKbId). |  |
+| **knowledgeSyncRequest** | [**KnowledgeSyncRequest**](KnowledgeSyncRequest.md) |  |  |
+
+### Return type
+
+[**KnowledgeSync200Response**](KnowledgeSync200Response.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | What this sync read and dropped, and the base after it. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **403** | An error, in the gateway&#39;s words. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 

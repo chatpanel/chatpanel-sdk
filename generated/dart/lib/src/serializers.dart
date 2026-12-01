@@ -172,6 +172,8 @@ import 'package:chatpanel/src/model/kb_search_response.dart';
 import 'package:chatpanel/src/model/kb_search_response_lanes.dart';
 import 'package:chatpanel/src/model/kb_status.dart';
 import 'package:chatpanel/src/model/kb_status_response.dart';
+import 'package:chatpanel/src/model/knowledge_sync200_response.dart';
+import 'package:chatpanel/src/model/knowledge_sync_request.dart';
 import 'package:chatpanel/src/model/link_answer_approval_request.dart';
 import 'package:chatpanel/src/model/link_approval.dart';
 import 'package:chatpanel/src/model/link_approvals200_response.dart';
@@ -453,6 +455,8 @@ part 'serializers.g.dart';
   KbSearchResponseLanes,
   KbStatus,
   KbStatusResponse,
+  KnowledgeSync200Response,
+  KnowledgeSyncRequest,
   LinkAnswerApprovalRequest,
   LinkApproval,
   LinkApprovals200Response,

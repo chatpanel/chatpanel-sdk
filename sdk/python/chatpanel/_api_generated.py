@@ -102,6 +102,7 @@ OPERATIONS: Dict[str, Operation] = {
     "knowledge.access": Operation(id="knowledge.access", method="GET", path="/v1/kb/{id}/access", auth="open", since="0.101.1", stream=None, path_params=("id",), query_params=()),
     "knowledge.setAccess": Operation(id="knowledge.setAccess", method="POST", path="/v1/kb/{id}/access", auth="token", since="0.101.1", stream=None, path_params=("id",), query_params=()),
     "knowledge.embed": Operation(id="knowledge.embed", method="POST", path="/v1/kb/{id}/embed", auth="open", since="0.101.0", stream=None, path_params=("id",), query_params=()),
+    "knowledge.sync": Operation(id="knowledge.sync", method="POST", path="/v1/kb/{id}/sync", auth="token", since="0.142.0", stream=None, path_params=("id",), query_params=()),
     "retrieval.read": Operation(id="retrieval.read", method="POST", path="/v1/read", auth="open", since="0.14.0", stream=None, path_params=(), query_params=()),
     "retrieval.readAlias": Operation(id="retrieval.readAlias", method="GET", path="/v1/read/{url}", auth="open", since="0.14.0", stream=None, path_params=("url",), query_params=()),
     "engines.list": Operation(id="engines.list", method="GET", path="/v1/engines", auth="open", since="0.6.89", stream=None, path_params=(), query_params=("minCalls",)),
@@ -671,6 +672,10 @@ class KnowledgeApi:
     def embed(self, id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbEmbedResponse":
         """Embed every passage that has no vector yet, and say where the embedder stands. — Gateway 0.101.0+."""
         return self._rt.request(OPERATIONS["knowledge.embed"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def sync(self, id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Keep a folder in a base — read only what is new or changed, drop what is gone. A folder becomes a SOURCE of its base (events kb-folder-sync.js). The first sync makes the base when it does not exist (named after the folder) and reads every file once; each later sync lists the folder — sizes and times, nothing opened — and reads only new and changed files, a changed file REPLACING its document (its id is fixed by its path), a deleted one leaving the base. The walk refuses what a first add refuses: credential stores named as withheld, links out of the folder, the size and count limits. A path is a read on this machine, so this is the owner's only. — Requires the gateway token. Gateway 0.142.0+."""
+        return self._rt.request(OPERATIONS["knowledge.sync"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
 
 
 class EnginesApi:

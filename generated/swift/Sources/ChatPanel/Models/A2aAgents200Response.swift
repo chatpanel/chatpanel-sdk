@@ -9,9 +9,9 @@ import Foundation
 
 public struct A2aAgents200Response: Sendable, Codable, Hashable {
 
-    public var agents: [[String: JSONValue?]]
+    public var agents: [[String: JSONValue]]
 
-    public init(agents: [[String: JSONValue?]]) {
+    public init(agents: [[String: JSONValue]]) {
         self.agents = agents
     }
 

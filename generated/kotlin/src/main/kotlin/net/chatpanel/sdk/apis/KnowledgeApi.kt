@@ -51,6 +51,8 @@ import net.chatpanel.sdk.models.KbResearchResponse
 import net.chatpanel.sdk.models.KbSearchRequest
 import net.chatpanel.sdk.models.KbSearchResponse
 import net.chatpanel.sdk.models.KbStatusResponse
+import net.chatpanel.sdk.models.KnowledgeSync200Response
+import net.chatpanel.sdk.models.KnowledgeSyncRequest
 
 import com.squareup.moshi.Json
 
@@ -1587,6 +1589,83 @@ open class KnowledgeApi(basePath: kotlin.String = defaultBasePath, client: Call.
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/kb/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/kb/{id}/sync
+     * Keep a folder in a base — read only what is new or changed, drop what is gone.
+     * A folder becomes a SOURCE of its base (events kb-folder-sync.js). The first sync makes the base when it does not exist (named after the folder) and reads every file once; each later sync lists the folder — sizes and times, nothing opened — and reads only new and changed files, a changed file REPLACING its document (its id is fixed by its path), a deleted one leaving the base. The walk refuses what a first add refuses: credential stores named as withheld, links out of the folder, the size and count limits. A path is a read on this machine, so this is the owner&#39;s only. 
+     * @param id The base id — a client keys a folder&#39;s base by its path (events chat-folders.js folderKbId).
+     * @param knowledgeSyncRequest 
+     * @return KnowledgeSync200Response
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun knowledgeSync(id: kotlin.String, knowledgeSyncRequest: KnowledgeSyncRequest) : KnowledgeSync200Response {
+        val localVarResponse = knowledgeSyncWithHttpInfo(id = id, knowledgeSyncRequest = knowledgeSyncRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as KnowledgeSync200Response
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/kb/{id}/sync
+     * Keep a folder in a base — read only what is new or changed, drop what is gone.
+     * A folder becomes a SOURCE of its base (events kb-folder-sync.js). The first sync makes the base when it does not exist (named after the folder) and reads every file once; each later sync lists the folder — sizes and times, nothing opened — and reads only new and changed files, a changed file REPLACING its document (its id is fixed by its path), a deleted one leaving the base. The walk refuses what a first add refuses: credential stores named as withheld, links out of the folder, the size and count limits. A path is a read on this machine, so this is the owner&#39;s only. 
+     * @param id The base id — a client keys a folder&#39;s base by its path (events chat-folders.js folderKbId).
+     * @param knowledgeSyncRequest 
+     * @return ApiResponse<KnowledgeSync200Response?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun knowledgeSyncWithHttpInfo(id: kotlin.String, knowledgeSyncRequest: KnowledgeSyncRequest) : ApiResponse<KnowledgeSync200Response?> {
+        val localVariableConfig = knowledgeSyncRequestConfig(id = id, knowledgeSyncRequest = knowledgeSyncRequest)
+
+        return request<KnowledgeSyncRequest, KnowledgeSync200Response>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation knowledgeSync
+     *
+     * @param id The base id — a client keys a folder&#39;s base by its path (events chat-folders.js folderKbId).
+     * @param knowledgeSyncRequest 
+     * @return RequestConfig
+     */
+    fun knowledgeSyncRequestConfig(id: kotlin.String, knowledgeSyncRequest: KnowledgeSyncRequest) : RequestConfig<KnowledgeSyncRequest> {
+        val localVariableBody = knowledgeSyncRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/kb/{id}/sync".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

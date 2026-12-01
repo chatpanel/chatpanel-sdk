@@ -7,7 +7,7 @@ void main() {
   // TODO add properties to the builder and call build()
 
   group(A2aAgents200Response, () {
-    // BuiltList<BuiltMap<String, JsonObject?>> agents
+    // BuiltList<BuiltMap<String, JsonObject>> agents
     test('to test the property `agents`', () async {
       // TODO
     });

@@ -193,6 +193,8 @@ export 'package:chatpanel/src/model/kb_search_response.dart';
 export 'package:chatpanel/src/model/kb_search_response_lanes.dart';
 export 'package:chatpanel/src/model/kb_status.dart';
 export 'package:chatpanel/src/model/kb_status_response.dart';
+export 'package:chatpanel/src/model/knowledge_sync200_response.dart';
+export 'package:chatpanel/src/model/knowledge_sync_request.dart';
 export 'package:chatpanel/src/model/link_answer_approval_request.dart';
 export 'package:chatpanel/src/model/link_approval.dart';
 export 'package:chatpanel/src/model/link_approvals200_response.dart';

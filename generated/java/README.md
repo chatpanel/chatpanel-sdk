@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.48.0
+- API version: 0.49.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.48.0</version>
+  <version>0.49.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.48.0"
+compile "net.chatpanel:chatpanel-sdk:0.49.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.48.0.jar`
+- `target/chatpanel-sdk-0.49.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -284,6 +284,8 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgeSetAccessWithHttpInfo**](docs/KnowledgeApi.md#knowledgeSetAccessWithHttpInfo) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act.
 *KnowledgeApi* | [**knowledgeStatus**](docs/KnowledgeApi.md#knowledgeStatus) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections.
 *KnowledgeApi* | [**knowledgeStatusWithHttpInfo**](docs/KnowledgeApi.md#knowledgeStatusWithHttpInfo) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections.
+*KnowledgeApi* | [**knowledgeSync**](docs/KnowledgeApi.md#knowledgeSync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone.
+*KnowledgeApi* | [**knowledgeSyncWithHttpInfo**](docs/KnowledgeApi.md#knowledgeSyncWithHttpInfo) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone.
 *LinkApi* | [**linkAnswerApproval**](docs/LinkApi.md#linkAnswerApproval) | **POST** /v1/link/approvals/{approvalId} | The owner&#39;s answer — once, this action for the rest of the conversation, everything in it, or no.
 *LinkApi* | [**linkAnswerApprovalWithHttpInfo**](docs/LinkApi.md#linkAnswerApprovalWithHttpInfo) | **POST** /v1/link/approvals/{approvalId} | The owner&#39;s answer — once, this action for the rest of the conversation, everything in it, or no.
 *LinkApi* | [**linkApprovals**](docs/LinkApi.md#linkApprovals) | **GET** /v1/link/approvals | What partners&#39; agents are waiting on the owner for — each request a partner&#39;s coding agent made that the owner&#39;s settings do not already allow.
@@ -574,6 +576,8 @@ Class | Method | HTTP request | Description
  - [KbSearchResponseLanes](docs/KbSearchResponseLanes.md)
  - [KbStatus](docs/KbStatus.md)
  - [KbStatusResponse](docs/KbStatusResponse.md)
+ - [KnowledgeSync200Response](docs/KnowledgeSync200Response.md)
+ - [KnowledgeSyncRequest](docs/KnowledgeSyncRequest.md)
  - [LinkAnswerApprovalRequest](docs/LinkAnswerApprovalRequest.md)
  - [LinkApproval](docs/LinkApproval.md)
  - [LinkApprovals200Response](docs/LinkApprovals200Response.md)

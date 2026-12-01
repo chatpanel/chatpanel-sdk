@@ -24,6 +24,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledge_search**](KnowledgeApi.md#knowledge_search) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation. |
 | [**knowledge_set_access**](KnowledgeApi.md#knowledge_set_access) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act. |
 | [**knowledge_status**](KnowledgeApi.md#knowledge_status) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections. |
+| [**knowledge_sync**](KnowledgeApi.md#knowledge_sync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone. |
 
 
 ## knowledge_access
@@ -1428,5 +1429,81 @@ end
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## knowledge_sync
+
+> <KnowledgeSync200Response> knowledge_sync(id, knowledge_sync_request)
+
+Keep a folder in a base — read only what is new or changed, drop what is gone.
+
+A folder becomes a SOURCE of its base (events kb-folder-sync.js). The first sync makes the base when it does not exist (named after the folder) and reads every file once; each later sync lists the folder — sizes and times, nothing opened — and reads only new and changed files, a changed file REPLACING its document (its id is fixed by its path), a deleted one leaving the base. The walk refuses what a first add refuses: credential stores named as withheld, links out of the folder, the size and count limits. A path is a read on this machine, so this is the owner's only. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::KnowledgeApi.new
+id = 'id_example' # String | The base id — a client keys a folder's base by its path (events chat-folders.js folderKbId).
+knowledge_sync_request = ChatPanel::KnowledgeSyncRequest.new({path: 'path_example'}) # KnowledgeSyncRequest | 
+
+begin
+  # Keep a folder in a base — read only what is new or changed, drop what is gone.
+  result = api_instance.knowledge_sync(id, knowledge_sync_request)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_sync: #{e}"
+end
+```
+
+#### Using the knowledge_sync_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<KnowledgeSync200Response>, Integer, Hash)> knowledge_sync_with_http_info(id, knowledge_sync_request)
+
+```ruby
+begin
+  # Keep a folder in a base — read only what is new or changed, drop what is gone.
+  data, status_code, headers = api_instance.knowledge_sync_with_http_info(id, knowledge_sync_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <KnowledgeSync200Response>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_sync_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** | The base id — a client keys a folder&#39;s base by its path (events chat-folders.js folderKbId). |  |
+| **knowledge_sync_request** | [**KnowledgeSyncRequest**](KnowledgeSyncRequest.md) |  |  |
+
+### Return type
+
+[**KnowledgeSync200Response**](KnowledgeSync200Response.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 

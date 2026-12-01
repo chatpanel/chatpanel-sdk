@@ -24,6 +24,7 @@ Method | HTTP request | Description
 [**knowledgeSearch**](KnowledgeAPI.md#knowledgesearch) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation.
 [**knowledgeSetAccess**](KnowledgeAPI.md#knowledgesetaccess) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act.
 [**knowledgeStatus**](KnowledgeAPI.md#knowledgestatus) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections.
+[**knowledgeSync**](KnowledgeAPI.md#knowledgesync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone.
 
 
 # **knowledgeAccess**
@@ -1020,6 +1021,58 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **knowledgeSync**
+```swift
+    open class func knowledgeSync(id: String, knowledgeSyncRequest: KnowledgeSyncRequest, completion: @escaping (_ data: KnowledgeSync200Response?, _ error: Error?) -> Void)
+```
+
+Keep a folder in a base — read only what is new or changed, drop what is gone.
+
+A folder becomes a SOURCE of its base (events kb-folder-sync.js). The first sync makes the base when it does not exist (named after the folder) and reads every file once; each later sync lists the folder — sizes and times, nothing opened — and reads only new and changed files, a changed file REPLACING its document (its id is fixed by its path), a deleted one leaving the base. The walk refuses what a first add refuses: credential stores named as withheld, links out of the folder, the size and count limits. A path is a read on this machine, so this is the owner's only. 
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ChatPanel
+
+let id = "id_example" // String | The base id — a client keys a folder's base by its path (events chat-folders.js folderKbId).
+let knowledgeSyncRequest = knowledge_sync_request(path: "path_example", include: ["include_example"], name: "name_example") // KnowledgeSyncRequest | 
+
+// Keep a folder in a base — read only what is new or changed, drop what is gone.
+KnowledgeAPI.knowledgeSync(id: id, knowledgeSyncRequest: knowledgeSyncRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** | The base id — a client keys a folder&#39;s base by its path (events chat-folders.js folderKbId). | 
+ **knowledgeSyncRequest** | [**KnowledgeSyncRequest**](KnowledgeSyncRequest.md) |  | 
+
+### Return type
+
+[**KnowledgeSync200Response**](KnowledgeSync200Response.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

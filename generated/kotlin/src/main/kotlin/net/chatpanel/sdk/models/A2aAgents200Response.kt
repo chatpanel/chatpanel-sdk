@@ -37,7 +37,7 @@ import com.squareup.moshi.JsonClass
 data class A2aAgents200Response (
 
     @Json(name = "agents")
-    val agents: kotlin.collections.List<kotlin.collections.Map<kotlin.String, kotlin.Any?>>
+    val agents: kotlin.collections.List<kotlin.collections.Map<kotlin.String, kotlin.Any>>
 
 ) {
 

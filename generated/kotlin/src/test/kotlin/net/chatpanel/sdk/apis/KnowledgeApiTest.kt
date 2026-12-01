@@ -51,6 +51,8 @@ import net.chatpanel.sdk.models.KbResearchResponse
 import net.chatpanel.sdk.models.KbSearchRequest
 import net.chatpanel.sdk.models.KbSearchResponse
 import net.chatpanel.sdk.models.KbStatusResponse
+import net.chatpanel.sdk.models.KnowledgeSync200Response
+import net.chatpanel.sdk.models.KnowledgeSyncRequest
 
 class KnowledgeApiTest : ShouldSpec() {
     init {
@@ -227,6 +229,15 @@ class KnowledgeApiTest : ShouldSpec() {
             // uncomment below to test knowledgeStatus
             //val id : kotlin.String = id_example // kotlin.String | The base id.
             //val result : KbStatusResponse = apiInstance.knowledgeStatus(id)
+            //result shouldBe ("TODO")
+        }
+
+        // to test knowledgeSync
+        should("test knowledgeSync") {
+            // uncomment below to test knowledgeSync
+            //val id : kotlin.String = id_example // kotlin.String | The base id — a client keys a folder's base by its path (events chat-folders.js folderKbId).
+            //val knowledgeSyncRequest : KnowledgeSyncRequest =  // KnowledgeSyncRequest | 
+            //val result : KnowledgeSync200Response = apiInstance.knowledgeSync(id, knowledgeSyncRequest)
             //result shouldBe ("TODO")
         }
 

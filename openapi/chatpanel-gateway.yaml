@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.48.0
+  version: 0.49.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -2392,6 +2392,55 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/KbEmbedResponse' }
         '404': { $ref: '#/components/responses/Error' }
+  /v1/kb/{id}/sync:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' }, description: The base id — a client keys a folder's base by its path (events chat-folders.js folderKbId). }
+    post:
+      operationId: knowledge.sync
+      tags: [knowledge]
+      summary: Keep a folder in a base — read only what is new or changed, drop what is gone.
+      description: |
+        A folder becomes a SOURCE of its base (events kb-folder-sync.js). The first sync makes the base when it
+        does not exist (named after the folder) and reads every file once; each later sync lists the folder —
+        sizes and times, nothing opened — and reads only new and changed files, a changed file REPLACING its
+        document (its id is fixed by its path), a deleted one leaving the base. The walk refuses what a first add
+        refuses: credential stores named as withheld, links out of the folder, the size and count limits.
+        A path is a read on this machine, so this is the owner's only.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.142.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [path]
+              properties:
+                path: { type: string, description: The folder (absolute, or under ~). }
+                include: { type: array, items: { type: string }, maxItems: 20, description: 'Only these file types, e.g. ["md", "pdf"].' }
+                name: { type: string, maxLength: 120, description: The base's name when the sync makes it. }
+      responses:
+        '200':
+          description: What this sync read and dropped, and the base after it.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [folder, added, changed, removed, same, kb]
+                properties:
+                  folder: { type: string, description: The folder as resolved (its real path). }
+                  added: { type: array, items: { type: object, additionalProperties: true }, description: 'Files read for the first time: { id, title, pages, chunks, path }.' }
+                  changed: { type: array, items: { type: object, additionalProperties: true }, description: 'Files read again because their size or time moved: { id, title, pages, chunks, replaced, path }.' }
+                  removed: { type: array, items: { type: string }, description: Files gone from the folder, now gone from the base (relative paths). }
+                  same: { type: integer, description: Files unchanged — not opened. }
+                  skipped: { type: array, items: { type: object, additionalProperties: true }, description: 'Files left out and why: { path, why }.' }
+                  embedded: { type: integer }
+                  made: { type: boolean, description: True when this sync made the base. }
+                  kb: { type: object, additionalProperties: true, description: The base's status after the sync. }
+                  ms: { type: integer }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
   /v1/read:
     post:
       operationId: retrieval.read

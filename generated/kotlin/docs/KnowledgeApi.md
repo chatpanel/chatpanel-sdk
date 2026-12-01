@@ -24,6 +24,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledgeSearch**](KnowledgeApi.md#knowledgeSearch) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation. |
 | [**knowledgeSetAccess**](KnowledgeApi.md#knowledgeSetAccess) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act. |
 | [**knowledgeStatus**](KnowledgeApi.md#knowledgeStatus) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections. |
+| [**knowledgeSync**](KnowledgeApi.md#knowledgeSync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone. |
 
 
 <a id="knowledgeAccess"></a>
@@ -1115,5 +1116,64 @@ apiInstance.accessTokenProvider = { "" }
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a id="knowledgeSync"></a>
+# **knowledgeSync**
+> KnowledgeSync200Response knowledgeSync(id, knowledgeSyncRequest)
+
+Keep a folder in a base — read only what is new or changed, drop what is gone.
+
+A folder becomes a SOURCE of its base (events kb-folder-sync.js). The first sync makes the base when it does not exist (named after the folder) and reads every file once; each later sync lists the folder — sizes and times, nothing opened — and reads only new and changed files, a changed file REPLACING its document (its id is fixed by its path), a deleted one leaving the base. The walk refuses what a first add refuses: credential stores named as withheld, links out of the folder, the size and count limits. A path is a read on this machine, so this is the owner&#39;s only. 
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = KnowledgeApi()
+val id : kotlin.String = id_example // kotlin.String | The base id — a client keys a folder's base by its path (events chat-folders.js folderKbId).
+val knowledgeSyncRequest : KnowledgeSyncRequest =  // KnowledgeSyncRequest | 
+try {
+    val result : KnowledgeSync200Response = apiInstance.knowledgeSync(id, knowledgeSyncRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling KnowledgeApi#knowledgeSync")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling KnowledgeApi#knowledgeSync")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **kotlin.String**| The base id — a client keys a folder&#39;s base by its path (events chat-folders.js folderKbId). | |
+| **knowledgeSyncRequest** | [**KnowledgeSyncRequest**](KnowledgeSyncRequest.md)|  | |
+
+### Return type
+
+[**KnowledgeSync200Response**](KnowledgeSync200Response.md)
+
+### Authorization
+
+
+Configure tokenHeader:
+    ApiClient.apiKey["X-ChatPanel-Token"] = ""
+    ApiClient.apiKeyPrefix["X-ChatPanel-Token"] = ""
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
