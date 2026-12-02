@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
+import 'package:chatpanel/src/model/kb_filters.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -19,6 +20,7 @@ part 'kb_search_request.g.dart';
 /// * [queries] - The caller's own phrasings, searched too.
 /// * [rerank] - `false`: skip the reranker.
 /// * [budgetMs] 
+/// * [filters] 
 @BuiltValue()
 abstract class KbSearchRequest implements Built<KbSearchRequest, KbSearchRequestBuilder> {
   @BuiltValueField(wireName: r'query')
@@ -45,6 +47,9 @@ abstract class KbSearchRequest implements Built<KbSearchRequest, KbSearchRequest
 
   @BuiltValueField(wireName: r'budgetMs')
   num? get budgetMs;
+
+  @BuiltValueField(wireName: r'filters')
+  KbFilters? get filters;
 
   KbSearchRequest._();
 
@@ -117,6 +122,13 @@ class _$KbSearchRequestSerializer implements PrimitiveSerializer<KbSearchRequest
       yield serializers.serialize(
         object.budgetMs,
         specifiedType: const FullType(num),
+      );
+    }
+    if (object.filters != null) {
+      yield r'filters';
+      yield serializers.serialize(
+        object.filters,
+        specifiedType: const FullType(KbFilters),
       );
     }
   }
@@ -196,6 +208,14 @@ class _$KbSearchRequestSerializer implements PrimitiveSerializer<KbSearchRequest
           ) as num?;
           if (valueDes == null) continue;
           result.budgetMs = valueDes;
+          break;
+        case r'filters':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(KbFilters),
+          ) as KbFilters?;
+          if (valueDes == null) continue;
+          result.filters.replace(valueDes);
           break;
         default:
           unhandled.add(key);

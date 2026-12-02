@@ -19,14 +19,17 @@ All URIs are relative to http://127.0.0.1:4320, except if the operation defines 
 | [**knowledgeNotes()**](KnowledgeApi.md#knowledgeNotes) | **GET** /v1/kb/{id}/notes | The notes filed into a base. |
 | [**knowledgeOutline()**](KnowledgeApi.md#knowledgeOutline) | **GET** /v1/kb/{id}/outline | The table of contents a document&#39;s headings imply — every section once, with where it starts. |
 | [**knowledgePage()**](KnowledgeApi.md#knowledgePage) | **GET** /v1/kb/{id}/documents/{doc} | One page of a document, from the index. |
+| [**knowledgePages()**](KnowledgeApi.md#knowledgePages) | **GET** /v1/kb/{id}/pages | One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label. |
 | [**knowledgePassage()**](KnowledgeApi.md#knowledgePassage) | **GET** /v1/kb/{id}/passages/{passage} | One passage by id, with its citation. |
 | [**knowledgeRemoveDocument()**](KnowledgeApi.md#knowledgeRemoveDocument) | **DELETE** /v1/kb/{id}/documents/{doc} | Remove a document, its passages and vectors (notes keep their text and lose the cite). |
 | [**knowledgeReport()**](KnowledgeApi.md#knowledgeReport) | **GET** /v1/kb/{id}/report | The base written down as Markdown — documents with outlines, the entities that bind them, the communities, the notes. |
 | [**knowledgeResearch()**](KnowledgeApi.md#knowledgeResearch) | **POST** /v1/kb/{id}/research | The bounded loop over a base — framed, searched, read, checked once, asked when ambiguous — as one cited block for a model. |
+| [**knowledgeReveal()**](KnowledgeApi.md#knowledgeReveal) | **POST** /v1/kb/{id}/reveal | Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on. |
 | [**knowledgeSearch()**](KnowledgeApi.md#knowledgeSearch) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation. |
 | [**knowledgeSetAccess()**](KnowledgeApi.md#knowledgeSetAccess) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act. |
 | [**knowledgeStatus()**](KnowledgeApi.md#knowledgeStatus) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections. |
 | [**knowledgeSync()**](KnowledgeApi.md#knowledgeSync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone. |
+| [**knowledgeWholeGraph()**](KnowledgeApi.md#knowledgeWholeGraph) | **GET** /v1/kb/{id}/graph | The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities. |
 
 
 ## `knowledgeAccess()`
@@ -453,12 +456,12 @@ try {
 ## `knowledgeList()`
 
 ```php
-knowledgeList(): \ChatPanelSdk\Model\KbList
+knowledgeList($view): \ChatPanelSdk\Model\KbList
 ```
 
 The knowledge bases on this machine.
 
-Each base with its id, name, document count, vector count and model. Loads no passages.
+Each base with its id, name, document count, vector count and model. Loads no passages. `view=card` (gateway 0.147.0) answers `cards` instead — every base's library card in one answer (counts, type mix, the largest sections, health, a team base's revision and where its bucket is) — and, for the owner, `remote`: the bases of the other gateways configured as context providers, each group tagged with its gateway.
 
 ### Example
 
@@ -477,9 +480,10 @@ $apiInstance = new ChatPanelSdk\Api\KnowledgeApi(
     new GuzzleHttp\Client(),
     $config
 );
+$view = 'view_example'; // string | `card` — the library view (gateway 0.147.0).
 
 try {
-    $result = $apiInstance->knowledgeList();
+    $result = $apiInstance->knowledgeList($view);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling KnowledgeApi->knowledgeList: ', $e->getMessage(), PHP_EOL;
@@ -488,7 +492,9 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **view** | **string**| &#x60;card&#x60; — the library view (gateway 0.147.0). | [optional] |
 
 ### Return type
 
@@ -816,6 +822,66 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `knowledgePages()`
+
+```php
+knowledgePages($id, $doc): \ChatPanelSdk\Model\KbPageStrip
+```
+
+One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: gatewayToken
+$config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new ChatPanelSdk\Api\KnowledgeApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string | The base id.
+$doc = 'doc_example'; // string | The document; the first one when omitted.
+
+try {
+    $result = $apiInstance->knowledgePages($id, $doc);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling KnowledgeApi->knowledgePages: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**| The base id. | |
+| **doc** | **string**| The document; the first one when omitted. | [optional] |
+
+### Return type
+
+[**\ChatPanelSdk\Model\KbPageStrip**](../Model/KbPageStrip.md)
+
+### Authorization
+
+[gatewayToken](../../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `knowledgePassage()`
 
 ```php
@@ -1051,6 +1117,73 @@ try {
 ### Authorization
 
 [gatewayToken](../../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `knowledgeReveal()`
+
+```php
+knowledgeReveal($id, $kb_reveal_request): \ChatPanelSdk\Model\KbRevealResponse
+```
+
+Show a document, a kept folder or the base's own folder in the file manager of the computer the gateway runs on.
+
+Ids in, never a path: the gateway resolves the path from the base's own records and opens Finder / Explorer / the Linux file manager without a shell. A LOCAL action — the owner's client on this computer only (403 without the token, 501 `local_only` from a linked device or a remote gateway's members, 403 `confined` under `--confined`); a team base has nothing on disk (409 `not_on_disk`); a file moved since the last sync is 410 `gone`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: tokenHeader
+$config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setApiKey('X-ChatPanel-Token', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-ChatPanel-Token', 'Bearer');
+
+// Configure Bearer authorization: gatewayToken
+$config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new ChatPanelSdk\Api\KnowledgeApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string | The base id.
+$kb_reveal_request = new \ChatPanelSdk\Model\KbRevealRequest(); // \ChatPanelSdk\Model\KbRevealRequest
+
+try {
+    $result = $apiInstance->knowledgeReveal($id, $kb_reveal_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling KnowledgeApi->knowledgeReveal: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**| The base id. | |
+| **kb_reveal_request** | [**\ChatPanelSdk\Model\KbRevealRequest**](../Model/KbRevealRequest.md)|  | [optional] |
+
+### Return type
+
+[**\ChatPanelSdk\Model\KbRevealResponse**](../Model/KbRevealResponse.md)
+
+### Authorization
+
+[tokenHeader](../../README.md#tokenHeader), [gatewayToken](../../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -1309,6 +1442,66 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `knowledgeWholeGraph()`
+
+```php
+knowledgeWholeGraph($id, $limit): \ChatPanelSdk\Model\KbWholeGraph
+```
+
+The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: gatewayToken
+$config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new ChatPanelSdk\Api\KnowledgeApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string | The base id.
+$limit = 60; // int | How many entities (by mention weight).
+
+try {
+    $result = $apiInstance->knowledgeWholeGraph($id, $limit);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling KnowledgeApi->knowledgeWholeGraph: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**| The base id. | |
+| **limit** | **int**| How many entities (by mention weight). | [optional] [default to 60] |
+
+### Return type
+
+[**\ChatPanelSdk\Model\KbWholeGraph**](../Model/KbWholeGraph.md)
+
+### Authorization
+
+[gatewayToken](../../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

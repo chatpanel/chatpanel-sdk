@@ -25,8 +25,9 @@ public struct KbSearchRequest: Sendable, Codable, Hashable {
     /** `false`: skip the reranker. */
     public var rerank: Bool? = true
     public var budgetMs: Double?
+    public var filters: KbFilters?
 
-    public init(query: String, limit: Int? = 10, hops: Int? = 1, docs: [String]? = nil, queries: [String]? = nil, rerank: Bool? = true, budgetMs: Double? = nil) {
+    public init(query: String, limit: Int? = 10, hops: Int? = 1, docs: [String]? = nil, queries: [String]? = nil, rerank: Bool? = true, budgetMs: Double? = nil, filters: KbFilters? = nil) {
         self.query = query
         self.limit = limit
         self.hops = hops
@@ -34,6 +35,7 @@ public struct KbSearchRequest: Sendable, Codable, Hashable {
         self.queries = queries
         self.rerank = rerank
         self.budgetMs = budgetMs
+        self.filters = filters
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -44,6 +46,7 @@ public struct KbSearchRequest: Sendable, Codable, Hashable {
         case queries
         case rerank
         case budgetMs
+        case filters
     }
 
     // Encodable protocol methods
@@ -57,6 +60,7 @@ public struct KbSearchRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(queries, forKey: .queries)
         try container.encodeIfPresent(rerank, forKey: .rerank)
         try container.encodeIfPresent(budgetMs, forKey: .budgetMs)
+        try container.encodeIfPresent(filters, forKey: .filters)
     }
 }
 

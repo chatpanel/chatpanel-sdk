@@ -49,7 +49,7 @@ for (const op of ops) {
     else if (!p.required) fail(where, `path parameter ${m[1]} must be required`);
     else if (!p.schema.pattern && !p.schema.maxLength) fail(where, `path parameter ${m[1]} needs a pattern or maxLength`);
   }
-  if (['POST', 'PUT', 'PATCH'].includes(op.method) && !op.bodySchema && !['gateway.whoami', 'gateway.pairCode', 'teams.stopRun'].includes(op.operationId)) {
+  if (['POST', 'PUT', 'PATCH'].includes(op.method) && !op.bodySchema && !['gateway.whoami', 'gateway.pairCode', 'teams.stopRun', 'context.testProvider', 'context.syncBucket'].includes(op.operationId)) {
     fail(where, 'write without a request body schema (add it, or list the exception in lint-spec.mjs)');
   }
   const success = Object.keys(op.raw.responses || {}).some((c) => /^2/.test(c));

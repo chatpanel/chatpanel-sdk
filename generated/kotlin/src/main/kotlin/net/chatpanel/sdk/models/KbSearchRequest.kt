@@ -23,6 +23,7 @@
 
 package net.chatpanel.sdk.models
 
+import net.chatpanel.sdk.models.KbFilters
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -37,6 +38,7 @@ import com.squareup.moshi.JsonClass
  * @param queries The caller's own phrasings, searched too.
  * @param rerank `false`: skip the reranker.
  * @param budgetMs 
+ * @param filters 
  */
 
 
@@ -65,7 +67,10 @@ data class KbSearchRequest (
     val rerank: kotlin.Boolean? = true,
 
     @Json(name = "budgetMs")
-    val budgetMs: java.math.BigDecimal? = null
+    val budgetMs: java.math.BigDecimal? = null,
+
+    @Json(name = "filters")
+    val filters: KbFilters? = null
 
 ) {
 

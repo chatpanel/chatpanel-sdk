@@ -27,12 +27,26 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.KbList
+import net.chatpanel.sdk.models.KbCard
 import net.chatpanel.sdk.models.KbListKbsInner
+import net.chatpanel.sdk.models.KbListRemoteInner
 
 class KbListTest : ShouldSpec() {
     init {
         // uncomment below to create an instance of KbList
         //val modelInstance = KbList()
+
+        // to test the property `cards` - With `view=card` (gateway 0.147.0).
+        should("test cards") {
+            // uncomment below to test the property
+            //modelInstance.cards shouldBe ("TODO")
+        }
+
+        // to test the property `remote` - With `view=card`, for the owner: each configured gateway's bases, or why it did not answer.
+        should("test remote") {
+            // uncomment below to test the property
+            //modelInstance.remote shouldBe ("TODO")
+        }
 
         // to test the property `kbs`
         should("test kbs") {

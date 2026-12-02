@@ -17,14 +17,17 @@ Method | HTTP request | Description
 [**KnowledgeNotes**](KnowledgeAPI.md#KnowledgeNotes) | **Get** /v1/kb/{id}/notes | The notes filed into a base.
 [**KnowledgeOutline**](KnowledgeAPI.md#KnowledgeOutline) | **Get** /v1/kb/{id}/outline | The table of contents a document&#39;s headings imply — every section once, with where it starts.
 [**KnowledgePage**](KnowledgeAPI.md#KnowledgePage) | **Get** /v1/kb/{id}/documents/{doc} | One page of a document, from the index.
+[**KnowledgePages**](KnowledgeAPI.md#KnowledgePages) | **Get** /v1/kb/{id}/pages | One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
 [**KnowledgePassage**](KnowledgeAPI.md#KnowledgePassage) | **Get** /v1/kb/{id}/passages/{passage} | One passage by id, with its citation.
 [**KnowledgeRemoveDocument**](KnowledgeAPI.md#KnowledgeRemoveDocument) | **Delete** /v1/kb/{id}/documents/{doc} | Remove a document, its passages and vectors (notes keep their text and lose the cite).
 [**KnowledgeReport**](KnowledgeAPI.md#KnowledgeReport) | **Get** /v1/kb/{id}/report | The base written down as Markdown — documents with outlines, the entities that bind them, the communities, the notes.
 [**KnowledgeResearch**](KnowledgeAPI.md#KnowledgeResearch) | **Post** /v1/kb/{id}/research | The bounded loop over a base — framed, searched, read, checked once, asked when ambiguous — as one cited block for a model.
+[**KnowledgeReveal**](KnowledgeAPI.md#KnowledgeReveal) | **Post** /v1/kb/{id}/reveal | Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on.
 [**KnowledgeSearch**](KnowledgeAPI.md#KnowledgeSearch) | **Post** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation.
 [**KnowledgeSetAccess**](KnowledgeAPI.md#KnowledgeSetAccess) | **Post** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act.
 [**KnowledgeStatus**](KnowledgeAPI.md#KnowledgeStatus) | **Get** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections.
 [**KnowledgeSync**](KnowledgeAPI.md#KnowledgeSync) | **Post** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone.
+[**KnowledgeWholeGraph**](KnowledgeAPI.md#KnowledgeWholeGraph) | **Get** /v1/kb/{id}/graph | The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
 
 
 
@@ -512,7 +515,7 @@ Name | Type | Description  | Notes
 
 ## KnowledgeList
 
-> KbList KnowledgeList(ctx).Execute()
+> KbList KnowledgeList(ctx).View(view).Execute()
 
 The knowledge bases on this machine.
 
@@ -531,10 +534,11 @@ import (
 )
 
 func main() {
+	view := "view_example" // string | `card` — the library view (gateway 0.147.0). (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.KnowledgeAPI.KnowledgeList(context.Background()).Execute()
+	resp, r, err := apiClient.KnowledgeAPI.KnowledgeList(context.Background()).View(view).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `KnowledgeAPI.KnowledgeList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -546,12 +550,16 @@ func main() {
 
 ### Path Parameters
 
-This endpoint does not need any parameter.
+
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiKnowledgeListRequest struct via the builder pattern
 
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **view** | **string** | &#x60;card&#x60; — the library view (gateway 0.147.0). | 
 
 ### Return type
 
@@ -927,6 +935,76 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## KnowledgePages
+
+> KbPageStrip KnowledgePages(ctx, id).Doc(doc).Execute()
+
+One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	id := "id_example" // string | The base id.
+	doc := "doc_example" // string | The document; the first one when omitted. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.KnowledgeAPI.KnowledgePages(context.Background(), id).Doc(doc).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `KnowledgeAPI.KnowledgePages``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `KnowledgePages`: KbPageStrip
+	fmt.Fprintf(os.Stdout, "Response from `KnowledgeAPI.KnowledgePages`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | The base id. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiKnowledgePagesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **doc** | **string** | The document; the first one when omitted. | 
+
+### Return type
+
+[**KbPageStrip**](KbPageStrip.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## KnowledgePassage
 
 > KbPassage KnowledgePassage(ctx, id, passage).Execute()
@@ -1198,6 +1276,78 @@ Name | Type | Description  | Notes
 ### Authorization
 
 [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## KnowledgeReveal
+
+> KbRevealResponse KnowledgeReveal(ctx, id).KbRevealRequest(kbRevealRequest).Execute()
+
+Show a document, a kept folder or the base's own folder in the file manager of the computer the gateway runs on.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	id := "id_example" // string | The base id.
+	kbRevealRequest := *openapiclient.NewKbRevealRequest() // KbRevealRequest |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.KnowledgeAPI.KnowledgeReveal(context.Background(), id).KbRevealRequest(kbRevealRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `KnowledgeAPI.KnowledgeReveal``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `KnowledgeReveal`: KbRevealResponse
+	fmt.Fprintf(os.Stdout, "Response from `KnowledgeAPI.KnowledgeReveal`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | The base id. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiKnowledgeRevealRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **kbRevealRequest** | [**KbRevealRequest**](KbRevealRequest.md) |  | 
+
+### Return type
+
+[**KbRevealResponse**](KbRevealResponse.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -1486,6 +1636,76 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## KnowledgeWholeGraph
+
+> KbWholeGraph KnowledgeWholeGraph(ctx, id).Limit(limit).Execute()
+
+The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	id := "id_example" // string | The base id.
+	limit := int32(56) // int32 | How many entities (by mention weight). (optional) (default to 60)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.KnowledgeAPI.KnowledgeWholeGraph(context.Background(), id).Limit(limit).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `KnowledgeAPI.KnowledgeWholeGraph``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `KnowledgeWholeGraph`: KbWholeGraph
+	fmt.Fprintf(os.Stdout, "Response from `KnowledgeAPI.KnowledgeWholeGraph`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | The base id. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiKnowledgeWholeGraphRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **limit** | **int32** | How many entities (by mention weight). | [default to 60]
+
+### Return type
+
+[**KbWholeGraph**](KbWholeGraph.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **queries** | **[String]** | The caller&#39;s own phrasings, searched too. | [optional] 
 **rerank** | **Bool** | &#x60;false&#x60;: skip the reranker. | [optional] [default to true]
 **budgetMs** | **Double** |  | [optional] 
+**filters** | [**KbFilters**](KbFilters.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

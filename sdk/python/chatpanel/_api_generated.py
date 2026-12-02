@@ -83,7 +83,7 @@ OPERATIONS: Dict[str, Operation] = {
     "capabilities.embed": Operation(id="capabilities.embed", method="POST", path="/v1/embeddings", auth="open", since="0.101.0", stream=None, path_params=(), query_params=()),
     "retrieval.extractContext": Operation(id="retrieval.extractContext", method="POST", path="/v1/extract/context", auth="open", since="0.102.0", stream=None, path_params=(), query_params=()),
     "retrieval.extract": Operation(id="retrieval.extract", method="POST", path="/v1/extract", auth="open", since="0.16.0", stream=None, path_params=(), query_params=()),
-    "knowledge.list": Operation(id="knowledge.list", method="GET", path="/v1/kb", auth="open", since="0.101.0", stream=None, path_params=(), query_params=()),
+    "knowledge.list": Operation(id="knowledge.list", method="GET", path="/v1/kb", auth="open", since="0.101.0", stream=None, path_params=(), query_params=("view",)),
     "knowledge.create": Operation(id="knowledge.create", method="POST", path="/v1/kb", auth="open", since="0.101.0", stream=None, path_params=(), query_params=()),
     "knowledge.status": Operation(id="knowledge.status", method="GET", path="/v1/kb/{id}", auth="open", since="0.101.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.delete": Operation(id="knowledge.delete", method="DELETE", path="/v1/kb/{id}", auth="token", since="0.101.0", stream=None, path_params=("id",), query_params=()),
@@ -95,6 +95,7 @@ OPERATIONS: Dict[str, Operation] = {
     "knowledge.outline": Operation(id="knowledge.outline", method="GET", path="/v1/kb/{id}/outline", auth="open", since="0.101.0", stream=None, path_params=("id",), query_params=("doc",)),
     "knowledge.search": Operation(id="knowledge.search", method="POST", path="/v1/kb/{id}/search", auth="open", since="0.101.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.research": Operation(id="knowledge.research", method="POST", path="/v1/kb/{id}/research", auth="open", since="0.101.0", stream=None, path_params=("id",), query_params=()),
+    "knowledge.wholeGraph": Operation(id="knowledge.wholeGraph", method="GET", path="/v1/kb/{id}/graph", auth="open", since="0.147.0", stream=None, path_params=("id",), query_params=("limit",)),
     "knowledge.graph": Operation(id="knowledge.graph", method="POST", path="/v1/kb/{id}/graph", auth="open", since="0.101.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.notes": Operation(id="knowledge.notes", method="GET", path="/v1/kb/{id}/notes", auth="open", since="0.101.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.note": Operation(id="knowledge.note", method="POST", path="/v1/kb/{id}/notes", auth="open", since="0.101.0", stream=None, path_params=("id",), query_params=()),
@@ -103,6 +104,14 @@ OPERATIONS: Dict[str, Operation] = {
     "knowledge.setAccess": Operation(id="knowledge.setAccess", method="POST", path="/v1/kb/{id}/access", auth="token", since="0.101.1", stream=None, path_params=("id",), query_params=()),
     "knowledge.embed": Operation(id="knowledge.embed", method="POST", path="/v1/kb/{id}/embed", auth="open", since="0.101.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.sync": Operation(id="knowledge.sync", method="POST", path="/v1/kb/{id}/sync", auth="token", since="0.142.0", stream=None, path_params=("id",), query_params=()),
+    "knowledge.pages": Operation(id="knowledge.pages", method="GET", path="/v1/kb/{id}/pages", auth="open", since="0.147.0", stream=None, path_params=("id",), query_params=("doc",)),
+    "knowledge.reveal": Operation(id="knowledge.reveal", method="POST", path="/v1/kb/{id}/reveal", auth="token", since="0.147.0", stream=None, path_params=("id",), query_params=()),
+    "context.search": Operation(id="context.search", method="POST", path="/v1/context", auth="open", since="0.147.0", stream=None, path_params=(), query_params=()),
+    "context.providers": Operation(id="context.providers", method="GET", path="/v1/context/providers", auth="open", since="0.147.0", stream=None, path_params=(), query_params=()),
+    "context.configureProviders": Operation(id="context.configureProviders", method="POST", path="/v1/context/providers", auth="token", since="0.147.0", stream=None, path_params=(), query_params=()),
+    "context.testProvider": Operation(id="context.testProvider", method="POST", path="/v1/context/providers/{id}/test", auth="token", since="0.147.0", stream=None, path_params=("id",), query_params=()),
+    "context.syncBucket": Operation(id="context.syncBucket", method="POST", path="/v1/context/providers/{id}/sync", auth="token", since="0.147.0", stream=None, path_params=("id",), query_params=()),
+    "context.uploadToBucket": Operation(id="context.uploadToBucket", method="POST", path="/v1/context/providers/{id}/upload", auth="token", since="0.147.0", stream=None, path_params=("id",), query_params=()),
     "retrieval.read": Operation(id="retrieval.read", method="POST", path="/v1/read", auth="open", since="0.14.0", stream=None, path_params=(), query_params=()),
     "retrieval.readAlias": Operation(id="retrieval.readAlias", method="GET", path="/v1/read/{url}", auth="open", since="0.14.0", stream=None, path_params=("url",), query_params=()),
     "engines.list": Operation(id="engines.list", method="GET", path="/v1/engines", auth="open", since="0.6.89", stream=None, path_params=(), query_params=("minCalls",)),
@@ -597,9 +606,9 @@ class KnowledgeApi:
     def __init__(self, rt: Runtime) -> None:
         self._rt = rt
 
-    def list(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbList":
-        """The knowledge bases on this machine. Each base with its id, name, document count, vector count and model. Loads no passages. — Gateway 0.101.0+."""
-        return self._rt.request(OPERATIONS["knowledge.list"], path={}, query=None, headers=headers, body=None, timeout=timeout)
+    def list(self, query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbList":
+        """The knowledge bases on this machine. Each base with its id, name, document count, vector count and model. Loads no passages. `view=card` (gateway 0.147.0) answers `cards` instead — every base's library card in one answer (counts, type mix, the largest sections, health, a team base's revision and where its bucket is) — and, for the owner, `remote`: the bases of the other gateways configured as context providers, each group tagged with its gateway. — Gateway 0.101.0+."""
+        return self._rt.request(OPERATIONS["knowledge.list"], path={}, query=query, headers=headers, body=None, timeout=timeout)
 
     def create(self, body: "T.KbCreateRequest", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbStatusResponse":
         """Create a knowledge base (or return the one with that id). A base is a folder under `~/.chatpanel/kb/<id>/` (manifest, passages, notes, vectors, a Markdown report) — a projection over the documents added to it, rebuildable from them. `embed: off` keeps it on words and the graph only. 201 when created, 200 with `existed` when the id was already there. — Gateway 0.101.0+."""
@@ -645,6 +654,10 @@ class KnowledgeApi:
         """The bounded loop over a base — framed, searched, read, checked once, asked when ambiguous — as one cited block for a model. The harness's loop (events kb-research.js), not a model's tool calls: a whole-document ask ("what is this about") reads the outline and the opening of each section; a focused one searches, reads the best passages grouped by document in page order, and — with `model` (TOKEN-GATED: the check runs on this gateway's own chat route) — asks that model once whether what was read answers it, then searches once more for what it says is missing. When the hits split evenly across documents and the question names none, the answer is `ask` (which document?) instead of a guess; call again with `answer` to go on, or `ask: false` to never pause. `attachment` is the block a client attaches before the question (`kind: prefetch`), `null` when nothing matched beyond the plain statement. — Gateway 0.101.0+."""
         return self._rt.request(OPERATIONS["knowledge.research"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
 
+    def whole_graph(self, id: str, query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbWholeGraph":
+        """The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities. — Gateway 0.147.0+."""
+        return self._rt.request(OPERATIONS["knowledge.wholeGraph"], path={"id": id}, query=query, headers=headers, body=None, timeout=timeout)
+
     def graph(self, id: str, body: "T.KbGraphRequest", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbGraphResponse":
         """What connects to a node — its neighbours up to `hops` away — or the path between two. — Gateway 0.101.0+."""
         return self._rt.request(OPERATIONS["knowledge.graph"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
@@ -676,6 +689,45 @@ class KnowledgeApi:
     def sync(self, id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
         """Keep a folder in a base — read only what is new or changed, drop what is gone. A folder becomes a SOURCE of its base (events kb-folder-sync.js). The first sync makes the base when it does not exist (named after the folder) and reads every file once; each later sync lists the folder — sizes and times, nothing opened — and reads only new and changed files, a changed file REPLACING its document (its id is fixed by its path), a deleted one leaving the base. The walk refuses what a first add refuses: credential stores named as withheld, links out of the folder, the size and count limits. A path is a read on this machine, so this is the owner's only. — Requires the gateway token. Gateway 0.142.0+."""
         return self._rt.request(OPERATIONS["knowledge.sync"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def pages(self, id: str, query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbPageStrip":
+        """One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label. — Gateway 0.147.0+."""
+        return self._rt.request(OPERATIONS["knowledge.pages"], path={"id": id}, query=query, headers=headers, body=None, timeout=timeout)
+
+    def reveal(self, id: str, body: "T.KbRevealRequest", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbRevealResponse":
+        """Show a document, a kept folder or the base's own folder in the file manager of the computer the gateway runs on. Ids in, never a path: the gateway resolves the path from the base's own records and opens Finder / Explorer / the Linux file manager without a shell. A LOCAL action — the owner's client on this computer only (403 without the token, 501 `local_only` from a linked device or a remote gateway's members, 403 `confined` under `--confined`); a team base has nothing on disk (409 `not_on_disk`); a file moved since the last sync is 410 `gone`. — Requires the gateway token. Gateway 0.147.0+."""
+        return self._rt.request(OPERATIONS["knowledge.reveal"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
+
+
+class ContextApi:
+    """The Context API — one search across every knowledge provider at once (this gateway's bases, team bases replicated from a bucket, the web search, a cloud knowledge base the person brought, other ChatPanel gateways), ranked across sources and packed to a token budget; a remote provider is asked only with the redacted query."""
+
+    def __init__(self, rt: Runtime) -> None:
+        self._rt = rt
+
+    def search(self, body: "T.ContextRequest", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.ContextResponse":
+        """One search across every knowledge provider — ranked across sources, packed to max_tokens, each passage saying where it came from. `sources` picks the providers: `kb:*` (every base, the default), `kb:<id>`, `web`, `web:<api>` (a search API the person added, e.g. `web:brave`), `bedrock:<id>`, `gw:<id>` (another ChatPanel gateway) or `gw:<id>:kb:<base>`. Every provider is asked in parallel with its own deadline; the answers are normalized, deduplicated, fused by rank across providers (their scores are not comparable), reordered by the gateway's reranker when it answers, and packed greedily to `max_tokens`. `providers` says, per provider, how long it took, how many passages it gave and why it did not answer. A REMOTE provider gets the query after the deterministic redaction and is not asked when redaction fails; a gateway the person marked `trusted` gets it as typed. A caller without the token reaches the bases its grants allow and the web search, never a provider that spends the person's cloud account. — Gateway 0.147.0+."""
+        return self._rt.request(OPERATIONS["context.search"], path={}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def providers(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.ContextProviderList":
+        """The providers a context search can name — built in and configured — and how each is (never a key or a token). — Gateway 0.147.0+."""
+        return self._rt.request(OPERATIONS["context.providers"], path={}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def configure_providers(self, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.ContextProviderList":
+        """Add, change or remove configured providers — a Bedrock knowledge base, another gateway, a team bucket. Keys are write-only. A list of edits, each naming an `id`; `{ id, remove: true }` drops one. A secret an edit leaves out (or sends empty) is kept, `null` clears it. A bad entry is a 400 and nothing changes. — Requires the gateway token. Gateway 0.147.0+."""
+        return self._rt.request(OPERATIONS["context.configureProviders"], path={}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def test_provider(self, id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """One cheap call to a configured provider — a page of a bucket's listing, a gateway's base list, a Retrieve — with its own error word for word. — Requires the gateway token. Gateway 0.147.0+."""
+        return self._rt.request(OPERATIONS["context.testProvider"], path={"id": id}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def sync_bucket(self, id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Run a team bucket now — a builder indexes what changed and publishes the next revision; a replica fetches it. — Requires the gateway token. Gateway 0.147.0+."""
+        return self._rt.request(OPERATIONS["context.syncBucket"], path={"id": id}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def upload_to_bucket(self, id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Put a document into a team bucket under its prefix (then a builder indexes it). — Requires the gateway token. Gateway 0.147.0+."""
+        return self._rt.request(OPERATIONS["context.uploadToBucket"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
 
 
 class EnginesApi:
@@ -883,6 +935,7 @@ class Api:
         self.runtime = RuntimeApi(rt)
         self.retrieval = RetrievalApi(rt)
         self.knowledge = KnowledgeApi(rt)
+        self.context = ContextApi(rt)
         self.engines = EnginesApi(rt)
         self.skills = SkillsApi(rt)
         self.a2a = A2aApi(rt)

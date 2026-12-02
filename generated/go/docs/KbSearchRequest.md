@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **Queries** | Pointer to **[]string** | The caller&#39;s own phrasings, searched too. | [optional] 
 **Rerank** | Pointer to **bool** | &#x60;false&#x60;: skip the reranker. | [optional] [default to true]
 **BudgetMs** | Pointer to **float32** |  | [optional] 
+**Filters** | Pointer to [**KbFilters**](KbFilters.md) |  | [optional] 
 
 ## Methods
 
@@ -200,6 +201,31 @@ SetBudgetMs sets BudgetMs field to given value.
 `func (o *KbSearchRequest) HasBudgetMs() bool`
 
 HasBudgetMs returns a boolean if a field has been set.
+
+### GetFilters
+
+`func (o *KbSearchRequest) GetFilters() KbFilters`
+
+GetFilters returns the Filters field if non-nil, zero value otherwise.
+
+### GetFiltersOk
+
+`func (o *KbSearchRequest) GetFiltersOk() (*KbFilters, bool)`
+
+GetFiltersOk returns a tuple with the Filters field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFilters
+
+`func (o *KbSearchRequest) SetFilters(v KbFilters)`
+
+SetFilters sets Filters field to given value.
+
+### HasFilters
+
+`func (o *KbSearchRequest) HasFilters() bool`
+
+HasFilters returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

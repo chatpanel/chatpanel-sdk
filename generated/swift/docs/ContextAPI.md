@@ -1,0 +1,304 @@
+# ContextAPI
+
+All URIs are relative to *http://127.0.0.1:4320*
+
+Method | HTTP request | Description
+------------- | ------------- | -------------
+[**contextConfigureProviders**](ContextAPI.md#contextconfigureproviders) | **POST** /v1/context/providers | Add, change or remove configured providers — a Bedrock knowledge base, another gateway, a team bucket. Keys are write-only.
+[**contextProviders**](ContextAPI.md#contextproviders) | **GET** /v1/context/providers | The providers a context search can name — built in and configured — and how each is (never a key or a token).
+[**contextSearch**](ContextAPI.md#contextsearch) | **POST** /v1/context | One search across every knowledge provider — ranked across sources, packed to max_tokens, each passage saying where it came from.
+[**contextSyncBucket**](ContextAPI.md#contextsyncbucket) | **POST** /v1/context/providers/{id}/sync | Run a team bucket now — a builder indexes what changed and publishes the next revision; a replica fetches it.
+[**contextTestProvider**](ContextAPI.md#contexttestprovider) | **POST** /v1/context/providers/{id}/test | One cheap call to a configured provider — a page of a bucket&#39;s listing, a gateway&#39;s base list, a Retrieve — with its own error word for word.
+[**contextUploadToBucket**](ContextAPI.md#contextuploadtobucket) | **POST** /v1/context/providers/{id}/upload | Put a document into a team bucket under its prefix (then a builder indexes it).
+
+
+# **contextConfigureProviders**
+```swift
+    open class func contextConfigureProviders(contextProviderEdit: [ContextProviderEdit], completion: @escaping (_ data: ContextProviderList?, _ error: Error?) -> Void)
+```
+
+Add, change or remove configured providers — a Bedrock knowledge base, another gateway, a team bucket. Keys are write-only.
+
+A list of edits, each naming an `id`; `{ id, remove: true }` drops one. A secret an edit leaves out (or sends empty) is kept, `null` clears it. A bad entry is a 400 and nothing changes. 
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ChatPanel
+
+let contextProviderEdit = [ContextProviderEdit(id: "id_example", kind: "kind_example", name: "name_example", enabled: false, remove: false)] // [ContextProviderEdit] | 
+
+// Add, change or remove configured providers — a Bedrock knowledge base, another gateway, a team bucket. Keys are write-only.
+ContextAPI.contextConfigureProviders(contextProviderEdit: contextProviderEdit) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **contextProviderEdit** | [**[ContextProviderEdit]**](ContextProviderEdit.md) |  | 
+
+### Return type
+
+[**ContextProviderList**](ContextProviderList.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **contextProviders**
+```swift
+    open class func contextProviders(completion: @escaping (_ data: ContextProviderList?, _ error: Error?) -> Void)
+```
+
+The providers a context search can name — built in and configured — and how each is (never a key or a token).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ChatPanel
+
+
+// The providers a context search can name — built in and configured — and how each is (never a key or a token).
+ContextAPI.contextProviders() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**ContextProviderList**](ContextProviderList.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **contextSearch**
+```swift
+    open class func contextSearch(contextRequest: ContextRequest, completion: @escaping (_ data: ContextResponse?, _ error: Error?) -> Void)
+```
+
+One search across every knowledge provider — ranked across sources, packed to max_tokens, each passage saying where it came from.
+
+`sources` picks the providers: `kb:*` (every base, the default), `kb:<id>`, `web`, `web:<api>` (a search API the person added, e.g. `web:brave`), `bedrock:<id>`, `gw:<id>` (another ChatPanel gateway) or `gw:<id>:kb:<base>`. Every provider is asked in parallel with its own deadline; the answers are normalized, deduplicated, fused by rank across providers (their scores are not comparable), reordered by the gateway's reranker when it answers, and packed greedily to `max_tokens`. `providers` says, per provider, how long it took, how many passages it gave and why it did not answer. A REMOTE provider gets the query after the deterministic redaction and is not asked when redaction fails; a gateway the person marked `trusted` gets it as typed. A caller without the token reaches the bases its grants allow and the web search, never a provider that spends the person's cloud account. 
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ChatPanel
+
+let contextRequest = ContextRequest(query: "query_example", sources: ["sources_example"], filters: KbFilters(pages: [123], label: "label_example", section: "section_example", form: "form_example", types: ["types_example"], docs: ["docs_example"]), maxTokens: 123, limit: 123, deadlineMs: 123, rerank: false) // ContextRequest | 
+
+// One search across every knowledge provider — ranked across sources, packed to max_tokens, each passage saying where it came from.
+ContextAPI.contextSearch(contextRequest: contextRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **contextRequest** | [**ContextRequest**](ContextRequest.md) |  | 
+
+### Return type
+
+[**ContextResponse**](ContextResponse.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **contextSyncBucket**
+```swift
+    open class func contextSyncBucket(id: String, completion: @escaping (_ data: [String: JSONValue?]?, _ error: Error?) -> Void)
+```
+
+Run a team bucket now — a builder indexes what changed and publishes the next revision; a replica fetches it.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ChatPanel
+
+let id = "id_example" // String | The provider id.
+
+// Run a team bucket now — a builder indexes what changed and publishes the next revision; a replica fetches it.
+ContextAPI.contextSyncBucket(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** | The provider id. | 
+
+### Return type
+
+**[String: JSONValue?]**
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **contextTestProvider**
+```swift
+    open class func contextTestProvider(id: String, completion: @escaping (_ data: ContextTestProvider200Response?, _ error: Error?) -> Void)
+```
+
+One cheap call to a configured provider — a page of a bucket's listing, a gateway's base list, a Retrieve — with its own error word for word.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ChatPanel
+
+let id = "id_example" // String | The provider id.
+
+// One cheap call to a configured provider — a page of a bucket's listing, a gateway's base list, a Retrieve — with its own error word for word.
+ContextAPI.contextTestProvider(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** | The provider id. | 
+
+### Return type
+
+[**ContextTestProvider200Response**](ContextTestProvider200Response.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **contextUploadToBucket**
+```swift
+    open class func contextUploadToBucket(id: String, contextUploadToBucketRequest: ContextUploadToBucketRequest, completion: @escaping (_ data: ContextUploadToBucket200Response?, _ error: Error?) -> Void)
+```
+
+Put a document into a team bucket under its prefix (then a builder indexes it).
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ChatPanel
+
+let id = "id_example" // String | The provider id.
+let contextUploadToBucketRequest = context_uploadToBucket_request(name: "name_example", data: "data_example") // ContextUploadToBucketRequest | 
+
+// Put a document into a team bucket under its prefix (then a builder indexes it).
+ContextAPI.contextUploadToBucket(id: id, contextUploadToBucketRequest: contextUploadToBucketRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** | The provider id. | 
+ **contextUploadToBucketRequest** | [**ContextUploadToBucketRequest**](ContextUploadToBucketRequest.md) |  | 
+
+### Return type
+
+[**ContextUploadToBucket200Response**](ContextUploadToBucket200Response.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+

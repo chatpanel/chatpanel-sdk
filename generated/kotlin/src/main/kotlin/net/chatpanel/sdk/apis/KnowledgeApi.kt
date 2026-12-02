@@ -45,12 +45,16 @@ import net.chatpanel.sdk.models.KbNotes
 import net.chatpanel.sdk.models.KbOkResponse
 import net.chatpanel.sdk.models.KbOutline
 import net.chatpanel.sdk.models.KbPage
+import net.chatpanel.sdk.models.KbPageStrip
 import net.chatpanel.sdk.models.KbPassage
 import net.chatpanel.sdk.models.KbResearchRequest
 import net.chatpanel.sdk.models.KbResearchResponse
+import net.chatpanel.sdk.models.KbRevealRequest
+import net.chatpanel.sdk.models.KbRevealResponse
 import net.chatpanel.sdk.models.KbSearchRequest
 import net.chatpanel.sdk.models.KbSearchResponse
 import net.chatpanel.sdk.models.KbStatusResponse
+import net.chatpanel.sdk.models.KbWholeGraph
 import net.chatpanel.sdk.models.KnowledgeSync200Response
 import net.chatpanel.sdk.models.KnowledgeSyncRequest
 
@@ -603,9 +607,26 @@ open class KnowledgeApi(basePath: kotlin.String = defaultBasePath, client: Call.
     }
 
     /**
+     * enum for parameter view
+     */
+     enum class ViewKnowledgeList(val value: kotlin.String) {
+         @Json(name = "card") card("card");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
      * GET /v1/kb
      * The knowledge bases on this machine.
-     * Each base with its id, name, document count, vector count and model. Loads no passages.
+     * Each base with its id, name, document count, vector count and model. Loads no passages. &#x60;view&#x3D;card&#x60; (gateway 0.147.0) answers &#x60;cards&#x60; instead — every base&#39;s library card in one answer (counts, type mix, the largest sections, health, a team base&#39;s revision and where its bucket is) — and, for the owner, &#x60;remote&#x60;: the bases of the other gateways configured as context providers, each group tagged with its gateway. 
+     * @param view &#x60;card&#x60; — the library view (gateway 0.147.0). (optional)
      * @return KbList
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -615,8 +636,8 @@ open class KnowledgeApi(basePath: kotlin.String = defaultBasePath, client: Call.
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun knowledgeList() : KbList {
-        val localVarResponse = knowledgeListWithHttpInfo()
+    fun knowledgeList(view: ViewKnowledgeList? = null) : KbList {
+        val localVarResponse = knowledgeListWithHttpInfo(view = view)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as KbList
@@ -636,15 +657,16 @@ open class KnowledgeApi(basePath: kotlin.String = defaultBasePath, client: Call.
     /**
      * GET /v1/kb
      * The knowledge bases on this machine.
-     * Each base with its id, name, document count, vector count and model. Loads no passages.
+     * Each base with its id, name, document count, vector count and model. Loads no passages. &#x60;view&#x3D;card&#x60; (gateway 0.147.0) answers &#x60;cards&#x60; instead — every base&#39;s library card in one answer (counts, type mix, the largest sections, health, a team base&#39;s revision and where its bucket is) — and, for the owner, &#x60;remote&#x60;: the bases of the other gateways configured as context providers, each group tagged with its gateway. 
+     * @param view &#x60;card&#x60; — the library view (gateway 0.147.0). (optional)
      * @return ApiResponse<KbList?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun knowledgeListWithHttpInfo() : ApiResponse<KbList?> {
-        val localVariableConfig = knowledgeListRequestConfig()
+    fun knowledgeListWithHttpInfo(view: ViewKnowledgeList?) : ApiResponse<KbList?> {
+        val localVariableConfig = knowledgeListRequestConfig(view = view)
 
         return request<Unit, KbList>(
             localVariableConfig
@@ -654,11 +676,17 @@ open class KnowledgeApi(basePath: kotlin.String = defaultBasePath, client: Call.
     /**
      * To obtain the request config of the operation knowledgeList
      *
+     * @param view &#x60;card&#x60; — the library view (gateway 0.147.0). (optional)
      * @return RequestConfig
      */
-    fun knowledgeListRequestConfig() : RequestConfig<Unit> {
+    fun knowledgeListRequestConfig(view: ViewKnowledgeList?) : RequestConfig<Unit> {
         val localVariableBody = null
-        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (view != null) {
+                    put("view", listOf(view.value))
+                }
+            }
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Accept"] = "application/json"
 
@@ -1068,6 +1096,87 @@ open class KnowledgeApi(basePath: kotlin.String = defaultBasePath, client: Call.
     }
 
     /**
+     * GET /v1/kb/{id}/pages
+     * One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
+     * 
+     * @param id The base id.
+     * @param doc The document; the first one when omitted. (optional)
+     * @return KbPageStrip
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun knowledgePages(id: kotlin.String, doc: kotlin.String? = null) : KbPageStrip {
+        val localVarResponse = knowledgePagesWithHttpInfo(id = id, doc = doc)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as KbPageStrip
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/kb/{id}/pages
+     * One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
+     * 
+     * @param id The base id.
+     * @param doc The document; the first one when omitted. (optional)
+     * @return ApiResponse<KbPageStrip?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun knowledgePagesWithHttpInfo(id: kotlin.String, doc: kotlin.String?) : ApiResponse<KbPageStrip?> {
+        val localVariableConfig = knowledgePagesRequestConfig(id = id, doc = doc)
+
+        return request<Unit, KbPageStrip>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation knowledgePages
+     *
+     * @param id The base id.
+     * @param doc The document; the first one when omitted. (optional)
+     * @return RequestConfig
+     */
+    fun knowledgePagesRequestConfig(id: kotlin.String, doc: kotlin.String?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (doc != null) {
+                    put("doc", listOf(doc.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/kb/{id}/pages".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
      * GET /v1/kb/{id}/passages/{passage}
      * One passage by id, with its citation.
      * 
@@ -1362,6 +1471,83 @@ open class KnowledgeApi(basePath: kotlin.String = defaultBasePath, client: Call.
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/kb/{id}/research".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/kb/{id}/reveal
+     * Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on.
+     * Ids in, never a path: the gateway resolves the path from the base&#39;s own records and opens Finder / Explorer / the Linux file manager without a shell. A LOCAL action — the owner&#39;s client on this computer only (403 without the token, 501 &#x60;local_only&#x60; from a linked device or a remote gateway&#39;s members, 403 &#x60;confined&#x60; under &#x60;--confined&#x60;); a team base has nothing on disk (409 &#x60;not_on_disk&#x60;); a file moved since the last sync is 410 &#x60;gone&#x60;. 
+     * @param id The base id.
+     * @param kbRevealRequest  (optional)
+     * @return KbRevealResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun knowledgeReveal(id: kotlin.String, kbRevealRequest: KbRevealRequest? = null) : KbRevealResponse {
+        val localVarResponse = knowledgeRevealWithHttpInfo(id = id, kbRevealRequest = kbRevealRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as KbRevealResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/kb/{id}/reveal
+     * Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on.
+     * Ids in, never a path: the gateway resolves the path from the base&#39;s own records and opens Finder / Explorer / the Linux file manager without a shell. A LOCAL action — the owner&#39;s client on this computer only (403 without the token, 501 &#x60;local_only&#x60; from a linked device or a remote gateway&#39;s members, 403 &#x60;confined&#x60; under &#x60;--confined&#x60;); a team base has nothing on disk (409 &#x60;not_on_disk&#x60;); a file moved since the last sync is 410 &#x60;gone&#x60;. 
+     * @param id The base id.
+     * @param kbRevealRequest  (optional)
+     * @return ApiResponse<KbRevealResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun knowledgeRevealWithHttpInfo(id: kotlin.String, kbRevealRequest: KbRevealRequest?) : ApiResponse<KbRevealResponse?> {
+        val localVariableConfig = knowledgeRevealRequestConfig(id = id, kbRevealRequest = kbRevealRequest)
+
+        return request<KbRevealRequest, KbRevealResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation knowledgeReveal
+     *
+     * @param id The base id.
+     * @param kbRevealRequest  (optional)
+     * @return RequestConfig
+     */
+    fun knowledgeRevealRequestConfig(id: kotlin.String, kbRevealRequest: KbRevealRequest?) : RequestConfig<KbRevealRequest> {
+        val localVariableBody = kbRevealRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/kb/{id}/reveal".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,
@@ -1666,6 +1852,87 @@ open class KnowledgeApi(basePath: kotlin.String = defaultBasePath, client: Call.
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/kb/{id}/sync".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v1/kb/{id}/graph
+     * The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+     * 
+     * @param id The base id.
+     * @param limit How many entities (by mention weight). (optional, default to 60)
+     * @return KbWholeGraph
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun knowledgeWholeGraph(id: kotlin.String, limit: kotlin.Int? = 60) : KbWholeGraph {
+        val localVarResponse = knowledgeWholeGraphWithHttpInfo(id = id, limit = limit)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as KbWholeGraph
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/kb/{id}/graph
+     * The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+     * 
+     * @param id The base id.
+     * @param limit How many entities (by mention weight). (optional, default to 60)
+     * @return ApiResponse<KbWholeGraph?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun knowledgeWholeGraphWithHttpInfo(id: kotlin.String, limit: kotlin.Int?) : ApiResponse<KbWholeGraph?> {
+        val localVariableConfig = knowledgeWholeGraphRequestConfig(id = id, limit = limit)
+
+        return request<Unit, KbWholeGraph>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation knowledgeWholeGraph
+     *
+     * @param id The base id.
+     * @param limit How many entities (by mention weight). (optional, default to 60)
+     * @return RequestConfig
+     */
+    fun knowledgeWholeGraphRequestConfig(id: kotlin.String, limit: kotlin.Int?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/kb/{id}/graph".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

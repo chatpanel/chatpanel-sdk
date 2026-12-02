@@ -17,14 +17,17 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledge_notes**](KnowledgeApi.md#knowledge_notes) | **GET** /v1/kb/{id}/notes | The notes filed into a base. |
 | [**knowledge_outline**](KnowledgeApi.md#knowledge_outline) | **GET** /v1/kb/{id}/outline | The table of contents a document&#39;s headings imply — every section once, with where it starts. |
 | [**knowledge_page**](KnowledgeApi.md#knowledge_page) | **GET** /v1/kb/{id}/documents/{doc} | One page of a document, from the index. |
+| [**knowledge_pages**](KnowledgeApi.md#knowledge_pages) | **GET** /v1/kb/{id}/pages | One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label. |
 | [**knowledge_passage**](KnowledgeApi.md#knowledge_passage) | **GET** /v1/kb/{id}/passages/{passage} | One passage by id, with its citation. |
 | [**knowledge_remove_document**](KnowledgeApi.md#knowledge_remove_document) | **DELETE** /v1/kb/{id}/documents/{doc} | Remove a document, its passages and vectors (notes keep their text and lose the cite). |
 | [**knowledge_report**](KnowledgeApi.md#knowledge_report) | **GET** /v1/kb/{id}/report | The base written down as Markdown — documents with outlines, the entities that bind them, the communities, the notes. |
 | [**knowledge_research**](KnowledgeApi.md#knowledge_research) | **POST** /v1/kb/{id}/research | The bounded loop over a base — framed, searched, read, checked once, asked when ambiguous — as one cited block for a model. |
+| [**knowledge_reveal**](KnowledgeApi.md#knowledge_reveal) | **POST** /v1/kb/{id}/reveal | Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on. |
 | [**knowledge_search**](KnowledgeApi.md#knowledge_search) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation. |
 | [**knowledge_set_access**](KnowledgeApi.md#knowledge_set_access) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act. |
 | [**knowledge_status**](KnowledgeApi.md#knowledge_status) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections. |
 | [**knowledge_sync**](KnowledgeApi.md#knowledge_sync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone. |
+| [**knowledge_whole_graph**](KnowledgeApi.md#knowledge_whole_graph) | **GET** /v1/kb/{id}/graph | The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities. |
 
 
 ## knowledge_access
@@ -515,11 +518,11 @@ end
 
 ## knowledge_list
 
-> <KbList> knowledge_list
+> <KbList> knowledge_list(opts)
 
 The knowledge bases on this machine.
 
-Each base with its id, name, document count, vector count and model. Loads no passages.
+Each base with its id, name, document count, vector count and model. Loads no passages. `view=card` (gateway 0.147.0) answers `cards` instead — every base's library card in one answer (counts, type mix, the largest sections, health, a team base's revision and where its bucket is) — and, for the owner, `remote`: the bases of the other gateways configured as context providers, each group tagged with its gateway. 
 
 ### Examples
 
@@ -533,10 +536,13 @@ ChatPanel.configure do |config|
 end
 
 api_instance = ChatPanel::KnowledgeApi.new
+opts = {
+  view: 'card' # String | `card` — the library view (gateway 0.147.0).
+}
 
 begin
   # The knowledge bases on this machine.
-  result = api_instance.knowledge_list
+  result = api_instance.knowledge_list(opts)
   p result
 rescue ChatPanel::ApiError => e
   puts "Error when calling KnowledgeApi->knowledge_list: #{e}"
@@ -547,12 +553,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<KbList>, Integer, Hash)> knowledge_list_with_http_info
+> <Array(<KbList>, Integer, Hash)> knowledge_list_with_http_info(opts)
 
 ```ruby
 begin
   # The knowledge bases on this machine.
-  data, status_code, headers = api_instance.knowledge_list_with_http_info
+  data, status_code, headers = api_instance.knowledge_list_with_http_info(opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <KbList>
@@ -563,7 +569,9 @@ end
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **view** | **String** | &#x60;card&#x60; — the library view (gateway 0.147.0). | [optional] |
 
 ### Return type
 
@@ -937,6 +945,77 @@ end
 - **Accept**: application/json
 
 
+## knowledge_pages
+
+> <KbPageStrip> knowledge_pages(id, opts)
+
+One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::KnowledgeApi.new
+id = 'id_example' # String | The base id.
+opts = {
+  doc: 'doc_example' # String | The document; the first one when omitted.
+}
+
+begin
+  # One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
+  result = api_instance.knowledge_pages(id, opts)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_pages: #{e}"
+end
+```
+
+#### Using the knowledge_pages_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<KbPageStrip>, Integer, Hash)> knowledge_pages_with_http_info(id, opts)
+
+```ruby
+begin
+  # One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
+  data, status_code, headers = api_instance.knowledge_pages_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <KbPageStrip>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_pages_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** | The base id. |  |
+| **doc** | **String** | The document; the first one when omitted. | [optional] |
+
+### Return type
+
+[**KbPageStrip**](KbPageStrip.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## knowledge_passage
 
 > <KbPassage> knowledge_passage(id, passage)
@@ -1211,6 +1290,84 @@ end
 ### Authorization
 
 [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## knowledge_reveal
+
+> <KbRevealResponse> knowledge_reveal(id, opts)
+
+Show a document, a kept folder or the base's own folder in the file manager of the computer the gateway runs on.
+
+Ids in, never a path: the gateway resolves the path from the base's own records and opens Finder / Explorer / the Linux file manager without a shell. A LOCAL action — the owner's client on this computer only (403 without the token, 501 `local_only` from a linked device or a remote gateway's members, 403 `confined` under `--confined`); a team base has nothing on disk (409 `not_on_disk`); a file moved since the last sync is 410 `gone`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::KnowledgeApi.new
+id = 'id_example' # String | The base id.
+opts = {
+  kb_reveal_request: ChatPanel::KbRevealRequest.new # KbRevealRequest | 
+}
+
+begin
+  # Show a document, a kept folder or the base's own folder in the file manager of the computer the gateway runs on.
+  result = api_instance.knowledge_reveal(id, opts)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_reveal: #{e}"
+end
+```
+
+#### Using the knowledge_reveal_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<KbRevealResponse>, Integer, Hash)> knowledge_reveal_with_http_info(id, opts)
+
+```ruby
+begin
+  # Show a document, a kept folder or the base's own folder in the file manager of the computer the gateway runs on.
+  data, status_code, headers = api_instance.knowledge_reveal_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <KbRevealResponse>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_reveal_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** | The base id. |  |
+| **kb_reveal_request** | [**KbRevealRequest**](KbRevealRequest.md) |  | [optional] |
+
+### Return type
+
+[**KbRevealResponse**](KbRevealResponse.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -1505,5 +1662,76 @@ end
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## knowledge_whole_graph
+
+> <KbWholeGraph> knowledge_whole_graph(id, opts)
+
+The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::KnowledgeApi.new
+id = 'id_example' # String | The base id.
+opts = {
+  limit: 56 # Integer | How many entities (by mention weight).
+}
+
+begin
+  # The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+  result = api_instance.knowledge_whole_graph(id, opts)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_whole_graph: #{e}"
+end
+```
+
+#### Using the knowledge_whole_graph_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<KbWholeGraph>, Integer, Hash)> knowledge_whole_graph_with_http_info(id, opts)
+
+```ruby
+begin
+  # The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+  data, status_code, headers = api_instance.knowledge_whole_graph_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <KbWholeGraph>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_whole_graph_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** | The base id. |  |
+| **limit** | **Integer** | How many entities (by mention weight). | [optional][default to 60] |
+
+### Return type
+
+[**KbWholeGraph**](KbWholeGraph.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 

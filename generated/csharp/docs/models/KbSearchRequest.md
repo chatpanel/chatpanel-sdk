@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **Queries** | **List&lt;string&gt;** | The caller&#39;s own phrasings, searched too. | [optional] 
 **Rerank** | **bool** | &#x60;false&#x60;: skip the reranker. | [optional] [default to true]
 **BudgetMs** | **decimal** |  | [optional] 
+**Filters** | [**KbFilters**](KbFilters.md) |  | [optional] 
 
 [[Back to Model list]](../../README.md#documentation-for-models) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to README]](../../README.md)
 

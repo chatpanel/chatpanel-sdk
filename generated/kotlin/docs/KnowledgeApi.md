@@ -17,14 +17,17 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledgeNotes**](KnowledgeApi.md#knowledgeNotes) | **GET** /v1/kb/{id}/notes | The notes filed into a base. |
 | [**knowledgeOutline**](KnowledgeApi.md#knowledgeOutline) | **GET** /v1/kb/{id}/outline | The table of contents a document&#39;s headings imply — every section once, with where it starts. |
 | [**knowledgePage**](KnowledgeApi.md#knowledgePage) | **GET** /v1/kb/{id}/documents/{doc} | One page of a document, from the index. |
+| [**knowledgePages**](KnowledgeApi.md#knowledgePages) | **GET** /v1/kb/{id}/pages | One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label. |
 | [**knowledgePassage**](KnowledgeApi.md#knowledgePassage) | **GET** /v1/kb/{id}/passages/{passage} | One passage by id, with its citation. |
 | [**knowledgeRemoveDocument**](KnowledgeApi.md#knowledgeRemoveDocument) | **DELETE** /v1/kb/{id}/documents/{doc} | Remove a document, its passages and vectors (notes keep their text and lose the cite). |
 | [**knowledgeReport**](KnowledgeApi.md#knowledgeReport) | **GET** /v1/kb/{id}/report | The base written down as Markdown — documents with outlines, the entities that bind them, the communities, the notes. |
 | [**knowledgeResearch**](KnowledgeApi.md#knowledgeResearch) | **POST** /v1/kb/{id}/research | The bounded loop over a base — framed, searched, read, checked once, asked when ambiguous — as one cited block for a model. |
+| [**knowledgeReveal**](KnowledgeApi.md#knowledgeReveal) | **POST** /v1/kb/{id}/reveal | Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on. |
 | [**knowledgeSearch**](KnowledgeApi.md#knowledgeSearch) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation. |
 | [**knowledgeSetAccess**](KnowledgeApi.md#knowledgeSetAccess) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act. |
 | [**knowledgeStatus**](KnowledgeApi.md#knowledgeStatus) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections. |
 | [**knowledgeSync**](KnowledgeApi.md#knowledgeSync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone. |
+| [**knowledgeWholeGraph**](KnowledgeApi.md#knowledgeWholeGraph) | **GET** /v1/kb/{id}/graph | The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities. |
 
 
 <a id="knowledgeAccess"></a>
@@ -406,11 +409,11 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="knowledgeList"></a>
 # **knowledgeList**
-> KbList knowledgeList()
+> KbList knowledgeList(view)
 
 The knowledge bases on this machine.
 
-Each base with its id, name, document count, vector count and model. Loads no passages.
+Each base with its id, name, document count, vector count and model. Loads no passages. &#x60;view&#x3D;card&#x60; (gateway 0.147.0) answers &#x60;cards&#x60; instead — every base&#39;s library card in one answer (counts, type mix, the largest sections, health, a team base&#39;s revision and where its bucket is) — and, for the owner, &#x60;remote&#x60;: the bases of the other gateways configured as context providers, each group tagged with its gateway. 
 
 ### Example
 ```kotlin
@@ -419,8 +422,9 @@ Each base with its id, name, document count, vector count and model. Loads no pa
 //import net.chatpanel.sdk.models.*
 
 val apiInstance = KnowledgeApi()
+val view : kotlin.String = view_example // kotlin.String | `card` — the library view (gateway 0.147.0).
 try {
-    val result : KbList = apiInstance.knowledgeList()
+    val result : KbList = apiInstance.knowledgeList(view)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling KnowledgeApi#knowledgeList")
@@ -432,7 +436,9 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **view** | **kotlin.String**| &#x60;card&#x60; — the library view (gateway 0.147.0). | [optional] [enum: card] |
 
 ### Return type
 
@@ -732,6 +738,60 @@ apiInstance.accessTokenProvider = { "" }
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a id="knowledgePages"></a>
+# **knowledgePages**
+> KbPageStrip knowledgePages(id, doc)
+
+One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = KnowledgeApi()
+val id : kotlin.String = id_example // kotlin.String | The base id.
+val doc : kotlin.String = doc_example // kotlin.String | The document; the first one when omitted.
+try {
+    val result : KbPageStrip = apiInstance.knowledgePages(id, doc)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling KnowledgeApi#knowledgePages")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling KnowledgeApi#knowledgePages")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **kotlin.String**| The base id. | |
+| **doc** | **kotlin.String**| The document; the first one when omitted. | [optional] |
+
+### Return type
+
+[**KbPageStrip**](KbPageStrip.md)
+
+### Authorization
+
+
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a id="knowledgePassage"></a>
 # **knowledgePassage**
 > KbPassage knowledgePassage(id, passage)
@@ -937,6 +997,65 @@ try {
 ### Authorization
 
 
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a id="knowledgeReveal"></a>
+# **knowledgeReveal**
+> KbRevealResponse knowledgeReveal(id, kbRevealRequest)
+
+Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on.
+
+Ids in, never a path: the gateway resolves the path from the base&#39;s own records and opens Finder / Explorer / the Linux file manager without a shell. A LOCAL action — the owner&#39;s client on this computer only (403 without the token, 501 &#x60;local_only&#x60; from a linked device or a remote gateway&#39;s members, 403 &#x60;confined&#x60; under &#x60;--confined&#x60;); a team base has nothing on disk (409 &#x60;not_on_disk&#x60;); a file moved since the last sync is 410 &#x60;gone&#x60;. 
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = KnowledgeApi()
+val id : kotlin.String = id_example // kotlin.String | The base id.
+val kbRevealRequest : KbRevealRequest =  // KbRevealRequest | 
+try {
+    val result : KbRevealResponse = apiInstance.knowledgeReveal(id, kbRevealRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling KnowledgeApi#knowledgeReveal")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling KnowledgeApi#knowledgeReveal")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **kotlin.String**| The base id. | |
+| **kbRevealRequest** | [**KbRevealRequest**](KbRevealRequest.md)|  | [optional] |
+
+### Return type
+
+[**KbRevealResponse**](KbRevealResponse.md)
+
+### Authorization
+
+
+Configure tokenHeader:
+    ApiClient.apiKey["X-ChatPanel-Token"] = ""
+    ApiClient.apiKeyPrefix["X-ChatPanel-Token"] = ""
 Configure gatewayToken statically:
 ```kotlin
 ApiClient.accessToken = ""
@@ -1175,5 +1294,59 @@ apiInstance.accessTokenProvider = { "" }
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a id="knowledgeWholeGraph"></a>
+# **knowledgeWholeGraph**
+> KbWholeGraph knowledgeWholeGraph(id, limit)
+
+The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = KnowledgeApi()
+val id : kotlin.String = id_example // kotlin.String | The base id.
+val limit : kotlin.Int = 56 // kotlin.Int | How many entities (by mention weight).
+try {
+    val result : KbWholeGraph = apiInstance.knowledgeWholeGraph(id, limit)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling KnowledgeApi#knowledgeWholeGraph")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling KnowledgeApi#knowledgeWholeGraph")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **kotlin.String**| The base id. | |
+| **limit** | **kotlin.Int**| How many entities (by mention weight). | [optional] [default to 60] |
+
+### Return type
+
+[**KbWholeGraph**](KbWholeGraph.md)
+
+### Authorization
+
+
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 

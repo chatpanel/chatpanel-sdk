@@ -27,6 +27,7 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.KbSearchRequest
+import net.chatpanel.sdk.models.KbFilters
 
 class KbSearchRequestTest : ShouldSpec() {
     init {
@@ -73,6 +74,12 @@ class KbSearchRequestTest : ShouldSpec() {
         should("test budgetMs") {
             // uncomment below to test the property
             //modelInstance.budgetMs shouldBe ("TODO")
+        }
+
+        // to test the property `filters`
+        should("test filters") {
+            // uncomment below to test the property
+            //modelInstance.filters shouldBe ("TODO")
         }
 
     }

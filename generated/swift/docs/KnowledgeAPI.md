@@ -17,14 +17,17 @@ Method | HTTP request | Description
 [**knowledgeNotes**](KnowledgeAPI.md#knowledgenotes) | **GET** /v1/kb/{id}/notes | The notes filed into a base.
 [**knowledgeOutline**](KnowledgeAPI.md#knowledgeoutline) | **GET** /v1/kb/{id}/outline | The table of contents a document&#39;s headings imply — every section once, with where it starts.
 [**knowledgePage**](KnowledgeAPI.md#knowledgepage) | **GET** /v1/kb/{id}/documents/{doc} | One page of a document, from the index.
+[**knowledgePages**](KnowledgeAPI.md#knowledgepages) | **GET** /v1/kb/{id}/pages | One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
 [**knowledgePassage**](KnowledgeAPI.md#knowledgepassage) | **GET** /v1/kb/{id}/passages/{passage} | One passage by id, with its citation.
 [**knowledgeRemoveDocument**](KnowledgeAPI.md#knowledgeremovedocument) | **DELETE** /v1/kb/{id}/documents/{doc} | Remove a document, its passages and vectors (notes keep their text and lose the cite).
 [**knowledgeReport**](KnowledgeAPI.md#knowledgereport) | **GET** /v1/kb/{id}/report | The base written down as Markdown — documents with outlines, the entities that bind them, the communities, the notes.
 [**knowledgeResearch**](KnowledgeAPI.md#knowledgeresearch) | **POST** /v1/kb/{id}/research | The bounded loop over a base — framed, searched, read, checked once, asked when ambiguous — as one cited block for a model.
+[**knowledgeReveal**](KnowledgeAPI.md#knowledgereveal) | **POST** /v1/kb/{id}/reveal | Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on.
 [**knowledgeSearch**](KnowledgeAPI.md#knowledgesearch) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation.
 [**knowledgeSetAccess**](KnowledgeAPI.md#knowledgesetaccess) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act.
 [**knowledgeStatus**](KnowledgeAPI.md#knowledgestatus) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections.
 [**knowledgeSync**](KnowledgeAPI.md#knowledgesync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone.
+[**knowledgeWholeGraph**](KnowledgeAPI.md#knowledgewholegraph) | **GET** /v1/kb/{id}/graph | The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
 
 
 # **knowledgeAccess**
@@ -375,21 +378,22 @@ Name | Type | Description  | Notes
 
 # **knowledgeList**
 ```swift
-    open class func knowledgeList(completion: @escaping (_ data: KbList?, _ error: Error?) -> Void)
+    open class func knowledgeList(view: View_knowledgeList? = nil, completion: @escaping (_ data: KbList?, _ error: Error?) -> Void)
 ```
 
 The knowledge bases on this machine.
 
-Each base with its id, name, document count, vector count and model. Loads no passages.
+Each base with its id, name, document count, vector count and model. Loads no passages. `view=card` (gateway 0.147.0) answers `cards` instead — every base's library card in one answer (counts, type mix, the largest sections, health, a team base's revision and where its bucket is) — and, for the owner, `remote`: the bases of the other gateways configured as context providers, each group tagged with its gateway. 
 
 ### Example
 ```swift
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import ChatPanel
 
+let view = "view_example" // String | `card` — the library view (gateway 0.147.0). (optional)
 
 // The knowledge bases on this machine.
-KnowledgeAPI.knowledgeList() { (response, error) in
+KnowledgeAPI.knowledgeList(view: view) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -402,7 +406,10 @@ KnowledgeAPI.knowledgeList() { (response, error) in
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **view** | **String** | &#x60;card&#x60; — the library view (gateway 0.147.0). | [optional] 
 
 ### Return type
 
@@ -673,6 +680,56 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **knowledgePages**
+```swift
+    open class func knowledgePages(id: String, doc: String? = nil, completion: @escaping (_ data: KbPageStrip?, _ error: Error?) -> Void)
+```
+
+One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ChatPanel
+
+let id = "id_example" // String | The base id.
+let doc = "doc_example" // String | The document; the first one when omitted. (optional)
+
+// One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
+KnowledgeAPI.knowledgePages(id: id, doc: doc) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** | The base id. | 
+ **doc** | **String** | The document; the first one when omitted. | [optional] 
+
+### Return type
+
+[**KbPageStrip**](KbPageStrip.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **knowledgePassage**
 ```swift
     open class func knowledgePassage(id: String, passage: String, completion: @escaping (_ data: KbPassage?, _ error: Error?) -> Void)
@@ -873,6 +930,58 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **knowledgeReveal**
+```swift
+    open class func knowledgeReveal(id: String, kbRevealRequest: KbRevealRequest? = nil, completion: @escaping (_ data: KbRevealResponse?, _ error: Error?) -> Void)
+```
+
+Show a document, a kept folder or the base's own folder in the file manager of the computer the gateway runs on.
+
+Ids in, never a path: the gateway resolves the path from the base's own records and opens Finder / Explorer / the Linux file manager without a shell. A LOCAL action — the owner's client on this computer only (403 without the token, 501 `local_only` from a linked device or a remote gateway's members, 403 `confined` under `--confined`); a team base has nothing on disk (409 `not_on_disk`); a file moved since the last sync is 410 `gone`. 
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ChatPanel
+
+let id = "id_example" // String | The base id.
+let kbRevealRequest = KbRevealRequest(doc: "doc_example", source: 123) // KbRevealRequest |  (optional)
+
+// Show a document, a kept folder or the base's own folder in the file manager of the computer the gateway runs on.
+KnowledgeAPI.knowledgeReveal(id: id, kbRevealRequest: kbRevealRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** | The base id. | 
+ **kbRevealRequest** | [**KbRevealRequest**](KbRevealRequest.md) |  | [optional] 
+
+### Return type
+
+[**KbRevealResponse**](KbRevealResponse.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **knowledgeSearch**
 ```swift
     open class func knowledgeSearch(id: String, kbSearchRequest: KbSearchRequest, completion: @escaping (_ data: KbSearchResponse?, _ error: Error?) -> Void)
@@ -888,7 +997,7 @@ The words in up to four query shapes (BM25), the meaning when the base has vecto
 import ChatPanel
 
 let id = "id_example" // String | The base id.
-let kbSearchRequest = KbSearchRequest(query: "query_example", limit: 123, hops: 123, docs: ["docs_example"], queries: ["queries_example"], rerank: false, budgetMs: 123) // KbSearchRequest | 
+let kbSearchRequest = KbSearchRequest(query: "query_example", limit: 123, hops: 123, docs: ["docs_example"], queries: ["queries_example"], rerank: false, budgetMs: 123, filters: KbFilters(pages: [123], label: "label_example", section: "section_example", form: "form_example", types: ["types_example"], docs: ["docs_example"])) // KbSearchRequest | 
 
 // The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation.
 KnowledgeAPI.knowledgeSearch(id: id, kbSearchRequest: kbSearchRequest) { (response, error) in
@@ -1073,6 +1182,56 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **knowledgeWholeGraph**
+```swift
+    open class func knowledgeWholeGraph(id: String, limit: Int? = nil, completion: @escaping (_ data: KbWholeGraph?, _ error: Error?) -> Void)
+```
+
+The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ChatPanel
+
+let id = "id_example" // String | The base id.
+let limit = 987 // Int | How many entities (by mention weight). (optional) (default to 60)
+
+// The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+KnowledgeAPI.knowledgeWholeGraph(id: id, limit: limit) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** | The base id. | 
+ **limit** | **Int** | How many entities (by mention weight). | [optional] [default to 60]
+
+### Return type
+
+[**KbWholeGraph**](KbWholeGraph.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

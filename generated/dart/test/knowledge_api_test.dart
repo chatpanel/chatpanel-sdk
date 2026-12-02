@@ -62,9 +62,9 @@ void main() {
 
     // The knowledge bases on this machine.
     //
-    // Each base with its id, name, document count, vector count and model. Loads no passages.
+    // Each base with its id, name, document count, vector count and model. Loads no passages. `view=card` (gateway 0.147.0) answers `cards` instead — every base's library card in one answer (counts, type mix, the largest sections, health, a team base's revision and where its bucket is) — and, for the owner, `remote`: the bases of the other gateways configured as context providers, each group tagged with its gateway. 
     //
-    //Future<KbList> knowledgeList() async
+    //Future<KbList> knowledgeList({ String view }) async
     test('test knowledgeList', () async {
       // TODO
     });
@@ -106,6 +106,13 @@ void main() {
       // TODO
     });
 
+    // One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
+    //
+    //Future<KbPageStrip> knowledgePages(String id, { String doc }) async
+    test('test knowledgePages', () async {
+      // TODO
+    });
+
     // One passage by id, with its citation.
     //
     //Future<KbPassage> knowledgePassage(String id, String passage) async
@@ -133,6 +140,15 @@ void main() {
     //
     //Future<KbResearchResponse> knowledgeResearch(String id, KbResearchRequest kbResearchRequest) async
     test('test knowledgeResearch', () async {
+      // TODO
+    });
+
+    // Show a document, a kept folder or the base's own folder in the file manager of the computer the gateway runs on.
+    //
+    // Ids in, never a path: the gateway resolves the path from the base's own records and opens Finder / Explorer / the Linux file manager without a shell. A LOCAL action — the owner's client on this computer only (403 without the token, 501 `local_only` from a linked device or a remote gateway's members, 403 `confined` under `--confined`); a team base has nothing on disk (409 `not_on_disk`); a file moved since the last sync is 410 `gone`. 
+    //
+    //Future<KbRevealResponse> knowledgeReveal(String id, { KbRevealRequest kbRevealRequest }) async
+    test('test knowledgeReveal', () async {
       // TODO
     });
 
@@ -167,6 +183,13 @@ void main() {
     //
     //Future<KnowledgeSync200Response> knowledgeSync(String id, KnowledgeSyncRequest knowledgeSyncRequest) async
     test('test knowledgeSync', () async {
+      // TODO
+    });
+
+    // The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+    //
+    //Future<KbWholeGraph> knowledgeWholeGraph(String id, { int limit }) async
+    test('test knowledgeWholeGraph', () async {
       // TODO
     });
 

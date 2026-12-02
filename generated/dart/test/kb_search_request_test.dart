@@ -46,5 +46,10 @@ void main() {
       // TODO
     });
 
+    // KbFilters filters
+    test('to test the property `filters`', () async {
+      // TODO
+    });
+
   });
 }

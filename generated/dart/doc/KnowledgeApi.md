@@ -22,14 +22,17 @@ Method | HTTP request | Description
 [**knowledgeNotes**](KnowledgeApi.md#knowledgenotes) | **GET** /v1/kb/{id}/notes | The notes filed into a base.
 [**knowledgeOutline**](KnowledgeApi.md#knowledgeoutline) | **GET** /v1/kb/{id}/outline | The table of contents a document&#39;s headings imply — every section once, with where it starts.
 [**knowledgePage**](KnowledgeApi.md#knowledgepage) | **GET** /v1/kb/{id}/documents/{doc} | One page of a document, from the index.
+[**knowledgePages**](KnowledgeApi.md#knowledgepages) | **GET** /v1/kb/{id}/pages | One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
 [**knowledgePassage**](KnowledgeApi.md#knowledgepassage) | **GET** /v1/kb/{id}/passages/{passage} | One passage by id, with its citation.
 [**knowledgeRemoveDocument**](KnowledgeApi.md#knowledgeremovedocument) | **DELETE** /v1/kb/{id}/documents/{doc} | Remove a document, its passages and vectors (notes keep their text and lose the cite).
 [**knowledgeReport**](KnowledgeApi.md#knowledgereport) | **GET** /v1/kb/{id}/report | The base written down as Markdown — documents with outlines, the entities that bind them, the communities, the notes.
 [**knowledgeResearch**](KnowledgeApi.md#knowledgeresearch) | **POST** /v1/kb/{id}/research | The bounded loop over a base — framed, searched, read, checked once, asked when ambiguous — as one cited block for a model.
+[**knowledgeReveal**](KnowledgeApi.md#knowledgereveal) | **POST** /v1/kb/{id}/reveal | Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on.
 [**knowledgeSearch**](KnowledgeApi.md#knowledgesearch) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation.
 [**knowledgeSetAccess**](KnowledgeApi.md#knowledgesetaccess) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act.
 [**knowledgeStatus**](KnowledgeApi.md#knowledgestatus) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections.
 [**knowledgeSync**](KnowledgeApi.md#knowledgesync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone.
+[**knowledgeWholeGraph**](KnowledgeApi.md#knowledgewholegraph) | **GET** /v1/kb/{id}/graph | The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
 
 
 # **knowledgeAccess**
@@ -334,20 +337,21 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **knowledgeList**
-> KbList knowledgeList()
+> KbList knowledgeList(view)
 
 The knowledge bases on this machine.
 
-Each base with its id, name, document count, vector count and model. Loads no passages.
+Each base with its id, name, document count, vector count and model. Loads no passages. `view=card` (gateway 0.147.0) answers `cards` instead — every base's library card in one answer (counts, type mix, the largest sections, health, a team base's revision and where its bucket is) — and, for the owner, `remote`: the bases of the other gateways configured as context providers, each group tagged with its gateway. 
 
 ### Example
 ```dart
 import 'package:chatpanel/api.dart';
 
 final api = Chatpanel().getKnowledgeApi();
+final String view = view_example; // String | `card` — the library view (gateway 0.147.0).
 
 try {
-    final response = api.knowledgeList();
+    final response = api.knowledgeList(view);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling KnowledgeApi->knowledgeList: $e\n');
@@ -355,7 +359,10 @@ try {
 ```
 
 ### Parameters
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **view** | **String**| `card` — the library view (gateway 0.147.0). | [optional] 
 
 ### Return type
 
@@ -595,6 +602,49 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **knowledgePages**
+> KbPageStrip knowledgePages(id, doc)
+
+One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
+
+### Example
+```dart
+import 'package:chatpanel/api.dart';
+
+final api = Chatpanel().getKnowledgeApi();
+final String id = id_example; // String | The base id.
+final String doc = doc_example; // String | The document; the first one when omitted.
+
+try {
+    final response = api.knowledgePages(id, doc);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling KnowledgeApi->knowledgePages: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**| The base id. | 
+ **doc** | **String**| The document; the first one when omitted. | [optional] 
+
+### Return type
+
+[**KbPageStrip**](KbPageStrip.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **knowledgePassage**
 > KbPassage knowledgePassage(id, passage)
 
@@ -763,6 +813,55 @@ Name | Type | Description  | Notes
 ### Authorization
 
 [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **knowledgeReveal**
+> KbRevealResponse knowledgeReveal(id, kbRevealRequest)
+
+Show a document, a kept folder or the base's own folder in the file manager of the computer the gateway runs on.
+
+Ids in, never a path: the gateway resolves the path from the base's own records and opens Finder / Explorer / the Linux file manager without a shell. A LOCAL action — the owner's client on this computer only (403 without the token, 501 `local_only` from a linked device or a remote gateway's members, 403 `confined` under `--confined`); a team base has nothing on disk (409 `not_on_disk`); a file moved since the last sync is 410 `gone`. 
+
+### Example
+```dart
+import 'package:chatpanel/api.dart';
+// TODO Configure API key authorization: tokenHeader
+//defaultApiClient.getAuthentication<ApiKeyAuth>('tokenHeader').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('tokenHeader').apiKeyPrefix = 'Bearer';
+
+final api = Chatpanel().getKnowledgeApi();
+final String id = id_example; // String | The base id.
+final KbRevealRequest kbRevealRequest = ; // KbRevealRequest | 
+
+try {
+    final response = api.knowledgeReveal(id, kbRevealRequest);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling KnowledgeApi->knowledgeReveal: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**| The base id. | 
+ **kbRevealRequest** | [**KbRevealRequest**](KbRevealRequest.md)|  | [optional] 
+
+### Return type
+
+[**KbRevealResponse**](KbRevealResponse.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -951,6 +1050,49 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **knowledgeWholeGraph**
+> KbWholeGraph knowledgeWholeGraph(id, limit)
+
+The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+
+### Example
+```dart
+import 'package:chatpanel/api.dart';
+
+final api = Chatpanel().getKnowledgeApi();
+final String id = id_example; // String | The base id.
+final int limit = 56; // int | How many entities (by mention weight).
+
+try {
+    final response = api.knowledgeWholeGraph(id, limit);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling KnowledgeApi->knowledgeWholeGraph: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**| The base id. | 
+ **limit** | **int**| How many entities (by mention weight). | [optional] [default to 60]
+
+### Return type
+
+[**KbWholeGraph**](KbWholeGraph.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

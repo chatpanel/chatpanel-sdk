@@ -123,6 +123,12 @@ Class | Method | HTTP request | Description
 *CapabilitiesApi* | [**capabilitiesList**](docs/Api/CapabilitiesApi.md#capabilitieslist) | **GET** /v1/capabilities | What this provider can do — which capabilities, models, measured cost and runtime state.
 *CapabilitiesApi* | [**capabilitiesRerank**](docs/Api/CapabilitiesApi.md#capabilitiesrerank) | **POST** /v1/rerank | Order documents by relevance to a query — a cross-encoder, no language model.
 *ChatApi* | [**chatCompletions**](docs/Api/ChatApi.md#chatcompletions) | **POST** /v1/chat/completions | One chat turn through the gateway (OpenAI-compatible).
+*ContextApi* | [**contextConfigureProviders**](docs/Api/ContextApi.md#contextconfigureproviders) | **POST** /v1/context/providers | Add, change or remove configured providers — a Bedrock knowledge base, another gateway, a team bucket. Keys are write-only.
+*ContextApi* | [**contextProviders**](docs/Api/ContextApi.md#contextproviders) | **GET** /v1/context/providers | The providers a context search can name — built in and configured — and how each is (never a key or a token).
+*ContextApi* | [**contextSearch**](docs/Api/ContextApi.md#contextsearch) | **POST** /v1/context | One search across every knowledge provider — ranked across sources, packed to max_tokens, each passage saying where it came from.
+*ContextApi* | [**contextSyncBucket**](docs/Api/ContextApi.md#contextsyncbucket) | **POST** /v1/context/providers/{id}/sync | Run a team bucket now — a builder indexes what changed and publishes the next revision; a replica fetches it.
+*ContextApi* | [**contextTestProvider**](docs/Api/ContextApi.md#contexttestprovider) | **POST** /v1/context/providers/{id}/test | One cheap call to a configured provider — a page of a bucket&#39;s listing, a gateway&#39;s base list, a Retrieve — with its own error word for word.
+*ContextApi* | [**contextUploadToBucket**](docs/Api/ContextApi.md#contextuploadtobucket) | **POST** /v1/context/providers/{id}/upload | Put a document into a team bucket under its prefix (then a builder indexes it).
 *ContextsApi* | [**contextsCreate**](docs/Api/ContextsApi.md#contextscreate) | **POST** /v1/contexts | Make a context.
 *ContextsApi* | [**contextsEdit**](docs/Api/ContextsApi.md#contextsedit) | **PATCH** /v1/contexts/{contextId} | Rename a context, or change its colour, what it is about or its keywords.
 *ContextsApi* | [**contextsGet**](docs/Api/ContextsApi.md#contextsget) | **GET** /v1/contexts/{contextId} | A context and what it holds — each item by id, kind and title, never its body.
@@ -170,14 +176,17 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgeNotes**](docs/Api/KnowledgeApi.md#knowledgenotes) | **GET** /v1/kb/{id}/notes | The notes filed into a base.
 *KnowledgeApi* | [**knowledgeOutline**](docs/Api/KnowledgeApi.md#knowledgeoutline) | **GET** /v1/kb/{id}/outline | The table of contents a document&#39;s headings imply — every section once, with where it starts.
 *KnowledgeApi* | [**knowledgePage**](docs/Api/KnowledgeApi.md#knowledgepage) | **GET** /v1/kb/{id}/documents/{doc} | One page of a document, from the index.
+*KnowledgeApi* | [**knowledgePages**](docs/Api/KnowledgeApi.md#knowledgepages) | **GET** /v1/kb/{id}/pages | One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
 *KnowledgeApi* | [**knowledgePassage**](docs/Api/KnowledgeApi.md#knowledgepassage) | **GET** /v1/kb/{id}/passages/{passage} | One passage by id, with its citation.
 *KnowledgeApi* | [**knowledgeRemoveDocument**](docs/Api/KnowledgeApi.md#knowledgeremovedocument) | **DELETE** /v1/kb/{id}/documents/{doc} | Remove a document, its passages and vectors (notes keep their text and lose the cite).
 *KnowledgeApi* | [**knowledgeReport**](docs/Api/KnowledgeApi.md#knowledgereport) | **GET** /v1/kb/{id}/report | The base written down as Markdown — documents with outlines, the entities that bind them, the communities, the notes.
 *KnowledgeApi* | [**knowledgeResearch**](docs/Api/KnowledgeApi.md#knowledgeresearch) | **POST** /v1/kb/{id}/research | The bounded loop over a base — framed, searched, read, checked once, asked when ambiguous — as one cited block for a model.
+*KnowledgeApi* | [**knowledgeReveal**](docs/Api/KnowledgeApi.md#knowledgereveal) | **POST** /v1/kb/{id}/reveal | Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on.
 *KnowledgeApi* | [**knowledgeSearch**](docs/Api/KnowledgeApi.md#knowledgesearch) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation.
 *KnowledgeApi* | [**knowledgeSetAccess**](docs/Api/KnowledgeApi.md#knowledgesetaccess) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act.
 *KnowledgeApi* | [**knowledgeStatus**](docs/Api/KnowledgeApi.md#knowledgestatus) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections.
 *KnowledgeApi* | [**knowledgeSync**](docs/Api/KnowledgeApi.md#knowledgesync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone.
+*KnowledgeApi* | [**knowledgeWholeGraph**](docs/Api/KnowledgeApi.md#knowledgewholegraph) | **GET** /v1/kb/{id}/graph | The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
 *LinkApi* | [**linkAnswerApproval**](docs/Api/LinkApi.md#linkanswerapproval) | **POST** /v1/link/approvals/{approvalId} | The owner&#39;s answer — once, this action for the rest of the conversation, everything in it, or no.
 *LinkApi* | [**linkApprovals**](docs/Api/LinkApi.md#linkapprovals) | **GET** /v1/link/approvals | What partners&#39; agents are waiting on the owner for — each request a partner&#39;s coding agent made that the owner&#39;s settings do not already allow.
 *LinkApi* | [**linkApprovalsStream**](docs/Api/LinkApi.md#linkapprovalsstream) | **GET** /v1/link/approvals/stream | The waiting requests as they change — one &#x60;approvals&#x60; event with the whole list on each change, and at connect.
@@ -292,8 +301,19 @@ Class | Method | HTTP request | Description
 - [ChatMessageContent](docs/Model/ChatMessageContent.md)
 - [CloudEvent](docs/Model/CloudEvent.md)
 - [Context](docs/Model/Context.md)
+- [ContextChunk](docs/Model/ContextChunk.md)
+- [ContextChunkSource](docs/Model/ContextChunkSource.md)
 - [ContextCounts](docs/Model/ContextCounts.md)
 - [ContextEdit](docs/Model/ContextEdit.md)
+- [ContextProviderEdit](docs/Model/ContextProviderEdit.md)
+- [ContextProviderList](docs/Model/ContextProviderList.md)
+- [ContextProviderListProvidersInner](docs/Model/ContextProviderListProvidersInner.md)
+- [ContextRequest](docs/Model/ContextRequest.md)
+- [ContextResponse](docs/Model/ContextResponse.md)
+- [ContextResponseProvidersValue](docs/Model/ContextResponseProvidersValue.md)
+- [ContextTestProvider200Response](docs/Model/ContextTestProvider200Response.md)
+- [ContextUploadToBucket200Response](docs/Model/ContextUploadToBucket200Response.md)
+- [ContextUploadToBucketRequest](docs/Model/ContextUploadToBucketRequest.md)
 - [ContextsGet200Response](docs/Model/ContextsGet200Response.md)
 - [ContextsGet200ResponseItemsInner](docs/Model/ContextsGet200ResponseItemsInner.md)
 - [ContextsItemsRequest](docs/Model/ContextsItemsRequest.md)
@@ -371,11 +391,19 @@ Class | Method | HTTP request | Description
 - [KbAddResponse](docs/Model/KbAddResponse.md)
 - [KbAddResponseAddedInner](docs/Model/KbAddResponseAddedInner.md)
 - [KbAddResponseSkippedInner](docs/Model/KbAddResponseSkippedInner.md)
+- [KbCard](docs/Model/KbCard.md)
+- [KbCardHealthInner](docs/Model/KbCardHealthInner.md)
+- [KbCardPill](docs/Model/KbCardPill.md)
+- [KbCardStripInner](docs/Model/KbCardStripInner.md)
+- [KbCardTeam](docs/Model/KbCardTeam.md)
+- [KbCardTeamFreshness](docs/Model/KbCardTeamFreshness.md)
+- [KbCardTypesInner](docs/Model/KbCardTypesInner.md)
 - [KbCreateRequest](docs/Model/KbCreateRequest.md)
 - [KbDocument](docs/Model/KbDocument.md)
 - [KbDocumentSource](docs/Model/KbDocumentSource.md)
 - [KbDocuments](docs/Model/KbDocuments.md)
 - [KbEmbedResponse](docs/Model/KbEmbedResponse.md)
+- [KbFilters](docs/Model/KbFilters.md)
 - [KbGraphRequest](docs/Model/KbGraphRequest.md)
 - [KbGraphResponse](docs/Model/KbGraphResponse.md)
 - [KbGraphResponseNeighboursInner](docs/Model/KbGraphResponseNeighboursInner.md)
@@ -383,6 +411,7 @@ Class | Method | HTTP request | Description
 - [KbGraphResponsePathInner](docs/Model/KbGraphResponsePathInner.md)
 - [KbList](docs/Model/KbList.md)
 - [KbListKbsInner](docs/Model/KbListKbsInner.md)
+- [KbListRemoteInner](docs/Model/KbListRemoteInner.md)
 - [KbNote](docs/Model/KbNote.md)
 - [KbNoteRequest](docs/Model/KbNoteRequest.md)
 - [KbNoteResponse](docs/Model/KbNoteResponse.md)
@@ -392,6 +421,9 @@ Class | Method | HTTP request | Description
 - [KbOutline](docs/Model/KbOutline.md)
 - [KbOutlineOutlineInner](docs/Model/KbOutlineOutlineInner.md)
 - [KbPage](docs/Model/KbPage.md)
+- [KbPageStrip](docs/Model/KbPageStrip.md)
+- [KbPageStripPagesInner](docs/Model/KbPageStripPagesInner.md)
+- [KbPageStripPagesInnerForms](docs/Model/KbPageStripPagesInnerForms.md)
 - [KbPassage](docs/Model/KbPassage.md)
 - [KbResearchRequest](docs/Model/KbResearchRequest.md)
 - [KbResearchResponse](docs/Model/KbResearchResponse.md)
@@ -399,11 +431,18 @@ Class | Method | HTTP request | Description
 - [KbResearchResponseAttachment](docs/Model/KbResearchResponseAttachment.md)
 - [KbResearchResponseFrame](docs/Model/KbResearchResponseFrame.md)
 - [KbResearchResponseHitsInner](docs/Model/KbResearchResponseHitsInner.md)
+- [KbRevealRequest](docs/Model/KbRevealRequest.md)
+- [KbRevealResponse](docs/Model/KbRevealResponse.md)
 - [KbSearchRequest](docs/Model/KbSearchRequest.md)
 - [KbSearchResponse](docs/Model/KbSearchResponse.md)
 - [KbSearchResponseLanes](docs/Model/KbSearchResponseLanes.md)
 - [KbStatus](docs/Model/KbStatus.md)
 - [KbStatusResponse](docs/Model/KbStatusResponse.md)
+- [KbWholeGraph](docs/Model/KbWholeGraph.md)
+- [KbWholeGraphCommunitiesInner](docs/Model/KbWholeGraphCommunitiesInner.md)
+- [KbWholeGraphEdgesInner](docs/Model/KbWholeGraphEdgesInner.md)
+- [KbWholeGraphNodesInner](docs/Model/KbWholeGraphNodesInner.md)
+- [KbWholeGraphTotal](docs/Model/KbWholeGraphTotal.md)
 - [KnowledgeSync200Response](docs/Model/KnowledgeSync200Response.md)
 - [KnowledgeSyncRequest](docs/Model/KnowledgeSyncRequest.md)
 - [LinkAnswerApprovalRequest](docs/Model/LinkAnswerApprovalRequest.md)
@@ -557,6 +596,6 @@ vendor/bin/phpunit
 
 This PHP package is automatically generated by the [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `0.51.0`
+- API version: `0.52.0`
     - Generator version: `7.25.0`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`

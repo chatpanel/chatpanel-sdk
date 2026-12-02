@@ -30,6 +30,8 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledgeOutlineWithHttpInfo**](KnowledgeApi.md#knowledgeOutlineWithHttpInfo) | **GET** /v1/kb/{id}/outline | The table of contents a document&#39;s headings imply — every section once, with where it starts. |
 | [**knowledgePage**](KnowledgeApi.md#knowledgePage) | **GET** /v1/kb/{id}/documents/{doc} | One page of a document, from the index. |
 | [**knowledgePageWithHttpInfo**](KnowledgeApi.md#knowledgePageWithHttpInfo) | **GET** /v1/kb/{id}/documents/{doc} | One page of a document, from the index. |
+| [**knowledgePages**](KnowledgeApi.md#knowledgePages) | **GET** /v1/kb/{id}/pages | One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label. |
+| [**knowledgePagesWithHttpInfo**](KnowledgeApi.md#knowledgePagesWithHttpInfo) | **GET** /v1/kb/{id}/pages | One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label. |
 | [**knowledgePassage**](KnowledgeApi.md#knowledgePassage) | **GET** /v1/kb/{id}/passages/{passage} | One passage by id, with its citation. |
 | [**knowledgePassageWithHttpInfo**](KnowledgeApi.md#knowledgePassageWithHttpInfo) | **GET** /v1/kb/{id}/passages/{passage} | One passage by id, with its citation. |
 | [**knowledgeRemoveDocument**](KnowledgeApi.md#knowledgeRemoveDocument) | **DELETE** /v1/kb/{id}/documents/{doc} | Remove a document, its passages and vectors (notes keep their text and lose the cite). |
@@ -38,6 +40,8 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledgeReportWithHttpInfo**](KnowledgeApi.md#knowledgeReportWithHttpInfo) | **GET** /v1/kb/{id}/report | The base written down as Markdown — documents with outlines, the entities that bind them, the communities, the notes. |
 | [**knowledgeResearch**](KnowledgeApi.md#knowledgeResearch) | **POST** /v1/kb/{id}/research | The bounded loop over a base — framed, searched, read, checked once, asked when ambiguous — as one cited block for a model. |
 | [**knowledgeResearchWithHttpInfo**](KnowledgeApi.md#knowledgeResearchWithHttpInfo) | **POST** /v1/kb/{id}/research | The bounded loop over a base — framed, searched, read, checked once, asked when ambiguous — as one cited block for a model. |
+| [**knowledgeReveal**](KnowledgeApi.md#knowledgeReveal) | **POST** /v1/kb/{id}/reveal | Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on. |
+| [**knowledgeRevealWithHttpInfo**](KnowledgeApi.md#knowledgeRevealWithHttpInfo) | **POST** /v1/kb/{id}/reveal | Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on. |
 | [**knowledgeSearch**](KnowledgeApi.md#knowledgeSearch) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation. |
 | [**knowledgeSearchWithHttpInfo**](KnowledgeApi.md#knowledgeSearchWithHttpInfo) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation. |
 | [**knowledgeSetAccess**](KnowledgeApi.md#knowledgeSetAccess) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act. |
@@ -46,6 +50,8 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledgeStatusWithHttpInfo**](KnowledgeApi.md#knowledgeStatusWithHttpInfo) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections. |
 | [**knowledgeSync**](KnowledgeApi.md#knowledgeSync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone. |
 | [**knowledgeSyncWithHttpInfo**](KnowledgeApi.md#knowledgeSyncWithHttpInfo) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone. |
+| [**knowledgeWholeGraph**](KnowledgeApi.md#knowledgeWholeGraph) | **GET** /v1/kb/{id}/graph | The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities. |
+| [**knowledgeWholeGraphWithHttpInfo**](KnowledgeApi.md#knowledgeWholeGraphWithHttpInfo) | **GET** /v1/kb/{id}/graph | The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities. |
 
 
 
@@ -1093,11 +1099,11 @@ ApiResponse<[**KbGraphResponse**](KbGraphResponse.md)>
 
 ## knowledgeList
 
-> KbList knowledgeList()
+> KbList knowledgeList(view)
 
 The knowledge bases on this machine.
 
-Each base with its id, name, document count, vector count and model. Loads no passages.
+Each base with its id, name, document count, vector count and model. Loads no passages. &#x60;view&#x3D;card&#x60; (gateway 0.147.0) answers &#x60;cards&#x60; instead — every base&#39;s library card in one answer (counts, type mix, the largest sections, health, a team base&#39;s revision and where its bucket is) — and, for the owner, &#x60;remote&#x60;: the bases of the other gateways configured as context providers, each group tagged with its gateway. 
 
 ### Example
 
@@ -1120,8 +1126,9 @@ public class Example {
         gatewayToken.setBearerToken("BEARER TOKEN");
 
         KnowledgeApi apiInstance = new KnowledgeApi(defaultClient);
+        String view = "card"; // String | `card` — the library view (gateway 0.147.0).
         try {
-            KbList result = apiInstance.knowledgeList();
+            KbList result = apiInstance.knowledgeList(view);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling KnowledgeApi#knowledgeList");
@@ -1136,7 +1143,10 @@ public class Example {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **view** | **String**| &#x60;card&#x60; — the library view (gateway 0.147.0). | [optional] [enum: card] |
 
 ### Return type
 
@@ -1159,11 +1169,11 @@ This endpoint does not need any parameter.
 
 ## knowledgeListWithHttpInfo
 
-> ApiResponse<KbList> knowledgeListWithHttpInfo()
+> ApiResponse<KbList> knowledgeListWithHttpInfo(view)
 
 The knowledge bases on this machine.
 
-Each base with its id, name, document count, vector count and model. Loads no passages.
+Each base with its id, name, document count, vector count and model. Loads no passages. &#x60;view&#x3D;card&#x60; (gateway 0.147.0) answers &#x60;cards&#x60; instead — every base&#39;s library card in one answer (counts, type mix, the largest sections, health, a team base&#39;s revision and where its bucket is) — and, for the owner, &#x60;remote&#x60;: the bases of the other gateways configured as context providers, each group tagged with its gateway. 
 
 ### Example
 
@@ -1187,8 +1197,9 @@ public class Example {
         gatewayToken.setBearerToken("BEARER TOKEN");
 
         KnowledgeApi apiInstance = new KnowledgeApi(defaultClient);
+        String view = "card"; // String | `card` — the library view (gateway 0.147.0).
         try {
-            ApiResponse<KbList> response = apiInstance.knowledgeListWithHttpInfo();
+            ApiResponse<KbList> response = apiInstance.knowledgeListWithHttpInfo(view);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1205,7 +1216,10 @@ public class Example {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **view** | **String**| &#x60;card&#x60; — the library view (gateway 0.147.0). | [optional] [enum: card] |
 
 ### Return type
 
@@ -1983,6 +1997,152 @@ ApiResponse<[**KbPage**](KbPage.md)>
 | **404** | An error, in the gateway&#39;s words. |  -  |
 
 
+## knowledgePages
+
+> KbPageStrip knowledgePages(id, doc)
+
+One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.KnowledgeApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        KnowledgeApi apiInstance = new KnowledgeApi(defaultClient);
+        String id = "id_example"; // String | The base id.
+        String doc = "doc_example"; // String | The document; the first one when omitted.
+        try {
+            KbPageStrip result = apiInstance.knowledgePages(id, doc);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling KnowledgeApi#knowledgePages");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**| The base id. | |
+| **doc** | **String**| The document; the first one when omitted. | [optional] |
+
+### Return type
+
+[**KbPageStrip**](KbPageStrip.md)
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The page strip. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+
+## knowledgePagesWithHttpInfo
+
+> ApiResponse<KbPageStrip> knowledgePagesWithHttpInfo(id, doc)
+
+One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.KnowledgeApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        KnowledgeApi apiInstance = new KnowledgeApi(defaultClient);
+        String id = "id_example"; // String | The base id.
+        String doc = "doc_example"; // String | The document; the first one when omitted.
+        try {
+            ApiResponse<KbPageStrip> response = apiInstance.knowledgePagesWithHttpInfo(id, doc);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling KnowledgeApi#knowledgePages");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**| The base id. | |
+| **doc** | **String**| The document; the first one when omitted. | [optional] |
+
+### Return type
+
+ApiResponse<[**KbPageStrip**](KbPageStrip.md)>
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The page strip. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+
+
 ## knowledgePassage
 
 > KbPassage knowledgePassage(id, passage)
@@ -2583,6 +2743,176 @@ ApiResponse<[**KbResearchResponse**](KbResearchResponse.md)>
 | **400** | An error, in the gateway&#39;s words. |  -  |
 | **403** | &#x60;model&#x60; from a caller without the token (&#x60;forbidden&#x60;). |  -  |
 | **404** | An error, in the gateway&#39;s words. |  -  |
+
+
+## knowledgeReveal
+
+> KbRevealResponse knowledgeReveal(id, kbRevealRequest)
+
+Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on.
+
+Ids in, never a path: the gateway resolves the path from the base&#39;s own records and opens Finder / Explorer / the Linux file manager without a shell. A LOCAL action — the owner&#39;s client on this computer only (403 without the token, 501 &#x60;local_only&#x60; from a linked device or a remote gateway&#39;s members, 403 &#x60;confined&#x60; under &#x60;--confined&#x60;); a team base has nothing on disk (409 &#x60;not_on_disk&#x60;); a file moved since the last sync is 410 &#x60;gone&#x60;. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.KnowledgeApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        KnowledgeApi apiInstance = new KnowledgeApi(defaultClient);
+        String id = "id_example"; // String | The base id.
+        KbRevealRequest kbRevealRequest = new KbRevealRequest(); // KbRevealRequest | 
+        try {
+            KbRevealResponse result = apiInstance.knowledgeReveal(id, kbRevealRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling KnowledgeApi#knowledgeReveal");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**| The base id. | |
+| **kbRevealRequest** | [**KbRevealRequest**](KbRevealRequest.md)|  | [optional] |
+
+### Return type
+
+[**KbRevealResponse**](KbRevealResponse.md)
+
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Opened. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+| **409** | An error, in the gateway&#39;s words. |  -  |
+| **410** | An error, in the gateway&#39;s words. |  -  |
+| **501** | An error, in the gateway&#39;s words. |  -  |
+
+## knowledgeRevealWithHttpInfo
+
+> ApiResponse<KbRevealResponse> knowledgeRevealWithHttpInfo(id, kbRevealRequest)
+
+Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on.
+
+Ids in, never a path: the gateway resolves the path from the base&#39;s own records and opens Finder / Explorer / the Linux file manager without a shell. A LOCAL action — the owner&#39;s client on this computer only (403 without the token, 501 &#x60;local_only&#x60; from a linked device or a remote gateway&#39;s members, 403 &#x60;confined&#x60; under &#x60;--confined&#x60;); a team base has nothing on disk (409 &#x60;not_on_disk&#x60;); a file moved since the last sync is 410 &#x60;gone&#x60;. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.KnowledgeApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        KnowledgeApi apiInstance = new KnowledgeApi(defaultClient);
+        String id = "id_example"; // String | The base id.
+        KbRevealRequest kbRevealRequest = new KbRevealRequest(); // KbRevealRequest | 
+        try {
+            ApiResponse<KbRevealResponse> response = apiInstance.knowledgeRevealWithHttpInfo(id, kbRevealRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling KnowledgeApi#knowledgeReveal");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**| The base id. | |
+| **kbRevealRequest** | [**KbRevealRequest**](KbRevealRequest.md)|  | [optional] |
+
+### Return type
+
+ApiResponse<[**KbRevealResponse**](KbRevealResponse.md)>
+
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Opened. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+| **409** | An error, in the gateway&#39;s words. |  -  |
+| **410** | An error, in the gateway&#39;s words. |  -  |
+| **501** | An error, in the gateway&#39;s words. |  -  |
 
 
 ## knowledgeSearch
@@ -3207,4 +3537,150 @@ ApiResponse<[**KnowledgeSync200Response**](KnowledgeSync200Response.md)>
 | **200** | What this sync read and dropped, and the base after it. |  -  |
 | **400** | An error, in the gateway&#39;s words. |  -  |
 | **403** | An error, in the gateway&#39;s words. |  -  |
+
+
+## knowledgeWholeGraph
+
+> KbWholeGraph knowledgeWholeGraph(id, limit)
+
+The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.KnowledgeApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        KnowledgeApi apiInstance = new KnowledgeApi(defaultClient);
+        String id = "id_example"; // String | The base id.
+        Integer limit = 60; // Integer | How many entities (by mention weight).
+        try {
+            KbWholeGraph result = apiInstance.knowledgeWholeGraph(id, limit);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling KnowledgeApi#knowledgeWholeGraph");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**| The base id. | |
+| **limit** | **Integer**| How many entities (by mention weight). | [optional] [default to 60] |
+
+### Return type
+
+[**KbWholeGraph**](KbWholeGraph.md)
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The capped graph. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+
+## knowledgeWholeGraphWithHttpInfo
+
+> ApiResponse<KbWholeGraph> knowledgeWholeGraphWithHttpInfo(id, limit)
+
+The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.KnowledgeApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        KnowledgeApi apiInstance = new KnowledgeApi(defaultClient);
+        String id = "id_example"; // String | The base id.
+        Integer limit = 60; // Integer | How many entities (by mention weight).
+        try {
+            ApiResponse<KbWholeGraph> response = apiInstance.knowledgeWholeGraphWithHttpInfo(id, limit);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling KnowledgeApi#knowledgeWholeGraph");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**| The base id. | |
+| **limit** | **Integer**| How many entities (by mention weight). | [optional] [default to 60] |
+
+### Return type
+
+ApiResponse<[**KbWholeGraph**](KbWholeGraph.md)>
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The capped graph. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
 

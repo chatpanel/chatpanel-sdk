@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **queries** | **BuiltList&lt;String&gt;** | The caller's own phrasings, searched too. | [optional] 
 **rerank** | **bool** | `false`: skip the reranker. | [optional] [default to true]
 **budgetMs** | **num** |  | [optional] 
+**filters** | [**KbFilters**](KbFilters.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

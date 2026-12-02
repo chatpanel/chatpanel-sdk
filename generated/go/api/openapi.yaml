@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.51.0
+  version: 0.52.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -77,6 +77,12 @@ tags:
 - description: "Web retrieval — search through the provider the user chose, and a\
     \ page as LLM-ready Markdown, cited where it landed, with its sections (docs/web-retrieval.md)."
   name: retrieval
+- description: "The Context API — one search across every knowledge provider at once\
+    \ (this gateway's bases, team bases replicated from a bucket, the web search,\
+    \ a cloud knowledge base the person brought, other ChatPanel gateways), ranked\
+    \ across sources and packed to a token budget; a remote provider is asked only\
+    \ with the redacted query."
+  name: context
 - description: "Knowledge bases — the user's documents (PDFs, office files, folders,\
     \ pages) indexed on this machine and searched by words, meaning and graph; researched\
     \ by the harness loop; annotated over time (docs/knowledge-base.md)."
@@ -2622,9 +2628,24 @@ paths:
       x-chatpanel-scope: "one document, parsed on this machine, never sent anywhere"
   /v1/kb:
     get:
-      description: "Each base with its id, name, document count, vector count and\
-        \ model. Loads no passages."
+      description: |
+        Each base with its id, name, document count, vector count and model. Loads no passages.
+        `view=card` (gateway 0.147.0) answers `cards` instead — every base's library card in one
+        answer (counts, type mix, the largest sections, health, a team base's revision and where its
+        bucket is) — and, for the owner, `remote`: the bases of the other gateways configured as
+        context providers, each group tagged with its gateway.
       operationId: knowledge.list
+      parameters:
+      - description: '`card` — the library view (gateway 0.147.0).'
+        explode: true
+        in: query
+        name: view
+        required: false
+        schema:
+          enum:
+          - card
+          type: string
+        style: form
       responses:
         "200":
           content:
@@ -3174,6 +3195,44 @@ paths:
       x-chatpanel-auth: open
       x-chatpanel-since: 0.101.0
   /v1/kb/{id}/graph:
+    get:
+      operationId: knowledge.wholeGraph
+      parameters:
+      - description: How many entities (by mention weight).
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 60
+          maximum: 200
+          minimum: 12
+          type: integer
+        style: form
+      - description: The base id.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KbWholeGraph"
+          description: The capped graph.
+        "404":
+          $ref: "#/components/responses/Error"
+      summary: "The whole graph for a map — documents, sections, topics, notes and\
+        \ the top entities, the edges among them, the communities."
+      tags:
+      - knowledge
+      x-chatpanel-auth: open
+      x-chatpanel-since: 0.147.0
     parameters:
     - description: The base id.
       explode: false
@@ -3590,6 +3649,343 @@ paths:
       - knowledge
       x-chatpanel-auth: token
       x-chatpanel-since: 0.142.0
+  /v1/kb/{id}/pages:
+    get:
+      operationId: knowledge.pages
+      parameters:
+      - description: The document; the first one when omitted.
+        explode: true
+        in: query
+        name: doc
+        required: false
+        schema:
+          maxLength: 80
+          type: string
+        style: form
+      - description: The base id.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KbPageStrip"
+          description: The page strip.
+        "404":
+          $ref: "#/components/responses/Error"
+      summary: "One bar per page of a document — passages, characters, forms (prose,\
+        \ list, table) and the printed page label."
+      tags:
+      - knowledge
+      x-chatpanel-auth: open
+      x-chatpanel-since: 0.147.0
+    parameters:
+    - description: The base id.
+      explode: false
+      in: path
+      name: id
+      required: true
+      schema:
+        pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+        type: string
+      style: simple
+  /v1/kb/{id}/reveal:
+    parameters:
+    - description: The base id.
+      explode: false
+      in: path
+      name: id
+      required: true
+      schema:
+        pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+        type: string
+      style: simple
+    post:
+      description: |
+        Ids in, never a path: the gateway resolves the path from the base's own records and opens
+        Finder / Explorer / the Linux file manager without a shell. A LOCAL action — the owner's
+        client on this computer only (403 without the token, 501 `local_only` from a linked device
+        or a remote gateway's members, 403 `confined` under `--confined`); a team base has nothing
+        on disk (409 `not_on_disk`); a file moved since the last sync is 410 `gone`.
+      operationId: knowledge.reveal
+      parameters:
+      - description: The base id.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/KbRevealRequest"
+        required: false
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KbRevealResponse"
+          description: Opened.
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+        "410":
+          $ref: "#/components/responses/Error"
+        "501":
+          $ref: "#/components/responses/Error"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: "Show a document, a kept folder or the base's own folder in the file\
+        \ manager of the computer the gateway runs on."
+      tags:
+      - knowledge
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.147.0
+  /v1/context:
+    post:
+      description: |
+        `sources` picks the providers: `kb:*` (every base, the default), `kb:<id>`, `web`,
+        `web:<api>` (a search API the person added, e.g. `web:brave`), `bedrock:<id>`, `gw:<id>`
+        (another ChatPanel gateway) or `gw:<id>:kb:<base>`. Every provider is asked in parallel with
+        its own deadline; the answers are normalized, deduplicated, fused by rank across providers
+        (their scores are not comparable), reordered by the gateway's reranker when it answers, and
+        packed greedily to `max_tokens`. `providers` says, per provider, how long it took, how many
+        passages it gave and why it did not answer. A REMOTE provider gets the query after the
+        deterministic redaction and is not asked when redaction fails; a gateway the person marked
+        `trusted` gets it as typed. A caller without the token reaches the bases its grants allow
+        and the web search, never a provider that spends the person's cloud account.
+      operationId: context.search
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContextRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContextResponse"
+          description: "The passages, best first, and each provider's row."
+        "400":
+          $ref: "#/components/responses/Error"
+      summary: "One search across every knowledge provider — ranked across sources,\
+        \ packed to max_tokens, each passage saying where it came from."
+      tags:
+      - context
+      x-chatpanel-auth: open
+      x-chatpanel-since: 0.147.0
+      x-chatpanel-scope: "the query, to every provider named (remote ones redacted)"
+  /v1/context/providers:
+    get:
+      operationId: context.providers
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContextProviderList"
+          description: The providers.
+      summary: The providers a context search can name — built in and configured —
+        and how each is (never a key or a token).
+      tags:
+      - context
+      x-chatpanel-auth: open
+      x-chatpanel-since: 0.147.0
+    post:
+      description: |
+        A list of edits, each naming an `id`; `{ id, remove: true }` drops one. A secret an edit leaves
+        out (or sends empty) is kept, `null` clears it. A bad entry is a 400 and nothing changes.
+      operationId: context.configureProviders
+      requestBody:
+        content:
+          application/json:
+            schema:
+              items:
+                $ref: "#/components/schemas/ContextProviderEdit"
+              type: array
+              default: null
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContextProviderList"
+          description: The providers after the edit.
+        "400":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: "Add, change or remove configured providers — a Bedrock knowledge base,\
+        \ another gateway, a team bucket. Keys are write-only."
+      tags:
+      - context
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.147.0
+  /v1/context/providers/{id}/test:
+    parameters:
+    - description: The provider id.
+      explode: false
+      in: path
+      name: id
+      required: true
+      schema:
+        pattern: "^[a-z0-9][a-z0-9_-]{0,39}$"
+        type: string
+      style: simple
+    post:
+      operationId: context.testProvider
+      parameters:
+      - description: The provider id.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          pattern: "^[a-z0-9][a-z0-9_-]{0,39}$"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/context_testProvider_200_response"
+          description: "`{ ok: true, … }` or `{ ok: false, error, status? }`."
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/Error"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: "One cheap call to a configured provider — a page of a bucket's listing,\
+        \ a gateway's base list, a Retrieve — with its own error word for word."
+      tags:
+      - context
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.147.0
+  /v1/context/providers/{id}/sync:
+    parameters:
+    - description: The provider id.
+      explode: false
+      in: path
+      name: id
+      required: true
+      schema:
+        pattern: "^[a-z0-9][a-z0-9_-]{0,39}$"
+        type: string
+      style: simple
+    post:
+      operationId: context.syncBucket
+      parameters:
+      - description: The provider id.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          pattern: "^[a-z0-9][a-z0-9_-]{0,39}$"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                additionalProperties:
+                  nullable: true
+                type: object
+          description: "What the run did (`published`, `revision`, `add`/`change`/`remove`\
+            \ for a build; `revision`, `added`/`changed`/`removed` for a pull), or\
+            \ `{ error }`."
+        "400":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/Error"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: Run a team bucket now — a builder indexes what changed and publishes
+        the next revision; a replica fetches it.
+      tags:
+      - context
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.147.0
+  /v1/context/providers/{id}/upload:
+    parameters:
+    - description: The provider id.
+      explode: false
+      in: path
+      name: id
+      required: true
+      schema:
+        pattern: "^[a-z0-9][a-z0-9_-]{0,39}$"
+        type: string
+      style: simple
+    post:
+      operationId: context.uploadToBucket
+      parameters:
+      - description: The provider id.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          pattern: "^[a-z0-9][a-z0-9_-]{0,39}$"
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/context_uploadToBucket_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/context_uploadToBucket_200_response"
+          description: Stored.
+        "400":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "502":
+          $ref: "#/components/responses/Error"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: Put a document into a team bucket under its prefix (then a builder
+        indexes it).
+      tags:
+      - context
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.147.0
   /v1/read:
     post:
       description: |
@@ -7344,31 +7740,960 @@ components:
       - ok
     KbList:
       example:
+        cards:
+        - id: id
+          name: name
+          kind: local
+          gateway: gateway
+          docs: 0
+          pages: 6
+          chunks: 1
+          vectors: 5
+          entities: 5
+          notes: 2
+          coverage: 7
+          types:
+          - type: type
+            docs: 9
+            chunks: 3
+            share: 2.027123023002322
+          - type: type
+            docs: 9
+            chunks: 3
+            share: 2.027123023002322
+          strip:
+          - section: section
+            doc: doc
+            chars: 4
+            share: 7.386281948385884
+            table: true
+          - section: section
+            doc: doc
+            chars: 4
+            share: 7.386281948385884
+            table: true
+          health:
+          - id: id
+            severity: ok
+            label: label
+            value: 1.2315135367772556
+            action: action
+          - id: id
+            severity: ok
+            label: label
+            value: 1.2315135367772556
+            action: action
+          pill:
+            severity: severity
+            label: label
+          updatedAt: 1
+          syncedAt: 1
+          team:
+            revision: 6
+            builtAt: 7
+            builtBy: builtBy
+            where:
+              key: ""
+            freshness:
+              state: current
+              label: label
+          reveal: true
+        - id: id
+          name: name
+          kind: local
+          gateway: gateway
+          docs: 0
+          pages: 6
+          chunks: 1
+          vectors: 5
+          entities: 5
+          notes: 2
+          coverage: 7
+          types:
+          - type: type
+            docs: 9
+            chunks: 3
+            share: 2.027123023002322
+          - type: type
+            docs: 9
+            chunks: 3
+            share: 2.027123023002322
+          strip:
+          - section: section
+            doc: doc
+            chars: 4
+            share: 7.386281948385884
+            table: true
+          - section: section
+            doc: doc
+            chars: 4
+            share: 7.386281948385884
+            table: true
+          health:
+          - id: id
+            severity: ok
+            label: label
+            value: 1.2315135367772556
+            action: action
+          - id: id
+            severity: ok
+            label: label
+            value: 1.2315135367772556
+            action: action
+          pill:
+            severity: severity
+            label: label
+          updatedAt: 1
+          syncedAt: 1
+          team:
+            revision: 6
+            builtAt: 7
+            builtBy: builtBy
+            where:
+              key: ""
+            freshness:
+              state: current
+              label: label
+          reveal: true
+        remote:
+        - gateway: gateway
+          id: id
+          host: host
+          cards:
+          - id: id
+            name: name
+            kind: local
+            gateway: gateway
+            docs: 0
+            pages: 6
+            chunks: 1
+            vectors: 5
+            entities: 5
+            notes: 2
+            coverage: 7
+            types:
+            - type: type
+              docs: 9
+              chunks: 3
+              share: 2.027123023002322
+            - type: type
+              docs: 9
+              chunks: 3
+              share: 2.027123023002322
+            strip:
+            - section: section
+              doc: doc
+              chars: 4
+              share: 7.386281948385884
+              table: true
+            - section: section
+              doc: doc
+              chars: 4
+              share: 7.386281948385884
+              table: true
+            health:
+            - id: id
+              severity: ok
+              label: label
+              value: 1.2315135367772556
+              action: action
+            - id: id
+              severity: ok
+              label: label
+              value: 1.2315135367772556
+              action: action
+            pill:
+              severity: severity
+              label: label
+            updatedAt: 1
+            syncedAt: 1
+            team:
+              revision: 6
+              builtAt: 7
+              builtBy: builtBy
+              where:
+                key: ""
+              freshness:
+                state: current
+                label: label
+            reveal: true
+          - id: id
+            name: name
+            kind: local
+            gateway: gateway
+            docs: 0
+            pages: 6
+            chunks: 1
+            vectors: 5
+            entities: 5
+            notes: 2
+            coverage: 7
+            types:
+            - type: type
+              docs: 9
+              chunks: 3
+              share: 2.027123023002322
+            - type: type
+              docs: 9
+              chunks: 3
+              share: 2.027123023002322
+            strip:
+            - section: section
+              doc: doc
+              chars: 4
+              share: 7.386281948385884
+              table: true
+            - section: section
+              doc: doc
+              chars: 4
+              share: 7.386281948385884
+              table: true
+            health:
+            - id: id
+              severity: ok
+              label: label
+              value: 1.2315135367772556
+              action: action
+            - id: id
+              severity: ok
+              label: label
+              value: 1.2315135367772556
+              action: action
+            pill:
+              severity: severity
+              label: label
+            updatedAt: 1
+            syncedAt: 1
+            team:
+              revision: 6
+              builtAt: 7
+              builtBy: builtBy
+              where:
+                key: ""
+              freshness:
+                state: current
+                label: label
+            reveal: true
+          error: error
+        - gateway: gateway
+          id: id
+          host: host
+          cards:
+          - id: id
+            name: name
+            kind: local
+            gateway: gateway
+            docs: 0
+            pages: 6
+            chunks: 1
+            vectors: 5
+            entities: 5
+            notes: 2
+            coverage: 7
+            types:
+            - type: type
+              docs: 9
+              chunks: 3
+              share: 2.027123023002322
+            - type: type
+              docs: 9
+              chunks: 3
+              share: 2.027123023002322
+            strip:
+            - section: section
+              doc: doc
+              chars: 4
+              share: 7.386281948385884
+              table: true
+            - section: section
+              doc: doc
+              chars: 4
+              share: 7.386281948385884
+              table: true
+            health:
+            - id: id
+              severity: ok
+              label: label
+              value: 1.2315135367772556
+              action: action
+            - id: id
+              severity: ok
+              label: label
+              value: 1.2315135367772556
+              action: action
+            pill:
+              severity: severity
+              label: label
+            updatedAt: 1
+            syncedAt: 1
+            team:
+              revision: 6
+              builtAt: 7
+              builtBy: builtBy
+              where:
+                key: ""
+              freshness:
+                state: current
+                label: label
+            reveal: true
+          - id: id
+            name: name
+            kind: local
+            gateway: gateway
+            docs: 0
+            pages: 6
+            chunks: 1
+            vectors: 5
+            entities: 5
+            notes: 2
+            coverage: 7
+            types:
+            - type: type
+              docs: 9
+              chunks: 3
+              share: 2.027123023002322
+            - type: type
+              docs: 9
+              chunks: 3
+              share: 2.027123023002322
+            strip:
+            - section: section
+              doc: doc
+              chars: 4
+              share: 7.386281948385884
+              table: true
+            - section: section
+              doc: doc
+              chars: 4
+              share: 7.386281948385884
+              table: true
+            health:
+            - id: id
+              severity: ok
+              label: label
+              value: 1.2315135367772556
+              action: action
+            - id: id
+              severity: ok
+              label: label
+              value: 1.2315135367772556
+              action: action
+            pill:
+              severity: severity
+              label: label
+            updatedAt: 1
+            syncedAt: 1
+            team:
+              revision: 6
+              builtAt: 7
+              builtBy: builtBy
+              where:
+                key: ""
+              freshness:
+                state: current
+                label: label
+            reveal: true
+          error: error
         kbs:
         - id: id
           name: name
-          docs: 0
-          updatedAt: 6
-          vectors: 1
+          docs: 1
+          updatedAt: 4
+          vectors: 5
           model: model
           access:
             agents: all
         - id: id
           name: name
-          docs: 0
-          updatedAt: 6
-          vectors: 1
+          docs: 1
+          updatedAt: 4
+          vectors: 5
           model: model
           access:
             agents: all
       properties:
+        cards:
+          description: With `view=card` (gateway 0.147.0).
+          items:
+            $ref: "#/components/schemas/KbCard"
+          type: array
+          default: null
+        remote:
+          description: "With `view=card`, for the owner: each configured gateway's\
+            \ bases, or why it did not answer."
+          items:
+            $ref: "#/components/schemas/KbList_remote_inner"
+          type: array
+          default: null
         kbs:
           items:
             $ref: "#/components/schemas/KbList_kbs_inner"
           type: array
           default: null
+    KbFilters:
+      description: "Structure filters (gateway 0.147.0): only passages on pages [from,\
+        \ to], with a printed page label, in a section whose path contains a string,\
+        \ of one form, in documents of these types."
+      example:
+        pages:
+        - 1
+        - 1
+        label: label
+        section: section
+        form: prose
+        types:
+        - types
+        - types
+        - types
+        - types
+        - types
+        docs:
+        - docs
+        - docs
+        - docs
+        - docs
+        - docs
+      properties:
+        pages:
+          items:
+            minimum: 1
+            type: integer
+          maxItems: 2
+          minItems: 1
+          type: array
+          default: null
+        label:
+          maxLength: 40
+          type: string
+        section:
+          maxLength: 200
+          type: string
+        form:
+          enum:
+          - prose
+          - list
+          - table
+          type: string
+        types:
+          items:
+            type: string
+          maxItems: 20
+          type: array
+          default: null
+        docs:
+          items:
+            type: string
+          maxItems: 100
+          type: array
+          default: null
+    KbCard:
+      additionalProperties: {}
+      example:
+        id: id
+        name: name
+        kind: local
+        gateway: gateway
+        docs: 0
+        pages: 6
+        chunks: 1
+        vectors: 5
+        entities: 5
+        notes: 2
+        coverage: 7
+        types:
+        - type: type
+          docs: 9
+          chunks: 3
+          share: 2.027123023002322
+        - type: type
+          docs: 9
+          chunks: 3
+          share: 2.027123023002322
+        strip:
+        - section: section
+          doc: doc
+          chars: 4
+          share: 7.386281948385884
+          table: true
+        - section: section
+          doc: doc
+          chars: 4
+          share: 7.386281948385884
+          table: true
+        health:
+        - id: id
+          severity: ok
+          label: label
+          value: 1.2315135367772556
+          action: action
+        - id: id
+          severity: ok
+          label: label
+          value: 1.2315135367772556
+          action: action
+        pill:
+          severity: severity
+          label: label
+        updatedAt: 1
+        syncedAt: 1
+        team:
+          revision: 6
+          builtAt: 7
+          builtBy: builtBy
+          where:
+            key: ""
+          freshness:
+            state: current
+            label: label
+        reveal: true
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        kind:
+          description: "`team`: copied from a bucket by revision; `remote`: held on\
+            \ another gateway."
+          enum:
+          - local
+          - team
+          - remote
+          type: string
+        gateway:
+          description: The gateway that holds a remote base.
+          type: string
+        docs:
+          type: integer
+        pages:
+          type: integer
+        chunks:
+          type: integer
+        vectors:
+          type: integer
+        entities:
+          type: integer
+        notes:
+          type: integer
+        coverage:
+          description: Percent of passages meaning search reaches.
+          type: integer
+        types:
+          items:
+            $ref: "#/components/schemas/KbCard_types_inner"
+          type: array
+          default: null
+        strip:
+          items:
+            $ref: "#/components/schemas/KbCard_strip_inner"
+          type: array
+          default: null
+        health:
+          items:
+            $ref: "#/components/schemas/KbCard_health_inner"
+          type: array
+          default: null
+        pill:
+          $ref: "#/components/schemas/KbCard_pill"
+        updatedAt:
+          format: int64
+          type: integer
+        syncedAt:
+          format: int64
+          type: integer
+        team:
+          $ref: "#/components/schemas/KbCard_team"
+        reveal:
+          description: Whether this computer has a file to show.
+          type: boolean
       required:
-      - kbs
+      - id
+      - kind
+      - name
+    KbWholeGraph:
+      example:
+        nodes:
+        - id: id
+          kind: kind
+          label: label
+          count: 0
+          weight: 6.027456183070403
+          doc: doc
+        - id: id
+          kind: kind
+          label: label
+          count: 0
+          weight: 6.027456183070403
+          doc: doc
+        edges:
+        - from: from
+          to: to
+          kind: kind
+          weight: 1.4658129805029452
+        - from: from
+          to: to
+          kind: kind
+          weight: 1.4658129805029452
+        communities:
+        - id: id
+          label: label
+          members:
+          - members
+          - members
+          size: 5
+        - id: id
+          label: label
+          members:
+          - members
+          - members
+          size: 5
+        total:
+          nodes: 5
+          edges: 2
+      properties:
+        nodes:
+          items:
+            $ref: "#/components/schemas/KbWholeGraph_nodes_inner"
+          type: array
+          default: null
+        edges:
+          items:
+            $ref: "#/components/schemas/KbWholeGraph_edges_inner"
+          type: array
+          default: null
+        communities:
+          items:
+            $ref: "#/components/schemas/KbWholeGraph_communities_inner"
+          type: array
+          default: null
+        total:
+          $ref: "#/components/schemas/KbWholeGraph_total"
+      required:
+      - communities
+      - edges
+      - nodes
+    KbPageStrip:
+      example:
+        doc: doc
+        title: title
+        pages:
+        - page: 0
+          label: label
+          passages: 6
+          chars: 1
+          forms:
+            prose: 5
+            list: 5
+            table: 2
+        - page: 0
+          label: label
+          passages: 6
+          chars: 1
+          forms:
+            prose: 5
+            list: 5
+            table: 2
+      properties:
+        doc:
+          type: string
+        title:
+          type: string
+        pages:
+          items:
+            $ref: "#/components/schemas/KbPageStrip_pages_inner"
+          type: array
+          default: null
+      required:
+      - doc
+      - pages
+    KbRevealRequest:
+      description: "A document id, the index of a kept folder, or nothing (the base's\
+        \ folder)."
+      example:
+        doc: doc
+        source: 7
+      properties:
+        doc:
+          maxLength: 64
+          type: string
+        source:
+          maximum: 99
+          minimum: 0
+          type: integer
+    KbRevealResponse:
+      example:
+        ok: true
+        revealed: file
+      properties:
+        ok:
+          type: boolean
+        revealed:
+          enum:
+          - file
+          - folder
+          - index
+          type: string
+      required:
+      - ok
+      - revealed
+    ContextRequest:
+      example:
+        query: query
+        sources:
+        - sources
+        - sources
+        - sources
+        - sources
+        - sources
+        filters:
+          pages:
+          - 1
+          - 1
+          label: label
+          section: section
+          form: prose
+          types:
+          - types
+          - types
+          - types
+          - types
+          - types
+          docs:
+          - docs
+          - docs
+          - docs
+          - docs
+          - docs
+        max_tokens: 16062
+        limit: 30
+        deadline_ms: 3016
+        rerank: true
+      properties:
+        query:
+          maxLength: 2000
+          type: string
+        sources:
+          default:
+          - kb:*
+          items:
+            pattern: "^(kb|web|bedrock|gw|mcp)(:[A-Za-z0-9*][\\w.*-]{0,63})?(:(kb|web|bedrock)(:[A-Za-z0-9*][\\\
+              w.*-]{0,63})?)?$"
+            type: string
+          maxItems: 32
+          type: array
+        filters:
+          $ref: "#/components/schemas/KbFilters"
+        max_tokens:
+          default: 4000
+          maximum: 200000
+          minimum: 50
+          type: integer
+        limit:
+          default: 8
+          maximum: 50
+          minimum: 1
+          type: integer
+        deadline_ms:
+          default: 4000
+          maximum: 20000
+          minimum: 100
+          type: integer
+        rerank:
+          default: true
+          type: boolean
+      required:
+      - query
+    ContextChunk:
+      example:
+        id: id
+        source:
+          type: type
+          provider: provider
+          uri: uri
+          name: name
+          gateway: gateway
+        title: title
+        content: content
+        rawScore: 0.8008281904610115
+        score: 6.027456183070403
+        tokens: 1
+        at: 5
+        meta:
+          key: ""
+      properties:
+        id:
+          type: string
+        source:
+          $ref: "#/components/schemas/ContextChunk_source"
+        title:
+          type: string
+        content:
+          type: string
+        rawScore:
+          description: The provider's own score (not comparable across providers).
+          type: number
+          nullable: true
+        score:
+          description: "0–1 within this answer, after fusion."
+          type: number
+        tokens:
+          type: integer
+        at:
+          format: int64
+          type: integer
+          nullable: true
+        meta:
+          additionalProperties: true
+          description: "For a passage: kb, kbName, doc, page, label, section, form,\
+            \ cite, lanes."
+          type: object
+      required:
+      - content
+      - id
+      - score
+      - source
+      - tokens
+    ContextResponse:
+      example:
+        query: query
+        chunks:
+        - id: id
+          source:
+            type: type
+            provider: provider
+            uri: uri
+            name: name
+            gateway: gateway
+          title: title
+          content: content
+          rawScore: 0.8008281904610115
+          score: 6.027456183070403
+          tokens: 1
+          at: 5
+          meta:
+            key: ""
+        - id: id
+          source:
+            type: type
+            provider: provider
+            uri: uri
+            name: name
+            gateway: gateway
+          title: title
+          content: content
+          rawScore: 0.8008281904610115
+          score: 6.027456183070403
+          tokens: 1
+          at: 5
+          meta:
+            key: ""
+        tokens: 5
+        dropped:
+        - dropped
+        - dropped
+        providers:
+          key:
+            ms: 2.3021358869347655
+            count: 7
+            error: error
+            timedOut: true
+            redacted: true
+        reranked: true
+        ms: 9.301444243932576
+      properties:
+        query:
+          type: string
+        chunks:
+          items:
+            $ref: "#/components/schemas/ContextChunk"
+          type: array
+          default: null
+        tokens:
+          type: integer
+        dropped:
+          description: Ranked passages that did not fit max_tokens.
+          items:
+            type: string
+          type: array
+          default: null
+        providers:
+          additionalProperties:
+            $ref: "#/components/schemas/ContextResponse_providers_value"
+          type: object
+        reranked:
+          type: boolean
+        ms:
+          type: number
+      required:
+      - chunks
+      - providers
+      - tokens
+    ContextProviderList:
+      example:
+        providers:
+        - id: id
+          kind: bedrock
+          type: type
+          source: source
+          name: name
+          configured: true
+          enabled: true
+          remote: true
+          host: host
+          hasKey: true
+          hasToken: true
+          trusted: true
+        - id: id
+          kind: bedrock
+          type: type
+          source: source
+          name: name
+          configured: true
+          enabled: true
+          remote: true
+          host: host
+          hasKey: true
+          hasToken: true
+          trusted: true
+      properties:
+        providers:
+          items:
+            $ref: "#/components/schemas/ContextProviderList_providers_inner"
+          type: array
+          default: null
+      required:
+      - providers
+    ContextProviderEdit:
+      additionalProperties: true
+      description: "One configured provider. bedrock: region, knowledgeBaseId, accessKeyId,\
+        \ secretAccessKey, sessionToken? · gateway: url (https), token, trusted? ·\
+        \ bucket: provider (oci|r2|aws|minio|b2|custom), endpoint?, namespace? (OCI),\
+        \ accountId? (R2), region, bucket, prefix, addressing (path|virtual), role\
+        \ (replica|builder), kbId, pollMinutes, credentials { accessKeyId, secretAccessKey\
+        \ }."
+      example:
+        id: id
+        kind: bedrock
+        name: name
+        enabled: true
+        remove: true
+      properties:
+        id:
+          pattern: "^[a-z0-9][a-z0-9_-]{0,39}$"
+          type: string
+        kind:
+          enum:
+          - bedrock
+          - gateway
+          - bucket
+          type: string
+        name:
+          type: string
+        enabled:
+          type: boolean
+        remove:
+          type: boolean
+      required:
+      - id
     KbCreateRequest:
       example:
         id: id
@@ -7907,6 +9232,25 @@ components:
         - queries
         rerank: true
         budgetMs: 0.14658129805029452
+        filters:
+          pages:
+          - 1
+          - 1
+          label: label
+          section: section
+          form: prose
+          types:
+          - types
+          - types
+          - types
+          - types
+          - types
+          docs:
+          - docs
+          - docs
+          - docs
+          - docs
+          - docs
       properties:
         query:
           maxLength: 2000
@@ -7942,6 +9286,8 @@ components:
         budgetMs:
           minimum: 0
           type: number
+        filters:
+          $ref: "#/components/schemas/KbFilters"
       required:
       - query
     KbSearchResponse:
@@ -12089,6 +13435,46 @@ components:
       - kb
       - removed
       - same
+    context_testProvider_200_response:
+      additionalProperties: {}
+      example:
+        ok: true
+        error: error
+        status: 0
+      properties:
+        ok:
+          type: boolean
+        error:
+          type: string
+        status:
+          type: integer
+      required:
+      - ok
+    context_uploadToBucket_request:
+      properties:
+        name:
+          description: "The object name under the prefix (no .., not hidden)."
+          maxLength: 300
+          type: string
+        data:
+          type: string
+      required:
+      - data
+      - name
+    context_uploadToBucket_200_response:
+      example:
+        ok: true
+        key: key
+        building: true
+      properties:
+        ok:
+          type: boolean
+        key:
+          type: string
+        building:
+          type: boolean
+      required:
+      - ok
     retrieval_readAlias_200_response:
       properties:
         code:
@@ -13235,13 +14621,148 @@ components:
         maxItems: 100
         type: array
         default: null
+    KbList_remote_inner:
+      example:
+        gateway: gateway
+        id: id
+        host: host
+        cards:
+        - id: id
+          name: name
+          kind: local
+          gateway: gateway
+          docs: 0
+          pages: 6
+          chunks: 1
+          vectors: 5
+          entities: 5
+          notes: 2
+          coverage: 7
+          types:
+          - type: type
+            docs: 9
+            chunks: 3
+            share: 2.027123023002322
+          - type: type
+            docs: 9
+            chunks: 3
+            share: 2.027123023002322
+          strip:
+          - section: section
+            doc: doc
+            chars: 4
+            share: 7.386281948385884
+            table: true
+          - section: section
+            doc: doc
+            chars: 4
+            share: 7.386281948385884
+            table: true
+          health:
+          - id: id
+            severity: ok
+            label: label
+            value: 1.2315135367772556
+            action: action
+          - id: id
+            severity: ok
+            label: label
+            value: 1.2315135367772556
+            action: action
+          pill:
+            severity: severity
+            label: label
+          updatedAt: 1
+          syncedAt: 1
+          team:
+            revision: 6
+            builtAt: 7
+            builtBy: builtBy
+            where:
+              key: ""
+            freshness:
+              state: current
+              label: label
+          reveal: true
+        - id: id
+          name: name
+          kind: local
+          gateway: gateway
+          docs: 0
+          pages: 6
+          chunks: 1
+          vectors: 5
+          entities: 5
+          notes: 2
+          coverage: 7
+          types:
+          - type: type
+            docs: 9
+            chunks: 3
+            share: 2.027123023002322
+          - type: type
+            docs: 9
+            chunks: 3
+            share: 2.027123023002322
+          strip:
+          - section: section
+            doc: doc
+            chars: 4
+            share: 7.386281948385884
+            table: true
+          - section: section
+            doc: doc
+            chars: 4
+            share: 7.386281948385884
+            table: true
+          health:
+          - id: id
+            severity: ok
+            label: label
+            value: 1.2315135367772556
+            action: action
+          - id: id
+            severity: ok
+            label: label
+            value: 1.2315135367772556
+            action: action
+          pill:
+            severity: severity
+            label: label
+          updatedAt: 1
+          syncedAt: 1
+          team:
+            revision: 6
+            builtAt: 7
+            builtBy: builtBy
+            where:
+              key: ""
+            freshness:
+              state: current
+              label: label
+          reveal: true
+        error: error
+      properties:
+        gateway:
+          type: string
+        id:
+          type: string
+        host:
+          type: string
+        cards:
+          items:
+            $ref: "#/components/schemas/KbCard"
+          type: array
+          default: null
+        error:
+          type: string
     KbList_kbs_inner:
       example:
         id: id
         name: name
-        docs: 0
-        updatedAt: 6
-        vectors: 1
+        docs: 1
+        updatedAt: 4
+        vectors: 5
         model: model
         access:
           agents: all
@@ -13265,6 +14786,300 @@ components:
       - docs
       - id
       - name
+    KbCard_types_inner:
+      example:
+        type: type
+        docs: 9
+        chunks: 3
+        share: 2.027123023002322
+      properties:
+        type:
+          type: string
+        docs:
+          type: integer
+        chunks:
+          type: integer
+        share:
+          type: number
+    KbCard_strip_inner:
+      example:
+        section: section
+        doc: doc
+        chars: 4
+        share: 7.386281948385884
+        table: true
+      properties:
+        section:
+          type: string
+        doc:
+          type: string
+        chars:
+          type: integer
+        share:
+          type: number
+        table:
+          type: boolean
+    KbCard_health_inner:
+      example:
+        id: id
+        severity: ok
+        label: label
+        value: 1.2315135367772556
+        action: action
+      properties:
+        id:
+          type: string
+        severity:
+          enum:
+          - ok
+          - info
+          - warn
+          - risk
+          type: string
+        label:
+          type: string
+        value:
+          type: number
+        action:
+          type: string
+    KbCard_pill:
+      example:
+        severity: severity
+        label: label
+      properties:
+        severity:
+          type: string
+        label:
+          type: string
+    KbCard_team_freshness:
+      additionalProperties: true
+      example:
+        state: current
+        label: label
+      properties:
+        state:
+          enum:
+          - current
+          - updating
+          - behind
+          - offline
+          - never
+          type: string
+        label:
+          type: string
+    KbCard_team:
+      example:
+        revision: 6
+        builtAt: 7
+        builtBy: builtBy
+        where:
+          key: ""
+        freshness:
+          state: current
+          label: label
+      properties:
+        revision:
+          type: integer
+        builtAt:
+          format: int64
+          type: integer
+        builtBy:
+          type: string
+        where:
+          additionalProperties: true
+          description: "The store, its region, the bucket and prefix — never a key."
+          type: object
+        freshness:
+          $ref: "#/components/schemas/KbCard_team_freshness"
+    KbWholeGraph_nodes_inner:
+      example:
+        id: id
+        kind: kind
+        label: label
+        count: 0
+        weight: 6.027456183070403
+        doc: doc
+      properties:
+        id:
+          type: string
+        kind:
+          type: string
+        label:
+          type: string
+        count:
+          type: integer
+        weight:
+          type: number
+        doc:
+          type: string
+    KbWholeGraph_edges_inner:
+      example:
+        from: from
+        to: to
+        kind: kind
+        weight: 1.4658129805029452
+      properties:
+        from:
+          type: string
+        to:
+          type: string
+        kind:
+          type: string
+        weight:
+          type: number
+    KbWholeGraph_communities_inner:
+      example:
+        id: id
+        label: label
+        members:
+        - members
+        - members
+        size: 5
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+        members:
+          items:
+            type: string
+          type: array
+          default: null
+        size:
+          type: integer
+    KbWholeGraph_total:
+      example:
+        nodes: 5
+        edges: 2
+      properties:
+        nodes:
+          type: integer
+        edges:
+          type: integer
+    KbPageStrip_pages_inner_forms:
+      example:
+        prose: 5
+        list: 5
+        table: 2
+      properties:
+        prose:
+          type: integer
+        list:
+          type: integer
+        table:
+          type: integer
+    KbPageStrip_pages_inner:
+      example:
+        page: 0
+        label: label
+        passages: 6
+        chars: 1
+        forms:
+          prose: 5
+          list: 5
+          table: 2
+      properties:
+        page:
+          type: integer
+        label:
+          type: string
+        passages:
+          type: integer
+        chars:
+          type: integer
+        forms:
+          $ref: "#/components/schemas/KbPageStrip_pages_inner_forms"
+    ContextChunk_source:
+      example:
+        type: type
+        provider: provider
+        uri: uri
+        name: name
+        gateway: gateway
+      properties:
+        type:
+          description: "kb, web, bedrock, gw."
+          type: string
+        provider:
+          description: "The base id, the engine, the provider id."
+          type: string
+        uri:
+          description: "kb://<base>/<passage>, a web url, an s3:// location."
+          type: string
+        name:
+          type: string
+        gateway:
+          description: "The other gateway that answered, when one did."
+          type: string
+      required:
+      - provider
+      - type
+    ContextResponse_providers_value:
+      example:
+        ms: 2.3021358869347655
+        count: 7
+        error: error
+        timedOut: true
+        redacted: true
+      properties:
+        ms:
+          type: number
+        count:
+          type: integer
+        error:
+          type: string
+        timedOut:
+          type: boolean
+        redacted:
+          type: boolean
+    ContextProviderList_providers_inner:
+      additionalProperties: true
+      example:
+        id: id
+        kind: bedrock
+        type: type
+        source: source
+        name: name
+        configured: true
+        enabled: true
+        remote: true
+        host: host
+        hasKey: true
+        hasToken: true
+        trusted: true
+      properties:
+        id:
+          type: string
+        kind:
+          enum:
+          - bedrock
+          - gateway
+          - bucket
+          type: string
+        type:
+          type: string
+        source:
+          description: What to put in `sources`.
+          type: string
+        name:
+          type: string
+        configured:
+          type: boolean
+        enabled:
+          type: boolean
+        remote:
+          type: boolean
+        host:
+          type: string
+        hasKey:
+          type: boolean
+        hasToken:
+          type: boolean
+        trusted:
+          type: boolean
+      required:
+      - id
+      - type
     KbDocument_source:
       example:
         kind: file

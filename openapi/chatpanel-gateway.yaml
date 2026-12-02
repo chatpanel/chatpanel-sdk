@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.51.0
+  version: 0.52.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -98,6 +98,8 @@ tags:
     description: The skills on this machine (served through the bridge).
   - name: retrieval
     description: Web retrieval — search through the provider the user chose, and a page as LLM-ready Markdown, cited where it landed, with its sections (docs/web-retrieval.md).
+  - name: context
+    description: The Context API — one search across every knowledge provider at once (this gateway's bases, team bases replicated from a bucket, the web search, a cloud knowledge base the person brought, other ChatPanel gateways), ranked across sources and packed to a token budget; a remote provider is asked only with the redacted query.
   - name: knowledge
     description: Knowledge bases — the user's documents (PDFs, office files, folders, pages) indexed on this machine and searched by words, meaning and graph; researched by the harness loop; annotated over time (docs/knowledge-base.md).
   - name: runtime
@@ -1963,9 +1965,16 @@ paths:
       operationId: knowledge.list
       tags: [knowledge]
       summary: The knowledge bases on this machine.
-      description: Each base with its id, name, document count, vector count and model. Loads no passages.
+      description: |
+        Each base with its id, name, document count, vector count and model. Loads no passages.
+        `view=card` (gateway 0.147.0) answers `cards` instead — every base's library card in one
+        answer (counts, type mix, the largest sections, health, a team base's revision and where its
+        bucket is) — and, for the owner, `remote`: the bases of the other gateways configured as
+        context providers, each group tagged with its gateway.
       x-chatpanel-auth: open
       x-chatpanel-since: '0.101.0'
+      parameters:
+        - { name: view, in: query, required: false, schema: { type: string, enum: [card] }, description: '`card` — the library view (gateway 0.147.0).' }
       responses:
         '200':
           description: The bases.
@@ -2227,6 +2236,21 @@ paths:
   /v1/kb/{id}/graph:
     parameters:
       - { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' }, description: The base id. }
+    get:
+      operationId: knowledge.wholeGraph
+      tags: [knowledge]
+      summary: The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.147.0'
+      parameters:
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 12, maximum: 200, default: 60 }, description: How many entities (by mention weight). }
+      responses:
+        '200':
+          description: The capped graph.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KbWholeGraph' }
+        '404': { $ref: '#/components/responses/Error' }
     post:
       operationId: knowledge.graph
       tags: [knowledge]
@@ -2441,6 +2465,185 @@ paths:
                   ms: { type: integer }
         '400': { $ref: '#/components/responses/Error' }
         '403': { $ref: '#/components/responses/Error' }
+  /v1/kb/{id}/pages:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' }, description: The base id. }
+    get:
+      operationId: knowledge.pages
+      tags: [knowledge]
+      summary: One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.147.0'
+      parameters:
+        - { name: doc, in: query, required: false, schema: { type: string, maxLength: 80 }, description: The document; the first one when omitted. }
+      responses:
+        '200':
+          description: The page strip.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KbPageStrip' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/kb/{id}/reveal:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' }, description: The base id. }
+    post:
+      operationId: knowledge.reveal
+      tags: [knowledge]
+      summary: Show a document, a kept folder or the base's own folder in the file manager of the computer the gateway runs on.
+      description: |
+        Ids in, never a path: the gateway resolves the path from the base's own records and opens
+        Finder / Explorer / the Linux file manager without a shell. A LOCAL action — the owner's
+        client on this computer only (403 without the token, 501 `local_only` from a linked device
+        or a remote gateway's members, 403 `confined` under `--confined`); a team base has nothing
+        on disk (409 `not_on_disk`); a file moved since the last sync is 410 `gone`.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.147.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/KbRevealRequest' }
+      responses:
+        '200':
+          description: Opened.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KbRevealResponse' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '410': { $ref: '#/components/responses/Error' }
+        '501': { $ref: '#/components/responses/Error' }
+  # ------------------------------------------------------------------ context
+  /v1/context:
+    post:
+      operationId: context.search
+      tags: [context]
+      summary: One search across every knowledge provider — ranked across sources, packed to max_tokens, each passage saying where it came from.
+      description: |
+        `sources` picks the providers: `kb:*` (every base, the default), `kb:<id>`, `web`,
+        `web:<api>` (a search API the person added, e.g. `web:brave`), `bedrock:<id>`, `gw:<id>`
+        (another ChatPanel gateway) or `gw:<id>:kb:<base>`. Every provider is asked in parallel with
+        its own deadline; the answers are normalized, deduplicated, fused by rank across providers
+        (their scores are not comparable), reordered by the gateway's reranker when it answers, and
+        packed greedily to `max_tokens`. `providers` says, per provider, how long it took, how many
+        passages it gave and why it did not answer. A REMOTE provider gets the query after the
+        deterministic redaction and is not asked when redaction fails; a gateway the person marked
+        `trusted` gets it as typed. A caller without the token reaches the bases its grants allow
+        and the web search, never a provider that spends the person's cloud account.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.147.0'
+      x-chatpanel-scope: the query, to every provider named (remote ones redacted)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ContextRequest' }
+      responses:
+        '200':
+          description: The passages, best first, and each provider's row.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContextResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+  /v1/context/providers:
+    get:
+      operationId: context.providers
+      tags: [context]
+      summary: The providers a context search can name — built in and configured — and how each is (never a key or a token).
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.147.0'
+      responses:
+        '200':
+          description: The providers.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContextProviderList' }
+    post:
+      operationId: context.configureProviders
+      tags: [context]
+      summary: Add, change or remove configured providers — a Bedrock knowledge base, another gateway, a team bucket. Keys are write-only.
+      description: |
+        A list of edits, each naming an `id`; `{ id, remove: true }` drops one. A secret an edit leaves
+        out (or sends empty) is kept, `null` clears it. A bad entry is a 400 and nothing changes.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.147.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: array, items: { $ref: '#/components/schemas/ContextProviderEdit' } }
+      responses:
+        '200':
+          description: The providers after the edit.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ContextProviderList' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/context/providers/{id}/test:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, pattern: '^[a-z0-9][a-z0-9_-]{0,39}$' }, description: The provider id. }
+    post:
+      operationId: context.testProvider
+      tags: [context]
+      summary: One cheap call to a configured provider — a page of a bucket's listing, a gateway's base list, a Retrieve — with its own error word for word.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.147.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      responses:
+        '200':
+          description: '`{ ok: true, … }` or `{ ok: false, error, status? }`.'
+          content:
+            application/json:
+              schema: { type: object, required: [ok], properties: { ok: { type: boolean }, error: { type: string }, status: { type: integer } }, additionalProperties: true }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/context/providers/{id}/sync:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, pattern: '^[a-z0-9][a-z0-9_-]{0,39}$' }, description: The provider id. }
+    post:
+      operationId: context.syncBucket
+      tags: [context]
+      summary: Run a team bucket now — a builder indexes what changed and publishes the next revision; a replica fetches it.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.147.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      responses:
+        '200':
+          description: 'What the run did (`published`, `revision`, `add`/`change`/`remove` for a build; `revision`, `added`/`changed`/`removed` for a pull), or `{ error }`.'
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/context/providers/{id}/upload:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, pattern: '^[a-z0-9][a-z0-9_-]{0,39}$' }, description: The provider id. }
+    post:
+      operationId: context.uploadToBucket
+      tags: [context]
+      summary: Put a document into a team bucket under its prefix (then a builder indexes it).
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.147.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [name, data], properties: { name: { type: string, maxLength: 300, description: 'The object name under the prefix (no .., not hidden).' }, data: { type: string, contentEncoding: base64 } } }
+      responses:
+        '200':
+          description: Stored.
+          content:
+            application/json:
+              schema: { type: object, required: [ok], properties: { ok: { type: boolean }, key: { type: string }, building: { type: boolean } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '502': { $ref: '#/components/responses/Error' }
   /v1/read:
     post:
       operationId: retrieval.read
@@ -4439,8 +4642,12 @@ components:
         ok: { type: boolean }
     KbList:
       type: object
-      required: [kbs]
       properties:
+        cards: { type: array, items: { $ref: '#/components/schemas/KbCard' }, description: "With `view=card` (gateway 0.147.0)." }
+        remote:
+          type: array
+          description: "With `view=card`, for the owner: each configured gateway's bases, or why it did not answer."
+          items: { type: object, properties: { gateway: { type: string }, id: { type: string }, host: { type: string }, cards: { type: array, items: { $ref: '#/components/schemas/KbCard' } }, error: { type: string } } }
         kbs:
           type: array
           items:
@@ -4454,6 +4661,151 @@ components:
               vectors: { type: integer }
               model: { type: string }
               access: { $ref: '#/components/schemas/KbAccess' }
+    KbFilters:
+      type: object
+      description: "Structure filters (gateway 0.147.0): only passages on pages [from, to], with a printed page label, in a section whose path contains a string, of one form, in documents of these types."
+      properties:
+        pages: { type: array, items: { type: integer, minimum: 1 }, minItems: 1, maxItems: 2 }
+        label: { type: string, maxLength: 40 }
+        section: { type: string, maxLength: 200 }
+        form: { type: string, enum: [prose, list, table] }
+        types: { type: array, items: { type: string }, maxItems: 20 }
+        docs: { type: array, items: { type: string }, maxItems: 100 }
+    KbCard:
+      type: object
+      required: [id, name, kind]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        kind: { type: string, enum: [local, team, remote], description: "`team`: copied from a bucket by revision; `remote`: held on another gateway." }
+        gateway: { type: string, description: "The gateway that holds a remote base." }
+        docs: { type: integer }
+        pages: { type: integer }
+        chunks: { type: integer }
+        vectors: { type: integer }
+        entities: { type: integer }
+        notes: { type: integer }
+        coverage: { type: integer, description: "Percent of passages meaning search reaches." }
+        types: { type: array, items: { type: object, properties: { type: { type: string }, docs: { type: integer }, chunks: { type: integer }, share: { type: number } } } }
+        strip: { type: array, items: { type: object, properties: { section: { type: string }, doc: { type: string }, chars: { type: integer }, share: { type: number }, table: { type: boolean } } } }
+        health: { type: array, items: { type: object, properties: { id: { type: string }, severity: { type: string, enum: [ok, info, warn, risk] }, label: { type: string }, value: { type: number }, action: { type: string } } } }
+        pill: { type: object, properties: { severity: { type: string }, label: { type: string } } }
+        updatedAt: { type: integer, format: int64 }
+        syncedAt: { type: integer, format: int64 }
+        team:
+          type: object
+          properties:
+            revision: { type: integer }
+            builtAt: { type: integer, format: int64 }
+            builtBy: { type: string }
+            where: { type: object, additionalProperties: true, description: "The store, its region, the bucket and prefix — never a key." }
+            freshness: { type: object, properties: { state: { type: string, enum: [current, updating, behind, offline, never] }, label: { type: string } }, additionalProperties: true }
+        reveal: { type: boolean, description: "Whether this computer has a file to show." }
+      additionalProperties: true
+    KbWholeGraph:
+      type: object
+      required: [nodes, edges, communities]
+      properties:
+        nodes: { type: array, items: { type: object, properties: { id: { type: string }, kind: { type: string }, label: { type: string }, count: { type: integer }, weight: { type: number }, doc: { type: string } } } }
+        edges: { type: array, items: { type: object, properties: { from: { type: string }, to: { type: string }, kind: { type: string }, weight: { type: number } } } }
+        communities: { type: array, items: { type: object, properties: { id: { type: string }, label: { type: string }, members: { type: array, items: { type: string } }, size: { type: integer } } } }
+        total: { type: object, properties: { nodes: { type: integer }, edges: { type: integer } } }
+    KbPageStrip:
+      type: object
+      required: [doc, pages]
+      properties:
+        doc: { type: string }
+        title: { type: string }
+        pages: { type: array, items: { type: object, properties: { page: { type: integer }, label: { type: string }, passages: { type: integer }, chars: { type: integer }, forms: { type: object, properties: { prose: { type: integer }, list: { type: integer }, table: { type: integer } } } } } }
+    KbRevealRequest:
+      type: object
+      description: "A document id, the index of a kept folder, or nothing (the base's folder)."
+      properties:
+        doc: { type: string, maxLength: 64 }
+        source: { type: integer, minimum: 0, maximum: 99 }
+    KbRevealResponse:
+      type: object
+      required: [ok, revealed]
+      properties:
+        ok: { type: boolean }
+        revealed: { type: string, enum: [file, folder, index] }
+    ContextRequest:
+      type: object
+      required: [query]
+      properties:
+        query: { type: string, maxLength: 2000 }
+        sources: { type: array, items: { type: string, pattern: '^(kb|web|bedrock|gw|mcp)(:[A-Za-z0-9*][\w.*-]{0,63})?(:(kb|web|bedrock)(:[A-Za-z0-9*][\w.*-]{0,63})?)?$' }, maxItems: 32, default: ['kb:*'] }
+        filters: { $ref: '#/components/schemas/KbFilters' }
+        max_tokens: { type: integer, minimum: 50, maximum: 200000, default: 4000 }
+        limit: { type: integer, minimum: 1, maximum: 50, default: 8 }
+        deadline_ms: { type: integer, minimum: 100, maximum: 20000, default: 4000 }
+        rerank: { type: boolean, default: true }
+    ContextChunk:
+      type: object
+      required: [id, source, content, score, tokens]
+      properties:
+        id: { type: string }
+        source:
+          type: object
+          required: [type, provider]
+          properties:
+            type: { type: string, description: "kb, web, bedrock, gw." }
+            provider: { type: string, description: "The base id, the engine, the provider id." }
+            uri: { type: string, description: "kb://<base>/<passage>, a web url, an s3:// location." }
+            name: { type: string }
+            gateway: { type: string, description: "The other gateway that answered, when one did." }
+        title: { type: string }
+        content: { type: string }
+        rawScore: { type: number, nullable: true, description: "The provider's own score (not comparable across providers)." }
+        score: { type: number, description: "0–1 within this answer, after fusion." }
+        tokens: { type: integer }
+        at: { type: integer, format: int64, nullable: true }
+        meta: { type: object, additionalProperties: true, description: "For a passage: kb, kbName, doc, page, label, section, form, cite, lanes." }
+    ContextResponse:
+      type: object
+      required: [chunks, tokens, providers]
+      properties:
+        query: { type: string }
+        chunks: { type: array, items: { $ref: '#/components/schemas/ContextChunk' } }
+        tokens: { type: integer }
+        dropped: { type: array, items: { type: string }, description: "Ranked passages that did not fit max_tokens." }
+        providers: { type: object, additionalProperties: { type: object, properties: { ms: { type: number }, count: { type: integer }, error: { type: string }, timedOut: { type: boolean }, redacted: { type: boolean } } } }
+        reranked: { type: boolean }
+        ms: { type: number }
+    ContextProviderList:
+      type: object
+      required: [providers]
+      properties:
+        providers:
+          type: array
+          items:
+            type: object
+            required: [id, type]
+            properties:
+              id: { type: string }
+              kind: { type: string, enum: [bedrock, gateway, bucket] }
+              type: { type: string }
+              source: { type: string, description: "What to put in `sources`." }
+              name: { type: string }
+              configured: { type: boolean }
+              enabled: { type: boolean }
+              remote: { type: boolean }
+              host: { type: string }
+              hasKey: { type: boolean }
+              hasToken: { type: boolean }
+              trusted: { type: boolean }
+            additionalProperties: true
+    ContextProviderEdit:
+      type: object
+      required: [id]
+      description: "One configured provider. bedrock: region, knowledgeBaseId, accessKeyId, secretAccessKey, sessionToken? · gateway: url (https), token, trusted? · bucket: provider (oci|r2|aws|minio|b2|custom), endpoint?, namespace? (OCI), accountId? (R2), region, bucket, prefix, addressing (path|virtual), role (replica|builder), kbId, pollMinutes, credentials { accessKeyId, secretAccessKey }."
+      properties:
+        id: { type: string, pattern: '^[a-z0-9][a-z0-9_-]{0,39}$' }
+        kind: { type: string, enum: [bedrock, gateway, bucket] }
+        name: { type: string }
+        enabled: { type: boolean }
+        remove: { type: boolean }
+      additionalProperties: true
     KbCreateRequest:
       type: object
       properties:
@@ -4600,6 +4952,7 @@ components:
         queries: { type: array, items: { type: string }, maxItems: 6, description: "The caller's own phrasings, searched too." }
         rerank: { type: boolean, default: true, description: "`false`: skip the reranker." }
         budgetMs: { type: number, minimum: 0 }
+        filters: { $ref: '#/components/schemas/KbFilters' }
     KbSearchResponse:
       type: object
       required: [results, lanes, queries, ms]

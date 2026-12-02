@@ -312,31 +312,43 @@ open class KnowledgeAPI {
     }
 
     /**
+     * enum for parameter view
+     */
+    public enum View_knowledgeList: String, Sendable, CaseIterable {
+        case card = "card"
+    }
+
+    /**
      The knowledge bases on this machine.
      
+     - parameter view: (query) &#x60;card&#x60; — the library view (gateway 0.147.0). (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: KbList
      */
-    open class func knowledgeList(apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> KbList {
-        return try await knowledgeListWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
+    open class func knowledgeList(view: View_knowledgeList? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> KbList {
+        return try await knowledgeListWithRequestBuilder(view: view, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
      The knowledge bases on this machine.
      - GET /v1/kb
-     - Each base with its id, name, document count, vector count and model. Loads no passages.
+     - Each base with its id, name, document count, vector count and model. Loads no passages. `view=card` (gateway 0.147.0) answers `cards` instead — every base's library card in one answer (counts, type mix, the largest sections, health, a team base's revision and where its bucket is) — and, for the owner, `remote`: the bases of the other gateways configured as context providers, each group tagged with its gateway. 
      - Bearer Token:
        - type: http
        - name: gatewayToken
+     - parameter view: (query) &#x60;card&#x60; — the library view (gateway 0.147.0). (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<KbList> 
      */
-    open class func knowledgeListWithRequestBuilder(apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<KbList> {
+    open class func knowledgeListWithRequestBuilder(view: View_knowledgeList? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<KbList> {
         let localVariablePath = "/v1/kb"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
 
-        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "view": (wrappedValue: view?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+        ])
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [
             :
@@ -588,6 +600,53 @@ open class KnowledgeAPI {
     }
 
     /**
+     One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
+     
+     - parameter id: (path) The base id. 
+     - parameter doc: (query) The document; the first one when omitted. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: KbPageStrip
+     */
+    open class func knowledgePages(id: String, doc: String? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> KbPageStrip {
+        return try await knowledgePagesWithRequestBuilder(id: id, doc: doc, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
+     - GET /v1/kb/{id}/pages
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter id: (path) The base id. 
+     - parameter doc: (query) The document; the first one when omitted. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<KbPageStrip> 
+     */
+    open class func knowledgePagesWithRequestBuilder(id: String, doc: String? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<KbPageStrip> {
+        var localVariablePath = "/v1/kb/{id}/pages"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "doc": (wrappedValue: doc?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<KbPageStrip>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      One passage by id, with its citation.
      
      - parameter id: (path) The base id. 
@@ -767,6 +826,54 @@ open class KnowledgeAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<KbResearchResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Show a document, a kept folder or the base's own folder in the file manager of the computer the gateway runs on.
+     
+     - parameter id: (path) The base id. 
+     - parameter kbRevealRequest: (body)  (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: KbRevealResponse
+     */
+    open class func knowledgeReveal(id: String, kbRevealRequest: KbRevealRequest? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> KbRevealResponse {
+        return try await knowledgeRevealWithRequestBuilder(id: id, kbRevealRequest: kbRevealRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Show a document, a kept folder or the base's own folder in the file manager of the computer the gateway runs on.
+     - POST /v1/kb/{id}/reveal
+     - Ids in, never a path: the gateway resolves the path from the base's own records and opens Finder / Explorer / the Linux file manager without a shell. A LOCAL action — the owner's client on this computer only (403 without the token, 501 `local_only` from a linked device or a remote gateway's members, 403 `confined` under `--confined`); a team base has nothing on disk (409 `not_on_disk`); a file moved since the last sync is 410 `gone`. 
+     - API Key:
+       - type: apiKey X-ChatPanel-Token (HEADER)
+       - name: tokenHeader
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter id: (path) The base id. 
+     - parameter kbRevealRequest: (body)  (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<KbRevealResponse> 
+     */
+    open class func knowledgeRevealWithRequestBuilder(id: String, kbRevealRequest: KbRevealRequest? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<KbRevealResponse> {
+        var localVariablePath = "/v1/kb/{id}/reveal"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: kbRevealRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<KbRevealResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -952,5 +1059,52 @@ open class KnowledgeAPI {
         let localVariableRequestBuilder: RequestBuilder<KnowledgeSync200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+     
+     - parameter id: (path) The base id. 
+     - parameter limit: (query) How many entities (by mention weight). (optional, default to 60)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: KbWholeGraph
+     */
+    open class func knowledgeWholeGraph(id: String, limit: Int? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> KbWholeGraph {
+        return try await knowledgeWholeGraphWithRequestBuilder(id: id, limit: limit, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+     - GET /v1/kb/{id}/graph
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter id: (path) The base id. 
+     - parameter limit: (query) How many entities (by mention weight). (optional, default to 60)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<KbWholeGraph> 
+     */
+    open class func knowledgeWholeGraphWithRequestBuilder(id: String, limit: Int? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<KbWholeGraph> {
+        var localVariablePath = "/v1/kb/{id}/graph"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "limit": (wrappedValue: limit?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<KbWholeGraph>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 }

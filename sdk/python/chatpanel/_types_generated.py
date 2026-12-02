@@ -477,7 +477,118 @@ class KbOkResponse(TypedDict, total=False):
 
 class KbList(TypedDict, total=False):
     """KbList"""
-    kbs: List[Dict[str, Any]]
+    cards: NotRequired[List["KbCard"]]  # With `view=card` (gateway 0.147.0).
+    remote: NotRequired[List[Dict[str, Any]]]  # With `view=card`, for the owner: each configured gateway's bases, or why it did not answer.
+    kbs: NotRequired[List[Dict[str, Any]]]
+
+
+class KbFilters(TypedDict, total=False):
+    """Structure filters (gateway 0.147.0): only passages on pages [from, to], with a printed page label, in a section whose path contains a string, of one form, in documents of these types."""
+    pages: NotRequired[List[int]]
+    label: NotRequired[str]
+    section: NotRequired[str]
+    form: NotRequired[Literal["prose", "list", "table"]]
+    types: NotRequired[List[str]]
+    docs: NotRequired[List[str]]
+
+
+class KbCard(TypedDict, total=False):
+    """KbCard"""
+    id: str
+    name: str
+    kind: Literal["local", "team", "remote"]  # `team`: copied from a bucket by revision; `remote`: held on another gateway.
+    gateway: NotRequired[str]  # The gateway that holds a remote base.
+    docs: NotRequired[int]
+    pages: NotRequired[int]
+    chunks: NotRequired[int]
+    vectors: NotRequired[int]
+    entities: NotRequired[int]
+    notes: NotRequired[int]
+    coverage: NotRequired[int]  # Percent of passages meaning search reaches.
+    types: NotRequired[List[Dict[str, Any]]]
+    strip: NotRequired[List[Dict[str, Any]]]
+    health: NotRequired[List[Dict[str, Any]]]
+    pill: NotRequired[Dict[str, Any]]
+    updatedAt: NotRequired[int]
+    syncedAt: NotRequired[int]
+    team: NotRequired[Dict[str, Any]]
+    reveal: NotRequired[bool]  # Whether this computer has a file to show.
+
+
+class KbWholeGraph(TypedDict, total=False):
+    """KbWholeGraph"""
+    nodes: List[Dict[str, Any]]
+    edges: List[Dict[str, Any]]
+    communities: List[Dict[str, Any]]
+    total: NotRequired[Dict[str, Any]]
+
+
+class KbPageStrip(TypedDict, total=False):
+    """KbPageStrip"""
+    doc: str
+    title: NotRequired[str]
+    pages: List[Dict[str, Any]]
+
+
+class KbRevealRequest(TypedDict, total=False):
+    """A document id, the index of a kept folder, or nothing (the base's folder)."""
+    doc: NotRequired[str]
+    source: NotRequired[int]
+
+
+class KbRevealResponse(TypedDict, total=False):
+    """KbRevealResponse"""
+    ok: bool
+    revealed: Literal["file", "folder", "index"]
+
+
+class ContextRequest(TypedDict, total=False):
+    """ContextRequest"""
+    query: str
+    sources: NotRequired[List[str]]
+    filters: NotRequired["KbFilters"]
+    max_tokens: NotRequired[int]
+    limit: NotRequired[int]
+    deadline_ms: NotRequired[int]
+    rerank: NotRequired[bool]
+
+
+class ContextChunk(TypedDict, total=False):
+    """ContextChunk"""
+    id: str
+    source: Dict[str, Any]
+    title: NotRequired[str]
+    content: str
+    rawScore: NotRequired[float]  # The provider's own score (not comparable across providers).
+    score: float  # 0–1 within this answer, after fusion.
+    tokens: int
+    at: NotRequired[int]
+    meta: NotRequired[Dict[str, Any]]  # For a passage: kb, kbName, doc, page, label, section, form, cite, lanes.
+
+
+class ContextResponse(TypedDict, total=False):
+    """ContextResponse"""
+    query: NotRequired[str]
+    chunks: List["ContextChunk"]
+    tokens: int
+    dropped: NotRequired[List[str]]  # Ranked passages that did not fit max_tokens.
+    providers: Dict[str, Dict[str, Any]]
+    reranked: NotRequired[bool]
+    ms: NotRequired[float]
+
+
+class ContextProviderList(TypedDict, total=False):
+    """ContextProviderList"""
+    providers: List[Dict[str, Any]]
+
+
+class ContextProviderEdit(TypedDict, total=False):
+    """One configured provider. bedrock: region, knowledgeBaseId, accessKeyId, secretAccessKey, sessionToken? · gateway: url (https), token, trusted? · bucket: provider (oci|r2|aws|minio|b2|custom), endpoint?, namespace? (OCI), accountId? (R2), region, bucket, prefix, addressing (path|virtual), role (replica|builder), kbId, pollMinutes, credentials { accessKeyId, secretAccessKey }."""
+    id: str
+    kind: NotRequired[Literal["bedrock", "gateway", "bucket"]]
+    name: NotRequired[str]
+    enabled: NotRequired[bool]
+    remove: NotRequired[bool]
 
 
 class KbCreateRequest(TypedDict, total=False):
@@ -590,6 +701,7 @@ class KbSearchRequest(TypedDict, total=False):
     queries: NotRequired[List[str]]  # The caller's own phrasings, searched too.
     rerank: NotRequired[bool]  # `false`: skip the reranker.
     budgetMs: NotRequired[float]
+    filters: NotRequired["KbFilters"]
 
 
 class KbSearchResponse(TypedDict, total=False):

@@ -117,6 +117,7 @@ pub mod audio_api;
 pub mod browser_api;
 pub mod capabilities_api;
 pub mod chat_api;
+pub mod context_api;
 pub mod contexts_api;
 pub mod engines_api;
 pub mod events_api;

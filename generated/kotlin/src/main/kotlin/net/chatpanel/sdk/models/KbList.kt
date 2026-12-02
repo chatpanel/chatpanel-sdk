@@ -23,7 +23,9 @@
 
 package net.chatpanel.sdk.models
 
+import net.chatpanel.sdk.models.KbCard
 import net.chatpanel.sdk.models.KbListKbsInner
+import net.chatpanel.sdk.models.KbListRemoteInner
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -31,14 +33,24 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
+ * @param cards With `view=card` (gateway 0.147.0).
+ * @param remote With `view=card`, for the owner: each configured gateway's bases, or why it did not answer.
  * @param kbs 
  */
 
 
 data class KbList (
 
+    /* With `view=card` (gateway 0.147.0). */
+    @Json(name = "cards")
+    val cards: kotlin.collections.List<KbCard>? = null,
+
+    /* With `view=card`, for the owner: each configured gateway's bases, or why it did not answer. */
+    @Json(name = "remote")
+    val remote: kotlin.collections.List<KbListRemoteInner>? = null,
+
     @Json(name = "kbs")
-    val kbs: kotlin.collections.List<KbListKbsInner>
+    val kbs: kotlin.collections.List<KbListKbsInner>? = null
 
 ) {
 

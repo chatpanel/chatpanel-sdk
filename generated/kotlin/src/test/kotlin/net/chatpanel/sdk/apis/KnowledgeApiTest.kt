@@ -45,12 +45,16 @@ import net.chatpanel.sdk.models.KbNotes
 import net.chatpanel.sdk.models.KbOkResponse
 import net.chatpanel.sdk.models.KbOutline
 import net.chatpanel.sdk.models.KbPage
+import net.chatpanel.sdk.models.KbPageStrip
 import net.chatpanel.sdk.models.KbPassage
 import net.chatpanel.sdk.models.KbResearchRequest
 import net.chatpanel.sdk.models.KbResearchResponse
+import net.chatpanel.sdk.models.KbRevealRequest
+import net.chatpanel.sdk.models.KbRevealResponse
 import net.chatpanel.sdk.models.KbSearchRequest
 import net.chatpanel.sdk.models.KbSearchResponse
 import net.chatpanel.sdk.models.KbStatusResponse
+import net.chatpanel.sdk.models.KbWholeGraph
 import net.chatpanel.sdk.models.KnowledgeSync200Response
 import net.chatpanel.sdk.models.KnowledgeSyncRequest
 
@@ -121,7 +125,8 @@ class KnowledgeApiTest : ShouldSpec() {
         // to test knowledgeList
         should("test knowledgeList") {
             // uncomment below to test knowledgeList
-            //val result : KbList = apiInstance.knowledgeList()
+            //val view : kotlin.String = view_example // kotlin.String | `card` — the library view (gateway 0.147.0).
+            //val result : KbList = apiInstance.knowledgeList(view)
             //result shouldBe ("TODO")
         }
 
@@ -171,6 +176,15 @@ class KnowledgeApiTest : ShouldSpec() {
             //result shouldBe ("TODO")
         }
 
+        // to test knowledgePages
+        should("test knowledgePages") {
+            // uncomment below to test knowledgePages
+            //val id : kotlin.String = id_example // kotlin.String | The base id.
+            //val doc : kotlin.String = doc_example // kotlin.String | The document; the first one when omitted.
+            //val result : KbPageStrip = apiInstance.knowledgePages(id, doc)
+            //result shouldBe ("TODO")
+        }
+
         // to test knowledgePassage
         should("test knowledgePassage") {
             // uncomment below to test knowledgePassage
@@ -206,6 +220,15 @@ class KnowledgeApiTest : ShouldSpec() {
             //result shouldBe ("TODO")
         }
 
+        // to test knowledgeReveal
+        should("test knowledgeReveal") {
+            // uncomment below to test knowledgeReveal
+            //val id : kotlin.String = id_example // kotlin.String | The base id.
+            //val kbRevealRequest : KbRevealRequest =  // KbRevealRequest | 
+            //val result : KbRevealResponse = apiInstance.knowledgeReveal(id, kbRevealRequest)
+            //result shouldBe ("TODO")
+        }
+
         // to test knowledgeSearch
         should("test knowledgeSearch") {
             // uncomment below to test knowledgeSearch
@@ -238,6 +261,15 @@ class KnowledgeApiTest : ShouldSpec() {
             //val id : kotlin.String = id_example // kotlin.String | The base id — a client keys a folder's base by its path (events chat-folders.js folderKbId).
             //val knowledgeSyncRequest : KnowledgeSyncRequest =  // KnowledgeSyncRequest | 
             //val result : KnowledgeSync200Response = apiInstance.knowledgeSync(id, knowledgeSyncRequest)
+            //result shouldBe ("TODO")
+        }
+
+        // to test knowledgeWholeGraph
+        should("test knowledgeWholeGraph") {
+            // uncomment below to test knowledgeWholeGraph
+            //val id : kotlin.String = id_example // kotlin.String | The base id.
+            //val limit : kotlin.Int = 56 // kotlin.Int | How many entities (by mention weight).
+            //val result : KbWholeGraph = apiInstance.knowledgeWholeGraph(id, limit)
             //result shouldBe ("TODO")
         }
 

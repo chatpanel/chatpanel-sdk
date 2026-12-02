@@ -61,8 +61,19 @@ import 'package:chatpanel/src/model/chat_message.dart';
 import 'package:chatpanel/src/model/chat_message_content.dart';
 import 'package:chatpanel/src/model/cloud_event.dart';
 import 'package:chatpanel/src/model/context.dart';
+import 'package:chatpanel/src/model/context_chunk.dart';
+import 'package:chatpanel/src/model/context_chunk_source.dart';
 import 'package:chatpanel/src/model/context_counts.dart';
 import 'package:chatpanel/src/model/context_edit.dart';
+import 'package:chatpanel/src/model/context_provider_edit.dart';
+import 'package:chatpanel/src/model/context_provider_list.dart';
+import 'package:chatpanel/src/model/context_provider_list_providers_inner.dart';
+import 'package:chatpanel/src/model/context_request.dart';
+import 'package:chatpanel/src/model/context_response.dart';
+import 'package:chatpanel/src/model/context_response_providers_value.dart';
+import 'package:chatpanel/src/model/context_test_provider200_response.dart';
+import 'package:chatpanel/src/model/context_upload_to_bucket200_response.dart';
+import 'package:chatpanel/src/model/context_upload_to_bucket_request.dart';
 import 'package:chatpanel/src/model/contexts_get200_response.dart';
 import 'package:chatpanel/src/model/contexts_get200_response_items_inner.dart';
 import 'package:chatpanel/src/model/contexts_items_request.dart';
@@ -140,11 +151,19 @@ import 'package:chatpanel/src/model/kb_add_request.dart';
 import 'package:chatpanel/src/model/kb_add_response.dart';
 import 'package:chatpanel/src/model/kb_add_response_added_inner.dart';
 import 'package:chatpanel/src/model/kb_add_response_skipped_inner.dart';
+import 'package:chatpanel/src/model/kb_card.dart';
+import 'package:chatpanel/src/model/kb_card_health_inner.dart';
+import 'package:chatpanel/src/model/kb_card_pill.dart';
+import 'package:chatpanel/src/model/kb_card_strip_inner.dart';
+import 'package:chatpanel/src/model/kb_card_team.dart';
+import 'package:chatpanel/src/model/kb_card_team_freshness.dart';
+import 'package:chatpanel/src/model/kb_card_types_inner.dart';
 import 'package:chatpanel/src/model/kb_create_request.dart';
 import 'package:chatpanel/src/model/kb_document.dart';
 import 'package:chatpanel/src/model/kb_document_source.dart';
 import 'package:chatpanel/src/model/kb_documents.dart';
 import 'package:chatpanel/src/model/kb_embed_response.dart';
+import 'package:chatpanel/src/model/kb_filters.dart';
 import 'package:chatpanel/src/model/kb_graph_request.dart';
 import 'package:chatpanel/src/model/kb_graph_response.dart';
 import 'package:chatpanel/src/model/kb_graph_response_neighbours_inner.dart';
@@ -152,6 +171,7 @@ import 'package:chatpanel/src/model/kb_graph_response_node.dart';
 import 'package:chatpanel/src/model/kb_graph_response_path_inner.dart';
 import 'package:chatpanel/src/model/kb_list.dart';
 import 'package:chatpanel/src/model/kb_list_kbs_inner.dart';
+import 'package:chatpanel/src/model/kb_list_remote_inner.dart';
 import 'package:chatpanel/src/model/kb_note.dart';
 import 'package:chatpanel/src/model/kb_note_request.dart';
 import 'package:chatpanel/src/model/kb_note_response.dart';
@@ -161,6 +181,9 @@ import 'package:chatpanel/src/model/kb_ok_response.dart';
 import 'package:chatpanel/src/model/kb_outline.dart';
 import 'package:chatpanel/src/model/kb_outline_outline_inner.dart';
 import 'package:chatpanel/src/model/kb_page.dart';
+import 'package:chatpanel/src/model/kb_page_strip.dart';
+import 'package:chatpanel/src/model/kb_page_strip_pages_inner.dart';
+import 'package:chatpanel/src/model/kb_page_strip_pages_inner_forms.dart';
 import 'package:chatpanel/src/model/kb_passage.dart';
 import 'package:chatpanel/src/model/kb_research_request.dart';
 import 'package:chatpanel/src/model/kb_research_response.dart';
@@ -168,11 +191,18 @@ import 'package:chatpanel/src/model/kb_research_response_ask.dart';
 import 'package:chatpanel/src/model/kb_research_response_attachment.dart';
 import 'package:chatpanel/src/model/kb_research_response_frame.dart';
 import 'package:chatpanel/src/model/kb_research_response_hits_inner.dart';
+import 'package:chatpanel/src/model/kb_reveal_request.dart';
+import 'package:chatpanel/src/model/kb_reveal_response.dart';
 import 'package:chatpanel/src/model/kb_search_request.dart';
 import 'package:chatpanel/src/model/kb_search_response.dart';
 import 'package:chatpanel/src/model/kb_search_response_lanes.dart';
 import 'package:chatpanel/src/model/kb_status.dart';
 import 'package:chatpanel/src/model/kb_status_response.dart';
+import 'package:chatpanel/src/model/kb_whole_graph.dart';
+import 'package:chatpanel/src/model/kb_whole_graph_communities_inner.dart';
+import 'package:chatpanel/src/model/kb_whole_graph_edges_inner.dart';
+import 'package:chatpanel/src/model/kb_whole_graph_nodes_inner.dart';
+import 'package:chatpanel/src/model/kb_whole_graph_total.dart';
 import 'package:chatpanel/src/model/knowledge_sync200_response.dart';
 import 'package:chatpanel/src/model/knowledge_sync_request.dart';
 import 'package:chatpanel/src/model/link_answer_approval_request.dart';
@@ -345,8 +375,19 @@ part 'serializers.g.dart';
   ChatMessageContent,
   CloudEvent,
   Context,
+  ContextChunk,
+  ContextChunkSource,
   ContextCounts,
   ContextEdit,
+  ContextProviderEdit,
+  ContextProviderList,
+  ContextProviderListProvidersInner,
+  ContextRequest,
+  ContextResponse,
+  ContextResponseProvidersValue,
+  ContextTestProvider200Response,
+  ContextUploadToBucket200Response,
+  ContextUploadToBucketRequest,
   ContextsGet200Response,
   ContextsGet200ResponseItemsInner,
   ContextsItemsRequest,
@@ -424,11 +465,19 @@ part 'serializers.g.dart';
   KbAddResponse,
   KbAddResponseAddedInner,
   KbAddResponseSkippedInner,
+  KbCard,
+  KbCardHealthInner,
+  KbCardPill,
+  KbCardStripInner,
+  KbCardTeam,
+  KbCardTeamFreshness,
+  KbCardTypesInner,
   KbCreateRequest,
   KbDocument,
   KbDocumentSource,
   KbDocuments,
   KbEmbedResponse,
+  KbFilters,
   KbGraphRequest,
   KbGraphResponse,
   KbGraphResponseNeighboursInner,
@@ -436,6 +485,7 @@ part 'serializers.g.dart';
   KbGraphResponsePathInner,
   KbList,
   KbListKbsInner,
+  KbListRemoteInner,
   KbNote,
   KbNoteRequest,
   KbNoteResponse,
@@ -445,6 +495,9 @@ part 'serializers.g.dart';
   KbOutline,
   KbOutlineOutlineInner,
   KbPage,
+  KbPageStrip,
+  KbPageStripPagesInner,
+  KbPageStripPagesInnerForms,
   KbPassage,
   KbResearchRequest,
   KbResearchResponse,
@@ -452,11 +505,18 @@ part 'serializers.g.dart';
   KbResearchResponseAttachment,
   KbResearchResponseFrame,
   KbResearchResponseHitsInner,
+  KbRevealRequest,
+  KbRevealResponse,
   KbSearchRequest,
   KbSearchResponse,
   KbSearchResponseLanes,
   KbStatus,
   KbStatusResponse,
+  KbWholeGraph,
+  KbWholeGraphCommunitiesInner,
+  KbWholeGraphEdgesInner,
+  KbWholeGraphNodesInner,
+  KbWholeGraphTotal,
   KnowledgeSync200Response,
   KnowledgeSyncRequest,
   LinkAnswerApprovalRequest,
@@ -601,6 +661,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<FusionListFusionsInner>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbCardStripInner)]),
+        () => ListBuilder<KbCardStripInner>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(CloudEvent)]),
         () => ListBuilder<CloudEvent>(),
       )
@@ -653,6 +717,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<ExtractContextResponseReadInner>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbWholeGraphNodesInner)]),
+        () => ListBuilder<KbWholeGraphNodesInner>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(HistoryItem)]),
         () => ListBuilder<HistoryItem>(),
       )
@@ -697,6 +765,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<ExtractContextRequestDocumentsInner>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbListRemoteInner)]),
+        () => ListBuilder<KbListRemoteInner>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(AgentCardSupportedInterfacesInner)]),
         () => ListBuilder<AgentCardSupportedInterfacesInner>(),
       )
@@ -721,6 +793,18 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<SearchHit>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbWholeGraphEdgesInner)]),
+        () => ListBuilder<KbWholeGraphEdgesInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltMap, [FullType(String), FullType(ContextResponseProvidersValue)]),
+        () => MapBuilder<String, ContextResponseProvidersValue>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ContextProviderListProvidersInner)]),
+        () => ListBuilder<ContextProviderListProvidersInner>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ContextsGet200ResponseItemsInner)]),
         () => ListBuilder<ContextsGet200ResponseItemsInner>(),
       )
@@ -731,6 +815,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(DetectedEntity)]),
         () => ListBuilder<DetectedEntity>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbCard)]),
+        () => ListBuilder<KbCard>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ExtractContextResponseAttachmentCitesInner)]),
@@ -759,6 +847,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ExtractOutlineEntry)]),
         () => ListBuilder<ExtractOutlineEntry>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbCardHealthInner)]),
+        () => ListBuilder<KbCardHealthInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType(num)]),
@@ -833,6 +925,14 @@ Serializers serializers = (_$serializers.toBuilder()
         () => MapBuilder<String, PrefSection>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbCardTypesInner)]),
+        () => ListBuilder<KbCardTypesInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbPageStripPagesInner)]),
+        () => ListBuilder<KbPageStripPagesInner>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(FusionListFusionsInnerMembersInner)]),
         () => ListBuilder<FusionListFusionsInnerMembersInner>(),
       )
@@ -853,12 +953,24 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<int>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbWholeGraphCommunitiesInner)]),
+        () => ListBuilder<KbWholeGraphCommunitiesInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ContextProviderEdit)]),
+        () => ListBuilder<ContextProviderEdit>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
         () => MapBuilder<String, JsonObject?>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(RerankResult)]),
         () => ListBuilder<RerankResult>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ContextChunk)]),
+        () => ListBuilder<ContextChunk>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(String)]),

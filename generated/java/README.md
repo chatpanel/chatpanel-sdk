@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.51.0
+- API version: 0.52.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.51.0</version>
+  <version>0.52.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.51.0"
+compile "net.chatpanel:chatpanel-sdk:0.52.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.51.0.jar`
+- `target/chatpanel-sdk-0.52.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -176,6 +176,18 @@ Class | Method | HTTP request | Description
 *CapabilitiesApi* | [**capabilitiesRerankWithHttpInfo**](docs/CapabilitiesApi.md#capabilitiesRerankWithHttpInfo) | **POST** /v1/rerank | Order documents by relevance to a query — a cross-encoder, no language model.
 *ChatApi* | [**chatCompletions**](docs/ChatApi.md#chatCompletions) | **POST** /v1/chat/completions | One chat turn through the gateway (OpenAI-compatible).
 *ChatApi* | [**chatCompletionsWithHttpInfo**](docs/ChatApi.md#chatCompletionsWithHttpInfo) | **POST** /v1/chat/completions | One chat turn through the gateway (OpenAI-compatible).
+*ContextApi* | [**contextConfigureProviders**](docs/ContextApi.md#contextConfigureProviders) | **POST** /v1/context/providers | Add, change or remove configured providers — a Bedrock knowledge base, another gateway, a team bucket. Keys are write-only.
+*ContextApi* | [**contextConfigureProvidersWithHttpInfo**](docs/ContextApi.md#contextConfigureProvidersWithHttpInfo) | **POST** /v1/context/providers | Add, change or remove configured providers — a Bedrock knowledge base, another gateway, a team bucket. Keys are write-only.
+*ContextApi* | [**contextProviders**](docs/ContextApi.md#contextProviders) | **GET** /v1/context/providers | The providers a context search can name — built in and configured — and how each is (never a key or a token).
+*ContextApi* | [**contextProvidersWithHttpInfo**](docs/ContextApi.md#contextProvidersWithHttpInfo) | **GET** /v1/context/providers | The providers a context search can name — built in and configured — and how each is (never a key or a token).
+*ContextApi* | [**contextSearch**](docs/ContextApi.md#contextSearch) | **POST** /v1/context | One search across every knowledge provider — ranked across sources, packed to max_tokens, each passage saying where it came from.
+*ContextApi* | [**contextSearchWithHttpInfo**](docs/ContextApi.md#contextSearchWithHttpInfo) | **POST** /v1/context | One search across every knowledge provider — ranked across sources, packed to max_tokens, each passage saying where it came from.
+*ContextApi* | [**contextSyncBucket**](docs/ContextApi.md#contextSyncBucket) | **POST** /v1/context/providers/{id}/sync | Run a team bucket now — a builder indexes what changed and publishes the next revision; a replica fetches it.
+*ContextApi* | [**contextSyncBucketWithHttpInfo**](docs/ContextApi.md#contextSyncBucketWithHttpInfo) | **POST** /v1/context/providers/{id}/sync | Run a team bucket now — a builder indexes what changed and publishes the next revision; a replica fetches it.
+*ContextApi* | [**contextTestProvider**](docs/ContextApi.md#contextTestProvider) | **POST** /v1/context/providers/{id}/test | One cheap call to a configured provider — a page of a bucket&#39;s listing, a gateway&#39;s base list, a Retrieve — with its own error word for word.
+*ContextApi* | [**contextTestProviderWithHttpInfo**](docs/ContextApi.md#contextTestProviderWithHttpInfo) | **POST** /v1/context/providers/{id}/test | One cheap call to a configured provider — a page of a bucket&#39;s listing, a gateway&#39;s base list, a Retrieve — with its own error word for word.
+*ContextApi* | [**contextUploadToBucket**](docs/ContextApi.md#contextUploadToBucket) | **POST** /v1/context/providers/{id}/upload | Put a document into a team bucket under its prefix (then a builder indexes it).
+*ContextApi* | [**contextUploadToBucketWithHttpInfo**](docs/ContextApi.md#contextUploadToBucketWithHttpInfo) | **POST** /v1/context/providers/{id}/upload | Put a document into a team bucket under its prefix (then a builder indexes it).
 *ContextsApi* | [**contextsCreate**](docs/ContextsApi.md#contextsCreate) | **POST** /v1/contexts | Make a context.
 *ContextsApi* | [**contextsCreateWithHttpInfo**](docs/ContextsApi.md#contextsCreateWithHttpInfo) | **POST** /v1/contexts | Make a context.
 *ContextsApi* | [**contextsEdit**](docs/ContextsApi.md#contextsEdit) | **PATCH** /v1/contexts/{contextId} | Rename a context, or change its colour, what it is about or its keywords.
@@ -270,6 +282,8 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgeOutlineWithHttpInfo**](docs/KnowledgeApi.md#knowledgeOutlineWithHttpInfo) | **GET** /v1/kb/{id}/outline | The table of contents a document&#39;s headings imply — every section once, with where it starts.
 *KnowledgeApi* | [**knowledgePage**](docs/KnowledgeApi.md#knowledgePage) | **GET** /v1/kb/{id}/documents/{doc} | One page of a document, from the index.
 *KnowledgeApi* | [**knowledgePageWithHttpInfo**](docs/KnowledgeApi.md#knowledgePageWithHttpInfo) | **GET** /v1/kb/{id}/documents/{doc} | One page of a document, from the index.
+*KnowledgeApi* | [**knowledgePages**](docs/KnowledgeApi.md#knowledgePages) | **GET** /v1/kb/{id}/pages | One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
+*KnowledgeApi* | [**knowledgePagesWithHttpInfo**](docs/KnowledgeApi.md#knowledgePagesWithHttpInfo) | **GET** /v1/kb/{id}/pages | One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
 *KnowledgeApi* | [**knowledgePassage**](docs/KnowledgeApi.md#knowledgePassage) | **GET** /v1/kb/{id}/passages/{passage} | One passage by id, with its citation.
 *KnowledgeApi* | [**knowledgePassageWithHttpInfo**](docs/KnowledgeApi.md#knowledgePassageWithHttpInfo) | **GET** /v1/kb/{id}/passages/{passage} | One passage by id, with its citation.
 *KnowledgeApi* | [**knowledgeRemoveDocument**](docs/KnowledgeApi.md#knowledgeRemoveDocument) | **DELETE** /v1/kb/{id}/documents/{doc} | Remove a document, its passages and vectors (notes keep their text and lose the cite).
@@ -278,6 +292,8 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgeReportWithHttpInfo**](docs/KnowledgeApi.md#knowledgeReportWithHttpInfo) | **GET** /v1/kb/{id}/report | The base written down as Markdown — documents with outlines, the entities that bind them, the communities, the notes.
 *KnowledgeApi* | [**knowledgeResearch**](docs/KnowledgeApi.md#knowledgeResearch) | **POST** /v1/kb/{id}/research | The bounded loop over a base — framed, searched, read, checked once, asked when ambiguous — as one cited block for a model.
 *KnowledgeApi* | [**knowledgeResearchWithHttpInfo**](docs/KnowledgeApi.md#knowledgeResearchWithHttpInfo) | **POST** /v1/kb/{id}/research | The bounded loop over a base — framed, searched, read, checked once, asked when ambiguous — as one cited block for a model.
+*KnowledgeApi* | [**knowledgeReveal**](docs/KnowledgeApi.md#knowledgeReveal) | **POST** /v1/kb/{id}/reveal | Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on.
+*KnowledgeApi* | [**knowledgeRevealWithHttpInfo**](docs/KnowledgeApi.md#knowledgeRevealWithHttpInfo) | **POST** /v1/kb/{id}/reveal | Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on.
 *KnowledgeApi* | [**knowledgeSearch**](docs/KnowledgeApi.md#knowledgeSearch) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation.
 *KnowledgeApi* | [**knowledgeSearchWithHttpInfo**](docs/KnowledgeApi.md#knowledgeSearchWithHttpInfo) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation.
 *KnowledgeApi* | [**knowledgeSetAccess**](docs/KnowledgeApi.md#knowledgeSetAccess) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act.
@@ -286,6 +302,8 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgeStatusWithHttpInfo**](docs/KnowledgeApi.md#knowledgeStatusWithHttpInfo) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections.
 *KnowledgeApi* | [**knowledgeSync**](docs/KnowledgeApi.md#knowledgeSync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone.
 *KnowledgeApi* | [**knowledgeSyncWithHttpInfo**](docs/KnowledgeApi.md#knowledgeSyncWithHttpInfo) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone.
+*KnowledgeApi* | [**knowledgeWholeGraph**](docs/KnowledgeApi.md#knowledgeWholeGraph) | **GET** /v1/kb/{id}/graph | The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+*KnowledgeApi* | [**knowledgeWholeGraphWithHttpInfo**](docs/KnowledgeApi.md#knowledgeWholeGraphWithHttpInfo) | **GET** /v1/kb/{id}/graph | The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
 *LinkApi* | [**linkAnswerApproval**](docs/LinkApi.md#linkAnswerApproval) | **POST** /v1/link/approvals/{approvalId} | The owner&#39;s answer — once, this action for the rest of the conversation, everything in it, or no.
 *LinkApi* | [**linkAnswerApprovalWithHttpInfo**](docs/LinkApi.md#linkAnswerApprovalWithHttpInfo) | **POST** /v1/link/approvals/{approvalId} | The owner&#39;s answer — once, this action for the rest of the conversation, everything in it, or no.
 *LinkApi* | [**linkApprovals**](docs/LinkApi.md#linkApprovals) | **GET** /v1/link/approvals | What partners&#39; agents are waiting on the owner for — each request a partner&#39;s coding agent made that the owner&#39;s settings do not already allow.
@@ -465,8 +483,19 @@ Class | Method | HTTP request | Description
  - [ChatMessageContent](docs/ChatMessageContent.md)
  - [CloudEvent](docs/CloudEvent.md)
  - [Context](docs/Context.md)
+ - [ContextChunk](docs/ContextChunk.md)
+ - [ContextChunkSource](docs/ContextChunkSource.md)
  - [ContextCounts](docs/ContextCounts.md)
  - [ContextEdit](docs/ContextEdit.md)
+ - [ContextProviderEdit](docs/ContextProviderEdit.md)
+ - [ContextProviderList](docs/ContextProviderList.md)
+ - [ContextProviderListProvidersInner](docs/ContextProviderListProvidersInner.md)
+ - [ContextRequest](docs/ContextRequest.md)
+ - [ContextResponse](docs/ContextResponse.md)
+ - [ContextResponseProvidersValue](docs/ContextResponseProvidersValue.md)
+ - [ContextTestProvider200Response](docs/ContextTestProvider200Response.md)
+ - [ContextUploadToBucket200Response](docs/ContextUploadToBucket200Response.md)
+ - [ContextUploadToBucketRequest](docs/ContextUploadToBucketRequest.md)
  - [ContextsGet200Response](docs/ContextsGet200Response.md)
  - [ContextsGet200ResponseItemsInner](docs/ContextsGet200ResponseItemsInner.md)
  - [ContextsItemsRequest](docs/ContextsItemsRequest.md)
@@ -544,11 +573,19 @@ Class | Method | HTTP request | Description
  - [KbAddResponse](docs/KbAddResponse.md)
  - [KbAddResponseAddedInner](docs/KbAddResponseAddedInner.md)
  - [KbAddResponseSkippedInner](docs/KbAddResponseSkippedInner.md)
+ - [KbCard](docs/KbCard.md)
+ - [KbCardHealthInner](docs/KbCardHealthInner.md)
+ - [KbCardPill](docs/KbCardPill.md)
+ - [KbCardStripInner](docs/KbCardStripInner.md)
+ - [KbCardTeam](docs/KbCardTeam.md)
+ - [KbCardTeamFreshness](docs/KbCardTeamFreshness.md)
+ - [KbCardTypesInner](docs/KbCardTypesInner.md)
  - [KbCreateRequest](docs/KbCreateRequest.md)
  - [KbDocument](docs/KbDocument.md)
  - [KbDocumentSource](docs/KbDocumentSource.md)
  - [KbDocuments](docs/KbDocuments.md)
  - [KbEmbedResponse](docs/KbEmbedResponse.md)
+ - [KbFilters](docs/KbFilters.md)
  - [KbGraphRequest](docs/KbGraphRequest.md)
  - [KbGraphResponse](docs/KbGraphResponse.md)
  - [KbGraphResponseNeighboursInner](docs/KbGraphResponseNeighboursInner.md)
@@ -556,6 +593,7 @@ Class | Method | HTTP request | Description
  - [KbGraphResponsePathInner](docs/KbGraphResponsePathInner.md)
  - [KbList](docs/KbList.md)
  - [KbListKbsInner](docs/KbListKbsInner.md)
+ - [KbListRemoteInner](docs/KbListRemoteInner.md)
  - [KbNote](docs/KbNote.md)
  - [KbNoteRequest](docs/KbNoteRequest.md)
  - [KbNoteResponse](docs/KbNoteResponse.md)
@@ -565,6 +603,9 @@ Class | Method | HTTP request | Description
  - [KbOutline](docs/KbOutline.md)
  - [KbOutlineOutlineInner](docs/KbOutlineOutlineInner.md)
  - [KbPage](docs/KbPage.md)
+ - [KbPageStrip](docs/KbPageStrip.md)
+ - [KbPageStripPagesInner](docs/KbPageStripPagesInner.md)
+ - [KbPageStripPagesInnerForms](docs/KbPageStripPagesInnerForms.md)
  - [KbPassage](docs/KbPassage.md)
  - [KbResearchRequest](docs/KbResearchRequest.md)
  - [KbResearchResponse](docs/KbResearchResponse.md)
@@ -572,11 +613,18 @@ Class | Method | HTTP request | Description
  - [KbResearchResponseAttachment](docs/KbResearchResponseAttachment.md)
  - [KbResearchResponseFrame](docs/KbResearchResponseFrame.md)
  - [KbResearchResponseHitsInner](docs/KbResearchResponseHitsInner.md)
+ - [KbRevealRequest](docs/KbRevealRequest.md)
+ - [KbRevealResponse](docs/KbRevealResponse.md)
  - [KbSearchRequest](docs/KbSearchRequest.md)
  - [KbSearchResponse](docs/KbSearchResponse.md)
  - [KbSearchResponseLanes](docs/KbSearchResponseLanes.md)
  - [KbStatus](docs/KbStatus.md)
  - [KbStatusResponse](docs/KbStatusResponse.md)
+ - [KbWholeGraph](docs/KbWholeGraph.md)
+ - [KbWholeGraphCommunitiesInner](docs/KbWholeGraphCommunitiesInner.md)
+ - [KbWholeGraphEdgesInner](docs/KbWholeGraphEdgesInner.md)
+ - [KbWholeGraphNodesInner](docs/KbWholeGraphNodesInner.md)
+ - [KbWholeGraphTotal](docs/KbWholeGraphTotal.md)
  - [KnowledgeSync200Response](docs/KnowledgeSync200Response.md)
  - [KnowledgeSyncRequest](docs/KnowledgeSyncRequest.md)
  - [LinkAnswerApprovalRequest](docs/LinkAnswerApprovalRequest.md)

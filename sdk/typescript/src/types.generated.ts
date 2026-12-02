@@ -666,7 +666,17 @@ export interface KbOkResponse {
 }
 
 export interface KbList {
-  kbs: Array<{
+  /** With `view=card` (gateway 0.147.0). */
+  cards?: Array<KbCard>;
+  /** With `view=card`, for the owner: each configured gateway's bases, or why it did not answer. */
+  remote?: Array<{
+    gateway?: string;
+    id?: string;
+    host?: string;
+    cards?: Array<KbCard>;
+    error?: string;
+  }>;
+  kbs?: Array<{
     id: string;
     name: string;
     docs: number;
@@ -675,6 +685,215 @@ export interface KbList {
     model?: string;
     access?: KbAccess;
   }>;
+}
+
+/** Structure filters (gateway 0.147.0): only passages on pages [from, to], with a printed page label, in a section whose path contains a string, of one form, in documents of these types. */
+export interface KbFilters {
+  pages?: Array<number>;
+  label?: string;
+  section?: string;
+  form?: "prose" | "list" | "table";
+  types?: Array<string>;
+  docs?: Array<string>;
+}
+
+export interface KbCard {
+  id: string;
+  name: string;
+  /** `team`: copied from a bucket by revision; `remote`: held on another gateway. */
+  kind: "local" | "team" | "remote";
+  /** The gateway that holds a remote base. */
+  gateway?: string;
+  docs?: number;
+  pages?: number;
+  chunks?: number;
+  vectors?: number;
+  entities?: number;
+  notes?: number;
+  /** Percent of passages meaning search reaches. */
+  coverage?: number;
+  types?: Array<{
+    type?: string;
+    docs?: number;
+    chunks?: number;
+    share?: number;
+  }>;
+  strip?: Array<{
+    section?: string;
+    doc?: string;
+    chars?: number;
+    share?: number;
+    table?: boolean;
+  }>;
+  health?: Array<{
+    id?: string;
+    severity?: "ok" | "info" | "warn" | "risk";
+    label?: string;
+    value?: number;
+    action?: string;
+  }>;
+  pill?: {
+    severity?: string;
+    label?: string;
+  };
+  updatedAt?: number;
+  syncedAt?: number;
+  team?: {
+    revision?: number;
+    builtAt?: number;
+    builtBy?: string;
+    /** The store, its region, the bucket and prefix — never a key. */
+    where?: {
+      [key: string]: unknown;
+    };
+    freshness?: {
+      state?: "current" | "updating" | "behind" | "offline" | "never";
+      label?: string;
+      [key: string]: unknown;
+    };
+  };
+  /** Whether this computer has a file to show. */
+  reveal?: boolean;
+  [key: string]: unknown;
+}
+
+export interface KbWholeGraph {
+  nodes: Array<{
+    id?: string;
+    kind?: string;
+    label?: string;
+    count?: number;
+    weight?: number;
+    doc?: string;
+  }>;
+  edges: Array<{
+    from?: string;
+    to?: string;
+    kind?: string;
+    weight?: number;
+  }>;
+  communities: Array<{
+    id?: string;
+    label?: string;
+    members?: Array<string>;
+    size?: number;
+  }>;
+  total?: {
+    nodes?: number;
+    edges?: number;
+  };
+}
+
+export interface KbPageStrip {
+  doc: string;
+  title?: string;
+  pages: Array<{
+    page?: number;
+    label?: string;
+    passages?: number;
+    chars?: number;
+    forms?: {
+      prose?: number;
+      list?: number;
+      table?: number;
+    };
+  }>;
+}
+
+/** A document id, the index of a kept folder, or nothing (the base's folder). */
+export interface KbRevealRequest {
+  doc?: string;
+  source?: number;
+}
+
+export interface KbRevealResponse {
+  ok: boolean;
+  revealed: "file" | "folder" | "index";
+}
+
+export interface ContextRequest {
+  query: string;
+  sources?: Array<string>;
+  filters?: KbFilters;
+  max_tokens?: number;
+  limit?: number;
+  deadline_ms?: number;
+  rerank?: boolean;
+}
+
+export interface ContextChunk {
+  id: string;
+  source: {
+    /** kb, web, bedrock, gw. */
+    type: string;
+    /** The base id, the engine, the provider id. */
+    provider: string;
+    /** kb://<base>/<passage>, a web url, an s3:// location. */
+    uri?: string;
+    name?: string;
+    /** The other gateway that answered, when one did. */
+    gateway?: string;
+  };
+  title?: string;
+  content: string;
+  /** The provider's own score (not comparable across providers). */
+  rawScore?: number;
+  /** 0–1 within this answer, after fusion. */
+  score: number;
+  tokens: number;
+  at?: number;
+  /** For a passage: kb, kbName, doc, page, label, section, form, cite, lanes. */
+  meta?: {
+    [key: string]: unknown;
+  };
+}
+
+export interface ContextResponse {
+  query?: string;
+  chunks: Array<ContextChunk>;
+  tokens: number;
+  /** Ranked passages that did not fit max_tokens. */
+  dropped?: Array<string>;
+  providers: {
+    [key: string]: {
+      ms?: number;
+      count?: number;
+      error?: string;
+      timedOut?: boolean;
+      redacted?: boolean;
+    };
+  };
+  reranked?: boolean;
+  ms?: number;
+}
+
+export interface ContextProviderList {
+  providers: Array<{
+    id: string;
+    kind?: "bedrock" | "gateway" | "bucket";
+    type: string;
+    /** What to put in `sources`. */
+    source?: string;
+    name?: string;
+    configured?: boolean;
+    enabled?: boolean;
+    remote?: boolean;
+    host?: string;
+    hasKey?: boolean;
+    hasToken?: boolean;
+    trusted?: boolean;
+    [key: string]: unknown;
+  }>;
+}
+
+/** One configured provider. bedrock: region, knowledgeBaseId, accessKeyId, secretAccessKey, sessionToken? · gateway: url (https), token, trusted? · bucket: provider (oci|r2|aws|minio|b2|custom), endpoint?, namespace? (OCI), accountId? (R2), region, bucket, prefix, addressing (path|virtual), role (replica|builder), kbId, pollMinutes, credentials { accessKeyId, secretAccessKey }. */
+export interface ContextProviderEdit {
+  id: string;
+  kind?: "bedrock" | "gateway" | "bucket";
+  name?: string;
+  enabled?: boolean;
+  remove?: boolean;
+  [key: string]: unknown;
 }
 
 export interface KbCreateRequest {
@@ -834,6 +1053,7 @@ export interface KbSearchRequest {
   /** `false`: skip the reranker. */
   rerank?: boolean;
   budgetMs?: number;
+  filters?: KbFilters;
 }
 
 export interface KbSearchResponse {

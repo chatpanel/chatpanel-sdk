@@ -11,5 +11,6 @@ Name | Type | Description | Notes
 **queries** | **string[]** | The caller&#39;s own phrasings, searched too. | [optional]
 **rerank** | **bool** | &#x60;false&#x60;: skip the reranker. | [optional] [default to true]
 **budget_ms** | **float** |  | [optional]
+**filters** | [**\ChatPanelSdk\Model\KbFilters**](KbFilters.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

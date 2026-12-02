@@ -11,6 +11,7 @@
 | **queries** | **Array&lt;String&gt;** | The caller&#39;s own phrasings, searched too. | [optional] |
 | **rerank** | **Boolean** | &#x60;false&#x60;: skip the reranker. | [optional][default to true] |
 | **budget_ms** | **Float** |  | [optional] |
+| **filters** | [**KbFilters**](KbFilters.md) |  | [optional] |
 
 ## Example
 
@@ -24,7 +25,8 @@ instance = ChatPanel::KbSearchRequest.new(
   docs: null,
   queries: null,
   rerank: null,
-  budget_ms: null
+  budget_ms: null,
+  filters: null
 )
 ```
 

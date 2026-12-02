@@ -9,13 +9,21 @@ import Foundation
 
 public struct KbList: Sendable, Codable, Hashable {
 
-    public var kbs: [KbListKbsInner]
+    /** With `view=card` (gateway 0.147.0). */
+    public var cards: [KbCard]?
+    /** With `view=card`, for the owner: each configured gateway's bases, or why it did not answer. */
+    public var remote: [KbListRemoteInner]?
+    public var kbs: [KbListKbsInner]?
 
-    public init(kbs: [KbListKbsInner]) {
+    public init(cards: [KbCard]? = nil, remote: [KbListRemoteInner]? = nil, kbs: [KbListKbsInner]? = nil) {
+        self.cards = cards
+        self.remote = remote
         self.kbs = kbs
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case cards
+        case remote
         case kbs
     }
 
@@ -23,7 +31,9 @@ public struct KbList: Sendable, Codable, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(kbs, forKey: .kbs)
+        try container.encodeIfPresent(cards, forKey: .cards)
+        try container.encodeIfPresent(remote, forKey: .remote)
+        try container.encodeIfPresent(kbs, forKey: .kbs)
     }
 }
 
