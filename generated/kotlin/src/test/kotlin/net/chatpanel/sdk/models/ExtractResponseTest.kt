@@ -27,6 +27,7 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.ExtractResponse
+import net.chatpanel.sdk.models.ExtractOutlineEntry
 
 class ExtractResponseTest : ShouldSpec() {
     init {
@@ -81,10 +82,28 @@ class ExtractResponseTest : ShouldSpec() {
             //modelInstance.page shouldBe ("TODO")
         }
 
-        // to test the property `text` - The page's text, on a page call. May be empty.
+        // to test the property `text` - The page's text, on a page call. May be empty. With `markdown`, headings are Markdown (`## Section`).
         should("test text") {
             // uncomment below to test the property
             //modelInstance.text shouldBe ("TODO")
+        }
+
+        // to test the property `markdown` - The pages' headings are written as Markdown (`##`, `###` …) — a PDF's headings found by size, by its own outline and by numbered titles; its running headers and footers are left out of the text. Absent: plain text.
+        should("test markdown") {
+            // uncomment below to test the property
+            //modelInstance.markdown shouldBe ("TODO")
+        }
+
+        // to test the property `labels` - Per page, the page number printed on it (`'17'`, `'iv'`), read from its running header or footer; `null` where none is printed. Index 0 is page 1.
+        should("test labels") {
+            // uncomment below to test the property
+            //modelInstance.labels shouldBe ("TODO")
+        }
+
+        // to test the property `outline` - The document's own outline (a PDF's bookmarks), two levels deep.
+        should("test outline") {
+            // uncomment below to test the property
+            //modelInstance.outline shouldBe ("TODO")
         }
 
     }

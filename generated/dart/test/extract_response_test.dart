@@ -42,9 +42,27 @@ void main() {
       // TODO
     });
 
-    // The page's text, on a page call. May be empty.
+    // The page's text, on a page call. May be empty. With `markdown`, headings are Markdown (`## Section`).
     // String text
     test('to test the property `text`', () async {
+      // TODO
+    });
+
+    // The pages' headings are written as Markdown (`##`, `###` …) — a PDF's headings found by size, by its own outline and by numbered titles; its running headers and footers are left out of the text. Absent: plain text.
+    // bool markdown
+    test('to test the property `markdown`', () async {
+      // TODO
+    });
+
+    // Per page, the page number printed on it (`'17'`, `'iv'`), read from its running header or footer; `null` where none is printed. Index 0 is page 1.
+    // BuiltList<String?> labels
+    test('to test the property `labels`', () async {
+      // TODO
+    });
+
+    // The document's own outline (a PDF's bookmarks), two levels deep.
+    // BuiltList<ExtractOutlineEntry> outline
+    test('to test the property `outline`', () async {
       // TODO
     });
 

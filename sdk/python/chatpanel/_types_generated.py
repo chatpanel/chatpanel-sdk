@@ -404,9 +404,19 @@ class ExtractResponse(TypedDict, total=False):
     title: NotRequired[str]  # The document's own title, when it declares one; else empty.
     scanned: NotRequired[bool]  # A PDF with no text layer: its pages are empty and need OCR, which this does not do.
     page: NotRequired[int]  # Present on a page call.
-    text: NotRequired[str]  # The page's text, on a page call. May be empty.
+    text: NotRequired[str]  # The page's text, on a page call. May be empty. With `markdown`, headings are Markdown (`## Section`).
+    markdown: NotRequired[bool]  # The pages' headings are written as Markdown (`##`, `###` …) — a PDF's headings found by size, by its own outline and by numbered titles; its running headers and footers are left out of the text. Absent: plain text.
+    labels: NotRequired[List[Union[str, None]]]  # Per page, the page number printed on it (`'17'`, `'iv'`), read from its running header or footer; `null` where none is printed. Index 0 is page 1.
+    outline: NotRequired[List["ExtractOutlineEntry"]]  # The document's own outline (a PDF's bookmarks), two levels deep.
     provider: str  # `chatpanel-extract`.
     ms: float
+
+
+class ExtractOutlineEntry(TypedDict, total=False):
+    """ExtractOutlineEntry"""
+    title: str
+    page: int  # The page it points at (1-based); 0 when it points nowhere.
+    level: int  # 1 for a top-level entry, 2 under it.
 
 
 class ExtractContextRequest(TypedDict, total=False):

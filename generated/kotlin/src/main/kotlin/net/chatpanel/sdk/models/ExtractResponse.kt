@@ -23,6 +23,7 @@
 
 package net.chatpanel.sdk.models
 
+import net.chatpanel.sdk.models.ExtractOutlineEntry
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -38,7 +39,10 @@ import com.squareup.moshi.JsonClass
  * @param title The document's own title, when it declares one; else empty.
  * @param scanned A PDF with no text layer: its pages are empty and need OCR, which this does not do.
  * @param page Present on a page call.
- * @param text The page's text, on a page call. May be empty.
+ * @param text The page's text, on a page call. May be empty. With `markdown`, headings are Markdown (`## Section`).
+ * @param markdown The pages' headings are written as Markdown (`##`, `###` …) — a PDF's headings found by size, by its own outline and by numbered titles; its running headers and footers are left out of the text. Absent: plain text.
+ * @param labels Per page, the page number printed on it (`'17'`, `'iv'`), read from its running header or footer; `null` where none is printed. Index 0 is page 1.
+ * @param outline The document's own outline (a PDF's bookmarks), two levels deep.
  */
 
 
@@ -74,9 +78,21 @@ data class ExtractResponse (
     @Json(name = "page")
     val page: kotlin.Int? = null,
 
-    /* The page's text, on a page call. May be empty. */
+    /* The page's text, on a page call. May be empty. With `markdown`, headings are Markdown (`## Section`). */
     @Json(name = "text")
-    val text: kotlin.String? = null
+    val text: kotlin.String? = null,
+
+    /* The pages' headings are written as Markdown (`##`, `###` …) — a PDF's headings found by size, by its own outline and by numbered titles; its running headers and footers are left out of the text. Absent: plain text. */
+    @Json(name = "markdown")
+    val markdown: kotlin.Boolean? = null,
+
+    /* Per page, the page number printed on it (`'17'`, `'iv'`), read from its running header or footer; `null` where none is printed. Index 0 is page 1. */
+    @Json(name = "labels")
+    val labels: kotlin.collections.List<kotlin.String?>? = null,
+
+    /* The document's own outline (a PDF's bookmarks), two levels deep. */
+    @Json(name = "outline")
+    val outline: kotlin.collections.List<ExtractOutlineEntry>? = null
 
 ) {
 

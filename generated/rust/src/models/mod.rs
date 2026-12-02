@@ -184,6 +184,8 @@ pub mod extract_context_response_read_inner;
 pub use self::extract_context_response_read_inner::ExtractContextResponseReadInner;
 pub mod extract_context_response_skipped_inner;
 pub use self::extract_context_response_skipped_inner::ExtractContextResponseSkippedInner;
+pub mod extract_outline_entry;
+pub use self::extract_outline_entry::ExtractOutlineEntry;
 pub mod extract_request;
 pub use self::extract_request::ExtractRequest;
 pub mod extract_response;

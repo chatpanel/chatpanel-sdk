@@ -107,6 +107,7 @@ import 'package:chatpanel/src/model/extract_context_response_attachment_cites_in
 import 'package:chatpanel/src/model/extract_context_response_attachment_docs_inner.dart';
 import 'package:chatpanel/src/model/extract_context_response_read_inner.dart';
 import 'package:chatpanel/src/model/extract_context_response_skipped_inner.dart';
+import 'package:chatpanel/src/model/extract_outline_entry.dart';
 import 'package:chatpanel/src/model/extract_request.dart';
 import 'package:chatpanel/src/model/extract_response.dart';
 import 'package:chatpanel/src/model/fusion_list.dart';
@@ -390,6 +391,7 @@ part 'serializers.g.dart';
   ExtractContextResponseAttachmentDocsInner,
   ExtractContextResponseReadInner,
   ExtractContextResponseSkippedInner,
+  ExtractOutlineEntry,
   ExtractRequest,
   ExtractResponse,
   FusionList,
@@ -687,6 +689,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<LinkApproval>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType.nullable(String)]),
+        () => ListBuilder<String>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ExtractContextRequestDocumentsInner)]),
         () => ListBuilder<ExtractContextRequestDocumentsInner>(),
       )
@@ -749,6 +755,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(Capability)]),
         () => ListBuilder<Capability>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ExtractOutlineEntry)]),
+        () => ListBuilder<ExtractOutlineEntry>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType(num)]),

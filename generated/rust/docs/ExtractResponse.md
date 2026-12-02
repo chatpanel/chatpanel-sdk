@@ -10,7 +10,10 @@ Name | Type | Description | Notes
 **title** | Option<**String**> | The document's own title, when it declares one; else empty. | [optional]
 **scanned** | Option<**bool**> | A PDF with no text layer: its pages are empty and need OCR, which this does not do. | [optional]
 **page** | Option<**i32**> | Present on a page call. | [optional]
-**text** | Option<**String**> | The page's text, on a page call. May be empty. | [optional]
+**text** | Option<**String**> | The page's text, on a page call. May be empty. With `markdown`, headings are Markdown (`## Section`). | [optional]
+**markdown** | Option<**bool**> | The pages' headings are written as Markdown (`##`, `###` …) — a PDF's headings found by size, by its own outline and by numbered titles; its running headers and footers are left out of the text. Absent: plain text. | [optional]
+**labels** | Option<**Vec<String>**> | Per page, the page number printed on it (`'17'`, `'iv'`), read from its running header or footer; `null` where none is printed. Index 0 is page 1. | [optional]
+**outline** | Option<[**Vec<models::ExtractOutlineEntry>**](ExtractOutlineEntry.md)> | The document's own outline (a PDF's bookmarks), two levels deep. | [optional]
 **provider** | **String** | `chatpanel-extract`. | 
 **ms** | **f64** |  | 
 

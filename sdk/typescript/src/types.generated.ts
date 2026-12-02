@@ -540,11 +540,25 @@ export interface ExtractResponse {
   scanned?: boolean;
   /** Present on a page call. */
   page?: number;
-  /** The page's text, on a page call. May be empty. */
+  /** The page's text, on a page call. May be empty. With `markdown`, headings are Markdown (`## Section`). */
   text?: string;
+  /** The pages' headings are written as Markdown (`##`, `###` …) — a PDF's headings found by size, by its own outline and by numbered titles; its running headers and footers are left out of the text. Absent: plain text. */
+  markdown?: boolean;
+  /** Per page, the page number printed on it (`'17'`, `'iv'`), read from its running header or footer; `null` where none is printed. Index 0 is page 1. */
+  labels?: Array<string | null>;
+  /** The document's own outline (a PDF's bookmarks), two levels deep. */
+  outline?: Array<ExtractOutlineEntry>;
   /** `chatpanel-extract`. */
   provider: string;
   ms: number;
+}
+
+export interface ExtractOutlineEntry {
+  title: string;
+  /** The page it points at (1-based); 0 when it points nowhere. */
+  page: number;
+  /** 1 for a top-level entry, 2 under it. */
+  level: number;
 }
 
 export interface ExtractContextRequest {

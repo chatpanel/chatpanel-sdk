@@ -10,7 +10,10 @@ Name | Type | Description | Notes
 **Title** | Pointer to **string** | The document&#39;s own title, when it declares one; else empty. | [optional] 
 **Scanned** | Pointer to **bool** | A PDF with no text layer: its pages are empty and need OCR, which this does not do. | [optional] 
 **Page** | Pointer to **int32** | Present on a page call. | [optional] 
-**Text** | Pointer to **string** | The page&#39;s text, on a page call. May be empty. | [optional] 
+**Text** | Pointer to **string** | The page&#39;s text, on a page call. May be empty. With &#x60;markdown&#x60;, headings are Markdown (&#x60;## Section&#x60;). | [optional] 
+**Markdown** | Pointer to **bool** | The pages&#39; headings are written as Markdown (&#x60;##&#x60;, &#x60;###&#x60; …) — a PDF&#39;s headings found by size, by its own outline and by numbered titles; its running headers and footers are left out of the text. Absent: plain text. | [optional] 
+**Labels** | Pointer to **[]string** | Per page, the page number printed on it (&#x60;&#39;17&#39;&#x60;, &#x60;&#39;iv&#39;&#x60;), read from its running header or footer; &#x60;null&#x60; where none is printed. Index 0 is page 1. | [optional] 
+**Outline** | Pointer to [**[]ExtractOutlineEntry**](ExtractOutlineEntry.md) | The document&#39;s own outline (a PDF&#39;s bookmarks), two levels deep. | [optional] 
 **Provider** | **string** | &#x60;chatpanel-extract&#x60;. | 
 **Ms** | **float32** |  | 
 
@@ -192,6 +195,81 @@ SetText sets Text field to given value.
 `func (o *ExtractResponse) HasText() bool`
 
 HasText returns a boolean if a field has been set.
+
+### GetMarkdown
+
+`func (o *ExtractResponse) GetMarkdown() bool`
+
+GetMarkdown returns the Markdown field if non-nil, zero value otherwise.
+
+### GetMarkdownOk
+
+`func (o *ExtractResponse) GetMarkdownOk() (*bool, bool)`
+
+GetMarkdownOk returns a tuple with the Markdown field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMarkdown
+
+`func (o *ExtractResponse) SetMarkdown(v bool)`
+
+SetMarkdown sets Markdown field to given value.
+
+### HasMarkdown
+
+`func (o *ExtractResponse) HasMarkdown() bool`
+
+HasMarkdown returns a boolean if a field has been set.
+
+### GetLabels
+
+`func (o *ExtractResponse) GetLabels() []*string`
+
+GetLabels returns the Labels field if non-nil, zero value otherwise.
+
+### GetLabelsOk
+
+`func (o *ExtractResponse) GetLabelsOk() (*[]*string, bool)`
+
+GetLabelsOk returns a tuple with the Labels field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLabels
+
+`func (o *ExtractResponse) SetLabels(v []*string)`
+
+SetLabels sets Labels field to given value.
+
+### HasLabels
+
+`func (o *ExtractResponse) HasLabels() bool`
+
+HasLabels returns a boolean if a field has been set.
+
+### GetOutline
+
+`func (o *ExtractResponse) GetOutline() []ExtractOutlineEntry`
+
+GetOutline returns the Outline field if non-nil, zero value otherwise.
+
+### GetOutlineOk
+
+`func (o *ExtractResponse) GetOutlineOk() (*[]ExtractOutlineEntry, bool)`
+
+GetOutlineOk returns a tuple with the Outline field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOutline
+
+`func (o *ExtractResponse) SetOutline(v []ExtractOutlineEntry)`
+
+SetOutline sets Outline field to given value.
+
+### HasOutline
+
+`func (o *ExtractResponse) HasOutline() bool`
+
+HasOutline returns a boolean if a field has been set.
 
 ### GetProvider
 

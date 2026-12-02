@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.49.0
+  version: 0.50.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -7376,8 +7376,19 @@ components:
         scanned: true
         page: 1
         text: text
+        markdown: true
+        labels:
+        - labels
+        - labels
+        outline:
+        - title: title
+          page: 0
+          level: 1
+        - title: title
+          page: 0
+          level: 1
         provider: provider
-        ms: 1.4658129805029452
+        ms: 5.637376656633329
       properties:
         hash:
           description: SHA-256 of the bytes — the document's identity for page calls.
@@ -7402,8 +7413,34 @@ components:
           minimum: 1
           type: integer
         text:
-          description: "The page's text, on a page call. May be empty."
+          description: "The page's text, on a page call. May be empty. With `markdown`,\
+            \ headings are Markdown (`## Section`)."
           type: string
+        markdown:
+          description: "The pages' headings are written as Markdown (`##`, `###` …\
+            ) — a PDF's headings found by size, by its own outline and by numbered\
+            \ titles; its running headers and footers are left out of the text. Absent:\
+            \ plain text."
+          type: boolean
+          x-chatpanel-since: 0.144.0
+        labels:
+          description: "Per page, the page number printed on it (`'17'`, `'iv'`),\
+            \ read from its running header or footer; `null` where none is printed.\
+            \ Index 0 is page 1."
+          items:
+            nullable: true
+            type: string
+          type: array
+          x-chatpanel-since: 0.144.0
+          default: null
+        outline:
+          description: "The document's own outline (a PDF's bookmarks), two levels\
+            \ deep."
+          items:
+            $ref: "#/components/schemas/ExtractOutlineEntry"
+          type: array
+          x-chatpanel-since: 0.144.0
+          default: null
         provider:
           description: '`chatpanel-extract`.'
           type: string
@@ -7415,6 +7452,27 @@ components:
       - pages
       - provider
       - type
+    ExtractOutlineEntry:
+      example:
+        title: title
+        page: 0
+        level: 1
+      properties:
+        title:
+          type: string
+        page:
+          description: The page it points at (1-based); 0 when it points nowhere.
+          minimum: 0
+          type: integer
+        level:
+          description: "1 for a top-level entry, 2 under it."
+          minimum: 1
+          type: integer
+      required:
+      - level
+      - page
+      - title
+      x-chatpanel-since: 0.144.0
     ExtractContextRequest:
       example:
         question: question

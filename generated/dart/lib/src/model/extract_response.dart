@@ -3,6 +3,8 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:built_collection/built_collection.dart';
+import 'package:chatpanel/src/model/extract_outline_entry.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -17,7 +19,10 @@ part 'extract_response.g.dart';
 /// * [title] - The document's own title, when it declares one; else empty.
 /// * [scanned] - A PDF with no text layer: its pages are empty and need OCR, which this does not do.
 /// * [page] - Present on a page call.
-/// * [text] - The page's text, on a page call. May be empty.
+/// * [text] - The page's text, on a page call. May be empty. With `markdown`, headings are Markdown (`## Section`).
+/// * [markdown] - The pages' headings are written as Markdown (`##`, `###` …) — a PDF's headings found by size, by its own outline and by numbered titles; its running headers and footers are left out of the text. Absent: plain text.
+/// * [labels] - Per page, the page number printed on it (`'17'`, `'iv'`), read from its running header or footer; `null` where none is printed. Index 0 is page 1.
+/// * [outline] - The document's own outline (a PDF's bookmarks), two levels deep.
 /// * [provider] - `chatpanel-extract`.
 /// * [ms] 
 @BuiltValue()
@@ -45,9 +50,21 @@ abstract class ExtractResponse implements Built<ExtractResponse, ExtractResponse
   @BuiltValueField(wireName: r'page')
   int? get page;
 
-  /// The page's text, on a page call. May be empty.
+  /// The page's text, on a page call. May be empty. With `markdown`, headings are Markdown (`## Section`).
   @BuiltValueField(wireName: r'text')
   String? get text;
+
+  /// The pages' headings are written as Markdown (`##`, `###` …) — a PDF's headings found by size, by its own outline and by numbered titles; its running headers and footers are left out of the text. Absent: plain text.
+  @BuiltValueField(wireName: r'markdown')
+  bool? get markdown;
+
+  /// Per page, the page number printed on it (`'17'`, `'iv'`), read from its running header or footer; `null` where none is printed. Index 0 is page 1.
+  @BuiltValueField(wireName: r'labels')
+  BuiltList<String?>? get labels;
+
+  /// The document's own outline (a PDF's bookmarks), two levels deep.
+  @BuiltValueField(wireName: r'outline')
+  BuiltList<ExtractOutlineEntry>? get outline;
 
   /// `chatpanel-extract`.
   @BuiltValueField(wireName: r'provider')
@@ -120,6 +137,27 @@ class _$ExtractResponseSerializer implements PrimitiveSerializer<ExtractResponse
       yield serializers.serialize(
         object.text,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.markdown != null) {
+      yield r'markdown';
+      yield serializers.serialize(
+        object.markdown,
+        specifiedType: const FullType(bool),
+      );
+    }
+    if (object.labels != null) {
+      yield r'labels';
+      yield serializers.serialize(
+        object.labels,
+        specifiedType: const FullType(BuiltList, [FullType.nullable(String)]),
+      );
+    }
+    if (object.outline != null) {
+      yield r'outline';
+      yield serializers.serialize(
+        object.outline,
+        specifiedType: const FullType(BuiltList, [FullType(ExtractOutlineEntry)]),
       );
     }
     yield r'provider';
@@ -207,6 +245,30 @@ class _$ExtractResponseSerializer implements PrimitiveSerializer<ExtractResponse
           ) as String?;
           if (valueDes == null) continue;
           result.text = valueDes;
+          break;
+        case r'markdown':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.markdown = valueDes;
+          break;
+        case r'labels':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType.nullable(String)]),
+          ) as BuiltList<String?>?;
+          if (valueDes == null) continue;
+          result.labels.replace(valueDes);
+          break;
+        case r'outline':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(ExtractOutlineEntry)]),
+          ) as BuiltList<ExtractOutlineEntry>?;
+          if (valueDes == null) continue;
+          result.outline.replace(valueDes);
           break;
         case r'provider':
           final valueDes = serializers.deserialize(

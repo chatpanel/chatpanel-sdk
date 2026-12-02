@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.49.0
+  version: 0.50.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -4302,9 +4302,31 @@ components:
         title: { type: string, description: "The document's own title, when it declares one; else empty." }
         scanned: { type: boolean, description: "A PDF with no text layer: its pages are empty and need OCR, which this does not do." }
         page: { type: integer, minimum: 1, description: "Present on a page call." }
-        text: { type: string, description: "The page's text, on a page call. May be empty." }
+        text: { type: string, description: "The page's text, on a page call. May be empty. With `markdown`, headings are Markdown (`## Section`)." }
+        markdown:
+          type: boolean
+          x-chatpanel-since: '0.144.0'
+          description: "The pages' headings are written as Markdown (`##`, `###` …) — a PDF's headings found by size, by its own outline and by numbered titles; its running headers and footers are left out of the text. Absent: plain text."
+        labels:
+          type: array
+          x-chatpanel-since: '0.144.0'
+          items: { type: [string, 'null'] }
+          description: "Per page, the page number printed on it (`'17'`, `'iv'`), read from its running header or footer; `null` where none is printed. Index 0 is page 1."
+        outline:
+          type: array
+          x-chatpanel-since: '0.144.0'
+          items: { $ref: '#/components/schemas/ExtractOutlineEntry' }
+          description: "The document's own outline (a PDF's bookmarks), two levels deep."
         provider: { type: string, description: "`chatpanel-extract`." }
         ms: { type: number }
+    ExtractOutlineEntry:
+      type: object
+      x-chatpanel-since: '0.144.0'
+      required: [title, page, level]
+      properties:
+        title: { type: string }
+        page: { type: integer, minimum: 0, description: "The page it points at (1-based); 0 when it points nowhere." }
+        level: { type: integer, minimum: 1, description: "1 for a top-level entry, 2 under it." }
     ExtractContextRequest:
       type: object
       required: [question, documents]

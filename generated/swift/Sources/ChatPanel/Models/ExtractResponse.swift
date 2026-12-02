@@ -23,13 +23,19 @@ public struct ExtractResponse: Sendable, Codable, Hashable {
     public var scanned: Bool?
     /** Present on a page call. */
     public var page: Int?
-    /** The page's text, on a page call. May be empty. */
+    /** The page's text, on a page call. May be empty. With `markdown`, headings are Markdown (`## Section`). */
     public var text: String?
+    /** The pages' headings are written as Markdown (`##`, `###` …) — a PDF's headings found by size, by its own outline and by numbered titles; its running headers and footers are left out of the text. Absent: plain text. */
+    public var markdown: Bool?
+    /** Per page, the page number printed on it (`'17'`, `'iv'`), read from its running header or footer; `null` where none is printed. Index 0 is page 1. */
+    public var labels: [String]?
+    /** The document's own outline (a PDF's bookmarks), two levels deep. */
+    public var outline: [ExtractOutlineEntry]?
     /** `chatpanel-extract`. */
     public var provider: String
     public var ms: Double
 
-    public init(hash: String, type: String, pages: Int, title: String? = nil, scanned: Bool? = nil, page: Int? = nil, text: String? = nil, provider: String, ms: Double) {
+    public init(hash: String, type: String, pages: Int, title: String? = nil, scanned: Bool? = nil, page: Int? = nil, text: String? = nil, markdown: Bool? = nil, labels: [String]? = nil, outline: [ExtractOutlineEntry]? = nil, provider: String, ms: Double) {
         self.hash = hash
         self.type = type
         self.pages = pages
@@ -37,6 +43,9 @@ public struct ExtractResponse: Sendable, Codable, Hashable {
         self.scanned = scanned
         self.page = page
         self.text = text
+        self.markdown = markdown
+        self.labels = labels
+        self.outline = outline
         self.provider = provider
         self.ms = ms
     }
@@ -49,6 +58,9 @@ public struct ExtractResponse: Sendable, Codable, Hashable {
         case scanned
         case page
         case text
+        case markdown
+        case labels
+        case outline
         case provider
         case ms
     }
@@ -64,6 +76,9 @@ public struct ExtractResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(scanned, forKey: .scanned)
         try container.encodeIfPresent(page, forKey: .page)
         try container.encodeIfPresent(text, forKey: .text)
+        try container.encodeIfPresent(markdown, forKey: .markdown)
+        try container.encodeIfPresent(labels, forKey: .labels)
+        try container.encodeIfPresent(outline, forKey: .outline)
         try container.encode(provider, forKey: .provider)
         try container.encode(ms, forKey: .ms)
     }

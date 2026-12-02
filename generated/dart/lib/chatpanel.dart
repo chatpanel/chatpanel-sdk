@@ -128,6 +128,7 @@ export 'package:chatpanel/src/model/extract_context_response_attachment_cites_in
 export 'package:chatpanel/src/model/extract_context_response_attachment_docs_inner.dart';
 export 'package:chatpanel/src/model/extract_context_response_read_inner.dart';
 export 'package:chatpanel/src/model/extract_context_response_skipped_inner.dart';
+export 'package:chatpanel/src/model/extract_outline_entry.dart';
 export 'package:chatpanel/src/model/extract_request.dart';
 export 'package:chatpanel/src/model/extract_response.dart';
 export 'package:chatpanel/src/model/fusion_list.dart';
