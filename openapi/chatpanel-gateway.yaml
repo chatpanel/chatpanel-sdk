@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.53.0
+  version: 0.54.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -2254,7 +2254,7 @@ paths:
     post:
       operationId: knowledge.graph
       tags: [knowledge]
-      summary: What connects to a node — its neighbours up to `hops` away — or the path between two.
+      summary: Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward `query`), its neighbours up to `hops` away — or the path between two.
       x-chatpanel-auth: open
       x-chatpanel-since: '0.101.0'
       requestBody:
@@ -5071,8 +5071,9 @@ components:
       type: object
       required: [node]
       properties:
-        node: { type: string, maxLength: 200, description: "An entity, section or topic by name (or a node id)." }
+        node: { type: string, maxLength: 200, description: "A name, a defined term, a section or a topic — or a passage id as a search prints it (`d3f2a1b4c5d6#12`)." }
         to: { type: string, maxLength: 200, description: "A second node: the path from `node` to it." }
+        query: { type: string, maxLength: 500, description: "The question the walk is for (since 0.149.0): `passages` and `next` are ranked toward it." }
         hops: { type: integer, minimum: 1, maximum: 3, default: 1 }
         kinds: { type: array, items: { type: string, enum: [doc, section, entity, topic, note, chunk] } }
         limit: { type: integer, minimum: 1, maximum: 100, default: 20 }
@@ -5107,6 +5108,32 @@ components:
               id: { type: string }
               label: { type: string }
               kind: { type: string }
+        passages:
+          type: array
+          description: "Since 0.149.0 — the passages one step reaches, each with why: `defines it`, `uses it`, `mentions it`, `the section on it`, `in this section`, `refers to it`, `it refers to <Table 3>`, `this passage`."
+          items:
+            type: object
+            properties:
+              id: { type: string }
+              why: { type: string }
+              title: { type: string }
+              page: { type: integer }
+              label: { type: string, description: The printed page label. }
+              section: { type: string }
+              cite: { type: string }
+              text: { type: string, description: The passage's first characters; read the whole one by id. }
+              relevance: { type: number, description: How much of the question it answers (with `query`). }
+        next:
+          type: array
+          description: Since 0.149.0 — the names to step to next, toward the question when one was sent.
+          items:
+            type: object
+            properties:
+              id: { type: string }
+              label: { type: string }
+              kind: { type: string }
+              weight: { type: number }
+              relevance: { type: number }
         message: { type: string }
     KbPage:
       type: object

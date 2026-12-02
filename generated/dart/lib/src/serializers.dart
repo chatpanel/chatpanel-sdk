@@ -169,7 +169,9 @@ import 'package:chatpanel/src/model/kb_filters.dart';
 import 'package:chatpanel/src/model/kb_graph_request.dart';
 import 'package:chatpanel/src/model/kb_graph_response.dart';
 import 'package:chatpanel/src/model/kb_graph_response_neighbours_inner.dart';
+import 'package:chatpanel/src/model/kb_graph_response_next_inner.dart';
 import 'package:chatpanel/src/model/kb_graph_response_node.dart';
+import 'package:chatpanel/src/model/kb_graph_response_passages_inner.dart';
 import 'package:chatpanel/src/model/kb_graph_response_path_inner.dart';
 import 'package:chatpanel/src/model/kb_list.dart';
 import 'package:chatpanel/src/model/kb_list_kbs_inner.dart';
@@ -485,7 +487,9 @@ part 'serializers.g.dart';
   KbGraphRequest,
   KbGraphResponse,
   KbGraphResponseNeighboursInner,
+  KbGraphResponseNextInner,
   KbGraphResponseNode,
+  KbGraphResponsePassagesInner,
   KbGraphResponsePathInner,
   KbList,
   KbListKbsInner,
@@ -893,6 +897,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<CloudProfileListProfilesInner>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbGraphResponseNextInner)]),
+        () => ListBuilder<KbGraphResponseNextInner>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(Project)]),
         () => ListBuilder<Project>(),
       )
@@ -923,6 +931,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(num)]),
         () => ListBuilder<num>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbGraphResponsePassagesInner)]),
+        () => ListBuilder<KbGraphResponsePassagesInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ResearchResponseRowsInner)]),

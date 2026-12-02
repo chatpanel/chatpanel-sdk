@@ -10,7 +10,7 @@ Method | HTTP request | Description
 [**knowledgeDelete**](KnowledgeAPI.md#knowledgedelete) | **DELETE** /v1/kb/{id} | Delete a base and its folder.
 [**knowledgeDocuments**](KnowledgeAPI.md#knowledgedocuments) | **GET** /v1/kb/{id}/documents | The documents in a base.
 [**knowledgeEmbed**](KnowledgeAPI.md#knowledgeembed) | **POST** /v1/kb/{id}/embed | Embed every passage that has no vector yet, and say where the embedder stands.
-[**knowledgeGraph**](KnowledgeAPI.md#knowledgegraph) | **POST** /v1/kb/{id}/graph | What connects to a node — its neighbours up to &#x60;hops&#x60; away — or the path between two.
+[**knowledgeGraph**](KnowledgeAPI.md#knowledgegraph) | **POST** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two.
 [**knowledgeList**](KnowledgeAPI.md#knowledgelist) | **GET** /v1/kb | The knowledge bases on this machine.
 [**knowledgeNote**](KnowledgeAPI.md#knowledgenote) | **POST** /v1/kb/{id}/notes | File a note — a fact, a summary, a correction — cited to passages; proposed until accepted.
 [**knowledgeNoteStatus**](KnowledgeAPI.md#knowledgenotestatus) | **POST** /v1/kb/{id}/notes/{note} | Accept a proposed note, withdraw it to proposed, or remove it.
@@ -331,7 +331,7 @@ Name | Type | Description  | Notes
     open class func knowledgeGraph(id: String, kbGraphRequest: KbGraphRequest, completion: @escaping (_ data: KbGraphResponse?, _ error: Error?) -> Void)
 ```
 
-What connects to a node — its neighbours up to `hops` away — or the path between two.
+Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward `query`), its neighbours up to `hops` away — or the path between two.
 
 ### Example
 ```swift
@@ -339,9 +339,9 @@ What connects to a node — its neighbours up to `hops` away — or the path bet
 import ChatPanel
 
 let id = "id_example" // String | The base id.
-let kbGraphRequest = KbGraphRequest(node: "node_example", to: "to_example", hops: 123, kinds: ["kinds_example"], limit: 123) // KbGraphRequest | 
+let kbGraphRequest = KbGraphRequest(node: "node_example", to: "to_example", query: "query_example", hops: 123, kinds: ["kinds_example"], limit: 123) // KbGraphRequest | 
 
-// What connects to a node — its neighbours up to `hops` away — or the path between two.
+// Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward `query`), its neighbours up to `hops` away — or the path between two.
 KnowledgeAPI.knowledgeGraph(id: id, kbGraphRequest: kbGraphRequest) { (response, error) in
     guard error == nil else {
         print(error)

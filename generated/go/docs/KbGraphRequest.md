@@ -4,8 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Node** | **string** | An entity, section or topic by name (or a node id). | 
+**Node** | **string** | A name, a defined term, a section or a topic — or a passage id as a search prints it (&#x60;d3f2a1b4c5d6#12&#x60;). | 
 **To** | Pointer to **string** | A second node: the path from &#x60;node&#x60; to it. | [optional] 
+**Query** | Pointer to **string** | The question the walk is for (since 0.149.0): &#x60;passages&#x60; and &#x60;next&#x60; are ranked toward it. | [optional] 
 **Hops** | Pointer to **int32** |  | [optional] [default to 1]
 **Kinds** | Pointer to **[]string** |  | [optional] 
 **Limit** | Pointer to **int32** |  | [optional] [default to 20]
@@ -73,6 +74,31 @@ SetTo sets To field to given value.
 `func (o *KbGraphRequest) HasTo() bool`
 
 HasTo returns a boolean if a field has been set.
+
+### GetQuery
+
+`func (o *KbGraphRequest) GetQuery() string`
+
+GetQuery returns the Query field if non-nil, zero value otherwise.
+
+### GetQueryOk
+
+`func (o *KbGraphRequest) GetQueryOk() (*string, bool)`
+
+GetQueryOk returns a tuple with the Query field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetQuery
+
+`func (o *KbGraphRequest) SetQuery(v string)`
+
+SetQuery sets Query field to given value.
+
+### HasQuery
+
+`func (o *KbGraphRequest) HasQuery() bool`
+
+HasQuery returns a boolean if a field has been set.
 
 ### GetHops
 

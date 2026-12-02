@@ -28,7 +28,9 @@ import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.KbGraphResponse
 import net.chatpanel.sdk.models.KbGraphResponseNeighboursInner
+import net.chatpanel.sdk.models.KbGraphResponseNextInner
 import net.chatpanel.sdk.models.KbGraphResponseNode
+import net.chatpanel.sdk.models.KbGraphResponsePassagesInner
 import net.chatpanel.sdk.models.KbGraphResponsePathInner
 
 class KbGraphResponseTest : ShouldSpec() {
@@ -58,6 +60,18 @@ class KbGraphResponseTest : ShouldSpec() {
         should("test path") {
             // uncomment below to test the property
             //modelInstance.path shouldBe ("TODO")
+        }
+
+        // to test the property `passages` - Since 0.149.0 — the passages one step reaches, each with why: `defines it`, `uses it`, `mentions it`, `the section on it`, `in this section`, `refers to it`, `it refers to <Table 3>`, `this passage`.
+        should("test passages") {
+            // uncomment below to test the property
+            //modelInstance.passages shouldBe ("TODO")
+        }
+
+        // to test the property `next` - Since 0.149.0 — the names to step to next, toward the question when one was sent.
+        should("test next") {
+            // uncomment below to test the property
+            //modelInstance.next shouldBe ("TODO")
         }
 
         // to test the property `message`

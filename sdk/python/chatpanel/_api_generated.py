@@ -660,7 +660,7 @@ class KnowledgeApi:
         return self._rt.request(OPERATIONS["knowledge.wholeGraph"], path={"id": id}, query=query, headers=headers, body=None, timeout=timeout)
 
     def graph(self, id: str, body: "T.KbGraphRequest", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbGraphResponse":
-        """What connects to a node — its neighbours up to `hops` away — or the path between two. — Gateway 0.101.0+."""
+        """Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward `query`), its neighbours up to `hops` away — or the path between two. — Gateway 0.101.0+."""
         return self._rt.request(OPERATIONS["knowledge.graph"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
 
     def notes(self, id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbNotes":

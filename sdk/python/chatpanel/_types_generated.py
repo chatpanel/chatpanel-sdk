@@ -743,8 +743,9 @@ class KbResearchResponse(TypedDict, total=False):
 
 class KbGraphRequest(TypedDict, total=False):
     """KbGraphRequest"""
-    node: str  # An entity, section or topic by name (or a node id).
+    node: str  # A name, a defined term, a section or a topic — or a passage id as a search prints it (`d3f2a1b4c5d6#12`).
     to: NotRequired[str]  # A second node: the path from `node` to it.
+    query: NotRequired[str]  # The question the walk is for (since 0.149.0): `passages` and `next` are ranked toward it.
     hops: NotRequired[int]
     kinds: NotRequired[List[Literal["doc", "section", "entity", "topic", "note", "chunk"]]]
     limit: NotRequired[int]
@@ -756,6 +757,8 @@ class KbGraphResponse(TypedDict, total=False):
     neighbours: List[Dict[str, Any]]
     to: NotRequired[str]
     path: NotRequired[List[Dict[str, Any]]]
+    passages: NotRequired[List[Dict[str, Any]]]  # Since 0.149.0 — the passages one step reaches, each with why: `defines it`, `uses it`, `mentions it`, `the section on it`, `in this section`, `refers to it`, `it refers to <Table 3>`, `this passage`.
+    next: NotRequired[List[Dict[str, Any]]]  # Since 0.149.0 — the names to step to next, toward the question when one was sent.
     message: NotRequired[str]
 
 

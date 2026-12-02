@@ -53,7 +53,7 @@ void main() {
       // TODO
     });
 
-    // What connects to a node — its neighbours up to `hops` away — or the path between two.
+    // Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward `query`), its neighbours up to `hops` away — or the path between two.
     //
     //Future<KbGraphResponse> knowledgeGraph(String id, KbGraphRequest kbGraphRequest) async
     test('test knowledgeGraph', () async {

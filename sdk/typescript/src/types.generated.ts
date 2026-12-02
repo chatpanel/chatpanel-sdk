@@ -1148,10 +1148,12 @@ export interface KbResearchResponse {
 }
 
 export interface KbGraphRequest {
-  /** An entity, section or topic by name (or a node id). */
+  /** A name, a defined term, a section or a topic — or a passage id as a search prints it (`d3f2a1b4c5d6#12`). */
   node: string;
   /** A second node: the path from `node` to it. */
   to?: string;
+  /** The question the walk is for (since 0.149.0): `passages` and `next` are ranked toward it. */
+  query?: string;
   hops?: number;
   kinds?: Array<"doc" | "section" | "entity" | "topic" | "note" | "chunk">;
   limit?: number;
@@ -1177,6 +1179,29 @@ export interface KbGraphResponse {
     id?: string;
     label?: string;
     kind?: string;
+  }>;
+  /** Since 0.149.0 — the passages one step reaches, each with why: `defines it`, `uses it`, `mentions it`, `the section on it`, `in this section`, `refers to it`, `it refers to <Table 3>`, `this passage`. */
+  passages?: Array<{
+    id?: string;
+    why?: string;
+    title?: string;
+    page?: number;
+    /** The printed page label. */
+    label?: string;
+    section?: string;
+    cite?: string;
+    /** The passage's first characters; read the whole one by id. */
+    text?: string;
+    /** How much of the question it answers (with `query`). */
+    relevance?: number;
+  }>;
+  /** Since 0.149.0 — the names to step to next, toward the question when one was sent. */
+  next?: Array<{
+    id?: string;
+    label?: string;
+    kind?: string;
+    weight?: number;
+    relevance?: number;
   }>;
   message?: string;
 }

@@ -30,8 +30,9 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
- * @param node An entity, section or topic by name (or a node id).
+ * @param node A name, a defined term, a section or a topic — or a passage id as a search prints it (`d3f2a1b4c5d6#12`).
  * @param to A second node: the path from `node` to it.
+ * @param query The question the walk is for (since 0.149.0): `passages` and `next` are ranked toward it.
  * @param hops 
  * @param kinds 
  * @param limit 
@@ -40,13 +41,17 @@ import com.squareup.moshi.JsonClass
 
 data class KbGraphRequest (
 
-    /* An entity, section or topic by name (or a node id). */
+    /* A name, a defined term, a section or a topic — or a passage id as a search prints it (`d3f2a1b4c5d6#12`). */
     @Json(name = "node")
     val node: kotlin.String,
 
     /* A second node: the path from `node` to it. */
     @Json(name = "to")
     val to: kotlin.String? = null,
+
+    /* The question the walk is for (since 0.149.0): `passages` and `next` are ranked toward it. */
+    @Json(name = "query")
+    val query: kotlin.String? = null,
 
     @Json(name = "hops")
     val hops: kotlin.Int? = 1,

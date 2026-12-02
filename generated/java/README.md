@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.53.0
+- API version: 0.54.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.53.0</version>
+  <version>0.54.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.53.0"
+compile "net.chatpanel:chatpanel-sdk:0.54.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.53.0.jar`
+- `target/chatpanel-sdk-0.54.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -270,8 +270,8 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgeDocumentsWithHttpInfo**](docs/KnowledgeApi.md#knowledgeDocumentsWithHttpInfo) | **GET** /v1/kb/{id}/documents | The documents in a base.
 *KnowledgeApi* | [**knowledgeEmbed**](docs/KnowledgeApi.md#knowledgeEmbed) | **POST** /v1/kb/{id}/embed | Embed every passage that has no vector yet, and say where the embedder stands.
 *KnowledgeApi* | [**knowledgeEmbedWithHttpInfo**](docs/KnowledgeApi.md#knowledgeEmbedWithHttpInfo) | **POST** /v1/kb/{id}/embed | Embed every passage that has no vector yet, and say where the embedder stands.
-*KnowledgeApi* | [**knowledgeGraph**](docs/KnowledgeApi.md#knowledgeGraph) | **POST** /v1/kb/{id}/graph | What connects to a node — its neighbours up to &#x60;hops&#x60; away — or the path between two.
-*KnowledgeApi* | [**knowledgeGraphWithHttpInfo**](docs/KnowledgeApi.md#knowledgeGraphWithHttpInfo) | **POST** /v1/kb/{id}/graph | What connects to a node — its neighbours up to &#x60;hops&#x60; away — or the path between two.
+*KnowledgeApi* | [**knowledgeGraph**](docs/KnowledgeApi.md#knowledgeGraph) | **POST** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two.
+*KnowledgeApi* | [**knowledgeGraphWithHttpInfo**](docs/KnowledgeApi.md#knowledgeGraphWithHttpInfo) | **POST** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two.
 *KnowledgeApi* | [**knowledgeList**](docs/KnowledgeApi.md#knowledgeList) | **GET** /v1/kb | The knowledge bases on this machine.
 *KnowledgeApi* | [**knowledgeListWithHttpInfo**](docs/KnowledgeApi.md#knowledgeListWithHttpInfo) | **GET** /v1/kb | The knowledge bases on this machine.
 *KnowledgeApi* | [**knowledgeNote**](docs/KnowledgeApi.md#knowledgeNote) | **POST** /v1/kb/{id}/notes | File a note — a fact, a summary, a correction — cited to passages; proposed until accepted.
@@ -593,7 +593,9 @@ Class | Method | HTTP request | Description
  - [KbGraphRequest](docs/KbGraphRequest.md)
  - [KbGraphResponse](docs/KbGraphResponse.md)
  - [KbGraphResponseNeighboursInner](docs/KbGraphResponseNeighboursInner.md)
+ - [KbGraphResponseNextInner](docs/KbGraphResponseNextInner.md)
  - [KbGraphResponseNode](docs/KbGraphResponseNode.md)
+ - [KbGraphResponsePassagesInner](docs/KbGraphResponsePassagesInner.md)
  - [KbGraphResponsePathInner](docs/KbGraphResponsePathInner.md)
  - [KbList](docs/KbList.md)
  - [KbListKbsInner](docs/KbListKbsInner.md)

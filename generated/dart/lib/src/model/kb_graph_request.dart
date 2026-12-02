@@ -12,20 +12,25 @@ part 'kb_graph_request.g.dart';
 /// KbGraphRequest
 ///
 /// Properties:
-/// * [node] - An entity, section or topic by name (or a node id).
+/// * [node] - A name, a defined term, a section or a topic — or a passage id as a search prints it (`d3f2a1b4c5d6#12`).
 /// * [to] - A second node: the path from `node` to it.
+/// * [query] - The question the walk is for (since 0.149.0): `passages` and `next` are ranked toward it.
 /// * [hops] 
 /// * [kinds] 
 /// * [limit] 
 @BuiltValue()
 abstract class KbGraphRequest implements Built<KbGraphRequest, KbGraphRequestBuilder> {
-  /// An entity, section or topic by name (or a node id).
+  /// A name, a defined term, a section or a topic — or a passage id as a search prints it (`d3f2a1b4c5d6#12`).
   @BuiltValueField(wireName: r'node')
   String get node;
 
   /// A second node: the path from `node` to it.
   @BuiltValueField(wireName: r'to')
   String? get to;
+
+  /// The question the walk is for (since 0.149.0): `passages` and `next` are ranked toward it.
+  @BuiltValueField(wireName: r'query')
+  String? get query;
 
   @BuiltValueField(wireName: r'hops')
   int? get hops;
@@ -71,6 +76,13 @@ class _$KbGraphRequestSerializer implements PrimitiveSerializer<KbGraphRequest> 
       yield r'to';
       yield serializers.serialize(
         object.to,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.query != null) {
+      yield r'query';
+      yield serializers.serialize(
+        object.query,
         specifiedType: const FullType(String),
       );
     }
@@ -132,6 +144,14 @@ class _$KbGraphRequestSerializer implements PrimitiveSerializer<KbGraphRequest> 
           ) as String?;
           if (valueDes == null) continue;
           result.to = valueDes;
+          break;
+        case r'query':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.query = valueDes;
           break;
         case r'hops':
           final valueDes = serializers.deserialize(

@@ -19,19 +19,23 @@ public struct KbGraphRequest: Sendable, Codable, Hashable {
     }
     public static let nodeRule = StringRule(minLength: nil, maxLength: 200, pattern: nil)
     public static let toRule = StringRule(minLength: nil, maxLength: 200, pattern: nil)
+    public static let queryRule = StringRule(minLength: nil, maxLength: 500, pattern: nil)
     public static let hopsRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 3, exclusiveMaximum: false, multipleOf: nil)
     public static let limitRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 100, exclusiveMaximum: false, multipleOf: nil)
-    /** An entity, section or topic by name (or a node id). */
+    /** A name, a defined term, a section or a topic — or a passage id as a search prints it (`d3f2a1b4c5d6#12`). */
     public var node: String
     /** A second node: the path from `node` to it. */
     public var to: String?
+    /** The question the walk is for (since 0.149.0): `passages` and `next` are ranked toward it. */
+    public var query: String?
     public var hops: Int? = 1
     public var kinds: [Kinds]?
     public var limit: Int? = 20
 
-    public init(node: String, to: String? = nil, hops: Int? = 1, kinds: [Kinds]? = nil, limit: Int? = 20) {
+    public init(node: String, to: String? = nil, query: String? = nil, hops: Int? = 1, kinds: [Kinds]? = nil, limit: Int? = 20) {
         self.node = node
         self.to = to
+        self.query = query
         self.hops = hops
         self.kinds = kinds
         self.limit = limit
@@ -40,6 +44,7 @@ public struct KbGraphRequest: Sendable, Codable, Hashable {
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case node
         case to
+        case query
         case hops
         case kinds
         case limit
@@ -51,6 +56,7 @@ public struct KbGraphRequest: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(node, forKey: .node)
         try container.encodeIfPresent(to, forKey: .to)
+        try container.encodeIfPresent(query, forKey: .query)
         try container.encodeIfPresent(hops, forKey: .hops)
         try container.encodeIfPresent(kinds, forKey: .kinds)
         try container.encodeIfPresent(limit, forKey: .limit)

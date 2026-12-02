@@ -24,7 +24,9 @@
 package net.chatpanel.sdk.models
 
 import net.chatpanel.sdk.models.KbGraphResponseNeighboursInner
+import net.chatpanel.sdk.models.KbGraphResponseNextInner
 import net.chatpanel.sdk.models.KbGraphResponseNode
+import net.chatpanel.sdk.models.KbGraphResponsePassagesInner
 import net.chatpanel.sdk.models.KbGraphResponsePathInner
 
 import com.squareup.moshi.Json
@@ -37,6 +39,8 @@ import com.squareup.moshi.JsonClass
  * @param neighbours 
  * @param to 
  * @param path 
+ * @param passages Since 0.149.0 — the passages one step reaches, each with why: `defines it`, `uses it`, `mentions it`, `the section on it`, `in this section`, `refers to it`, `it refers to <Table 3>`, `this passage`.
+ * @param next Since 0.149.0 — the names to step to next, toward the question when one was sent.
  * @param message 
  */
 
@@ -54,6 +58,14 @@ data class KbGraphResponse (
 
     @Json(name = "path")
     val path: kotlin.collections.List<KbGraphResponsePathInner>? = null,
+
+    /* Since 0.149.0 — the passages one step reaches, each with why: `defines it`, `uses it`, `mentions it`, `the section on it`, `in this section`, `refers to it`, `it refers to <Table 3>`, `this passage`. */
+    @Json(name = "passages")
+    val passages: kotlin.collections.List<KbGraphResponsePassagesInner>? = null,
+
+    /* Since 0.149.0 — the names to step to next, toward the question when one was sent. */
+    @Json(name = "next")
+    val next: kotlin.collections.List<KbGraphResponseNextInner>? = null,
 
     @Json(name = "message")
     val message: kotlin.String? = null

@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.53.0
+  version: 0.54.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -3273,8 +3273,9 @@ paths:
           $ref: "#/components/responses/Error"
         "404":
           $ref: "#/components/responses/Error"
-      summary: What connects to a node — its neighbours up to `hops` away — or the
-        path between two.
+      summary: "Walk the graph one step from a node — the passages it reaches and\
+        \ why, the names to step to (toward `query`), its neighbours up to `hops`\
+        \ away — or the path between two."
       tags:
       - knowledge
       x-chatpanel-auth: open
@@ -9579,6 +9580,7 @@ components:
       example:
         node: node
         to: to
+        query: query
         hops: 1
         kinds:
         - doc
@@ -9586,12 +9588,18 @@ components:
         limit: 60
       properties:
         node:
-          description: "An entity, section or topic by name (or a node id)."
+          description: "A name, a defined term, a section or a topic — or a passage\
+            \ id as a search prints it (`d3f2a1b4c5d6#12`)."
           maxLength: 200
           type: string
         to:
           description: "A second node: the path from `node` to it."
           maxLength: 200
+          type: string
+        query:
+          description: "The question the walk is for (since 0.149.0): `passages` and\
+            \ `next` are ranked toward it."
+          maxLength: 500
           type: string
         hops:
           default: 1
@@ -9646,6 +9654,36 @@ components:
         - id: id
           label: label
           kind: kind
+        passages:
+        - id: id
+          why: why
+          title: title
+          page: 6
+          label: label
+          section: section
+          cite: cite
+          text: text
+          relevance: 1.4658129805029452
+        - id: id
+          why: why
+          title: title
+          page: 6
+          label: label
+          section: section
+          cite: cite
+          text: text
+          relevance: 1.4658129805029452
+        next:
+        - id: id
+          label: label
+          kind: kind
+          weight: 5.962133916683182
+          relevance: 5.637376656633329
+        - id: id
+          label: label
+          kind: kind
+          weight: 5.962133916683182
+          relevance: 5.637376656633329
         message: message
       properties:
         node:
@@ -9662,6 +9700,21 @@ components:
             $ref: "#/components/schemas/KbGraphResponse_path_inner"
           type: array
           nullable: true
+          default: null
+        passages:
+          description: "Since 0.149.0 — the passages one step reaches, each with why:\
+            \ `defines it`, `uses it`, `mentions it`, `the section on it`, `in this\
+            \ section`, `refers to it`, `it refers to <Table 3>`, `this passage`."
+          items:
+            $ref: "#/components/schemas/KbGraphResponse_passages_inner"
+          type: array
+          default: null
+        next:
+          description: "Since 0.149.0 — the names to step to next, toward the question\
+            \ when one was sent."
+          items:
+            $ref: "#/components/schemas/KbGraphResponse_next_inner"
+          type: array
           default: null
         message:
           type: string
@@ -15400,6 +15453,57 @@ components:
           type: string
         kind:
           type: string
+    KbGraphResponse_passages_inner:
+      example:
+        id: id
+        why: why
+        title: title
+        page: 6
+        label: label
+        section: section
+        cite: cite
+        text: text
+        relevance: 1.4658129805029452
+      properties:
+        id:
+          type: string
+        why:
+          type: string
+        title:
+          type: string
+        page:
+          type: integer
+        label:
+          description: The printed page label.
+          type: string
+        section:
+          type: string
+        cite:
+          type: string
+        text:
+          description: The passage's first characters; read the whole one by id.
+          type: string
+        relevance:
+          description: How much of the question it answers (with `query`).
+          type: number
+    KbGraphResponse_next_inner:
+      example:
+        id: id
+        label: label
+        kind: kind
+        weight: 5.962133916683182
+        relevance: 5.637376656633329
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+        kind:
+          type: string
+        weight:
+          type: number
+        relevance:
+          type: number
     KbOutline_outline_inner:
       example:
         doc: doc

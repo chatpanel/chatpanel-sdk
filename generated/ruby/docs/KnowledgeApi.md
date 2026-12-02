@@ -10,7 +10,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledge_delete**](KnowledgeApi.md#knowledge_delete) | **DELETE** /v1/kb/{id} | Delete a base and its folder. |
 | [**knowledge_documents**](KnowledgeApi.md#knowledge_documents) | **GET** /v1/kb/{id}/documents | The documents in a base. |
 | [**knowledge_embed**](KnowledgeApi.md#knowledge_embed) | **POST** /v1/kb/{id}/embed | Embed every passage that has no vector yet, and say where the embedder stands. |
-| [**knowledge_graph**](KnowledgeApi.md#knowledge_graph) | **POST** /v1/kb/{id}/graph | What connects to a node — its neighbours up to &#x60;hops&#x60; away — or the path between two. |
+| [**knowledge_graph**](KnowledgeApi.md#knowledge_graph) | **POST** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two. |
 | [**knowledge_list**](KnowledgeApi.md#knowledge_list) | **GET** /v1/kb | The knowledge bases on this machine. |
 | [**knowledge_note**](KnowledgeApi.md#knowledge_note) | **POST** /v1/kb/{id}/notes | File a note — a fact, a summary, a correction — cited to passages; proposed until accepted. |
 | [**knowledge_note_status**](KnowledgeApi.md#knowledge_note_status) | **POST** /v1/kb/{id}/notes/{note} | Accept a proposed note, withdraw it to proposed, or remove it. |
@@ -451,7 +451,7 @@ end
 
 > <KbGraphResponse> knowledge_graph(id, kb_graph_request)
 
-What connects to a node — its neighbours up to `hops` away — or the path between two.
+Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward `query`), its neighbours up to `hops` away — or the path between two.
 
 ### Examples
 
@@ -469,7 +469,7 @@ id = 'id_example' # String | The base id.
 kb_graph_request = ChatPanel::KbGraphRequest.new({node: 'node_example'}) # KbGraphRequest | 
 
 begin
-  # What connects to a node — its neighbours up to `hops` away — or the path between two.
+  # Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward `query`), its neighbours up to `hops` away — or the path between two.
   result = api_instance.knowledge_graph(id, kb_graph_request)
   p result
 rescue ChatPanel::ApiError => e
@@ -485,7 +485,7 @@ This returns an Array which contains the response data, status code and headers.
 
 ```ruby
 begin
-  # What connects to a node — its neighbours up to `hops` away — or the path between two.
+  # Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward `query`), its neighbours up to `hops` away — or the path between two.
   data, status_code, headers = api_instance.knowledge_graph_with_http_info(id, kb_graph_request)
   p status_code # => 2xx
   p headers # => { ... }

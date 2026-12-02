@@ -850,7 +850,7 @@ export class KnowledgeApi {
   wholeGraph(id: string, query?: { limit?: number }, opts?: RequestOptions): Promise<T.KbWholeGraph> {
     return this.rt.request(OPERATIONS["knowledge.wholeGraph"], { path: { id }, query: query, headers: opts?.headers, body: undefined, opts });
   }
-  /** What connects to a node — its neighbours up to `hops` away — or the path between two. — Gateway 0.101.0+. */
+  /** Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward `query`), its neighbours up to `hops` away — or the path between two. — Gateway 0.101.0+. */
   graph(id: string, body: T.KbGraphRequest, opts?: RequestOptions): Promise<T.KbGraphResponse> {
     return this.rt.request(OPERATIONS["knowledge.graph"], { path: { id }, query: undefined, headers: opts?.headers, body: body, opts });
   }

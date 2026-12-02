@@ -268,7 +268,7 @@ open class KnowledgeAPI {
     }
 
     /**
-     What connects to a node — its neighbours up to `hops` away — or the path between two.
+     Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward `query`), its neighbours up to `hops` away — or the path between two.
      
      - parameter id: (path) The base id. 
      - parameter kbGraphRequest: (body)  
@@ -280,7 +280,7 @@ open class KnowledgeAPI {
     }
 
     /**
-     What connects to a node — its neighbours up to `hops` away — or the path between two.
+     Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward `query`), its neighbours up to `hops` away — or the path between two.
      - POST /v1/kb/{id}/graph
      - Bearer Token:
        - type: http

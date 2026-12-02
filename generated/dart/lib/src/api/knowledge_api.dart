@@ -603,7 +603,7 @@ class KnowledgeApi {
     );
   }
 
-  /// What connects to a node — its neighbours up to &#x60;hops&#x60; away — or the path between two.
+  /// Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two.
   /// 
   ///
   /// Parameters:

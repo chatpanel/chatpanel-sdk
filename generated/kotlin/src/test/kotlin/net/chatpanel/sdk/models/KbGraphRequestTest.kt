@@ -33,7 +33,7 @@ class KbGraphRequestTest : ShouldSpec() {
         // uncomment below to create an instance of KbGraphRequest
         //val modelInstance = KbGraphRequest()
 
-        // to test the property `node` - An entity, section or topic by name (or a node id).
+        // to test the property `node` - A name, a defined term, a section or a topic — or a passage id as a search prints it (`d3f2a1b4c5d6#12`).
         should("test node") {
             // uncomment below to test the property
             //modelInstance.node shouldBe ("TODO")
@@ -43,6 +43,12 @@ class KbGraphRequestTest : ShouldSpec() {
         should("test to") {
             // uncomment below to test the property
             //modelInstance.to shouldBe ("TODO")
+        }
+
+        // to test the property `query` - The question the walk is for (since 0.149.0): `passages` and `next` are ranked toward it.
+        should("test query") {
+            // uncomment below to test the property
+            //modelInstance.query shouldBe ("TODO")
         }
 
         // to test the property `hops`

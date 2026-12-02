@@ -13,13 +13,19 @@ public struct KbGraphResponse: Sendable, Codable, Hashable {
     public var neighbours: [KbGraphResponseNeighboursInner]
     public var to: String?
     public var path: [KbGraphResponsePathInner]?
+    /** Since 0.149.0 — the passages one step reaches, each with why: `defines it`, `uses it`, `mentions it`, `the section on it`, `in this section`, `refers to it`, `it refers to <Table 3>`, `this passage`. */
+    public var passages: [KbGraphResponsePassagesInner]?
+    /** Since 0.149.0 — the names to step to next, toward the question when one was sent. */
+    public var next: [KbGraphResponseNextInner]?
     public var message: String?
 
-    public init(node: KbGraphResponseNode, neighbours: [KbGraphResponseNeighboursInner], to: String? = nil, path: [KbGraphResponsePathInner]? = nil, message: String? = nil) {
+    public init(node: KbGraphResponseNode, neighbours: [KbGraphResponseNeighboursInner], to: String? = nil, path: [KbGraphResponsePathInner]? = nil, passages: [KbGraphResponsePassagesInner]? = nil, next: [KbGraphResponseNextInner]? = nil, message: String? = nil) {
         self.node = node
         self.neighbours = neighbours
         self.to = to
         self.path = path
+        self.passages = passages
+        self.next = next
         self.message = message
     }
 
@@ -28,6 +34,8 @@ public struct KbGraphResponse: Sendable, Codable, Hashable {
         case neighbours
         case to
         case path
+        case passages
+        case next
         case message
     }
 
@@ -39,6 +47,8 @@ public struct KbGraphResponse: Sendable, Codable, Hashable {
         try container.encode(neighbours, forKey: .neighbours)
         try container.encodeIfPresent(to, forKey: .to)
         try container.encodeIfPresent(path, forKey: .path)
+        try container.encodeIfPresent(passages, forKey: .passages)
+        try container.encodeIfPresent(next, forKey: .next)
         try container.encodeIfPresent(message, forKey: .message)
     }
 }

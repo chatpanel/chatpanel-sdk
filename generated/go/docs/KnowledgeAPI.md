@@ -10,7 +10,7 @@ Method | HTTP request | Description
 [**KnowledgeDelete**](KnowledgeAPI.md#KnowledgeDelete) | **Delete** /v1/kb/{id} | Delete a base and its folder.
 [**KnowledgeDocuments**](KnowledgeAPI.md#KnowledgeDocuments) | **Get** /v1/kb/{id}/documents | The documents in a base.
 [**KnowledgeEmbed**](KnowledgeAPI.md#KnowledgeEmbed) | **Post** /v1/kb/{id}/embed | Embed every passage that has no vector yet, and say where the embedder stands.
-[**KnowledgeGraph**](KnowledgeAPI.md#KnowledgeGraph) | **Post** /v1/kb/{id}/graph | What connects to a node — its neighbours up to &#x60;hops&#x60; away — or the path between two.
+[**KnowledgeGraph**](KnowledgeAPI.md#KnowledgeGraph) | **Post** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two.
 [**KnowledgeList**](KnowledgeAPI.md#KnowledgeList) | **Get** /v1/kb | The knowledge bases on this machine.
 [**KnowledgeNote**](KnowledgeAPI.md#KnowledgeNote) | **Post** /v1/kb/{id}/notes | File a note — a fact, a summary, a correction — cited to passages; proposed until accepted.
 [**KnowledgeNoteStatus**](KnowledgeAPI.md#KnowledgeNoteStatus) | **Post** /v1/kb/{id}/notes/{note} | Accept a proposed note, withdraw it to proposed, or remove it.
@@ -447,7 +447,7 @@ Name | Type | Description  | Notes
 
 > KbGraphResponse KnowledgeGraph(ctx, id).KbGraphRequest(kbGraphRequest).Execute()
 
-What connects to a node — its neighbours up to `hops` away — or the path between two.
+Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward `query`), its neighbours up to `hops` away — or the path between two.
 
 ### Example
 
