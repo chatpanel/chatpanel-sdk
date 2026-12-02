@@ -36,8 +36,11 @@ import com.squareup.moshi.JsonClass
  * @param title 
  * @param kind 
  * @param page 
- * @param pageEnd 
+ * @param pageEnd Past `page` when one sentence crosses a page break — the passage is the sentence whole.
+ * @param label The page number printed on `page` (`'iv'`, `'17'`) — what a reader of the document calls it. Absent when none is printed.
+ * @param labelEnd The printed number of `pageEnd`, when the passage crosses a page break.
  * @param section The heading path, ` › `-joined.
+ * @param form What the passage is: running prose, mostly list items, or a table (a passage of its own, Markdown rows, cut only between rows with the header row repeated). Absent on a note.
  * @param chars 
  * @param score The fused rank score (RRF) — only its order means anything.
  * @param scores Each lane's own score (`text`, `vector`, `rerank`), comparable within one query.
@@ -71,12 +74,25 @@ data class KbPassage (
     @Json(name = "page")
     val page: kotlin.Int? = null,
 
+    /* Past `page` when one sentence crosses a page break — the passage is the sentence whole. */
     @Json(name = "pageEnd")
     val pageEnd: kotlin.Int? = null,
+
+    /* The page number printed on `page` (`'iv'`, `'17'`) — what a reader of the document calls it. Absent when none is printed. */
+    @Json(name = "label")
+    val label: kotlin.String? = null,
+
+    /* The printed number of `pageEnd`, when the passage crosses a page break. */
+    @Json(name = "labelEnd")
+    val labelEnd: kotlin.String? = null,
 
     /* The heading path, ` › `-joined. */
     @Json(name = "section")
     val section: kotlin.String? = null,
+
+    /* What the passage is: running prose, mostly list items, or a table (a passage of its own, Markdown rows, cut only between rows with the header row repeated). Absent on a note. */
+    @Json(name = "form")
+    val form: KbPassage.Form? = null,
 
     @Json(name = "chars")
     val chars: kotlin.Int? = null,
@@ -122,6 +138,17 @@ data class KbPassage (
     enum class Kind(val value: kotlin.String) {
         @Json(name = "text") text("text"),
         @Json(name = "note") note("note");
+    }
+    /**
+     * What the passage is: running prose, mostly list items, or a table (a passage of its own, Markdown rows, cut only between rows with the header row repeated). Absent on a note.
+     *
+     * Values: prose,list,table
+     */
+    @JsonClass(generateAdapter = false)
+    enum class Form(val value: kotlin.String) {
+        @Json(name = "prose") prose("prose"),
+        @Json(name = "list") list("list"),
+        @Json(name = "table") table("table");
     }
     /**
      * 

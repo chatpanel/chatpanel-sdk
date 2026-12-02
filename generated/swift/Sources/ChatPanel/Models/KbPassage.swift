@@ -13,6 +13,11 @@ public struct KbPassage: Sendable, Codable, Hashable {
         case text = "text"
         case note = "note"
     }
+    public enum Form: String, Sendable, Codable, CaseIterable {
+        case prose = "prose"
+        case list = "list"
+        case table = "table"
+    }
     public enum Lanes: String, Sendable, Codable, CaseIterable {
         case text = "text"
         case vector = "vector"
@@ -30,9 +35,16 @@ public struct KbPassage: Sendable, Codable, Hashable {
     public var title: String?
     public var kind: Kind?
     public var page: Int?
+    /** Past `page` when one sentence crosses a page break — the passage is the sentence whole. */
     public var pageEnd: Int?
+    /** The page number printed on `page` (`'iv'`, `'17'`) — what a reader of the document calls it. Absent when none is printed. */
+    public var label: String?
+    /** The printed number of `pageEnd`, when the passage crosses a page break. */
+    public var labelEnd: String?
     /** The heading path, ` › `-joined. */
     public var section: String?
+    /** What the passage is: running prose, mostly list items, or a table (a passage of its own, Markdown rows, cut only between rows with the header row repeated). Absent on a note. */
+    public var form: Form?
     public var text: String
     public var chars: Int?
     /** The fused rank score (RRF) — only its order means anything. */
@@ -50,14 +62,17 @@ public struct KbPassage: Sendable, Codable, Hashable {
     /** A note's passage ids. */
     public var cites: [String]?
 
-    public init(id: String, doc: String? = nil, title: String? = nil, kind: Kind? = nil, page: Int? = nil, pageEnd: Int? = nil, section: String? = nil, text: String, chars: Int? = nil, score: Double? = nil, scores: [String: Double]? = nil, rerank: Double? = nil, lanes: [Lanes]? = nil, via: [String]? = nil, cite: String? = nil, status: Status? = nil, cites: [String]? = nil) {
+    public init(id: String, doc: String? = nil, title: String? = nil, kind: Kind? = nil, page: Int? = nil, pageEnd: Int? = nil, label: String? = nil, labelEnd: String? = nil, section: String? = nil, form: Form? = nil, text: String, chars: Int? = nil, score: Double? = nil, scores: [String: Double]? = nil, rerank: Double? = nil, lanes: [Lanes]? = nil, via: [String]? = nil, cite: String? = nil, status: Status? = nil, cites: [String]? = nil) {
         self.id = id
         self.doc = doc
         self.title = title
         self.kind = kind
         self.page = page
         self.pageEnd = pageEnd
+        self.label = label
+        self.labelEnd = labelEnd
         self.section = section
+        self.form = form
         self.text = text
         self.chars = chars
         self.score = score
@@ -77,7 +92,10 @@ public struct KbPassage: Sendable, Codable, Hashable {
         case kind
         case page
         case pageEnd
+        case label
+        case labelEnd
         case section
+        case form
         case text
         case chars
         case score
@@ -100,7 +118,10 @@ public struct KbPassage: Sendable, Codable, Hashable {
         try container.encodeIfPresent(kind, forKey: .kind)
         try container.encodeIfPresent(page, forKey: .page)
         try container.encodeIfPresent(pageEnd, forKey: .pageEnd)
+        try container.encodeIfPresent(label, forKey: .label)
+        try container.encodeIfPresent(labelEnd, forKey: .labelEnd)
         try container.encodeIfPresent(section, forKey: .section)
+        try container.encodeIfPresent(form, forKey: .form)
         try container.encode(text, forKey: .text)
         try container.encodeIfPresent(chars, forKey: .chars)
         try container.encodeIfPresent(score, forKey: .score)

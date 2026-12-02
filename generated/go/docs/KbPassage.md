@@ -9,8 +9,11 @@ Name | Type | Description | Notes
 **Title** | Pointer to **string** |  | [optional] 
 **Kind** | Pointer to **string** |  | [optional] 
 **Page** | Pointer to **int32** |  | [optional] 
-**PageEnd** | Pointer to **int32** |  | [optional] 
+**PageEnd** | Pointer to **int32** | Past &#x60;page&#x60; when one sentence crosses a page break — the passage is the sentence whole. | [optional] 
+**Label** | Pointer to **string** | The page number printed on &#x60;page&#x60; (&#x60;&#39;iv&#39;&#x60;, &#x60;&#39;17&#39;&#x60;) — what a reader of the document calls it. Absent when none is printed. | [optional] 
+**LabelEnd** | Pointer to **string** | The printed number of &#x60;pageEnd&#x60;, when the passage crosses a page break. | [optional] 
 **Section** | Pointer to **string** | The heading path, &#x60; › &#x60;-joined. | [optional] 
+**Form** | Pointer to **string** | What the passage is: running prose, mostly list items, or a table (a passage of its own, Markdown rows, cut only between rows with the header row repeated). Absent on a note. | [optional] 
 **Text** | **string** |  | 
 **Chars** | Pointer to **int32** |  | [optional] 
 **Score** | Pointer to **float32** | The fused rank score (RRF) — only its order means anything. | [optional] 
@@ -186,6 +189,56 @@ SetPageEnd sets PageEnd field to given value.
 
 HasPageEnd returns a boolean if a field has been set.
 
+### GetLabel
+
+`func (o *KbPassage) GetLabel() string`
+
+GetLabel returns the Label field if non-nil, zero value otherwise.
+
+### GetLabelOk
+
+`func (o *KbPassage) GetLabelOk() (*string, bool)`
+
+GetLabelOk returns a tuple with the Label field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLabel
+
+`func (o *KbPassage) SetLabel(v string)`
+
+SetLabel sets Label field to given value.
+
+### HasLabel
+
+`func (o *KbPassage) HasLabel() bool`
+
+HasLabel returns a boolean if a field has been set.
+
+### GetLabelEnd
+
+`func (o *KbPassage) GetLabelEnd() string`
+
+GetLabelEnd returns the LabelEnd field if non-nil, zero value otherwise.
+
+### GetLabelEndOk
+
+`func (o *KbPassage) GetLabelEndOk() (*string, bool)`
+
+GetLabelEndOk returns a tuple with the LabelEnd field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLabelEnd
+
+`func (o *KbPassage) SetLabelEnd(v string)`
+
+SetLabelEnd sets LabelEnd field to given value.
+
+### HasLabelEnd
+
+`func (o *KbPassage) HasLabelEnd() bool`
+
+HasLabelEnd returns a boolean if a field has been set.
+
 ### GetSection
 
 `func (o *KbPassage) GetSection() string`
@@ -210,6 +263,31 @@ SetSection sets Section field to given value.
 `func (o *KbPassage) HasSection() bool`
 
 HasSection returns a boolean if a field has been set.
+
+### GetForm
+
+`func (o *KbPassage) GetForm() string`
+
+GetForm returns the Form field if non-nil, zero value otherwise.
+
+### GetFormOk
+
+`func (o *KbPassage) GetFormOk() (*string, bool)`
+
+GetFormOk returns a tuple with the Form field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetForm
+
+`func (o *KbPassage) SetForm(v string)`
+
+SetForm sets Form field to given value.
+
+### HasForm
+
+`func (o *KbPassage) HasForm() bool`
+
+HasForm returns a boolean if a field has been set.
 
 ### GetText
 

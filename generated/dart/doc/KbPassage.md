@@ -13,8 +13,11 @@ Name | Type | Description | Notes
 **title** | **String** |  | [optional] 
 **kind** | **String** |  | [optional] 
 **page** | **int** |  | [optional] 
-**pageEnd** | **int** |  | [optional] 
+**pageEnd** | **int** | Past `page` when one sentence crosses a page break — the passage is the sentence whole. | [optional] 
+**label** | **String** | The page number printed on `page` (`'iv'`, `'17'`) — what a reader of the document calls it. Absent when none is printed. | [optional] 
+**labelEnd** | **String** | The printed number of `pageEnd`, when the passage crosses a page break. | [optional] 
 **section** | **String** | The heading path, ` › `-joined. | [optional] 
+**form** | **String** | What the passage is: running prose, mostly list items, or a table (a passage of its own, Markdown rows, cut only between rows with the header row repeated). Absent on a note. | [optional] 
 **text** | **String** |  | 
 **chars** | **int** |  | [optional] 
 **score** | **num** | The fused rank score (RRF) — only its order means anything. | [optional] 

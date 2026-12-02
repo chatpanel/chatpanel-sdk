@@ -564,8 +564,11 @@ class KbPassage(TypedDict, total=False):
     title: NotRequired[str]
     kind: NotRequired[Literal["text", "note"]]
     page: NotRequired[int]
-    pageEnd: NotRequired[int]
+    pageEnd: NotRequired[int]  # Past `page` when one sentence crosses a page break — the passage is the sentence whole.
+    label: NotRequired[str]  # The page number printed on `page` (`'iv'`, `'17'`) — what a reader of the document calls it. Absent when none is printed.
+    labelEnd: NotRequired[str]  # The printed number of `pageEnd`, when the passage crosses a page break.
     section: NotRequired[str]  # The heading path, ` › `-joined.
+    form: NotRequired[Literal["prose", "list", "table"]]  # What the passage is: running prose, mostly list items, or a table (a passage of its own, Markdown rows, cut only between rows with the header row repeated). Absent on a note.
     text: str
     chars: NotRequired[int]
     score: NotRequired[float]  # The fused rank score (RRF) — only its order means anything.

@@ -69,16 +69,34 @@ class KbPassageTest : ShouldSpec() {
             //modelInstance.page shouldBe ("TODO")
         }
 
-        // to test the property `pageEnd`
+        // to test the property `pageEnd` - Past `page` when one sentence crosses a page break — the passage is the sentence whole.
         should("test pageEnd") {
             // uncomment below to test the property
             //modelInstance.pageEnd shouldBe ("TODO")
+        }
+
+        // to test the property `label` - The page number printed on `page` (`'iv'`, `'17'`) — what a reader of the document calls it. Absent when none is printed.
+        should("test label") {
+            // uncomment below to test the property
+            //modelInstance.label shouldBe ("TODO")
+        }
+
+        // to test the property `labelEnd` - The printed number of `pageEnd`, when the passage crosses a page break.
+        should("test labelEnd") {
+            // uncomment below to test the property
+            //modelInstance.labelEnd shouldBe ("TODO")
         }
 
         // to test the property `section` - The heading path, ` › `-joined.
         should("test section") {
             // uncomment below to test the property
             //modelInstance.section shouldBe ("TODO")
+        }
+
+        // to test the property `form` - What the passage is: running prose, mostly list items, or a table (a passage of its own, Markdown rows, cut only between rows with the header row repeated). Absent on a note.
+        should("test form") {
+            // uncomment below to test the property
+            //modelInstance.form shouldBe ("TODO")
         }
 
         // to test the property `chars`

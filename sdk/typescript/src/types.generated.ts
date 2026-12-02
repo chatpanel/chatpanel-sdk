@@ -792,9 +792,16 @@ export interface KbPassage {
   title?: string;
   kind?: "text" | "note";
   page?: number;
+  /** Past `page` when one sentence crosses a page break — the passage is the sentence whole. */
   pageEnd?: number;
+  /** The page number printed on `page` (`'iv'`, `'17'`) — what a reader of the document calls it. Absent when none is printed. */
+  label?: string;
+  /** The printed number of `pageEnd`, when the passage crosses a page break. */
+  labelEnd?: string;
   /** The heading path, ` › `-joined. */
   section?: string;
+  /** What the passage is: running prose, mostly list items, or a table (a passage of its own, Markdown rows, cut only between rows with the header row repeated). Absent on a note. */
+  form?: "prose" | "list" | "table";
   text: string;
   chars?: number;
   /** The fused rank score (RRF) — only its order means anything. */

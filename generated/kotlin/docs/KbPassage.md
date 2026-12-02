@@ -10,8 +10,11 @@
 | **title** | **kotlin.String** |  |  [optional] |
 | **kind** | [**inline**](#Kind) |  |  [optional] |
 | **page** | **kotlin.Int** |  |  [optional] |
-| **pageEnd** | **kotlin.Int** |  |  [optional] |
+| **pageEnd** | **kotlin.Int** | Past &#x60;page&#x60; when one sentence crosses a page break — the passage is the sentence whole. |  [optional] |
+| **label** | **kotlin.String** | The page number printed on &#x60;page&#x60; (&#x60;&#39;iv&#39;&#x60;, &#x60;&#39;17&#39;&#x60;) — what a reader of the document calls it. Absent when none is printed. |  [optional] |
+| **labelEnd** | **kotlin.String** | The printed number of &#x60;pageEnd&#x60;, when the passage crosses a page break. |  [optional] |
 | **section** | **kotlin.String** | The heading path, &#x60; › &#x60;-joined. |  [optional] |
+| **form** | [**inline**](#Form) | What the passage is: running prose, mostly list items, or a table (a passage of its own, Markdown rows, cut only between rows with the header row repeated). Absent on a note. |  [optional] |
 | **chars** | **kotlin.Int** |  |  [optional] |
 | **score** | [**java.math.BigDecimal**](java.math.BigDecimal.md) | The fused rank score (RRF) — only its order means anything. |  [optional] |
 | **scores** | [**kotlin.collections.Map&lt;kotlin.String, java.math.BigDecimal&gt;**](java.math.BigDecimal.md) | Each lane&#39;s own score (&#x60;text&#x60;, &#x60;vector&#x60;, &#x60;rerank&#x60;), comparable within one query. |  [optional] |
@@ -28,6 +31,13 @@
 | Name | Value |
 | ---- | ----- |
 | kind | text, note |
+
+
+<a id="Form"></a>
+## Enum: form
+| Name | Value |
+| ---- | ----- |
+| form | prose, list, table |
 
 
 <a id="kotlin.collections.List<Lanes>"></a>

@@ -33,14 +33,33 @@ void main() {
       // TODO
     });
 
+    // Past `page` when one sentence crosses a page break — the passage is the sentence whole.
     // int pageEnd
     test('to test the property `pageEnd`', () async {
+      // TODO
+    });
+
+    // The page number printed on `page` (`'iv'`, `'17'`) — what a reader of the document calls it. Absent when none is printed.
+    // String label
+    test('to test the property `label`', () async {
+      // TODO
+    });
+
+    // The printed number of `pageEnd`, when the passage crosses a page break.
+    // String labelEnd
+    test('to test the property `labelEnd`', () async {
       // TODO
     });
 
     // The heading path, ` › `-joined.
     // String section
     test('to test the property `section`', () async {
+      // TODO
+    });
+
+    // What the passage is: running prose, mostly list items, or a table (a passage of its own, Markdown rows, cut only between rows with the header row repeated). Absent on a note.
+    // String form
+    test('to test the property `form`', () async {
       // TODO
     });
 

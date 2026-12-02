@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.50.0
+  version: 0.51.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -7778,7 +7778,10 @@ components:
         kind: text
         page: 0
         pageEnd: 6
+        label: label
+        labelEnd: labelEnd
         section: section
+        form: prose
         text: text
         chars: 1
         score: 5.962133916683182
@@ -7812,10 +7815,32 @@ components:
         page:
           type: integer
         pageEnd:
+          description: Past `page` when one sentence crosses a page break — the passage
+            is the sentence whole.
           type: integer
+        label:
+          description: "The page number printed on `page` (`'iv'`, `'17'`) — what\
+            \ a reader of the document calls it. Absent when none is printed."
+          type: string
+          x-chatpanel-since: 0.145.0
+        labelEnd:
+          description: "The printed number of `pageEnd`, when the passage crosses\
+            \ a page break."
+          type: string
+          x-chatpanel-since: 0.145.0
         section:
           description: "The heading path, ` › `-joined."
           type: string
+        form:
+          description: "What the passage is: running prose, mostly list items, or\
+            \ a table (a passage of its own, Markdown rows, cut only between rows\
+            \ with the header row repeated). Absent on a note."
+          enum:
+          - prose
+          - list
+          - table
+          type: string
+          x-chatpanel-since: 0.145.0
         text:
           type: string
         chars:
@@ -7928,7 +7953,10 @@ components:
           kind: text
           page: 0
           pageEnd: 6
+          label: label
+          labelEnd: labelEnd
           section: section
+          form: prose
           text: text
           chars: 1
           score: 5.962133916683182
@@ -7952,7 +7980,10 @@ components:
           kind: text
           page: 0
           pageEnd: 6
+          label: label
+          labelEnd: labelEnd
           section: section
+          form: prose
           text: text
           chars: 1
           score: 5.962133916683182

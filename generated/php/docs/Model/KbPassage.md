@@ -9,8 +9,11 @@ Name | Type | Description | Notes
 **title** | **string** |  | [optional]
 **kind** | **string** |  | [optional]
 **page** | **int** |  | [optional]
-**page_end** | **int** |  | [optional]
+**page_end** | **int** | Past &#x60;page&#x60; when one sentence crosses a page break — the passage is the sentence whole. | [optional]
+**label** | **string** | The page number printed on &#x60;page&#x60; (&#x60;&#39;iv&#39;&#x60;, &#x60;&#39;17&#39;&#x60;) — what a reader of the document calls it. Absent when none is printed. | [optional]
+**label_end** | **string** | The printed number of &#x60;pageEnd&#x60;, when the passage crosses a page break. | [optional]
 **section** | **string** | The heading path, &#x60; › &#x60;-joined. | [optional]
+**form** | **string** | What the passage is: running prose, mostly list items, or a table (a passage of its own, Markdown rows, cut only between rows with the header row repeated). Absent on a note. | [optional]
 **text** | **string** |  |
 **chars** | **int** |  | [optional]
 **score** | **float** | The fused rank score (RRF) — only its order means anything. | [optional]

@@ -17,8 +17,11 @@ part 'kb_passage.g.dart';
 /// * [title] 
 /// * [kind] 
 /// * [page] 
-/// * [pageEnd] 
+/// * [pageEnd] - Past `page` when one sentence crosses a page break — the passage is the sentence whole.
+/// * [label] - The page number printed on `page` (`'iv'`, `'17'`) — what a reader of the document calls it. Absent when none is printed.
+/// * [labelEnd] - The printed number of `pageEnd`, when the passage crosses a page break.
 /// * [section] - The heading path, ` › `-joined.
+/// * [form] - What the passage is: running prose, mostly list items, or a table (a passage of its own, Markdown rows, cut only between rows with the header row repeated). Absent on a note.
 /// * [text] 
 /// * [chars] 
 /// * [score] - The fused rank score (RRF) — only its order means anything.
@@ -48,12 +51,26 @@ abstract class KbPassage implements Built<KbPassage, KbPassageBuilder> {
   @BuiltValueField(wireName: r'page')
   int? get page;
 
+  /// Past `page` when one sentence crosses a page break — the passage is the sentence whole.
   @BuiltValueField(wireName: r'pageEnd')
   int? get pageEnd;
+
+  /// The page number printed on `page` (`'iv'`, `'17'`) — what a reader of the document calls it. Absent when none is printed.
+  @BuiltValueField(wireName: r'label')
+  String? get label;
+
+  /// The printed number of `pageEnd`, when the passage crosses a page break.
+  @BuiltValueField(wireName: r'labelEnd')
+  String? get labelEnd;
 
   /// The heading path, ` › `-joined.
   @BuiltValueField(wireName: r'section')
   String? get section;
+
+  /// What the passage is: running prose, mostly list items, or a table (a passage of its own, Markdown rows, cut only between rows with the header row repeated). Absent on a note.
+  @BuiltValueField(wireName: r'form')
+  KbPassageFormEnum? get form;
+  // enum formEnum {  prose,  list,  table,  };
 
   @BuiltValueField(wireName: r'text')
   String get text;
@@ -156,11 +173,32 @@ class _$KbPassageSerializer implements PrimitiveSerializer<KbPassage> {
         specifiedType: const FullType(int),
       );
     }
+    if (object.label != null) {
+      yield r'label';
+      yield serializers.serialize(
+        object.label,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.labelEnd != null) {
+      yield r'labelEnd';
+      yield serializers.serialize(
+        object.labelEnd,
+        specifiedType: const FullType(String),
+      );
+    }
     if (object.section != null) {
       yield r'section';
       yield serializers.serialize(
         object.section,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.form != null) {
+      yield r'form';
+      yield serializers.serialize(
+        object.form,
+        specifiedType: const FullType(KbPassageFormEnum),
       );
     }
     yield r'text';
@@ -301,6 +339,22 @@ class _$KbPassageSerializer implements PrimitiveSerializer<KbPassage> {
           if (valueDes == null) continue;
           result.pageEnd = valueDes;
           break;
+        case r'label':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.label = valueDes;
+          break;
+        case r'labelEnd':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.labelEnd = valueDes;
+          break;
         case r'section':
           final valueDes = serializers.deserialize(
             value,
@@ -308,6 +362,14 @@ class _$KbPassageSerializer implements PrimitiveSerializer<KbPassage> {
           ) as String?;
           if (valueDes == null) continue;
           result.section = valueDes;
+          break;
+        case r'form':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(KbPassageFormEnum),
+          ) as KbPassageFormEnum?;
+          if (valueDes == null) continue;
+          result.form = valueDes;
           break;
         case r'text':
           final valueDes = serializers.deserialize(
@@ -431,6 +493,24 @@ class KbPassageKindEnum extends EnumClass {
 
   static BuiltSet<KbPassageKindEnum> get values => _$kbPassageKindEnumValues;
   static KbPassageKindEnum valueOf(String name) => _$kbPassageKindEnumValueOf(name);
+}
+
+/// What the passage is: running prose, mostly list items, or a table (a passage of its own, Markdown rows, cut only between rows with the header row repeated). Absent on a note.
+class KbPassageFormEnum extends EnumClass {
+
+  @BuiltValueEnumConst(wireName: r'prose')
+  static const KbPassageFormEnum prose = _$kbPassageFormEnum_prose;
+  @BuiltValueEnumConst(wireName: r'list')
+  static const KbPassageFormEnum list = _$kbPassageFormEnum_list;
+  @BuiltValueEnumConst(wireName: r'table')
+  static const KbPassageFormEnum table = _$kbPassageFormEnum_table;
+
+  static Serializer<KbPassageFormEnum> get serializer => _$kbPassageFormEnumSerializer;
+
+  const KbPassageFormEnum._(String name): super(name);
+
+  static BuiltSet<KbPassageFormEnum> get values => _$kbPassageFormEnumValues;
+  static KbPassageFormEnum valueOf(String name) => _$kbPassageFormEnumValueOf(name);
 }
 
 class KbPassageLanesEnum extends EnumClass {
