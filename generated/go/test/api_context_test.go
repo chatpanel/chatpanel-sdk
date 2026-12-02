@@ -34,6 +34,18 @@ func Test_chatpanel_ContextAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ContextAPIService ContextProfiles", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.ContextAPI.ContextProfiles(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ContextAPIService ContextProviders", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

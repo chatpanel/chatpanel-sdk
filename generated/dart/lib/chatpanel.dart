@@ -82,6 +82,8 @@ export 'package:chatpanel/src/model/chat_content_part.dart';
 export 'package:chatpanel/src/model/chat_message.dart';
 export 'package:chatpanel/src/model/chat_message_content.dart';
 export 'package:chatpanel/src/model/cloud_event.dart';
+export 'package:chatpanel/src/model/cloud_profile_list.dart';
+export 'package:chatpanel/src/model/cloud_profile_list_profiles_inner.dart';
 export 'package:chatpanel/src/model/context.dart';
 export 'package:chatpanel/src/model/context_chunk.dart';
 export 'package:chatpanel/src/model/context_chunk_source.dart';

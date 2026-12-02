@@ -577,13 +577,18 @@ class ContextResponse(TypedDict, total=False):
     ms: NotRequired[float]
 
 
+class CloudProfileList(TypedDict, total=False):
+    """CloudProfileList"""
+    profiles: List[Dict[str, Any]]
+
+
 class ContextProviderList(TypedDict, total=False):
     """ContextProviderList"""
     providers: List[Dict[str, Any]]
 
 
 class ContextProviderEdit(TypedDict, total=False):
-    """One configured provider. bedrock: region, knowledgeBaseId, accessKeyId, secretAccessKey, sessionToken? · gateway: url (https), token, trusted? · bucket: provider (oci|r2|aws|minio|b2|custom), endpoint?, namespace? (OCI), accountId? (R2), region, bucket, prefix, addressing (path|virtual), role (replica|builder), kbId, pollMinutes, credentials { accessKeyId, secretAccessKey }."""
+    """One configured provider. bedrock: region, knowledgeBaseId, accessKeyId, secretAccessKey, sessionToken? · gateway: url (https), token, trusted? · bucket: provider (oci|r2|aws|minio|b2|custom), endpoint?, namespace? (OCI), accountId? (R2), region, bucket, prefix, addressing (path|virtual), role (replica|builder), kbId, pollMinutes, credentials { accessKeyId, secretAccessKey } or { profile, from: aws|oci } (a profile on the gateway's computer — GET /v1/context/profiles; an OCI config profile signs OCI's own API and finds the namespace itself). A Bedrock source may also name credentials { profile }."""
     id: str
     kind: NotRequired[Literal["bedrock", "gateway", "bucket"]]
     name: NotRequired[str]

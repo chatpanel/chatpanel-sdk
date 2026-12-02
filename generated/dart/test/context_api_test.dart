@@ -16,6 +16,15 @@ void main() {
       // TODO
     });
 
+    // The cloud profiles on the gateway's computer a source can sign with — names, never a key.
+    //
+    // Read from the shared credentials file (`~/.aws/credentials` + `~/.aws/config`, or `AWS_SHARED_CREDENTIALS_FILE` / `AWS_CONFIG_FILE`) and the OCI config (`~/.oci/config`, or `OCI_CLI_CONFIG_FILE`). A bucket or Bedrock source names one as `credentials: { profile, from }`; the gateway reads its keys from the file at each call. A profile that signs another way (SSO, `credential_process`, a role) is listed with `usable: false` and why. 
+    //
+    //Future<CloudProfileList> contextProfiles() async
+    test('test contextProfiles', () async {
+      // TODO
+    });
+
     // The providers a context search can name — built in and configured — and how each is (never a key or a token).
     //
     //Future<ContextProviderList> contextProviders() async

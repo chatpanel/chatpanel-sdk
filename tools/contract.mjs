@@ -109,6 +109,7 @@ if (!existsSync(join(GATEWAY, 'src', 'server.js'))) {
     ['/v1/contexts/{contextId}', /pathname\.startsWith\('\/v1\/contexts'\)/.test(src)],
     // The Context API (0.147.0): one family under /v1/context/, src/context.js decides the sub-route.
     ['/v1/context/providers', /pathname\.startsWith\('\/v1\/context\/'\)/.test(src)],
+    ['/v1/context/profiles', /pathname\.startsWith\('\/v1\/context\/'\)/.test(src)],
   ];
   console.log(`contract: gateway ${GATEWAY} — ${literal.size} literal routes, ${regexRoutes.filter(([, on]) => on).length} regex families`);
   for (const p of literal) {

@@ -27,6 +27,7 @@ import java.io.IOException
 import okhttp3.Call
 import okhttp3.HttpUrl
 
+import net.chatpanel.sdk.models.CloudProfileList
 import net.chatpanel.sdk.models.ContextProviderEdit
 import net.chatpanel.sdk.models.ContextProviderList
 import net.chatpanel.sdk.models.ContextRequest
@@ -127,6 +128,76 @@ open class ContextApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/context/providers",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v1/context/profiles
+     * The cloud profiles on the gateway&#39;s computer a source can sign with — names, never a key.
+     * Read from the shared credentials file (&#x60;~/.aws/credentials&#x60; + &#x60;~/.aws/config&#x60;, or &#x60;AWS_SHARED_CREDENTIALS_FILE&#x60; / &#x60;AWS_CONFIG_FILE&#x60;) and the OCI config (&#x60;~/.oci/config&#x60;, or &#x60;OCI_CLI_CONFIG_FILE&#x60;). A bucket or Bedrock source names one as &#x60;credentials: { profile, from }&#x60;; the gateway reads its keys from the file at each call. A profile that signs another way (SSO, &#x60;credential_process&#x60;, a role) is listed with &#x60;usable: false&#x60; and why. 
+     * @return CloudProfileList
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun contextProfiles() : CloudProfileList {
+        val localVarResponse = contextProfilesWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CloudProfileList
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/context/profiles
+     * The cloud profiles on the gateway&#39;s computer a source can sign with — names, never a key.
+     * Read from the shared credentials file (&#x60;~/.aws/credentials&#x60; + &#x60;~/.aws/config&#x60;, or &#x60;AWS_SHARED_CREDENTIALS_FILE&#x60; / &#x60;AWS_CONFIG_FILE&#x60;) and the OCI config (&#x60;~/.oci/config&#x60;, or &#x60;OCI_CLI_CONFIG_FILE&#x60;). A bucket or Bedrock source names one as &#x60;credentials: { profile, from }&#x60;; the gateway reads its keys from the file at each call. A profile that signs another way (SSO, &#x60;credential_process&#x60;, a role) is listed with &#x60;usable: false&#x60; and why. 
+     * @return ApiResponse<CloudProfileList?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun contextProfilesWithHttpInfo() : ApiResponse<CloudProfileList?> {
+        val localVariableConfig = contextProfilesRequestConfig()
+
+        return request<Unit, CloudProfileList>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation contextProfiles
+     *
+     * @return RequestConfig
+     */
+    fun contextProfilesRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/context/profiles",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

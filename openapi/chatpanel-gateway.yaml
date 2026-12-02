@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.52.0
+  version: 0.53.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -2547,6 +2547,27 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/ContextResponse' }
         '400': { $ref: '#/components/responses/Error' }
+  /v1/context/profiles:
+    get:
+      operationId: context.profiles
+      tags: [context]
+      summary: The cloud profiles on the gateway's computer a source can sign with — names, never a key.
+      description: |
+        Read from the shared credentials file (`~/.aws/credentials` + `~/.aws/config`, or
+        `AWS_SHARED_CREDENTIALS_FILE` / `AWS_CONFIG_FILE`) and the OCI config (`~/.oci/config`, or
+        `OCI_CLI_CONFIG_FILE`). A bucket or Bedrock source names one as `credentials: { profile, from }`;
+        the gateway reads its keys from the file at each call. A profile that signs another way (SSO,
+        `credential_process`, a role) is listed with `usable: false` and why.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.148.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      responses:
+        '200':
+          description: The profiles.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CloudProfileList' }
+        '403': { $ref: '#/components/responses/Forbidden' }
   /v1/context/providers:
     get:
       operationId: context.providers
@@ -4772,6 +4793,22 @@ components:
         providers: { type: object, additionalProperties: { type: object, properties: { ms: { type: number }, count: { type: integer }, error: { type: string }, timedOut: { type: boolean }, redacted: { type: boolean } } } }
         reranked: { type: boolean }
         ms: { type: number }
+    CloudProfileList:
+      type: object
+      required: [profiles]
+      properties:
+        profiles:
+          type: array
+          items:
+            type: object
+            required: [from, name, usable]
+            properties:
+              from: { type: string, enum: [aws, oci], description: 'aws: the shared credentials file (any S3-compatible store, Bedrock) · oci: an OCI config profile (OCI Object Storage, its own API).' }
+              name: { type: string }
+              region: { type: string }
+              endpoint: { type: string, description: The profile's endpoint_url, when it names one. }
+              usable: { type: boolean }
+              why: { type: string, description: Why a profile cannot sign here. }
     ContextProviderList:
       type: object
       required: [providers]
@@ -4798,7 +4835,7 @@ components:
     ContextProviderEdit:
       type: object
       required: [id]
-      description: "One configured provider. bedrock: region, knowledgeBaseId, accessKeyId, secretAccessKey, sessionToken? · gateway: url (https), token, trusted? · bucket: provider (oci|r2|aws|minio|b2|custom), endpoint?, namespace? (OCI), accountId? (R2), region, bucket, prefix, addressing (path|virtual), role (replica|builder), kbId, pollMinutes, credentials { accessKeyId, secretAccessKey }."
+      description: "One configured provider. bedrock: region, knowledgeBaseId, accessKeyId, secretAccessKey, sessionToken? · gateway: url (https), token, trusted? · bucket: provider (oci|r2|aws|minio|b2|custom), endpoint?, namespace? (OCI), accountId? (R2), region, bucket, prefix, addressing (path|virtual), role (replica|builder), kbId, pollMinutes, credentials { accessKeyId, secretAccessKey } or { profile, from: aws|oci } (a profile on the gateway's computer — GET /v1/context/profiles; an OCI config profile signs OCI's own API and finds the namespace itself). A Bedrock source may also name credentials { profile }."
       properties:
         id: { type: string, pattern: '^[a-z0-9][a-z0-9_-]{0,39}$' }
         kind: { type: string, enum: [bedrock, gateway, bucket] }

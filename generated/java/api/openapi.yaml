@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.52.0
+  version: 0.53.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -4053,6 +4053,35 @@ paths:
       x-chatpanel-since: 0.147.0
       x-chatpanel-scope: "the query, to every provider named (remote ones redacted)"
       x-content-type: application/json
+      x-accepts:
+      - application/json
+  /v1/context/profiles:
+    get:
+      description: |
+        Read from the shared credentials file (`~/.aws/credentials` + `~/.aws/config`, or
+        `AWS_SHARED_CREDENTIALS_FILE` / `AWS_CONFIG_FILE`) and the OCI config (`~/.oci/config`, or
+        `OCI_CLI_CONFIG_FILE`). A bucket or Bedrock source names one as `credentials: { profile, from }`;
+        the gateway reads its keys from the file at each call. A profile that signs another way (SSO,
+        `credential_process`, a role) is listed with `usable: false` and why.
+      operationId: context.profiles
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CloudProfileList"
+          description: The profiles.
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: "The cloud profiles on the gateway's computer a source can sign with\
+        \ — names, never a key."
+      tags:
+      - context
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.148.0
       x-accepts:
       - application/json
   /v1/context/providers:
@@ -9022,6 +9051,29 @@ components:
       - chunks
       - providers
       - tokens
+    CloudProfileList:
+      example:
+        profiles:
+        - from: aws
+          name: name
+          region: region
+          endpoint: endpoint
+          usable: true
+          why: why
+        - from: aws
+          name: name
+          region: region
+          endpoint: endpoint
+          usable: true
+          why: why
+      properties:
+        profiles:
+          items:
+            $ref: "#/components/schemas/CloudProfileList_profiles_inner"
+          type: array
+          default: null
+      required:
+      - profiles
     ContextProviderList:
       example:
         providers:
@@ -9064,6 +9116,9 @@ components:
         \ bucket: provider (oci|r2|aws|minio|b2|custom), endpoint?, namespace? (OCI),\
         \ accountId? (R2), region, bucket, prefix, addressing (path|virtual), role\
         \ (replica|builder), kbId, pollMinutes, credentials { accessKeyId, secretAccessKey\
+        \ } or { profile, from: aws|oci } (a profile on the gateway's computer — GET\
+        \ /v1/context/profiles; an OCI config profile signs OCI's own API and finds\
+        \ the namespace itself). A Bedrock source may also name credentials { profile\
         \ }."
       example:
         id: id
@@ -15427,6 +15482,38 @@ components:
           type: boolean
         redacted:
           type: boolean
+    CloudProfileList_profiles_inner:
+      example:
+        from: aws
+        name: name
+        region: region
+        endpoint: endpoint
+        usable: true
+        why: why
+      properties:
+        from:
+          description: "aws: the shared credentials file (any S3-compatible store,\
+            \ Bedrock) · oci: an OCI config profile (OCI Object Storage, its own API)."
+          enum:
+          - aws
+          - oci
+          type: string
+        name:
+          type: string
+        region:
+          type: string
+        endpoint:
+          description: The profile's endpoint_url
+          type: string
+        usable:
+          type: boolean
+        why:
+          description: Why a profile cannot sign here.
+          type: string
+      required:
+      - from
+      - name
+      - usable
     ContextProviderList_providers_inner:
       additionalProperties: true
       example:

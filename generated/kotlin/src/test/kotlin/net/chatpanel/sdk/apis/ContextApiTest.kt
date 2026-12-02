@@ -27,6 +27,7 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.apis.ContextApi
+import net.chatpanel.sdk.models.CloudProfileList
 import net.chatpanel.sdk.models.ContextProviderEdit
 import net.chatpanel.sdk.models.ContextProviderList
 import net.chatpanel.sdk.models.ContextRequest
@@ -46,6 +47,13 @@ class ContextApiTest : ShouldSpec() {
             // uncomment below to test contextConfigureProviders
             //val contextProviderEdit : kotlin.collections.List<ContextProviderEdit> =  // kotlin.collections.List<ContextProviderEdit> | 
             //val result : ContextProviderList = apiInstance.contextConfigureProviders(contextProviderEdit)
+            //result shouldBe ("TODO")
+        }
+
+        // to test contextProfiles
+        should("test contextProfiles") {
+            // uncomment below to test contextProfiles
+            //val result : CloudProfileList = apiInstance.contextProfiles()
             //result shouldBe ("TODO")
         }
 

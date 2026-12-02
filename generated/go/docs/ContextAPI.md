@@ -5,6 +5,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**ContextConfigureProviders**](ContextAPI.md#ContextConfigureProviders) | **Post** /v1/context/providers | Add, change or remove configured providers — a Bedrock knowledge base, another gateway, a team bucket. Keys are write-only.
+[**ContextProfiles**](ContextAPI.md#ContextProfiles) | **Get** /v1/context/profiles | The cloud profiles on the gateway&#39;s computer a source can sign with — names, never a key.
 [**ContextProviders**](ContextAPI.md#ContextProviders) | **Get** /v1/context/providers | The providers a context search can name — built in and configured — and how each is (never a key or a token).
 [**ContextSearch**](ContextAPI.md#ContextSearch) | **Post** /v1/context | One search across every knowledge provider — ranked across sources, packed to max_tokens, each passage saying where it came from.
 [**ContextSyncBucket**](ContextAPI.md#ContextSyncBucket) | **Post** /v1/context/providers/{id}/sync | Run a team bucket now — a builder indexes what changed and publishes the next revision; a replica fetches it.
@@ -72,6 +73,67 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ContextProfiles
+
+> CloudProfileList ContextProfiles(ctx).Execute()
+
+The cloud profiles on the gateway's computer a source can sign with — names, never a key.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ContextAPI.ContextProfiles(context.Background()).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ContextAPI.ContextProfiles``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ContextProfiles`: CloudProfileList
+	fmt.Fprintf(os.Stdout, "Response from `ContextAPI.ContextProfiles`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiContextProfilesRequest struct via the builder pattern
+
+
+### Return type
+
+[**CloudProfileList**](CloudProfileList.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

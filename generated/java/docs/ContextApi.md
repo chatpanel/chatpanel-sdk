@@ -6,6 +6,8 @@ All URIs are relative to *http://127.0.0.1:4320*
 |------------- | ------------- | -------------|
 | [**contextConfigureProviders**](ContextApi.md#contextConfigureProviders) | **POST** /v1/context/providers | Add, change or remove configured providers — a Bedrock knowledge base, another gateway, a team bucket. Keys are write-only. |
 | [**contextConfigureProvidersWithHttpInfo**](ContextApi.md#contextConfigureProvidersWithHttpInfo) | **POST** /v1/context/providers | Add, change or remove configured providers — a Bedrock knowledge base, another gateway, a team bucket. Keys are write-only. |
+| [**contextProfiles**](ContextApi.md#contextProfiles) | **GET** /v1/context/profiles | The cloud profiles on the gateway&#39;s computer a source can sign with — names, never a key. |
+| [**contextProfilesWithHttpInfo**](ContextApi.md#contextProfilesWithHttpInfo) | **GET** /v1/context/profiles | The cloud profiles on the gateway&#39;s computer a source can sign with — names, never a key. |
 | [**contextProviders**](ContextApi.md#contextProviders) | **GET** /v1/context/providers | The providers a context search can name — built in and configured — and how each is (never a key or a token). |
 | [**contextProvidersWithHttpInfo**](ContextApi.md#contextProvidersWithHttpInfo) | **GET** /v1/context/providers | The providers a context search can name — built in and configured — and how each is (never a key or a token). |
 | [**contextSearch**](ContextApi.md#contextSearch) | **POST** /v1/context | One search across every knowledge provider — ranked across sources, packed to max_tokens, each passage saying where it came from. |
@@ -176,6 +178,156 @@ ApiResponse<[**ContextProviderList**](ContextProviderList.md)>
 |-------------|-------------|------------------|
 | **200** | The providers after the edit. |  -  |
 | **400** | An error, in the gateway&#39;s words. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+
+
+## contextProfiles
+
+> CloudProfileList contextProfiles()
+
+The cloud profiles on the gateway&#39;s computer a source can sign with — names, never a key.
+
+Read from the shared credentials file (&#x60;~/.aws/credentials&#x60; + &#x60;~/.aws/config&#x60;, or &#x60;AWS_SHARED_CREDENTIALS_FILE&#x60; / &#x60;AWS_CONFIG_FILE&#x60;) and the OCI config (&#x60;~/.oci/config&#x60;, or &#x60;OCI_CLI_CONFIG_FILE&#x60;). A bucket or Bedrock source names one as &#x60;credentials: { profile, from }&#x60;; the gateway reads its keys from the file at each call. A profile that signs another way (SSO, &#x60;credential_process&#x60;, a role) is listed with &#x60;usable: false&#x60; and why. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.ContextApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        ContextApi apiInstance = new ContextApi(defaultClient);
+        try {
+            CloudProfileList result = apiInstance.contextProfiles();
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ContextApi#contextProfiles");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**CloudProfileList**](CloudProfileList.md)
+
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The profiles. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+
+## contextProfilesWithHttpInfo
+
+> ApiResponse<CloudProfileList> contextProfilesWithHttpInfo()
+
+The cloud profiles on the gateway&#39;s computer a source can sign with — names, never a key.
+
+Read from the shared credentials file (&#x60;~/.aws/credentials&#x60; + &#x60;~/.aws/config&#x60;, or &#x60;AWS_SHARED_CREDENTIALS_FILE&#x60; / &#x60;AWS_CONFIG_FILE&#x60;) and the OCI config (&#x60;~/.oci/config&#x60;, or &#x60;OCI_CLI_CONFIG_FILE&#x60;). A bucket or Bedrock source names one as &#x60;credentials: { profile, from }&#x60;; the gateway reads its keys from the file at each call. A profile that signs another way (SSO, &#x60;credential_process&#x60;, a role) is listed with &#x60;usable: false&#x60; and why. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.ContextApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        ContextApi apiInstance = new ContextApi(defaultClient);
+        try {
+            ApiResponse<CloudProfileList> response = apiInstance.contextProfilesWithHttpInfo();
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ContextApi#contextProfiles");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+ApiResponse<[**CloudProfileList**](CloudProfileList.md)>
+
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The profiles. |  -  |
 | **403** | The caller lacks the token this route needs. |  -  |
 
 

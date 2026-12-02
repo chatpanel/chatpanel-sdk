@@ -11,6 +11,7 @@ import 'package:dio/dio.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
 import 'package:chatpanel/src/api_util.dart';
+import 'package:chatpanel/src/model/cloud_profile_list.dart';
 import 'package:chatpanel/src/model/context_provider_edit.dart';
 import 'package:chatpanel/src/model/context_provider_list.dart';
 import 'package:chatpanel/src/model/context_request.dart';
@@ -123,6 +124,90 @@ class ContextApi {
     }
 
     return Response<ContextProviderList>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// The cloud profiles on the gateway&#39;s computer a source can sign with — names, never a key.
+  /// Read from the shared credentials file (&#x60;~/.aws/credentials&#x60; + &#x60;~/.aws/config&#x60;, or &#x60;AWS_SHARED_CREDENTIALS_FILE&#x60; / &#x60;AWS_CONFIG_FILE&#x60;) and the OCI config (&#x60;~/.oci/config&#x60;, or &#x60;OCI_CLI_CONFIG_FILE&#x60;). A bucket or Bedrock source names one as &#x60;credentials: { profile, from }&#x60;; the gateway reads its keys from the file at each call. A profile that signs another way (SSO, &#x60;credential_process&#x60;, a role) is listed with &#x60;usable: false&#x60; and why. 
+  ///
+  /// Parameters:
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [CloudProfileList] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<CloudProfileList>> contextProfiles({ 
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/context/profiles';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'tokenHeader',
+            'keyName': 'X-ChatPanel-Token',
+            'where': 'header',
+          },{
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'gatewayToken',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    CloudProfileList? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(CloudProfileList),
+      ) as CloudProfileList;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<CloudProfileList>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

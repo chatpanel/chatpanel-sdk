@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.52.0
+- API version: 0.53.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.52.0</version>
+  <version>0.53.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.52.0"
+compile "net.chatpanel:chatpanel-sdk:0.53.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.52.0.jar`
+- `target/chatpanel-sdk-0.53.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -178,6 +178,8 @@ Class | Method | HTTP request | Description
 *ChatApi* | [**chatCompletionsWithHttpInfo**](docs/ChatApi.md#chatCompletionsWithHttpInfo) | **POST** /v1/chat/completions | One chat turn through the gateway (OpenAI-compatible).
 *ContextApi* | [**contextConfigureProviders**](docs/ContextApi.md#contextConfigureProviders) | **POST** /v1/context/providers | Add, change or remove configured providers — a Bedrock knowledge base, another gateway, a team bucket. Keys are write-only.
 *ContextApi* | [**contextConfigureProvidersWithHttpInfo**](docs/ContextApi.md#contextConfigureProvidersWithHttpInfo) | **POST** /v1/context/providers | Add, change or remove configured providers — a Bedrock knowledge base, another gateway, a team bucket. Keys are write-only.
+*ContextApi* | [**contextProfiles**](docs/ContextApi.md#contextProfiles) | **GET** /v1/context/profiles | The cloud profiles on the gateway&#39;s computer a source can sign with — names, never a key.
+*ContextApi* | [**contextProfilesWithHttpInfo**](docs/ContextApi.md#contextProfilesWithHttpInfo) | **GET** /v1/context/profiles | The cloud profiles on the gateway&#39;s computer a source can sign with — names, never a key.
 *ContextApi* | [**contextProviders**](docs/ContextApi.md#contextProviders) | **GET** /v1/context/providers | The providers a context search can name — built in and configured — and how each is (never a key or a token).
 *ContextApi* | [**contextProvidersWithHttpInfo**](docs/ContextApi.md#contextProvidersWithHttpInfo) | **GET** /v1/context/providers | The providers a context search can name — built in and configured — and how each is (never a key or a token).
 *ContextApi* | [**contextSearch**](docs/ContextApi.md#contextSearch) | **POST** /v1/context | One search across every knowledge provider — ranked across sources, packed to max_tokens, each passage saying where it came from.
@@ -482,6 +484,8 @@ Class | Method | HTTP request | Description
  - [ChatMessage](docs/ChatMessage.md)
  - [ChatMessageContent](docs/ChatMessageContent.md)
  - [CloudEvent](docs/CloudEvent.md)
+ - [CloudProfileList](docs/CloudProfileList.md)
+ - [CloudProfileListProfilesInner](docs/CloudProfileListProfilesInner.md)
  - [Context](docs/Context.md)
  - [ContextChunk](docs/ContextChunk.md)
  - [ContextChunkSource](docs/ContextChunkSource.md)

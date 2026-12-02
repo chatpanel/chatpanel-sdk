@@ -60,6 +60,8 @@ import 'package:chatpanel/src/model/chat_content_part.dart';
 import 'package:chatpanel/src/model/chat_message.dart';
 import 'package:chatpanel/src/model/chat_message_content.dart';
 import 'package:chatpanel/src/model/cloud_event.dart';
+import 'package:chatpanel/src/model/cloud_profile_list.dart';
+import 'package:chatpanel/src/model/cloud_profile_list_profiles_inner.dart';
 import 'package:chatpanel/src/model/context.dart';
 import 'package:chatpanel/src/model/context_chunk.dart';
 import 'package:chatpanel/src/model/context_chunk_source.dart';
@@ -374,6 +376,8 @@ part 'serializers.g.dart';
   ChatMessage,
   ChatMessageContent,
   CloudEvent,
+  CloudProfileList,
+  CloudProfileListProfilesInner,
   Context,
   ContextChunk,
   ContextChunkSource,
@@ -883,6 +887,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbGraphResponsePathInner)]),
         () => ListBuilder<KbGraphResponsePathInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(CloudProfileListProfilesInner)]),
+        () => ListBuilder<CloudProfileListProfilesInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(Project)]),

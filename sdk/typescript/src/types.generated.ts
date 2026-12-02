@@ -867,6 +867,20 @@ export interface ContextResponse {
   ms?: number;
 }
 
+export interface CloudProfileList {
+  profiles: Array<{
+    /** aws: the shared credentials file (any S3-compatible store, Bedrock) · oci: an OCI config profile (OCI Object Storage, its own API). */
+    from: "aws" | "oci";
+    name: string;
+    region?: string;
+    /** The profile's endpoint_url */
+    endpoint?: string;
+    usable: boolean;
+    /** Why a profile cannot sign here. */
+    why?: string;
+  }>;
+}
+
 export interface ContextProviderList {
   providers: Array<{
     id: string;
@@ -886,7 +900,7 @@ export interface ContextProviderList {
   }>;
 }
 
-/** One configured provider. bedrock: region, knowledgeBaseId, accessKeyId, secretAccessKey, sessionToken? · gateway: url (https), token, trusted? · bucket: provider (oci|r2|aws|minio|b2|custom), endpoint?, namespace? (OCI), accountId? (R2), region, bucket, prefix, addressing (path|virtual), role (replica|builder), kbId, pollMinutes, credentials { accessKeyId, secretAccessKey }. */
+/** One configured provider. bedrock: region, knowledgeBaseId, accessKeyId, secretAccessKey, sessionToken? · gateway: url (https), token, trusted? · bucket: provider (oci|r2|aws|minio|b2|custom), endpoint?, namespace? (OCI), accountId? (R2), region, bucket, prefix, addressing (path|virtual), role (replica|builder), kbId, pollMinutes, credentials { accessKeyId, secretAccessKey } or { profile, from: aws|oci } (a profile on the gateway's computer — GET /v1/context/profiles; an OCI config profile signs OCI's own API and finds the namespace itself). A Bedrock source may also name credentials { profile }. */
 export interface ContextProviderEdit {
   id: string;
   kind?: "bedrock" | "gateway" | "bucket";

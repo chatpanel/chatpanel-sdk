@@ -107,6 +107,7 @@ export const OPERATIONS = {
   "knowledge.pages": { id: "knowledge.pages", method: "GET", path: "/v1/kb/{id}/pages", auth: "open", since: "0.147.0", stream: null, pathParams: ["id"], queryParams: ["doc"] },
   "knowledge.reveal": { id: "knowledge.reveal", method: "POST", path: "/v1/kb/{id}/reveal", auth: "token", since: "0.147.0", stream: null, pathParams: ["id"], queryParams: [] },
   "context.search": { id: "context.search", method: "POST", path: "/v1/context", auth: "open", since: "0.147.0", stream: null, pathParams: [], queryParams: [] },
+  "context.profiles": { id: "context.profiles", method: "GET", path: "/v1/context/profiles", auth: "token", since: "0.148.0", stream: null, pathParams: [], queryParams: [] },
   "context.providers": { id: "context.providers", method: "GET", path: "/v1/context/providers", auth: "open", since: "0.147.0", stream: null, pathParams: [], queryParams: [] },
   "context.configureProviders": { id: "context.configureProviders", method: "POST", path: "/v1/context/providers", auth: "token", since: "0.147.0", stream: null, pathParams: [], queryParams: [] },
   "context.testProvider": { id: "context.testProvider", method: "POST", path: "/v1/context/providers/{id}/test", auth: "token", since: "0.147.0", stream: null, pathParams: ["id"], queryParams: [] },
@@ -932,6 +933,10 @@ export class ContextApi {
   /** One search across every knowledge provider — ranked across sources, packed to max_tokens, each passage saying where it came from. `sources` picks the providers: `kb:*` (every base, the default), `kb:<id>`, `web`, `web:<api>` (a search API the person added, e.g. `web:brave`), `bedrock:<id>`, `gw:<id>` (another ChatPanel gateway) or `gw:<id>:kb:<base>`. Every provider is asked in parallel with its own deadline; the answers are normalized, deduplicated, fused by rank across providers (their scores are not comparable), reordered by the gateway's reranker when it answers, and packed greedily to `max_tokens`. `providers` says, per provider, how long it took, how many passages it gave and why it did not answer. A REMOTE provider gets the query after the deterministic redaction and is not asked when redaction fails; a gateway the person marked `trusted` gets it as typed. A caller without the token reaches the bases its grants allow and the web search, never a provider that spends the person's cloud account. — Gateway 0.147.0+. */
   search(body: T.ContextRequest, opts?: RequestOptions): Promise<T.ContextResponse> {
     return this.rt.request(OPERATIONS["context.search"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** The cloud profiles on the gateway's computer a source can sign with — names, never a key. Read from the shared credentials file (`~/.aws/credentials` + `~/.aws/config`, or `AWS_SHARED_CREDENTIALS_FILE` / `AWS_CONFIG_FILE`) and the OCI config (`~/.oci/config`, or `OCI_CLI_CONFIG_FILE`). A bucket or Bedrock source names one as `credentials: { profile, from }`; the gateway reads its keys from the file at each call. A profile that signs another way (SSO, `credential_process`, a role) is listed with `usable: false` and why. — Requires the gateway token. Gateway 0.148.0+. */
+  profiles(opts?: RequestOptions): Promise<T.CloudProfileList> {
+    return this.rt.request(OPERATIONS["context.profiles"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
   }
   /** The providers a context search can name — built in and configured — and how each is (never a key or a token). — Gateway 0.147.0+. */
   providers(opts?: RequestOptions): Promise<T.ContextProviderList> {

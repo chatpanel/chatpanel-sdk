@@ -5,6 +5,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**context_configure_providers**](ContextApi.md#context_configure_providers) | **POST** /v1/context/providers | Add, change or remove configured providers — a Bedrock knowledge base, another gateway, a team bucket. Keys are write-only.
+[**context_profiles**](ContextApi.md#context_profiles) | **GET** /v1/context/profiles | The cloud profiles on the gateway's computer a source can sign with — names, never a key.
 [**context_providers**](ContextApi.md#context_providers) | **GET** /v1/context/providers | The providers a context search can name — built in and configured — and how each is (never a key or a token).
 [**context_search**](ContextApi.md#context_search) | **POST** /v1/context | One search across every knowledge provider — ranked across sources, packed to max_tokens, each passage saying where it came from.
 [**context_sync_bucket**](ContextApi.md#context_sync_bucket) | **POST** /v1/context/providers/{id}/sync | Run a team bucket now — a builder indexes what changed and publishes the next revision; a replica fetches it.
@@ -38,6 +39,33 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## context_profiles
+
+> models::CloudProfileList context_profiles()
+The cloud profiles on the gateway's computer a source can sign with — names, never a key.
+
+Read from the shared credentials file (`~/.aws/credentials` + `~/.aws/config`, or `AWS_SHARED_CREDENTIALS_FILE` / `AWS_CONFIG_FILE`) and the OCI config (`~/.oci/config`, or `OCI_CLI_CONFIG_FILE`). A bucket or Bedrock source names one as `credentials: { profile, from }`; the gateway reads its keys from the file at each call. A profile that signs another way (SSO, `credential_process`, a role) is listed with `usable: false` and why. 
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**models::CloudProfileList**](CloudProfileList.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
