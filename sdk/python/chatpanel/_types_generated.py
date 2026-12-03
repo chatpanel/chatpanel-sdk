@@ -596,6 +596,42 @@ class ContextProviderEdit(TypedDict, total=False):
     remove: NotRequired[bool]
 
 
+class Destination(TypedDict, total=False):
+    """Where the gateway can send a turn — an API provider or a local CLI agent. The key is never returned."""
+    id: str  # Its name ("Example AI", "claude").
+    type: Literal["api", "agent"]
+    models: List[str]
+    baseUrl: NotRequired[str]  # api: the provider's base URL.
+    protocol: NotRequired[Literal["openai", "anthropic"]]  # api: the API shape it speaks.
+    hasKey: NotRequired[bool]  # api: a key is saved.
+    agent: NotRequired[str]  # agent: the bridge agent that runs it.
+    service: NotRequired[str]  # Set when an engine the Runtime started serves it.
+    fromEndpoint: NotRequired[bool]  # Made from a panel endpoint; deleting that endpoint removes it.
+    endpointId: NotRequired[str]
+
+
+class DestinationInput(TypedDict, total=False):
+    """DestinationInput"""
+    id: str  # Letters, numbers, spaces and . _ : @ + ( ) - ; no slashes.
+    type: NotRequired[Literal["api", "agent"]]
+    models: NotRequired[Union[List[str], str]]
+    baseUrl: NotRequired[str]  # api: required, http(s).
+    protocol: NotRequired[Literal["openai", "anthropic"]]
+    apiKey: NotRequired[str]  # api: write-only. Leave out to keep the saved one (same address only).
+    agent: NotRequired[str]
+
+
+class DestinationList(TypedDict, total=False):
+    """DestinationList"""
+    destinations: List["Destination"]
+
+
+class DestinationSaved(TypedDict, total=False):
+    """DestinationSaved"""
+    destination: "Destination"
+    keyDropped: bool  # The saved key was not kept because the address changed — ask for it again.
+
+
 class KbCreateRequest(TypedDict, total=False):
     """KbCreateRequest"""
     id: NotRequired[str]  # Chosen by the caller; made up when absent.

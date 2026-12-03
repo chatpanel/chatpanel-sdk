@@ -17,6 +17,7 @@ import 'package:chatpanel/src/api/capabilities_api.dart';
 import 'package:chatpanel/src/api/chat_api.dart';
 import 'package:chatpanel/src/api/context_api.dart';
 import 'package:chatpanel/src/api/contexts_api.dart';
+import 'package:chatpanel/src/api/destinations_api.dart';
 import 'package:chatpanel/src/api/engines_api.dart';
 import 'package:chatpanel/src/api/events_api.dart';
 import 'package:chatpanel/src/api/fusions_api.dart';
@@ -175,6 +176,12 @@ class Chatpanel {
   /// by doing that all interceptors will not be executed
   ContextsApi getContextsApi() {
     return ContextsApi(dio, serializers);
+  }
+
+  /// Get DestinationsApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  DestinationsApi getDestinationsApi() {
+    return DestinationsApi(dio, serializers);
   }
 
   /// Get EnginesApi instance, base route and serializer can be overridden by a given but be careful,

@@ -92,6 +92,13 @@ import 'package:chatpanel/src/model/decide_question.dart';
 import 'package:chatpanel/src/model/decide_question_options_inner.dart';
 import 'package:chatpanel/src/model/decide_request.dart';
 import 'package:chatpanel/src/model/decide_response.dart';
+import 'package:chatpanel/src/model/destination.dart';
+import 'package:chatpanel/src/model/destination_input.dart';
+import 'package:chatpanel/src/model/destination_input_models.dart';
+import 'package:chatpanel/src/model/destination_list.dart';
+import 'package:chatpanel/src/model/destination_saved.dart';
+import 'package:chatpanel/src/model/destinations_delete200_response.dart';
+import 'package:chatpanel/src/model/destinations_get200_response.dart';
 import 'package:chatpanel/src/model/detect_request.dart';
 import 'package:chatpanel/src/model/detect_response.dart';
 import 'package:chatpanel/src/model/detected_entity.dart';
@@ -410,6 +417,13 @@ part 'serializers.g.dart';
   DecideQuestionOptionsInner,
   DecideRequest,
   DecideResponse,
+  Destination,
+  DestinationInput,
+  DestinationInputModels,
+  DestinationList,
+  DestinationSaved,
+  DestinationsDelete200Response,
+  DestinationsGet200Response,
   DetectRequest,
   DetectResponse,
   DetectedEntity,
@@ -783,6 +797,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(IngestRequestUpsertsInner)]),
         () => ListBuilder<IngestRequestUpsertsInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(Destination)]),
+        () => ListBuilder<Destination>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ReadSection)]),

@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.54.0
+- API version: 0.55.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.54.0</version>
+  <version>0.55.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.54.0"
+compile "net.chatpanel:chatpanel-sdk:0.55.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.54.0.jar`
+- `target/chatpanel-sdk-0.55.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -206,6 +206,16 @@ Class | Method | HTTP request | Description
 *ContextsApi* | [**contextsScopeWithHttpInfo**](docs/ContextsApi.md#contextsScopeWithHttpInfo) | **GET** /v1/contexts/{contextId}/scope | What a turn inside a context searches (its item ids) and the one line it is told.
 *ContextsApi* | [**contextsSuggest**](docs/ContextsApi.md#contextsSuggest) | **POST** /v1/contexts/suggest | Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself.
 *ContextsApi* | [**contextsSuggestWithHttpInfo**](docs/ContextsApi.md#contextsSuggestWithHttpInfo) | **POST** /v1/contexts/suggest | Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself.
+*DestinationsApi* | [**destinationsAdd**](docs/DestinationsApi.md#destinationsAdd) | **POST** /v1/destinations | Add one destination. A name already in use is refused (409), never overwritten.
+*DestinationsApi* | [**destinationsAddWithHttpInfo**](docs/DestinationsApi.md#destinationsAddWithHttpInfo) | **POST** /v1/destinations | Add one destination. A name already in use is refused (409), never overwritten.
+*DestinationsApi* | [**destinationsDelete**](docs/DestinationsApi.md#destinationsDelete) | **DELETE** /v1/destinations/{id} | Remove one destination.
+*DestinationsApi* | [**destinationsDeleteWithHttpInfo**](docs/DestinationsApi.md#destinationsDeleteWithHttpInfo) | **DELETE** /v1/destinations/{id} | Remove one destination.
+*DestinationsApi* | [**destinationsGet**](docs/DestinationsApi.md#destinationsGet) | **GET** /v1/destinations/{id} | One destination. Never a key.
+*DestinationsApi* | [**destinationsGetWithHttpInfo**](docs/DestinationsApi.md#destinationsGetWithHttpInfo) | **GET** /v1/destinations/{id} | One destination. Never a key.
+*DestinationsApi* | [**destinationsList**](docs/DestinationsApi.md#destinationsList) | **GET** /v1/destinations | The gateway&#39;s own models — every API provider and local agent it can route a turn to. Never a key.
+*DestinationsApi* | [**destinationsListWithHttpInfo**](docs/DestinationsApi.md#destinationsListWithHttpInfo) | **GET** /v1/destinations | The gateway&#39;s own models — every API provider and local agent it can route a turn to. Never a key.
+*DestinationsApi* | [**destinationsUpdate**](docs/DestinationsApi.md#destinationsUpdate) | **PUT** /v1/destinations/{id} | Change one destination; an &#x60;id&#x60; in the body different from the path renames it.
+*DestinationsApi* | [**destinationsUpdateWithHttpInfo**](docs/DestinationsApi.md#destinationsUpdateWithHttpInfo) | **PUT** /v1/destinations/{id} | Change one destination; an &#x60;id&#x60; in the body different from the path renames it.
 *EnginesApi* | [**enginesAppendEntry**](docs/EnginesApi.md#enginesAppendEntry) | **POST** /v1/engines/{engineKey}/entries | Append a ledger entry for an engine.
 *EnginesApi* | [**enginesAppendEntryWithHttpInfo**](docs/EnginesApi.md#enginesAppendEntryWithHttpInfo) | **POST** /v1/engines/{engineKey}/entries | Append a ledger entry for an engine.
 *EnginesApi* | [**enginesCard**](docs/EnginesApi.md#enginesCard) | **GET** /v1/engines/{engineKey}/card | One engine&#39;s card, optionally with entries.
@@ -516,6 +526,13 @@ Class | Method | HTTP request | Description
  - [DecideQuestionOptionsInner](docs/DecideQuestionOptionsInner.md)
  - [DecideRequest](docs/DecideRequest.md)
  - [DecideResponse](docs/DecideResponse.md)
+ - [Destination](docs/Destination.md)
+ - [DestinationInput](docs/DestinationInput.md)
+ - [DestinationInputModels](docs/DestinationInputModels.md)
+ - [DestinationList](docs/DestinationList.md)
+ - [DestinationSaved](docs/DestinationSaved.md)
+ - [DestinationsDelete200Response](docs/DestinationsDelete200Response.md)
+ - [DestinationsGet200Response](docs/DestinationsGet200Response.md)
  - [DetectRequest](docs/DetectRequest.md)
  - [DetectResponse](docs/DetectResponse.md)
  - [DetectedEntity](docs/DetectedEntity.md)

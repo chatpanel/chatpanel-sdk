@@ -107,6 +107,11 @@ OPERATIONS: Dict[str, Operation] = {
     "knowledge.pages": Operation(id="knowledge.pages", method="GET", path="/v1/kb/{id}/pages", auth="open", since="0.147.0", stream=None, path_params=("id",), query_params=("doc",)),
     "knowledge.reveal": Operation(id="knowledge.reveal", method="POST", path="/v1/kb/{id}/reveal", auth="token", since="0.147.0", stream=None, path_params=("id",), query_params=()),
     "context.search": Operation(id="context.search", method="POST", path="/v1/context", auth="open", since="0.147.0", stream=None, path_params=(), query_params=()),
+    "destinations.list": Operation(id="destinations.list", method="GET", path="/v1/destinations", auth="token", since="0.152.0", stream=None, path_params=(), query_params=()),
+    "destinations.add": Operation(id="destinations.add", method="POST", path="/v1/destinations", auth="token", since="0.152.0", stream=None, path_params=(), query_params=()),
+    "destinations.get": Operation(id="destinations.get", method="GET", path="/v1/destinations/{id}", auth="token", since="0.152.0", stream=None, path_params=("id",), query_params=()),
+    "destinations.update": Operation(id="destinations.update", method="PUT", path="/v1/destinations/{id}", auth="token", since="0.152.0", stream=None, path_params=("id",), query_params=()),
+    "destinations.delete": Operation(id="destinations.delete", method="DELETE", path="/v1/destinations/{id}", auth="token", since="0.152.0", stream=None, path_params=("id",), query_params=()),
     "context.profiles": Operation(id="context.profiles", method="GET", path="/v1/context/profiles", auth="token", since="0.148.0", stream=None, path_params=(), query_params=()),
     "context.providers": Operation(id="context.providers", method="GET", path="/v1/context/providers", auth="open", since="0.147.0", stream=None, path_params=(), query_params=()),
     "context.configureProviders": Operation(id="context.configureProviders", method="POST", path="/v1/context/providers", auth="token", since="0.147.0", stream=None, path_params=(), query_params=()),
@@ -735,6 +740,33 @@ class ContextApi:
         return self._rt.request(OPERATIONS["context.uploadToBucket"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
 
 
+class DestinationsApi:
+    """The gateway's own models — API providers and local agents it routes to — listed and edited one at a time."""
+
+    def __init__(self, rt: Runtime) -> None:
+        self._rt = rt
+
+    def list(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.DestinationList":
+        """The gateway's own models — every API provider and local agent it can route a turn to. Never a key. Each API destination says `hasKey` in place of its key, which is write-only. Edit them one at a time with `PUT`/`DELETE /v1/destinations/{id}` — never by replacing the whole list, so a client never deletes what another added. — Requires the gateway token. Gateway 0.152.0+."""
+        return self._rt.request(OPERATIONS["destinations.list"], path={}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def add(self, body: "T.DestinationInput", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.DestinationSaved":
+        """Add one destination. A name already in use is refused (409), never overwritten. — Requires the gateway token. Gateway 0.152.0+."""
+        return self._rt.request(OPERATIONS["destinations.add"], path={}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def get(self, id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """One destination. Never a key. — Requires the gateway token. Gateway 0.152.0+."""
+        return self._rt.request(OPERATIONS["destinations.get"], path={"id": id}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def update(self, id: str, body: "T.DestinationInput", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.DestinationSaved":
+        """Change one destination; an `id` in the body different from the path renames it. The saved key is kept across an edit or a rename only while the base URL is the same host and path. Point the destination at another address without a new `apiKey` and the key is dropped (`keyDropped: true`) — it was given for that host and is never sent to another. — Requires the gateway token. Gateway 0.152.0+."""
+        return self._rt.request(OPERATIONS["destinations.update"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def delete(self, id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Remove one destination. — Requires the gateway token. Gateway 0.152.0+."""
+        return self._rt.request(OPERATIONS["destinations.delete"], path={"id": id}, query=None, headers=headers, body=None, timeout=timeout)
+
+
 class EnginesApi:
     """The model ledger — every engine's card."""
 
@@ -941,6 +973,7 @@ class Api:
         self.retrieval = RetrievalApi(rt)
         self.knowledge = KnowledgeApi(rt)
         self.context = ContextApi(rt)
+        self.destinations = DestinationsApi(rt)
         self.engines = EnginesApi(rt)
         self.skills = SkillsApi(rt)
         self.a2a = A2aApi(rt)

@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.54.0
+  version: 0.55.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -62,6 +62,8 @@ security:
 tags:
   - name: gateway
     description: Liveness, identity and pairing.
+  - name: destinations
+    description: The gateway's own models — API providers and local agents it routes to — listed and edited one at a time.
   - name: contexts
     description: What chats, notes and meetings are about, across kinds — made, filed and suggested.
   - name: models
@@ -2547,6 +2549,117 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/ContextResponse' }
         '400': { $ref: '#/components/responses/Error' }
+  /v1/destinations:
+    get:
+      operationId: destinations.list
+      tags: [destinations]
+      summary: The gateway's own models — every API provider and local agent it can route a turn to. Never a key.
+      description: |
+        Each API destination says `hasKey` in place of its key, which is write-only. Edit them one at a time with
+        `PUT`/`DELETE /v1/destinations/{id}` — never by replacing the whole list, so a client never deletes what
+        another added.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.152.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      responses:
+        '200':
+          description: The destinations.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DestinationList' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      operationId: destinations.add
+      tags: [destinations]
+      summary: Add one destination. A name already in use is refused (409), never overwritten.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.152.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DestinationInput' }
+      responses:
+        '201':
+          description: The destination as saved.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DestinationSaved' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Error' }
+  /v1/destinations/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, maxLength: 80 }
+        description: The destination's name, URL-encoded ("Example%20AI").
+    get:
+      operationId: destinations.get
+      tags: [destinations]
+      summary: One destination. Never a key.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.152.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      responses:
+        '200':
+          description: The destination.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [destination]
+                properties:
+                  destination: { $ref: '#/components/schemas/Destination' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+    put:
+      operationId: destinations.update
+      tags: [destinations]
+      summary: Change one destination; an `id` in the body different from the path renames it.
+      description: |
+        The saved key is kept across an edit or a rename only while the base URL is the same host and path. Point
+        the destination at another address without a new `apiKey` and the key is dropped (`keyDropped: true`) — it
+        was given for that host and is never sent to another.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.152.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DestinationInput' }
+      responses:
+        '200':
+          description: The destination as saved.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DestinationSaved' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+    delete:
+      operationId: destinations.delete
+      tags: [destinations]
+      summary: Remove one destination.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.152.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      responses:
+        '200':
+          description: Removed.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [deleted]
+                properties:
+                  deleted: { type: string }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
   /v1/context/profiles:
     get:
       operationId: context.profiles
@@ -4843,6 +4956,44 @@ components:
         enabled: { type: boolean }
         remove: { type: boolean }
       additionalProperties: true
+    Destination:
+      type: object
+      description: Where the gateway can send a turn — an API provider or a local CLI agent. The key is never returned.
+      required: [id, type, models]
+      properties:
+        id: { type: string, description: "Its name (\"Example AI\", \"claude\")." }
+        type: { type: string, enum: [api, agent] }
+        models: { type: array, items: { type: string } }
+        baseUrl: { type: string, description: 'api: the provider''s base URL.' }
+        protocol: { type: string, enum: [openai, anthropic], description: 'api: the API shape it speaks.' }
+        hasKey: { type: boolean, description: 'api: a key is saved.' }
+        agent: { type: string, description: 'agent: the bridge agent that runs it.' }
+        service: { type: string, description: 'Set when an engine the Runtime started serves it.' }
+        fromEndpoint: { type: boolean, description: 'Made from a panel endpoint; deleting that endpoint removes it.' }
+        endpointId: { type: string }
+      additionalProperties: true
+    DestinationInput:
+      type: object
+      required: [id]
+      properties:
+        id: { type: string, maxLength: 80, description: 'Letters, numbers, spaces and . _ : @ + ( ) - ; no slashes.' }
+        type: { type: string, enum: [api, agent], default: api }
+        models: { oneOf: [{ type: array, items: { type: string } }, { type: string, description: 'comma separated' }] }
+        baseUrl: { type: string, description: 'api: required, http(s).' }
+        protocol: { type: string, enum: [openai, anthropic], default: openai }
+        apiKey: { type: string, description: 'api: write-only. Leave out to keep the saved one (same address only).' }
+        agent: { type: string }
+    DestinationList:
+      type: object
+      required: [destinations]
+      properties:
+        destinations: { type: array, items: { $ref: '#/components/schemas/Destination' } }
+    DestinationSaved:
+      type: object
+      required: [destination, keyDropped]
+      properties:
+        destination: { $ref: '#/components/schemas/Destination' }
+        keyDropped: { type: boolean, description: 'The saved key was not kept because the address changed — ask for it again.' }
     KbCreateRequest:
       type: object
       properties:

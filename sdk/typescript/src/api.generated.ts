@@ -107,6 +107,11 @@ export const OPERATIONS = {
   "knowledge.pages": { id: "knowledge.pages", method: "GET", path: "/v1/kb/{id}/pages", auth: "open", since: "0.147.0", stream: null, pathParams: ["id"], queryParams: ["doc"] },
   "knowledge.reveal": { id: "knowledge.reveal", method: "POST", path: "/v1/kb/{id}/reveal", auth: "token", since: "0.147.0", stream: null, pathParams: ["id"], queryParams: [] },
   "context.search": { id: "context.search", method: "POST", path: "/v1/context", auth: "open", since: "0.147.0", stream: null, pathParams: [], queryParams: [] },
+  "destinations.list": { id: "destinations.list", method: "GET", path: "/v1/destinations", auth: "token", since: "0.152.0", stream: null, pathParams: [], queryParams: [] },
+  "destinations.add": { id: "destinations.add", method: "POST", path: "/v1/destinations", auth: "token", since: "0.152.0", stream: null, pathParams: [], queryParams: [] },
+  "destinations.get": { id: "destinations.get", method: "GET", path: "/v1/destinations/{id}", auth: "token", since: "0.152.0", stream: null, pathParams: ["id"], queryParams: [] },
+  "destinations.update": { id: "destinations.update", method: "PUT", path: "/v1/destinations/{id}", auth: "token", since: "0.152.0", stream: null, pathParams: ["id"], queryParams: [] },
+  "destinations.delete": { id: "destinations.delete", method: "DELETE", path: "/v1/destinations/{id}", auth: "token", since: "0.152.0", stream: null, pathParams: ["id"], queryParams: [] },
   "context.profiles": { id: "context.profiles", method: "GET", path: "/v1/context/profiles", auth: "token", since: "0.148.0", stream: null, pathParams: [], queryParams: [] },
   "context.providers": { id: "context.providers", method: "GET", path: "/v1/context/providers", auth: "open", since: "0.147.0", stream: null, pathParams: [], queryParams: [] },
   "context.configureProviders": { id: "context.configureProviders", method: "POST", path: "/v1/context/providers", auth: "token", since: "0.147.0", stream: null, pathParams: [], queryParams: [] },
@@ -975,6 +980,36 @@ export class ContextApi {
   }
 }
 
+/** The gateway's own models — API providers and local agents it routes to — listed and edited one at a time. */
+export class DestinationsApi {
+  private readonly rt: Runtime;
+  constructor(rt: Runtime) { this.rt = rt; }
+  /** The gateway's own models — every API provider and local agent it can route a turn to. Never a key. Each API destination says `hasKey` in place of its key, which is write-only. Edit them one at a time with `PUT`/`DELETE /v1/destinations/{id}` — never by replacing the whole list, so a client never deletes what another added. — Requires the gateway token. Gateway 0.152.0+. */
+  list(opts?: RequestOptions): Promise<T.DestinationList> {
+    return this.rt.request(OPERATIONS["destinations.list"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Add one destination. A name already in use is refused (409), never overwritten. — Requires the gateway token. Gateway 0.152.0+. */
+  add(body: T.DestinationInput, opts?: RequestOptions): Promise<T.DestinationSaved> {
+    return this.rt.request(OPERATIONS["destinations.add"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** One destination. Never a key. — Requires the gateway token. Gateway 0.152.0+. */
+  get(id: string, opts?: RequestOptions): Promise<{
+    destination: T.Destination;
+  }> {
+    return this.rt.request(OPERATIONS["destinations.get"], { path: { id }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Change one destination; an `id` in the body different from the path renames it. The saved key is kept across an edit or a rename only while the base URL is the same host and path. Point the destination at another address without a new `apiKey` and the key is dropped (`keyDropped: true`) — it was given for that host and is never sent to another. — Requires the gateway token. Gateway 0.152.0+. */
+  update(id: string, body: T.DestinationInput, opts?: RequestOptions): Promise<T.DestinationSaved> {
+    return this.rt.request(OPERATIONS["destinations.update"], { path: { id }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Remove one destination. — Requires the gateway token. Gateway 0.152.0+. */
+  delete(id: string, opts?: RequestOptions): Promise<{
+    deleted: string;
+  }> {
+    return this.rt.request(OPERATIONS["destinations.delete"], { path: { id }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+}
+
 /** The model ledger — every engine's card. */
 export class EnginesApi {
   private readonly rt: Runtime;
@@ -1273,6 +1308,7 @@ export function buildApi(rt: Runtime) {
     retrieval: new RetrievalApi(rt),
     knowledge: new KnowledgeApi(rt),
     context: new ContextApi(rt),
+    destinations: new DestinationsApi(rt),
     engines: new EnginesApi(rt),
     skills: new SkillsApi(rt),
     a2a: new A2aApi(rt),

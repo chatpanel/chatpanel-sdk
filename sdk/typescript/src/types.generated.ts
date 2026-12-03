@@ -910,6 +910,51 @@ export interface ContextProviderEdit {
   [key: string]: unknown;
 }
 
+/** Where the gateway can send a turn — an API provider or a local CLI agent. The key is never returned. */
+export interface Destination {
+  /** Its name ("Example AI", "claude"). */
+  id: string;
+  type: "api" | "agent";
+  models: Array<string>;
+  /** api: the provider's base URL. */
+  baseUrl?: string;
+  /** api: the API shape it speaks. */
+  protocol?: "openai" | "anthropic";
+  /** api: a key is saved. */
+  hasKey?: boolean;
+  /** agent: the bridge agent that runs it. */
+  agent?: string;
+  /** Set when an engine the Runtime started serves it. */
+  service?: string;
+  /** Made from a panel endpoint; deleting that endpoint removes it. */
+  fromEndpoint?: boolean;
+  endpointId?: string;
+  [key: string]: unknown;
+}
+
+export interface DestinationInput {
+  /** Letters, numbers, spaces and . _ : @ + ( ) - ; no slashes. */
+  id: string;
+  type?: "api" | "agent";
+  models?: Array<string> | string;
+  /** api: required, http(s). */
+  baseUrl?: string;
+  protocol?: "openai" | "anthropic";
+  /** api: write-only. Leave out to keep the saved one (same address only). */
+  apiKey?: string;
+  agent?: string;
+}
+
+export interface DestinationList {
+  destinations: Array<Destination>;
+}
+
+export interface DestinationSaved {
+  destination: Destination;
+  /** The saved key was not kept because the address changed — ask for it again. */
+  keyDropped: boolean;
+}
+
 export interface KbCreateRequest {
   /** Chosen by the caller; made up when absent. */
   id?: string;
