@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.57.0
+  version: 0.58.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -5300,6 +5300,49 @@ paths:
       x-chatpanel-since: 0.141.0
       x-chatpanel-auth: token
       x-chatpanel-scope: on this machine
+  /v1/contexts/turn:
+    get:
+      description: |
+        For a client that holds no records of its own (a CLI, a phone, an eval): the binders `chat` is filed in and those
+        `named`, only the ones the caller may use. `turn` is null when the chat is in none.
+      operationId: contexts.turn
+      parameters:
+      - description: The chat's id (`chat:<id>` or the bare id).
+        explode: true
+        in: query
+        name: chat
+        required: true
+        schema:
+          type: string
+        style: form
+      - description: "Binder (context) ids put on this turn, comma-separated."
+        explode: true
+        in: query
+        name: named
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/contexts_turn_200_response"
+          description: "The turn, or null."
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: "What a chat turn inside its binders is given — the members to search\
+        \ first and only, a hint line, the binders' instructions, the knowledge bases\
+        \ its refs bring, the tools it narrows to."
+      tags:
+      - contexts
+      x-chatpanel-since: 0.162.0
+      x-chatpanel-auth: token
+      x-chatpanel-scope: on this machine
   /v1/contexts/{contextId}/resources:
     parameters:
     - $ref: "#/components/parameters/ContextId"
@@ -6219,6 +6262,65 @@ components:
       - keywords
       - title
       - updatedAt
+    ContextTurn:
+      example:
+        ids:
+        - ids
+        - ids
+        line: line
+        instructions: instructions
+        bases:
+        - id: id
+          title: title
+          folder: true
+        - id: id
+          title: title
+          folder: true
+        tools:
+          mcp_servers:
+          - mcp_servers
+          - mcp_servers
+          skills:
+          - skills
+          - skills
+        names:
+        - names
+        - names
+        contextIds:
+        - contextIds
+        - contextIds
+      nullable: true
+      properties:
+        ids:
+          description: The binders' members — searched first and only.
+          items:
+            type: string
+          type: array
+          default: null
+        line:
+          description: One line for the hint on the last user message.
+          type: string
+        instructions:
+          description: The binders' instructions
+          type: string
+        bases:
+          items:
+            $ref: "#/components/schemas/ContextTurn_bases_inner"
+          type: array
+          default: null
+        tools:
+          $ref: "#/components/schemas/ContextTurn_tools"
+        names:
+          items:
+            type: string
+          type: array
+          default: null
+        contextIds:
+          items:
+            type: string
+          type: array
+          default: null
+      type: object
     ContextRef:
       example:
         key: key
@@ -15094,6 +15196,43 @@ components:
           maxItems: 500
           type: array
           default: null
+    contexts_turn_200_response:
+      example:
+        ok: true
+        turn:
+          ids:
+          - ids
+          - ids
+          line: line
+          instructions: instructions
+          bases:
+          - id: id
+            title: title
+            folder: true
+          - id: id
+            title: title
+            folder: true
+          tools:
+            mcp_servers:
+            - mcp_servers
+            - mcp_servers
+            skills:
+            - skills
+            - skills
+          names:
+          - names
+          - names
+          contextIds:
+          - contextIds
+          - contextIds
+      properties:
+        ok:
+          type: boolean
+        turn:
+          $ref: "#/components/schemas/ContextTurn"
+      required:
+      - ok
+      - turn
     contexts_resources_request_add_inner:
       oneOf:
       - type: string
@@ -15234,6 +15373,39 @@ components:
           type: integer
         brief:
           type: integer
+    ContextTurn_bases_inner:
+      example:
+        id: id
+        title: title
+        folder: true
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        folder:
+          type: boolean
+    ContextTurn_tools:
+      example:
+        mcp_servers:
+        - mcp_servers
+        - mcp_servers
+        skills:
+        - skills
+        - skills
+      properties:
+        mcp_servers:
+          items:
+            type: string
+          nullable: true
+          type: array
+          default: null
+        skills:
+          items:
+            type: string
+          nullable: true
+          type: array
+          default: null
     ErrorResponse_error_oneOf:
       properties:
         message:

@@ -36,6 +36,7 @@ import net.chatpanel.sdk.models.ContextsResourcesRequest
 import net.chatpanel.sdk.models.ContextsScope200Response
 import net.chatpanel.sdk.models.ContextsSuggest200Response
 import net.chatpanel.sdk.models.ContextsSuggestRequest
+import net.chatpanel.sdk.models.ContextsTurn200Response
 import net.chatpanel.sdk.models.ErrorResponse
 import net.chatpanel.sdk.models.InlineObject
 
@@ -124,6 +125,15 @@ class ContextsApiTest : ShouldSpec() {
             // uncomment below to test contextsSuggest
             //val contextsSuggestRequest : ContextsSuggestRequest =  // ContextsSuggestRequest | 
             //val result : ContextsSuggest200Response = apiInstance.contextsSuggest(contextsSuggestRequest)
+            //result shouldBe ("TODO")
+        }
+
+        // to test contextsTurn
+        should("test contextsTurn") {
+            // uncomment below to test contextsTurn
+            //val chat : kotlin.String = chat_example // kotlin.String | The chat's id (`chat:<id>` or the bare id).
+            //val named : kotlin.String = named_example // kotlin.String | Binder (context) ids put on this turn, comma-separated.
+            //val result : ContextsTurn200Response = apiInstance.contextsTurn(chat, named)
             //result shouldBe ("TODO")
         }
 

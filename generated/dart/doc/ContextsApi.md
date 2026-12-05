@@ -19,6 +19,7 @@ Method | HTTP request | Description
 [**contextsResources**](ContextsApi.md#contextsresources) | **POST** /v1/contexts/{contextId}/resources | Add or take out members and refs in one typed list — the industry&#39;s &#x60;resources&#x60; (a Copilot Space&#39;s, an Anthropic session&#39;s).
 [**contextsScope**](ContextsApi.md#contextsscope) | **GET** /v1/contexts/{contextId}/scope | What a turn inside a context searches (its item ids) and the one line it is told.
 [**contextsSuggest**](ContextsApi.md#contextssuggest) | **POST** /v1/contexts/suggest | Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself.
+[**contextsTurn**](ContextsApi.md#contextsturn) | **GET** /v1/contexts/turn | What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders&#39; instructions, the knowledge bases its refs bring, the tools it narrows to.
 
 
 # **contextsCreate**
@@ -479,6 +480,55 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **contextsTurn**
+> ContextsTurn200Response contextsTurn(chat, named)
+
+What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders' instructions, the knowledge bases its refs bring, the tools it narrows to.
+
+For a client that holds no records of its own (a CLI, a phone, an eval): the binders `chat` is filed in and those `named`, only the ones the caller may use. `turn` is null when the chat is in none. 
+
+### Example
+```dart
+import 'package:chatpanel/api.dart';
+// TODO Configure API key authorization: tokenHeader
+//defaultApiClient.getAuthentication<ApiKeyAuth>('tokenHeader').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('tokenHeader').apiKeyPrefix = 'Bearer';
+
+final api = Chatpanel().getContextsApi();
+final String chat = chat_example; // String | The chat's id (`chat:<id>` or the bare id).
+final String named = named_example; // String | Binder (context) ids put on this turn, comma-separated.
+
+try {
+    final response = api.contextsTurn(chat, named);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling ContextsApi->contextsTurn: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **chat** | **String**| The chat's id (`chat:<id>` or the bare id). | 
+ **named** | **String**| Binder (context) ids put on this turn, comma-separated. | [optional] 
+
+### Return type
+
+[**ContextsTurn200Response**](ContextsTurn200Response.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

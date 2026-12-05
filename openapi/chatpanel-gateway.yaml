@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.57.0
+  version: 0.58.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -3600,6 +3600,33 @@ paths:
         '200': { $ref: '#/components/responses/ContextResult' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/Error' }
+  /v1/contexts/turn:
+    get:
+      operationId: contexts.turn
+      tags: [contexts]
+      summary: What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders' instructions, the knowledge bases its refs bring, the tools it narrows to.
+      description: |
+        For a client that holds no records of its own (a CLI, a phone, an eval): the binders `chat` is filed in and those
+        `named`, only the ones the caller may use. `turn` is null when the chat is in none.
+      x-chatpanel-since: '0.162.0'
+      x-chatpanel-auth: token
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      x-chatpanel-scope: on this machine
+      parameters:
+        - { name: chat, in: query, required: true, schema: { type: string }, description: The chat's id (`chat:<id>` or the bare id). }
+        - { name: named, in: query, required: false, schema: { type: string }, description: "Binder (context) ids put on this turn, comma-separated." }
+      responses:
+        '200':
+          description: The turn, or null.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, turn]
+                properties:
+                  ok: { type: boolean }
+                  turn: { $ref: '#/components/schemas/ContextTurn' }
+        '403': { $ref: '#/components/responses/Forbidden' }
   /v1/contexts/{contextId}/resources:
     parameters:
       - $ref: '#/components/parameters/ContextId'
@@ -4253,6 +4280,20 @@ components:
         mcp_servers: { type: [array, 'null'], items: { type: string }, description: "The MCP servers a turn inside it may find; null = every one (v2)." }
         skills: { type: [array, 'null'], items: { type: string }, description: "The skills a turn inside it may find; null = every one (v2)." }
         access: { $ref: '#/components/schemas/ContextAccess' }
+    ContextTurn:
+      type: [object, 'null']
+      properties:
+        ids: { type: array, items: { type: string }, description: The binders' members — searched first and only. }
+        line: { type: string, description: One line for the hint on the last user message. }
+        instructions: { type: string, description: The binders' instructions, as one block. }
+        bases: { type: array, items: { type: object, properties: { id: { type: string }, title: { type: string }, folder: { type: boolean } } } }
+        tools:
+          type: object
+          properties:
+            mcp_servers: { type: [array, 'null'], items: { type: string } }
+            skills: { type: [array, 'null'], items: { type: string } }
+        names: { type: array, items: { type: string } }
+        contextIds: { type: array, items: { type: string } }
     ContextRef:
       type: object
       required: [key, type]

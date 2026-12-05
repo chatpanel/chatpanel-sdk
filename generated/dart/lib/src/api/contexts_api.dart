@@ -19,6 +19,7 @@ import 'package:chatpanel/src/model/contexts_resources_request.dart';
 import 'package:chatpanel/src/model/contexts_scope200_response.dart';
 import 'package:chatpanel/src/model/contexts_suggest200_response.dart';
 import 'package:chatpanel/src/model/contexts_suggest_request.dart';
+import 'package:chatpanel/src/model/contexts_turn200_response.dart';
 import 'package:chatpanel/src/model/error_response.dart';
 import 'package:chatpanel/src/model/inline_object.dart';
 
@@ -1005,6 +1006,100 @@ class ContextsApi {
     }
 
     return Response<ContextsSuggest200Response>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders&#39; instructions, the knowledge bases its refs bring, the tools it narrows to.
+  /// For a client that holds no records of its own (a CLI, a phone, an eval): the binders &#x60;chat&#x60; is filed in and those &#x60;named&#x60;, only the ones the caller may use. &#x60;turn&#x60; is null when the chat is in none. 
+  ///
+  /// Parameters:
+  /// * [chat] - The chat's id (`chat:<id>` or the bare id).
+  /// * [named] - Binder (context) ids put on this turn, comma-separated.
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [ContextsTurn200Response] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<ContextsTurn200Response>> contextsTurn({ 
+    required String chat,
+    String? named,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/contexts/turn';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'tokenHeader',
+            'keyName': 'X-ChatPanel-Token',
+            'where': 'header',
+          },{
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'gatewayToken',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      r'chat': encodeQueryParameter(_serializers, chat, const FullType(String)),
+      if (named != null) r'named': encodeQueryParameter(_serializers, named, const FullType(String)),
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    ContextsTurn200Response? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(ContextsTurn200Response),
+      ) as ContextsTurn200Response;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<ContextsTurn200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

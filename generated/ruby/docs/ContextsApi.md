@@ -14,6 +14,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**contexts_resources**](ContextsApi.md#contexts_resources) | **POST** /v1/contexts/{contextId}/resources | Add or take out members and refs in one typed list — the industry&#39;s &#x60;resources&#x60; (a Copilot Space&#39;s, an Anthropic session&#39;s). |
 | [**contexts_scope**](ContextsApi.md#contexts_scope) | **GET** /v1/contexts/{contextId}/scope | What a turn inside a context searches (its item ids) and the one line it is told. |
 | [**contexts_suggest**](ContextsApi.md#contexts_suggest) | **POST** /v1/contexts/suggest | Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself. |
+| [**contexts_turn**](ContextsApi.md#contexts_turn) | **GET** /v1/contexts/turn | What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders&#39; instructions, the knowledge bases its refs bring, the tools it narrows to. |
 
 
 ## contexts_create
@@ -746,5 +747,83 @@ end
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## contexts_turn
+
+> <ContextsTurn200Response> contexts_turn(chat, opts)
+
+What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders' instructions, the knowledge bases its refs bring, the tools it narrows to.
+
+For a client that holds no records of its own (a CLI, a phone, an eval): the binders `chat` is filed in and those `named`, only the ones the caller may use. `turn` is null when the chat is in none. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::ContextsApi.new
+chat = 'chat_example' # String | The chat's id (`chat:<id>` or the bare id).
+opts = {
+  named: 'named_example' # String | Binder (context) ids put on this turn, comma-separated.
+}
+
+begin
+  # What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders' instructions, the knowledge bases its refs bring, the tools it narrows to.
+  result = api_instance.contexts_turn(chat, opts)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling ContextsApi->contexts_turn: #{e}"
+end
+```
+
+#### Using the contexts_turn_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<ContextsTurn200Response>, Integer, Hash)> contexts_turn_with_http_info(chat, opts)
+
+```ruby
+begin
+  # What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders' instructions, the knowledge bases its refs bring, the tools it narrows to.
+  data, status_code, headers = api_instance.contexts_turn_with_http_info(chat, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <ContextsTurn200Response>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling ContextsApi->contexts_turn_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **chat** | **String** | The chat&#39;s id (&#x60;chat:&lt;id&gt;&#x60; or the bare id). |  |
+| **named** | **String** | Binder (context) ids put on this turn, comma-separated. | [optional] |
+
+### Return type
+
+[**ContextsTurn200Response**](ContextsTurn200Response.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 

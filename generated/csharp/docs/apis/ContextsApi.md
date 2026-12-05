@@ -14,6 +14,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**ContextsResources**](ContextsApi.md#contextsresources) | **POST** /v1/contexts/{contextId}/resources | Add or take out members and refs in one typed list — the industry&#39;s &#x60;resources&#x60; (a Copilot Space&#39;s, an Anthropic session&#39;s). |
 | [**ContextsScope**](ContextsApi.md#contextsscope) | **GET** /v1/contexts/{contextId}/scope | What a turn inside a context searches (its item ids) and the one line it is told. |
 | [**ContextsSuggest**](ContextsApi.md#contextssuggest) | **POST** /v1/contexts/suggest | Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself. |
+| [**ContextsTurn**](ContextsApi.md#contextsturn) | **GET** /v1/contexts/turn | What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders&#39; instructions, the knowledge bases its refs bring, the tools it narrows to. |
 
 <a id="contextscreate"></a>
 # **ContextsCreate**
@@ -379,6 +380,44 @@ By words — the item's title and text against each context's name, keywords and
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The suggestions, best first. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="contextsturn"></a>
+# **ContextsTurn**
+> ContextsTurn200Response ContextsTurn (string chat, string named = null)
+
+What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders' instructions, the knowledge bases its refs bring, the tools it narrows to.
+
+For a client that holds no records of its own (a CLI, a phone, an eval): the binders `chat` is filed in and those `named`, only the ones the caller may use. `turn` is null when the chat is in none. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **chat** | **string** | The chat&#39;s id (&#x60;chat:&lt;id&gt;&#x60; or the bare id). |  |
+| **named** | **string** | Binder (context) ids put on this turn, comma-separated. | [optional]  |
+
+### Return type
+
+[**ContextsTurn200Response**](ContextsTurn200Response.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The turn, or null. |  -  |
 | **403** | The caller lacks the token this route needs. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)

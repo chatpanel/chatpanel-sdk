@@ -18,6 +18,8 @@ class Context(TypedDict, total=False):
     access: NotRequired["ContextAccess"]
 
 
+ContextTurn = Union[Dict[str, Any], None]
+
 class ContextRef(TypedDict, total=False):
     """ContextRef"""
     key: str  # `<type>:<id>`.

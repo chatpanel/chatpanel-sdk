@@ -36,6 +36,7 @@ import net.chatpanel.sdk.models.ContextsResourcesRequest
 import net.chatpanel.sdk.models.ContextsScope200Response
 import net.chatpanel.sdk.models.ContextsSuggest200Response
 import net.chatpanel.sdk.models.ContextsSuggestRequest
+import net.chatpanel.sdk.models.ContextsTurn200Response
 import net.chatpanel.sdk.models.ErrorResponse
 import net.chatpanel.sdk.models.InlineObject
 
@@ -801,6 +802,88 @@ open class ContextsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/contexts/suggest",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v1/contexts/turn
+     * What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders&#39; instructions, the knowledge bases its refs bring, the tools it narrows to.
+     * For a client that holds no records of its own (a CLI, a phone, an eval): the binders &#x60;chat&#x60; is filed in and those &#x60;named&#x60;, only the ones the caller may use. &#x60;turn&#x60; is null when the chat is in none. 
+     * @param chat The chat&#39;s id (&#x60;chat:&lt;id&gt;&#x60; or the bare id).
+     * @param named Binder (context) ids put on this turn, comma-separated. (optional)
+     * @return ContextsTurn200Response
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun contextsTurn(chat: kotlin.String, named: kotlin.String? = null) : ContextsTurn200Response {
+        val localVarResponse = contextsTurnWithHttpInfo(chat = chat, named = named)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as ContextsTurn200Response
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/contexts/turn
+     * What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders&#39; instructions, the knowledge bases its refs bring, the tools it narrows to.
+     * For a client that holds no records of its own (a CLI, a phone, an eval): the binders &#x60;chat&#x60; is filed in and those &#x60;named&#x60;, only the ones the caller may use. &#x60;turn&#x60; is null when the chat is in none. 
+     * @param chat The chat&#39;s id (&#x60;chat:&lt;id&gt;&#x60; or the bare id).
+     * @param named Binder (context) ids put on this turn, comma-separated. (optional)
+     * @return ApiResponse<ContextsTurn200Response?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun contextsTurnWithHttpInfo(chat: kotlin.String, named: kotlin.String?) : ApiResponse<ContextsTurn200Response?> {
+        val localVariableConfig = contextsTurnRequestConfig(chat = chat, named = named)
+
+        return request<Unit, ContextsTurn200Response>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation contextsTurn
+     *
+     * @param chat The chat&#39;s id (&#x60;chat:&lt;id&gt;&#x60; or the bare id).
+     * @param named Binder (context) ids put on this turn, comma-separated. (optional)
+     * @return RequestConfig
+     */
+    fun contextsTurnRequestConfig(chat: kotlin.String, named: kotlin.String?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("chat", listOf(chat.toString()))
+                if (named != null) {
+                    put("named", listOf(named.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/contexts/turn",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

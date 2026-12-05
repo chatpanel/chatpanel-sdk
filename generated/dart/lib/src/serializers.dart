@@ -76,6 +76,9 @@ import 'package:chatpanel/src/model/context_request.dart';
 import 'package:chatpanel/src/model/context_response.dart';
 import 'package:chatpanel/src/model/context_response_providers_value.dart';
 import 'package:chatpanel/src/model/context_test_provider200_response.dart';
+import 'package:chatpanel/src/model/context_turn.dart';
+import 'package:chatpanel/src/model/context_turn_bases_inner.dart';
+import 'package:chatpanel/src/model/context_turn_tools.dart';
 import 'package:chatpanel/src/model/context_upload_to_bucket200_response.dart';
 import 'package:chatpanel/src/model/context_upload_to_bucket_request.dart';
 import 'package:chatpanel/src/model/contexts_get200_response.dart';
@@ -89,6 +92,7 @@ import 'package:chatpanel/src/model/contexts_scope200_response.dart';
 import 'package:chatpanel/src/model/contexts_suggest200_response.dart';
 import 'package:chatpanel/src/model/contexts_suggest200_response_suggestions_inner.dart';
 import 'package:chatpanel/src/model/contexts_suggest_request.dart';
+import 'package:chatpanel/src/model/contexts_turn200_response.dart';
 import 'package:chatpanel/src/model/decide_answer.dart';
 import 'package:chatpanel/src/model/decide_answer_option.dart';
 import 'package:chatpanel/src/model/decide_option.dart';
@@ -408,6 +412,9 @@ part 'serializers.g.dart';
   ContextResponse,
   ContextResponseProvidersValue,
   ContextTestProvider200Response,
+  ContextTurn,
+  ContextTurnBasesInner,
+  ContextTurnTools,
   ContextUploadToBucket200Response,
   ContextUploadToBucketRequest,
   ContextsGet200Response,
@@ -421,6 +428,7 @@ part 'serializers.g.dart';
   ContextsSuggest200Response,
   ContextsSuggest200ResponseSuggestionsInner,
   ContextsSuggestRequest,
+  ContextsTurn200Response,
   DecideAnswer,
   DecideAnswerOption,
   DecideOption,
@@ -851,6 +859,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ContextProviderListProvidersInner)]),
         () => ListBuilder<ContextProviderListProvidersInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ContextTurnBasesInner)]),
+        () => ListBuilder<ContextTurnBasesInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ContextsGet200ResponseItemsInner)]),

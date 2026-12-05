@@ -459,4 +459,53 @@ open class ContextsAPI {
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
+
+    /**
+     What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders' instructions, the knowledge bases its refs bring, the tools it narrows to.
+     
+     - parameter chat: (query) The chat&#39;s id (&#x60;chat:&lt;id&gt;&#x60; or the bare id). 
+     - parameter named: (query) Binder (context) ids put on this turn, comma-separated. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: ContextsTurn200Response
+     */
+    open class func contextsTurn(chat: String, named: String? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> ContextsTurn200Response {
+        return try await contextsTurnWithRequestBuilder(chat: chat, named: named, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders' instructions, the knowledge bases its refs bring, the tools it narrows to.
+     - GET /v1/contexts/turn
+     - For a client that holds no records of its own (a CLI, a phone, an eval): the binders `chat` is filed in and those `named`, only the ones the caller may use. `turn` is null when the chat is in none. 
+     - API Key:
+       - type: apiKey X-ChatPanel-Token (HEADER)
+       - name: tokenHeader
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter chat: (query) The chat&#39;s id (&#x60;chat:&lt;id&gt;&#x60; or the bare id). 
+     - parameter named: (query) Binder (context) ids put on this turn, comma-separated. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<ContextsTurn200Response> 
+     */
+    open class func contextsTurnWithRequestBuilder(chat: String, named: String? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<ContextsTurn200Response> {
+        let localVariablePath = "/v1/contexts/turn"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "chat": (wrappedValue: chat.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "named": (wrappedValue: named?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<ContextsTurn200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
 }

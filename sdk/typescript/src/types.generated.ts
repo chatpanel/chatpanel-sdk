@@ -27,6 +27,26 @@ export interface Context {
   access?: ContextAccess;
 }
 
+export type ContextTurn = {
+  /** The binders' members — searched first and only. */
+  ids?: Array<string>;
+  /** One line for the hint on the last user message. */
+  line?: string;
+  /** The binders' instructions */
+  instructions?: string;
+  bases?: Array<{
+    id?: string;
+    title?: string;
+    folder?: boolean;
+  }>;
+  tools?: {
+    mcp_servers?: Array<string> | null;
+    skills?: Array<string> | null;
+  };
+  names?: Array<string>;
+  contextIds?: Array<string>;
+} | null;
+
 export interface ContextRef {
   /** `<type>:<id>`. */
   key: string;

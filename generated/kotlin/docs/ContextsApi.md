@@ -14,6 +14,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**contextsResources**](ContextsApi.md#contextsResources) | **POST** /v1/contexts/{contextId}/resources | Add or take out members and refs in one typed list — the industry&#39;s &#x60;resources&#x60; (a Copilot Space&#39;s, an Anthropic session&#39;s). |
 | [**contextsScope**](ContextsApi.md#contextsScope) | **GET** /v1/contexts/{contextId}/scope | What a turn inside a context searches (its item ids) and the one line it is told. |
 | [**contextsSuggest**](ContextsApi.md#contextsSuggest) | **POST** /v1/contexts/suggest | Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself. |
+| [**contextsTurn**](ContextsApi.md#contextsTurn) | **GET** /v1/contexts/turn | What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders&#39; instructions, the knowledge bases its refs bring, the tools it narrows to. |
 
 
 <a id="contextsCreate"></a>
@@ -577,5 +578,64 @@ apiInstance.accessTokenProvider = { "" }
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a id="contextsTurn"></a>
+# **contextsTurn**
+> ContextsTurn200Response contextsTurn(chat, named)
+
+What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders&#39; instructions, the knowledge bases its refs bring, the tools it narrows to.
+
+For a client that holds no records of its own (a CLI, a phone, an eval): the binders &#x60;chat&#x60; is filed in and those &#x60;named&#x60;, only the ones the caller may use. &#x60;turn&#x60; is null when the chat is in none. 
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = ContextsApi()
+val chat : kotlin.String = chat_example // kotlin.String | The chat's id (`chat:<id>` or the bare id).
+val named : kotlin.String = named_example // kotlin.String | Binder (context) ids put on this turn, comma-separated.
+try {
+    val result : ContextsTurn200Response = apiInstance.contextsTurn(chat, named)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling ContextsApi#contextsTurn")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling ContextsApi#contextsTurn")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **chat** | **kotlin.String**| The chat&#39;s id (&#x60;chat:&lt;id&gt;&#x60; or the bare id). | |
+| **named** | **kotlin.String**| Binder (context) ids put on this turn, comma-separated. | [optional] |
+
+### Return type
+
+[**ContextsTurn200Response**](ContextsTurn200Response.md)
+
+### Authorization
+
+
+Configure tokenHeader:
+    ApiClient.apiKey["X-ChatPanel-Token"] = ""
+    ApiClient.apiKeyPrefix["X-ChatPanel-Token"] = ""
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 

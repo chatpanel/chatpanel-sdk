@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.57.0
+- API version: 0.58.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.57.0</version>
+  <version>0.58.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.57.0"
+compile "net.chatpanel:chatpanel-sdk:0.58.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.57.0.jar`
+- `target/chatpanel-sdk-0.58.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -210,6 +210,8 @@ Class | Method | HTTP request | Description
 *ContextsApi* | [**contextsScopeWithHttpInfo**](docs/ContextsApi.md#contextsScopeWithHttpInfo) | **GET** /v1/contexts/{contextId}/scope | What a turn inside a context searches (its item ids) and the one line it is told.
 *ContextsApi* | [**contextsSuggest**](docs/ContextsApi.md#contextsSuggest) | **POST** /v1/contexts/suggest | Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself.
 *ContextsApi* | [**contextsSuggestWithHttpInfo**](docs/ContextsApi.md#contextsSuggestWithHttpInfo) | **POST** /v1/contexts/suggest | Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself.
+*ContextsApi* | [**contextsTurn**](docs/ContextsApi.md#contextsTurn) | **GET** /v1/contexts/turn | What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders&#39; instructions, the knowledge bases its refs bring, the tools it narrows to.
+*ContextsApi* | [**contextsTurnWithHttpInfo**](docs/ContextsApi.md#contextsTurnWithHttpInfo) | **GET** /v1/contexts/turn | What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders&#39; instructions, the knowledge bases its refs bring, the tools it narrows to.
 *DestinationsApi* | [**destinationsAdd**](docs/DestinationsApi.md#destinationsAdd) | **POST** /v1/destinations | Add one destination. A name already in use is refused (409), never overwritten.
 *DestinationsApi* | [**destinationsAddWithHttpInfo**](docs/DestinationsApi.md#destinationsAddWithHttpInfo) | **POST** /v1/destinations | Add one destination. A name already in use is refused (409), never overwritten.
 *DestinationsApi* | [**destinationsDelete**](docs/DestinationsApi.md#destinationsDelete) | **DELETE** /v1/destinations/{id} | Remove one destination.
@@ -518,6 +520,9 @@ Class | Method | HTTP request | Description
  - [ContextResponse](docs/ContextResponse.md)
  - [ContextResponseProvidersValue](docs/ContextResponseProvidersValue.md)
  - [ContextTestProvider200Response](docs/ContextTestProvider200Response.md)
+ - [ContextTurn](docs/ContextTurn.md)
+ - [ContextTurnBasesInner](docs/ContextTurnBasesInner.md)
+ - [ContextTurnTools](docs/ContextTurnTools.md)
  - [ContextUploadToBucket200Response](docs/ContextUploadToBucket200Response.md)
  - [ContextUploadToBucketRequest](docs/ContextUploadToBucketRequest.md)
  - [ContextsGet200Response](docs/ContextsGet200Response.md)
@@ -531,6 +536,7 @@ Class | Method | HTTP request | Description
  - [ContextsSuggest200Response](docs/ContextsSuggest200Response.md)
  - [ContextsSuggest200ResponseSuggestionsInner](docs/ContextsSuggest200ResponseSuggestionsInner.md)
  - [ContextsSuggestRequest](docs/ContextsSuggestRequest.md)
+ - [ContextsTurn200Response](docs/ContextsTurn200Response.md)
  - [DecideAnswer](docs/DecideAnswer.md)
  - [DecideAnswerOption](docs/DecideAnswerOption.md)
  - [DecideOption](docs/DecideOption.md)
