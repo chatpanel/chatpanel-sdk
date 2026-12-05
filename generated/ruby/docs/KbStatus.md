@@ -22,6 +22,7 @@
 | **reach** | **String** | The tightest provenance of its documents (&#x60;internal&#x60;, &#x60;web&#x60;, or empty). | [optional] |
 | **access** | [**KbAccess**](KbAccess.md) |  | [optional] |
 | **instructions** | [**KbInstructions**](KbInstructions.md) |  | [optional] |
+| **can_instruct** | **Boolean** | May this caller set the base&#39;s instructions (GET /v1/kb/{id} only). | [optional] |
 | **documents** | [**Array&lt;KbDocument&gt;**](KbDocument.md) |  |  |
 | **bytes** | **Integer** | On disk. | [optional] |
 | **dir** | **String** | The folder on disk — to a caller with the token only. | [optional] |
@@ -50,6 +51,7 @@ instance = ChatPanel::KbStatus.new(
   reach: null,
   access: null,
   instructions: null,
+  can_instruct: null,
   documents: null,
   bytes: null,
   dir: null

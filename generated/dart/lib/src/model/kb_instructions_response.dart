@@ -13,10 +13,15 @@ part 'kb_instructions_response.g.dart';
 ///
 /// Properties:
 /// * [instructions] 
+/// * [canInstruct] - May this caller set them — the gateway's token, not a team copy. A client draws one box for a person's own base, the administrator's read-only beside the person's own otherwise.
 @BuiltValue()
 abstract class KbInstructionsResponse implements Built<KbInstructionsResponse, KbInstructionsResponseBuilder> {
   @BuiltValueField(wireName: r'instructions')
   KbInstructions get instructions;
+
+  /// May this caller set them — the gateway's token, not a team copy. A client draws one box for a person's own base, the administrator's read-only beside the person's own otherwise.
+  @BuiltValueField(wireName: r'canInstruct')
+  bool? get canInstruct;
 
   KbInstructionsResponse._();
 
@@ -46,6 +51,13 @@ class _$KbInstructionsResponseSerializer implements PrimitiveSerializer<KbInstru
       object.instructions,
       specifiedType: const FullType(KbInstructions),
     );
+    if (object.canInstruct != null) {
+      yield r'canInstruct';
+      yield serializers.serialize(
+        object.canInstruct,
+        specifiedType: const FullType(bool),
+      );
+    }
   }
 
   @override
@@ -75,6 +87,14 @@ class _$KbInstructionsResponseSerializer implements PrimitiveSerializer<KbInstru
             specifiedType: const FullType(KbInstructions),
           ) as KbInstructions;
           result.instructions.replace(valueDes);
+          break;
+        case r'canInstruct':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.canInstruct = valueDes;
           break;
         default:
           unhandled.add(key);

@@ -486,6 +486,7 @@ class KbInstructionsRequest(TypedDict, total=False):
 class KbInstructionsResponse(TypedDict, total=False):
     """KbInstructionsResponse"""
     instructions: "KbInstructions"
+    canInstruct: NotRequired[bool]  # May this caller set them — the gateway's token, not a team copy. A client draws one box for a person's own base, the administrator's read-only beside the person's own otherwise.
 
 
 class KbOkResponse(TypedDict, total=False):
@@ -688,6 +689,7 @@ class KbStatus(TypedDict, total=False):
     reach: NotRequired[str]  # The tightest provenance of its documents (`internal`, `web`, or empty).
     access: NotRequired["KbAccess"]
     instructions: NotRequired["KbInstructions"]
+    canInstruct: NotRequired[bool]  # May this caller set the base's instructions (GET /v1/kb/{id} only).
     documents: List["KbDocument"]
     bytes: NotRequired[int]  # On disk.
     dir: NotRequired[str]  # The folder on disk — to a caller with the token only.

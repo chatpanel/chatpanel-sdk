@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **Reach** | Pointer to **string** | The tightest provenance of its documents (&#x60;internal&#x60;, &#x60;web&#x60;, or empty). | [optional] 
 **Access** | Pointer to [**KbAccess**](KbAccess.md) |  | [optional] 
 **Instructions** | Pointer to [**KbInstructions**](KbInstructions.md) |  | [optional] 
+**CanInstruct** | Pointer to **bool** | May this caller set the base&#39;s instructions (GET /v1/kb/{id} only). | [optional] 
 **Documents** | [**[]KbDocument**](KbDocument.md) |  | 
 **Bytes** | Pointer to **int64** | On disk. | [optional] 
 **Dir** | Pointer to **string** | The folder on disk — to a caller with the token only. | [optional] 
@@ -454,6 +455,31 @@ SetInstructions sets Instructions field to given value.
 `func (o *KbStatus) HasInstructions() bool`
 
 HasInstructions returns a boolean if a field has been set.
+
+### GetCanInstruct
+
+`func (o *KbStatus) GetCanInstruct() bool`
+
+GetCanInstruct returns the CanInstruct field if non-nil, zero value otherwise.
+
+### GetCanInstructOk
+
+`func (o *KbStatus) GetCanInstructOk() (*bool, bool)`
+
+GetCanInstructOk returns a tuple with the CanInstruct field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCanInstruct
+
+`func (o *KbStatus) SetCanInstruct(v bool)`
+
+SetCanInstruct sets CanInstruct field to given value.
+
+### HasCanInstruct
+
+`func (o *KbStatus) HasCanInstruct() bool`
+
+HasCanInstruct returns a boolean if a field has been set.
 
 ### GetDocuments
 

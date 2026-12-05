@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.56.0
+  version: 0.56.1
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -4836,6 +4836,7 @@ components:
       required: [instructions]
       properties:
         instructions: { $ref: '#/components/schemas/KbInstructions' }
+        canInstruct: { type: boolean, description: "May this caller set them — the gateway's token, not a team copy. A client draws one box for a person's own base, the administrator's read-only beside the person's own otherwise." }
     KbOkResponse:
       type: object
       required: [ok]
@@ -5106,6 +5107,7 @@ components:
         reach: { type: string, description: "The tightest provenance of its documents (`internal`, `web`, or empty)." }
         access: { $ref: '#/components/schemas/KbAccess' }
         instructions: { $ref: '#/components/schemas/KbInstructions' }
+        canInstruct: { type: boolean, description: "May this caller set the base's instructions (GET /v1/kb/{id} only)." }
         documents: { type: array, items: { $ref: '#/components/schemas/KbDocument' } }
         bytes: { type: integer, format: int64, description: "On disk." }
         dir: { type: string, description: "The folder on disk — to a caller with the token only." }

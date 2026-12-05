@@ -32,13 +32,18 @@ import com.squareup.moshi.JsonClass
  * 
  *
  * @param instructions 
+ * @param canInstruct May this caller set them — the gateway's token, not a team copy. A client draws one box for a person's own base, the administrator's read-only beside the person's own otherwise.
  */
 
 
 data class KbInstructionsResponse (
 
     @Json(name = "instructions")
-    val instructions: KbInstructions
+    val instructions: KbInstructions,
+
+    /* May this caller set them — the gateway's token, not a team copy. A client draws one box for a person's own base, the administrator's read-only beside the person's own otherwise. */
+    @Json(name = "canInstruct")
+    val canInstruct: kotlin.Boolean? = null
 
 ) {
 

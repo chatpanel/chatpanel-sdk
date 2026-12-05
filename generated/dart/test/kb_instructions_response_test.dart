@@ -12,5 +12,11 @@ void main() {
       // TODO
     });
 
+    // May this caller set them — the gateway's token, not a team copy. A client draws one box for a person's own base, the administrator's read-only beside the person's own otherwise.
+    // bool canInstruct
+    test('to test the property `canInstruct`', () async {
+      // TODO
+    });
+
   });
 }

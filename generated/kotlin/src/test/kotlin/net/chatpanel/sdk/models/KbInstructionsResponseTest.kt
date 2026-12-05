@@ -40,5 +40,11 @@ class KbInstructionsResponseTest : ShouldSpec() {
             //modelInstance.instructions shouldBe ("TODO")
         }
 
+        // to test the property `canInstruct` - May this caller set them — the gateway's token, not a team copy. A client draws one box for a person's own base, the administrator's read-only beside the person's own otherwise.
+        should("test canInstruct") {
+            // uncomment below to test the property
+            //modelInstance.canInstruct shouldBe ("TODO")
+        }
+
     }
 }

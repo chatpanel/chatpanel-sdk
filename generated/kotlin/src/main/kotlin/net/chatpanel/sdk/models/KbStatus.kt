@@ -52,6 +52,7 @@ import com.squareup.moshi.JsonClass
  * @param reach The tightest provenance of its documents (`internal`, `web`, or empty).
  * @param access 
  * @param instructions 
+ * @param canInstruct May this caller set the base's instructions (GET /v1/kb/{id} only).
  * @param bytes On disk.
  * @param dir The folder on disk — to a caller with the token only.
  */
@@ -118,6 +119,10 @@ data class KbStatus (
 
     @Json(name = "instructions")
     val instructions: KbInstructions? = null,
+
+    /* May this caller set the base's instructions (GET /v1/kb/{id} only). */
+    @Json(name = "canInstruct")
+    val canInstruct: kotlin.Boolean? = null,
 
     /* On disk. */
     @Json(name = "bytes")

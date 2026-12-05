@@ -150,6 +150,12 @@ class KbStatusTest : ShouldSpec() {
             //modelInstance.instructions shouldBe ("TODO")
         }
 
+        // to test the property `canInstruct` - May this caller set the base's instructions (GET /v1/kb/{id} only).
+        should("test canInstruct") {
+            // uncomment below to test the property
+            //modelInstance.canInstruct shouldBe ("TODO")
+        }
+
         // to test the property `bytes` - On disk.
         should("test bytes") {
             // uncomment below to test the property

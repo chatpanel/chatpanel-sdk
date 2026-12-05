@@ -33,6 +33,7 @@ part 'kb_status.g.dart';
 /// * [reach] - The tightest provenance of its documents (`internal`, `web`, or empty).
 /// * [access] 
 /// * [instructions] 
+/// * [canInstruct] - May this caller set the base's instructions (GET /v1/kb/{id} only).
 /// * [documents] 
 /// * [bytes] - On disk.
 /// * [dir] - The folder on disk — to a caller with the token only.
@@ -95,6 +96,10 @@ abstract class KbStatus implements Built<KbStatus, KbStatusBuilder> {
 
   @BuiltValueField(wireName: r'instructions')
   KbInstructions? get instructions;
+
+  /// May this caller set the base's instructions (GET /v1/kb/{id} only).
+  @BuiltValueField(wireName: r'canInstruct')
+  bool? get canInstruct;
 
   @BuiltValueField(wireName: r'documents')
   BuiltList<KbDocument> get documents;
@@ -238,6 +243,13 @@ class _$KbStatusSerializer implements PrimitiveSerializer<KbStatus> {
       yield serializers.serialize(
         object.instructions,
         specifiedType: const FullType(KbInstructions),
+      );
+    }
+    if (object.canInstruct != null) {
+      yield r'canInstruct';
+      yield serializers.serialize(
+        object.canInstruct,
+        specifiedType: const FullType(bool),
       );
     }
     yield r'documents';
@@ -417,6 +429,14 @@ class _$KbStatusSerializer implements PrimitiveSerializer<KbStatus> {
           ) as KbInstructions?;
           if (valueDes == null) continue;
           result.instructions.replace(valueDes);
+          break;
+        case r'canInstruct':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.canInstruct = valueDes;
           break;
         case r'documents':
           final valueDes = serializers.deserialize(

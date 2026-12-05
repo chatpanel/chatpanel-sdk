@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **reach** | Option<**String**> | The tightest provenance of its documents (`internal`, `web`, or empty). | [optional]
 **access** | Option<[**models::KbAccess**](KbAccess.md)> |  | [optional]
 **instructions** | Option<[**models::KbInstructions**](KbInstructions.md)> |  | [optional]
+**can_instruct** | Option<**bool**> | May this caller set the base's instructions (GET /v1/kb/{id} only). | [optional]
 **documents** | [**Vec<models::KbDocument>**](KbDocument.md) |  | 
 **bytes** | Option<**i64**> | On disk. | [optional]
 **dir** | Option<**String**> | The folder on disk — to a caller with the token only. | [optional]

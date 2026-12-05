@@ -678,6 +678,8 @@ export interface KbInstructionsRequest {
 
 export interface KbInstructionsResponse {
   instructions: KbInstructions;
+  /** May this caller set them — the gateway's token, not a team copy. A client draws one box for a person's own base, the administrator's read-only beside the person's own otherwise. */
+  canInstruct?: boolean;
 }
 
 export interface KbOkResponse {
@@ -1020,6 +1022,8 @@ export interface KbStatus {
   reach?: string;
   access?: KbAccess;
   instructions?: KbInstructions;
+  /** May this caller set the base's instructions (GET /v1/kb/{id} only). */
+  canInstruct?: boolean;
   documents: Array<KbDocument>;
   /** On disk. */
   bytes?: number;

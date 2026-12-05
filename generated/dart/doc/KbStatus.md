@@ -26,6 +26,7 @@ Name | Type | Description | Notes
 **reach** | **String** | The tightest provenance of its documents (`internal`, `web`, or empty). | [optional] 
 **access** | [**KbAccess**](KbAccess.md) |  | [optional] 
 **instructions** | [**KbInstructions**](KbInstructions.md) |  | [optional] 
+**canInstruct** | **bool** | May this caller set the base's instructions (GET /v1/kb/{id} only). | [optional] 
 **documents** | [**BuiltList&lt;KbDocument&gt;**](KbDocument.md) |  | 
 **bytes** | **int** | On disk. | [optional] 
 **dir** | **String** | The folder on disk — to a caller with the token only. | [optional] 

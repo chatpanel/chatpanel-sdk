@@ -10,13 +10,17 @@ import Foundation
 public struct KbInstructionsResponse: Sendable, Codable, Hashable {
 
     public var instructions: KbInstructions
+    /** May this caller set them — the gateway's token, not a team copy. A client draws one box for a person's own base, the administrator's read-only beside the person's own otherwise. */
+    public var canInstruct: Bool?
 
-    public init(instructions: KbInstructions) {
+    public init(instructions: KbInstructions, canInstruct: Bool? = nil) {
         self.instructions = instructions
+        self.canInstruct = canInstruct
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case instructions
+        case canInstruct
     }
 
     // Encodable protocol methods
@@ -24,6 +28,7 @@ public struct KbInstructionsResponse: Sendable, Codable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(instructions, forKey: .instructions)
+        try container.encodeIfPresent(canInstruct, forKey: .canInstruct)
     }
 }
 

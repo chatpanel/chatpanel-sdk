@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.56.0
+  version: 0.56.1
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -8485,9 +8485,15 @@ components:
           text: text
           personal: allow
           at: 7
+        canInstruct: true
       properties:
         instructions:
           $ref: "#/components/schemas/KbInstructions"
+        canInstruct:
+          description: "May this caller set them — the gateway's token, not a team\
+            \ copy. A client draws one box for a person's own base, the administrator's\
+            \ read-only beside the person's own otherwise."
+          type: boolean
       required:
       - instructions
     KbOkResponse:
@@ -9720,6 +9726,7 @@ components:
           text: text
           personal: allow
           at: 7
+        canInstruct: true
         documents:
         - id: id
           title: title
@@ -9791,6 +9798,10 @@ components:
           $ref: "#/components/schemas/KbAccess"
         instructions:
           $ref: "#/components/schemas/KbInstructions"
+        canInstruct:
+          description: "May this caller set the base's instructions (GET /v1/kb/{id}\
+            \ only)."
+          type: boolean
         documents:
           items:
             $ref: "#/components/schemas/KbDocument"
@@ -9838,6 +9849,7 @@ components:
             text: text
             personal: allow
             at: 7
+          canInstruct: true
           documents:
           - id: id
             title: title
@@ -10008,6 +10020,7 @@ components:
             text: text
             personal: allow
             at: 7
+          canInstruct: true
           documents:
           - id: id
             title: title
