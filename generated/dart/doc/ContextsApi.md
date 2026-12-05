@@ -119,6 +119,10 @@ A context and what it holds — each item by id, kind and title, never its body.
 ### Example
 ```dart
 import 'package:chatpanel/api.dart';
+// TODO Configure API key authorization: tokenHeader
+//defaultApiClient.getAuthentication<ApiKeyAuth>('tokenHeader').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('tokenHeader').apiKeyPrefix = 'Bearer';
 
 final api = Chatpanel().getContextsApi();
 final String contextId = contextId_example; // String | 
@@ -143,7 +147,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -211,6 +215,10 @@ A context groups chats, notes and meetings across kinds (\"Product launch\", \"K
 ### Example
 ```dart
 import 'package:chatpanel/api.dart';
+// TODO Configure API key authorization: tokenHeader
+//defaultApiClient.getAuthentication<ApiKeyAuth>('tokenHeader').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('tokenHeader').apiKeyPrefix = 'Bearer';
 
 final api = Chatpanel().getContextsApi();
 
@@ -231,7 +239,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -293,6 +301,10 @@ What a turn inside a context searches (its item ids) and the one line it is told
 ### Example
 ```dart
 import 'package:chatpanel/api.dart';
+// TODO Configure API key authorization: tokenHeader
+//defaultApiClient.getAuthentication<ApiKeyAuth>('tokenHeader').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('tokenHeader').apiKeyPrefix = 'Bearer';
 
 final api = Chatpanel().getContextsApi();
 final String contextId = contextId_example; // String | 
@@ -317,7 +329,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -336,6 +348,10 @@ By words — the item's title and text against each context's name, keywords and
 ### Example
 ```dart
 import 'package:chatpanel/api.dart';
+// TODO Configure API key authorization: tokenHeader
+//defaultApiClient.getAuthentication<ApiKeyAuth>('tokenHeader').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('tokenHeader').apiKeyPrefix = 'Bearer';
 
 final api = Chatpanel().getContextsApi();
 final ContextsSuggestRequest contextsSuggestRequest = ; // ContextsSuggestRequest | 
@@ -360,7 +376,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 

@@ -164,6 +164,9 @@ try {
 ### Authorization
 
 
+Configure tokenHeader:
+    ApiClient.apiKey["X-ChatPanel-Token"] = ""
+    ApiClient.apiKeyPrefix["X-ChatPanel-Token"] = ""
 Configure gatewayToken statically:
 ```kotlin
 ApiClient.accessToken = ""
@@ -274,6 +277,9 @@ This endpoint does not need any parameter.
 ### Authorization
 
 
+Configure tokenHeader:
+    ApiClient.apiKey["X-ChatPanel-Token"] = ""
+    ApiClient.apiKeyPrefix["X-ChatPanel-Token"] = ""
 Configure gatewayToken statically:
 ```kotlin
 ApiClient.accessToken = ""
@@ -381,6 +387,9 @@ try {
 ### Authorization
 
 
+Configure tokenHeader:
+    ApiClient.apiKey["X-ChatPanel-Token"] = ""
+    ApiClient.apiKeyPrefix["X-ChatPanel-Token"] = ""
 Configure gatewayToken statically:
 ```kotlin
 ApiClient.accessToken = ""
@@ -435,6 +444,9 @@ try {
 ### Authorization
 
 
+Configure tokenHeader:
+    ApiClient.apiKey["X-ChatPanel-Token"] = ""
+    ApiClient.apiKeyPrefix["X-ChatPanel-Token"] = ""
 Configure gatewayToken statically:
 ```kotlin
 ApiClient.accessToken = ""

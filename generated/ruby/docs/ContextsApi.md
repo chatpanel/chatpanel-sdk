@@ -173,6 +173,11 @@ require 'time'
 require 'chatpanel'
 # setup authorization
 ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
   # Configure Bearer authorization: gatewayToken
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
@@ -219,7 +224,7 @@ end
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -318,6 +323,11 @@ require 'time'
 require 'chatpanel'
 # setup authorization
 ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
   # Configure Bearer authorization: gatewayToken
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
@@ -361,7 +371,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -454,6 +464,11 @@ require 'time'
 require 'chatpanel'
 # setup authorization
 ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
   # Configure Bearer authorization: gatewayToken
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
@@ -500,7 +515,7 @@ end
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -523,6 +538,11 @@ require 'time'
 require 'chatpanel'
 # setup authorization
 ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
   # Configure Bearer authorization: gatewayToken
   config.access_token = 'YOUR_BEARER_TOKEN'
 end
@@ -569,7 +589,7 @@ end
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 

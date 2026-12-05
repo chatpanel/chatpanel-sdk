@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.56.1
+  version: 0.56.2
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -5469,12 +5469,17 @@ paths:
               schema:
                 $ref: "#/components/schemas/contexts_list_200_response"
           description: The contexts.
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
       summary: "The person's contexts — what their chats, notes and meetings are about\
         \ — with what each holds."
       tags:
       - contexts
       x-chatpanel-since: 0.141.0
-      x-chatpanel-auth: open
+      x-chatpanel-auth: token
       x-chatpanel-scope: on this machine
       x-accepts:
       - application/json
@@ -5524,12 +5529,17 @@ paths:
               schema:
                 $ref: "#/components/schemas/contexts_suggest_200_response"
           description: "The suggestions, best first."
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
       summary: "Which contexts a chat, note or meeting probably belongs to — a suggestion,\
         \ never filed by itself."
       tags:
       - contexts
       x-chatpanel-since: 0.141.0
-      x-chatpanel-auth: open
+      x-chatpanel-auth: token
       x-chatpanel-scope: on this machine
       x-content-type: application/json
       x-accepts:
@@ -5574,12 +5584,17 @@ paths:
           description: "The context and its items, newest first."
         "404":
           $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
       summary: "A context and what it holds — each item by id, kind and title, never\
         \ its body."
       tags:
       - contexts
       x-chatpanel-since: 0.141.0
-      x-chatpanel-auth: open
+      x-chatpanel-auth: token
       x-chatpanel-scope: on this machine
       x-accepts:
       - application/json
@@ -5664,12 +5679,17 @@ paths:
           description: The scope.
         "404":
           $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
       summary: What a turn inside a context searches (its item ids) and the one line
         it is told.
       tags:
       - contexts
       x-chatpanel-since: 0.141.0
-      x-chatpanel-auth: open
+      x-chatpanel-auth: token
       x-chatpanel-scope: on this machine
       x-accepts:
       - application/json

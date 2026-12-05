@@ -205,7 +205,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -338,7 +338,7 @@ Other parameters are passed through a pointer to a apiContextsListRequest struct
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -474,7 +474,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -540,7 +540,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 

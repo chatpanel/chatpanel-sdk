@@ -151,7 +151,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -249,7 +249,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -345,7 +345,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -395,7 +395,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 

@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.56.1
+  version: 0.56.2
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -3430,7 +3430,8 @@ paths:
         is a record in the library every client syncs, so one made here appears in the panel, the desktop
         and the phones on their next pull. Busiest first.
       x-chatpanel-since: '0.141.0'
-      x-chatpanel-auth: open
+      x-chatpanel-auth: token
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
       x-chatpanel-scope: on this machine
       responses:
         '200':
@@ -3443,6 +3444,7 @@ paths:
                 properties:
                   ok: { type: boolean }
                   contexts: { type: array, items: { $ref: '#/components/schemas/Context' } }
+        '403': { $ref: '#/components/responses/Forbidden' }
     post:
       operationId: contexts.create
       tags: [contexts]
@@ -3469,7 +3471,8 @@ paths:
         By words — the item's title and text against each context's name, keywords and what it already
         holds. Pass an item's `id`, or a `title` and `text` for something not saved yet.
       x-chatpanel-since: '0.141.0'
-      x-chatpanel-auth: open
+      x-chatpanel-auth: token
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
       x-chatpanel-scope: on this machine
       requestBody:
         required: true
@@ -3502,6 +3505,7 @@ paths:
                         title: { type: string }
                         score: { type: number }
                         why: { type: string }
+        '403': { $ref: '#/components/responses/Forbidden' }
   /v1/contexts/{contextId}:
     parameters:
       - $ref: '#/components/parameters/ContextId'
@@ -3510,7 +3514,8 @@ paths:
       tags: [contexts]
       summary: A context and what it holds — each item by id, kind and title, never its body.
       x-chatpanel-since: '0.141.0'
-      x-chatpanel-auth: open
+      x-chatpanel-auth: token
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
       x-chatpanel-scope: on this machine
       responses:
         '200':
@@ -3534,6 +3539,7 @@ paths:
                         title: { type: string }
                         updatedAt: { type: integer, format: int64 }
         '404': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
     patch:
       operationId: contexts.edit
       tags: [contexts]
@@ -3602,7 +3608,8 @@ paths:
       tags: [contexts]
       summary: What a turn inside a context searches (its item ids) and the one line it is told.
       x-chatpanel-since: '0.141.0'
-      x-chatpanel-auth: open
+      x-chatpanel-auth: token
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
       x-chatpanel-scope: on this machine
       responses:
         '200':
@@ -3617,6 +3624,7 @@ paths:
                   ids: { type: array, items: { type: string } }
                   line: { type: string }
         '404': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
   /v1/voice/embed:
     post:
       operationId: voice.embed

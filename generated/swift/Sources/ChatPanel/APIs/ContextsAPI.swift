@@ -112,6 +112,9 @@ open class ContextsAPI {
     /**
      A context and what it holds — each item by id, kind and title, never its body.
      - GET /v1/contexts/{contextId}
+     - API Key:
+       - type: apiKey X-ChatPanel-Token (HEADER)
+       - name: tokenHeader
      - Bearer Token:
        - type: http
        - name: gatewayToken
@@ -202,6 +205,9 @@ open class ContextsAPI {
      The person's contexts — what their chats, notes and meetings are about — with what each holds.
      - GET /v1/contexts
      - A context groups chats, notes and meetings across kinds (\"Product launch\", \"Kitchen remodel\"). It is a record in the library every client syncs, so one made here appears in the panel, the desktop and the phones on their next pull. Busiest first. 
+     - API Key:
+       - type: apiKey X-ChatPanel-Token (HEADER)
+       - name: tokenHeader
      - Bearer Token:
        - type: http
        - name: gatewayToken
@@ -285,6 +291,9 @@ open class ContextsAPI {
     /**
      What a turn inside a context searches (its item ids) and the one line it is told.
      - GET /v1/contexts/{contextId}/scope
+     - API Key:
+       - type: apiKey X-ChatPanel-Token (HEADER)
+       - name: tokenHeader
      - Bearer Token:
        - type: http
        - name: gatewayToken
@@ -328,6 +337,9 @@ open class ContextsAPI {
      Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself.
      - POST /v1/contexts/suggest
      - By words — the item's title and text against each context's name, keywords and what it already holds. Pass an item's `id`, or a `title` and `text` for something not saved yet. 
+     - API Key:
+       - type: apiKey X-ChatPanel-Token (HEADER)
+       - name: tokenHeader
      - Bearer Token:
        - type: http
        - name: gatewayToken

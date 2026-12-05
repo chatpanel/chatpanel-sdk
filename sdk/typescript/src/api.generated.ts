@@ -138,14 +138,14 @@ export const OPERATIONS = {
   "skills.list": { id: "skills.list", method: "GET", path: "/skills", auth: "open", since: "0.6.64", stream: null, pathParams: [], queryParams: ["workdir"] },
   "skills.get": { id: "skills.get", method: "GET", path: "/skills/{skillId}", auth: "open", since: "0.6.67", stream: null, pathParams: ["skillId"], queryParams: ["workdir"] },
   "skills.file": { id: "skills.file", method: "GET", path: "/skills/{skillId}/file/{path}", auth: "open", since: "0.11.4", stream: null, pathParams: ["skillId","path"], queryParams: ["workdir"] },
-  "contexts.list": { id: "contexts.list", method: "GET", path: "/v1/contexts", auth: "open", since: "0.141.0", stream: null, pathParams: [], queryParams: [] },
+  "contexts.list": { id: "contexts.list", method: "GET", path: "/v1/contexts", auth: "token", since: "0.141.0", stream: null, pathParams: [], queryParams: [] },
   "contexts.create": { id: "contexts.create", method: "POST", path: "/v1/contexts", auth: "token", since: "0.141.0", stream: null, pathParams: [], queryParams: [] },
-  "contexts.suggest": { id: "contexts.suggest", method: "POST", path: "/v1/contexts/suggest", auth: "open", since: "0.141.0", stream: null, pathParams: [], queryParams: [] },
-  "contexts.get": { id: "contexts.get", method: "GET", path: "/v1/contexts/{contextId}", auth: "open", since: "0.141.0", stream: null, pathParams: ["contextId"], queryParams: [] },
+  "contexts.suggest": { id: "contexts.suggest", method: "POST", path: "/v1/contexts/suggest", auth: "token", since: "0.141.0", stream: null, pathParams: [], queryParams: [] },
+  "contexts.get": { id: "contexts.get", method: "GET", path: "/v1/contexts/{contextId}", auth: "token", since: "0.141.0", stream: null, pathParams: ["contextId"], queryParams: [] },
   "contexts.remove": { id: "contexts.remove", method: "DELETE", path: "/v1/contexts/{contextId}", auth: "token", since: "0.141.0", stream: null, pathParams: ["contextId"], queryParams: [] },
   "contexts.edit": { id: "contexts.edit", method: "PATCH", path: "/v1/contexts/{contextId}", auth: "token", since: "0.141.0", stream: null, pathParams: ["contextId"], queryParams: [] },
   "contexts.items": { id: "contexts.items", method: "POST", path: "/v1/contexts/{contextId}/items", auth: "token", since: "0.141.0", stream: null, pathParams: ["contextId"], queryParams: [] },
-  "contexts.scope": { id: "contexts.scope", method: "GET", path: "/v1/contexts/{contextId}/scope", auth: "open", since: "0.141.0", stream: null, pathParams: ["contextId"], queryParams: [] },
+  "contexts.scope": { id: "contexts.scope", method: "GET", path: "/v1/contexts/{contextId}/scope", auth: "token", since: "0.141.0", stream: null, pathParams: ["contextId"], queryParams: [] },
   "fusions.list": { id: "fusions.list", method: "GET", path: "/v1/fusions", auth: "open", since: "0.33.0", stream: null, pathParams: [], queryParams: [] },
   "browser.status": { id: "browser.status", method: "GET", path: "/v1/browser", auth: "token", since: "0.59.0", stream: null, pathParams: [], queryParams: [] },
   "browser.call": { id: "browser.call", method: "POST", path: "/v1/browser/call", auth: "token", since: "0.59.0", stream: null, pathParams: [], queryParams: [] },
@@ -1132,7 +1132,7 @@ export class A2aApi {
 export class ContextsApi {
   private readonly rt: Runtime;
   constructor(rt: Runtime) { this.rt = rt; }
-  /** The person's contexts — what their chats, notes and meetings are about — with what each holds. A context groups chats, notes and meetings across kinds ("Product launch", "Kitchen remodel"). It is a record in the library every client syncs, so one made here appears in the panel, the desktop and the phones on their next pull. Busiest first. — Gateway 0.141.0+. */
+  /** The person's contexts — what their chats, notes and meetings are about — with what each holds. A context groups chats, notes and meetings across kinds ("Product launch", "Kitchen remodel"). It is a record in the library every client syncs, so one made here appears in the panel, the desktop and the phones on their next pull. Busiest first. — Requires the gateway token. Gateway 0.141.0+. */
   list(opts?: RequestOptions): Promise<{
     ok: boolean;
     contexts: Array<T.Context>;
@@ -1146,7 +1146,7 @@ export class ContextsApi {
   }> {
     return this.rt.request(OPERATIONS["contexts.create"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
   }
-  /** Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself. By words — the item's title and text against each context's name, keywords and what it already holds. Pass an item's `id`, or a `title` and `text` for something not saved yet. — Gateway 0.141.0+. */
+  /** Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself. By words — the item's title and text against each context's name, keywords and what it already holds. Pass an item's `id`, or a `title` and `text` for something not saved yet. — Requires the gateway token. Gateway 0.141.0+. */
   suggest(body: {
     id?: string;
     title?: string;
@@ -1163,7 +1163,7 @@ export class ContextsApi {
   }> {
     return this.rt.request(OPERATIONS["contexts.suggest"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
   }
-  /** A context and what it holds — each item by id, kind and title, never its body. — Gateway 0.141.0+. */
+  /** A context and what it holds — each item by id, kind and title, never its body. — Requires the gateway token. Gateway 0.141.0+. */
   get(contextId: string, opts?: RequestOptions): Promise<{
     ok: boolean;
     context: T.Context;
@@ -1199,7 +1199,7 @@ export class ContextsApi {
   }> {
     return this.rt.request(OPERATIONS["contexts.items"], { path: { contextId }, query: undefined, headers: opts?.headers, body: body, opts });
   }
-  /** What a turn inside a context searches (its item ids) and the one line it is told. — Gateway 0.141.0+. */
+  /** What a turn inside a context searches (its item ids) and the one line it is told. — Requires the gateway token. Gateway 0.141.0+. */
   scope(contextId: string, opts?: RequestOptions): Promise<{
     ok: boolean;
     ids: Array<string>;

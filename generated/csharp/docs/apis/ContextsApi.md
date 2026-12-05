@@ -105,7 +105,7 @@ A context and what it holds — each item by id, kind and title, never its body.
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -118,6 +118,7 @@ A context and what it holds — each item by id, kind and title, never its body.
 |-------------|-------------|------------------|
 | **200** | The context and its items, newest first. |  -  |
 | **404** | An error, in the gateway&#39;s words. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
@@ -177,7 +178,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -189,6 +190,7 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The contexts. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
@@ -247,7 +249,7 @@ What a turn inside a context searches (its item ids) and the one line it is told
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -260,6 +262,7 @@ What a turn inside a context searches (its item ids) and the one line it is told
 |-------------|-------------|------------------|
 | **200** | The scope. |  -  |
 | **404** | An error, in the gateway&#39;s words. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
@@ -284,7 +287,7 @@ By words — the item's title and text against each context's name, keywords and
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -296,6 +299,7 @@ By words — the item's title and text against each context's name, keywords and
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The suggestions, best first. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 

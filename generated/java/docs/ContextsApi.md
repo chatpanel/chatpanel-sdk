@@ -361,6 +361,12 @@ public class Example {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.setBasePath("http://127.0.0.1:4320");
         
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
         // Configure HTTP bearer authorization: gatewayToken
         HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
         gatewayToken.setBearerToken("BEARER TOKEN");
@@ -395,7 +401,7 @@ public class Example {
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -407,6 +413,7 @@ public class Example {
 |-------------|-------------|------------------|
 | **200** | The context and its items, newest first. |  -  |
 | **404** | An error, in the gateway&#39;s words. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
 
 ## contextsGetWithHttpInfo
 
@@ -431,6 +438,12 @@ public class Example {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.setBasePath("http://127.0.0.1:4320");
         
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
         // Configure HTTP bearer authorization: gatewayToken
         HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
         gatewayToken.setBearerToken("BEARER TOKEN");
@@ -467,7 +480,7 @@ ApiResponse<[**ContextsGet200Response**](ContextsGet200Response.md)>
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -479,6 +492,7 @@ ApiResponse<[**ContextsGet200Response**](ContextsGet200Response.md)>
 |-------------|-------------|------------------|
 | **200** | The context and its items, newest first. |  -  |
 | **404** | An error, in the gateway&#39;s words. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
 
 
 ## contextsItems
@@ -669,6 +683,12 @@ public class Example {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.setBasePath("http://127.0.0.1:4320");
         
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
         // Configure HTTP bearer authorization: gatewayToken
         HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
         gatewayToken.setBearerToken("BEARER TOKEN");
@@ -699,7 +719,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -710,6 +730,7 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The contexts. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
 
 ## contextsListWithHttpInfo
 
@@ -736,6 +757,12 @@ public class Example {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.setBasePath("http://127.0.0.1:4320");
         
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
         // Configure HTTP bearer authorization: gatewayToken
         HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
         gatewayToken.setBearerToken("BEARER TOKEN");
@@ -768,7 +795,7 @@ ApiResponse<[**ContextsList200Response**](ContextsList200Response.md)>
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -779,6 +806,7 @@ ApiResponse<[**ContextsList200Response**](ContextsList200Response.md)>
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The contexts. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
 
 
 ## contextsRemove
@@ -959,6 +987,12 @@ public class Example {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.setBasePath("http://127.0.0.1:4320");
         
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
         // Configure HTTP bearer authorization: gatewayToken
         HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
         gatewayToken.setBearerToken("BEARER TOKEN");
@@ -993,7 +1027,7 @@ public class Example {
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -1005,6 +1039,7 @@ public class Example {
 |-------------|-------------|------------------|
 | **200** | The scope. |  -  |
 | **404** | An error, in the gateway&#39;s words. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
 
 ## contextsScopeWithHttpInfo
 
@@ -1029,6 +1064,12 @@ public class Example {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.setBasePath("http://127.0.0.1:4320");
         
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
         // Configure HTTP bearer authorization: gatewayToken
         HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
         gatewayToken.setBearerToken("BEARER TOKEN");
@@ -1065,7 +1106,7 @@ ApiResponse<[**ContextsScope200Response**](ContextsScope200Response.md)>
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -1077,6 +1118,7 @@ ApiResponse<[**ContextsScope200Response**](ContextsScope200Response.md)>
 |-------------|-------------|------------------|
 | **200** | The scope. |  -  |
 | **404** | An error, in the gateway&#39;s words. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
 
 
 ## contextsSuggest
@@ -1103,6 +1145,12 @@ public class Example {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.setBasePath("http://127.0.0.1:4320");
         
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
         // Configure HTTP bearer authorization: gatewayToken
         HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
         gatewayToken.setBearerToken("BEARER TOKEN");
@@ -1137,7 +1185,7 @@ public class Example {
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -1148,6 +1196,7 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The suggestions, best first. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
 
 ## contextsSuggestWithHttpInfo
 
@@ -1174,6 +1223,12 @@ public class Example {
         ApiClient defaultClient = Configuration.getDefaultApiClient();
         defaultClient.setBasePath("http://127.0.0.1:4320");
         
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
         // Configure HTTP bearer authorization: gatewayToken
         HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
         gatewayToken.setBearerToken("BEARER TOKEN");
@@ -1210,7 +1265,7 @@ ApiResponse<[**ContextsSuggest200Response**](ContextsSuggest200Response.md)>
 
 ### Authorization
 
-[gatewayToken](../README.md#gatewayToken)
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
@@ -1221,4 +1276,5 @@ ApiResponse<[**ContextsSuggest200Response**](ContextsSuggest200Response.md)>
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The suggestions, best first. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
 
