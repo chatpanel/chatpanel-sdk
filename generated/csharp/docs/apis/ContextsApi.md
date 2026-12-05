@@ -9,7 +9,9 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**ContextsGet**](ContextsApi.md#contextsget) | **GET** /v1/contexts/{contextId} | A context and what it holds — each item by id, kind and title, never its body. |
 | [**ContextsItems**](ContextsApi.md#contextsitems) | **POST** /v1/contexts/{contextId}/items | Put chats, notes or meetings in a context, or take them out — the items themselves are untouched. |
 | [**ContextsList**](ContextsApi.md#contextslist) | **GET** /v1/contexts | The person&#39;s contexts — what their chats, notes and meetings are about — with what each holds. |
+| [**ContextsPeople**](ContextsApi.md#contextspeople) | **POST** /v1/contexts/{contextId}/people | Share a context with people or groups by role, or take them off (null). Needs the manage role. |
 | [**ContextsRemove**](ContextsApi.md#contextsremove) | **DELETE** /v1/contexts/{contextId} | Delete a context. Its chats, notes and meetings stay. |
+| [**ContextsResources**](ContextsApi.md#contextsresources) | **POST** /v1/contexts/{contextId}/resources | Add or take out members and refs in one typed list — the industry&#39;s &#x60;resources&#x60; (a Copilot Space&#39;s, an Anthropic session&#39;s). |
 | [**ContextsScope**](ContextsApi.md#contextsscope) | **GET** /v1/contexts/{contextId}/scope | What a turn inside a context searches (its item ids) and the one line it is told. |
 | [**ContextsSuggest**](ContextsApi.md#contextssuggest) | **POST** /v1/contexts/suggest | Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself. |
 
@@ -194,6 +196,44 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
+<a id="contextspeople"></a>
+# **ContextsPeople**
+> InlineObject ContextsPeople (string contextId, Dictionary<string, string> requestBody)
+
+Share a context with people or groups by role, or take them off (null). Needs the manage role.
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **contextId** | **string** |  |  |
+| **requestBody** | [**Dictionary&lt;string, string&gt;**](string.md) |  |  |
+
+### Return type
+
+[**InlineObject**](InlineObject.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The context as it now stands. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
 <a id="contextsremove"></a>
 # **ContextsRemove**
 > ContextsRemove200Response ContextsRemove (string contextId)
@@ -225,6 +265,46 @@ Delete a context. Its chats, notes and meetings stay.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Deleted. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="contextsresources"></a>
+# **ContextsResources**
+> InlineObject ContextsResources (string contextId, ContextsResourcesRequest contextsResourcesRequest)
+
+Add or take out members and refs in one typed list — the industry's `resources` (a Copilot Space's, an Anthropic session's).
+
+A string `chat:`/`note:`/`meeting:`/`brief:` is a member; `kb:`, `folder:`, `gw:`, `copilot-space:`, `vector-store:`, `file-search-store:`, `notebook:`, `bedrock:` or `mcp-resource:` is a ref, by reference — or `{ type, id, name, noAccess }`. Needs the edit role. Each item keeps its own clock, so two devices editing at once both count. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **contextId** | **string** |  |  |
+| **contextsResourcesRequest** | [**ContextsResourcesRequest**](ContextsResourcesRequest.md) |  |  |
+
+### Return type
+
+[**InlineObject**](InlineObject.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The context as it now stands. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
 | **403** | The caller lacks the token this route needs. |  -  |
 | **404** | An error, in the gateway&#39;s words. |  -  |
 

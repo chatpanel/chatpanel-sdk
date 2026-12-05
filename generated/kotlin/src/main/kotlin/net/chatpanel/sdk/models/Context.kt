@@ -23,7 +23,9 @@
 
 package net.chatpanel.sdk.models
 
+import net.chatpanel.sdk.models.ContextAccess
 import net.chatpanel.sdk.models.ContextCounts
+import net.chatpanel.sdk.models.ContextRef
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -39,6 +41,11 @@ import com.squareup.moshi.JsonClass
  * @param updatedAt 
  * @param counts 
  * @param last The newest item's time (ms).
+ * @param instructions How Chap answers inside it (v2, 0.156.0) — empty for a caller without read.
+ * @param refs What it points at, by reference (v2). A ref the caller cannot open in its own system is `locked` (name only) or absent (hidden), as the context's creator chose.
+ * @param mcpServers The MCP servers a turn inside it may find; null = every one (v2).
+ * @param skills The skills a turn inside it may find; null = every one (v2).
+ * @param access 
  */
 
 
@@ -67,7 +74,26 @@ data class Context (
 
     /* The newest item's time (ms). */
     @Json(name = "last")
-    val last: kotlin.Long? = null
+    val last: kotlin.Long? = null,
+
+    /* How Chap answers inside it (v2, 0.156.0) — empty for a caller without read. */
+    @Json(name = "instructions")
+    val instructions: kotlin.String? = null,
+
+    /* What it points at, by reference (v2). A ref the caller cannot open in its own system is `locked` (name only) or absent (hidden), as the context's creator chose. */
+    @Json(name = "refs")
+    val refs: kotlin.collections.List<ContextRef>? = null,
+
+    /* The MCP servers a turn inside it may find; null = every one (v2). */
+    @Json(name = "mcp_servers")
+    val mcpServers: kotlin.collections.List<kotlin.String>? = null,
+
+    /* The skills a turn inside it may find; null = every one (v2). */
+    @Json(name = "skills")
+    val skills: kotlin.collections.List<kotlin.String>? = null,
+
+    @Json(name = "access")
+    val access: ContextAccess? = null
 
 ) {
 

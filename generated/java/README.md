@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.56.2
+- API version: 0.57.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.56.2</version>
+  <version>0.57.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.56.2"
+compile "net.chatpanel:chatpanel-sdk:0.57.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.56.2.jar`
+- `target/chatpanel-sdk-0.57.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -200,8 +200,12 @@ Class | Method | HTTP request | Description
 *ContextsApi* | [**contextsItemsWithHttpInfo**](docs/ContextsApi.md#contextsItemsWithHttpInfo) | **POST** /v1/contexts/{contextId}/items | Put chats, notes or meetings in a context, or take them out — the items themselves are untouched.
 *ContextsApi* | [**contextsList**](docs/ContextsApi.md#contextsList) | **GET** /v1/contexts | The person&#39;s contexts — what their chats, notes and meetings are about — with what each holds.
 *ContextsApi* | [**contextsListWithHttpInfo**](docs/ContextsApi.md#contextsListWithHttpInfo) | **GET** /v1/contexts | The person&#39;s contexts — what their chats, notes and meetings are about — with what each holds.
+*ContextsApi* | [**contextsPeople**](docs/ContextsApi.md#contextsPeople) | **POST** /v1/contexts/{contextId}/people | Share a context with people or groups by role, or take them off (null). Needs the manage role.
+*ContextsApi* | [**contextsPeopleWithHttpInfo**](docs/ContextsApi.md#contextsPeopleWithHttpInfo) | **POST** /v1/contexts/{contextId}/people | Share a context with people or groups by role, or take them off (null). Needs the manage role.
 *ContextsApi* | [**contextsRemove**](docs/ContextsApi.md#contextsRemove) | **DELETE** /v1/contexts/{contextId} | Delete a context. Its chats, notes and meetings stay.
 *ContextsApi* | [**contextsRemoveWithHttpInfo**](docs/ContextsApi.md#contextsRemoveWithHttpInfo) | **DELETE** /v1/contexts/{contextId} | Delete a context. Its chats, notes and meetings stay.
+*ContextsApi* | [**contextsResources**](docs/ContextsApi.md#contextsResources) | **POST** /v1/contexts/{contextId}/resources | Add or take out members and refs in one typed list — the industry&#39;s &#x60;resources&#x60; (a Copilot Space&#39;s, an Anthropic session&#39;s).
+*ContextsApi* | [**contextsResourcesWithHttpInfo**](docs/ContextsApi.md#contextsResourcesWithHttpInfo) | **POST** /v1/contexts/{contextId}/resources | Add or take out members and refs in one typed list — the industry&#39;s &#x60;resources&#x60; (a Copilot Space&#39;s, an Anthropic session&#39;s).
 *ContextsApi* | [**contextsScope**](docs/ContextsApi.md#contextsScope) | **GET** /v1/contexts/{contextId}/scope | What a turn inside a context searches (its item ids) and the one line it is told.
 *ContextsApi* | [**contextsScopeWithHttpInfo**](docs/ContextsApi.md#contextsScopeWithHttpInfo) | **GET** /v1/contexts/{contextId}/scope | What a turn inside a context searches (its item ids) and the one line it is told.
 *ContextsApi* | [**contextsSuggest**](docs/ContextsApi.md#contextsSuggest) | **POST** /v1/contexts/suggest | Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself.
@@ -501,6 +505,7 @@ Class | Method | HTTP request | Description
  - [CloudProfileList](docs/CloudProfileList.md)
  - [CloudProfileListProfilesInner](docs/CloudProfileListProfilesInner.md)
  - [Context](docs/Context.md)
+ - [ContextAccess](docs/ContextAccess.md)
  - [ContextChunk](docs/ContextChunk.md)
  - [ContextChunkSource](docs/ContextChunkSource.md)
  - [ContextCounts](docs/ContextCounts.md)
@@ -508,6 +513,7 @@ Class | Method | HTTP request | Description
  - [ContextProviderEdit](docs/ContextProviderEdit.md)
  - [ContextProviderList](docs/ContextProviderList.md)
  - [ContextProviderListProvidersInner](docs/ContextProviderListProvidersInner.md)
+ - [ContextRef](docs/ContextRef.md)
  - [ContextRequest](docs/ContextRequest.md)
  - [ContextResponse](docs/ContextResponse.md)
  - [ContextResponseProvidersValue](docs/ContextResponseProvidersValue.md)
@@ -519,6 +525,8 @@ Class | Method | HTTP request | Description
  - [ContextsItemsRequest](docs/ContextsItemsRequest.md)
  - [ContextsList200Response](docs/ContextsList200Response.md)
  - [ContextsRemove200Response](docs/ContextsRemove200Response.md)
+ - [ContextsResourcesRequest](docs/ContextsResourcesRequest.md)
+ - [ContextsResourcesRequestAddInner](docs/ContextsResourcesRequestAddInner.md)
  - [ContextsScope200Response](docs/ContextsScope200Response.md)
  - [ContextsSuggest200Response](docs/ContextsSuggest200Response.md)
  - [ContextsSuggest200ResponseSuggestionsInner](docs/ContextsSuggest200ResponseSuggestionsInner.md)

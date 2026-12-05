@@ -9,7 +9,9 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**contexts_get**](ContextsApi.md#contexts_get) | **GET** /v1/contexts/{contextId} | A context and what it holds — each item by id, kind and title, never its body. |
 | [**contexts_items**](ContextsApi.md#contexts_items) | **POST** /v1/contexts/{contextId}/items | Put chats, notes or meetings in a context, or take them out — the items themselves are untouched. |
 | [**contexts_list**](ContextsApi.md#contexts_list) | **GET** /v1/contexts | The person&#39;s contexts — what their chats, notes and meetings are about — with what each holds. |
+| [**contexts_people**](ContextsApi.md#contexts_people) | **POST** /v1/contexts/{contextId}/people | Share a context with people or groups by role, or take them off (null). Needs the manage role. |
 | [**contexts_remove**](ContextsApi.md#contexts_remove) | **DELETE** /v1/contexts/{contextId} | Delete a context. Its chats, notes and meetings stay. |
+| [**contexts_resources**](ContextsApi.md#contexts_resources) | **POST** /v1/contexts/{contextId}/resources | Add or take out members and refs in one typed list — the industry&#39;s &#x60;resources&#x60; (a Copilot Space&#39;s, an Anthropic session&#39;s). |
 | [**contexts_scope**](ContextsApi.md#contexts_scope) | **GET** /v1/contexts/{contextId}/scope | What a turn inside a context searches (its item ids) and the one line it is told. |
 | [**contexts_suggest**](ContextsApi.md#contexts_suggest) | **POST** /v1/contexts/suggest | Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself. |
 
@@ -379,6 +381,80 @@ This endpoint does not need any parameter.
 - **Accept**: application/json
 
 
+## contexts_people
+
+> <InlineObject> contexts_people(context_id, request_body)
+
+Share a context with people or groups by role, or take them off (null). Needs the manage role.
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::ContextsApi.new
+context_id = 'context_id_example' # String | 
+request_body = { key: 'viewer'} # Hash<String, String> | 
+
+begin
+  # Share a context with people or groups by role, or take them off (null). Needs the manage role.
+  result = api_instance.contexts_people(context_id, request_body)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling ContextsApi->contexts_people: #{e}"
+end
+```
+
+#### Using the contexts_people_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<InlineObject>, Integer, Hash)> contexts_people_with_http_info(context_id, request_body)
+
+```ruby
+begin
+  # Share a context with people or groups by role, or take them off (null). Needs the manage role.
+  data, status_code, headers = api_instance.contexts_people_with_http_info(context_id, request_body)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <InlineObject>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling ContextsApi->contexts_people_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **context_id** | **String** |  |  |
+| **request_body** | [**Hash&lt;String, String&gt;**](String.md) |  |  |
+
+### Return type
+
+[**InlineObject**](InlineObject.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## contexts_remove
 
 > <ContextsRemove200Response> contexts_remove(context_id)
@@ -448,6 +524,82 @@ end
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## contexts_resources
+
+> <InlineObject> contexts_resources(context_id, contexts_resources_request)
+
+Add or take out members and refs in one typed list — the industry's `resources` (a Copilot Space's, an Anthropic session's).
+
+A string `chat:`/`note:`/`meeting:`/`brief:` is a member; `kb:`, `folder:`, `gw:`, `copilot-space:`, `vector-store:`, `file-search-store:`, `notebook:`, `bedrock:` or `mcp-resource:` is a ref, by reference — or `{ type, id, name, noAccess }`. Needs the edit role. Each item keeps its own clock, so two devices editing at once both count. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::ContextsApi.new
+context_id = 'context_id_example' # String | 
+contexts_resources_request = ChatPanel::ContextsResourcesRequest.new # ContextsResourcesRequest | 
+
+begin
+  # Add or take out members and refs in one typed list — the industry's `resources` (a Copilot Space's, an Anthropic session's).
+  result = api_instance.contexts_resources(context_id, contexts_resources_request)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling ContextsApi->contexts_resources: #{e}"
+end
+```
+
+#### Using the contexts_resources_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<InlineObject>, Integer, Hash)> contexts_resources_with_http_info(context_id, contexts_resources_request)
+
+```ruby
+begin
+  # Add or take out members and refs in one typed list — the industry's `resources` (a Copilot Space's, an Anthropic session's).
+  data, status_code, headers = api_instance.contexts_resources_with_http_info(context_id, contexts_resources_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <InlineObject>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling ContextsApi->contexts_resources_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **context_id** | **String** |  |  |
+| **contexts_resources_request** | [**ContextsResourcesRequest**](ContextsResourcesRequest.md) |  |  |
+
+### Return type
+
+[**InlineObject**](InlineObject.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 

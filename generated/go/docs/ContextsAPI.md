@@ -9,7 +9,9 @@ Method | HTTP request | Description
 [**ContextsGet**](ContextsAPI.md#ContextsGet) | **Get** /v1/contexts/{contextId} | A context and what it holds — each item by id, kind and title, never its body.
 [**ContextsItems**](ContextsAPI.md#ContextsItems) | **Post** /v1/contexts/{contextId}/items | Put chats, notes or meetings in a context, or take them out — the items themselves are untouched.
 [**ContextsList**](ContextsAPI.md#ContextsList) | **Get** /v1/contexts | The person&#39;s contexts — what their chats, notes and meetings are about — with what each holds.
+[**ContextsPeople**](ContextsAPI.md#ContextsPeople) | **Post** /v1/contexts/{contextId}/people | Share a context with people or groups by role, or take them off (null). Needs the manage role.
 [**ContextsRemove**](ContextsAPI.md#ContextsRemove) | **Delete** /v1/contexts/{contextId} | Delete a context. Its chats, notes and meetings stay.
+[**ContextsResources**](ContextsAPI.md#ContextsResources) | **Post** /v1/contexts/{contextId}/resources | Add or take out members and refs in one typed list — the industry&#39;s &#x60;resources&#x60; (a Copilot Space&#39;s, an Anthropic session&#39;s).
 [**ContextsScope**](ContextsAPI.md#ContextsScope) | **Get** /v1/contexts/{contextId}/scope | What a turn inside a context searches (its item ids) and the one line it is told.
 [**ContextsSuggest**](ContextsAPI.md#ContextsSuggest) | **Post** /v1/contexts/suggest | Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself.
 
@@ -350,6 +352,76 @@ Other parameters are passed through a pointer to a apiContextsListRequest struct
 [[Back to README]](../README.md)
 
 
+## ContextsPeople
+
+> InlineObject ContextsPeople(ctx, contextId).RequestBody(requestBody).Execute()
+
+Share a context with people or groups by role, or take them off (null). Needs the manage role.
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	contextId := "contextId_example" // string | 
+	requestBody := map[string]*string{"key": "Inner_example"} // map[string]*string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ContextsAPI.ContextsPeople(context.Background(), contextId).RequestBody(requestBody).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ContextsAPI.ContextsPeople``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ContextsPeople`: InlineObject
+	fmt.Fprintf(os.Stdout, "Response from `ContextsAPI.ContextsPeople`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**contextId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiContextsPeopleRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **requestBody** | **map[string]string** |  | 
+
+### Return type
+
+[**InlineObject**](InlineObject.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## ContextsRemove
 
 > ContextsRemove200Response ContextsRemove(ctx, contextId).Execute()
@@ -411,6 +483,78 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ContextsResources
+
+> InlineObject ContextsResources(ctx, contextId).ContextsResourcesRequest(contextsResourcesRequest).Execute()
+
+Add or take out members and refs in one typed list — the industry's `resources` (a Copilot Space's, an Anthropic session's).
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	contextId := "contextId_example" // string | 
+	contextsResourcesRequest := *openapiclient.NewContextsResourcesRequest() // ContextsResourcesRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ContextsAPI.ContextsResources(context.Background(), contextId).ContextsResourcesRequest(contextsResourcesRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ContextsAPI.ContextsResources``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ContextsResources`: InlineObject
+	fmt.Fprintf(os.Stdout, "Response from `ContextsAPI.ContextsResources`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**contextId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiContextsResourcesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **contextsResourcesRequest** | [**ContextsResourcesRequest**](ContextsResourcesRequest.md) |  | 
+
+### Return type
+
+[**InlineObject**](InlineObject.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

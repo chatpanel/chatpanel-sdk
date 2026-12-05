@@ -63,6 +63,7 @@ import 'package:chatpanel/src/model/cloud_event.dart';
 import 'package:chatpanel/src/model/cloud_profile_list.dart';
 import 'package:chatpanel/src/model/cloud_profile_list_profiles_inner.dart';
 import 'package:chatpanel/src/model/context.dart';
+import 'package:chatpanel/src/model/context_access.dart';
 import 'package:chatpanel/src/model/context_chunk.dart';
 import 'package:chatpanel/src/model/context_chunk_source.dart';
 import 'package:chatpanel/src/model/context_counts.dart';
@@ -70,6 +71,7 @@ import 'package:chatpanel/src/model/context_edit.dart';
 import 'package:chatpanel/src/model/context_provider_edit.dart';
 import 'package:chatpanel/src/model/context_provider_list.dart';
 import 'package:chatpanel/src/model/context_provider_list_providers_inner.dart';
+import 'package:chatpanel/src/model/context_ref.dart';
 import 'package:chatpanel/src/model/context_request.dart';
 import 'package:chatpanel/src/model/context_response.dart';
 import 'package:chatpanel/src/model/context_response_providers_value.dart';
@@ -81,6 +83,8 @@ import 'package:chatpanel/src/model/contexts_get200_response_items_inner.dart';
 import 'package:chatpanel/src/model/contexts_items_request.dart';
 import 'package:chatpanel/src/model/contexts_list200_response.dart';
 import 'package:chatpanel/src/model/contexts_remove200_response.dart';
+import 'package:chatpanel/src/model/contexts_resources_request.dart';
+import 'package:chatpanel/src/model/contexts_resources_request_add_inner.dart';
 import 'package:chatpanel/src/model/contexts_scope200_response.dart';
 import 'package:chatpanel/src/model/contexts_suggest200_response.dart';
 import 'package:chatpanel/src/model/contexts_suggest200_response_suggestions_inner.dart';
@@ -391,6 +395,7 @@ part 'serializers.g.dart';
   CloudProfileList,
   CloudProfileListProfilesInner,
   Context,
+  ContextAccess,
   ContextChunk,
   ContextChunkSource,
   ContextCounts,
@@ -398,6 +403,7 @@ part 'serializers.g.dart';
   ContextProviderEdit,
   ContextProviderList,
   ContextProviderListProvidersInner,
+  ContextRef,
   ContextRequest,
   ContextResponse,
   ContextResponseProvidersValue,
@@ -409,6 +415,8 @@ part 'serializers.g.dart';
   ContextsItemsRequest,
   ContextsList200Response,
   ContextsRemove200Response,
+  ContextsResourcesRequest,
+  ContextsResourcesRequestAddInner,
   ContextsScope200Response,
   ContextsSuggest200Response,
   ContextsSuggest200ResponseSuggestionsInner,
@@ -749,6 +757,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<KbWholeGraphNodesInner>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltMap, [FullType(String), FullType.nullable(String)]),
+        () => MapBuilder<String, String?>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(HistoryItem)]),
         () => ListBuilder<HistoryItem>(),
       )
@@ -779,6 +791,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbAddResponseAddedInner)]),
         () => ListBuilder<KbAddResponseAddedInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ContextsResourcesRequestAddInner)]),
+        () => ListBuilder<ContextsResourcesRequestAddInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(LinkApproval)]),
@@ -845,6 +861,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<KbResearchResponseHitsInner>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ContextRef)]),
+        () => ListBuilder<ContextRef>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(DetectedEntity)]),
         () => ListBuilder<DetectedEntity>(),
       )
@@ -859,6 +879,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType(JsonObject)]),
         () => MapBuilder<String, JsonObject>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltMap, [FullType(String), FullType(String)]),
+        () => MapBuilder<String, String>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ExtractContextResponseSkippedInner)]),

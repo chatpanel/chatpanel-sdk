@@ -88,6 +88,20 @@ func Test_chatpanel_ContextsAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ContextsAPIService ContextsPeople", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var contextId string
+
+		resp, httpRes, err := apiClient.ContextsAPI.ContextsPeople(context.Background(), contextId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ContextsAPIService ContextsRemove", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -95,6 +109,20 @@ func Test_chatpanel_ContextsAPIService(t *testing.T) {
 		var contextId string
 
 		resp, httpRes, err := apiClient.ContextsAPI.ContextsRemove(context.Background(), contextId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ContextsAPIService ContextsResources", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var contextId string
+
+		resp, httpRes, err := apiClient.ContextsAPI.ContextsResources(context.Background(), contextId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

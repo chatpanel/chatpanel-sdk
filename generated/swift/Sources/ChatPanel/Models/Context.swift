@@ -22,6 +22,7 @@ public struct Context: Sendable, Codable, Hashable {
     public static let titleRule = StringRule(minLength: nil, maxLength: 80, pattern: nil)
     public static let aboutRule = StringRule(minLength: nil, maxLength: 600, pattern: nil)
     public static let keywordsRule = ArrayRule(minItems: nil, maxItems: 16, uniqueItems: false)
+    public static let instructionsRule = StringRule(minLength: nil, maxLength: 4000, pattern: nil)
     public var id: String
     public var title: String
     public var color: Color
@@ -31,8 +32,17 @@ public struct Context: Sendable, Codable, Hashable {
     /** The newest item's time (ms). */
     public var last: Int64?
     public var updatedAt: Int64
+    /** How Chap answers inside it (v2, 0.156.0) — empty for a caller without read. */
+    public var instructions: String?
+    /** What it points at, by reference (v2). A ref the caller cannot open in its own system is `locked` (name only) or absent (hidden), as the context's creator chose. */
+    public var refs: [ContextRef]?
+    /** The MCP servers a turn inside it may find; null = every one (v2). */
+    public var mcpServers: [String]?
+    /** The skills a turn inside it may find; null = every one (v2). */
+    public var skills: [String]?
+    public var access: ContextAccess?
 
-    public init(id: String, title: String, color: Color, about: String, keywords: [String], counts: ContextCounts? = nil, last: Int64? = nil, updatedAt: Int64) {
+    public init(id: String, title: String, color: Color, about: String, keywords: [String], counts: ContextCounts? = nil, last: Int64? = nil, updatedAt: Int64, instructions: String? = nil, refs: [ContextRef]? = nil, mcpServers: [String]? = nil, skills: [String]? = nil, access: ContextAccess? = nil) {
         self.id = id
         self.title = title
         self.color = color
@@ -41,6 +51,11 @@ public struct Context: Sendable, Codable, Hashable {
         self.counts = counts
         self.last = last
         self.updatedAt = updatedAt
+        self.instructions = instructions
+        self.refs = refs
+        self.mcpServers = mcpServers
+        self.skills = skills
+        self.access = access
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -52,6 +67,11 @@ public struct Context: Sendable, Codable, Hashable {
         case counts
         case last
         case updatedAt
+        case instructions
+        case refs
+        case mcpServers = "mcp_servers"
+        case skills
+        case access
     }
 
     // Encodable protocol methods
@@ -66,6 +86,11 @@ public struct Context: Sendable, Codable, Hashable {
         try container.encodeIfPresent(counts, forKey: .counts)
         try container.encodeIfPresent(last, forKey: .last)
         try container.encode(updatedAt, forKey: .updatedAt)
+        try container.encodeIfPresent(instructions, forKey: .instructions)
+        try container.encodeIfPresent(refs, forKey: .refs)
+        try container.encodeIfPresent(mcpServers, forKey: .mcpServers)
+        try container.encodeIfPresent(skills, forKey: .skills)
+        try container.encodeIfPresent(access, forKey: .access)
     }
 }
 

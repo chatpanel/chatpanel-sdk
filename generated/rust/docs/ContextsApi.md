@@ -9,7 +9,9 @@ Method | HTTP request | Description
 [**contexts_get**](ContextsApi.md#contexts_get) | **GET** /v1/contexts/{contextId} | A context and what it holds — each item by id, kind and title, never its body.
 [**contexts_items**](ContextsApi.md#contexts_items) | **POST** /v1/contexts/{contextId}/items | Put chats, notes or meetings in a context, or take them out — the items themselves are untouched.
 [**contexts_list**](ContextsApi.md#contexts_list) | **GET** /v1/contexts | The person's contexts — what their chats, notes and meetings are about — with what each holds.
+[**contexts_people**](ContextsApi.md#contexts_people) | **POST** /v1/contexts/{contextId}/people | Share a context with people or groups by role, or take them off (null). Needs the manage role.
 [**contexts_remove**](ContextsApi.md#contexts_remove) | **DELETE** /v1/contexts/{contextId} | Delete a context. Its chats, notes and meetings stay.
+[**contexts_resources**](ContextsApi.md#contexts_resources) | **POST** /v1/contexts/{contextId}/resources | Add or take out members and refs in one typed list — the industry's `resources` (a Copilot Space's, an Anthropic session's).
 [**contexts_scope**](ContextsApi.md#contexts_scope) | **GET** /v1/contexts/{contextId}/scope | What a turn inside a context searches (its item ids) and the one line it is told.
 [**contexts_suggest**](ContextsApi.md#contexts_suggest) | **POST** /v1/contexts/suggest | Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself.
 
@@ -158,6 +160,35 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## contexts_people
+
+> models::InlineObject contexts_people(context_id, request_body)
+Share a context with people or groups by role, or take them off (null). Needs the manage role.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**context_id** | **String** |  | [required] |
+**request_body** | [**std::collections::HashMap<String, String>**](String.md) |  | [required] |
+
+### Return type
+
+[**models::InlineObject**](inline_object.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## contexts_remove
 
 > models::ContextsRemove200Response contexts_remove(context_id)
@@ -181,6 +212,37 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## contexts_resources
+
+> models::InlineObject contexts_resources(context_id, contexts_resources_request)
+Add or take out members and refs in one typed list — the industry's `resources` (a Copilot Space's, an Anthropic session's).
+
+A string `chat:`/`note:`/`meeting:`/`brief:` is a member; `kb:`, `folder:`, `gw:`, `copilot-space:`, `vector-store:`, `file-search-store:`, `notebook:`, `bedrock:` or `mcp-resource:` is a ref, by reference — or `{ type, id, name, noAccess }`. Needs the edit role. Each item keeps its own clock, so two devices editing at once both count. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**context_id** | **String** |  | [required] |
+**contexts_resources_request** | [**ContextsResourcesRequest**](ContextsResourcesRequest.md) |  | [required] |
+
+### Return type
+
+[**models::InlineObject**](inline_object.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

@@ -27,7 +27,9 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.Context
+import net.chatpanel.sdk.models.ContextAccess
 import net.chatpanel.sdk.models.ContextCounts
+import net.chatpanel.sdk.models.ContextRef
 
 class ContextTest : ShouldSpec() {
     init {
@@ -80,6 +82,36 @@ class ContextTest : ShouldSpec() {
         should("test last") {
             // uncomment below to test the property
             //modelInstance.last shouldBe ("TODO")
+        }
+
+        // to test the property `instructions` - How Chap answers inside it (v2, 0.156.0) — empty for a caller without read.
+        should("test instructions") {
+            // uncomment below to test the property
+            //modelInstance.instructions shouldBe ("TODO")
+        }
+
+        // to test the property `refs` - What it points at, by reference (v2). A ref the caller cannot open in its own system is `locked` (name only) or absent (hidden), as the context's creator chose.
+        should("test refs") {
+            // uncomment below to test the property
+            //modelInstance.refs shouldBe ("TODO")
+        }
+
+        // to test the property `mcpServers` - The MCP servers a turn inside it may find; null = every one (v2).
+        should("test mcpServers") {
+            // uncomment below to test the property
+            //modelInstance.mcpServers shouldBe ("TODO")
+        }
+
+        // to test the property `skills` - The skills a turn inside it may find; null = every one (v2).
+        should("test skills") {
+            // uncomment below to test the property
+            //modelInstance.skills shouldBe ("TODO")
+        }
+
+        // to test the property `access`
+        should("test access") {
+            // uncomment below to test the property
+            //modelInstance.access shouldBe ("TODO")
         }
 
     }

@@ -57,5 +57,35 @@ class ContextEditTest : ShouldSpec() {
             //modelInstance.keywords shouldBe ("TODO")
         }
 
+        // to test the property `instructions`
+        should("test instructions") {
+            // uncomment below to test the property
+            //modelInstance.instructions shouldBe ("TODO")
+        }
+
+        // to test the property `mcpServers`
+        should("test mcpServers") {
+            // uncomment below to test the property
+            //modelInstance.mcpServers shouldBe ("TODO")
+        }
+
+        // to test the property `skills`
+        should("test skills") {
+            // uncomment below to test the property
+            //modelInstance.skills shouldBe ("TODO")
+        }
+
+        // to test the property `noAccess` - Needs the manage role.
+        should("test noAccess") {
+            // uncomment below to test the property
+            //modelInstance.noAccess shouldBe ("TODO")
+        }
+
+        // to test the property `agents` - Needs the manage role.
+        should("test agents") {
+            // uncomment below to test the property
+            //modelInstance.agents shouldBe ("TODO")
+        }
+
     }
 }

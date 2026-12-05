@@ -16,6 +16,41 @@ export interface Context {
   /** The newest item's time (ms). */
   last?: number;
   updatedAt: number;
+  /** How Chap answers inside it (v2, 0.156.0) — empty for a caller without read. */
+  instructions?: string;
+  /** What it points at, by reference (v2). A ref the caller cannot open in its own system is `locked` (name only) or absent (hidden), as the context's creator chose. */
+  refs?: Array<ContextRef>;
+  /** The MCP servers a turn inside it may find; null = every one (v2). */
+  mcp_servers?: Array<string> | null;
+  /** The skills a turn inside it may find; null = every one (v2). */
+  skills?: Array<string> | null;
+  access?: ContextAccess;
+}
+
+export interface ContextRef {
+  /** `<type>:<id>`. */
+  key: string;
+  type: "kb" | "folder" | "gw" | "bedrock" | "copilot-space" | "vector-store" | "file-search-store" | "notebook" | "mcp-resource";
+  id?: string;
+  name?: string;
+  provider?: string;
+  /** Overrides the context's choice for this ref. */
+  noAccess?: "locked" | "hidden";
+  /** The caller cannot open it in its own system; only its name is shown. */
+  locked?: boolean;
+  at?: number;
+}
+
+/** Who may reach the context — shown to its owner and managers only (v2, 0.156.0). */
+export interface ContextAccess {
+  /** Agents that may find and use it, by name; null = none. */
+  agents?: Array<string> | null;
+  /** A person's id or `group:<id>` → role. */
+  people?: {
+    [key: string]: "viewer" | "editor" | "manager";
+  };
+  /** What a viewer sees of a ref they cannot open in its own system. */
+  noAccess?: "locked" | "hidden";
 }
 
 export interface ContextEdit {
@@ -23,6 +58,13 @@ export interface ContextEdit {
   color?: "blue" | "orange" | "green" | "purple" | "pink" | "teal" | "gray";
   about?: string;
   keywords?: Array<string>;
+  instructions?: string;
+  mcp_servers?: Array<string> | null;
+  skills?: Array<string> | null;
+  /** Needs the manage role. */
+  noAccess?: "locked" | "hidden";
+  /** Needs the manage role. */
+  agents?: Array<string> | null;
 }
 
 /** A domain object whose shape is owned by `@chatpanel/events`; the SDK carries it as-is. */

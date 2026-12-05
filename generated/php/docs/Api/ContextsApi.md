@@ -11,7 +11,9 @@ All URIs are relative to http://127.0.0.1:4320, except if the operation defines 
 | [**contextsGet()**](ContextsApi.md#contextsGet) | **GET** /v1/contexts/{contextId} | A context and what it holds — each item by id, kind and title, never its body. |
 | [**contextsItems()**](ContextsApi.md#contextsItems) | **POST** /v1/contexts/{contextId}/items | Put chats, notes or meetings in a context, or take them out — the items themselves are untouched. |
 | [**contextsList()**](ContextsApi.md#contextsList) | **GET** /v1/contexts | The person&#39;s contexts — what their chats, notes and meetings are about — with what each holds. |
+| [**contextsPeople()**](ContextsApi.md#contextsPeople) | **POST** /v1/contexts/{contextId}/people | Share a context with people or groups by role, or take them off (null). Needs the manage role. |
 | [**contextsRemove()**](ContextsApi.md#contextsRemove) | **DELETE** /v1/contexts/{contextId} | Delete a context. Its chats, notes and meetings stay. |
+| [**contextsResources()**](ContextsApi.md#contextsResources) | **POST** /v1/contexts/{contextId}/resources | Add or take out members and refs in one typed list — the industry&#39;s &#x60;resources&#x60; (a Copilot Space&#39;s, an Anthropic session&#39;s). |
 | [**contextsScope()**](ContextsApi.md#contextsScope) | **GET** /v1/contexts/{contextId}/scope | What a turn inside a context searches (its item ids) and the one line it is told. |
 | [**contextsSuggest()**](ContextsApi.md#contextsSuggest) | **POST** /v1/contexts/suggest | Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself. |
 
@@ -336,6 +338,71 @@ This endpoint does not need any parameter.
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `contextsPeople()`
+
+```php
+contextsPeople($context_id, $request_body): \ChatPanelSdk\Model\InlineObject
+```
+
+Share a context with people or groups by role, or take them off (null). Needs the manage role.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: tokenHeader
+$config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setApiKey('X-ChatPanel-Token', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-ChatPanel-Token', 'Bearer');
+
+// Configure Bearer authorization: gatewayToken
+$config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new ChatPanelSdk\Api\ContextsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$context_id = 'context_id_example'; // string
+$request_body = array('key' => 'request_body_example'); // array<string,string>
+
+try {
+    $result = $apiInstance->contextsPeople($context_id, $request_body);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ContextsApi->contextsPeople: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **context_id** | **string**|  | |
+| **request_body** | [**array<string,string>**](../Model/string.md)|  | |
+
+### Return type
+
+[**\ChatPanelSdk\Model\InlineObject**](../Model/InlineObject.md)
+
+### Authorization
+
+[tokenHeader](../../README.md#tokenHeader), [gatewayToken](../../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `contextsRemove()`
 
 ```php
@@ -393,6 +460,73 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `contextsResources()`
+
+```php
+contextsResources($context_id, $contexts_resources_request): \ChatPanelSdk\Model\InlineObject
+```
+
+Add or take out members and refs in one typed list — the industry's `resources` (a Copilot Space's, an Anthropic session's).
+
+A string `chat:`/`note:`/`meeting:`/`brief:` is a member; `kb:`, `folder:`, `gw:`, `copilot-space:`, `vector-store:`, `file-search-store:`, `notebook:`, `bedrock:` or `mcp-resource:` is a ref, by reference — or `{ type, id, name, noAccess }`. Needs the edit role. Each item keeps its own clock, so two devices editing at once both count.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: tokenHeader
+$config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setApiKey('X-ChatPanel-Token', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-ChatPanel-Token', 'Bearer');
+
+// Configure Bearer authorization: gatewayToken
+$config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new ChatPanelSdk\Api\ContextsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$context_id = 'context_id_example'; // string
+$contexts_resources_request = new \ChatPanelSdk\Model\ContextsResourcesRequest(); // \ChatPanelSdk\Model\ContextsResourcesRequest
+
+try {
+    $result = $apiInstance->contextsResources($context_id, $contexts_resources_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ContextsApi->contextsResources: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **context_id** | **string**|  | |
+| **contexts_resources_request** | [**\ChatPanelSdk\Model\ContextsResourcesRequest**](../Model/ContextsResourcesRequest.md)|  | |
+
+### Return type
+
+[**\ChatPanelSdk\Model\InlineObject**](../Model/InlineObject.md)
+
+### Authorization
+
+[tokenHeader](../../README.md#tokenHeader), [gatewayToken](../../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

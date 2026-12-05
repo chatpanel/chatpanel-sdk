@@ -145,6 +145,8 @@ export const OPERATIONS = {
   "contexts.remove": { id: "contexts.remove", method: "DELETE", path: "/v1/contexts/{contextId}", auth: "token", since: "0.141.0", stream: null, pathParams: ["contextId"], queryParams: [] },
   "contexts.edit": { id: "contexts.edit", method: "PATCH", path: "/v1/contexts/{contextId}", auth: "token", since: "0.141.0", stream: null, pathParams: ["contextId"], queryParams: [] },
   "contexts.items": { id: "contexts.items", method: "POST", path: "/v1/contexts/{contextId}/items", auth: "token", since: "0.141.0", stream: null, pathParams: ["contextId"], queryParams: [] },
+  "contexts.resources": { id: "contexts.resources", method: "POST", path: "/v1/contexts/{contextId}/resources", auth: "token", since: "0.156.0", stream: null, pathParams: ["contextId"], queryParams: [] },
+  "contexts.people": { id: "contexts.people", method: "POST", path: "/v1/contexts/{contextId}/people", auth: "token", since: "0.156.0", stream: null, pathParams: ["contextId"], queryParams: [] },
   "contexts.scope": { id: "contexts.scope", method: "GET", path: "/v1/contexts/{contextId}/scope", auth: "token", since: "0.141.0", stream: null, pathParams: ["contextId"], queryParams: [] },
   "fusions.list": { id: "fusions.list", method: "GET", path: "/v1/fusions", auth: "open", since: "0.33.0", stream: null, pathParams: [], queryParams: [] },
   "browser.status": { id: "browser.status", method: "GET", path: "/v1/browser", auth: "token", since: "0.59.0", stream: null, pathParams: [], queryParams: [] },
@@ -1198,6 +1200,25 @@ export class ContextsApi {
     context: T.Context;
   }> {
     return this.rt.request(OPERATIONS["contexts.items"], { path: { contextId }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Add or take out members and refs in one typed list — the industry's `resources` (a Copilot Space's, an Anthropic session's). A string `chat:`/`note:`/`meeting:`/`brief:` is a member; `kb:`, `folder:`, `gw:`, `copilot-space:`, `vector-store:`, `file-search-store:`, `notebook:`, `bedrock:` or `mcp-resource:` is a ref, by reference — or `{ type, id, name, noAccess }`. Needs the edit role. Each item keeps its own clock, so two devices editing at once both count. — Requires the gateway token. Gateway 0.156.0+. */
+  resources(contextId: string, body: {
+    add?: Array<string | T.ContextRef>;
+    remove?: Array<string | T.ContextRef>;
+  }, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    context: T.Context;
+  }> {
+    return this.rt.request(OPERATIONS["contexts.resources"], { path: { contextId }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Share a context with people or groups by role, or take them off (null). Needs the manage role. — Requires the gateway token. Gateway 0.156.0+. */
+  people(contextId: string, body: {
+    [key: string]: "viewer" | "editor" | "manager" | null;
+  }, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    context: T.Context;
+  }> {
+    return this.rt.request(OPERATIONS["contexts.people"], { path: { contextId }, query: undefined, headers: opts?.headers, body: body, opts });
   }
   /** What a turn inside a context searches (its item ids) and the one line it is told. — Requires the gateway token. Gateway 0.141.0+. */
   scope(contextId: string, opts?: RequestOptions): Promise<{

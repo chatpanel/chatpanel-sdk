@@ -32,6 +32,7 @@ import net.chatpanel.sdk.models.ContextsGet200Response
 import net.chatpanel.sdk.models.ContextsItemsRequest
 import net.chatpanel.sdk.models.ContextsList200Response
 import net.chatpanel.sdk.models.ContextsRemove200Response
+import net.chatpanel.sdk.models.ContextsResourcesRequest
 import net.chatpanel.sdk.models.ContextsScope200Response
 import net.chatpanel.sdk.models.ContextsSuggest200Response
 import net.chatpanel.sdk.models.ContextsSuggestRequest
@@ -84,11 +85,29 @@ class ContextsApiTest : ShouldSpec() {
             //result shouldBe ("TODO")
         }
 
+        // to test contextsPeople
+        should("test contextsPeople") {
+            // uncomment below to test contextsPeople
+            //val contextId : kotlin.String = contextId_example // kotlin.String | 
+            //val requestBody : kotlin.collections.Map<kotlin.String, kotlin.String?> = Object // kotlin.collections.Map<kotlin.String, kotlin.String?> | 
+            //val result : InlineObject = apiInstance.contextsPeople(contextId, requestBody)
+            //result shouldBe ("TODO")
+        }
+
         // to test contextsRemove
         should("test contextsRemove") {
             // uncomment below to test contextsRemove
             //val contextId : kotlin.String = contextId_example // kotlin.String | 
             //val result : ContextsRemove200Response = apiInstance.contextsRemove(contextId)
+            //result shouldBe ("TODO")
+        }
+
+        // to test contextsResources
+        should("test contextsResources") {
+            // uncomment below to test contextsResources
+            //val contextId : kotlin.String = contextId_example // kotlin.String | 
+            //val contextsResourcesRequest : ContextsResourcesRequest =  // ContextsResourcesRequest | 
+            //val result : InlineObject = apiInstance.contextsResources(contextId, contextsResourcesRequest)
             //result shouldBe ("TODO")
         }
 

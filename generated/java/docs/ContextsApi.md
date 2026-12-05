@@ -14,8 +14,12 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**contextsItemsWithHttpInfo**](ContextsApi.md#contextsItemsWithHttpInfo) | **POST** /v1/contexts/{contextId}/items | Put chats, notes or meetings in a context, or take them out — the items themselves are untouched. |
 | [**contextsList**](ContextsApi.md#contextsList) | **GET** /v1/contexts | The person&#39;s contexts — what their chats, notes and meetings are about — with what each holds. |
 | [**contextsListWithHttpInfo**](ContextsApi.md#contextsListWithHttpInfo) | **GET** /v1/contexts | The person&#39;s contexts — what their chats, notes and meetings are about — with what each holds. |
+| [**contextsPeople**](ContextsApi.md#contextsPeople) | **POST** /v1/contexts/{contextId}/people | Share a context with people or groups by role, or take them off (null). Needs the manage role. |
+| [**contextsPeopleWithHttpInfo**](ContextsApi.md#contextsPeopleWithHttpInfo) | **POST** /v1/contexts/{contextId}/people | Share a context with people or groups by role, or take them off (null). Needs the manage role. |
 | [**contextsRemove**](ContextsApi.md#contextsRemove) | **DELETE** /v1/contexts/{contextId} | Delete a context. Its chats, notes and meetings stay. |
 | [**contextsRemoveWithHttpInfo**](ContextsApi.md#contextsRemoveWithHttpInfo) | **DELETE** /v1/contexts/{contextId} | Delete a context. Its chats, notes and meetings stay. |
+| [**contextsResources**](ContextsApi.md#contextsResources) | **POST** /v1/contexts/{contextId}/resources | Add or take out members and refs in one typed list — the industry&#39;s &#x60;resources&#x60; (a Copilot Space&#39;s, an Anthropic session&#39;s). |
+| [**contextsResourcesWithHttpInfo**](ContextsApi.md#contextsResourcesWithHttpInfo) | **POST** /v1/contexts/{contextId}/resources | Add or take out members and refs in one typed list — the industry&#39;s &#x60;resources&#x60; (a Copilot Space&#39;s, an Anthropic session&#39;s). |
 | [**contextsScope**](ContextsApi.md#contextsScope) | **GET** /v1/contexts/{contextId}/scope | What a turn inside a context searches (its item ids) and the one line it is told. |
 | [**contextsScopeWithHttpInfo**](ContextsApi.md#contextsScopeWithHttpInfo) | **GET** /v1/contexts/{contextId}/scope | What a turn inside a context searches (its item ids) and the one line it is told. |
 | [**contextsSuggest**](ContextsApi.md#contextsSuggest) | **POST** /v1/contexts/suggest | Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself. |
@@ -809,6 +813,168 @@ ApiResponse<[**ContextsList200Response**](ContextsList200Response.md)>
 | **403** | The caller lacks the token this route needs. |  -  |
 
 
+## contextsPeople
+
+> InlineObject contextsPeople(contextId, requestBody)
+
+Share a context with people or groups by role, or take them off (null). Needs the manage role.
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.ContextsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        ContextsApi apiInstance = new ContextsApi(defaultClient);
+        String contextId = "contextId_example"; // String | 
+        Map<String, String> requestBody = new HashMap(); // Map<String, String> | 
+        try {
+            InlineObject result = apiInstance.contextsPeople(contextId, requestBody);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ContextsApi#contextsPeople");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **contextId** | **String**|  | |
+| **requestBody** | [**Map&lt;String, String&gt;**](String.md)|  | |
+
+### Return type
+
+[**InlineObject**](InlineObject.md)
+
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The context as it now stands. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+
+## contextsPeopleWithHttpInfo
+
+> ApiResponse<InlineObject> contextsPeopleWithHttpInfo(contextId, requestBody)
+
+Share a context with people or groups by role, or take them off (null). Needs the manage role.
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.ContextsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        ContextsApi apiInstance = new ContextsApi(defaultClient);
+        String contextId = "contextId_example"; // String | 
+        Map<String, String> requestBody = new HashMap(); // Map<String, String> | 
+        try {
+            ApiResponse<InlineObject> response = apiInstance.contextsPeopleWithHttpInfo(contextId, requestBody);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ContextsApi#contextsPeople");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **contextId** | **String**|  | |
+| **requestBody** | [**Map&lt;String, String&gt;**](String.md)|  | |
+
+### Return type
+
+ApiResponse<[**InlineObject**](InlineObject.md)>
+
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The context as it now stands. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+
+
 ## contextsRemove
 
 > ContextsRemove200Response contextsRemove(contextId)
@@ -961,6 +1127,172 @@ ApiResponse<[**ContextsRemove200Response**](ContextsRemove200Response.md)>
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Deleted. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+
+
+## contextsResources
+
+> InlineObject contextsResources(contextId, contextsResourcesRequest)
+
+Add or take out members and refs in one typed list — the industry&#39;s &#x60;resources&#x60; (a Copilot Space&#39;s, an Anthropic session&#39;s).
+
+A string &#x60;chat:&#x60;/&#x60;note:&#x60;/&#x60;meeting:&#x60;/&#x60;brief:&#x60; is a member; &#x60;kb:&#x60;, &#x60;folder:&#x60;, &#x60;gw:&#x60;, &#x60;copilot-space:&#x60;, &#x60;vector-store:&#x60;, &#x60;file-search-store:&#x60;, &#x60;notebook:&#x60;, &#x60;bedrock:&#x60; or &#x60;mcp-resource:&#x60; is a ref, by reference — or &#x60;{ type, id, name, noAccess }&#x60;. Needs the edit role. Each item keeps its own clock, so two devices editing at once both count. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.ContextsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        ContextsApi apiInstance = new ContextsApi(defaultClient);
+        String contextId = "contextId_example"; // String | 
+        ContextsResourcesRequest contextsResourcesRequest = new ContextsResourcesRequest(); // ContextsResourcesRequest | 
+        try {
+            InlineObject result = apiInstance.contextsResources(contextId, contextsResourcesRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ContextsApi#contextsResources");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **contextId** | **String**|  | |
+| **contextsResourcesRequest** | [**ContextsResourcesRequest**](ContextsResourcesRequest.md)|  | |
+
+### Return type
+
+[**InlineObject**](InlineObject.md)
+
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The context as it now stands. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+
+## contextsResourcesWithHttpInfo
+
+> ApiResponse<InlineObject> contextsResourcesWithHttpInfo(contextId, contextsResourcesRequest)
+
+Add or take out members and refs in one typed list — the industry&#39;s &#x60;resources&#x60; (a Copilot Space&#39;s, an Anthropic session&#39;s).
+
+A string &#x60;chat:&#x60;/&#x60;note:&#x60;/&#x60;meeting:&#x60;/&#x60;brief:&#x60; is a member; &#x60;kb:&#x60;, &#x60;folder:&#x60;, &#x60;gw:&#x60;, &#x60;copilot-space:&#x60;, &#x60;vector-store:&#x60;, &#x60;file-search-store:&#x60;, &#x60;notebook:&#x60;, &#x60;bedrock:&#x60; or &#x60;mcp-resource:&#x60; is a ref, by reference — or &#x60;{ type, id, name, noAccess }&#x60;. Needs the edit role. Each item keeps its own clock, so two devices editing at once both count. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.ContextsApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        ContextsApi apiInstance = new ContextsApi(defaultClient);
+        String contextId = "contextId_example"; // String | 
+        ContextsResourcesRequest contextsResourcesRequest = new ContextsResourcesRequest(); // ContextsResourcesRequest | 
+        try {
+            ApiResponse<InlineObject> response = apiInstance.contextsResourcesWithHttpInfo(contextId, contextsResourcesRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ContextsApi#contextsResources");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **contextId** | **String**|  | |
+| **contextsResourcesRequest** | [**ContextsResourcesRequest**](ContextsResourcesRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**InlineObject**](InlineObject.md)>
+
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The context as it now stands. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
 | **403** | The caller lacks the token this route needs. |  -  |
 | **404** | An error, in the gateway&#39;s words. |  -  |
 

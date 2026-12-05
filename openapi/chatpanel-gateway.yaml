@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.56.2
+  version: 0.57.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -3600,6 +3600,58 @@ paths:
         '200': { $ref: '#/components/responses/ContextResult' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/Error' }
+  /v1/contexts/{contextId}/resources:
+    parameters:
+      - $ref: '#/components/parameters/ContextId'
+    post:
+      operationId: contexts.resources
+      tags: [contexts]
+      summary: Add or take out members and refs in one typed list — the industry's `resources` (a Copilot Space's, an Anthropic session's).
+      description: |
+        A string `chat:`/`note:`/`meeting:`/`brief:` is a member; `kb:`, `folder:`, `gw:`, `copilot-space:`, `vector-store:`,
+        `file-search-store:`, `notebook:`, `bedrock:` or `mcp-resource:` is a ref, by reference — or `{ type, id, name, noAccess }`.
+        Needs the edit role. Each item keeps its own clock, so two devices editing at once both count.
+      x-chatpanel-since: '0.156.0'
+      x-chatpanel-auth: token
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      x-chatpanel-scope: on this machine
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                add: { type: array, maxItems: 500, items: { oneOf: [{ type: string }, { $ref: '#/components/schemas/ContextRef' }] } }
+                remove: { type: array, maxItems: 500, items: { oneOf: [{ type: string }, { $ref: '#/components/schemas/ContextRef' }] } }
+      responses:
+        '200': { $ref: '#/components/responses/ContextResult' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/contexts/{contextId}/people:
+    parameters:
+      - $ref: '#/components/parameters/ContextId'
+    post:
+      operationId: contexts.people
+      tags: [contexts]
+      summary: Share a context with people or groups by role, or take them off (null). Needs the manage role.
+      x-chatpanel-since: '0.156.0'
+      x-chatpanel-auth: token
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      x-chatpanel-scope: on this machine
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: { type: [string, 'null'], enum: [viewer, editor, manager, null] }
+      responses:
+        '200': { $ref: '#/components/responses/ContextResult' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
   /v1/contexts/{contextId}/scope:
     parameters:
       - $ref: '#/components/parameters/ContextId'
@@ -4196,6 +4248,30 @@ components:
             brief: { type: integer }
         last: { type: integer, format: int64, description: The newest item's time (ms). }
         updatedAt: { type: integer, format: int64 }
+        instructions: { type: string, maxLength: 4000, description: "How Chap answers inside it (v2, 0.156.0) — empty for a caller without read." }
+        refs: { type: array, items: { $ref: '#/components/schemas/ContextRef' }, description: "What it points at, by reference (v2). A ref the caller cannot open in its own system is `locked` (name only) or absent (hidden), as the context's creator chose." }
+        mcp_servers: { type: [array, 'null'], items: { type: string }, description: "The MCP servers a turn inside it may find; null = every one (v2)." }
+        skills: { type: [array, 'null'], items: { type: string }, description: "The skills a turn inside it may find; null = every one (v2)." }
+        access: { $ref: '#/components/schemas/ContextAccess' }
+    ContextRef:
+      type: object
+      required: [key, type]
+      properties:
+        key: { type: string, description: "`<type>:<id>`." }
+        type: { type: string, enum: [kb, folder, gw, bedrock, copilot-space, vector-store, file-search-store, notebook, mcp-resource] }
+        id: { type: string, maxLength: 300 }
+        name: { type: string, maxLength: 80 }
+        provider: { type: string, maxLength: 120 }
+        noAccess: { type: string, enum: [locked, hidden], description: "Overrides the context's choice for this ref." }
+        locked: { type: boolean, description: "The caller cannot open it in its own system; only its name is shown." }
+        at: { type: integer, format: int64 }
+    ContextAccess:
+      type: object
+      description: Who may reach the context — shown to its owner and managers only (v2, 0.156.0).
+      properties:
+        agents: { type: [array, 'null'], items: { type: string }, description: "Agents that may find and use it, by name; null = none." }
+        people: { type: object, additionalProperties: { type: string, enum: [viewer, editor, manager] }, description: "A person's id or `group:<id>` → role." }
+        noAccess: { type: string, enum: [locked, hidden], description: "What a viewer sees of a ref they cannot open in its own system." }
     ContextEdit:
       type: object
       properties:
@@ -4203,6 +4279,11 @@ components:
         color: { type: string, enum: [blue, orange, green, purple, pink, teal, gray] }
         about: { type: string, maxLength: 600 }
         keywords: { type: array, maxItems: 16, items: { type: string, maxLength: 40 } }
+        instructions: { type: string, maxLength: 4000 }
+        mcp_servers: { type: [array, 'null'], items: { type: string } }
+        skills: { type: [array, 'null'], items: { type: string } }
+        noAccess: { type: string, enum: [locked, hidden], description: Needs the manage role. }
+        agents: { type: [array, 'null'], items: { type: string }, description: Needs the manage role. }
     AnyObject:
       type: object
       additionalProperties: true

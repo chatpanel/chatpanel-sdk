@@ -27,5 +27,32 @@ void main() {
       // TODO
     });
 
+    // String instructions
+    test('to test the property `instructions`', () async {
+      // TODO
+    });
+
+    // BuiltList<String> mcpServers
+    test('to test the property `mcpServers`', () async {
+      // TODO
+    });
+
+    // BuiltList<String> skills
+    test('to test the property `skills`', () async {
+      // TODO
+    });
+
+    // Needs the manage role.
+    // String noAccess
+    test('to test the property `noAccess`', () async {
+      // TODO
+    });
+
+    // Needs the manage role.
+    // BuiltList<String> agents
+    test('to test the property `agents`', () async {
+      // TODO
+    });
+
   });
 }

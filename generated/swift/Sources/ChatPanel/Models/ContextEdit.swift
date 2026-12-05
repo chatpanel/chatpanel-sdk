@@ -18,19 +18,36 @@ public struct ContextEdit: Sendable, Codable, Hashable {
         case teal = "teal"
         case gray = "gray"
     }
+    public enum NoAccess: String, Sendable, Codable, CaseIterable {
+        case locked = "locked"
+        case hidden = "hidden"
+    }
     public static let nameRule = StringRule(minLength: nil, maxLength: 80, pattern: nil)
     public static let aboutRule = StringRule(minLength: nil, maxLength: 600, pattern: nil)
     public static let keywordsRule = ArrayRule(minItems: nil, maxItems: 16, uniqueItems: false)
+    public static let instructionsRule = StringRule(minLength: nil, maxLength: 4000, pattern: nil)
     public var name: String?
     public var color: Color?
     public var about: String?
     public var keywords: [String]?
+    public var instructions: String?
+    public var mcpServers: [String]?
+    public var skills: [String]?
+    /** Needs the manage role. */
+    public var noAccess: NoAccess?
+    /** Needs the manage role. */
+    public var agents: [String]?
 
-    public init(name: String? = nil, color: Color? = nil, about: String? = nil, keywords: [String]? = nil) {
+    public init(name: String? = nil, color: Color? = nil, about: String? = nil, keywords: [String]? = nil, instructions: String? = nil, mcpServers: [String]? = nil, skills: [String]? = nil, noAccess: NoAccess? = nil, agents: [String]? = nil) {
         self.name = name
         self.color = color
         self.about = about
         self.keywords = keywords
+        self.instructions = instructions
+        self.mcpServers = mcpServers
+        self.skills = skills
+        self.noAccess = noAccess
+        self.agents = agents
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -38,6 +55,11 @@ public struct ContextEdit: Sendable, Codable, Hashable {
         case color
         case about
         case keywords
+        case instructions
+        case mcpServers = "mcp_servers"
+        case skills
+        case noAccess
+        case agents
     }
 
     // Encodable protocol methods
@@ -48,6 +70,11 @@ public struct ContextEdit: Sendable, Codable, Hashable {
         try container.encodeIfPresent(color, forKey: .color)
         try container.encodeIfPresent(about, forKey: .about)
         try container.encodeIfPresent(keywords, forKey: .keywords)
+        try container.encodeIfPresent(instructions, forKey: .instructions)
+        try container.encodeIfPresent(mcpServers, forKey: .mcpServers)
+        try container.encodeIfPresent(skills, forKey: .skills)
+        try container.encodeIfPresent(noAccess, forKey: .noAccess)
+        try container.encodeIfPresent(agents, forKey: .agents)
     }
 }
 

@@ -46,10 +46,26 @@ void main() {
       // TODO
     });
 
+    // Share a context with people or groups by role, or take them off (null). Needs the manage role.
+    //
+    //Future<InlineObject> contextsPeople(String contextId, BuiltMap<String, String?> requestBody) async
+    test('test contextsPeople', () async {
+      // TODO
+    });
+
     // Delete a context. Its chats, notes and meetings stay.
     //
     //Future<ContextsRemove200Response> contextsRemove(String contextId) async
     test('test contextsRemove', () async {
+      // TODO
+    });
+
+    // Add or take out members and refs in one typed list — the industry's `resources` (a Copilot Space's, an Anthropic session's).
+    //
+    // A string `chat:`/`note:`/`meeting:`/`brief:` is a member; `kb:`, `folder:`, `gw:`, `copilot-space:`, `vector-store:`, `file-search-store:`, `notebook:`, `bedrock:` or `mcp-resource:` is a ref, by reference — or `{ type, id, name, noAccess }`. Needs the edit role. Each item keeps its own clock, so two devices editing at once both count. 
+    //
+    //Future<InlineObject> contextsResources(String contextId, ContextsResourcesRequest contextsResourcesRequest) async
+    test('test contextsResources', () async {
       // TODO
     });
 

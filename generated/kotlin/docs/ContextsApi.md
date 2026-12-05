@@ -9,7 +9,9 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**contextsGet**](ContextsApi.md#contextsGet) | **GET** /v1/contexts/{contextId} | A context and what it holds — each item by id, kind and title, never its body. |
 | [**contextsItems**](ContextsApi.md#contextsItems) | **POST** /v1/contexts/{contextId}/items | Put chats, notes or meetings in a context, or take them out — the items themselves are untouched. |
 | [**contextsList**](ContextsApi.md#contextsList) | **GET** /v1/contexts | The person&#39;s contexts — what their chats, notes and meetings are about — with what each holds. |
+| [**contextsPeople**](ContextsApi.md#contextsPeople) | **POST** /v1/contexts/{contextId}/people | Share a context with people or groups by role, or take them off (null). Needs the manage role. |
 | [**contextsRemove**](ContextsApi.md#contextsRemove) | **DELETE** /v1/contexts/{contextId} | Delete a context. Its chats, notes and meetings stay. |
+| [**contextsResources**](ContextsApi.md#contextsResources) | **POST** /v1/contexts/{contextId}/resources | Add or take out members and refs in one typed list — the industry&#39;s &#x60;resources&#x60; (a Copilot Space&#39;s, an Anthropic session&#39;s). |
 | [**contextsScope**](ContextsApi.md#contextsScope) | **GET** /v1/contexts/{contextId}/scope | What a turn inside a context searches (its item ids) and the one line it is told. |
 | [**contextsSuggest**](ContextsApi.md#contextsSuggest) | **POST** /v1/contexts/suggest | Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself. |
 
@@ -294,6 +296,63 @@ apiInstance.accessTokenProvider = { "" }
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a id="contextsPeople"></a>
+# **contextsPeople**
+> InlineObject contextsPeople(contextId, requestBody)
+
+Share a context with people or groups by role, or take them off (null). Needs the manage role.
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = ContextsApi()
+val contextId : kotlin.String = contextId_example // kotlin.String | 
+val requestBody : kotlin.collections.Map<kotlin.String, kotlin.String?> = Object // kotlin.collections.Map<kotlin.String, kotlin.String?> | 
+try {
+    val result : InlineObject = apiInstance.contextsPeople(contextId, requestBody)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling ContextsApi#contextsPeople")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling ContextsApi#contextsPeople")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **contextId** | **kotlin.String**|  | |
+| **requestBody** | [**kotlin.collections.Map&lt;kotlin.String, kotlin.String?&gt;**](kotlin.String.md)|  | |
+
+### Return type
+
+[**InlineObject**](InlineObject.md)
+
+### Authorization
+
+
+Configure tokenHeader:
+    ApiClient.apiKey["X-ChatPanel-Token"] = ""
+    ApiClient.apiKeyPrefix["X-ChatPanel-Token"] = ""
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
 <a id="contextsRemove"></a>
 # **contextsRemove**
 > ContextsRemove200Response contextsRemove(contextId)
@@ -347,6 +406,65 @@ apiInstance.accessTokenProvider = { "" }
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a id="contextsResources"></a>
+# **contextsResources**
+> InlineObject contextsResources(contextId, contextsResourcesRequest)
+
+Add or take out members and refs in one typed list — the industry&#39;s &#x60;resources&#x60; (a Copilot Space&#39;s, an Anthropic session&#39;s).
+
+A string &#x60;chat:&#x60;/&#x60;note:&#x60;/&#x60;meeting:&#x60;/&#x60;brief:&#x60; is a member; &#x60;kb:&#x60;, &#x60;folder:&#x60;, &#x60;gw:&#x60;, &#x60;copilot-space:&#x60;, &#x60;vector-store:&#x60;, &#x60;file-search-store:&#x60;, &#x60;notebook:&#x60;, &#x60;bedrock:&#x60; or &#x60;mcp-resource:&#x60; is a ref, by reference — or &#x60;{ type, id, name, noAccess }&#x60;. Needs the edit role. Each item keeps its own clock, so two devices editing at once both count. 
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = ContextsApi()
+val contextId : kotlin.String = contextId_example // kotlin.String | 
+val contextsResourcesRequest : ContextsResourcesRequest =  // ContextsResourcesRequest | 
+try {
+    val result : InlineObject = apiInstance.contextsResources(contextId, contextsResourcesRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling ContextsApi#contextsResources")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling ContextsApi#contextsResources")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **contextId** | **kotlin.String**|  | |
+| **contextsResourcesRequest** | [**ContextsResourcesRequest**](ContextsResourcesRequest.md)|  | |
+
+### Return type
+
+[**InlineObject**](InlineObject.md)
+
+### Authorization
+
+
+Configure tokenHeader:
+    ApiClient.apiKey["X-ChatPanel-Token"] = ""
+    ApiClient.apiKeyPrefix["X-ChatPanel-Token"] = ""
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a id="contextsScope"></a>

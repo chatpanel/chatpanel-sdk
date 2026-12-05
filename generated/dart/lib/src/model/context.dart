@@ -3,7 +3,9 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:chatpanel/src/model/context_ref.dart';
 import 'package:built_collection/built_collection.dart';
+import 'package:chatpanel/src/model/context_access.dart';
 import 'package:chatpanel/src/model/context_counts.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -21,6 +23,11 @@ part 'context.g.dart';
 /// * [counts] 
 /// * [last] - The newest item's time (ms).
 /// * [updatedAt] 
+/// * [instructions] - How Chap answers inside it (v2, 0.156.0) — empty for a caller without read.
+/// * [refs] - What it points at, by reference (v2). A ref the caller cannot open in its own system is `locked` (name only) or absent (hidden), as the context's creator chose.
+/// * [mcpServers] - The MCP servers a turn inside it may find; null = every one (v2).
+/// * [skills] - The skills a turn inside it may find; null = every one (v2).
+/// * [access] 
 @BuiltValue()
 abstract class Context implements Built<Context, ContextBuilder> {
   @BuiltValueField(wireName: r'id')
@@ -48,6 +55,25 @@ abstract class Context implements Built<Context, ContextBuilder> {
 
   @BuiltValueField(wireName: r'updatedAt')
   int get updatedAt;
+
+  /// How Chap answers inside it (v2, 0.156.0) — empty for a caller without read.
+  @BuiltValueField(wireName: r'instructions')
+  String? get instructions;
+
+  /// What it points at, by reference (v2). A ref the caller cannot open in its own system is `locked` (name only) or absent (hidden), as the context's creator chose.
+  @BuiltValueField(wireName: r'refs')
+  BuiltList<ContextRef>? get refs;
+
+  /// The MCP servers a turn inside it may find; null = every one (v2).
+  @BuiltValueField(wireName: r'mcp_servers')
+  BuiltList<String>? get mcpServers;
+
+  /// The skills a turn inside it may find; null = every one (v2).
+  @BuiltValueField(wireName: r'skills')
+  BuiltList<String>? get skills;
+
+  @BuiltValueField(wireName: r'access')
+  ContextAccess? get access;
 
   Context._();
 
@@ -116,6 +142,41 @@ class _$ContextSerializer implements PrimitiveSerializer<Context> {
       object.updatedAt,
       specifiedType: const FullType(int),
     );
+    if (object.instructions != null) {
+      yield r'instructions';
+      yield serializers.serialize(
+        object.instructions,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.refs != null) {
+      yield r'refs';
+      yield serializers.serialize(
+        object.refs,
+        specifiedType: const FullType(BuiltList, [FullType(ContextRef)]),
+      );
+    }
+    if (object.mcpServers != null) {
+      yield r'mcp_servers';
+      yield serializers.serialize(
+        object.mcpServers,
+        specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+      );
+    }
+    if (object.skills != null) {
+      yield r'skills';
+      yield serializers.serialize(
+        object.skills,
+        specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+      );
+    }
+    if (object.access != null) {
+      yield r'access';
+      yield serializers.serialize(
+        object.access,
+        specifiedType: const FullType(ContextAccess),
+      );
+    }
   }
 
   @override
@@ -196,6 +257,46 @@ class _$ContextSerializer implements PrimitiveSerializer<Context> {
             specifiedType: const FullType(int),
           ) as int;
           result.updatedAt = valueDes;
+          break;
+        case r'instructions':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.instructions = valueDes;
+          break;
+        case r'refs':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(ContextRef)]),
+          ) as BuiltList<ContextRef>?;
+          if (valueDes == null) continue;
+          result.refs.replace(valueDes);
+          break;
+        case r'mcp_servers':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
+          result.mcpServers.replace(valueDes);
+          break;
+        case r'skills':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
+          result.skills.replace(valueDes);
+          break;
+        case r'access':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(ContextAccess),
+          ) as ContextAccess?;
+          if (valueDes == null) continue;
+          result.access.replace(valueDes);
           break;
         default:
           unhandled.add(key);

@@ -32,6 +32,7 @@ import net.chatpanel.sdk.models.ContextsGet200Response
 import net.chatpanel.sdk.models.ContextsItemsRequest
 import net.chatpanel.sdk.models.ContextsList200Response
 import net.chatpanel.sdk.models.ContextsRemove200Response
+import net.chatpanel.sdk.models.ContextsResourcesRequest
 import net.chatpanel.sdk.models.ContextsScope200Response
 import net.chatpanel.sdk.models.ContextsSuggest200Response
 import net.chatpanel.sdk.models.ContextsSuggestRequest
@@ -434,6 +435,83 @@ open class ContextsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
     }
 
     /**
+     * POST /v1/contexts/{contextId}/people
+     * Share a context with people or groups by role, or take them off (null). Needs the manage role.
+     * 
+     * @param contextId 
+     * @param requestBody 
+     * @return InlineObject
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun contextsPeople(contextId: kotlin.String, requestBody: kotlin.collections.Map<kotlin.String, kotlin.String?>) : InlineObject {
+        val localVarResponse = contextsPeopleWithHttpInfo(contextId = contextId, requestBody = requestBody)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/contexts/{contextId}/people
+     * Share a context with people or groups by role, or take them off (null). Needs the manage role.
+     * 
+     * @param contextId 
+     * @param requestBody 
+     * @return ApiResponse<InlineObject?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun contextsPeopleWithHttpInfo(contextId: kotlin.String, requestBody: kotlin.collections.Map<kotlin.String, kotlin.String?>) : ApiResponse<InlineObject?> {
+        val localVariableConfig = contextsPeopleRequestConfig(contextId = contextId, requestBody = requestBody)
+
+        return request<kotlin.collections.Map<kotlin.String, kotlin.String?>, InlineObject>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation contextsPeople
+     *
+     * @param contextId 
+     * @param requestBody 
+     * @return RequestConfig
+     */
+    fun contextsPeopleRequestConfig(contextId: kotlin.String, requestBody: kotlin.collections.Map<kotlin.String, kotlin.String?>) : RequestConfig<kotlin.collections.Map<kotlin.String, kotlin.String?>> {
+        val localVariableBody = requestBody
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/contexts/{contextId}/people".replace("{"+"contextId"+"}", encodeURIComponent(contextId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
      * DELETE /v1/contexts/{contextId}
      * Delete a context. Its chats, notes and meetings stay.
      * 
@@ -499,6 +577,83 @@ open class ContextsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
         return RequestConfig(
             method = RequestMethod.DELETE,
             path = "/v1/contexts/{contextId}".replace("{"+"contextId"+"}", encodeURIComponent(contextId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/contexts/{contextId}/resources
+     * Add or take out members and refs in one typed list — the industry&#39;s &#x60;resources&#x60; (a Copilot Space&#39;s, an Anthropic session&#39;s).
+     * A string &#x60;chat:&#x60;/&#x60;note:&#x60;/&#x60;meeting:&#x60;/&#x60;brief:&#x60; is a member; &#x60;kb:&#x60;, &#x60;folder:&#x60;, &#x60;gw:&#x60;, &#x60;copilot-space:&#x60;, &#x60;vector-store:&#x60;, &#x60;file-search-store:&#x60;, &#x60;notebook:&#x60;, &#x60;bedrock:&#x60; or &#x60;mcp-resource:&#x60; is a ref, by reference — or &#x60;{ type, id, name, noAccess }&#x60;. Needs the edit role. Each item keeps its own clock, so two devices editing at once both count. 
+     * @param contextId 
+     * @param contextsResourcesRequest 
+     * @return InlineObject
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun contextsResources(contextId: kotlin.String, contextsResourcesRequest: ContextsResourcesRequest) : InlineObject {
+        val localVarResponse = contextsResourcesWithHttpInfo(contextId = contextId, contextsResourcesRequest = contextsResourcesRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/contexts/{contextId}/resources
+     * Add or take out members and refs in one typed list — the industry&#39;s &#x60;resources&#x60; (a Copilot Space&#39;s, an Anthropic session&#39;s).
+     * A string &#x60;chat:&#x60;/&#x60;note:&#x60;/&#x60;meeting:&#x60;/&#x60;brief:&#x60; is a member; &#x60;kb:&#x60;, &#x60;folder:&#x60;, &#x60;gw:&#x60;, &#x60;copilot-space:&#x60;, &#x60;vector-store:&#x60;, &#x60;file-search-store:&#x60;, &#x60;notebook:&#x60;, &#x60;bedrock:&#x60; or &#x60;mcp-resource:&#x60; is a ref, by reference — or &#x60;{ type, id, name, noAccess }&#x60;. Needs the edit role. Each item keeps its own clock, so two devices editing at once both count. 
+     * @param contextId 
+     * @param contextsResourcesRequest 
+     * @return ApiResponse<InlineObject?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun contextsResourcesWithHttpInfo(contextId: kotlin.String, contextsResourcesRequest: ContextsResourcesRequest) : ApiResponse<InlineObject?> {
+        val localVariableConfig = contextsResourcesRequestConfig(contextId = contextId, contextsResourcesRequest = contextsResourcesRequest)
+
+        return request<ContextsResourcesRequest, InlineObject>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation contextsResources
+     *
+     * @param contextId 
+     * @param contextsResourcesRequest 
+     * @return RequestConfig
+     */
+    fun contextsResourcesRequestConfig(contextId: kotlin.String, contextsResourcesRequest: ContextsResourcesRequest) : RequestConfig<ContextsResourcesRequest> {
+        val localVariableBody = contextsResourcesRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/contexts/{contextId}/resources".replace("{"+"contextId"+"}", encodeURIComponent(contextId.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

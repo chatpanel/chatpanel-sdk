@@ -233,6 +233,53 @@ open class ContextsAPI {
     }
 
     /**
+     Share a context with people or groups by role, or take them off (null). Needs the manage role.
+     
+     - parameter contextId: (path)  
+     - parameter requestBody: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: InlineObject
+     */
+    open class func contextsPeople(contextId: String, requestBody: [String: String?], apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject {
+        return try await contextsPeopleWithRequestBuilder(contextId: contextId, requestBody: requestBody, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Share a context with people or groups by role, or take them off (null). Needs the manage role.
+     - POST /v1/contexts/{contextId}/people
+     - API Key:
+       - type: apiKey X-ChatPanel-Token (HEADER)
+       - name: tokenHeader
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter contextId: (path)  
+     - parameter requestBody: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<InlineObject> 
+     */
+    open class func contextsPeopleWithRequestBuilder(contextId: String, requestBody: [String: String?], apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject> {
+        var localVariablePath = "/v1/contexts/{contextId}/people"
+        let contextIdPreEscape = "\(APIHelper.mapValueToPathItem(contextId))"
+        let contextIdPostEscape = contextIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{contextId}", with: contextIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: requestBody, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<InlineObject>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Delete a context. Its chats, notes and meetings stay.
      
      - parameter contextId: (path)  
@@ -275,6 +322,54 @@ open class ContextsAPI {
         let localVariableRequestBuilder: RequestBuilder<ContextsRemove200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Add or take out members and refs in one typed list — the industry's `resources` (a Copilot Space's, an Anthropic session's).
+     
+     - parameter contextId: (path)  
+     - parameter contextsResourcesRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: InlineObject
+     */
+    open class func contextsResources(contextId: String, contextsResourcesRequest: ContextsResourcesRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject {
+        return try await contextsResourcesWithRequestBuilder(contextId: contextId, contextsResourcesRequest: contextsResourcesRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Add or take out members and refs in one typed list — the industry's `resources` (a Copilot Space's, an Anthropic session's).
+     - POST /v1/contexts/{contextId}/resources
+     - A string `chat:`/`note:`/`meeting:`/`brief:` is a member; `kb:`, `folder:`, `gw:`, `copilot-space:`, `vector-store:`, `file-search-store:`, `notebook:`, `bedrock:` or `mcp-resource:` is a ref, by reference — or `{ type, id, name, noAccess }`. Needs the edit role. Each item keeps its own clock, so two devices editing at once both count. 
+     - API Key:
+       - type: apiKey X-ChatPanel-Token (HEADER)
+       - name: tokenHeader
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter contextId: (path)  
+     - parameter contextsResourcesRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<InlineObject> 
+     */
+    open class func contextsResourcesWithRequestBuilder(contextId: String, contextsResourcesRequest: ContextsResourcesRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject> {
+        var localVariablePath = "/v1/contexts/{contextId}/resources"
+        let contextIdPreEscape = "\(APIHelper.mapValueToPathItem(contextId))"
+        let contextIdPostEscape = contextIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{contextId}", with: contextIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: contextsResourcesRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<InlineObject>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**

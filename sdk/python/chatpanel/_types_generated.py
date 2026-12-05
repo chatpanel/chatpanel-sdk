@@ -11,6 +11,30 @@ class Context(TypedDict, total=False):
     counts: NotRequired[Dict[str, Any]]
     last: NotRequired[int]  # The newest item's time (ms).
     updatedAt: int
+    instructions: NotRequired[str]  # How Chap answers inside it (v2, 0.156.0) — empty for a caller without read.
+    refs: NotRequired[List["ContextRef"]]  # What it points at, by reference (v2). A ref the caller cannot open in its own system is `locked` (name only) or absent (hidden), as the context's creator chose.
+    mcp_servers: NotRequired[Union[List[str], None]]  # The MCP servers a turn inside it may find; null = every one (v2).
+    skills: NotRequired[Union[List[str], None]]  # The skills a turn inside it may find; null = every one (v2).
+    access: NotRequired["ContextAccess"]
+
+
+class ContextRef(TypedDict, total=False):
+    """ContextRef"""
+    key: str  # `<type>:<id>`.
+    type: Literal["kb", "folder", "gw", "bedrock", "copilot-space", "vector-store", "file-search-store", "notebook", "mcp-resource"]
+    id: NotRequired[str]
+    name: NotRequired[str]
+    provider: NotRequired[str]
+    noAccess: NotRequired[Literal["locked", "hidden"]]  # Overrides the context's choice for this ref.
+    locked: NotRequired[bool]  # The caller cannot open it in its own system; only its name is shown.
+    at: NotRequired[int]
+
+
+class ContextAccess(TypedDict, total=False):
+    """Who may reach the context — shown to its owner and managers only (v2, 0.156.0)."""
+    agents: NotRequired[Union[List[str], None]]  # Agents that may find and use it, by name; null = none.
+    people: NotRequired[Dict[str, Literal["viewer", "editor", "manager"]]]  # A person's id or `group:<id>` → role.
+    noAccess: NotRequired[Literal["locked", "hidden"]]  # What a viewer sees of a ref they cannot open in its own system.
 
 
 class ContextEdit(TypedDict, total=False):
@@ -19,6 +43,11 @@ class ContextEdit(TypedDict, total=False):
     color: NotRequired[Literal["blue", "orange", "green", "purple", "pink", "teal", "gray"]]
     about: NotRequired[str]
     keywords: NotRequired[List[str]]
+    instructions: NotRequired[str]
+    mcp_servers: NotRequired[Union[List[str], None]]
+    skills: NotRequired[Union[List[str], None]]
+    noAccess: NotRequired[Literal["locked", "hidden"]]  # Needs the manage role.
+    agents: NotRequired[Union[List[str], None]]  # Needs the manage role.
 
 
 AnyObject = Dict[str, Any]

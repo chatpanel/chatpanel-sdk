@@ -9,7 +9,9 @@ Method | HTTP request | Description
 [**contextsGet**](ContextsAPI.md#contextsget) | **GET** /v1/contexts/{contextId} | A context and what it holds — each item by id, kind and title, never its body.
 [**contextsItems**](ContextsAPI.md#contextsitems) | **POST** /v1/contexts/{contextId}/items | Put chats, notes or meetings in a context, or take them out — the items themselves are untouched.
 [**contextsList**](ContextsAPI.md#contextslist) | **GET** /v1/contexts | The person&#39;s contexts — what their chats, notes and meetings are about — with what each holds.
+[**contextsPeople**](ContextsAPI.md#contextspeople) | **POST** /v1/contexts/{contextId}/people | Share a context with people or groups by role, or take them off (null). Needs the manage role.
 [**contextsRemove**](ContextsAPI.md#contextsremove) | **DELETE** /v1/contexts/{contextId} | Delete a context. Its chats, notes and meetings stay.
+[**contextsResources**](ContextsAPI.md#contextsresources) | **POST** /v1/contexts/{contextId}/resources | Add or take out members and refs in one typed list — the industry&#39;s &#x60;resources&#x60; (a Copilot Space&#39;s, an Anthropic session&#39;s).
 [**contextsScope**](ContextsAPI.md#contextsscope) | **GET** /v1/contexts/{contextId}/scope | What a turn inside a context searches (its item ids) and the one line it is told.
 [**contextsSuggest**](ContextsAPI.md#contextssuggest) | **POST** /v1/contexts/suggest | Which contexts a chat, note or meeting probably belongs to — a suggestion, never filed by itself.
 
@@ -26,7 +28,7 @@ Make a context.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import ChatPanel
 
-let contextEdit = ContextEdit(name: "name_example", color: "color_example", about: "about_example", keywords: ["keywords_example"]) // ContextEdit | 
+let contextEdit = ContextEdit(name: "name_example", color: "color_example", about: "about_example", keywords: ["keywords_example"], instructions: "instructions_example", mcpServers: ["mcpServers_example"], skills: ["skills_example"], noAccess: "noAccess_example", agents: ["agents_example"]) // ContextEdit | 
 
 // Make a context.
 ContextsAPI.contextsCreate(contextEdit: contextEdit) { (response, error) in
@@ -75,7 +77,7 @@ Rename a context, or change its colour, what it is about or its keywords.
 import ChatPanel
 
 let contextId = "contextId_example" // String | 
-let contextEdit = ContextEdit(name: "name_example", color: "color_example", about: "about_example", keywords: ["keywords_example"]) // ContextEdit | 
+let contextEdit = ContextEdit(name: "name_example", color: "color_example", about: "about_example", keywords: ["keywords_example"], instructions: "instructions_example", mcpServers: ["mcpServers_example"], skills: ["skills_example"], noAccess: "noAccess_example", agents: ["agents_example"]) // ContextEdit | 
 
 // Rename a context, or change its colour, what it is about or its keywords.
 ContextsAPI.contextsEdit(contextId: contextId, contextEdit: contextEdit) { (response, error) in
@@ -258,6 +260,56 @@ This endpoint does not need any parameter.
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **contextsPeople**
+```swift
+    open class func contextsPeople(contextId: String, requestBody: [String: String?], completion: @escaping (_ data: InlineObject?, _ error: Error?) -> Void)
+```
+
+Share a context with people or groups by role, or take them off (null). Needs the manage role.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ChatPanel
+
+let contextId = "contextId_example" // String | 
+let requestBody = "TODO" // [String: String?] | 
+
+// Share a context with people or groups by role, or take them off (null). Needs the manage role.
+ContextsAPI.contextsPeople(contextId: contextId, requestBody: requestBody) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **contextId** | **String** |  | 
+ **requestBody** | [**[String: String?]**](String.md) |  | 
+
+### Return type
+
+[**InlineObject**](InlineObject.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **contextsRemove**
 ```swift
     open class func contextsRemove(contextId: String, completion: @escaping (_ data: ContextsRemove200Response?, _ error: Error?) -> Void)
@@ -302,6 +354,58 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **contextsResources**
+```swift
+    open class func contextsResources(contextId: String, contextsResourcesRequest: ContextsResourcesRequest, completion: @escaping (_ data: InlineObject?, _ error: Error?) -> Void)
+```
+
+Add or take out members and refs in one typed list — the industry's `resources` (a Copilot Space's, an Anthropic session's).
+
+A string `chat:`/`note:`/`meeting:`/`brief:` is a member; `kb:`, `folder:`, `gw:`, `copilot-space:`, `vector-store:`, `file-search-store:`, `notebook:`, `bedrock:` or `mcp-resource:` is a ref, by reference — or `{ type, id, name, noAccess }`. Needs the edit role. Each item keeps its own clock, so two devices editing at once both count. 
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ChatPanel
+
+let contextId = "contextId_example" // String | 
+let contextsResourcesRequest = contexts_resources_request(add: [contexts_resources_request_add_inner(key: "key_example", type: "type_example", id: "id_example", name: "name_example", provider: "provider_example", noAccess: "noAccess_example", locked: false, at: 123)], remove: [nil]) // ContextsResourcesRequest | 
+
+// Add or take out members and refs in one typed list — the industry's `resources` (a Copilot Space's, an Anthropic session's).
+ContextsAPI.contextsResources(contextId: contextId, contextsResourcesRequest: contextsResourcesRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **contextId** | **String** |  | 
+ **contextsResourcesRequest** | [**ContextsResourcesRequest**](ContextsResourcesRequest.md) |  | 
+
+### Return type
+
+[**InlineObject**](InlineObject.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

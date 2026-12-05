@@ -16,6 +16,11 @@ part 'context_edit.g.dart';
 /// * [color] 
 /// * [about] 
 /// * [keywords] 
+/// * [instructions] 
+/// * [mcpServers] 
+/// * [skills] 
+/// * [noAccess] - Needs the manage role.
+/// * [agents] - Needs the manage role.
 @BuiltValue()
 abstract class ContextEdit implements Built<ContextEdit, ContextEditBuilder> {
   @BuiltValueField(wireName: r'name')
@@ -30,6 +35,24 @@ abstract class ContextEdit implements Built<ContextEdit, ContextEditBuilder> {
 
   @BuiltValueField(wireName: r'keywords')
   BuiltList<String>? get keywords;
+
+  @BuiltValueField(wireName: r'instructions')
+  String? get instructions;
+
+  @BuiltValueField(wireName: r'mcp_servers')
+  BuiltList<String>? get mcpServers;
+
+  @BuiltValueField(wireName: r'skills')
+  BuiltList<String>? get skills;
+
+  /// Needs the manage role.
+  @BuiltValueField(wireName: r'noAccess')
+  ContextEditNoAccessEnum? get noAccess;
+  // enum noAccessEnum {  locked,  hidden,  };
+
+  /// Needs the manage role.
+  @BuiltValueField(wireName: r'agents')
+  BuiltList<String>? get agents;
 
   ContextEdit._();
 
@@ -80,6 +103,41 @@ class _$ContextEditSerializer implements PrimitiveSerializer<ContextEdit> {
       yield serializers.serialize(
         object.keywords,
         specifiedType: const FullType(BuiltList, [FullType(String)]),
+      );
+    }
+    if (object.instructions != null) {
+      yield r'instructions';
+      yield serializers.serialize(
+        object.instructions,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.mcpServers != null) {
+      yield r'mcp_servers';
+      yield serializers.serialize(
+        object.mcpServers,
+        specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+      );
+    }
+    if (object.skills != null) {
+      yield r'skills';
+      yield serializers.serialize(
+        object.skills,
+        specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+      );
+    }
+    if (object.noAccess != null) {
+      yield r'noAccess';
+      yield serializers.serialize(
+        object.noAccess,
+        specifiedType: const FullType(ContextEditNoAccessEnum),
+      );
+    }
+    if (object.agents != null) {
+      yield r'agents';
+      yield serializers.serialize(
+        object.agents,
+        specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
       );
     }
   }
@@ -137,6 +195,46 @@ class _$ContextEditSerializer implements PrimitiveSerializer<ContextEdit> {
           if (valueDes == null) continue;
           result.keywords.replace(valueDes);
           break;
+        case r'instructions':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.instructions = valueDes;
+          break;
+        case r'mcp_servers':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
+          result.mcpServers.replace(valueDes);
+          break;
+        case r'skills':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
+          result.skills.replace(valueDes);
+          break;
+        case r'noAccess':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(ContextEditNoAccessEnum),
+          ) as ContextEditNoAccessEnum?;
+          if (valueDes == null) continue;
+          result.noAccess = valueDes;
+          break;
+        case r'agents':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
+          result.agents.replace(valueDes);
+          break;
         default:
           unhandled.add(key);
           unhandled.add(value);
@@ -190,5 +288,21 @@ class ContextEditColorEnum extends EnumClass {
 
   static BuiltSet<ContextEditColorEnum> get values => _$contextEditColorEnumValues;
   static ContextEditColorEnum valueOf(String name) => _$contextEditColorEnumValueOf(name);
+}
+
+/// Needs the manage role.
+class ContextEditNoAccessEnum extends EnumClass {
+
+  @BuiltValueEnumConst(wireName: r'locked')
+  static const ContextEditNoAccessEnum locked = _$contextEditNoAccessEnum_locked;
+  @BuiltValueEnumConst(wireName: r'hidden')
+  static const ContextEditNoAccessEnum hidden = _$contextEditNoAccessEnum_hidden;
+
+  static Serializer<ContextEditNoAccessEnum> get serializer => _$contextEditNoAccessEnumSerializer;
+
+  const ContextEditNoAccessEnum._(String name): super(name);
+
+  static BuiltSet<ContextEditNoAccessEnum> get values => _$contextEditNoAccessEnumValues;
+  static ContextEditNoAccessEnum valueOf(String name) => _$contextEditNoAccessEnumValueOf(name);
 }
 

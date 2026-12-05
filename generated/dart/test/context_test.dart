@@ -48,5 +48,34 @@ void main() {
       // TODO
     });
 
+    // How Chap answers inside it (v2, 0.156.0) — empty for a caller without read.
+    // String instructions
+    test('to test the property `instructions`', () async {
+      // TODO
+    });
+
+    // What it points at, by reference (v2). A ref the caller cannot open in its own system is `locked` (name only) or absent (hidden), as the context's creator chose.
+    // BuiltList<ContextRef> refs
+    test('to test the property `refs`', () async {
+      // TODO
+    });
+
+    // The MCP servers a turn inside it may find; null = every one (v2).
+    // BuiltList<String> mcpServers
+    test('to test the property `mcpServers`', () async {
+      // TODO
+    });
+
+    // The skills a turn inside it may find; null = every one (v2).
+    // BuiltList<String> skills
+    test('to test the property `skills`', () async {
+      // TODO
+    });
+
+    // ContextAccess access
+    test('to test the property `access`', () async {
+      // TODO
+    });
+
   });
 }

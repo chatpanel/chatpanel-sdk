@@ -145,6 +145,8 @@ OPERATIONS: Dict[str, Operation] = {
     "contexts.remove": Operation(id="contexts.remove", method="DELETE", path="/v1/contexts/{contextId}", auth="token", since="0.141.0", stream=None, path_params=("contextId",), query_params=()),
     "contexts.edit": Operation(id="contexts.edit", method="PATCH", path="/v1/contexts/{contextId}", auth="token", since="0.141.0", stream=None, path_params=("contextId",), query_params=()),
     "contexts.items": Operation(id="contexts.items", method="POST", path="/v1/contexts/{contextId}/items", auth="token", since="0.141.0", stream=None, path_params=("contextId",), query_params=()),
+    "contexts.resources": Operation(id="contexts.resources", method="POST", path="/v1/contexts/{contextId}/resources", auth="token", since="0.156.0", stream=None, path_params=("contextId",), query_params=()),
+    "contexts.people": Operation(id="contexts.people", method="POST", path="/v1/contexts/{contextId}/people", auth="token", since="0.156.0", stream=None, path_params=("contextId",), query_params=()),
     "contexts.scope": Operation(id="contexts.scope", method="GET", path="/v1/contexts/{contextId}/scope", auth="token", since="0.141.0", stream=None, path_params=("contextId",), query_params=()),
     "fusions.list": Operation(id="fusions.list", method="GET", path="/v1/fusions", auth="open", since="0.33.0", stream=None, path_params=(), query_params=()),
     "browser.status": Operation(id="browser.status", method="GET", path="/v1/browser", auth="token", since="0.59.0", stream=None, path_params=(), query_params=()),
@@ -879,6 +881,14 @@ class ContextsApi:
     def items(self, context_id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
         """Put chats, notes or meetings in a context, or take them out — the items themselves are untouched. One write to the context, never to the items; each item keeps its own clock there, so two devices filing at once both count. — Requires the gateway token. Gateway 0.141.0+."""
         return self._rt.request(OPERATIONS["contexts.items"], path={"contextId": context_id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def resources(self, context_id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Add or take out members and refs in one typed list — the industry's `resources` (a Copilot Space's, an Anthropic session's). A string `chat:`/`note:`/`meeting:`/`brief:` is a member; `kb:`, `folder:`, `gw:`, `copilot-space:`, `vector-store:`, `file-search-store:`, `notebook:`, `bedrock:` or `mcp-resource:` is a ref, by reference — or `{ type, id, name, noAccess }`. Needs the edit role. Each item keeps its own clock, so two devices editing at once both count. — Requires the gateway token. Gateway 0.156.0+."""
+        return self._rt.request(OPERATIONS["contexts.resources"], path={"contextId": context_id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def people(self, context_id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Share a context with people or groups by role, or take them off (null). Needs the manage role. — Requires the gateway token. Gateway 0.156.0+."""
+        return self._rt.request(OPERATIONS["contexts.people"], path={"contextId": context_id}, query=query, headers=headers, body=body, timeout=timeout)
 
     def scope(self, context_id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
         """What a turn inside a context searches (its item ids) and the one line it is told. — Requires the gateway token. Gateway 0.141.0+."""

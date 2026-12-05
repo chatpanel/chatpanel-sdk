@@ -34,6 +34,11 @@ import com.squareup.moshi.JsonClass
  * @param color 
  * @param about 
  * @param keywords 
+ * @param instructions 
+ * @param mcpServers 
+ * @param skills 
+ * @param noAccess Needs the manage role.
+ * @param agents Needs the manage role.
  */
 
 
@@ -49,7 +54,24 @@ data class ContextEdit (
     val about: kotlin.String? = null,
 
     @Json(name = "keywords")
-    val keywords: kotlin.collections.List<kotlin.String>? = null
+    val keywords: kotlin.collections.List<kotlin.String>? = null,
+
+    @Json(name = "instructions")
+    val instructions: kotlin.String? = null,
+
+    @Json(name = "mcp_servers")
+    val mcpServers: kotlin.collections.List<kotlin.String>? = null,
+
+    @Json(name = "skills")
+    val skills: kotlin.collections.List<kotlin.String>? = null,
+
+    /* Needs the manage role. */
+    @Json(name = "noAccess")
+    val noAccess: ContextEdit.NoAccess? = null,
+
+    /* Needs the manage role. */
+    @Json(name = "agents")
+    val agents: kotlin.collections.List<kotlin.String>? = null
 
 ) {
 
@@ -67,6 +89,16 @@ data class ContextEdit (
         @Json(name = "pink") pink("pink"),
         @Json(name = "teal") teal("teal"),
         @Json(name = "gray") gray("gray");
+    }
+    /**
+     * Needs the manage role.
+     *
+     * Values: locked,hidden
+     */
+    @JsonClass(generateAdapter = false)
+    enum class NoAccess(val value: kotlin.String) {
+        @Json(name = "locked") locked("locked"),
+        @Json(name = "hidden") hidden("hidden");
     }
 
 }
