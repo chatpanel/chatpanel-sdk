@@ -37,6 +37,8 @@ import net.chatpanel.sdk.models.KbDocuments
 import net.chatpanel.sdk.models.KbEmbedResponse
 import net.chatpanel.sdk.models.KbGraphRequest
 import net.chatpanel.sdk.models.KbGraphResponse
+import net.chatpanel.sdk.models.KbInstructionsRequest
+import net.chatpanel.sdk.models.KbInstructionsResponse
 import net.chatpanel.sdk.models.KbList
 import net.chatpanel.sdk.models.KbNoteRequest
 import net.chatpanel.sdk.models.KbNoteResponse
@@ -599,6 +601,79 @@ open class KnowledgeApi(basePath: kotlin.String = defaultBasePath, client: Call.
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/kb/{id}/graph".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v1/kb/{id}/instructions
+     * How a model should answer from a base — its administrator&#39;s instructions, or null.
+     * Anyone the base is granted to reads them; they also come with the base&#39;s status (&#x60;kb.instructions&#x60;) and every search answer (&#x60;instructions&#x60;), so a client that only attaches the base gets them. A person&#39;s own instructions for a base live in their settings (&#x60;ui.kbPrompts&#x60;) and are layered after these, unless &#x60;personal&#x60; is &#x60;off&#x60;. 
+     * @param id The base id.
+     * @return KbInstructionsResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun knowledgeInstructions(id: kotlin.String) : KbInstructionsResponse {
+        val localVarResponse = knowledgeInstructionsWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as KbInstructionsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/kb/{id}/instructions
+     * How a model should answer from a base — its administrator&#39;s instructions, or null.
+     * Anyone the base is granted to reads them; they also come with the base&#39;s status (&#x60;kb.instructions&#x60;) and every search answer (&#x60;instructions&#x60;), so a client that only attaches the base gets them. A person&#39;s own instructions for a base live in their settings (&#x60;ui.kbPrompts&#x60;) and are layered after these, unless &#x60;personal&#x60; is &#x60;off&#x60;. 
+     * @param id The base id.
+     * @return ApiResponse<KbInstructionsResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun knowledgeInstructionsWithHttpInfo(id: kotlin.String) : ApiResponse<KbInstructionsResponse?> {
+        val localVariableConfig = knowledgeInstructionsRequestConfig(id = id)
+
+        return request<Unit, KbInstructionsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation knowledgeInstructions
+     *
+     * @param id The base id.
+     * @return RequestConfig
+     */
+    fun knowledgeInstructionsRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/kb/{id}/instructions".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,
@@ -1702,6 +1777,83 @@ open class KnowledgeApi(basePath: kotlin.String = defaultBasePath, client: Call.
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/kb/{id}/access".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/kb/{id}/instructions
+     * Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token).
+     * Either part may be sent alone: &#x60;text&#x60; (&#39;&#39; clears it, at most 4000 characters) and &#x60;personal&#x60; (&#x60;allow&#x60;, the default, or &#x60;off&#x60; — a person&#39;s own instructions are then not sent with this base). A member of a hosted gateway cannot change them. A team base copied from its bucket answers 409 &#x60;read_only&#x60;: its builder sets them. 
+     * @param id The base id.
+     * @param kbInstructionsRequest 
+     * @return KbInstructionsResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun knowledgeSetInstructions(id: kotlin.String, kbInstructionsRequest: KbInstructionsRequest) : KbInstructionsResponse {
+        val localVarResponse = knowledgeSetInstructionsWithHttpInfo(id = id, kbInstructionsRequest = kbInstructionsRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as KbInstructionsResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/kb/{id}/instructions
+     * Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token).
+     * Either part may be sent alone: &#x60;text&#x60; (&#39;&#39; clears it, at most 4000 characters) and &#x60;personal&#x60; (&#x60;allow&#x60;, the default, or &#x60;off&#x60; — a person&#39;s own instructions are then not sent with this base). A member of a hosted gateway cannot change them. A team base copied from its bucket answers 409 &#x60;read_only&#x60;: its builder sets them. 
+     * @param id The base id.
+     * @param kbInstructionsRequest 
+     * @return ApiResponse<KbInstructionsResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun knowledgeSetInstructionsWithHttpInfo(id: kotlin.String, kbInstructionsRequest: KbInstructionsRequest) : ApiResponse<KbInstructionsResponse?> {
+        val localVariableConfig = knowledgeSetInstructionsRequestConfig(id = id, kbInstructionsRequest = kbInstructionsRequest)
+
+        return request<KbInstructionsRequest, KbInstructionsResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation knowledgeSetInstructions
+     *
+     * @param id The base id.
+     * @param kbInstructionsRequest 
+     * @return RequestConfig
+     */
+    fun knowledgeSetInstructionsRequestConfig(id: kotlin.String, kbInstructionsRequest: KbInstructionsRequest) : RequestConfig<KbInstructionsRequest> {
+        val localVariableBody = kbInstructionsRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/kb/{id}/instructions".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

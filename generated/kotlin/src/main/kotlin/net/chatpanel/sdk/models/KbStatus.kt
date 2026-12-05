@@ -25,6 +25,7 @@ package net.chatpanel.sdk.models
 
 import net.chatpanel.sdk.models.KbAccess
 import net.chatpanel.sdk.models.KbDocument
+import net.chatpanel.sdk.models.KbInstructions
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -50,6 +51,7 @@ import com.squareup.moshi.JsonClass
  * @param embed 
  * @param reach The tightest provenance of its documents (`internal`, `web`, or empty).
  * @param access 
+ * @param instructions 
  * @param bytes On disk.
  * @param dir The folder on disk — to a caller with the token only.
  */
@@ -113,6 +115,9 @@ data class KbStatus (
 
     @Json(name = "access")
     val access: KbAccess? = null,
+
+    @Json(name = "instructions")
+    val instructions: KbInstructions? = null,
 
     /* On disk. */
     @Json(name = "bytes")

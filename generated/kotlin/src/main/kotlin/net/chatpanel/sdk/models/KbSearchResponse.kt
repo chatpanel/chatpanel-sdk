@@ -23,6 +23,7 @@
 
 package net.chatpanel.sdk.models
 
+import net.chatpanel.sdk.models.KbInstructions
 import net.chatpanel.sdk.models.KbPassage
 import net.chatpanel.sdk.models.KbSearchResponseLanes
 
@@ -36,6 +37,7 @@ import com.squareup.moshi.JsonClass
  * @param lanes 
  * @param queries The query shapes searched.
  * @param ms 
+ * @param instructions 
  */
 
 
@@ -52,7 +54,10 @@ data class KbSearchResponse (
     val queries: kotlin.collections.List<kotlin.String>,
 
     @Json(name = "ms")
-    val ms: java.math.BigDecimal
+    val ms: java.math.BigDecimal,
+
+    @Json(name = "instructions")
+    val instructions: KbInstructions? = null
 
 ) {
 

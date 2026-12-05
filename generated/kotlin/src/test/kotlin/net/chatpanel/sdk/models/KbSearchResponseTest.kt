@@ -27,6 +27,7 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.KbSearchResponse
+import net.chatpanel.sdk.models.KbInstructions
 import net.chatpanel.sdk.models.KbPassage
 import net.chatpanel.sdk.models.KbSearchResponseLanes
 
@@ -57,6 +58,12 @@ class KbSearchResponseTest : ShouldSpec() {
         should("test ms") {
             // uncomment below to test the property
             //modelInstance.ms shouldBe ("TODO")
+        }
+
+        // to test the property `instructions`
+        should("test instructions") {
+            // uncomment below to test the property
+            //modelInstance.instructions shouldBe ("TODO")
         }
 
     }

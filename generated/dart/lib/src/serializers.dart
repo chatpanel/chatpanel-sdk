@@ -180,6 +180,9 @@ import 'package:chatpanel/src/model/kb_graph_response_next_inner.dart';
 import 'package:chatpanel/src/model/kb_graph_response_node.dart';
 import 'package:chatpanel/src/model/kb_graph_response_passages_inner.dart';
 import 'package:chatpanel/src/model/kb_graph_response_path_inner.dart';
+import 'package:chatpanel/src/model/kb_instructions.dart';
+import 'package:chatpanel/src/model/kb_instructions_request.dart';
+import 'package:chatpanel/src/model/kb_instructions_response.dart';
 import 'package:chatpanel/src/model/kb_list.dart';
 import 'package:chatpanel/src/model/kb_list_kbs_inner.dart';
 import 'package:chatpanel/src/model/kb_list_remote_inner.dart';
@@ -505,6 +508,9 @@ part 'serializers.g.dart';
   KbGraphResponseNode,
   KbGraphResponsePassagesInner,
   KbGraphResponsePathInner,
+  KbInstructions,
+  KbInstructionsRequest,
+  KbInstructionsResponse,
   KbList,
   KbListKbsInner,
   KbListRemoteInner,

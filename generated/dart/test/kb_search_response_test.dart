@@ -12,6 +12,11 @@ void main() {
       // TODO
     });
 
+    // KbInstructions instructions
+    test('to test the property `instructions`', () async {
+      // TODO
+    });
+
     // KbSearchResponseLanes lanes
     test('to test the property `lanes`', () async {
       // TODO

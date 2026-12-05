@@ -37,6 +37,8 @@ import net.chatpanel.sdk.models.KbDocuments
 import net.chatpanel.sdk.models.KbEmbedResponse
 import net.chatpanel.sdk.models.KbGraphRequest
 import net.chatpanel.sdk.models.KbGraphResponse
+import net.chatpanel.sdk.models.KbInstructionsRequest
+import net.chatpanel.sdk.models.KbInstructionsResponse
 import net.chatpanel.sdk.models.KbList
 import net.chatpanel.sdk.models.KbNoteRequest
 import net.chatpanel.sdk.models.KbNoteResponse
@@ -119,6 +121,14 @@ class KnowledgeApiTest : ShouldSpec() {
             //val id : kotlin.String = id_example // kotlin.String | The base id.
             //val kbGraphRequest : KbGraphRequest =  // KbGraphRequest | 
             //val result : KbGraphResponse = apiInstance.knowledgeGraph(id, kbGraphRequest)
+            //result shouldBe ("TODO")
+        }
+
+        // to test knowledgeInstructions
+        should("test knowledgeInstructions") {
+            // uncomment below to test knowledgeInstructions
+            //val id : kotlin.String = id_example // kotlin.String | The base id.
+            //val result : KbInstructionsResponse = apiInstance.knowledgeInstructions(id)
             //result shouldBe ("TODO")
         }
 
@@ -244,6 +254,15 @@ class KnowledgeApiTest : ShouldSpec() {
             //val id : kotlin.String = id_example // kotlin.String | The base id.
             //val kbAccessRequest : KbAccessRequest =  // KbAccessRequest | 
             //val result : KbAccessResponse = apiInstance.knowledgeSetAccess(id, kbAccessRequest)
+            //result shouldBe ("TODO")
+        }
+
+        // to test knowledgeSetInstructions
+        should("test knowledgeSetInstructions") {
+            // uncomment below to test knowledgeSetInstructions
+            //val id : kotlin.String = id_example // kotlin.String | The base id.
+            //val kbInstructionsRequest : KbInstructionsRequest =  // KbInstructionsRequest | 
+            //val result : KbInstructionsResponse = apiInstance.knowledgeSetInstructions(id, kbInstructionsRequest)
             //result shouldBe ("TODO")
         }
 

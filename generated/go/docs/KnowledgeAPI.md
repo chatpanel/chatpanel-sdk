@@ -11,6 +11,7 @@ Method | HTTP request | Description
 [**KnowledgeDocuments**](KnowledgeAPI.md#KnowledgeDocuments) | **Get** /v1/kb/{id}/documents | The documents in a base.
 [**KnowledgeEmbed**](KnowledgeAPI.md#KnowledgeEmbed) | **Post** /v1/kb/{id}/embed | Embed every passage that has no vector yet, and say where the embedder stands.
 [**KnowledgeGraph**](KnowledgeAPI.md#KnowledgeGraph) | **Post** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two.
+[**KnowledgeInstructions**](KnowledgeAPI.md#KnowledgeInstructions) | **Get** /v1/kb/{id}/instructions | How a model should answer from a base — its administrator&#39;s instructions, or null.
 [**KnowledgeList**](KnowledgeAPI.md#KnowledgeList) | **Get** /v1/kb | The knowledge bases on this machine.
 [**KnowledgeNote**](KnowledgeAPI.md#KnowledgeNote) | **Post** /v1/kb/{id}/notes | File a note — a fact, a summary, a correction — cited to passages; proposed until accepted.
 [**KnowledgeNoteStatus**](KnowledgeAPI.md#KnowledgeNoteStatus) | **Post** /v1/kb/{id}/notes/{note} | Accept a proposed note, withdraw it to proposed, or remove it.
@@ -25,6 +26,7 @@ Method | HTTP request | Description
 [**KnowledgeReveal**](KnowledgeAPI.md#KnowledgeReveal) | **Post** /v1/kb/{id}/reveal | Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on.
 [**KnowledgeSearch**](KnowledgeAPI.md#KnowledgeSearch) | **Post** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation.
 [**KnowledgeSetAccess**](KnowledgeAPI.md#KnowledgeSetAccess) | **Post** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act.
+[**KnowledgeSetInstructions**](KnowledgeAPI.md#KnowledgeSetInstructions) | **Post** /v1/kb/{id}/instructions | Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token).
 [**KnowledgeStatus**](KnowledgeAPI.md#KnowledgeStatus) | **Get** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections.
 [**KnowledgeSync**](KnowledgeAPI.md#KnowledgeSync) | **Post** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone.
 [**KnowledgeWholeGraph**](KnowledgeAPI.md#KnowledgeWholeGraph) | **Get** /v1/kb/{id}/graph | The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
@@ -506,6 +508,76 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## KnowledgeInstructions
+
+> KbInstructionsResponse KnowledgeInstructions(ctx, id).Execute()
+
+How a model should answer from a base — its administrator's instructions, or null.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	id := "id_example" // string | The base id.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.KnowledgeAPI.KnowledgeInstructions(context.Background(), id).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `KnowledgeAPI.KnowledgeInstructions``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `KnowledgeInstructions`: KbInstructionsResponse
+	fmt.Fprintf(os.Stdout, "Response from `KnowledgeAPI.KnowledgeInstructions`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | The base id. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiKnowledgeInstructionsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**KbInstructionsResponse**](KbInstructionsResponse.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -1488,6 +1560,78 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**KbAccessResponse**](KbAccessResponse.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## KnowledgeSetInstructions
+
+> KbInstructionsResponse KnowledgeSetInstructions(ctx, id).KbInstructionsRequest(kbInstructionsRequest).Execute()
+
+Set a base's instructions — the administrator's act (this gateway's token).
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	id := "id_example" // string | The base id.
+	kbInstructionsRequest := *openapiclient.NewKbInstructionsRequest() // KbInstructionsRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.KnowledgeAPI.KnowledgeSetInstructions(context.Background(), id).KbInstructionsRequest(kbInstructionsRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `KnowledgeAPI.KnowledgeSetInstructions``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `KnowledgeSetInstructions`: KbInstructionsResponse
+	fmt.Fprintf(os.Stdout, "Response from `KnowledgeAPI.KnowledgeSetInstructions`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | The base id. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiKnowledgeSetInstructionsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **kbInstructionsRequest** | [**KbInstructionsRequest**](KbInstructionsRequest.md) |  | 
+
+### Return type
+
+[**KbInstructionsResponse**](KbInstructionsResponse.md)
 
 ### Authorization
 

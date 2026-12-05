@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **Embed** | **string** |  | [optional] 
 **Reach** | **string** | The tightest provenance of its documents (&#x60;internal&#x60;, &#x60;web&#x60;, or empty). | [optional] 
 **Access** | [**KbAccess**](KbAccess.md) |  | [optional] 
+**Instructions** | [**KbInstructions**](KbInstructions.md) |  | [optional] 
 **Bytes** | **long** | On disk. | [optional] 
 **Dir** | **string** | The folder on disk — to a caller with the token only. | [optional] 
 

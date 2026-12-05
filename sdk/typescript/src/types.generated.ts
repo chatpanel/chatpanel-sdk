@@ -661,6 +661,25 @@ export interface KbAccessResponse {
   access: KbAccess;
 }
 
+/** A base's own instructions for the model that answers from it, set by its administrator. */
+export interface KbInstructions {
+  text: string;
+  /** `off`: a person's own instructions are not sent with this base. */
+  personal: "allow" | "off";
+  /** When they were last set (ms since the epoch). */
+  at?: number;
+}
+
+export interface KbInstructionsRequest {
+  /** '' clears them. */
+  text?: string;
+  personal?: "allow" | "off";
+}
+
+export interface KbInstructionsResponse {
+  instructions: KbInstructions;
+}
+
 export interface KbOkResponse {
   ok: boolean;
 }
@@ -1000,6 +1019,7 @@ export interface KbStatus {
   /** The tightest provenance of its documents (`internal`, `web`, or empty). */
   reach?: string;
   access?: KbAccess;
+  instructions?: KbInstructions;
   documents: Array<KbDocument>;
   /** On disk. */
   bytes?: number;
@@ -1117,6 +1137,7 @@ export interface KbSearchRequest {
 
 export interface KbSearchResponse {
   results: Array<KbPassage>;
+  instructions?: KbInstructions;
   /** How many candidates each lane found. */
   lanes: {
     text?: number;

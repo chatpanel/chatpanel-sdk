@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **Edges** | **int32** |  | 
 **Reach** | Pointer to **string** | The tightest provenance of its documents (&#x60;internal&#x60;, &#x60;web&#x60;, or empty). | [optional] 
 **Access** | Pointer to [**KbAccess**](KbAccess.md) |  | [optional] 
+**Instructions** | Pointer to [**KbInstructions**](KbInstructions.md) |  | [optional] 
 **Documents** | [**[]KbDocument**](KbDocument.md) |  | 
 **Bytes** | Pointer to **int64** | On disk. | [optional] 
 **Dir** | Pointer to **string** | The folder on disk — to a caller with the token only. | [optional] 
@@ -428,6 +429,31 @@ SetAccess sets Access field to given value.
 `func (o *KbStatus) HasAccess() bool`
 
 HasAccess returns a boolean if a field has been set.
+
+### GetInstructions
+
+`func (o *KbStatus) GetInstructions() KbInstructions`
+
+GetInstructions returns the Instructions field if non-nil, zero value otherwise.
+
+### GetInstructionsOk
+
+`func (o *KbStatus) GetInstructionsOk() (*KbInstructions, bool)`
+
+GetInstructionsOk returns a tuple with the Instructions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInstructions
+
+`func (o *KbStatus) SetInstructions(v KbInstructions)`
+
+SetInstructions sets Instructions field to given value.
+
+### HasInstructions
+
+`func (o *KbStatus) HasInstructions() bool`
+
+HasInstructions returns a boolean if a field has been set.
 
 ### GetDocuments
 

@@ -10,13 +10,15 @@ import Foundation
 public struct KbSearchResponse: Sendable, Codable, Hashable {
 
     public var results: [KbPassage]
+    public var instructions: KbInstructions?
     public var lanes: KbSearchResponseLanes
     /** The query shapes searched. */
     public var queries: [String]
     public var ms: Double
 
-    public init(results: [KbPassage], lanes: KbSearchResponseLanes, queries: [String], ms: Double) {
+    public init(results: [KbPassage], instructions: KbInstructions? = nil, lanes: KbSearchResponseLanes, queries: [String], ms: Double) {
         self.results = results
+        self.instructions = instructions
         self.lanes = lanes
         self.queries = queries
         self.ms = ms
@@ -24,6 +26,7 @@ public struct KbSearchResponse: Sendable, Codable, Hashable {
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case results
+        case instructions
         case lanes
         case queries
         case ms
@@ -34,6 +37,7 @@ public struct KbSearchResponse: Sendable, Codable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(results, forKey: .results)
+        try container.encodeIfPresent(instructions, forKey: .instructions)
         try container.encode(lanes, forKey: .lanes)
         try container.encode(queries, forKey: .queries)
         try container.encode(ms, forKey: .ms)

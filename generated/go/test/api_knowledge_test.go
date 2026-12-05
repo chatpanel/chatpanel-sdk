@@ -118,6 +118,20 @@ func Test_chatpanel_KnowledgeAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test KnowledgeAPIService KnowledgeInstructions", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.KnowledgeAPI.KnowledgeInstructions(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test KnowledgeAPIService KnowledgeList", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -309,6 +323,20 @@ func Test_chatpanel_KnowledgeAPIService(t *testing.T) {
 		var id string
 
 		resp, httpRes, err := apiClient.KnowledgeAPI.KnowledgeSetAccess(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test KnowledgeAPIService KnowledgeSetInstructions", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.KnowledgeAPI.KnowledgeSetInstructions(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

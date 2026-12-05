@@ -6,6 +6,7 @@
 import 'package:built_collection/built_collection.dart';
 import 'package:chatpanel/src/model/kb_access.dart';
 import 'package:chatpanel/src/model/kb_document.dart';
+import 'package:chatpanel/src/model/kb_instructions.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -31,6 +32,7 @@ part 'kb_status.g.dart';
 /// * [edges] 
 /// * [reach] - The tightest provenance of its documents (`internal`, `web`, or empty).
 /// * [access] 
+/// * [instructions] 
 /// * [documents] 
 /// * [bytes] - On disk.
 /// * [dir] - The folder on disk — to a caller with the token only.
@@ -90,6 +92,9 @@ abstract class KbStatus implements Built<KbStatus, KbStatusBuilder> {
 
   @BuiltValueField(wireName: r'access')
   KbAccess? get access;
+
+  @BuiltValueField(wireName: r'instructions')
+  KbInstructions? get instructions;
 
   @BuiltValueField(wireName: r'documents')
   BuiltList<KbDocument> get documents;
@@ -226,6 +231,13 @@ class _$KbStatusSerializer implements PrimitiveSerializer<KbStatus> {
       yield serializers.serialize(
         object.access,
         specifiedType: const FullType(KbAccess),
+      );
+    }
+    if (object.instructions != null) {
+      yield r'instructions';
+      yield serializers.serialize(
+        object.instructions,
+        specifiedType: const FullType(KbInstructions),
       );
     }
     yield r'documents';
@@ -397,6 +409,14 @@ class _$KbStatusSerializer implements PrimitiveSerializer<KbStatus> {
           ) as KbAccess?;
           if (valueDes == null) continue;
           result.access.replace(valueDes);
+          break;
+        case r'instructions':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(KbInstructions),
+          ) as KbInstructions?;
+          if (valueDes == null) continue;
+          result.instructions.replace(valueDes);
           break;
         case r'documents':
           final valueDes = serializers.deserialize(

@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **results** | [**Vec<models::KbPassage>**](KbPassage.md) |  | 
+**instructions** | Option<[**models::KbInstructions**](KbInstructions.md)> |  | [optional]
 **lanes** | [**models::KbSearchResponseLanes**](KbSearchResponseLanes.md) |  | 
 **queries** | **Vec<String>** | The query shapes searched. | 
 **ms** | **f64** |  | 

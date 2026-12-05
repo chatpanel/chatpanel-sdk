@@ -4,6 +4,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **results** | [KbPassage] |  | 
+**instructions** | [**KbInstructions**](KbInstructions.md) |  | [optional] 
 **lanes** | [**KbSearchResponseLanes**](KbSearchResponseLanes.md) |  | 
 **queries** | **[String]** | The query shapes searched. | 
 **ms** | **Double** |  | 

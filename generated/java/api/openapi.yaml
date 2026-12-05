@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.55.0
+  version: 0.56.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -3794,6 +3794,100 @@ paths:
       - knowledge
       x-chatpanel-auth: token
       x-chatpanel-since: 0.101.1
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /v1/kb/{id}/instructions:
+    get:
+      description: |
+        Anyone the base is granted to reads them; they also come with the base's status (`kb.instructions`) and
+        every search answer (`instructions`), so a client that only attaches the base gets them. A person's own
+        instructions for a base live in their settings (`ui.kbPrompts`) and are layered after these, unless
+        `personal` is `off`.
+      operationId: knowledge.instructions
+      parameters:
+      - description: The base id.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KbInstructionsResponse"
+          description: The instructions in force.
+        "404":
+          $ref: "#/components/responses/Error"
+      summary: "How a model should answer from a base — its administrator's instructions,\
+        \ or null."
+      tags:
+      - knowledge
+      x-chatpanel-auth: open
+      x-chatpanel-since: 0.155.0
+      x-accepts:
+      - application/json
+    parameters:
+    - description: The base id.
+      explode: false
+      in: path
+      name: id
+      required: true
+      schema:
+        pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+        type: string
+      style: simple
+    post:
+      description: |
+        Either part may be sent alone: `text` ('' clears it, at most 4000 characters) and `personal` (`allow`, the
+        default, or `off` — a person's own instructions are then not sent with this base). A member of a hosted
+        gateway cannot change them. A team base copied from its bucket answers 409 `read_only`: its builder sets them.
+      operationId: knowledge.setInstructions
+      parameters:
+      - description: The base id.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/KbInstructionsRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KbInstructionsResponse"
+          description: The instructions in force after the change (null when none).
+        "400":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: Set a base's instructions — the administrator's act (this gateway's
+        token).
+      tags:
+      - knowledge
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.155.0
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -8344,6 +8438,58 @@ components:
           $ref: "#/components/schemas/KbAccess"
       required:
       - access
+    KbInstructions:
+      description: "A base's own instructions for the model that answers from it,\
+        \ set by its administrator."
+      example:
+        text: text
+        personal: allow
+        at: 7
+      properties:
+        text:
+          maxLength: 4000
+          type: string
+        personal:
+          description: "`off`: a person's own instructions are not sent with this\
+            \ base."
+          enum:
+          - allow
+          - false
+          type: string
+        at:
+          description: When they were last set (ms since the epoch).
+          format: int64
+          type: integer
+      required:
+      - personal
+      - text
+      x-chatpanel-since: 0.155.0
+      nullable: true
+    KbInstructionsRequest:
+      example:
+        text: text
+        personal: allow
+      properties:
+        text:
+          description: ''''' clears them.'
+          maxLength: 4000
+          type: string
+        personal:
+          enum:
+          - allow
+          - false
+          type: string
+    KbInstructionsResponse:
+      example:
+        instructions:
+          text: text
+          personal: allow
+          at: 7
+      properties:
+        instructions:
+          $ref: "#/components/schemas/KbInstructions"
+      required:
+      - instructions
     KbOkResponse:
       example:
         ok: true
@@ -9519,7 +9665,7 @@ components:
       example:
         id: id
         title: title
-        pages: 7
+        pages: 1
         chunks: 1
         type: type
         source:
@@ -9570,10 +9716,14 @@ components:
         reach: reach
         access:
           agents: all
+        instructions:
+          text: text
+          personal: allow
+          at: 7
         documents:
         - id: id
           title: title
-          pages: 7
+          pages: 1
           chunks: 1
           type: type
           source:
@@ -9584,7 +9734,7 @@ components:
           addedAt: 1
         - id: id
           title: title
-          pages: 7
+          pages: 1
           chunks: 1
           type: type
           source:
@@ -9593,7 +9743,7 @@ components:
             url: url
             name: name
           addedAt: 1
-        bytes: 1
+        bytes: 6
         dir: dir
       properties:
         id:
@@ -9639,6 +9789,8 @@ components:
           type: string
         access:
           $ref: "#/components/schemas/KbAccess"
+        instructions:
+          $ref: "#/components/schemas/KbInstructions"
         documents:
           items:
             $ref: "#/components/schemas/KbDocument"
@@ -9682,10 +9834,14 @@ components:
           reach: reach
           access:
             agents: all
+          instructions:
+            text: text
+            personal: allow
+            at: 7
           documents:
           - id: id
             title: title
-            pages: 7
+            pages: 1
             chunks: 1
             type: type
             source:
@@ -9696,7 +9852,7 @@ components:
             addedAt: 1
           - id: id
             title: title
-            pages: 7
+            pages: 1
             chunks: 1
             type: type
             source:
@@ -9705,7 +9861,7 @@ components:
               url: url
               name: name
             addedAt: 1
-          bytes: 1
+          bytes: 6
           dir: dir
         existed: true
         ok: true
@@ -9723,7 +9879,7 @@ components:
         documents:
         - id: id
           title: title
-          pages: 7
+          pages: 1
           chunks: 1
           type: type
           source:
@@ -9734,7 +9890,7 @@ components:
           addedAt: 1
         - id: id
           title: title
-          pages: 7
+          pages: 1
           chunks: 1
           type: type
           source:
@@ -9848,10 +10004,14 @@ components:
           reach: reach
           access:
             agents: all
+          instructions:
+            text: text
+            personal: allow
+            at: 7
           documents:
           - id: id
             title: title
-            pages: 7
+            pages: 1
             chunks: 1
             type: type
             source:
@@ -9862,7 +10022,7 @@ components:
             addedAt: 1
           - id: id
             title: title
-            pages: 7
+            pages: 1
             chunks: 1
             type: type
             source:
@@ -9871,7 +10031,7 @@ components:
               url: url
               name: name
             addedAt: 1
-          bytes: 1
+          bytes: 6
           dir: dir
         ms: 5.962133916683182
       properties:
@@ -10148,6 +10308,10 @@ components:
           cites:
           - cites
           - cites
+        instructions:
+          text: text
+          personal: allow
+          at: 7
         lanes:
           text: 0
           vector: 6
@@ -10163,6 +10327,8 @@ components:
             $ref: "#/components/schemas/KbPassage"
           type: array
           default: null
+        instructions:
+          $ref: "#/components/schemas/KbInstructions"
         lanes:
           $ref: "#/components/schemas/KbSearchResponse_lanes"
         queries:

@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.55.0
+  version: 0.56.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -2397,6 +2397,53 @@ paths:
         '400': { $ref: '#/components/responses/Error' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/Error' }
+  /v1/kb/{id}/instructions:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' }, description: The base id. }
+    get:
+      operationId: knowledge.instructions
+      tags: [knowledge]
+      summary: How a model should answer from a base — its administrator's instructions, or null.
+      description: |
+        Anyone the base is granted to reads them; they also come with the base's status (`kb.instructions`) and
+        every search answer (`instructions`), so a client that only attaches the base gets them. A person's own
+        instructions for a base live in their settings (`ui.kbPrompts`) and are layered after these, unless
+        `personal` is `off`.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.155.0'
+      responses:
+        '200':
+          description: The instructions in force.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KbInstructionsResponse' }
+        '404': { $ref: '#/components/responses/Error' }
+    post:
+      operationId: knowledge.setInstructions
+      tags: [knowledge]
+      summary: Set a base's instructions — the administrator's act (this gateway's token).
+      description: |
+        Either part may be sent alone: `text` ('' clears it, at most 4000 characters) and `personal` (`allow`, the
+        default, or `off` — a person's own instructions are then not sent with this base). A member of a hosted
+        gateway cannot change them. A team base copied from its bucket answers 409 `read_only`: its builder sets them.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.155.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/KbInstructionsRequest' }
+      responses:
+        '200':
+          description: The instructions in force after the change (null when none).
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KbInstructionsResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
   /v1/kb/{id}/embed:
     parameters:
       - { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' }, description: The base id. }
@@ -4769,6 +4816,26 @@ components:
       required: [access]
       properties:
         access: { $ref: '#/components/schemas/KbAccess' }
+    KbInstructions:
+      type: object
+      nullable: true
+      description: A base's own instructions for the model that answers from it, set by its administrator.
+      x-chatpanel-since: '0.155.0'
+      required: [text, personal]
+      properties:
+        text: { type: string, maxLength: 4000 }
+        personal: { type: string, enum: [allow, off], description: "`off`: a person's own instructions are not sent with this base." }
+        at: { type: integer, format: int64, description: When they were last set (ms since the epoch). }
+    KbInstructionsRequest:
+      type: object
+      properties:
+        text: { type: string, maxLength: 4000, description: "'' clears them." }
+        personal: { type: string, enum: [allow, off] }
+    KbInstructionsResponse:
+      type: object
+      required: [instructions]
+      properties:
+        instructions: { $ref: '#/components/schemas/KbInstructions' }
     KbOkResponse:
       type: object
       required: [ok]
@@ -5038,6 +5105,7 @@ components:
         edges: { type: integer }
         reach: { type: string, description: "The tightest provenance of its documents (`internal`, `web`, or empty)." }
         access: { $ref: '#/components/schemas/KbAccess' }
+        instructions: { $ref: '#/components/schemas/KbInstructions' }
         documents: { type: array, items: { $ref: '#/components/schemas/KbDocument' } }
         bytes: { type: integer, format: int64, description: "On disk." }
         dir: { type: string, description: "The folder on disk — to a caller with the token only." }
@@ -5146,6 +5214,7 @@ components:
       required: [results, lanes, queries, ms]
       properties:
         results: { type: array, items: { $ref: '#/components/schemas/KbPassage' } }
+        instructions: { $ref: '#/components/schemas/KbInstructions' }
         lanes:
           type: object
           description: "How many candidates each lane found."

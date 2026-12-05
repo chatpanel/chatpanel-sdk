@@ -9,6 +9,7 @@ import 'package:chatpanel/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **results** | [**BuiltList&lt;KbPassage&gt;**](KbPassage.md) |  | 
+**instructions** | [**KbInstructions**](KbInstructions.md) |  | [optional] 
 **lanes** | [**KbSearchResponseLanes**](KbSearchResponseLanes.md) |  | 
 **queries** | **BuiltList&lt;String&gt;** | The query shapes searched. | 
 **ms** | **num** |  | 

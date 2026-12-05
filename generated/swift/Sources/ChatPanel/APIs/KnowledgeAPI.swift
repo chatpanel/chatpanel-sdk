@@ -312,6 +312,49 @@ open class KnowledgeAPI {
     }
 
     /**
+     How a model should answer from a base — its administrator's instructions, or null.
+     
+     - parameter id: (path) The base id. 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: KbInstructionsResponse
+     */
+    open class func knowledgeInstructions(id: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> KbInstructionsResponse {
+        return try await knowledgeInstructionsWithRequestBuilder(id: id, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     How a model should answer from a base — its administrator's instructions, or null.
+     - GET /v1/kb/{id}/instructions
+     - Anyone the base is granted to reads them; they also come with the base's status (`kb.instructions`) and every search answer (`instructions`), so a client that only attaches the base gets them. A person's own instructions for a base live in their settings (`ui.kbPrompts`) and are layered after these, unless `personal` is `off`. 
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter id: (path) The base id. 
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<KbInstructionsResponse> 
+     */
+    open class func knowledgeInstructionsWithRequestBuilder(id: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<KbInstructionsResponse> {
+        var localVariablePath = "/v1/kb/{id}/instructions"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<KbInstructionsResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      * enum for parameter view
      */
     public enum View_knowledgeList: String, Sendable, CaseIterable {
@@ -967,6 +1010,54 @@ open class KnowledgeAPI {
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
         let localVariableRequestBuilder: RequestBuilder<KbAccessResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Set a base's instructions — the administrator's act (this gateway's token).
+     
+     - parameter id: (path) The base id. 
+     - parameter kbInstructionsRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: KbInstructionsResponse
+     */
+    open class func knowledgeSetInstructions(id: String, kbInstructionsRequest: KbInstructionsRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> KbInstructionsResponse {
+        return try await knowledgeSetInstructionsWithRequestBuilder(id: id, kbInstructionsRequest: kbInstructionsRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Set a base's instructions — the administrator's act (this gateway's token).
+     - POST /v1/kb/{id}/instructions
+     - Either part may be sent alone: `text` ('' clears it, at most 4000 characters) and `personal` (`allow`, the default, or `off` — a person's own instructions are then not sent with this base). A member of a hosted gateway cannot change them. A team base copied from its bucket answers 409 `read_only`: its builder sets them. 
+     - API Key:
+       - type: apiKey X-ChatPanel-Token (HEADER)
+       - name: tokenHeader
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter id: (path) The base id. 
+     - parameter kbInstructionsRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<KbInstructionsResponse> 
+     */
+    open class func knowledgeSetInstructionsWithRequestBuilder(id: String, kbInstructionsRequest: KbInstructionsRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<KbInstructionsResponse> {
+        var localVariablePath = "/v1/kb/{id}/instructions"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: kbInstructionsRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<KbInstructionsResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }

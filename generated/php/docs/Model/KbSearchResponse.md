@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **results** | [**\ChatPanelSdk\Model\KbPassage[]**](KbPassage.md) |  |
+**instructions** | [**\ChatPanelSdk\Model\KbInstructions**](KbInstructions.md) |  | [optional]
 **lanes** | [**\ChatPanelSdk\Model\KbSearchResponseLanes**](KbSearchResponseLanes.md) |  |
 **queries** | **string[]** | The query shapes searched. |
 **ms** | **float** |  |

@@ -18,6 +18,8 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledgeEmbedWithHttpInfo**](KnowledgeApi.md#knowledgeEmbedWithHttpInfo) | **POST** /v1/kb/{id}/embed | Embed every passage that has no vector yet, and say where the embedder stands. |
 | [**knowledgeGraph**](KnowledgeApi.md#knowledgeGraph) | **POST** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two. |
 | [**knowledgeGraphWithHttpInfo**](KnowledgeApi.md#knowledgeGraphWithHttpInfo) | **POST** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two. |
+| [**knowledgeInstructions**](KnowledgeApi.md#knowledgeInstructions) | **GET** /v1/kb/{id}/instructions | How a model should answer from a base — its administrator&#39;s instructions, or null. |
+| [**knowledgeInstructionsWithHttpInfo**](KnowledgeApi.md#knowledgeInstructionsWithHttpInfo) | **GET** /v1/kb/{id}/instructions | How a model should answer from a base — its administrator&#39;s instructions, or null. |
 | [**knowledgeList**](KnowledgeApi.md#knowledgeList) | **GET** /v1/kb | The knowledge bases on this machine. |
 | [**knowledgeListWithHttpInfo**](KnowledgeApi.md#knowledgeListWithHttpInfo) | **GET** /v1/kb | The knowledge bases on this machine. |
 | [**knowledgeNote**](KnowledgeApi.md#knowledgeNote) | **POST** /v1/kb/{id}/notes | File a note — a fact, a summary, a correction — cited to passages; proposed until accepted. |
@@ -46,6 +48,8 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledgeSearchWithHttpInfo**](KnowledgeApi.md#knowledgeSearchWithHttpInfo) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation. |
 | [**knowledgeSetAccess**](KnowledgeApi.md#knowledgeSetAccess) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act. |
 | [**knowledgeSetAccessWithHttpInfo**](KnowledgeApi.md#knowledgeSetAccessWithHttpInfo) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act. |
+| [**knowledgeSetInstructions**](KnowledgeApi.md#knowledgeSetInstructions) | **POST** /v1/kb/{id}/instructions | Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token). |
+| [**knowledgeSetInstructionsWithHttpInfo**](KnowledgeApi.md#knowledgeSetInstructionsWithHttpInfo) | **POST** /v1/kb/{id}/instructions | Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token). |
 | [**knowledgeStatus**](KnowledgeApi.md#knowledgeStatus) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections. |
 | [**knowledgeStatusWithHttpInfo**](KnowledgeApi.md#knowledgeStatusWithHttpInfo) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections. |
 | [**knowledgeSync**](KnowledgeApi.md#knowledgeSync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone. |
@@ -1094,6 +1098,152 @@ ApiResponse<[**KbGraphResponse**](KbGraphResponse.md)>
 |-------------|-------------|------------------|
 | **200** | The node resolved (or &#x60;null&#x60;), its neighbours, the path when &#x60;to&#x60; was given. |  -  |
 | **400** | An error, in the gateway&#39;s words. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+
+
+## knowledgeInstructions
+
+> KbInstructionsResponse knowledgeInstructions(id)
+
+How a model should answer from a base — its administrator&#39;s instructions, or null.
+
+Anyone the base is granted to reads them; they also come with the base&#39;s status (&#x60;kb.instructions&#x60;) and every search answer (&#x60;instructions&#x60;), so a client that only attaches the base gets them. A person&#39;s own instructions for a base live in their settings (&#x60;ui.kbPrompts&#x60;) and are layered after these, unless &#x60;personal&#x60; is &#x60;off&#x60;. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.KnowledgeApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        KnowledgeApi apiInstance = new KnowledgeApi(defaultClient);
+        String id = "id_example"; // String | The base id.
+        try {
+            KbInstructionsResponse result = apiInstance.knowledgeInstructions(id);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling KnowledgeApi#knowledgeInstructions");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**| The base id. | |
+
+### Return type
+
+[**KbInstructionsResponse**](KbInstructionsResponse.md)
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The instructions in force. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+
+## knowledgeInstructionsWithHttpInfo
+
+> ApiResponse<KbInstructionsResponse> knowledgeInstructionsWithHttpInfo(id)
+
+How a model should answer from a base — its administrator&#39;s instructions, or null.
+
+Anyone the base is granted to reads them; they also come with the base&#39;s status (&#x60;kb.instructions&#x60;) and every search answer (&#x60;instructions&#x60;), so a client that only attaches the base gets them. A person&#39;s own instructions for a base live in their settings (&#x60;ui.kbPrompts&#x60;) and are layered after these, unless &#x60;personal&#x60; is &#x60;off&#x60;. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.KnowledgeApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        KnowledgeApi apiInstance = new KnowledgeApi(defaultClient);
+        String id = "id_example"; // String | The base id.
+        try {
+            ApiResponse<KbInstructionsResponse> response = apiInstance.knowledgeInstructionsWithHttpInfo(id);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling KnowledgeApi#knowledgeInstructions");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**| The base id. | |
+
+### Return type
+
+ApiResponse<[**KbInstructionsResponse**](KbInstructionsResponse.md)>
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The instructions in force. |  -  |
 | **404** | An error, in the gateway&#39;s words. |  -  |
 
 
@@ -3231,6 +3381,174 @@ ApiResponse<[**KbAccessResponse**](KbAccessResponse.md)>
 | **400** | An error, in the gateway&#39;s words. |  -  |
 | **403** | The caller lacks the token this route needs. |  -  |
 | **404** | An error, in the gateway&#39;s words. |  -  |
+
+
+## knowledgeSetInstructions
+
+> KbInstructionsResponse knowledgeSetInstructions(id, kbInstructionsRequest)
+
+Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token).
+
+Either part may be sent alone: &#x60;text&#x60; (&#39;&#39; clears it, at most 4000 characters) and &#x60;personal&#x60; (&#x60;allow&#x60;, the default, or &#x60;off&#x60; — a person&#39;s own instructions are then not sent with this base). A member of a hosted gateway cannot change them. A team base copied from its bucket answers 409 &#x60;read_only&#x60;: its builder sets them. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.KnowledgeApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        KnowledgeApi apiInstance = new KnowledgeApi(defaultClient);
+        String id = "id_example"; // String | The base id.
+        KbInstructionsRequest kbInstructionsRequest = new KbInstructionsRequest(); // KbInstructionsRequest | 
+        try {
+            KbInstructionsResponse result = apiInstance.knowledgeSetInstructions(id, kbInstructionsRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling KnowledgeApi#knowledgeSetInstructions");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**| The base id. | |
+| **kbInstructionsRequest** | [**KbInstructionsRequest**](KbInstructionsRequest.md)|  | |
+
+### Return type
+
+[**KbInstructionsResponse**](KbInstructionsResponse.md)
+
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The instructions in force after the change (null when none). |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+| **409** | An error, in the gateway&#39;s words. |  -  |
+
+## knowledgeSetInstructionsWithHttpInfo
+
+> ApiResponse<KbInstructionsResponse> knowledgeSetInstructionsWithHttpInfo(id, kbInstructionsRequest)
+
+Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token).
+
+Either part may be sent alone: &#x60;text&#x60; (&#39;&#39; clears it, at most 4000 characters) and &#x60;personal&#x60; (&#x60;allow&#x60;, the default, or &#x60;off&#x60; — a person&#39;s own instructions are then not sent with this base). A member of a hosted gateway cannot change them. A team base copied from its bucket answers 409 &#x60;read_only&#x60;: its builder sets them. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.KnowledgeApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        KnowledgeApi apiInstance = new KnowledgeApi(defaultClient);
+        String id = "id_example"; // String | The base id.
+        KbInstructionsRequest kbInstructionsRequest = new KbInstructionsRequest(); // KbInstructionsRequest | 
+        try {
+            ApiResponse<KbInstructionsResponse> response = apiInstance.knowledgeSetInstructionsWithHttpInfo(id, kbInstructionsRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling KnowledgeApi#knowledgeSetInstructions");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**| The base id. | |
+| **kbInstructionsRequest** | [**KbInstructionsRequest**](KbInstructionsRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**KbInstructionsResponse**](KbInstructionsResponse.md)>
+
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The instructions in force after the change (null when none). |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+| **409** | An error, in the gateway&#39;s words. |  -  |
 
 
 ## knowledgeStatus

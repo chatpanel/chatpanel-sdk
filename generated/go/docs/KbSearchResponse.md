@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Results** | [**[]KbPassage**](KbPassage.md) |  | 
+**Instructions** | Pointer to [**KbInstructions**](KbInstructions.md) |  | [optional] 
 **Lanes** | [**KbSearchResponseLanes**](KbSearchResponseLanes.md) |  | 
 **Queries** | **[]string** | The query shapes searched. | 
 **Ms** | **float32** |  | 
@@ -47,6 +48,31 @@ and a boolean to check if the value has been set.
 
 SetResults sets Results field to given value.
 
+
+### GetInstructions
+
+`func (o *KbSearchResponse) GetInstructions() KbInstructions`
+
+GetInstructions returns the Instructions field if non-nil, zero value otherwise.
+
+### GetInstructionsOk
+
+`func (o *KbSearchResponse) GetInstructionsOk() (*KbInstructions, bool)`
+
+GetInstructionsOk returns a tuple with the Instructions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInstructions
+
+`func (o *KbSearchResponse) SetInstructions(v KbInstructions)`
+
+SetInstructions sets Instructions field to given value.
+
+### HasInstructions
+
+`func (o *KbSearchResponse) HasInstructions() bool`
+
+HasInstructions returns a boolean if a field has been set.
 
 ### GetLanes
 

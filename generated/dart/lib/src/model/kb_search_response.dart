@@ -6,6 +6,7 @@
 import 'package:built_collection/built_collection.dart';
 import 'package:chatpanel/src/model/kb_passage.dart';
 import 'package:chatpanel/src/model/kb_search_response_lanes.dart';
+import 'package:chatpanel/src/model/kb_instructions.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -15,6 +16,7 @@ part 'kb_search_response.g.dart';
 ///
 /// Properties:
 /// * [results] 
+/// * [instructions] 
 /// * [lanes] 
 /// * [queries] - The query shapes searched.
 /// * [ms] 
@@ -22,6 +24,9 @@ part 'kb_search_response.g.dart';
 abstract class KbSearchResponse implements Built<KbSearchResponse, KbSearchResponseBuilder> {
   @BuiltValueField(wireName: r'results')
   BuiltList<KbPassage> get results;
+
+  @BuiltValueField(wireName: r'instructions')
+  KbInstructions? get instructions;
 
   @BuiltValueField(wireName: r'lanes')
   KbSearchResponseLanes get lanes;
@@ -61,6 +66,13 @@ class _$KbSearchResponseSerializer implements PrimitiveSerializer<KbSearchRespon
       object.results,
       specifiedType: const FullType(BuiltList, [FullType(KbPassage)]),
     );
+    if (object.instructions != null) {
+      yield r'instructions';
+      yield serializers.serialize(
+        object.instructions,
+        specifiedType: const FullType(KbInstructions),
+      );
+    }
     yield r'lanes';
     yield serializers.serialize(
       object.lanes,
@@ -105,6 +117,14 @@ class _$KbSearchResponseSerializer implements PrimitiveSerializer<KbSearchRespon
             specifiedType: const FullType(BuiltList, [FullType(KbPassage)]),
           ) as BuiltList<KbPassage>;
           result.results.replace(valueDes);
+          break;
+        case r'instructions':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(KbInstructions),
+          ) as KbInstructions?;
+          if (valueDes == null) continue;
+          result.instructions.replace(valueDes);
           break;
         case r'lanes':
           final valueDes = serializers.deserialize(

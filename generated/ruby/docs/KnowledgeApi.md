@@ -11,6 +11,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledge_documents**](KnowledgeApi.md#knowledge_documents) | **GET** /v1/kb/{id}/documents | The documents in a base. |
 | [**knowledge_embed**](KnowledgeApi.md#knowledge_embed) | **POST** /v1/kb/{id}/embed | Embed every passage that has no vector yet, and say where the embedder stands. |
 | [**knowledge_graph**](KnowledgeApi.md#knowledge_graph) | **POST** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two. |
+| [**knowledge_instructions**](KnowledgeApi.md#knowledge_instructions) | **GET** /v1/kb/{id}/instructions | How a model should answer from a base — its administrator&#39;s instructions, or null. |
 | [**knowledge_list**](KnowledgeApi.md#knowledge_list) | **GET** /v1/kb | The knowledge bases on this machine. |
 | [**knowledge_note**](KnowledgeApi.md#knowledge_note) | **POST** /v1/kb/{id}/notes | File a note — a fact, a summary, a correction — cited to passages; proposed until accepted. |
 | [**knowledge_note_status**](KnowledgeApi.md#knowledge_note_status) | **POST** /v1/kb/{id}/notes/{note} | Accept a proposed note, withdraw it to proposed, or remove it. |
@@ -25,6 +26,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledge_reveal**](KnowledgeApi.md#knowledge_reveal) | **POST** /v1/kb/{id}/reveal | Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on. |
 | [**knowledge_search**](KnowledgeApi.md#knowledge_search) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation. |
 | [**knowledge_set_access**](KnowledgeApi.md#knowledge_set_access) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act. |
+| [**knowledge_set_instructions**](KnowledgeApi.md#knowledge_set_instructions) | **POST** /v1/kb/{id}/instructions | Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token). |
 | [**knowledge_status**](KnowledgeApi.md#knowledge_status) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections. |
 | [**knowledge_sync**](KnowledgeApi.md#knowledge_sync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone. |
 | [**knowledge_whole_graph**](KnowledgeApi.md#knowledge_whole_graph) | **GET** /v1/kb/{id}/graph | The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities. |
@@ -513,6 +515,75 @@ end
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## knowledge_instructions
+
+> <KbInstructionsResponse> knowledge_instructions(id)
+
+How a model should answer from a base — its administrator's instructions, or null.
+
+Anyone the base is granted to reads them; they also come with the base's status (`kb.instructions`) and every search answer (`instructions`), so a client that only attaches the base gets them. A person's own instructions for a base live in their settings (`ui.kbPrompts`) and are layered after these, unless `personal` is `off`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::KnowledgeApi.new
+id = 'id_example' # String | The base id.
+
+begin
+  # How a model should answer from a base — its administrator's instructions, or null.
+  result = api_instance.knowledge_instructions(id)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_instructions: #{e}"
+end
+```
+
+#### Using the knowledge_instructions_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<KbInstructionsResponse>, Integer, Hash)> knowledge_instructions_with_http_info(id)
+
+```ruby
+begin
+  # How a model should answer from a base — its administrator's instructions, or null.
+  data, status_code, headers = api_instance.knowledge_instructions_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <KbInstructionsResponse>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_instructions_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** | The base id. |  |
+
+### Return type
+
+[**KbInstructionsResponse**](KbInstructionsResponse.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 
@@ -1511,6 +1582,82 @@ end
 ### Return type
 
 [**KbAccessResponse**](KbAccessResponse.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## knowledge_set_instructions
+
+> <KbInstructionsResponse> knowledge_set_instructions(id, kb_instructions_request)
+
+Set a base's instructions — the administrator's act (this gateway's token).
+
+Either part may be sent alone: `text` ('' clears it, at most 4000 characters) and `personal` (`allow`, the default, or `off` — a person's own instructions are then not sent with this base). A member of a hosted gateway cannot change them. A team base copied from its bucket answers 409 `read_only`: its builder sets them. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::KnowledgeApi.new
+id = 'id_example' # String | The base id.
+kb_instructions_request = ChatPanel::KbInstructionsRequest.new # KbInstructionsRequest | 
+
+begin
+  # Set a base's instructions — the administrator's act (this gateway's token).
+  result = api_instance.knowledge_set_instructions(id, kb_instructions_request)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_set_instructions: #{e}"
+end
+```
+
+#### Using the knowledge_set_instructions_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<KbInstructionsResponse>, Integer, Hash)> knowledge_set_instructions_with_http_info(id, kb_instructions_request)
+
+```ruby
+begin
+  # Set a base's instructions — the administrator's act (this gateway's token).
+  data, status_code, headers = api_instance.knowledge_set_instructions_with_http_info(id, kb_instructions_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <KbInstructionsResponse>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_set_instructions_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** | The base id. |  |
+| **kb_instructions_request** | [**KbInstructionsRequest**](KbInstructionsRequest.md) |  |  |
+
+### Return type
+
+[**KbInstructionsResponse**](KbInstructionsResponse.md)
 
 ### Authorization
 

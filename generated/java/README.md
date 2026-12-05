@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.55.0
+- API version: 0.56.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.55.0</version>
+  <version>0.56.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.55.0"
+compile "net.chatpanel:chatpanel-sdk:0.56.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.55.0.jar`
+- `target/chatpanel-sdk-0.56.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -282,6 +282,8 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgeEmbedWithHttpInfo**](docs/KnowledgeApi.md#knowledgeEmbedWithHttpInfo) | **POST** /v1/kb/{id}/embed | Embed every passage that has no vector yet, and say where the embedder stands.
 *KnowledgeApi* | [**knowledgeGraph**](docs/KnowledgeApi.md#knowledgeGraph) | **POST** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two.
 *KnowledgeApi* | [**knowledgeGraphWithHttpInfo**](docs/KnowledgeApi.md#knowledgeGraphWithHttpInfo) | **POST** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two.
+*KnowledgeApi* | [**knowledgeInstructions**](docs/KnowledgeApi.md#knowledgeInstructions) | **GET** /v1/kb/{id}/instructions | How a model should answer from a base — its administrator&#39;s instructions, or null.
+*KnowledgeApi* | [**knowledgeInstructionsWithHttpInfo**](docs/KnowledgeApi.md#knowledgeInstructionsWithHttpInfo) | **GET** /v1/kb/{id}/instructions | How a model should answer from a base — its administrator&#39;s instructions, or null.
 *KnowledgeApi* | [**knowledgeList**](docs/KnowledgeApi.md#knowledgeList) | **GET** /v1/kb | The knowledge bases on this machine.
 *KnowledgeApi* | [**knowledgeListWithHttpInfo**](docs/KnowledgeApi.md#knowledgeListWithHttpInfo) | **GET** /v1/kb | The knowledge bases on this machine.
 *KnowledgeApi* | [**knowledgeNote**](docs/KnowledgeApi.md#knowledgeNote) | **POST** /v1/kb/{id}/notes | File a note — a fact, a summary, a correction — cited to passages; proposed until accepted.
@@ -310,6 +312,8 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgeSearchWithHttpInfo**](docs/KnowledgeApi.md#knowledgeSearchWithHttpInfo) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation.
 *KnowledgeApi* | [**knowledgeSetAccess**](docs/KnowledgeApi.md#knowledgeSetAccess) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act.
 *KnowledgeApi* | [**knowledgeSetAccessWithHttpInfo**](docs/KnowledgeApi.md#knowledgeSetAccessWithHttpInfo) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act.
+*KnowledgeApi* | [**knowledgeSetInstructions**](docs/KnowledgeApi.md#knowledgeSetInstructions) | **POST** /v1/kb/{id}/instructions | Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token).
+*KnowledgeApi* | [**knowledgeSetInstructionsWithHttpInfo**](docs/KnowledgeApi.md#knowledgeSetInstructionsWithHttpInfo) | **POST** /v1/kb/{id}/instructions | Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token).
 *KnowledgeApi* | [**knowledgeStatus**](docs/KnowledgeApi.md#knowledgeStatus) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections.
 *KnowledgeApi* | [**knowledgeStatusWithHttpInfo**](docs/KnowledgeApi.md#knowledgeStatusWithHttpInfo) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections.
 *KnowledgeApi* | [**knowledgeSync**](docs/KnowledgeApi.md#knowledgeSync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone.
@@ -614,6 +618,9 @@ Class | Method | HTTP request | Description
  - [KbGraphResponseNode](docs/KbGraphResponseNode.md)
  - [KbGraphResponsePassagesInner](docs/KbGraphResponsePassagesInner.md)
  - [KbGraphResponsePathInner](docs/KbGraphResponsePathInner.md)
+ - [KbInstructions](docs/KbInstructions.md)
+ - [KbInstructionsRequest](docs/KbInstructionsRequest.md)
+ - [KbInstructionsResponse](docs/KbInstructionsResponse.md)
  - [KbList](docs/KbList.md)
  - [KbListKbsInner](docs/KbListKbsInner.md)
  - [KbListRemoteInner](docs/KbListRemoteInner.md)

@@ -11,6 +11,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledgeDocuments**](KnowledgeApi.md#knowledgeDocuments) | **GET** /v1/kb/{id}/documents | The documents in a base. |
 | [**knowledgeEmbed**](KnowledgeApi.md#knowledgeEmbed) | **POST** /v1/kb/{id}/embed | Embed every passage that has no vector yet, and say where the embedder stands. |
 | [**knowledgeGraph**](KnowledgeApi.md#knowledgeGraph) | **POST** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two. |
+| [**knowledgeInstructions**](KnowledgeApi.md#knowledgeInstructions) | **GET** /v1/kb/{id}/instructions | How a model should answer from a base — its administrator&#39;s instructions, or null. |
 | [**knowledgeList**](KnowledgeApi.md#knowledgeList) | **GET** /v1/kb | The knowledge bases on this machine. |
 | [**knowledgeNote**](KnowledgeApi.md#knowledgeNote) | **POST** /v1/kb/{id}/notes | File a note — a fact, a summary, a correction — cited to passages; proposed until accepted. |
 | [**knowledgeNoteStatus**](KnowledgeApi.md#knowledgeNoteStatus) | **POST** /v1/kb/{id}/notes/{note} | Accept a proposed note, withdraw it to proposed, or remove it. |
@@ -25,6 +26,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledgeReveal**](KnowledgeApi.md#knowledgeReveal) | **POST** /v1/kb/{id}/reveal | Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on. |
 | [**knowledgeSearch**](KnowledgeApi.md#knowledgeSearch) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation. |
 | [**knowledgeSetAccess**](KnowledgeApi.md#knowledgeSetAccess) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act. |
+| [**knowledgeSetInstructions**](KnowledgeApi.md#knowledgeSetInstructions) | **POST** /v1/kb/{id}/instructions | Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token). |
 | [**knowledgeStatus**](KnowledgeApi.md#knowledgeStatus) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections. |
 | [**knowledgeSync**](KnowledgeApi.md#knowledgeSync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone. |
 | [**knowledgeWholeGraph**](KnowledgeApi.md#knowledgeWholeGraph) | **GET** /v1/kb/{id}/graph | The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities. |
@@ -405,6 +407,60 @@ apiInstance.accessTokenProvider = { "" }
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a id="knowledgeInstructions"></a>
+# **knowledgeInstructions**
+> KbInstructionsResponse knowledgeInstructions(id)
+
+How a model should answer from a base — its administrator&#39;s instructions, or null.
+
+Anyone the base is granted to reads them; they also come with the base&#39;s status (&#x60;kb.instructions&#x60;) and every search answer (&#x60;instructions&#x60;), so a client that only attaches the base gets them. A person&#39;s own instructions for a base live in their settings (&#x60;ui.kbPrompts&#x60;) and are layered after these, unless &#x60;personal&#x60; is &#x60;off&#x60;. 
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = KnowledgeApi()
+val id : kotlin.String = id_example // kotlin.String | The base id.
+try {
+    val result : KbInstructionsResponse = apiInstance.knowledgeInstructions(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling KnowledgeApi#knowledgeInstructions")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling KnowledgeApi#knowledgeInstructions")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **kotlin.String**| The base id. | |
+
+### Return type
+
+[**KbInstructionsResponse**](KbInstructionsResponse.md)
+
+### Authorization
+
+
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 <a id="knowledgeList"></a>
@@ -1164,6 +1220,65 @@ try {
 ### Return type
 
 [**KbAccessResponse**](KbAccessResponse.md)
+
+### Authorization
+
+
+Configure tokenHeader:
+    ApiClient.apiKey["X-ChatPanel-Token"] = ""
+    ApiClient.apiKeyPrefix["X-ChatPanel-Token"] = ""
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a id="knowledgeSetInstructions"></a>
+# **knowledgeSetInstructions**
+> KbInstructionsResponse knowledgeSetInstructions(id, kbInstructionsRequest)
+
+Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token).
+
+Either part may be sent alone: &#x60;text&#x60; (&#39;&#39; clears it, at most 4000 characters) and &#x60;personal&#x60; (&#x60;allow&#x60;, the default, or &#x60;off&#x60; — a person&#39;s own instructions are then not sent with this base). A member of a hosted gateway cannot change them. A team base copied from its bucket answers 409 &#x60;read_only&#x60;: its builder sets them. 
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = KnowledgeApi()
+val id : kotlin.String = id_example // kotlin.String | The base id.
+val kbInstructionsRequest : KbInstructionsRequest =  // KbInstructionsRequest | 
+try {
+    val result : KbInstructionsResponse = apiInstance.knowledgeSetInstructions(id, kbInstructionsRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling KnowledgeApi#knowledgeSetInstructions")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling KnowledgeApi#knowledgeSetInstructions")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **kotlin.String**| The base id. | |
+| **kbInstructionsRequest** | [**KbInstructionsRequest**](KbInstructionsRequest.md)|  | |
+
+### Return type
+
+[**KbInstructionsResponse**](KbInstructionsResponse.md)
 
 ### Authorization
 

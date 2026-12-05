@@ -22,6 +22,7 @@
 | **embed** | [**inline**](#Embed) |  |  [optional] |
 | **reach** | **kotlin.String** | The tightest provenance of its documents (&#x60;internal&#x60;, &#x60;web&#x60;, or empty). |  [optional] |
 | **access** | [**KbAccess**](KbAccess.md) |  |  [optional] |
+| **instructions** | [**KbInstructions**](KbInstructions.md) |  |  [optional] |
 | **bytes** | **kotlin.Long** | On disk. |  [optional] |
 | **dir** | **kotlin.String** | The folder on disk — to a caller with the token only. |  [optional] |
 

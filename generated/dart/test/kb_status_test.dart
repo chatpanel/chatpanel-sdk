@@ -95,6 +95,11 @@ void main() {
       // TODO
     });
 
+    // KbInstructions instructions
+    test('to test the property `instructions`', () async {
+      // TODO
+    });
+
     // BuiltList<KbDocument> documents
     test('to test the property `documents`', () async {
       // TODO

@@ -25,6 +25,7 @@ Name | Type | Description | Notes
 **edges** | **int** |  | 
 **reach** | **String** | The tightest provenance of its documents (`internal`, `web`, or empty). | [optional] 
 **access** | [**KbAccess**](KbAccess.md) |  | [optional] 
+**instructions** | [**KbInstructions**](KbInstructions.md) |  | [optional] 
 **documents** | [**BuiltList&lt;KbDocument&gt;**](KbDocument.md) |  | 
 **bytes** | **int** | On disk. | [optional] 
 **dir** | **String** | The folder on disk — to a caller with the token only. | [optional] 

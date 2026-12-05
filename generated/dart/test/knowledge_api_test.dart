@@ -60,6 +60,15 @@ void main() {
       // TODO
     });
 
+    // How a model should answer from a base — its administrator's instructions, or null.
+    //
+    // Anyone the base is granted to reads them; they also come with the base's status (`kb.instructions`) and every search answer (`instructions`), so a client that only attaches the base gets them. A person's own instructions for a base live in their settings (`ui.kbPrompts`) and are layered after these, unless `personal` is `off`. 
+    //
+    //Future<KbInstructionsResponse> knowledgeInstructions(String id) async
+    test('test knowledgeInstructions', () async {
+      // TODO
+    });
+
     // The knowledge bases on this machine.
     //
     // Each base with its id, name, document count, vector count and model. Loads no passages. `view=card` (gateway 0.147.0) answers `cards` instead — every base's library card in one answer (counts, type mix, the largest sections, health, a team base's revision and where its bucket is) — and, for the owner, `remote`: the bases of the other gateways configured as context providers, each group tagged with its gateway. 
@@ -167,6 +176,15 @@ void main() {
     //
     //Future<KbAccessResponse> knowledgeSetAccess(String id, KbAccessRequest kbAccessRequest) async
     test('test knowledgeSetAccess', () async {
+      // TODO
+    });
+
+    // Set a base's instructions — the administrator's act (this gateway's token).
+    //
+    // Either part may be sent alone: `text` ('' clears it, at most 4000 characters) and `personal` (`allow`, the default, or `off` — a person's own instructions are then not sent with this base). A member of a hosted gateway cannot change them. A team base copied from its bucket answers 409 `read_only`: its builder sets them. 
+    //
+    //Future<KbInstructionsResponse> knowledgeSetInstructions(String id, KbInstructionsRequest kbInstructionsRequest) async
+    test('test knowledgeSetInstructions', () async {
       // TODO
     });
 

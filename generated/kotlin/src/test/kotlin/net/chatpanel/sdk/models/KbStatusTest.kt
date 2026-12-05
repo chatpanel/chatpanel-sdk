@@ -29,6 +29,7 @@ import io.kotlintest.specs.ShouldSpec
 import net.chatpanel.sdk.models.KbStatus
 import net.chatpanel.sdk.models.KbAccess
 import net.chatpanel.sdk.models.KbDocument
+import net.chatpanel.sdk.models.KbInstructions
 
 class KbStatusTest : ShouldSpec() {
     init {
@@ -141,6 +142,12 @@ class KbStatusTest : ShouldSpec() {
         should("test access") {
             // uncomment below to test the property
             //modelInstance.access shouldBe ("TODO")
+        }
+
+        // to test the property `instructions`
+        should("test instructions") {
+            // uncomment below to test the property
+            //modelInstance.instructions shouldBe ("TODO")
         }
 
         // to test the property `bytes` - On disk.

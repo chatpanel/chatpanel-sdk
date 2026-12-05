@@ -102,6 +102,8 @@ OPERATIONS: Dict[str, Operation] = {
     "knowledge.noteStatus": Operation(id="knowledge.noteStatus", method="POST", path="/v1/kb/{id}/notes/{note}", auth="token", since="0.101.0", stream=None, path_params=("id", "note",), query_params=()),
     "knowledge.access": Operation(id="knowledge.access", method="GET", path="/v1/kb/{id}/access", auth="open", since="0.101.1", stream=None, path_params=("id",), query_params=()),
     "knowledge.setAccess": Operation(id="knowledge.setAccess", method="POST", path="/v1/kb/{id}/access", auth="token", since="0.101.1", stream=None, path_params=("id",), query_params=()),
+    "knowledge.instructions": Operation(id="knowledge.instructions", method="GET", path="/v1/kb/{id}/instructions", auth="open", since="0.155.0", stream=None, path_params=("id",), query_params=()),
+    "knowledge.setInstructions": Operation(id="knowledge.setInstructions", method="POST", path="/v1/kb/{id}/instructions", auth="token", since="0.155.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.embed": Operation(id="knowledge.embed", method="POST", path="/v1/kb/{id}/embed", auth="open", since="0.101.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.sync": Operation(id="knowledge.sync", method="POST", path="/v1/kb/{id}/sync", auth="token", since="0.142.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.pages": Operation(id="knowledge.pages", method="GET", path="/v1/kb/{id}/pages", auth="open", since="0.147.0", stream=None, path_params=("id",), query_params=("doc",)),
@@ -687,6 +689,14 @@ class KnowledgeApi:
     def set_access(self, id: str, body: "T.KbAccessRequest", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbAccessResponse":
         """Grant a base to every agent or to the ones named — the owner's act. Grants (docs/knowledge-base.md §3, "knowledge is granted like skills"): a caller with the token or the extension's origin is the owner and reaches every base; any other caller names itself (`X-ChatPanel-Agent: claude`, or `?agent=`) — the gateway's own MCP server sends the connected client's name — and reaches the bases whose `access.agents` is `all` (the default) or names it. `GET /v1/kb` lists only those; a base not granted reads as 404 to that caller. — Requires the gateway token. Gateway 0.101.1+."""
         return self._rt.request(OPERATIONS["knowledge.setAccess"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def instructions(self, id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbInstructionsResponse":
+        """How a model should answer from a base — its administrator's instructions, or null. Anyone the base is granted to reads them; they also come with the base's status (`kb.instructions`) and every search answer (`instructions`), so a client that only attaches the base gets them. A person's own instructions for a base live in their settings (`ui.kbPrompts`) and are layered after these, unless `personal` is `off`. — Gateway 0.155.0+."""
+        return self._rt.request(OPERATIONS["knowledge.instructions"], path={"id": id}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def set_instructions(self, id: str, body: "T.KbInstructionsRequest", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbInstructionsResponse":
+        """Set a base's instructions — the administrator's act (this gateway's token). Either part may be sent alone: `text` ('' clears it, at most 4000 characters) and `personal` (`allow`, the default, or `off` — a person's own instructions are then not sent with this base). A member of a hosted gateway cannot change them. A team base copied from its bucket answers 409 `read_only`: its builder sets them. — Requires the gateway token. Gateway 0.155.0+."""
+        return self._rt.request(OPERATIONS["knowledge.setInstructions"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
 
     def embed(self, id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbEmbedResponse":
         """Embed every passage that has no vector yet, and say where the embedder stands. — Gateway 0.101.0+."""

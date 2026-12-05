@@ -33,13 +33,14 @@ public struct KbStatus: Sendable, Codable, Hashable {
     /** The tightest provenance of its documents (`internal`, `web`, or empty). */
     public var reach: String?
     public var access: KbAccess?
+    public var instructions: KbInstructions?
     public var documents: [KbDocument]
     /** On disk. */
     public var bytes: Int64?
     /** The folder on disk — to a caller with the token only. */
     public var dir: String?
 
-    public init(id: String, name: String, v: Int? = nil, createdAt: Int64? = nil, updatedAt: Int64? = nil, docs: Int, chunks: Int, notes: Int, proposed: Int? = nil, vectors: Int, model: String? = nil, dims: Int? = nil, embed: Embed? = nil, entities: Int, edges: Int, reach: String? = nil, access: KbAccess? = nil, documents: [KbDocument], bytes: Int64? = nil, dir: String? = nil) {
+    public init(id: String, name: String, v: Int? = nil, createdAt: Int64? = nil, updatedAt: Int64? = nil, docs: Int, chunks: Int, notes: Int, proposed: Int? = nil, vectors: Int, model: String? = nil, dims: Int? = nil, embed: Embed? = nil, entities: Int, edges: Int, reach: String? = nil, access: KbAccess? = nil, instructions: KbInstructions? = nil, documents: [KbDocument], bytes: Int64? = nil, dir: String? = nil) {
         self.id = id
         self.name = name
         self.v = v
@@ -57,6 +58,7 @@ public struct KbStatus: Sendable, Codable, Hashable {
         self.edges = edges
         self.reach = reach
         self.access = access
+        self.instructions = instructions
         self.documents = documents
         self.bytes = bytes
         self.dir = dir
@@ -80,6 +82,7 @@ public struct KbStatus: Sendable, Codable, Hashable {
         case edges
         case reach
         case access
+        case instructions
         case documents
         case bytes
         case dir
@@ -106,6 +109,7 @@ public struct KbStatus: Sendable, Codable, Hashable {
         try container.encode(edges, forKey: .edges)
         try container.encodeIfPresent(reach, forKey: .reach)
         try container.encodeIfPresent(access, forKey: .access)
+        try container.encodeIfPresent(instructions, forKey: .instructions)
         try container.encode(documents, forKey: .documents)
         try container.encodeIfPresent(bytes, forKey: .bytes)
         try container.encodeIfPresent(dir, forKey: .dir)

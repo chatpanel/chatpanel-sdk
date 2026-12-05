@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **edges** | **Int** |  | 
 **reach** | **String** | The tightest provenance of its documents (&#x60;internal&#x60;, &#x60;web&#x60;, or empty). | [optional] 
 **access** | [**KbAccess**](KbAccess.md) |  | [optional] 
+**instructions** | [**KbInstructions**](KbInstructions.md) |  | [optional] 
 **documents** | [KbDocument] |  | 
 **bytes** | **Int64** | On disk. | [optional] 
 **dir** | **String** | The folder on disk — to a caller with the token only. | [optional] 

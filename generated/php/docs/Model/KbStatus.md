@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **edges** | **int** |  |
 **reach** | **string** | The tightest provenance of its documents (&#x60;internal&#x60;, &#x60;web&#x60;, or empty). | [optional]
 **access** | [**\ChatPanelSdk\Model\KbAccess**](KbAccess.md) |  | [optional]
+**instructions** | [**\ChatPanelSdk\Model\KbInstructions**](KbInstructions.md) |  | [optional]
 **documents** | [**\ChatPanelSdk\Model\KbDocument[]**](KbDocument.md) |  |
 **bytes** | **int** | On disk. | [optional]
 **dir** | **string** | The folder on disk — to a caller with the token only. | [optional]
