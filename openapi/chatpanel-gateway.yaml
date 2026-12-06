@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.59.1
+  version: 0.60.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -2500,6 +2500,39 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/KbInstructionsResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /v1/kb/{id}/name:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' }, description: The base id. }
+    post:
+      operationId: knowledge.rename
+      tags: [knowledge]
+      summary: Rename a base — the owner's act (this gateway's token).
+      description: |
+        The name is what a person calls the base (`@name` in a chat); a base made from an uploaded file starts with the
+        file's name. Whitespace is collapsed; 1–120 characters. The id never changes, so binders, chats and agent grants
+        keep pointing at the base. A team base answers 409 `read_only`: its name is its bucket's.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.170.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name: { type: string, minLength: 1, maxLength: 120 }
+      responses:
+        '200':
+          description: The base's status under its new name.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KbStatusResponse' }
         '400': { $ref: '#/components/responses/Error' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/Error' }

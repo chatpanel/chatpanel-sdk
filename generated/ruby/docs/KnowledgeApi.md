@@ -21,6 +21,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledge_pages**](KnowledgeApi.md#knowledge_pages) | **GET** /v1/kb/{id}/pages | One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label. |
 | [**knowledge_passage**](KnowledgeApi.md#knowledge_passage) | **GET** /v1/kb/{id}/passages/{passage} | One passage by id, with its citation. |
 | [**knowledge_remove_document**](KnowledgeApi.md#knowledge_remove_document) | **DELETE** /v1/kb/{id}/documents/{doc} | Remove a document, its passages and vectors (notes keep their text and lose the cite). |
+| [**knowledge_rename**](KnowledgeApi.md#knowledge_rename) | **POST** /v1/kb/{id}/name | Rename a base — the owner&#39;s act (this gateway&#39;s token). |
 | [**knowledge_report**](KnowledgeApi.md#knowledge_report) | **GET** /v1/kb/{id}/report | The base written down as Markdown — documents with outlines, the entities that bind them, the communities, the notes. |
 | [**knowledge_research**](KnowledgeApi.md#knowledge_research) | **POST** /v1/kb/{id}/research | The bounded loop over a base — framed, searched, read, checked once, asked when ambiguous — as one cited block for a model. |
 | [**knowledge_reveal**](KnowledgeApi.md#knowledge_reveal) | **POST** /v1/kb/{id}/reveal | Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on. |
@@ -1227,6 +1228,82 @@ end
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## knowledge_rename
+
+> <KbStatusResponse> knowledge_rename(id, knowledge_rename_request)
+
+Rename a base — the owner's act (this gateway's token).
+
+The name is what a person calls the base (`@name` in a chat); a base made from an uploaded file starts with the file's name. Whitespace is collapsed; 1–120 characters. The id never changes, so binders, chats and agent grants keep pointing at the base. A team base answers 409 `read_only`: its name is its bucket's. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::KnowledgeApi.new
+id = 'id_example' # String | The base id.
+knowledge_rename_request = ChatPanel::KnowledgeRenameRequest.new({name: 'name_example'}) # KnowledgeRenameRequest | 
+
+begin
+  # Rename a base — the owner's act (this gateway's token).
+  result = api_instance.knowledge_rename(id, knowledge_rename_request)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_rename: #{e}"
+end
+```
+
+#### Using the knowledge_rename_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<KbStatusResponse>, Integer, Hash)> knowledge_rename_with_http_info(id, knowledge_rename_request)
+
+```ruby
+begin
+  # Rename a base — the owner's act (this gateway's token).
+  data, status_code, headers = api_instance.knowledge_rename_with_http_info(id, knowledge_rename_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <KbStatusResponse>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_rename_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** | The base id. |  |
+| **knowledge_rename_request** | [**KnowledgeRenameRequest**](KnowledgeRenameRequest.md) |  |  |
+
+### Return type
+
+[**KbStatusResponse**](KbStatusResponse.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 

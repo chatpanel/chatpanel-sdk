@@ -248,6 +248,7 @@ export 'package:chatpanel/src/model/kb_whole_graph_communities_inner.dart';
 export 'package:chatpanel/src/model/kb_whole_graph_edges_inner.dart';
 export 'package:chatpanel/src/model/kb_whole_graph_nodes_inner.dart';
 export 'package:chatpanel/src/model/kb_whole_graph_total.dart';
+export 'package:chatpanel/src/model/knowledge_rename_request.dart';
 export 'package:chatpanel/src/model/knowledge_sync200_response.dart';
 export 'package:chatpanel/src/model/knowledge_sync_request.dart';
 export 'package:chatpanel/src/model/link_answer_approval_request.dart';

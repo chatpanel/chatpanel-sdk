@@ -136,6 +136,15 @@ void main() {
       // TODO
     });
 
+    // Rename a base — the owner's act (this gateway's token).
+    //
+    // The name is what a person calls the base (`@name` in a chat); a base made from an uploaded file starts with the file's name. Whitespace is collapsed; 1–120 characters. The id never changes, so binders, chats and agent grants keep pointing at the base. A team base answers 409 `read_only`: its name is its bucket's. 
+    //
+    //Future<KbStatusResponse> knowledgeRename(String id, KnowledgeRenameRequest knowledgeRenameRequest) async
+    test('test knowledgeRename', () async {
+      // TODO
+    });
+
     // The base written down as Markdown — documents with outlines, the entities that bind them, the communities, the notes.
     //
     //Future<String> knowledgeReport(String id) async

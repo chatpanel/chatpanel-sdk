@@ -57,6 +57,7 @@ import net.chatpanel.sdk.models.KbSearchRequest
 import net.chatpanel.sdk.models.KbSearchResponse
 import net.chatpanel.sdk.models.KbStatusResponse
 import net.chatpanel.sdk.models.KbWholeGraph
+import net.chatpanel.sdk.models.KnowledgeRenameRequest
 import net.chatpanel.sdk.models.KnowledgeSync200Response
 import net.chatpanel.sdk.models.KnowledgeSyncRequest
 
@@ -210,6 +211,15 @@ class KnowledgeApiTest : ShouldSpec() {
             //val id : kotlin.String = id_example // kotlin.String | The base id.
             //val doc : kotlin.String = doc_example // kotlin.String | The document id.
             //val result : KbStatusResponse = apiInstance.knowledgeRemoveDocument(id, doc)
+            //result shouldBe ("TODO")
+        }
+
+        // to test knowledgeRename
+        should("test knowledgeRename") {
+            // uncomment below to test knowledgeRename
+            //val id : kotlin.String = id_example // kotlin.String | The base id.
+            //val knowledgeRenameRequest : KnowledgeRenameRequest =  // KnowledgeRenameRequest | 
+            //val result : KbStatusResponse = apiInstance.knowledgeRename(id, knowledgeRenameRequest)
             //result shouldBe ("TODO")
         }
 

@@ -28,6 +28,7 @@ const NOT_IN_SDK = {
   '/admin/principals': 'the owner issues and revokes credentials for agents and people — an admin act from the settings page or the CLI, like /config; an app holds a credential, it never mints one (gateway 0.158.0)',
   '/admin/identity': 'the owner sets company sign-in (the identity provider\'s issuer and audience) — an admin act from the People page, like /config; an app presents the provider\'s token, it never configures who issues it (gateway 0.160.0)',
   '/admin/identity/test': 'the People page\'s "Test sign-in": the owner checks the provider\'s discovery and keys — an admin act, like /admin/identity (gateway 0.160.0)',
+  '/v1/agents/run-credential': 'the local bridge trades the computer\'s long-lived agent token for a 30-minute, reach-limited credential an agent it starts is pointed at — an internal hop between two ChatPanel parts on one machine; an app holds its own credential (gateway 0.169.0)',
   '/pair/ask': 'a browser extension the gateway does not recognise asks to be paired, and the person answers in a dialog on the computer — refused to anything but an extension origin; an app pairs with a code (/pair) or holds the token (gateway 0.82.0)',
   '/pair/ask/result': 'collects the answer to /pair/ask — the same extension-only reach (gateway 0.82.0)',
   '/config': 'rewrites the gateway\'s routing/redaction config — admin UI, not an app',

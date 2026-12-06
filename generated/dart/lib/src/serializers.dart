@@ -225,6 +225,7 @@ import 'package:chatpanel/src/model/kb_whole_graph_communities_inner.dart';
 import 'package:chatpanel/src/model/kb_whole_graph_edges_inner.dart';
 import 'package:chatpanel/src/model/kb_whole_graph_nodes_inner.dart';
 import 'package:chatpanel/src/model/kb_whole_graph_total.dart';
+import 'package:chatpanel/src/model/knowledge_rename_request.dart';
 import 'package:chatpanel/src/model/knowledge_sync200_response.dart';
 import 'package:chatpanel/src/model/knowledge_sync_request.dart';
 import 'package:chatpanel/src/model/link_answer_approval_request.dart';
@@ -569,6 +570,7 @@ part 'serializers.g.dart';
   KbWholeGraphEdgesInner,
   KbWholeGraphNodesInner,
   KbWholeGraphTotal,
+  KnowledgeRenameRequest,
   KnowledgeSync200Response,
   KnowledgeSyncRequest,
   LinkAnswerApprovalRequest,

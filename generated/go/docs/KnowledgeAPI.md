@@ -21,6 +21,7 @@ Method | HTTP request | Description
 [**KnowledgePages**](KnowledgeAPI.md#KnowledgePages) | **Get** /v1/kb/{id}/pages | One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
 [**KnowledgePassage**](KnowledgeAPI.md#KnowledgePassage) | **Get** /v1/kb/{id}/passages/{passage} | One passage by id, with its citation.
 [**KnowledgeRemoveDocument**](KnowledgeAPI.md#KnowledgeRemoveDocument) | **Delete** /v1/kb/{id}/documents/{doc} | Remove a document, its passages and vectors (notes keep their text and lose the cite).
+[**KnowledgeRename**](KnowledgeAPI.md#KnowledgeRename) | **Post** /v1/kb/{id}/name | Rename a base — the owner&#39;s act (this gateway&#39;s token).
 [**KnowledgeReport**](KnowledgeAPI.md#KnowledgeReport) | **Get** /v1/kb/{id}/report | The base written down as Markdown — documents with outlines, the entities that bind them, the communities, the notes.
 [**KnowledgeResearch**](KnowledgeAPI.md#KnowledgeResearch) | **Post** /v1/kb/{id}/research | The bounded loop over a base — framed, searched, read, checked once, asked when ambiguous — as one cited block for a model.
 [**KnowledgeReveal**](KnowledgeAPI.md#KnowledgeReveal) | **Post** /v1/kb/{id}/reveal | Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on.
@@ -1212,6 +1213,78 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## KnowledgeRename
+
+> KbStatusResponse KnowledgeRename(ctx, id).KnowledgeRenameRequest(knowledgeRenameRequest).Execute()
+
+Rename a base — the owner's act (this gateway's token).
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	id := "id_example" // string | The base id.
+	knowledgeRenameRequest := *openapiclient.NewKnowledgeRenameRequest("Name_example") // KnowledgeRenameRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.KnowledgeAPI.KnowledgeRename(context.Background(), id).KnowledgeRenameRequest(knowledgeRenameRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `KnowledgeAPI.KnowledgeRename``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `KnowledgeRename`: KbStatusResponse
+	fmt.Fprintf(os.Stdout, "Response from `KnowledgeAPI.KnowledgeRename`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | The base id. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiKnowledgeRenameRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **knowledgeRenameRequest** | [**KnowledgeRenameRequest**](KnowledgeRenameRequest.md) |  | 
+
+### Return type
+
+[**KbStatusResponse**](KbStatusResponse.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

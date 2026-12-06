@@ -38,6 +38,8 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledgePassageWithHttpInfo**](KnowledgeApi.md#knowledgePassageWithHttpInfo) | **GET** /v1/kb/{id}/passages/{passage} | One passage by id, with its citation. |
 | [**knowledgeRemoveDocument**](KnowledgeApi.md#knowledgeRemoveDocument) | **DELETE** /v1/kb/{id}/documents/{doc} | Remove a document, its passages and vectors (notes keep their text and lose the cite). |
 | [**knowledgeRemoveDocumentWithHttpInfo**](KnowledgeApi.md#knowledgeRemoveDocumentWithHttpInfo) | **DELETE** /v1/kb/{id}/documents/{doc} | Remove a document, its passages and vectors (notes keep their text and lose the cite). |
+| [**knowledgeRename**](KnowledgeApi.md#knowledgeRename) | **POST** /v1/kb/{id}/name | Rename a base — the owner&#39;s act (this gateway&#39;s token). |
+| [**knowledgeRenameWithHttpInfo**](KnowledgeApi.md#knowledgeRenameWithHttpInfo) | **POST** /v1/kb/{id}/name | Rename a base — the owner&#39;s act (this gateway&#39;s token). |
 | [**knowledgeReport**](KnowledgeApi.md#knowledgeReport) | **GET** /v1/kb/{id}/report | The base written down as Markdown — documents with outlines, the entities that bind them, the communities, the notes. |
 | [**knowledgeReportWithHttpInfo**](KnowledgeApi.md#knowledgeReportWithHttpInfo) | **GET** /v1/kb/{id}/report | The base written down as Markdown — documents with outlines, the entities that bind them, the communities, the notes. |
 | [**knowledgeResearch**](KnowledgeApi.md#knowledgeResearch) | **POST** /v1/kb/{id}/research | The bounded loop over a base — framed, searched, read, checked once, asked when ambiguous — as one cited block for a model. |
@@ -2597,6 +2599,174 @@ ApiResponse<[**KbStatusResponse**](KbStatusResponse.md)>
 | **200** | Removed; the base&#39;s status after. |  -  |
 | **403** | The caller lacks the token this route needs. |  -  |
 | **404** | An error, in the gateway&#39;s words. |  -  |
+
+
+## knowledgeRename
+
+> KbStatusResponse knowledgeRename(id, knowledgeRenameRequest)
+
+Rename a base — the owner&#39;s act (this gateway&#39;s token).
+
+The name is what a person calls the base (&#x60;@name&#x60; in a chat); a base made from an uploaded file starts with the file&#39;s name. Whitespace is collapsed; 1–120 characters. The id never changes, so binders, chats and agent grants keep pointing at the base. A team base answers 409 &#x60;read_only&#x60;: its name is its bucket&#39;s. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.KnowledgeApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        KnowledgeApi apiInstance = new KnowledgeApi(defaultClient);
+        String id = "id_example"; // String | The base id.
+        KnowledgeRenameRequest knowledgeRenameRequest = new KnowledgeRenameRequest(); // KnowledgeRenameRequest | 
+        try {
+            KbStatusResponse result = apiInstance.knowledgeRename(id, knowledgeRenameRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling KnowledgeApi#knowledgeRename");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**| The base id. | |
+| **knowledgeRenameRequest** | [**KnowledgeRenameRequest**](KnowledgeRenameRequest.md)|  | |
+
+### Return type
+
+[**KbStatusResponse**](KbStatusResponse.md)
+
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The base&#39;s status under its new name. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+| **409** | An error, in the gateway&#39;s words. |  -  |
+
+## knowledgeRenameWithHttpInfo
+
+> ApiResponse<KbStatusResponse> knowledgeRenameWithHttpInfo(id, knowledgeRenameRequest)
+
+Rename a base — the owner&#39;s act (this gateway&#39;s token).
+
+The name is what a person calls the base (&#x60;@name&#x60; in a chat); a base made from an uploaded file starts with the file&#39;s name. Whitespace is collapsed; 1–120 characters. The id never changes, so binders, chats and agent grants keep pointing at the base. A team base answers 409 &#x60;read_only&#x60;: its name is its bucket&#39;s. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.KnowledgeApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        KnowledgeApi apiInstance = new KnowledgeApi(defaultClient);
+        String id = "id_example"; // String | The base id.
+        KnowledgeRenameRequest knowledgeRenameRequest = new KnowledgeRenameRequest(); // KnowledgeRenameRequest | 
+        try {
+            ApiResponse<KbStatusResponse> response = apiInstance.knowledgeRenameWithHttpInfo(id, knowledgeRenameRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling KnowledgeApi#knowledgeRename");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**| The base id. | |
+| **knowledgeRenameRequest** | [**KnowledgeRenameRequest**](KnowledgeRenameRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**KbStatusResponse**](KbStatusResponse.md)>
+
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The base&#39;s status under its new name. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+| **409** | An error, in the gateway&#39;s words. |  -  |
 
 
 ## knowledgeReport

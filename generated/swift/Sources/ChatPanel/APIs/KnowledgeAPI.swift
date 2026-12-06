@@ -787,6 +787,54 @@ open class KnowledgeAPI {
     }
 
     /**
+     Rename a base — the owner's act (this gateway's token).
+     
+     - parameter id: (path) The base id. 
+     - parameter knowledgeRenameRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: KbStatusResponse
+     */
+    open class func knowledgeRename(id: String, knowledgeRenameRequest: KnowledgeRenameRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> KbStatusResponse {
+        return try await knowledgeRenameWithRequestBuilder(id: id, knowledgeRenameRequest: knowledgeRenameRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Rename a base — the owner's act (this gateway's token).
+     - POST /v1/kb/{id}/name
+     - The name is what a person calls the base (`@name` in a chat); a base made from an uploaded file starts with the file's name. Whitespace is collapsed; 1–120 characters. The id never changes, so binders, chats and agent grants keep pointing at the base. A team base answers 409 `read_only`: its name is its bucket's. 
+     - API Key:
+       - type: apiKey X-ChatPanel-Token (HEADER)
+       - name: tokenHeader
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter id: (path) The base id. 
+     - parameter knowledgeRenameRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<KbStatusResponse> 
+     */
+    open class func knowledgeRenameWithRequestBuilder(id: String, knowledgeRenameRequest: KnowledgeRenameRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<KbStatusResponse> {
+        var localVariablePath = "/v1/kb/{id}/name"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: knowledgeRenameRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<KbStatusResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      The base written down as Markdown — documents with outlines, the entities that bind them, the communities, the notes.
      
      - parameter id: (path) The base id. 

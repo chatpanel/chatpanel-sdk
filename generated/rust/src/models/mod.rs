@@ -420,6 +420,8 @@ pub mod kb_whole_graph_nodes_inner;
 pub use self::kb_whole_graph_nodes_inner::KbWholeGraphNodesInner;
 pub mod kb_whole_graph_total;
 pub use self::kb_whole_graph_total::KbWholeGraphTotal;
+pub mod knowledge_rename_request;
+pub use self::knowledge_rename_request::KnowledgeRenameRequest;
 pub mod knowledge_sync_200_response;
 pub use self::knowledge_sync_200_response::KnowledgeSync200Response;
 pub mod knowledge_sync_request;

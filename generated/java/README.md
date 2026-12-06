@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.59.1
+- API version: 0.60.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.59.1</version>
+  <version>0.60.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.59.1"
+compile "net.chatpanel:chatpanel-sdk:0.60.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.59.1.jar`
+- `target/chatpanel-sdk-0.60.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -308,6 +308,8 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgePassageWithHttpInfo**](docs/KnowledgeApi.md#knowledgePassageWithHttpInfo) | **GET** /v1/kb/{id}/passages/{passage} | One passage by id, with its citation.
 *KnowledgeApi* | [**knowledgeRemoveDocument**](docs/KnowledgeApi.md#knowledgeRemoveDocument) | **DELETE** /v1/kb/{id}/documents/{doc} | Remove a document, its passages and vectors (notes keep their text and lose the cite).
 *KnowledgeApi* | [**knowledgeRemoveDocumentWithHttpInfo**](docs/KnowledgeApi.md#knowledgeRemoveDocumentWithHttpInfo) | **DELETE** /v1/kb/{id}/documents/{doc} | Remove a document, its passages and vectors (notes keep their text and lose the cite).
+*KnowledgeApi* | [**knowledgeRename**](docs/KnowledgeApi.md#knowledgeRename) | **POST** /v1/kb/{id}/name | Rename a base — the owner&#39;s act (this gateway&#39;s token).
+*KnowledgeApi* | [**knowledgeRenameWithHttpInfo**](docs/KnowledgeApi.md#knowledgeRenameWithHttpInfo) | **POST** /v1/kb/{id}/name | Rename a base — the owner&#39;s act (this gateway&#39;s token).
 *KnowledgeApi* | [**knowledgeReport**](docs/KnowledgeApi.md#knowledgeReport) | **GET** /v1/kb/{id}/report | The base written down as Markdown — documents with outlines, the entities that bind them, the communities, the notes.
 *KnowledgeApi* | [**knowledgeReportWithHttpInfo**](docs/KnowledgeApi.md#knowledgeReportWithHttpInfo) | **GET** /v1/kb/{id}/report | The base written down as Markdown — documents with outlines, the entities that bind them, the communities, the notes.
 *KnowledgeApi* | [**knowledgeResearch**](docs/KnowledgeApi.md#knowledgeResearch) | **POST** /v1/kb/{id}/research | The bounded loop over a base — framed, searched, read, checked once, asked when ambiguous — as one cited block for a model.
@@ -679,6 +681,7 @@ Class | Method | HTTP request | Description
  - [KbWholeGraphEdgesInner](docs/KbWholeGraphEdgesInner.md)
  - [KbWholeGraphNodesInner](docs/KbWholeGraphNodesInner.md)
  - [KbWholeGraphTotal](docs/KbWholeGraphTotal.md)
+ - [KnowledgeRenameRequest](docs/KnowledgeRenameRequest.md)
  - [KnowledgeSync200Response](docs/KnowledgeSync200Response.md)
  - [KnowledgeSyncRequest](docs/KnowledgeSyncRequest.md)
  - [LinkAnswerApprovalRequest](docs/LinkAnswerApprovalRequest.md)

@@ -107,6 +107,7 @@ OPERATIONS: Dict[str, Operation] = {
     "knowledge.setAccess": Operation(id="knowledge.setAccess", method="POST", path="/v1/kb/{id}/access", auth="token", since="0.101.1", stream=None, path_params=("id",), query_params=()),
     "knowledge.instructions": Operation(id="knowledge.instructions", method="GET", path="/v1/kb/{id}/instructions", auth="open", since="0.155.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.setInstructions": Operation(id="knowledge.setInstructions", method="POST", path="/v1/kb/{id}/instructions", auth="token", since="0.155.0", stream=None, path_params=("id",), query_params=()),
+    "knowledge.rename": Operation(id="knowledge.rename", method="POST", path="/v1/kb/{id}/name", auth="token", since="0.170.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.embed": Operation(id="knowledge.embed", method="POST", path="/v1/kb/{id}/embed", auth="open", since="0.101.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.sync": Operation(id="knowledge.sync", method="POST", path="/v1/kb/{id}/sync", auth="token", since="0.142.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.pages": Operation(id="knowledge.pages", method="GET", path="/v1/kb/{id}/pages", auth="open", since="0.147.0", stream=None, path_params=("id",), query_params=("doc",)),
@@ -717,6 +718,10 @@ class KnowledgeApi:
     def set_instructions(self, id: str, body: "T.KbInstructionsRequest", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbInstructionsResponse":
         """Set a base's instructions — the administrator's act (this gateway's token). Either part may be sent alone: `text` ('' clears it, at most 4000 characters) and `personal` (`allow`, the default, or `off` — a person's own instructions are then not sent with this base). A member of a hosted gateway cannot change them. A team base copied from its bucket answers 409 `read_only`: its builder sets them. — Requires the gateway token. Gateway 0.155.0+."""
         return self._rt.request(OPERATIONS["knowledge.setInstructions"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def rename(self, id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbStatusResponse":
+        """Rename a base — the owner's act (this gateway's token). The name is what a person calls the base (`@name` in a chat); a base made from an uploaded file starts with the file's name. Whitespace is collapsed; 1–120 characters. The id never changes, so binders, chats and agent grants keep pointing at the base. A team base answers 409 `read_only`: its name is its bucket's. — Requires the gateway token. Gateway 0.170.0+."""
+        return self._rt.request(OPERATIONS["knowledge.rename"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
 
     def embed(self, id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbEmbedResponse":
         """Embed every passage that has no vector yet, and say where the embedder stands. — Gateway 0.101.0+."""

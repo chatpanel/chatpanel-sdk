@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.59.1
+  version: 0.60.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -3725,6 +3725,62 @@ paths:
       - knowledge
       x-chatpanel-auth: token
       x-chatpanel-since: 0.155.0
+  /v1/kb/{id}/name:
+    parameters:
+    - description: The base id.
+      explode: false
+      in: path
+      name: id
+      required: true
+      schema:
+        pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+        type: string
+      style: simple
+    post:
+      description: |
+        The name is what a person calls the base (`@name` in a chat); a base made from an uploaded file starts with the
+        file's name. Whitespace is collapsed; 1–120 characters. The id never changes, so binders, chats and agent grants
+        keep pointing at the base. A team base answers 409 `read_only`: its name is its bucket's.
+      operationId: knowledge.rename
+      parameters:
+      - description: The base id.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/knowledge_rename_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KbStatusResponse"
+          description: The base's status under its new name.
+        "400":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: Rename a base — the owner's act (this gateway's token).
+      tags:
+      - knowledge
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.170.0
   /v1/kb/{id}/embed:
     parameters:
     - description: The base id.
@@ -14574,6 +14630,14 @@ components:
       - code
       - data
       - status
+    knowledge_rename_request:
+      properties:
+        name:
+          maxLength: 120
+          minLength: 1
+          type: string
+      required:
+      - name
     knowledge_sync_request:
       properties:
         path:

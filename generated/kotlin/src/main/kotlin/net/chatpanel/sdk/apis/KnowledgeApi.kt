@@ -57,6 +57,7 @@ import net.chatpanel.sdk.models.KbSearchRequest
 import net.chatpanel.sdk.models.KbSearchResponse
 import net.chatpanel.sdk.models.KbStatusResponse
 import net.chatpanel.sdk.models.KbWholeGraph
+import net.chatpanel.sdk.models.KnowledgeRenameRequest
 import net.chatpanel.sdk.models.KnowledgeSync200Response
 import net.chatpanel.sdk.models.KnowledgeSyncRequest
 
@@ -1396,6 +1397,83 @@ open class KnowledgeApi(basePath: kotlin.String = defaultBasePath, client: Call.
         return RequestConfig(
             method = RequestMethod.DELETE,
             path = "/v1/kb/{id}/documents/{doc}".replace("{"+"id"+"}", encodeURIComponent(id.toString())).replace("{"+"doc"+"}", encodeURIComponent(doc.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/kb/{id}/name
+     * Rename a base — the owner&#39;s act (this gateway&#39;s token).
+     * The name is what a person calls the base (&#x60;@name&#x60; in a chat); a base made from an uploaded file starts with the file&#39;s name. Whitespace is collapsed; 1–120 characters. The id never changes, so binders, chats and agent grants keep pointing at the base. A team base answers 409 &#x60;read_only&#x60;: its name is its bucket&#39;s. 
+     * @param id The base id.
+     * @param knowledgeRenameRequest 
+     * @return KbStatusResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun knowledgeRename(id: kotlin.String, knowledgeRenameRequest: KnowledgeRenameRequest) : KbStatusResponse {
+        val localVarResponse = knowledgeRenameWithHttpInfo(id = id, knowledgeRenameRequest = knowledgeRenameRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as KbStatusResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/kb/{id}/name
+     * Rename a base — the owner&#39;s act (this gateway&#39;s token).
+     * The name is what a person calls the base (&#x60;@name&#x60; in a chat); a base made from an uploaded file starts with the file&#39;s name. Whitespace is collapsed; 1–120 characters. The id never changes, so binders, chats and agent grants keep pointing at the base. A team base answers 409 &#x60;read_only&#x60;: its name is its bucket&#39;s. 
+     * @param id The base id.
+     * @param knowledgeRenameRequest 
+     * @return ApiResponse<KbStatusResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun knowledgeRenameWithHttpInfo(id: kotlin.String, knowledgeRenameRequest: KnowledgeRenameRequest) : ApiResponse<KbStatusResponse?> {
+        val localVariableConfig = knowledgeRenameRequestConfig(id = id, knowledgeRenameRequest = knowledgeRenameRequest)
+
+        return request<KnowledgeRenameRequest, KbStatusResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation knowledgeRename
+     *
+     * @param id The base id.
+     * @param knowledgeRenameRequest 
+     * @return RequestConfig
+     */
+    fun knowledgeRenameRequestConfig(id: kotlin.String, knowledgeRenameRequest: KnowledgeRenameRequest) : RequestConfig<KnowledgeRenameRequest> {
+        val localVariableBody = knowledgeRenameRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/kb/{id}/name".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,
