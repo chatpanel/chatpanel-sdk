@@ -10,6 +10,7 @@
 | **serving** | **Boolean** |  | [optional] |
 | **serving_other** | **String** | Another target already on the Link path — setting up replaces it. | [optional] |
 | **why** | **String** | What the person does about a state that is not ready. | [optional] |
+| **row** | [**TailscaleStateRow**](TailscaleStateRow.md) |  | [optional] |
 
 ## Example
 
@@ -22,7 +23,8 @@ instance = ChatPanel::TailscaleState.new(
   tailnet: null,
   serving: null,
   serving_other: null,
-  why: null
+  why: null,
+  row: null
 )
 ```
 

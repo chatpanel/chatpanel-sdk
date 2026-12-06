@@ -27,6 +27,7 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.TailscaleState
+import net.chatpanel.sdk.models.TailscaleStateRow
 
 class TailscaleStateTest : ShouldSpec() {
     init {
@@ -67,6 +68,12 @@ class TailscaleStateTest : ShouldSpec() {
         should("test why") {
             // uncomment below to test the property
             //modelInstance.why shouldBe ("TODO")
+        }
+
+        // to test the property `row`
+        should("test row") {
+            // uncomment below to test the property
+            //modelInstance.row shouldBe ("TODO")
         }
 
     }

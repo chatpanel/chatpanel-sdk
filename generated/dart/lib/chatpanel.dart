@@ -355,6 +355,7 @@ export 'package:chatpanel/src/model/skills_quarantined200_response.dart';
 export 'package:chatpanel/src/model/smart_search_request.dart';
 export 'package:chatpanel/src/model/smart_search_response.dart';
 export 'package:chatpanel/src/model/tailscale_state.dart';
+export 'package:chatpanel/src/model/tailscale_state_row.dart';
 export 'package:chatpanel/src/model/team_run.dart';
 export 'package:chatpanel/src/model/team_run_create.dart';
 export 'package:chatpanel/src/model/teams_answer_request.dart';

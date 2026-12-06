@@ -23,6 +23,7 @@
 
 package net.chatpanel.sdk.models
 
+import net.chatpanel.sdk.models.TailscaleStateRow
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -36,6 +37,7 @@ import com.squareup.moshi.JsonClass
  * @param serving 
  * @param servingOther Another target already on the Link path — setting up replaces it.
  * @param why What the person does about a state that is not ready.
+ * @param row 
  */
 
 
@@ -61,7 +63,10 @@ data class TailscaleState (
 
     /* What the person does about a state that is not ready. */
     @Json(name = "why")
-    val why: kotlin.String? = null
+    val why: kotlin.String? = null,
+
+    @Json(name = "row")
+    val row: TailscaleStateRow? = null
 
 ) {
 

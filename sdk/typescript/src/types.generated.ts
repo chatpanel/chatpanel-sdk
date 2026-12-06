@@ -2276,6 +2276,11 @@ export interface TailscaleState {
   servingOther?: string;
   /** What the person does about a state that is not ready. */
   why?: string;
+  /** The Settings row every client draws (events tailscaleRow) — the words, and the one action to offer. */
+  row?: {
+    text?: string;
+    action?: "setup" | "remove" | "install" | "admin" | null;
+  };
 }
 
 export interface LinkApproval {

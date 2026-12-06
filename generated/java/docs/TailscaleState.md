@@ -13,6 +13,7 @@
 |**serving** | **Boolean** |  |  [optional] |
 |**servingOther** | **String** | Another target already on the Link path — setting up replaces it. |  [optional] |
 |**why** | **String** | What the person does about a state that is not ready. |  [optional] |
+|**row** | [**TailscaleStateRow**](TailscaleStateRow.md) |  |  [optional] |
 
 
 

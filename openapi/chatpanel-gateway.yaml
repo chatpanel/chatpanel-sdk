@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.59.0
+  version: 0.59.1
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -6548,6 +6548,12 @@ components:
         serving: { type: boolean }
         servingOther: { type: string, description: Another target already on the Link path — setting up replaces it. }
         why: { type: string, description: What the person does about a state that is not ready. }
+        row:
+          type: object
+          description: The Settings row every client draws (events tailscaleRow) — the words, and the one action to offer.
+          properties:
+            text: { type: string }
+            action: { type: [string, 'null'], enum: [setup, remove, install, admin, null] }
     LinkApproval:
       type: object
       required: [id, partner, title, body, createdAt, expiresAt]

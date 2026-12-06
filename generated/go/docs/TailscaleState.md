@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Serving** | Pointer to **bool** |  | [optional] 
 **ServingOther** | Pointer to **string** | Another target already on the Link path — setting up replaces it. | [optional] 
 **Why** | Pointer to **string** | What the person does about a state that is not ready. | [optional] 
+**Row** | Pointer to [**TailscaleStateRow**](TailscaleStateRow.md) |  | [optional] 
 
 ## Methods
 
@@ -184,6 +185,31 @@ SetWhy sets Why field to given value.
 `func (o *TailscaleState) HasWhy() bool`
 
 HasWhy returns a boolean if a field has been set.
+
+### GetRow
+
+`func (o *TailscaleState) GetRow() TailscaleStateRow`
+
+GetRow returns the Row field if non-nil, zero value otherwise.
+
+### GetRowOk
+
+`func (o *TailscaleState) GetRowOk() (*TailscaleStateRow, bool)`
+
+GetRowOk returns a tuple with the Row field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRow
+
+`func (o *TailscaleState) SetRow(v TailscaleStateRow)`
+
+SetRow sets Row field to given value.
+
+### HasRow
+
+`func (o *TailscaleState) HasRow() bool`
+
+HasRow returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

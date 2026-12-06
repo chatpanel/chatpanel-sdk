@@ -10,5 +10,6 @@ Name | Type | Description | Notes
 **serving** | **bool** |  | [optional]
 **serving_other** | **string** | Another target already on the Link path — setting up replaces it. | [optional]
 **why** | **string** | What the person does about a state that is not ready. | [optional]
+**row** | [**\ChatPanelSdk\Model\TailscaleStateRow**](TailscaleStateRow.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

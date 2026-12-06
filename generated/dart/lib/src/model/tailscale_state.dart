@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
+import 'package:chatpanel/src/model/tailscale_state_row.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -18,6 +19,7 @@ part 'tailscale_state.g.dart';
 /// * [serving] 
 /// * [servingOther] - Another target already on the Link path — setting up replaces it.
 /// * [why] - What the person does about a state that is not ready.
+/// * [row] 
 @BuiltValue()
 abstract class TailscaleState implements Built<TailscaleState, TailscaleStateBuilder> {
   @BuiltValueField(wireName: r'state')
@@ -42,6 +44,9 @@ abstract class TailscaleState implements Built<TailscaleState, TailscaleStateBui
   /// What the person does about a state that is not ready.
   @BuiltValueField(wireName: r'why')
   String? get why;
+
+  @BuiltValueField(wireName: r'row')
+  TailscaleStateRow? get row;
 
   TailscaleState._();
 
@@ -104,6 +109,13 @@ class _$TailscaleStateSerializer implements PrimitiveSerializer<TailscaleState> 
       yield serializers.serialize(
         object.why,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.row != null) {
+      yield r'row';
+      yield serializers.serialize(
+        object.row,
+        specifiedType: const FullType(TailscaleStateRow),
       );
     }
   }
@@ -175,6 +187,14 @@ class _$TailscaleStateSerializer implements PrimitiveSerializer<TailscaleState> 
           ) as String?;
           if (valueDes == null) continue;
           result.why = valueDes;
+          break;
+        case r'row':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(TailscaleStateRow),
+          ) as TailscaleStateRow?;
+          if (valueDes == null) continue;
+          result.row.replace(valueDes);
           break;
         default:
           unhandled.add(key);

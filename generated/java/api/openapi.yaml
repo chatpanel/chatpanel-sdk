@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.59.0
+  version: 0.59.1
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -14037,6 +14037,9 @@ components:
         serving: true
         servingOther: servingOther
         why: why
+        row:
+          text: text
+          action: setup
       properties:
         state:
           enum:
@@ -14062,6 +14065,8 @@ components:
         why:
           description: What the person does about a state that is not ready.
           type: string
+        row:
+          $ref: "#/components/schemas/TailscaleState_row"
       required:
       - state
     LinkApproval:
@@ -16039,6 +16044,9 @@ components:
           serving: true
           servingOther: servingOther
           why: why
+          row:
+            text: text
+            action: setup
     link_approvals_200_response:
       example:
         pending:
@@ -17838,6 +17846,24 @@ components:
         file:
           type: string
         error:
+          type: string
+    TailscaleState_row:
+      description: "The Settings row every client draws (events tailscaleRow) — the\
+        \ words, and the one action to offer."
+      example:
+        text: text
+        action: setup
+      properties:
+        text:
+          type: string
+        action:
+          enum:
+          - setup
+          - remove
+          - install
+          - admin
+          - null
+          nullable: true
           type: string
     BrowserCallResult_result_oneOf:
       properties:

@@ -634,6 +634,8 @@ pub mod smart_search_response;
 pub use self::smart_search_response::SmartSearchResponse;
 pub mod tailscale_state;
 pub use self::tailscale_state::TailscaleState;
+pub mod tailscale_state_row;
+pub use self::tailscale_state_row::TailscaleStateRow;
 pub mod team_run;
 pub use self::team_run::TeamRun;
 pub mod team_run_create;

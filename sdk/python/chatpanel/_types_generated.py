@@ -1544,6 +1544,7 @@ class TailscaleState(TypedDict, total=False):
     serving: NotRequired[bool]
     servingOther: NotRequired[str]  # Another target already on the Link path — setting up replaces it.
     why: NotRequired[str]  # What the person does about a state that is not ready.
+    row: NotRequired[Dict[str, Any]]  # The Settings row every client draws (events tailscaleRow) — the words, and the one action to offer.
 
 
 class LinkApproval(TypedDict, total=False):

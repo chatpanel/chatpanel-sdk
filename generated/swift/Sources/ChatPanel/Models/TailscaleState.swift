@@ -26,14 +26,16 @@ public struct TailscaleState: Sendable, Codable, Hashable {
     public var servingOther: String?
     /** What the person does about a state that is not ready. */
     public var why: String?
+    public var row: TailscaleStateRow?
 
-    public init(state: State, address: String? = nil, tailnet: String? = nil, serving: Bool? = nil, servingOther: String? = nil, why: String? = nil) {
+    public init(state: State, address: String? = nil, tailnet: String? = nil, serving: Bool? = nil, servingOther: String? = nil, why: String? = nil, row: TailscaleStateRow? = nil) {
         self.state = state
         self.address = address
         self.tailnet = tailnet
         self.serving = serving
         self.servingOther = servingOther
         self.why = why
+        self.row = row
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -43,6 +45,7 @@ public struct TailscaleState: Sendable, Codable, Hashable {
         case serving
         case servingOther
         case why
+        case row
     }
 
     // Encodable protocol methods
@@ -55,6 +58,7 @@ public struct TailscaleState: Sendable, Codable, Hashable {
         try container.encodeIfPresent(serving, forKey: .serving)
         try container.encodeIfPresent(servingOther, forKey: .servingOther)
         try container.encodeIfPresent(why, forKey: .why)
+        try container.encodeIfPresent(row, forKey: .row)
     }
 }
 

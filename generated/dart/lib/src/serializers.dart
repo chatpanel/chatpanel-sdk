@@ -332,6 +332,7 @@ import 'package:chatpanel/src/model/skills_quarantined200_response.dart';
 import 'package:chatpanel/src/model/smart_search_request.dart';
 import 'package:chatpanel/src/model/smart_search_response.dart';
 import 'package:chatpanel/src/model/tailscale_state.dart';
+import 'package:chatpanel/src/model/tailscale_state_row.dart';
 import 'package:chatpanel/src/model/team_run.dart';
 import 'package:chatpanel/src/model/team_run_create.dart';
 import 'package:chatpanel/src/model/teams_answer_request.dart';
@@ -675,6 +676,7 @@ part 'serializers.g.dart';
   SmartSearchRequest,
   SmartSearchResponse,
   TailscaleState,
+  TailscaleStateRow,
   TeamRun,
   TeamRunCreate,
   TeamsAnswerRequest,

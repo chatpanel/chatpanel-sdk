@@ -41,5 +41,10 @@ void main() {
       // TODO
     });
 
+    // TailscaleStateRow row
+    test('to test the property `row`', () async {
+      // TODO
+    });
+
   });
 }

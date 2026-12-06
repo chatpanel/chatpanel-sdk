@@ -10,6 +10,7 @@
 | **serving** | **kotlin.Boolean** |  |  [optional] |
 | **servingOther** | **kotlin.String** | Another target already on the Link path — setting up replaces it. |  [optional] |
 | **why** | **kotlin.String** | What the person does about a state that is not ready. |  [optional] |
+| **row** | [**TailscaleStateRow**](TailscaleStateRow.md) |  |  [optional] |
 
 
 <a id="State"></a>
