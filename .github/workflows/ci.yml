@@ -4,6 +4,7 @@ on:
   pull_request:
 jobs:
   test:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,6 +26,7 @@ jobs:
   contract:
     # The drift guard against the gateway's source. The gateway repo is private; the token is
     # read-only and scoped to it.
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
