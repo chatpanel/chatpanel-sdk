@@ -10,6 +10,49 @@ import Foundation
 open class RuntimeAPI {
 
     /**
+     Bring an engine — a manifest validated, then saved to ~/.chatpanel/engines (0600). The machine's owner only.
+     
+     - parameter runtimeAddPluginRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RuntimePlugins
+     */
+    open class func runtimeAddPlugin(runtimeAddPluginRequest: RuntimeAddPluginRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> RuntimePlugins {
+        return try await runtimeAddPluginWithRequestBuilder(runtimeAddPluginRequest: runtimeAddPluginRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Bring an engine — a manifest validated, then saved to ~/.chatpanel/engines (0600). The machine's owner only.
+     - POST /v1/runtime/plugins
+     - A local manifest names a program to run, so only the gateway's own credential may add one — never an agent, an issued key or a linked phone. Its install command is shown to the person, never run.
+     - API Key:
+       - type: apiKey X-ChatPanel-Token (HEADER)
+       - name: tokenHeader
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter runtimeAddPluginRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<RuntimePlugins> 
+     */
+    open class func runtimeAddPluginWithRequestBuilder(runtimeAddPluginRequest: RuntimeAddPluginRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<RuntimePlugins> {
+        let localVariablePath = "/v1/runtime/plugins"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: runtimeAddPluginRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<RuntimePlugins>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      * enum for parameter name
      */
     public enum Name_runtimeEngine: String, Sendable, CaseIterable {
@@ -118,6 +161,47 @@ open class RuntimeAPI {
     }
 
     /**
+     Every engine — a brought one's manifest, a built-in's summary — and the manifests refused, with their reasons.
+     
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RuntimePlugins
+     */
+    open class func runtimePlugins(apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> RuntimePlugins {
+        return try await runtimePluginsWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Every engine — a brought one's manifest, a built-in's summary — and the manifests refused, with their reasons.
+     - GET /v1/runtime/plugins
+     - Engines brought as manifests (events engine-manifest.js; hub docs/runtime-plugins.md) are listed beside the built-in ones. A manifest that does not validate is never half-loaded; it is listed under `refused`.
+     - API Key:
+       - type: apiKey X-ChatPanel-Token (HEADER)
+       - name: tokenHeader
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<RuntimePlugins> 
+     */
+    open class func runtimePluginsWithRequestBuilder(apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<RuntimePlugins> {
+        let localVariablePath = "/v1/runtime/plugins"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<RuntimePlugins>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      What a GGUF repo runs as on this machine, before anything is downloaded.
      
      - parameter model: (query) A Hugging Face owner/name, or owner/name:QUANT. 
@@ -164,6 +248,51 @@ open class RuntimeAPI {
         let localVariableRequestBuilder: RequestBuilder<RuntimeRecipe>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Remove an engine brought as a manifest — stopped first. A shipped one cannot be removed, only replaced.
+     
+     - parameter id: (path)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RuntimePlugins
+     */
+    open class func runtimeRemovePlugin(id: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> RuntimePlugins {
+        return try await runtimeRemovePluginWithRequestBuilder(id: id, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Remove an engine brought as a manifest — stopped first. A shipped one cannot be removed, only replaced.
+     - DELETE /v1/runtime/plugins/{id}
+     - API Key:
+       - type: apiKey X-ChatPanel-Token (HEADER)
+       - name: tokenHeader
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter id: (path)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<RuntimePlugins> 
+     */
+    open class func runtimeRemovePluginWithRequestBuilder(id: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<RuntimePlugins> {
+        var localVariablePath = "/v1/runtime/plugins/{id}"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<RuntimePlugins>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "DELETE", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
 
     /**

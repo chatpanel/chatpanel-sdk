@@ -4,12 +4,45 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**runtime_add_plugin**](RuntimeApi.md#runtime_add_plugin) | **POST** /v1/runtime/plugins | Bring an engine — a manifest validated, then saved to ~/.chatpanel/engines (0600). The machine's owner only.
 [**runtime_engine**](RuntimeApi.md#runtime_engine) | **POST** /v1/runtime/engines/{name} | Start the container engine (Podman — creates and starts its machine where one is needed).
 [**runtime_plan**](RuntimeApi.md#runtime_plan) | **GET** /v1/runtime/plan | Will this local model run now? Weights + the KV cache for the context + 10% headroom, against what is free.
+[**runtime_plugins**](RuntimeApi.md#runtime_plugins) | **GET** /v1/runtime/plugins | Every engine — a brought one's manifest, a built-in's summary — and the manifests refused, with their reasons.
 [**runtime_recipe**](RuntimeApi.md#runtime_recipe) | **GET** /v1/runtime/recipe | What a GGUF repo runs as on this machine, before anything is downloaded.
+[**runtime_remove_plugin**](RuntimeApi.md#runtime_remove_plugin) | **DELETE** /v1/runtime/plugins/{id} | Remove an engine brought as a manifest — stopped first. A shipped one cannot be removed, only replaced.
 [**runtime_service**](RuntimeApi.md#runtime_service) | **POST** /v1/runtime/services/{id} | Start or stop a catalogue service, or pick a capability container's model — each runs loopback-only and the gateway points at it.
 [**runtime_status**](RuntimeApi.md#runtime_status) | **GET** /v1/runtime | The runtime — the process sandbox, what is running now, the container engine, the services.
 
+
+
+## runtime_add_plugin
+
+> models::RuntimePlugins runtime_add_plugin(runtime_add_plugin_request)
+Bring an engine — a manifest validated, then saved to ~/.chatpanel/engines (0600). The machine's owner only.
+
+A local manifest names a program to run, so only the gateway's own credential may add one — never an agent, an issued key or a linked phone. Its install command is shown to the person, never run.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**runtime_add_plugin_request** | [**RuntimeAddPluginRequest**](RuntimeAddPluginRequest.md) |  | [required] |
+
+### Return type
+
+[**models::RuntimePlugins**](RuntimePlugins.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## runtime_engine
@@ -76,6 +109,33 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## runtime_plugins
+
+> models::RuntimePlugins runtime_plugins()
+Every engine — a brought one's manifest, a built-in's summary — and the manifests refused, with their reasons.
+
+Engines brought as manifests (events engine-manifest.js; hub docs/runtime-plugins.md) are listed beside the built-in ones. A manifest that does not validate is never half-loaded; it is listed under `refused`.
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**models::RuntimePlugins**](RuntimePlugins.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## runtime_recipe
 
 > models::RuntimeRecipe runtime_recipe(model, service)
@@ -94,6 +154,34 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::RuntimeRecipe**](RuntimeRecipe.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## runtime_remove_plugin
+
+> models::RuntimePlugins runtime_remove_plugin(id)
+Remove an engine brought as a manifest — stopped first. A shipped one cannot be removed, only replaced.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** |  | [required] |
+
+### Return type
+
+[**models::RuntimePlugins**](RuntimePlugins.md)
 
 ### Authorization
 

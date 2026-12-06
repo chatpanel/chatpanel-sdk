@@ -4,12 +4,72 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**runtimeAddPlugin**](RuntimeApi.md#runtimeAddPlugin) | **POST** /v1/runtime/plugins | Bring an engine — a manifest validated, then saved to ~/.chatpanel/engines (0600). The machine&#39;s owner only. |
 | [**runtimeEngine**](RuntimeApi.md#runtimeEngine) | **POST** /v1/runtime/engines/{name} | Start the container engine (Podman — creates and starts its machine where one is needed). |
 | [**runtimePlan**](RuntimeApi.md#runtimePlan) | **GET** /v1/runtime/plan | Will this local model run now? Weights + the KV cache for the context + 10% headroom, against what is free. |
+| [**runtimePlugins**](RuntimeApi.md#runtimePlugins) | **GET** /v1/runtime/plugins | Every engine — a brought one&#39;s manifest, a built-in&#39;s summary — and the manifests refused, with their reasons. |
 | [**runtimeRecipe**](RuntimeApi.md#runtimeRecipe) | **GET** /v1/runtime/recipe | What a GGUF repo runs as on this machine, before anything is downloaded. |
+| [**runtimeRemovePlugin**](RuntimeApi.md#runtimeRemovePlugin) | **DELETE** /v1/runtime/plugins/{id} | Remove an engine brought as a manifest — stopped first. A shipped one cannot be removed, only replaced. |
 | [**runtimeService**](RuntimeApi.md#runtimeService) | **POST** /v1/runtime/services/{id} | Start or stop a catalogue service, or pick a capability container&#39;s model — each runs loopback-only and the gateway points at it. |
 | [**runtimeStatus**](RuntimeApi.md#runtimeStatus) | **GET** /v1/runtime | The runtime — the process sandbox, what is running now, the container engine, the services. |
 
+
+<a id="runtimeAddPlugin"></a>
+# **runtimeAddPlugin**
+> RuntimePlugins runtimeAddPlugin(runtimeAddPluginRequest)
+
+Bring an engine — a manifest validated, then saved to ~/.chatpanel/engines (0600). The machine&#39;s owner only.
+
+A local manifest names a program to run, so only the gateway&#39;s own credential may add one — never an agent, an issued key or a linked phone. Its install command is shown to the person, never run.
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = RuntimeApi()
+val runtimeAddPluginRequest : RuntimeAddPluginRequest =  // RuntimeAddPluginRequest | 
+try {
+    val result : RuntimePlugins = apiInstance.runtimeAddPlugin(runtimeAddPluginRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling RuntimeApi#runtimeAddPlugin")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling RuntimeApi#runtimeAddPlugin")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **runtimeAddPluginRequest** | [**RuntimeAddPluginRequest**](RuntimeAddPluginRequest.md)|  | |
+
+### Return type
+
+[**RuntimePlugins**](RuntimePlugins.md)
+
+### Authorization
+
+
+Configure tokenHeader:
+    ApiClient.apiKey["X-ChatPanel-Token"] = ""
+    ApiClient.apiKeyPrefix["X-ChatPanel-Token"] = ""
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
 
 <a id="runtimeEngine"></a>
 # **runtimeEngine**
@@ -130,6 +190,60 @@ apiInstance.accessTokenProvider = { "" }
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a id="runtimePlugins"></a>
+# **runtimePlugins**
+> RuntimePlugins runtimePlugins()
+
+Every engine — a brought one&#39;s manifest, a built-in&#39;s summary — and the manifests refused, with their reasons.
+
+Engines brought as manifests (events engine-manifest.js; hub docs/runtime-plugins.md) are listed beside the built-in ones. A manifest that does not validate is never half-loaded; it is listed under &#x60;refused&#x60;.
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = RuntimeApi()
+try {
+    val result : RuntimePlugins = apiInstance.runtimePlugins()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling RuntimeApi#runtimePlugins")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling RuntimeApi#runtimePlugins")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**RuntimePlugins**](RuntimePlugins.md)
+
+### Authorization
+
+
+Configure tokenHeader:
+    ApiClient.apiKey["X-ChatPanel-Token"] = ""
+    ApiClient.apiKeyPrefix["X-ChatPanel-Token"] = ""
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a id="runtimeRecipe"></a>
 # **runtimeRecipe**
 > RuntimeRecipe runtimeRecipe(model, service)
@@ -168,6 +282,61 @@ try {
 ### Return type
 
 [**RuntimeRecipe**](RuntimeRecipe.md)
+
+### Authorization
+
+
+Configure tokenHeader:
+    ApiClient.apiKey["X-ChatPanel-Token"] = ""
+    ApiClient.apiKeyPrefix["X-ChatPanel-Token"] = ""
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a id="runtimeRemovePlugin"></a>
+# **runtimeRemovePlugin**
+> RuntimePlugins runtimeRemovePlugin(id)
+
+Remove an engine brought as a manifest — stopped first. A shipped one cannot be removed, only replaced.
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = RuntimeApi()
+val id : kotlin.String = id_example // kotlin.String | 
+try {
+    val result : RuntimePlugins = apiInstance.runtimeRemovePlugin(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling RuntimeApi#runtimeRemovePlugin")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling RuntimeApi#runtimeRemovePlugin")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **kotlin.String**|  | |
+
+### Return type
+
+[**RuntimePlugins**](RuntimePlugins.md)
 
 ### Authorization
 

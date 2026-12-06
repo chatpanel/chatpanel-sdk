@@ -29,9 +29,11 @@ import io.kotlintest.specs.ShouldSpec
 import net.chatpanel.sdk.apis.RuntimeApi
 import net.chatpanel.sdk.models.ErrorResponse
 import net.chatpanel.sdk.models.RuntimeActionResult
+import net.chatpanel.sdk.models.RuntimeAddPluginRequest
 import net.chatpanel.sdk.models.RuntimeDocument
 import net.chatpanel.sdk.models.RuntimeEngineRequest
 import net.chatpanel.sdk.models.RuntimePlan
+import net.chatpanel.sdk.models.RuntimePlugins
 import net.chatpanel.sdk.models.RuntimeRecipe
 import net.chatpanel.sdk.models.RuntimeServiceRequest
 
@@ -39,6 +41,14 @@ class RuntimeApiTest : ShouldSpec() {
     init {
         // uncomment below to create an instance of RuntimeApi
         //val apiInstance = RuntimeApi()
+
+        // to test runtimeAddPlugin
+        should("test runtimeAddPlugin") {
+            // uncomment below to test runtimeAddPlugin
+            //val runtimeAddPluginRequest : RuntimeAddPluginRequest =  // RuntimeAddPluginRequest | 
+            //val result : RuntimePlugins = apiInstance.runtimeAddPlugin(runtimeAddPluginRequest)
+            //result shouldBe ("TODO")
+        }
 
         // to test runtimeEngine
         should("test runtimeEngine") {
@@ -60,12 +70,27 @@ class RuntimeApiTest : ShouldSpec() {
             //result shouldBe ("TODO")
         }
 
+        // to test runtimePlugins
+        should("test runtimePlugins") {
+            // uncomment below to test runtimePlugins
+            //val result : RuntimePlugins = apiInstance.runtimePlugins()
+            //result shouldBe ("TODO")
+        }
+
         // to test runtimeRecipe
         should("test runtimeRecipe") {
             // uncomment below to test runtimeRecipe
             //val model : kotlin.String = model_example // kotlin.String | A Hugging Face owner/name, or owner/name:QUANT.
             //val service : kotlin.String = service_example // kotlin.String | 
             //val result : RuntimeRecipe = apiInstance.runtimeRecipe(model, service)
+            //result shouldBe ("TODO")
+        }
+
+        // to test runtimeRemovePlugin
+        should("test runtimeRemovePlugin") {
+            // uncomment below to test runtimeRemovePlugin
+            //val id : kotlin.String = id_example // kotlin.String | 
+            //val result : RuntimePlugins = apiInstance.runtimeRemovePlugin(id)
             //result shouldBe ("TODO")
         }
 

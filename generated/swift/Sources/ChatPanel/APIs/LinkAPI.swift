@@ -443,6 +443,90 @@ open class LinkAPI {
     }
 
     /**
+     Where this computer stands on its tailnet — what Settings shows beside the Tailscale route.
+     
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: TailscaleState
+     */
+    open class func linkTailscale(apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> TailscaleState {
+        return try await linkTailscaleWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Where this computer stands on its tailnet — what Settings shows beside the Tailscale route.
+     - GET /v1/link/tailscale
+     - The gateway asks the person's own Tailscale CLI (status and serve status) and answers one state — missing, stopped, no-https, ready or serving — with this computer's https://…ts.net address and what to do when it is not ready.
+     - API Key:
+       - type: apiKey X-ChatPanel-Token (HEADER)
+       - name: tokenHeader
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<TailscaleState> 
+     */
+    open class func linkTailscaleWithRequestBuilder(apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<TailscaleState> {
+        let localVariablePath = "/v1/link/tailscale"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<TailscaleState>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     Set Tailscale up as the route in one call, or take it back.
+     
+     - parameter linkTailscaleSetupRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: LinkTailscaleSetup200Response
+     */
+    open class func linkTailscaleSetup(linkTailscaleSetupRequest: LinkTailscaleSetupRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> LinkTailscaleSetup200Response {
+        return try await linkTailscaleSetupWithRequestBuilder(linkTailscaleSetupRequest: linkTailscaleSetupRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Set Tailscale up as the route in one call, or take it back.
+     - POST /v1/link/tailscale
+     - `setup` publishes ONLY the Link path on the tailnet (tailscale serve, never funnel) and makes it the route, ChatPanel Link kept as the fallback unless `fallback` is false. `remove` takes back that path alone and returns the route to ChatPanel Link. Never from a paired phone.
+     - API Key:
+       - type: apiKey X-ChatPanel-Token (HEADER)
+       - name: tokenHeader
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter linkTailscaleSetupRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<LinkTailscaleSetup200Response> 
+     */
+    open class func linkTailscaleSetupWithRequestBuilder(linkTailscaleSetupRequest: LinkTailscaleSetupRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<LinkTailscaleSetup200Response> {
+        let localVariablePath = "/v1/link/tailscale"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: linkTailscaleSetupRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<LinkTailscaleSetup200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Put a file in the partner's folder — its data, a skill, a subagent or instructions.
      
      - parameter path: (path) Relative to the partner&#39;s folder — data/…, .claude/skills/…, .agents/skills/…, .claude/agents/&lt;name&gt;.md, CLAUDE.md or AGENTS.md. Slashes may be sent encoded (%2F). 

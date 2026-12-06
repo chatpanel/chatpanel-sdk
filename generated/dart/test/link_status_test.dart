@@ -3,7 +3,7 @@ import 'package:chatpanel/chatpanel.dart';
 
 // tests for LinkStatus
 void main() {
-  final instance = LinkStatusBuilder();
+  //final instance = LinkStatusBuilder();
   // TODO add properties to the builder and call build()
 
   group(LinkStatus, () {

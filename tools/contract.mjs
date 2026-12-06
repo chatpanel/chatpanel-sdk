@@ -108,6 +108,8 @@ if (!existsSync(join(GATEWAY, 'src', 'server.js'))) {
     ['/v1/kb/{id}', /pathname\.startsWith\('\/v1\/kb\/'\)/.test(src)],
     // The gateway's own models (0.152.0): /v1/destinations/<id> is one family, src/destinations-service.js decides the method.
     ['/v1/destinations/{id}', /pathname\.startsWith\('\/v1\/destinations\/'\)/.test(src)],
+    // Engines brought as manifests (0.166.0): one removed by its id.
+    ['/v1/runtime/plugins/{id}', /pathname\.startsWith\('\/v1\/runtime\/plugins\/'\)/.test(src)],
     // Contexts (0.141.0): one family, src/contexts-api.js decides the sub-route.
     ['/v1/contexts', /pathname\.startsWith\('\/v1\/contexts'\)/.test(src)],
     ['/v1/contexts/suggest', /pathname\.startsWith\('\/v1\/contexts'\)/.test(src)],

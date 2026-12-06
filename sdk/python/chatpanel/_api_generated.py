@@ -74,6 +74,9 @@ OPERATIONS: Dict[str, Operation] = {
     "runtime.recipe": Operation(id="runtime.recipe", method="GET", path="/v1/runtime/recipe", auth="token", since="0.122.0", stream=None, path_params=(), query_params=("service", "model",)),
     "runtime.plan": Operation(id="runtime.plan", method="GET", path="/v1/runtime/plan", auth="open", since="0.74.0", stream=None, path_params=(), query_params=("service", "model", "ctx", "need_mb",)),
     "runtime.engine": Operation(id="runtime.engine", method="POST", path="/v1/runtime/engines/{name}", auth="token", since="0.19.0", stream=None, path_params=("name",), query_params=()),
+    "runtime.plugins": Operation(id="runtime.plugins", method="GET", path="/v1/runtime/plugins", auth="token", since="0.166.0", stream=None, path_params=(), query_params=()),
+    "runtime.addPlugin": Operation(id="runtime.addPlugin", method="POST", path="/v1/runtime/plugins", auth="token", since="0.166.0", stream=None, path_params=(), query_params=()),
+    "runtime.removePlugin": Operation(id="runtime.removePlugin", method="DELETE", path="/v1/runtime/plugins/{id}", auth="token", since="0.166.0", stream=None, path_params=("id",), query_params=()),
     "runtime.service": Operation(id="runtime.service", method="POST", path="/v1/runtime/services/{id}", auth="token", since="0.19.0", stream=None, path_params=("id",), query_params=()),
     "capabilities.detect": Operation(id="capabilities.detect", method="POST", path="/v1/detect", auth="open", since="0.13.0", stream=None, path_params=(), query_params=()),
     "capabilities.rerank": Operation(id="capabilities.rerank", method="POST", path="/v1/rerank", auth="open", since="0.20.0", stream=None, path_params=(), query_params=()),
@@ -158,6 +161,8 @@ OPERATIONS: Dict[str, Operation] = {
     "link.status": Operation(id="link.status", method="GET", path="/v1/link", auth="token", since="0.60.0", stream=None, path_params=(), query_params=()),
     "link.pair": Operation(id="link.pair", method="POST", path="/v1/link/pair", auth="token", since="0.60.0", stream=None, path_params=(), query_params=()),
     "link.route": Operation(id="link.route", method="POST", path="/v1/link/route", auth="token", since="0.65.0", stream=None, path_params=(), query_params=()),
+    "link.tailscale": Operation(id="link.tailscale", method="GET", path="/v1/link/tailscale", auth="token", since="0.168.0", stream=None, path_params=(), query_params=()),
+    "link.tailscaleSetup": Operation(id="link.tailscaleSetup", method="POST", path="/v1/link/tailscale", auth="token", since="0.168.0", stream=None, path_params=(), query_params=()),
     "link.removeDevice": Operation(id="link.removeDevice", method="DELETE", path="/v1/link/devices/{deviceId}", auth="token", since="0.60.0", stream=None, path_params=("deviceId",), query_params=()),
     "link.approvals": Operation(id="link.approvals", method="GET", path="/v1/link/approvals", auth="token", since="0.91.0", stream=None, path_params=(), query_params=()),
     "link.approvalsStream": Operation(id="link.approvalsStream", method="GET", path="/v1/link/approvals/stream", auth="token", since="0.91.0", stream="sse", path_params=(), query_params=()),
@@ -575,6 +580,18 @@ class RuntimeApi:
         """Start the container engine (Podman — creates and starts its machine where one is needed). `{ action: 'start' }`. Podman on macOS and Windows runs containers in a machine: made on first start (`podman machine init`), then started. Linux Podman is rootless and needs nothing. Docker is not started by the gateway — the response says so. — Requires the gateway token. Gateway 0.19.0+."""
         return self._rt.request(OPERATIONS["runtime.engine"], path={"name": name}, query=query, headers=headers, body=body, timeout=timeout)
 
+    def plugins(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.RuntimePlugins":
+        """Every engine — a brought one's manifest, a built-in's summary — and the manifests refused, with their reasons. Engines brought as manifests (events engine-manifest.js; hub docs/runtime-plugins.md) are listed beside the built-in ones. A manifest that does not validate is never half-loaded; it is listed under `refused`. — Requires the gateway token. Gateway 0.166.0+."""
+        return self._rt.request(OPERATIONS["runtime.plugins"], path={}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def add_plugin(self, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.RuntimePlugins":
+        """Bring an engine — a manifest validated, then saved to ~/.chatpanel/engines (0600). The machine's owner only. A local manifest names a program to run, so only the gateway's own credential may add one — never an agent, an issued key or a linked phone. Its install command is shown to the person, never run. — Requires the gateway token. Gateway 0.166.0+."""
+        return self._rt.request(OPERATIONS["runtime.addPlugin"], path={}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def remove_plugin(self, id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.RuntimePlugins":
+        """Remove an engine brought as a manifest — stopped first. A shipped one cannot be removed, only replaced. — Requires the gateway token. Gateway 0.166.0+."""
+        return self._rt.request(OPERATIONS["runtime.removePlugin"], path={"id": id}, query=None, headers=headers, body=None, timeout=timeout)
+
     def service(self, id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.RuntimeActionResult":
         """Start or stop a catalogue service, or pick a capability container's model — each runs loopback-only and the gateway points at it. `{ action: 'start' | 'stop' }`. `start` brings the engine up if it is not, runs the service's container from its kit (SearXNG: `127.0.0.1:8888`, JSON on, the limiter off, a random secret, capabilities dropped; `reranker` on 8889 and `opendecision` on 8890 with the shared model cache mounted, gateway 0.20+) — the first start pulls the image — waits for it to answer, and sets the config that points the gateway at it (`search.searxng.url`; `capabilities.rerank` / `capabilities.decide`, so `/v1/rerank` and `/v1/decide` are served and listed). `stop` stops the container and clears what it set. `{ action: 'model', model }` (gateway 0.22+) picks the model a capability container runs — an id from its catalogue (`GET /v1/runtime` `services.<id>.models`) or a Hugging Face `owner/name` — gated by the container ENGINE's memory (a model it cannot hold is refused with the command that raises the ceiling); the container is re-created with the pick and restarted when it ran. — Requires the gateway token. Gateway 0.19.0+."""
         return self._rt.request(OPERATIONS["runtime.service"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
@@ -955,6 +972,14 @@ class LinkApi:
     def route(self, body: "T.LinkRouteRequest", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.LinkStatus":
         """How devices reach this computer — ChatPanel Link, the person's own relay, Tailscale or Cloudflare Tunnel. Checked, saved in the gateway's config and applied without a restart. Phones follow it; partner devices keep the route they were paired on, and the answer lists which is on which. — Requires the gateway token. Gateway 0.65.0+."""
         return self._rt.request(OPERATIONS["link.route"], path={}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def tailscale(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.TailscaleState":
+        """Where this computer stands on its tailnet — what Settings shows beside the Tailscale route. The gateway asks the person's own Tailscale CLI (status and serve status) and answers one state — missing, stopped, no-https, ready or serving — with this computer's https://…ts.net address and what to do when it is not ready. — Requires the gateway token. Gateway 0.168.0+."""
+        return self._rt.request(OPERATIONS["link.tailscale"], path={}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def tailscale_setup(self, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Set Tailscale up as the route in one call, or take it back. `setup` publishes ONLY the Link path on the tailnet (tailscale serve, never funnel) and makes it the route, ChatPanel Link kept as the fallback unless `fallback` is false. `remove` takes back that path alone and returns the route to ChatPanel Link. Never from a paired phone. — Requires the gateway token. Gateway 0.168.0+."""
+        return self._rt.request(OPERATIONS["link.tailscaleSetup"], path={}, query=query, headers=headers, body=body, timeout=timeout)
 
     def remove_device(self, device_id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
         """Remove a paired device now — its relay room, its key and its open connection. — Requires the gateway token. Gateway 0.60.0+."""

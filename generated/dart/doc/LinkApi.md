@@ -19,6 +19,8 @@ Method | HTTP request | Description
 [**linkRemoveDevice**](LinkApi.md#linkremovedevice) | **DELETE** /v1/link/devices/{deviceId} | Remove a paired device now — its relay room, its key and its open connection.
 [**linkRoute**](LinkApi.md#linkroute) | **POST** /v1/link/route | How devices reach this computer — ChatPanel Link, the person&#39;s own relay, Tailscale or Cloudflare Tunnel.
 [**linkStatus**](LinkApi.md#linkstatus) | **GET** /v1/link | The Link route and every paired device — phones and partner servers — with what each may reach.
+[**linkTailscale**](LinkApi.md#linktailscale) | **GET** /v1/link/tailscale | Where this computer stands on its tailnet — what Settings shows beside the Tailscale route.
+[**linkTailscaleSetup**](LinkApi.md#linktailscalesetup) | **POST** /v1/link/tailscale | Set Tailscale up as the route in one call, or take it back.
 [**linkWriteFile**](LinkApi.md#linkwritefile) | **PUT** /v1/link/files/{path} | Put a file in the partner&#39;s folder — its data, a skill, a subagent or instructions.
 
 
@@ -468,6 +470,96 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **linkTailscale**
+> TailscaleState linkTailscale()
+
+Where this computer stands on its tailnet — what Settings shows beside the Tailscale route.
+
+The gateway asks the person's own Tailscale CLI (status and serve status) and answers one state — missing, stopped, no-https, ready or serving — with this computer's https://…ts.net address and what to do when it is not ready.
+
+### Example
+```dart
+import 'package:chatpanel/api.dart';
+// TODO Configure API key authorization: tokenHeader
+//defaultApiClient.getAuthentication<ApiKeyAuth>('tokenHeader').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('tokenHeader').apiKeyPrefix = 'Bearer';
+
+final api = Chatpanel().getLinkApi();
+
+try {
+    final response = api.linkTailscale();
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling LinkApi->linkTailscale: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**TailscaleState**](TailscaleState.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **linkTailscaleSetup**
+> LinkTailscaleSetup200Response linkTailscaleSetup(linkTailscaleSetupRequest)
+
+Set Tailscale up as the route in one call, or take it back.
+
+`setup` publishes ONLY the Link path on the tailnet (tailscale serve, never funnel) and makes it the route, ChatPanel Link kept as the fallback unless `fallback` is false. `remove` takes back that path alone and returns the route to ChatPanel Link. Never from a paired phone.
+
+### Example
+```dart
+import 'package:chatpanel/api.dart';
+// TODO Configure API key authorization: tokenHeader
+//defaultApiClient.getAuthentication<ApiKeyAuth>('tokenHeader').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('tokenHeader').apiKeyPrefix = 'Bearer';
+
+final api = Chatpanel().getLinkApi();
+final LinkTailscaleSetupRequest linkTailscaleSetupRequest = ; // LinkTailscaleSetupRequest | 
+
+try {
+    final response = api.linkTailscaleSetup(linkTailscaleSetupRequest);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling LinkApi->linkTailscaleSetup: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **linkTailscaleSetupRequest** | [**LinkTailscaleSetupRequest**](LinkTailscaleSetupRequest.md)|  | 
+
+### Return type
+
+[**LinkTailscaleSetup200Response**](LinkTailscaleSetup200Response.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

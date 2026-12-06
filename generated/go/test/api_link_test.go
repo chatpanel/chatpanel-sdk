@@ -150,6 +150,30 @@ func Test_chatpanel_LinkAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test LinkAPIService LinkTailscale", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.LinkAPI.LinkTailscale(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test LinkAPIService LinkTailscaleSetup", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.LinkAPI.LinkTailscaleSetup(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test LinkAPIService LinkWriteFile", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

@@ -14,6 +14,8 @@ Method | HTTP request | Description
 [**link_remove_device**](LinkApi.md#link_remove_device) | **DELETE** /v1/link/devices/{deviceId} | Remove a paired device now — its relay room, its key and its open connection.
 [**link_route**](LinkApi.md#link_route) | **POST** /v1/link/route | How devices reach this computer — ChatPanel Link, the person's own relay, Tailscale or Cloudflare Tunnel.
 [**link_status**](LinkApi.md#link_status) | **GET** /v1/link | The Link route and every paired device — phones and partner servers — with what each may reach.
+[**link_tailscale**](LinkApi.md#link_tailscale) | **GET** /v1/link/tailscale | Where this computer stands on its tailnet — what Settings shows beside the Tailscale route.
+[**link_tailscale_setup**](LinkApi.md#link_tailscale_setup) | **POST** /v1/link/tailscale | Set Tailscale up as the route in one call, or take it back.
 [**link_write_file**](LinkApi.md#link_write_file) | **PUT** /v1/link/files/{path} | Put a file in the partner's folder — its data, a skill, a subagent or instructions.
 
 
@@ -296,6 +298,63 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## link_tailscale
+
+> models::TailscaleState link_tailscale()
+Where this computer stands on its tailnet — what Settings shows beside the Tailscale route.
+
+The gateway asks the person's own Tailscale CLI (status and serve status) and answers one state — missing, stopped, no-https, ready or serving — with this computer's https://…ts.net address and what to do when it is not ready.
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**models::TailscaleState**](TailscaleState.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## link_tailscale_setup
+
+> models::LinkTailscaleSetup200Response link_tailscale_setup(link_tailscale_setup_request)
+Set Tailscale up as the route in one call, or take it back.
+
+`setup` publishes ONLY the Link path on the tailnet (tailscale serve, never funnel) and makes it the route, ChatPanel Link kept as the fallback unless `fallback` is false. `remove` takes back that path alone and returns the route to ChatPanel Link. Never from a paired phone.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**link_tailscale_setup_request** | [**LinkTailscaleSetupRequest**](LinkTailscaleSetupRequest.md) |  | [required] |
+
+### Return type
+
+[**models::LinkTailscaleSetup200Response**](link_tailscaleSetup_200_response.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

@@ -22,6 +22,18 @@ func Test_chatpanel_RuntimeAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test RuntimeAPIService RuntimeAddPlugin", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.RuntimeAPI.RuntimeAddPlugin(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test RuntimeAPIService RuntimeEngine", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -48,11 +60,37 @@ func Test_chatpanel_RuntimeAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test RuntimeAPIService RuntimePlugins", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.RuntimeAPI.RuntimePlugins(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test RuntimeAPIService RuntimeRecipe", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.RuntimeAPI.RuntimeRecipe(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test RuntimeAPIService RuntimeRemovePlugin", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.RuntimeAPI.RuntimeRemovePlugin(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

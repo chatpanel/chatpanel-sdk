@@ -208,6 +208,8 @@ Class | Method | HTTP request | Description
 *LinkApi* | [**linkRemoveDevice**](docs/Api/LinkApi.md#linkremovedevice) | **DELETE** /v1/link/devices/{deviceId} | Remove a paired device now — its relay room, its key and its open connection.
 *LinkApi* | [**linkRoute**](docs/Api/LinkApi.md#linkroute) | **POST** /v1/link/route | How devices reach this computer — ChatPanel Link, the person&#39;s own relay, Tailscale or Cloudflare Tunnel.
 *LinkApi* | [**linkStatus**](docs/Api/LinkApi.md#linkstatus) | **GET** /v1/link | The Link route and every paired device — phones and partner servers — with what each may reach.
+*LinkApi* | [**linkTailscale**](docs/Api/LinkApi.md#linktailscale) | **GET** /v1/link/tailscale | Where this computer stands on its tailnet — what Settings shows beside the Tailscale route.
+*LinkApi* | [**linkTailscaleSetup**](docs/Api/LinkApi.md#linktailscalesetup) | **POST** /v1/link/tailscale | Set Tailscale up as the route in one call, or take it back.
 *LinkApi* | [**linkWriteFile**](docs/Api/LinkApi.md#linkwritefile) | **PUT** /v1/link/files/{path} | Put a file in the partner&#39;s folder — its data, a skill, a subagent or instructions.
 *MemoryApi* | [**memoryForget**](docs/Api/MemoryApi.md#memoryforget) | **POST** /v1/memory/forget | Forget memories matching an id or words.
 *MemoryApi* | [**memoryList**](docs/Api/MemoryApi.md#memorylist) | **GET** /v1/memory/list | Every memory.
@@ -237,9 +239,12 @@ Class | Method | HTTP request | Description
 *RetrievalApi* | [**retrievalReadAlias**](docs/Api/RetrievalApi.md#retrievalreadalias) | **GET** /v1/read/{url} | The r.jina.ai-shaped alias — &#x60;GET /v1/read/https://…&#x60; — for clients that already speak it.
 *RetrievalApi* | [**retrievalSearch**](docs/Api/RetrievalApi.md#retrievalsearch) | **POST** /v1/search | Search the web through the provider this gateway is configured with; optionally read the top results in the same request.
 *RetrievalApi* | [**retrievalSearchAlias**](docs/Api/RetrievalApi.md#retrievalsearchalias) | **GET** /v1/search/{q} | The s.jina.ai-shaped alias — &#x60;GET /v1/search/&lt;query&gt;&#x60; — the top results WITH their content.
+*RuntimeApi* | [**runtimeAddPlugin**](docs/Api/RuntimeApi.md#runtimeaddplugin) | **POST** /v1/runtime/plugins | Bring an engine — a manifest validated, then saved to ~/.chatpanel/engines (0600). The machine&#39;s owner only.
 *RuntimeApi* | [**runtimeEngine**](docs/Api/RuntimeApi.md#runtimeengine) | **POST** /v1/runtime/engines/{name} | Start the container engine (Podman — creates and starts its machine where one is needed).
 *RuntimeApi* | [**runtimePlan**](docs/Api/RuntimeApi.md#runtimeplan) | **GET** /v1/runtime/plan | Will this local model run now? Weights + the KV cache for the context + 10% headroom, against what is free.
+*RuntimeApi* | [**runtimePlugins**](docs/Api/RuntimeApi.md#runtimeplugins) | **GET** /v1/runtime/plugins | Every engine — a brought one&#39;s manifest, a built-in&#39;s summary — and the manifests refused, with their reasons.
 *RuntimeApi* | [**runtimeRecipe**](docs/Api/RuntimeApi.md#runtimerecipe) | **GET** /v1/runtime/recipe | What a GGUF repo runs as on this machine, before anything is downloaded.
+*RuntimeApi* | [**runtimeRemovePlugin**](docs/Api/RuntimeApi.md#runtimeremoveplugin) | **DELETE** /v1/runtime/plugins/{id} | Remove an engine brought as a manifest — stopped first. A shipped one cannot be removed, only replaced.
 *RuntimeApi* | [**runtimeService**](docs/Api/RuntimeApi.md#runtimeservice) | **POST** /v1/runtime/services/{id} | Start or stop a catalogue service, or pick a capability container&#39;s model — each runs loopback-only and the gateway points at it.
 *RuntimeApi* | [**runtimeStatus**](docs/Api/RuntimeApi.md#runtimestatus) | **GET** /v1/runtime | The runtime — the process sandbox, what is running now, the container engine, the services.
 *SkillsApi* | [**skillsFile**](docs/Api/SkillsApi.md#skillsfile) | **GET** /skills/{skillId}/file/{path} | One reference file a packaged skill ships — what a model opens when the skill&#39;s prompt points at it.
@@ -492,6 +497,8 @@ Class | Method | HTTP request | Description
 - [LinkPartnerPreview](docs/Model/LinkPartnerPreview.md)
 - [LinkRouteRequest](docs/Model/LinkRouteRequest.md)
 - [LinkStatus](docs/Model/LinkStatus.md)
+- [LinkTailscaleSetup200Response](docs/Model/LinkTailscaleSetup200Response.md)
+- [LinkTailscaleSetupRequest](docs/Model/LinkTailscaleSetupRequest.md)
 - [Memory](docs/Model/Memory.md)
 - [MemoryForget200Response](docs/Model/MemoryForget200Response.md)
 - [MemoryForgetRequest](docs/Model/MemoryForgetRequest.md)
@@ -551,12 +558,16 @@ Class | Method | HTTP request | Description
 - [RetrievalSearchAlias200ResponseDataInner](docs/Model/RetrievalSearchAlias200ResponseDataInner.md)
 - [RunEvent](docs/Model/RunEvent.md)
 - [RuntimeActionResult](docs/Model/RuntimeActionResult.md)
+- [RuntimeAddPluginRequest](docs/Model/RuntimeAddPluginRequest.md)
 - [RuntimeDocument](docs/Model/RuntimeDocument.md)
 - [RuntimeDocumentBridge](docs/Model/RuntimeDocumentBridge.md)
 - [RuntimeDocumentProcesses](docs/Model/RuntimeDocumentProcesses.md)
 - [RuntimeEngineRequest](docs/Model/RuntimeEngineRequest.md)
 - [RuntimePlan](docs/Model/RuntimePlan.md)
 - [RuntimePlanLive](docs/Model/RuntimePlanLive.md)
+- [RuntimePlugins](docs/Model/RuntimePlugins.md)
+- [RuntimePluginsEnginesInner](docs/Model/RuntimePluginsEnginesInner.md)
+- [RuntimePluginsRefusedInner](docs/Model/RuntimePluginsRefusedInner.md)
 - [RuntimeRecipe](docs/Model/RuntimeRecipe.md)
 - [RuntimeRecipeDraft](docs/Model/RuntimeRecipeDraft.md)
 - [RuntimeRecipeProjector](docs/Model/RuntimeRecipeProjector.md)
@@ -576,6 +587,7 @@ Class | Method | HTTP request | Description
 - [SkillsQuarantined200Response](docs/Model/SkillsQuarantined200Response.md)
 - [SmartSearchRequest](docs/Model/SmartSearchRequest.md)
 - [SmartSearchResponse](docs/Model/SmartSearchResponse.md)
+- [TailscaleState](docs/Model/TailscaleState.md)
 - [TeamRun](docs/Model/TeamRun.md)
 - [TeamRunCreate](docs/Model/TeamRunCreate.md)
 - [TeamsAnswerRequest](docs/Model/TeamsAnswerRequest.md)
@@ -629,6 +641,6 @@ vendor/bin/phpunit
 
 This PHP package is automatically generated by the [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `0.58.0`
+- API version: `0.59.0`
     - Generator version: `7.25.0`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`

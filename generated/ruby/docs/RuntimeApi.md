@@ -4,11 +4,88 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
+| [**runtime_add_plugin**](RuntimeApi.md#runtime_add_plugin) | **POST** /v1/runtime/plugins | Bring an engine — a manifest validated, then saved to ~/.chatpanel/engines (0600). The machine&#39;s owner only. |
 | [**runtime_engine**](RuntimeApi.md#runtime_engine) | **POST** /v1/runtime/engines/{name} | Start the container engine (Podman — creates and starts its machine where one is needed). |
 | [**runtime_plan**](RuntimeApi.md#runtime_plan) | **GET** /v1/runtime/plan | Will this local model run now? Weights + the KV cache for the context + 10% headroom, against what is free. |
+| [**runtime_plugins**](RuntimeApi.md#runtime_plugins) | **GET** /v1/runtime/plugins | Every engine — a brought one&#39;s manifest, a built-in&#39;s summary — and the manifests refused, with their reasons. |
 | [**runtime_recipe**](RuntimeApi.md#runtime_recipe) | **GET** /v1/runtime/recipe | What a GGUF repo runs as on this machine, before anything is downloaded. |
+| [**runtime_remove_plugin**](RuntimeApi.md#runtime_remove_plugin) | **DELETE** /v1/runtime/plugins/{id} | Remove an engine brought as a manifest — stopped first. A shipped one cannot be removed, only replaced. |
 | [**runtime_service**](RuntimeApi.md#runtime_service) | **POST** /v1/runtime/services/{id} | Start or stop a catalogue service, or pick a capability container&#39;s model — each runs loopback-only and the gateway points at it. |
 | [**runtime_status**](RuntimeApi.md#runtime_status) | **GET** /v1/runtime | The runtime — the process sandbox, what is running now, the container engine, the services. |
+
+
+## runtime_add_plugin
+
+> <RuntimePlugins> runtime_add_plugin(runtime_add_plugin_request)
+
+Bring an engine — a manifest validated, then saved to ~/.chatpanel/engines (0600). The machine's owner only.
+
+A local manifest names a program to run, so only the gateway's own credential may add one — never an agent, an issued key or a linked phone. Its install command is shown to the person, never run.
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::RuntimeApi.new
+runtime_add_plugin_request = ChatPanel::RuntimeAddPluginRequest.new({manifest: 3.56}) # RuntimeAddPluginRequest | 
+
+begin
+  # Bring an engine — a manifest validated, then saved to ~/.chatpanel/engines (0600). The machine's owner only.
+  result = api_instance.runtime_add_plugin(runtime_add_plugin_request)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling RuntimeApi->runtime_add_plugin: #{e}"
+end
+```
+
+#### Using the runtime_add_plugin_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<RuntimePlugins>, Integer, Hash)> runtime_add_plugin_with_http_info(runtime_add_plugin_request)
+
+```ruby
+begin
+  # Bring an engine — a manifest validated, then saved to ~/.chatpanel/engines (0600). The machine's owner only.
+  data, status_code, headers = api_instance.runtime_add_plugin_with_http_info(runtime_add_plugin_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <RuntimePlugins>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling RuntimeApi->runtime_add_plugin_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **runtime_add_plugin_request** | [**RuntimeAddPluginRequest**](RuntimeAddPluginRequest.md) |  |  |
+
+### Return type
+
+[**RuntimePlugins**](RuntimePlugins.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
 
 
 ## runtime_engine
@@ -166,6 +243,77 @@ end
 - **Accept**: application/json
 
 
+## runtime_plugins
+
+> <RuntimePlugins> runtime_plugins
+
+Every engine — a brought one's manifest, a built-in's summary — and the manifests refused, with their reasons.
+
+Engines brought as manifests (events engine-manifest.js; hub docs/runtime-plugins.md) are listed beside the built-in ones. A manifest that does not validate is never half-loaded; it is listed under `refused`.
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::RuntimeApi.new
+
+begin
+  # Every engine — a brought one's manifest, a built-in's summary — and the manifests refused, with their reasons.
+  result = api_instance.runtime_plugins
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling RuntimeApi->runtime_plugins: #{e}"
+end
+```
+
+#### Using the runtime_plugins_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<RuntimePlugins>, Integer, Hash)> runtime_plugins_with_http_info
+
+```ruby
+begin
+  # Every engine — a brought one's manifest, a built-in's summary — and the manifests refused, with their reasons.
+  data, status_code, headers = api_instance.runtime_plugins_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <RuntimePlugins>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling RuntimeApi->runtime_plugins_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**RuntimePlugins**](RuntimePlugins.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## runtime_recipe
 
 > <RuntimeRecipe> runtime_recipe(model, opts)
@@ -233,6 +381,78 @@ end
 ### Return type
 
 [**RuntimeRecipe**](RuntimeRecipe.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## runtime_remove_plugin
+
+> <RuntimePlugins> runtime_remove_plugin(id)
+
+Remove an engine brought as a manifest — stopped first. A shipped one cannot be removed, only replaced.
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::RuntimeApi.new
+id = 'id_example' # String | 
+
+begin
+  # Remove an engine brought as a manifest — stopped first. A shipped one cannot be removed, only replaced.
+  result = api_instance.runtime_remove_plugin(id)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling RuntimeApi->runtime_remove_plugin: #{e}"
+end
+```
+
+#### Using the runtime_remove_plugin_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<RuntimePlugins>, Integer, Hash)> runtime_remove_plugin_with_http_info(id)
+
+```ruby
+begin
+  # Remove an engine brought as a manifest — stopped first. A shipped one cannot be removed, only replaced.
+  data, status_code, headers = api_instance.runtime_remove_plugin_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <RuntimePlugins>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling RuntimeApi->runtime_remove_plugin_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+
+### Return type
+
+[**RuntimePlugins**](RuntimePlugins.md)
 
 ### Authorization
 

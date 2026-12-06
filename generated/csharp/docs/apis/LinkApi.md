@@ -14,6 +14,8 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**LinkRemoveDevice**](LinkApi.md#linkremovedevice) | **DELETE** /v1/link/devices/{deviceId} | Remove a paired device now — its relay room, its key and its open connection. |
 | [**LinkRoute**](LinkApi.md#linkroute) | **POST** /v1/link/route | How devices reach this computer — ChatPanel Link, the person&#39;s own relay, Tailscale or Cloudflare Tunnel. |
 | [**LinkStatus**](LinkApi.md#linkstatus) | **GET** /v1/link | The Link route and every paired device — phones and partner servers — with what each may reach. |
+| [**LinkTailscale**](LinkApi.md#linktailscale) | **GET** /v1/link/tailscale | Where this computer stands on its tailnet — what Settings shows beside the Tailscale route. |
+| [**LinkTailscaleSetup**](LinkApi.md#linktailscalesetup) | **POST** /v1/link/tailscale | Set Tailscale up as the route in one call, or take it back. |
 | [**LinkWriteFile**](LinkApi.md#linkwritefile) | **PUT** /v1/link/files/{path} | Put a file in the partner&#39;s folder — its data, a skill, a subagent or instructions. |
 
 <a id="linkanswerapproval"></a>
@@ -374,6 +376,79 @@ This endpoint does not need any parameter.
 |-------------|-------------|------------------|
 | **200** | The route and the devices. |  -  |
 | **403** | The caller lacks the token this route needs. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="linktailscale"></a>
+# **LinkTailscale**
+> TailscaleState LinkTailscale ()
+
+Where this computer stands on its tailnet — what Settings shows beside the Tailscale route.
+
+The gateway asks the person's own Tailscale CLI (status and serve status) and answers one state — missing, stopped, no-https, ready or serving — with this computer's https://…ts.net address and what to do when it is not ready.
+
+
+### Parameters
+This endpoint does not need any parameter.
+### Return type
+
+[**TailscaleState**](TailscaleState.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The tailnet state. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="linktailscalesetup"></a>
+# **LinkTailscaleSetup**
+> LinkTailscaleSetup200Response LinkTailscaleSetup (LinkTailscaleSetupRequest linkTailscaleSetupRequest)
+
+Set Tailscale up as the route in one call, or take it back.
+
+`setup` publishes ONLY the Link path on the tailnet (tailscale serve, never funnel) and makes it the route, ChatPanel Link kept as the fallback unless `fallback` is false. `remove` takes back that path alone and returns the route to ChatPanel Link. Never from a paired phone.
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **linkTailscaleSetupRequest** | [**LinkTailscaleSetupRequest**](LinkTailscaleSetupRequest.md) |  |  |
+
+### Return type
+
+[**LinkTailscaleSetup200Response**](LinkTailscaleSetup200Response.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The route now in effect, with the tailnet state. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+| **409** | An error, in the gateway&#39;s words. |  -  |
+| **502** | An error, in the gateway&#39;s words. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 

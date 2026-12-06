@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.58.0
+- API version: 0.59.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.58.0</version>
+  <version>0.59.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.58.0"
+compile "net.chatpanel:chatpanel-sdk:0.59.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.58.0.jar`
+- `target/chatpanel-sdk-0.59.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -346,6 +346,10 @@ Class | Method | HTTP request | Description
 *LinkApi* | [**linkRouteWithHttpInfo**](docs/LinkApi.md#linkRouteWithHttpInfo) | **POST** /v1/link/route | How devices reach this computer — ChatPanel Link, the person&#39;s own relay, Tailscale or Cloudflare Tunnel.
 *LinkApi* | [**linkStatus**](docs/LinkApi.md#linkStatus) | **GET** /v1/link | The Link route and every paired device — phones and partner servers — with what each may reach.
 *LinkApi* | [**linkStatusWithHttpInfo**](docs/LinkApi.md#linkStatusWithHttpInfo) | **GET** /v1/link | The Link route and every paired device — phones and partner servers — with what each may reach.
+*LinkApi* | [**linkTailscale**](docs/LinkApi.md#linkTailscale) | **GET** /v1/link/tailscale | Where this computer stands on its tailnet — what Settings shows beside the Tailscale route.
+*LinkApi* | [**linkTailscaleWithHttpInfo**](docs/LinkApi.md#linkTailscaleWithHttpInfo) | **GET** /v1/link/tailscale | Where this computer stands on its tailnet — what Settings shows beside the Tailscale route.
+*LinkApi* | [**linkTailscaleSetup**](docs/LinkApi.md#linkTailscaleSetup) | **POST** /v1/link/tailscale | Set Tailscale up as the route in one call, or take it back.
+*LinkApi* | [**linkTailscaleSetupWithHttpInfo**](docs/LinkApi.md#linkTailscaleSetupWithHttpInfo) | **POST** /v1/link/tailscale | Set Tailscale up as the route in one call, or take it back.
 *LinkApi* | [**linkWriteFile**](docs/LinkApi.md#linkWriteFile) | **PUT** /v1/link/files/{path} | Put a file in the partner&#39;s folder — its data, a skill, a subagent or instructions.
 *LinkApi* | [**linkWriteFileWithHttpInfo**](docs/LinkApi.md#linkWriteFileWithHttpInfo) | **PUT** /v1/link/files/{path} | Put a file in the partner&#39;s folder — its data, a skill, a subagent or instructions.
 *MemoryApi* | [**memoryForget**](docs/MemoryApi.md#memoryForget) | **POST** /v1/memory/forget | Forget memories matching an id or words.
@@ -404,12 +408,18 @@ Class | Method | HTTP request | Description
 *RetrievalApi* | [**retrievalSearchWithHttpInfo**](docs/RetrievalApi.md#retrievalSearchWithHttpInfo) | **POST** /v1/search | Search the web through the provider this gateway is configured with; optionally read the top results in the same request.
 *RetrievalApi* | [**retrievalSearchAlias**](docs/RetrievalApi.md#retrievalSearchAlias) | **GET** /v1/search/{q} | The s.jina.ai-shaped alias — &#x60;GET /v1/search/&lt;query&gt;&#x60; — the top results WITH their content.
 *RetrievalApi* | [**retrievalSearchAliasWithHttpInfo**](docs/RetrievalApi.md#retrievalSearchAliasWithHttpInfo) | **GET** /v1/search/{q} | The s.jina.ai-shaped alias — &#x60;GET /v1/search/&lt;query&gt;&#x60; — the top results WITH their content.
+*RuntimeApi* | [**runtimeAddPlugin**](docs/RuntimeApi.md#runtimeAddPlugin) | **POST** /v1/runtime/plugins | Bring an engine — a manifest validated, then saved to ~/.chatpanel/engines (0600). The machine&#39;s owner only.
+*RuntimeApi* | [**runtimeAddPluginWithHttpInfo**](docs/RuntimeApi.md#runtimeAddPluginWithHttpInfo) | **POST** /v1/runtime/plugins | Bring an engine — a manifest validated, then saved to ~/.chatpanel/engines (0600). The machine&#39;s owner only.
 *RuntimeApi* | [**runtimeEngine**](docs/RuntimeApi.md#runtimeEngine) | **POST** /v1/runtime/engines/{name} | Start the container engine (Podman — creates and starts its machine where one is needed).
 *RuntimeApi* | [**runtimeEngineWithHttpInfo**](docs/RuntimeApi.md#runtimeEngineWithHttpInfo) | **POST** /v1/runtime/engines/{name} | Start the container engine (Podman — creates and starts its machine where one is needed).
 *RuntimeApi* | [**runtimePlan**](docs/RuntimeApi.md#runtimePlan) | **GET** /v1/runtime/plan | Will this local model run now? Weights + the KV cache for the context + 10% headroom, against what is free.
 *RuntimeApi* | [**runtimePlanWithHttpInfo**](docs/RuntimeApi.md#runtimePlanWithHttpInfo) | **GET** /v1/runtime/plan | Will this local model run now? Weights + the KV cache for the context + 10% headroom, against what is free.
+*RuntimeApi* | [**runtimePlugins**](docs/RuntimeApi.md#runtimePlugins) | **GET** /v1/runtime/plugins | Every engine — a brought one&#39;s manifest, a built-in&#39;s summary — and the manifests refused, with their reasons.
+*RuntimeApi* | [**runtimePluginsWithHttpInfo**](docs/RuntimeApi.md#runtimePluginsWithHttpInfo) | **GET** /v1/runtime/plugins | Every engine — a brought one&#39;s manifest, a built-in&#39;s summary — and the manifests refused, with their reasons.
 *RuntimeApi* | [**runtimeRecipe**](docs/RuntimeApi.md#runtimeRecipe) | **GET** /v1/runtime/recipe | What a GGUF repo runs as on this machine, before anything is downloaded.
 *RuntimeApi* | [**runtimeRecipeWithHttpInfo**](docs/RuntimeApi.md#runtimeRecipeWithHttpInfo) | **GET** /v1/runtime/recipe | What a GGUF repo runs as on this machine, before anything is downloaded.
+*RuntimeApi* | [**runtimeRemovePlugin**](docs/RuntimeApi.md#runtimeRemovePlugin) | **DELETE** /v1/runtime/plugins/{id} | Remove an engine brought as a manifest — stopped first. A shipped one cannot be removed, only replaced.
+*RuntimeApi* | [**runtimeRemovePluginWithHttpInfo**](docs/RuntimeApi.md#runtimeRemovePluginWithHttpInfo) | **DELETE** /v1/runtime/plugins/{id} | Remove an engine brought as a manifest — stopped first. A shipped one cannot be removed, only replaced.
 *RuntimeApi* | [**runtimeService**](docs/RuntimeApi.md#runtimeService) | **POST** /v1/runtime/services/{id} | Start or stop a catalogue service, or pick a capability container&#39;s model — each runs loopback-only and the gateway points at it.
 *RuntimeApi* | [**runtimeServiceWithHttpInfo**](docs/RuntimeApi.md#runtimeServiceWithHttpInfo) | **POST** /v1/runtime/services/{id} | Start or stop a catalogue service, or pick a capability container&#39;s model — each runs loopback-only and the gateway points at it.
 *RuntimeApi* | [**runtimeStatus**](docs/RuntimeApi.md#runtimeStatus) | **GET** /v1/runtime | The runtime — the process sandbox, what is running now, the container engine, the services.
@@ -685,6 +695,8 @@ Class | Method | HTTP request | Description
  - [LinkPartnerPreview](docs/LinkPartnerPreview.md)
  - [LinkRouteRequest](docs/LinkRouteRequest.md)
  - [LinkStatus](docs/LinkStatus.md)
+ - [LinkTailscaleSetup200Response](docs/LinkTailscaleSetup200Response.md)
+ - [LinkTailscaleSetupRequest](docs/LinkTailscaleSetupRequest.md)
  - [Memory](docs/Memory.md)
  - [MemoryForget200Response](docs/MemoryForget200Response.md)
  - [MemoryForgetRequest](docs/MemoryForgetRequest.md)
@@ -744,12 +756,16 @@ Class | Method | HTTP request | Description
  - [RetrievalSearchAlias200ResponseDataInner](docs/RetrievalSearchAlias200ResponseDataInner.md)
  - [RunEvent](docs/RunEvent.md)
  - [RuntimeActionResult](docs/RuntimeActionResult.md)
+ - [RuntimeAddPluginRequest](docs/RuntimeAddPluginRequest.md)
  - [RuntimeDocument](docs/RuntimeDocument.md)
  - [RuntimeDocumentBridge](docs/RuntimeDocumentBridge.md)
  - [RuntimeDocumentProcesses](docs/RuntimeDocumentProcesses.md)
  - [RuntimeEngineRequest](docs/RuntimeEngineRequest.md)
  - [RuntimePlan](docs/RuntimePlan.md)
  - [RuntimePlanLive](docs/RuntimePlanLive.md)
+ - [RuntimePlugins](docs/RuntimePlugins.md)
+ - [RuntimePluginsEnginesInner](docs/RuntimePluginsEnginesInner.md)
+ - [RuntimePluginsRefusedInner](docs/RuntimePluginsRefusedInner.md)
  - [RuntimeRecipe](docs/RuntimeRecipe.md)
  - [RuntimeRecipeDraft](docs/RuntimeRecipeDraft.md)
  - [RuntimeRecipeProjector](docs/RuntimeRecipeProjector.md)
@@ -769,6 +785,7 @@ Class | Method | HTTP request | Description
  - [SkillsQuarantined200Response](docs/SkillsQuarantined200Response.md)
  - [SmartSearchRequest](docs/SmartSearchRequest.md)
  - [SmartSearchResponse](docs/SmartSearchResponse.md)
+ - [TailscaleState](docs/TailscaleState.md)
  - [TeamRun](docs/TeamRun.md)
  - [TeamRunCreate](docs/TeamRunCreate.md)
  - [TeamsAnswerRequest](docs/TeamsAnswerRequest.md)

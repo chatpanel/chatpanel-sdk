@@ -24,6 +24,10 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**linkRouteWithHttpInfo**](LinkApi.md#linkRouteWithHttpInfo) | **POST** /v1/link/route | How devices reach this computer — ChatPanel Link, the person&#39;s own relay, Tailscale or Cloudflare Tunnel. |
 | [**linkStatus**](LinkApi.md#linkStatus) | **GET** /v1/link | The Link route and every paired device — phones and partner servers — with what each may reach. |
 | [**linkStatusWithHttpInfo**](LinkApi.md#linkStatusWithHttpInfo) | **GET** /v1/link | The Link route and every paired device — phones and partner servers — with what each may reach. |
+| [**linkTailscale**](LinkApi.md#linkTailscale) | **GET** /v1/link/tailscale | Where this computer stands on its tailnet — what Settings shows beside the Tailscale route. |
+| [**linkTailscaleWithHttpInfo**](LinkApi.md#linkTailscaleWithHttpInfo) | **GET** /v1/link/tailscale | Where this computer stands on its tailnet — what Settings shows beside the Tailscale route. |
+| [**linkTailscaleSetup**](LinkApi.md#linkTailscaleSetup) | **POST** /v1/link/tailscale | Set Tailscale up as the route in one call, or take it back. |
+| [**linkTailscaleSetupWithHttpInfo**](LinkApi.md#linkTailscaleSetupWithHttpInfo) | **POST** /v1/link/tailscale | Set Tailscale up as the route in one call, or take it back. |
 | [**linkWriteFile**](LinkApi.md#linkWriteFile) | **PUT** /v1/link/files/{path} | Put a file in the partner&#39;s folder — its data, a skill, a subagent or instructions. |
 | [**linkWriteFileWithHttpInfo**](LinkApi.md#linkWriteFileWithHttpInfo) | **PUT** /v1/link/files/{path} | Put a file in the partner&#39;s folder — its data, a skill, a subagent or instructions. |
 
@@ -1591,6 +1595,320 @@ ApiResponse<[**LinkStatus**](LinkStatus.md)>
 |-------------|-------------|------------------|
 | **200** | The route and the devices. |  -  |
 | **403** | The caller lacks the token this route needs. |  -  |
+
+
+## linkTailscale
+
+> TailscaleState linkTailscale()
+
+Where this computer stands on its tailnet — what Settings shows beside the Tailscale route.
+
+The gateway asks the person&#39;s own Tailscale CLI (status and serve status) and answers one state — missing, stopped, no-https, ready or serving — with this computer&#39;s https://…ts.net address and what to do when it is not ready.
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.LinkApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        LinkApi apiInstance = new LinkApi(defaultClient);
+        try {
+            TailscaleState result = apiInstance.linkTailscale();
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling LinkApi#linkTailscale");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**TailscaleState**](TailscaleState.md)
+
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The tailnet state. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+
+## linkTailscaleWithHttpInfo
+
+> ApiResponse<TailscaleState> linkTailscaleWithHttpInfo()
+
+Where this computer stands on its tailnet — what Settings shows beside the Tailscale route.
+
+The gateway asks the person&#39;s own Tailscale CLI (status and serve status) and answers one state — missing, stopped, no-https, ready or serving — with this computer&#39;s https://…ts.net address and what to do when it is not ready.
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.LinkApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        LinkApi apiInstance = new LinkApi(defaultClient);
+        try {
+            ApiResponse<TailscaleState> response = apiInstance.linkTailscaleWithHttpInfo();
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling LinkApi#linkTailscale");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+ApiResponse<[**TailscaleState**](TailscaleState.md)>
+
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The tailnet state. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+
+
+## linkTailscaleSetup
+
+> LinkTailscaleSetup200Response linkTailscaleSetup(linkTailscaleSetupRequest)
+
+Set Tailscale up as the route in one call, or take it back.
+
+&#x60;setup&#x60; publishes ONLY the Link path on the tailnet (tailscale serve, never funnel) and makes it the route, ChatPanel Link kept as the fallback unless &#x60;fallback&#x60; is false. &#x60;remove&#x60; takes back that path alone and returns the route to ChatPanel Link. Never from a paired phone.
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.LinkApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        LinkApi apiInstance = new LinkApi(defaultClient);
+        LinkTailscaleSetupRequest linkTailscaleSetupRequest = new LinkTailscaleSetupRequest(); // LinkTailscaleSetupRequest | 
+        try {
+            LinkTailscaleSetup200Response result = apiInstance.linkTailscaleSetup(linkTailscaleSetupRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling LinkApi#linkTailscaleSetup");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **linkTailscaleSetupRequest** | [**LinkTailscaleSetupRequest**](LinkTailscaleSetupRequest.md)|  | |
+
+### Return type
+
+[**LinkTailscaleSetup200Response**](LinkTailscaleSetup200Response.md)
+
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The route now in effect, with the tailnet state. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+| **409** | An error, in the gateway&#39;s words. |  -  |
+| **502** | An error, in the gateway&#39;s words. |  -  |
+
+## linkTailscaleSetupWithHttpInfo
+
+> ApiResponse<LinkTailscaleSetup200Response> linkTailscaleSetupWithHttpInfo(linkTailscaleSetupRequest)
+
+Set Tailscale up as the route in one call, or take it back.
+
+&#x60;setup&#x60; publishes ONLY the Link path on the tailnet (tailscale serve, never funnel) and makes it the route, ChatPanel Link kept as the fallback unless &#x60;fallback&#x60; is false. &#x60;remove&#x60; takes back that path alone and returns the route to ChatPanel Link. Never from a paired phone.
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.LinkApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        LinkApi apiInstance = new LinkApi(defaultClient);
+        LinkTailscaleSetupRequest linkTailscaleSetupRequest = new LinkTailscaleSetupRequest(); // LinkTailscaleSetupRequest | 
+        try {
+            ApiResponse<LinkTailscaleSetup200Response> response = apiInstance.linkTailscaleSetupWithHttpInfo(linkTailscaleSetupRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling LinkApi#linkTailscaleSetup");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **linkTailscaleSetupRequest** | [**LinkTailscaleSetupRequest**](LinkTailscaleSetupRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**LinkTailscaleSetup200Response**](LinkTailscaleSetup200Response.md)>
+
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The route now in effect, with the tailnet state. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+| **409** | An error, in the gateway&#39;s words. |  -  |
+| **502** | An error, in the gateway&#39;s words. |  -  |
 
 
 ## linkWriteFile

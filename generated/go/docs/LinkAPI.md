@@ -14,6 +14,8 @@ Method | HTTP request | Description
 [**LinkRemoveDevice**](LinkAPI.md#LinkRemoveDevice) | **Delete** /v1/link/devices/{deviceId} | Remove a paired device now — its relay room, its key and its open connection.
 [**LinkRoute**](LinkAPI.md#LinkRoute) | **Post** /v1/link/route | How devices reach this computer — ChatPanel Link, the person&#39;s own relay, Tailscale or Cloudflare Tunnel.
 [**LinkStatus**](LinkAPI.md#LinkStatus) | **Get** /v1/link | The Link route and every paired device — phones and partner servers — with what each may reach.
+[**LinkTailscale**](LinkAPI.md#LinkTailscale) | **Get** /v1/link/tailscale | Where this computer stands on its tailnet — what Settings shows beside the Tailscale route.
+[**LinkTailscaleSetup**](LinkAPI.md#LinkTailscaleSetup) | **Post** /v1/link/tailscale | Set Tailscale up as the route in one call, or take it back.
 [**LinkWriteFile**](LinkAPI.md#LinkWriteFile) | **Put** /v1/link/files/{path} | Put a file in the partner&#39;s folder — its data, a skill, a subagent or instructions.
 
 
@@ -663,6 +665,133 @@ Other parameters are passed through a pointer to a apiLinkStatusRequest struct v
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## LinkTailscale
+
+> TailscaleState LinkTailscale(ctx).Execute()
+
+Where this computer stands on its tailnet — what Settings shows beside the Tailscale route.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.LinkAPI.LinkTailscale(context.Background()).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `LinkAPI.LinkTailscale``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `LinkTailscale`: TailscaleState
+	fmt.Fprintf(os.Stdout, "Response from `LinkAPI.LinkTailscale`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiLinkTailscaleRequest struct via the builder pattern
+
+
+### Return type
+
+[**TailscaleState**](TailscaleState.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## LinkTailscaleSetup
+
+> LinkTailscaleSetup200Response LinkTailscaleSetup(ctx).LinkTailscaleSetupRequest(linkTailscaleSetupRequest).Execute()
+
+Set Tailscale up as the route in one call, or take it back.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	linkTailscaleSetupRequest := *openapiclient.NewLinkTailscaleSetupRequest("Action_example") // LinkTailscaleSetupRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.LinkAPI.LinkTailscaleSetup(context.Background()).LinkTailscaleSetupRequest(linkTailscaleSetupRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `LinkAPI.LinkTailscaleSetup``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `LinkTailscaleSetup`: LinkTailscaleSetup200Response
+	fmt.Fprintf(os.Stdout, "Response from `LinkAPI.LinkTailscaleSetup`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiLinkTailscaleSetupRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **linkTailscaleSetupRequest** | [**LinkTailscaleSetupRequest**](LinkTailscaleSetupRequest.md) |  | 
+
+### Return type
+
+[**LinkTailscaleSetup200Response**](LinkTailscaleSetup200Response.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

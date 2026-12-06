@@ -14,6 +14,8 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**linkRemoveDevice**](LinkApi.md#linkRemoveDevice) | **DELETE** /v1/link/devices/{deviceId} | Remove a paired device now — its relay room, its key and its open connection. |
 | [**linkRoute**](LinkApi.md#linkRoute) | **POST** /v1/link/route | How devices reach this computer — ChatPanel Link, the person&#39;s own relay, Tailscale or Cloudflare Tunnel. |
 | [**linkStatus**](LinkApi.md#linkStatus) | **GET** /v1/link | The Link route and every paired device — phones and partner servers — with what each may reach. |
+| [**linkTailscale**](LinkApi.md#linkTailscale) | **GET** /v1/link/tailscale | Where this computer stands on its tailnet — what Settings shows beside the Tailscale route. |
+| [**linkTailscaleSetup**](LinkApi.md#linkTailscaleSetup) | **POST** /v1/link/tailscale | Set Tailscale up as the route in one call, or take it back. |
 | [**linkWriteFile**](LinkApi.md#linkWriteFile) | **PUT** /v1/link/files/{path} | Put a file in the partner&#39;s folder — its data, a skill, a subagent or instructions. |
 
 
@@ -569,6 +571,117 @@ apiInstance.accessTokenProvider = { "" }
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a id="linkTailscale"></a>
+# **linkTailscale**
+> TailscaleState linkTailscale()
+
+Where this computer stands on its tailnet — what Settings shows beside the Tailscale route.
+
+The gateway asks the person&#39;s own Tailscale CLI (status and serve status) and answers one state — missing, stopped, no-https, ready or serving — with this computer&#39;s https://…ts.net address and what to do when it is not ready.
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = LinkApi()
+try {
+    val result : TailscaleState = apiInstance.linkTailscale()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling LinkApi#linkTailscale")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling LinkApi#linkTailscale")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**TailscaleState**](TailscaleState.md)
+
+### Authorization
+
+
+Configure tokenHeader:
+    ApiClient.apiKey["X-ChatPanel-Token"] = ""
+    ApiClient.apiKeyPrefix["X-ChatPanel-Token"] = ""
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a id="linkTailscaleSetup"></a>
+# **linkTailscaleSetup**
+> LinkTailscaleSetup200Response linkTailscaleSetup(linkTailscaleSetupRequest)
+
+Set Tailscale up as the route in one call, or take it back.
+
+&#x60;setup&#x60; publishes ONLY the Link path on the tailnet (tailscale serve, never funnel) and makes it the route, ChatPanel Link kept as the fallback unless &#x60;fallback&#x60; is false. &#x60;remove&#x60; takes back that path alone and returns the route to ChatPanel Link. Never from a paired phone.
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = LinkApi()
+val linkTailscaleSetupRequest : LinkTailscaleSetupRequest =  // LinkTailscaleSetupRequest | 
+try {
+    val result : LinkTailscaleSetup200Response = apiInstance.linkTailscaleSetup(linkTailscaleSetupRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling LinkApi#linkTailscaleSetup")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling LinkApi#linkTailscaleSetup")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **linkTailscaleSetupRequest** | [**LinkTailscaleSetupRequest**](LinkTailscaleSetupRequest.md)|  | |
+
+### Return type
+
+[**LinkTailscaleSetup200Response**](LinkTailscaleSetup200Response.md)
+
+### Authorization
+
+
+Configure tokenHeader:
+    ApiClient.apiKey["X-ChatPanel-Token"] = ""
+    ApiClient.apiKeyPrefix["X-ChatPanel-Token"] = ""
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a id="linkWriteFile"></a>

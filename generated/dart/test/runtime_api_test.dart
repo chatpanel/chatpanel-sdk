@@ -7,6 +7,15 @@ void main() {
   final instance = Chatpanel().getRuntimeApi();
 
   group(RuntimeApi, () {
+    // Bring an engine — a manifest validated, then saved to ~/.chatpanel/engines (0600). The machine's owner only.
+    //
+    // A local manifest names a program to run, so only the gateway's own credential may add one — never an agent, an issued key or a linked phone. Its install command is shown to the person, never run.
+    //
+    //Future<RuntimePlugins> runtimeAddPlugin(RuntimeAddPluginRequest runtimeAddPluginRequest) async
+    test('test runtimeAddPlugin', () async {
+      // TODO
+    });
+
     // Start the container engine (Podman — creates and starts its machine where one is needed).
     //
     // `{ action: 'start' }`. Podman on macOS and Windows runs containers in a machine: made on first start (`podman machine init`), then started. Linux Podman is rootless and needs nothing. Docker is not started by the gateway — the response says so. 
@@ -25,12 +34,28 @@ void main() {
       // TODO
     });
 
+    // Every engine — a brought one's manifest, a built-in's summary — and the manifests refused, with their reasons.
+    //
+    // Engines brought as manifests (events engine-manifest.js; hub docs/runtime-plugins.md) are listed beside the built-in ones. A manifest that does not validate is never half-loaded; it is listed under `refused`.
+    //
+    //Future<RuntimePlugins> runtimePlugins() async
+    test('test runtimePlugins', () async {
+      // TODO
+    });
+
     // What a GGUF repo runs as on this machine, before anything is downloaded.
     //
     // For llama.cpp: the repo's file list read from Hugging Face, and 64 KB of one weights file's header for its architecture. Answers the quant picked (Q4_K_M when none is named), every quant with its size and whether it fits in about three quarters of the machine's memory, the vision projector and the speculative-decoding draft the repo ships (with the `--spec-type` its name means), and the layout chosen — `alt` when the repo also carries the weights as `.gguf_file` and only that layout is one the installed llama.cpp knows. A repo whose architecture the installed llama.cpp cannot load is a 400 with `code: unsupported_arch`. Nothing is saved; a start pulls the same recipe. 
     //
     //Future<RuntimeRecipe> runtimeRecipe(String model, { String service }) async
     test('test runtimeRecipe', () async {
+      // TODO
+    });
+
+    // Remove an engine brought as a manifest — stopped first. A shipped one cannot be removed, only replaced.
+    //
+    //Future<RuntimePlugins> runtimeRemovePlugin(String id) async
+    test('test runtimeRemovePlugin', () async {
       // TODO
     });
 

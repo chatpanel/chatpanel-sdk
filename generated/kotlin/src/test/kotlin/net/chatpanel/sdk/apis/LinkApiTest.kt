@@ -37,6 +37,9 @@ import net.chatpanel.sdk.models.LinkPairResult
 import net.chatpanel.sdk.models.LinkPartnerFile
 import net.chatpanel.sdk.models.LinkRouteRequest
 import net.chatpanel.sdk.models.LinkStatus
+import net.chatpanel.sdk.models.LinkTailscaleSetup200Response
+import net.chatpanel.sdk.models.LinkTailscaleSetupRequest
+import net.chatpanel.sdk.models.TailscaleState
 
 class LinkApiTest : ShouldSpec() {
     init {
@@ -117,6 +120,21 @@ class LinkApiTest : ShouldSpec() {
         should("test linkStatus") {
             // uncomment below to test linkStatus
             //val result : LinkStatus = apiInstance.linkStatus()
+            //result shouldBe ("TODO")
+        }
+
+        // to test linkTailscale
+        should("test linkTailscale") {
+            // uncomment below to test linkTailscale
+            //val result : TailscaleState = apiInstance.linkTailscale()
+            //result shouldBe ("TODO")
+        }
+
+        // to test linkTailscaleSetup
+        should("test linkTailscaleSetup") {
+            // uncomment below to test linkTailscaleSetup
+            //val linkTailscaleSetupRequest : LinkTailscaleSetupRequest =  // LinkTailscaleSetupRequest | 
+            //val result : LinkTailscaleSetup200Response = apiInstance.linkTailscaleSetup(linkTailscaleSetupRequest)
             //result shouldBe ("TODO")
         }
 

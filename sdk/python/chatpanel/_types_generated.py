@@ -1529,6 +1529,23 @@ class LinkRouteRequest(TypedDict, total=False):
     fallback: NotRequired[bool]  # A tunnel route keeps ChatPanel Link as the phones' fallback unless false.
 
 
+class RuntimePlugins(TypedDict, total=False):
+    """RuntimePlugins"""
+    ok: NotRequired[bool]
+    engines: NotRequired[List[Dict[str, Any]]]
+    refused: NotRequired[List[Dict[str, Any]]]
+
+
+class TailscaleState(TypedDict, total=False):
+    """TailscaleState"""
+    state: Literal["missing", "stopped", "no-https", "ready", "serving"]
+    address: NotRequired[Union[str, None]]  # This computer's https://…ts.net origin.
+    tailnet: NotRequired[str]  # The tailnet's DNS name (never its owner's email).
+    serving: NotRequired[bool]
+    servingOther: NotRequired[str]  # Another target already on the Link path — setting up replaces it.
+    why: NotRequired[str]  # What the person does about a state that is not ready.
+
+
 class LinkApproval(TypedDict, total=False):
     """LinkApproval"""
     id: str

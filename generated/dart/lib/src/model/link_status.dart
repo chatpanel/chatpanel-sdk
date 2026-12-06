@@ -25,8 +25,8 @@ part 'link_status.g.dart';
 /// * [pairing] - A phone code waiting to be scanned.
 /// * [partnerPairing] - A partner code waiting to be used.
 /// * [agentSessions] 
-@BuiltValue()
-abstract class LinkStatus implements Built<LinkStatus, LinkStatusBuilder> {
+@BuiltValue(instantiable: false)
+abstract class LinkStatus  {
   @BuiltValueField(wireName: r'enabled')
   bool get enabled;
 
@@ -62,20 +62,13 @@ abstract class LinkStatus implements Built<LinkStatus, LinkStatusBuilder> {
   @BuiltValueField(wireName: r'agentSessions')
   bool? get agentSessions;
 
-  LinkStatus._();
-
-  factory LinkStatus([void updates(LinkStatusBuilder b)]) = _$LinkStatus;
-
-  @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(LinkStatusBuilder b) => b;
-
   @BuiltValueSerializer(custom: true)
   static Serializer<LinkStatus> get serializer => _$LinkStatusSerializer();
 }
 
 class _$LinkStatusSerializer implements PrimitiveSerializer<LinkStatus> {
   @override
-  final Iterable<Type> types = const [LinkStatus, _$LinkStatus];
+  final Iterable<Type> types = const [LinkStatus];
 
   @override
   final String wireName = r'LinkStatus';
@@ -167,6 +160,47 @@ class _$LinkStatusSerializer implements PrimitiveSerializer<LinkStatus> {
     FullType specifiedType = FullType.unspecified,
   }) {
     return _serializeProperties(serializers, object, specifiedType: specifiedType).toList();
+  }
+
+  @override
+  LinkStatus deserialize(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    return serializers.deserialize(serialized, specifiedType: FullType($LinkStatus)) as $LinkStatus;
+  }
+}
+
+
+/// a concrete implementation of [LinkStatus], since [LinkStatus] is not instantiable
+@BuiltValue(instantiable: true)
+abstract class $LinkStatus implements LinkStatus, Built<$LinkStatus, $LinkStatusBuilder> {
+  $LinkStatus._();
+
+  factory $LinkStatus([void Function($LinkStatusBuilder)? updates]) = _$$LinkStatus;
+
+  @BuiltValueHook(initializeBuilder: true)
+  static void _defaults($LinkStatusBuilder b) => b;
+
+  @BuiltValueSerializer(custom: true)
+  static Serializer<$LinkStatus> get serializer => _$$LinkStatusSerializer();
+}
+
+class _$$LinkStatusSerializer implements PrimitiveSerializer<$LinkStatus> {
+  @override
+  final Iterable<Type> types = const [$LinkStatus, _$$LinkStatus];
+
+  @override
+  final String wireName = r'$LinkStatus';
+
+  @override
+  Object serialize(
+    Serializers serializers,
+    $LinkStatus object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    return serializers.serialize(object, specifiedType: FullType(LinkStatus))!;
   }
 
   void _deserializeProperties(
@@ -276,12 +310,12 @@ class _$LinkStatusSerializer implements PrimitiveSerializer<LinkStatus> {
   }
 
   @override
-  LinkStatus deserialize(
+  $LinkStatus deserialize(
     Serializers serializers,
     Object serialized, {
     FullType specifiedType = FullType.unspecified,
   }) {
-    final result = LinkStatusBuilder();
+    final result = $LinkStatusBuilder();
     final serializedList = (serialized as Iterable<Object?>).toList();
     final unhandled = <Object?>[];
     _deserializeProperties(
@@ -295,5 +329,4 @@ class _$LinkStatusSerializer implements PrimitiveSerializer<LinkStatus> {
     return result.build();
   }
 }
-
 

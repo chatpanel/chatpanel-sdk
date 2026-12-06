@@ -37,6 +37,9 @@ import net.chatpanel.sdk.models.LinkPairResult
 import net.chatpanel.sdk.models.LinkPartnerFile
 import net.chatpanel.sdk.models.LinkRouteRequest
 import net.chatpanel.sdk.models.LinkStatus
+import net.chatpanel.sdk.models.LinkTailscaleSetup200Response
+import net.chatpanel.sdk.models.LinkTailscaleSetupRequest
+import net.chatpanel.sdk.models.TailscaleState
 
 import com.squareup.moshi.Json
 
@@ -779,6 +782,150 @@ open class LinkApi(basePath: kotlin.String = defaultBasePath, client: Call.Facto
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/link",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v1/link/tailscale
+     * Where this computer stands on its tailnet — what Settings shows beside the Tailscale route.
+     * The gateway asks the person&#39;s own Tailscale CLI (status and serve status) and answers one state — missing, stopped, no-https, ready or serving — with this computer&#39;s https://…ts.net address and what to do when it is not ready.
+     * @return TailscaleState
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun linkTailscale() : TailscaleState {
+        val localVarResponse = linkTailscaleWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as TailscaleState
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/link/tailscale
+     * Where this computer stands on its tailnet — what Settings shows beside the Tailscale route.
+     * The gateway asks the person&#39;s own Tailscale CLI (status and serve status) and answers one state — missing, stopped, no-https, ready or serving — with this computer&#39;s https://…ts.net address and what to do when it is not ready.
+     * @return ApiResponse<TailscaleState?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun linkTailscaleWithHttpInfo() : ApiResponse<TailscaleState?> {
+        val localVariableConfig = linkTailscaleRequestConfig()
+
+        return request<Unit, TailscaleState>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation linkTailscale
+     *
+     * @return RequestConfig
+     */
+    fun linkTailscaleRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/link/tailscale",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/link/tailscale
+     * Set Tailscale up as the route in one call, or take it back.
+     * &#x60;setup&#x60; publishes ONLY the Link path on the tailnet (tailscale serve, never funnel) and makes it the route, ChatPanel Link kept as the fallback unless &#x60;fallback&#x60; is false. &#x60;remove&#x60; takes back that path alone and returns the route to ChatPanel Link. Never from a paired phone.
+     * @param linkTailscaleSetupRequest 
+     * @return LinkTailscaleSetup200Response
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun linkTailscaleSetup(linkTailscaleSetupRequest: LinkTailscaleSetupRequest) : LinkTailscaleSetup200Response {
+        val localVarResponse = linkTailscaleSetupWithHttpInfo(linkTailscaleSetupRequest = linkTailscaleSetupRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as LinkTailscaleSetup200Response
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/link/tailscale
+     * Set Tailscale up as the route in one call, or take it back.
+     * &#x60;setup&#x60; publishes ONLY the Link path on the tailnet (tailscale serve, never funnel) and makes it the route, ChatPanel Link kept as the fallback unless &#x60;fallback&#x60; is false. &#x60;remove&#x60; takes back that path alone and returns the route to ChatPanel Link. Never from a paired phone.
+     * @param linkTailscaleSetupRequest 
+     * @return ApiResponse<LinkTailscaleSetup200Response?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun linkTailscaleSetupWithHttpInfo(linkTailscaleSetupRequest: LinkTailscaleSetupRequest) : ApiResponse<LinkTailscaleSetup200Response?> {
+        val localVariableConfig = linkTailscaleSetupRequestConfig(linkTailscaleSetupRequest = linkTailscaleSetupRequest)
+
+        return request<LinkTailscaleSetupRequest, LinkTailscaleSetup200Response>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation linkTailscaleSetup
+     *
+     * @param linkTailscaleSetupRequest 
+     * @return RequestConfig
+     */
+    fun linkTailscaleSetupRequestConfig(linkTailscaleSetupRequest: LinkTailscaleSetupRequest) : RequestConfig<LinkTailscaleSetupRequest> {
+        val localVariableBody = linkTailscaleSetupRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/link/tailscale",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

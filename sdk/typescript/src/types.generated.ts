@@ -2246,6 +2246,38 @@ export interface LinkRouteRequest {
   fallback?: boolean;
 }
 
+export interface RuntimePlugins {
+  ok?: boolean;
+  engines?: Array<{
+    id: string;
+    label: string;
+    /** local | remote for a manifest; local | container for a built-in. */
+    kind: string;
+    builtin?: boolean;
+    /** shipped | own */
+    source?: string;
+    provides?: Array<string>;
+    [key: string]: unknown;
+  }>;
+  refused?: Array<{
+    file?: string;
+    error?: string;
+  }>;
+}
+
+export interface TailscaleState {
+  state: "missing" | "stopped" | "no-https" | "ready" | "serving";
+  /** This computer's https://…ts.net origin. */
+  address?: string | null;
+  /** The tailnet's DNS name (never its owner's email). */
+  tailnet?: string;
+  serving?: boolean;
+  /** Another target already on the Link path — setting up replaces it. */
+  servingOther?: string;
+  /** What the person does about a state that is not ready. */
+  why?: string;
+}
+
 export interface LinkApproval {
   id: string;
   /** The partner whose agent asks. */

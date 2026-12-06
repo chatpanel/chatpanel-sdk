@@ -74,6 +74,9 @@ export const OPERATIONS = {
   "runtime.recipe": { id: "runtime.recipe", method: "GET", path: "/v1/runtime/recipe", auth: "token", since: "0.122.0", stream: null, pathParams: [], queryParams: ["service","model"] },
   "runtime.plan": { id: "runtime.plan", method: "GET", path: "/v1/runtime/plan", auth: "open", since: "0.74.0", stream: null, pathParams: [], queryParams: ["service","model","ctx","need_mb"] },
   "runtime.engine": { id: "runtime.engine", method: "POST", path: "/v1/runtime/engines/{name}", auth: "token", since: "0.19.0", stream: null, pathParams: ["name"], queryParams: [] },
+  "runtime.plugins": { id: "runtime.plugins", method: "GET", path: "/v1/runtime/plugins", auth: "token", since: "0.166.0", stream: null, pathParams: [], queryParams: [] },
+  "runtime.addPlugin": { id: "runtime.addPlugin", method: "POST", path: "/v1/runtime/plugins", auth: "token", since: "0.166.0", stream: null, pathParams: [], queryParams: [] },
+  "runtime.removePlugin": { id: "runtime.removePlugin", method: "DELETE", path: "/v1/runtime/plugins/{id}", auth: "token", since: "0.166.0", stream: null, pathParams: ["id"], queryParams: [] },
   "runtime.service": { id: "runtime.service", method: "POST", path: "/v1/runtime/services/{id}", auth: "token", since: "0.19.0", stream: null, pathParams: ["id"], queryParams: [] },
   "capabilities.detect": { id: "capabilities.detect", method: "POST", path: "/v1/detect", auth: "open", since: "0.13.0", stream: null, pathParams: [], queryParams: [] },
   "capabilities.rerank": { id: "capabilities.rerank", method: "POST", path: "/v1/rerank", auth: "open", since: "0.20.0", stream: null, pathParams: [], queryParams: [] },
@@ -158,6 +161,8 @@ export const OPERATIONS = {
   "link.status": { id: "link.status", method: "GET", path: "/v1/link", auth: "token", since: "0.60.0", stream: null, pathParams: [], queryParams: [] },
   "link.pair": { id: "link.pair", method: "POST", path: "/v1/link/pair", auth: "token", since: "0.60.0", stream: null, pathParams: [], queryParams: [] },
   "link.route": { id: "link.route", method: "POST", path: "/v1/link/route", auth: "token", since: "0.65.0", stream: null, pathParams: [], queryParams: [] },
+  "link.tailscale": { id: "link.tailscale", method: "GET", path: "/v1/link/tailscale", auth: "token", since: "0.168.0", stream: null, pathParams: [], queryParams: [] },
+  "link.tailscaleSetup": { id: "link.tailscaleSetup", method: "POST", path: "/v1/link/tailscale", auth: "token", since: "0.168.0", stream: null, pathParams: [], queryParams: [] },
   "link.removeDevice": { id: "link.removeDevice", method: "DELETE", path: "/v1/link/devices/{deviceId}", auth: "token", since: "0.60.0", stream: null, pathParams: ["deviceId"], queryParams: [] },
   "link.approvals": { id: "link.approvals", method: "GET", path: "/v1/link/approvals", auth: "token", since: "0.91.0", stream: null, pathParams: [], queryParams: [] },
   "link.approvalsStream": { id: "link.approvalsStream", method: "GET", path: "/v1/link/approvals/stream", auth: "token", since: "0.91.0", stream: "sse", pathParams: [], queryParams: [] },
@@ -743,6 +748,21 @@ export class RuntimeApi {
   }, opts?: RequestOptions): Promise<T.RuntimeActionResult> {
     return this.rt.request(OPERATIONS["runtime.engine"], { path: { name }, query: undefined, headers: opts?.headers, body: body, opts });
   }
+  /** Every engine — a brought one's manifest, a built-in's summary — and the manifests refused, with their reasons. Engines brought as manifests (events engine-manifest.js; hub docs/runtime-plugins.md) are listed beside the built-in ones. A manifest that does not validate is never half-loaded; it is listed under `refused`. — Requires the gateway token. Gateway 0.166.0+. */
+  plugins(opts?: RequestOptions): Promise<T.RuntimePlugins> {
+    return this.rt.request(OPERATIONS["runtime.plugins"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Bring an engine — a manifest validated, then saved to ~/.chatpanel/engines (0600). The machine's owner only. A local manifest names a program to run, so only the gateway's own credential may add one — never an agent, an issued key or a linked phone. Its install command is shown to the person, never run. — Requires the gateway token. Gateway 0.166.0+. */
+  addPlugin(body: {
+    /** An engine manifest */
+    manifest: Record<string, never>;
+  }, opts?: RequestOptions): Promise<T.RuntimePlugins> {
+    return this.rt.request(OPERATIONS["runtime.addPlugin"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Remove an engine brought as a manifest — stopped first. A shipped one cannot be removed, only replaced. — Requires the gateway token. Gateway 0.166.0+. */
+  removePlugin(id: string, opts?: RequestOptions): Promise<T.RuntimePlugins> {
+    return this.rt.request(OPERATIONS["runtime.removePlugin"], { path: { id }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
   /** Start or stop a catalogue service, or pick a capability container's model — each runs loopback-only and the gateway points at it. `{ action: 'start' | 'stop' }`. `start` brings the engine up if it is not, runs the service's container from its kit (SearXNG: `127.0.0.1:8888`, JSON on, the limiter off, a random secret, capabilities dropped; `reranker` on 8889 and `opendecision` on 8890 with the shared model cache mounted, gateway 0.20+) — the first start pulls the image — waits for it to answer, and sets the config that points the gateway at it (`search.searxng.url`; `capabilities.rerank` / `capabilities.decide`, so `/v1/rerank` and `/v1/decide` are served and listed). `stop` stops the container and clears what it set. `{ action: 'model', model }` (gateway 0.22+) picks the model a capability container runs — an id from its catalogue (`GET /v1/runtime` `services.<id>.models`) or a Hugging Face `owner/name` — gated by the container ENGINE's memory (a model it cannot hold is refused with the command that raises the ceiling); the container is re-created with the pick and restarted when it ran. — Requires the gateway token. Gateway 0.19.0+. */
   service(id: string, body: {
     action?: "start" | "stop" | "model";
@@ -1293,6 +1313,20 @@ export class LinkApi {
   /** How devices reach this computer — ChatPanel Link, the person's own relay, Tailscale or Cloudflare Tunnel. Checked, saved in the gateway's config and applied without a restart. Phones follow it; partner devices keep the route they were paired on, and the answer lists which is on which. — Requires the gateway token. Gateway 0.65.0+. */
   route(body: T.LinkRouteRequest, opts?: RequestOptions): Promise<T.LinkStatus> {
     return this.rt.request(OPERATIONS["link.route"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Where this computer stands on its tailnet — what Settings shows beside the Tailscale route. The gateway asks the person's own Tailscale CLI (status and serve status) and answers one state — missing, stopped, no-https, ready or serving — with this computer's https://…ts.net address and what to do when it is not ready. — Requires the gateway token. Gateway 0.168.0+. */
+  tailscale(opts?: RequestOptions): Promise<T.TailscaleState> {
+    return this.rt.request(OPERATIONS["link.tailscale"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Set Tailscale up as the route in one call, or take it back. `setup` publishes ONLY the Link path on the tailnet (tailscale serve, never funnel) and makes it the route, ChatPanel Link kept as the fallback unless `fallback` is false. `remove` takes back that path alone and returns the route to ChatPanel Link. Never from a paired phone. — Requires the gateway token. Gateway 0.168.0+. */
+  tailscaleSetup(body: {
+    action: "setup" | "remove";
+    /** Keep ChatPanel Link as the phones' fallback (default true). */
+    fallback?: boolean;
+  }, opts?: RequestOptions): Promise<(T.LinkStatus) & ({
+    tailscale?: T.TailscaleState;
+  })> {
+    return this.rt.request(OPERATIONS["link.tailscaleSetup"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
   }
   /** Remove a paired device now — its relay room, its key and its open connection. — Requires the gateway token. Gateway 0.60.0+. */
   removeDevice(deviceId: string, opts?: RequestOptions): Promise<{

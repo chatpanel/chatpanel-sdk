@@ -29,9 +29,11 @@ import okhttp3.HttpUrl
 
 import net.chatpanel.sdk.models.ErrorResponse
 import net.chatpanel.sdk.models.RuntimeActionResult
+import net.chatpanel.sdk.models.RuntimeAddPluginRequest
 import net.chatpanel.sdk.models.RuntimeDocument
 import net.chatpanel.sdk.models.RuntimeEngineRequest
 import net.chatpanel.sdk.models.RuntimePlan
+import net.chatpanel.sdk.models.RuntimePlugins
 import net.chatpanel.sdk.models.RuntimeRecipe
 import net.chatpanel.sdk.models.RuntimeServiceRequest
 
@@ -57,6 +59,80 @@ open class RuntimeApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
         val defaultBasePath: String by lazy {
             System.getProperties().getProperty(ApiClient.BASE_URL_KEY, "http://127.0.0.1:4320")
         }
+    }
+
+    /**
+     * POST /v1/runtime/plugins
+     * Bring an engine — a manifest validated, then saved to ~/.chatpanel/engines (0600). The machine&#39;s owner only.
+     * A local manifest names a program to run, so only the gateway&#39;s own credential may add one — never an agent, an issued key or a linked phone. Its install command is shown to the person, never run.
+     * @param runtimeAddPluginRequest 
+     * @return RuntimePlugins
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun runtimeAddPlugin(runtimeAddPluginRequest: RuntimeAddPluginRequest) : RuntimePlugins {
+        val localVarResponse = runtimeAddPluginWithHttpInfo(runtimeAddPluginRequest = runtimeAddPluginRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as RuntimePlugins
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/runtime/plugins
+     * Bring an engine — a manifest validated, then saved to ~/.chatpanel/engines (0600). The machine&#39;s owner only.
+     * A local manifest names a program to run, so only the gateway&#39;s own credential may add one — never an agent, an issued key or a linked phone. Its install command is shown to the person, never run.
+     * @param runtimeAddPluginRequest 
+     * @return ApiResponse<RuntimePlugins?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun runtimeAddPluginWithHttpInfo(runtimeAddPluginRequest: RuntimeAddPluginRequest) : ApiResponse<RuntimePlugins?> {
+        val localVariableConfig = runtimeAddPluginRequestConfig(runtimeAddPluginRequest = runtimeAddPluginRequest)
+
+        return request<RuntimeAddPluginRequest, RuntimePlugins>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation runtimeAddPlugin
+     *
+     * @param runtimeAddPluginRequest 
+     * @return RequestConfig
+     */
+    fun runtimeAddPluginRequestConfig(runtimeAddPluginRequest: RuntimeAddPluginRequest) : RequestConfig<RuntimeAddPluginRequest> {
+        val localVariableBody = runtimeAddPluginRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/runtime/plugins",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
     }
 
     /**
@@ -250,6 +326,76 @@ open class RuntimeApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
     }
 
     /**
+     * GET /v1/runtime/plugins
+     * Every engine — a brought one&#39;s manifest, a built-in&#39;s summary — and the manifests refused, with their reasons.
+     * Engines brought as manifests (events engine-manifest.js; hub docs/runtime-plugins.md) are listed beside the built-in ones. A manifest that does not validate is never half-loaded; it is listed under &#x60;refused&#x60;.
+     * @return RuntimePlugins
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun runtimePlugins() : RuntimePlugins {
+        val localVarResponse = runtimePluginsWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as RuntimePlugins
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/runtime/plugins
+     * Every engine — a brought one&#39;s manifest, a built-in&#39;s summary — and the manifests refused, with their reasons.
+     * Engines brought as manifests (events engine-manifest.js; hub docs/runtime-plugins.md) are listed beside the built-in ones. A manifest that does not validate is never half-loaded; it is listed under &#x60;refused&#x60;.
+     * @return ApiResponse<RuntimePlugins?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun runtimePluginsWithHttpInfo() : ApiResponse<RuntimePlugins?> {
+        val localVariableConfig = runtimePluginsRequestConfig()
+
+        return request<Unit, RuntimePlugins>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation runtimePlugins
+     *
+     * @return RequestConfig
+     */
+    fun runtimePluginsRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/runtime/plugins",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
      * GET /v1/runtime/recipe
      * What a GGUF repo runs as on this machine, before anything is downloaded.
      * For llama.cpp: the repo&#39;s file list read from Hugging Face, and 64 KB of one weights file&#39;s header for its architecture. Answers the quant picked (Q4_K_M when none is named), every quant with its size and whether it fits in about three quarters of the machine&#39;s memory, the vision projector and the speculative-decoding draft the repo ships (with the &#x60;--spec-type&#x60; its name means), and the layout chosen — &#x60;alt&#x60; when the repo also carries the weights as &#x60;.gguf_file&#x60; and only that layout is one the installed llama.cpp knows. A repo whose architecture the installed llama.cpp cannot load is a 400 with &#x60;code: unsupported_arch&#x60;. Nothing is saved; a start pulls the same recipe. 
@@ -324,6 +470,79 @@ open class RuntimeApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/runtime/recipe",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * DELETE /v1/runtime/plugins/{id}
+     * Remove an engine brought as a manifest — stopped first. A shipped one cannot be removed, only replaced.
+     * 
+     * @param id 
+     * @return RuntimePlugins
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun runtimeRemovePlugin(id: kotlin.String) : RuntimePlugins {
+        val localVarResponse = runtimeRemovePluginWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as RuntimePlugins
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * DELETE /v1/runtime/plugins/{id}
+     * Remove an engine brought as a manifest — stopped first. A shipped one cannot be removed, only replaced.
+     * 
+     * @param id 
+     * @return ApiResponse<RuntimePlugins?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun runtimeRemovePluginWithHttpInfo(id: kotlin.String) : ApiResponse<RuntimePlugins?> {
+        val localVariableConfig = runtimeRemovePluginRequestConfig(id = id)
+
+        return request<Unit, RuntimePlugins>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation runtimeRemovePlugin
+     *
+     * @param id 
+     * @return RequestConfig
+     */
+    fun runtimeRemovePluginRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/runtime/plugins/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

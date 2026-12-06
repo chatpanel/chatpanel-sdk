@@ -91,6 +91,24 @@ void main() {
       // TODO
     });
 
+    // Where this computer stands on its tailnet — what Settings shows beside the Tailscale route.
+    //
+    // The gateway asks the person's own Tailscale CLI (status and serve status) and answers one state — missing, stopped, no-https, ready or serving — with this computer's https://…ts.net address and what to do when it is not ready.
+    //
+    //Future<TailscaleState> linkTailscale() async
+    test('test linkTailscale', () async {
+      // TODO
+    });
+
+    // Set Tailscale up as the route in one call, or take it back.
+    //
+    // `setup` publishes ONLY the Link path on the tailnet (tailscale serve, never funnel) and makes it the route, ChatPanel Link kept as the fallback unless `fallback` is false. `remove` takes back that path alone and returns the route to ChatPanel Link. Never from a paired phone.
+    //
+    //Future<LinkTailscaleSetup200Response> linkTailscaleSetup(LinkTailscaleSetupRequest linkTailscaleSetupRequest) async
+    test('test linkTailscaleSetup', () async {
+      // TODO
+    });
+
     // Put a file in the partner's folder — its data, a skill, a subagent or instructions.
     //
     // The body is the file's bytes. Refused (400): a path outside what a partner may hold (`.claude/settings*.json`, hooks, `.mcp.json`, `.codex/` among them), and a skill or subagent whose front matter would widen what the agent may do (`allowed-tools`, `hooks`, `permissionMode`, `mcpServers`). Refused (403): a path through a link in the folder. Written atomically, readable by the owner alone. Up to the gateway's body limit (413 past it). 

@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.58.0
+  version: 0.59.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -1564,6 +1564,66 @@ paths:
         '200': { description: Started, or already running (`already: true`)., content: { application/json: { schema: { $ref: '#/components/schemas/RuntimeActionResult' } } } }
         '400': { description: Could not start; `install` when the engine is not installed., content: { application/json: { schema: { $ref: '#/components/schemas/RuntimeActionResult' } } } }
         '403': { $ref: '#/components/responses/Forbidden' }
+
+  /v1/runtime/plugins:
+    get:
+      operationId: runtime.plugins
+      tags: [runtime]
+      summary: Every engine — a brought one's manifest, a built-in's summary — and the manifests refused, with their reasons.
+      description: Engines brought as manifests (events engine-manifest.js; hub docs/runtime-plugins.md) are listed beside the built-in ones. A manifest that does not validate is never half-loaded; it is listed under `refused`.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.166.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      responses:
+        '200':
+          description: The engines and the refused manifests.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RuntimePlugins' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      operationId: runtime.addPlugin
+      tags: [runtime]
+      summary: Bring an engine — a manifest validated, then saved to ~/.chatpanel/engines (0600). The machine's owner only.
+      description: A local manifest names a program to run, so only the gateway's own credential may add one — never an agent, an issued key or a linked phone. Its install command is shown to the person, never run.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.166.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [manifest]
+              properties:
+                manifest: { type: object, description: An engine manifest, schema 1 (events engine-manifest.js). }
+      responses:
+        '200':
+          description: Saved; the engines as now listed.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RuntimePlugins' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/runtime/plugins/{id}:
+    delete:
+      operationId: runtime.removePlugin
+      tags: [runtime]
+      summary: Remove an engine brought as a manifest — stopped first. A shipped one cannot be removed, only replaced.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.166.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, maxLength: 40 } }
+      responses:
+        '200':
+          description: Removed; the engines as now listed.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RuntimePlugins' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
 
   /v1/runtime/services/{id}:
     post:
@@ -3958,6 +4018,57 @@ paths:
         '400': { $ref: '#/components/responses/Error' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '409': { $ref: '#/components/responses/Error' }
+  /v1/link/tailscale:
+    get:
+      operationId: link.tailscale
+      tags: [link]
+      summary: Where this computer stands on its tailnet — what Settings shows beside the Tailscale route.
+      description: The gateway asks the person's own Tailscale CLI (status and serve status) and answers one state — missing, stopped, no-https, ready or serving — with this computer's https://…ts.net address and what to do when it is not ready.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.168.0'
+      x-chatpanel-scope: paired devices
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      responses:
+        '200':
+          description: The tailnet state.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TailscaleState' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      operationId: link.tailscaleSetup
+      tags: [link]
+      summary: Set Tailscale up as the route in one call, or take it back.
+      description: "`setup` publishes ONLY the Link path on the tailnet (tailscale serve, never funnel) and makes it the route, ChatPanel Link kept as the fallback unless `fallback` is false. `remove` takes back that path alone and returns the route to ChatPanel Link. Never from a paired phone."
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.168.0'
+      x-chatpanel-scope: paired devices
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action]
+              properties:
+                action: { type: string, enum: [setup, remove] }
+                fallback: { type: boolean, description: Keep ChatPanel Link as the phones' fallback (default true). }
+      responses:
+        '200':
+          description: The route now in effect, with the tailnet state.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - { $ref: '#/components/schemas/LinkStatus' }
+                  - type: object
+                    properties:
+                      tailscale: { $ref: '#/components/schemas/TailscaleState' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Error' }
+        '502': { $ref: '#/components/responses/Error' }
   /v1/link/devices/{deviceId}:
     delete:
       operationId: link.removeDevice
@@ -6403,6 +6514,40 @@ components:
         route: { type: string, enum: [link, relay, tailscale, cloudflare] }
         url: { type: string, description: The relay (relay) or this computer's tunnel address (tailscale, cloudflare). }
         fallback: { type: boolean, description: A tunnel route keeps ChatPanel Link as the phones' fallback unless false. }
+    RuntimePlugins:
+      type: object
+      properties:
+        ok: { type: boolean }
+        engines:
+          type: array
+          items:
+            type: object
+            required: [id, label, kind]
+            properties:
+              id: { type: string }
+              label: { type: string }
+              kind: { type: string, description: "local | remote for a manifest; local | container for a built-in." }
+              builtin: { type: boolean }
+              source: { type: string, description: shipped | own, for a manifest. }
+              provides: { type: array, items: { type: string } }
+            additionalProperties: true
+        refused:
+          type: array
+          items:
+            type: object
+            properties:
+              file: { type: string }
+              error: { type: string }
+    TailscaleState:
+      type: object
+      required: [state]
+      properties:
+        state: { type: string, enum: [missing, stopped, no-https, ready, serving] }
+        address: { type: [string, 'null'], description: "This computer's https://…ts.net origin." }
+        tailnet: { type: string, description: The tailnet's DNS name (never its owner's email). }
+        serving: { type: boolean }
+        servingOther: { type: string, description: Another target already on the Link path — setting up replaces it. }
+        why: { type: string, description: What the person does about a state that is not ready. }
     LinkApproval:
       type: object
       required: [id, partner, title, body, createdAt, expiresAt]

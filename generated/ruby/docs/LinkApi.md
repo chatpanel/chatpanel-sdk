@@ -14,6 +14,8 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**link_remove_device**](LinkApi.md#link_remove_device) | **DELETE** /v1/link/devices/{deviceId} | Remove a paired device now — its relay room, its key and its open connection. |
 | [**link_route**](LinkApi.md#link_route) | **POST** /v1/link/route | How devices reach this computer — ChatPanel Link, the person&#39;s own relay, Tailscale or Cloudflare Tunnel. |
 | [**link_status**](LinkApi.md#link_status) | **GET** /v1/link | The Link route and every paired device — phones and partner servers — with what each may reach. |
+| [**link_tailscale**](LinkApi.md#link_tailscale) | **GET** /v1/link/tailscale | Where this computer stands on its tailnet — what Settings shows beside the Tailscale route. |
+| [**link_tailscale_setup**](LinkApi.md#link_tailscale_setup) | **POST** /v1/link/tailscale | Set Tailscale up as the route in one call, or take it back. |
 | [**link_write_file**](LinkApi.md#link_write_file) | **PUT** /v1/link/files/{path} | Put a file in the partner&#39;s folder — its data, a skill, a subagent or instructions. |
 
 
@@ -740,6 +742,151 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## link_tailscale
+
+> <TailscaleState> link_tailscale
+
+Where this computer stands on its tailnet — what Settings shows beside the Tailscale route.
+
+The gateway asks the person's own Tailscale CLI (status and serve status) and answers one state — missing, stopped, no-https, ready or serving — with this computer's https://…ts.net address and what to do when it is not ready.
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::LinkApi.new
+
+begin
+  # Where this computer stands on its tailnet — what Settings shows beside the Tailscale route.
+  result = api_instance.link_tailscale
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling LinkApi->link_tailscale: #{e}"
+end
+```
+
+#### Using the link_tailscale_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<TailscaleState>, Integer, Hash)> link_tailscale_with_http_info
+
+```ruby
+begin
+  # Where this computer stands on its tailnet — what Settings shows beside the Tailscale route.
+  data, status_code, headers = api_instance.link_tailscale_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <TailscaleState>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling LinkApi->link_tailscale_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**TailscaleState**](TailscaleState.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## link_tailscale_setup
+
+> <LinkTailscaleSetup200Response> link_tailscale_setup(link_tailscale_setup_request)
+
+Set Tailscale up as the route in one call, or take it back.
+
+`setup` publishes ONLY the Link path on the tailnet (tailscale serve, never funnel) and makes it the route, ChatPanel Link kept as the fallback unless `fallback` is false. `remove` takes back that path alone and returns the route to ChatPanel Link. Never from a paired phone.
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::LinkApi.new
+link_tailscale_setup_request = ChatPanel::LinkTailscaleSetupRequest.new({action: 'setup'}) # LinkTailscaleSetupRequest | 
+
+begin
+  # Set Tailscale up as the route in one call, or take it back.
+  result = api_instance.link_tailscale_setup(link_tailscale_setup_request)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling LinkApi->link_tailscale_setup: #{e}"
+end
+```
+
+#### Using the link_tailscale_setup_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<LinkTailscaleSetup200Response>, Integer, Hash)> link_tailscale_setup_with_http_info(link_tailscale_setup_request)
+
+```ruby
+begin
+  # Set Tailscale up as the route in one call, or take it back.
+  data, status_code, headers = api_instance.link_tailscale_setup_with_http_info(link_tailscale_setup_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <LinkTailscaleSetup200Response>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling LinkApi->link_tailscale_setup_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **link_tailscale_setup_request** | [**LinkTailscaleSetupRequest**](LinkTailscaleSetupRequest.md) |  |  |
+
+### Return type
+
+[**LinkTailscaleSetup200Response**](LinkTailscaleSetup200Response.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 

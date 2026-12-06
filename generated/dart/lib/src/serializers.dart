@@ -241,6 +241,8 @@ import 'package:chatpanel/src/model/link_partner_file.dart';
 import 'package:chatpanel/src/model/link_partner_preview.dart';
 import 'package:chatpanel/src/model/link_route_request.dart';
 import 'package:chatpanel/src/model/link_status.dart';
+import 'package:chatpanel/src/model/link_tailscale_setup200_response.dart';
+import 'package:chatpanel/src/model/link_tailscale_setup_request.dart';
 import 'package:chatpanel/src/model/memory.dart';
 import 'package:chatpanel/src/model/memory_forget200_response.dart';
 import 'package:chatpanel/src/model/memory_forget_request.dart';
@@ -300,12 +302,16 @@ import 'package:chatpanel/src/model/retrieval_search_alias200_response.dart';
 import 'package:chatpanel/src/model/retrieval_search_alias200_response_data_inner.dart';
 import 'package:chatpanel/src/model/run_event.dart';
 import 'package:chatpanel/src/model/runtime_action_result.dart';
+import 'package:chatpanel/src/model/runtime_add_plugin_request.dart';
 import 'package:chatpanel/src/model/runtime_document.dart';
 import 'package:chatpanel/src/model/runtime_document_bridge.dart';
 import 'package:chatpanel/src/model/runtime_document_processes.dart';
 import 'package:chatpanel/src/model/runtime_engine_request.dart';
 import 'package:chatpanel/src/model/runtime_plan.dart';
 import 'package:chatpanel/src/model/runtime_plan_live.dart';
+import 'package:chatpanel/src/model/runtime_plugins.dart';
+import 'package:chatpanel/src/model/runtime_plugins_engines_inner.dart';
+import 'package:chatpanel/src/model/runtime_plugins_refused_inner.dart';
 import 'package:chatpanel/src/model/runtime_recipe.dart';
 import 'package:chatpanel/src/model/runtime_recipe_draft.dart';
 import 'package:chatpanel/src/model/runtime_recipe_projector.dart';
@@ -325,6 +331,7 @@ import 'package:chatpanel/src/model/skills_list200_response.dart';
 import 'package:chatpanel/src/model/skills_quarantined200_response.dart';
 import 'package:chatpanel/src/model/smart_search_request.dart';
 import 'package:chatpanel/src/model/smart_search_response.dart';
+import 'package:chatpanel/src/model/tailscale_state.dart';
 import 'package:chatpanel/src/model/team_run.dart';
 import 'package:chatpanel/src/model/team_run_create.dart';
 import 'package:chatpanel/src/model/teams_answer_request.dart';
@@ -576,7 +583,9 @@ part 'serializers.g.dart';
   LinkPartnerFile,
   LinkPartnerPreview,
   LinkRouteRequest,
-  LinkStatus,
+  LinkStatus,$LinkStatus,
+  LinkTailscaleSetup200Response,
+  LinkTailscaleSetupRequest,
   Memory,
   MemoryForget200Response,
   MemoryForgetRequest,
@@ -636,12 +645,16 @@ part 'serializers.g.dart';
   RetrievalSearchAlias200ResponseDataInner,
   RunEvent,
   RuntimeActionResult,
+  RuntimeAddPluginRequest,
   RuntimeDocument,
   RuntimeDocumentBridge,
   RuntimeDocumentProcesses,
   RuntimeEngineRequest,
   RuntimePlan,
   RuntimePlanLive,
+  RuntimePlugins,
+  RuntimePluginsEnginesInner,
+  RuntimePluginsRefusedInner,
   RuntimeRecipe,
   RuntimeRecipeDraft,
   RuntimeRecipeProjector,
@@ -661,6 +674,7 @@ part 'serializers.g.dart';
   SkillsQuarantined200Response,
   SmartSearchRequest,
   SmartSearchResponse,
+  TailscaleState,
   TeamRun,
   TeamRunCreate,
   TeamsAnswerRequest,
@@ -715,6 +729,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(RetrievalSearchAlias200ResponseDataInner)]),
         () => ListBuilder<RetrievalSearchAlias200ResponseDataInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(RuntimePluginsRefusedInner)]),
+        () => ListBuilder<RuntimePluginsRefusedInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(Skill)]),
@@ -981,6 +999,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => MapBuilder<String, DecideQuestion>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(RuntimePluginsEnginesInner)]),
+        () => ListBuilder<RuntimePluginsEnginesInner>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ContextsSuggest200ResponseSuggestionsInner)]),
         () => ListBuilder<ContextsSuggest200ResponseSuggestionsInner>(),
       )
@@ -1060,6 +1082,7 @@ Serializers serializers = (_$serializers.toBuilder()
         const FullType(BuiltList, [FullType(ChatCompletionChunkChoicesInner)]),
         () => ListBuilder<ChatCompletionChunkChoicesInner>(),
       )
+      ..add(LinkStatus.serializer)
       ..add(SearchFilters.serializer)
       ..add(SearchResponse.serializer)
       ..add(const OneOfSerializer())
