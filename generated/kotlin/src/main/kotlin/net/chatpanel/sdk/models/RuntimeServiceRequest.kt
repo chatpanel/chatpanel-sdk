@@ -31,7 +31,7 @@ import com.squareup.moshi.JsonClass
  * 
  *
  * @param action 
- * @param model With `action: model` — a catalogue id or a Hugging Face owner/name.
+ * @param model With `action: model` or `delete-model` — a catalogue id or a Hugging Face owner/name (a GGUF as owner/repo:QUANT).
  * @param force With `action: start` (gateway 0.74+) — start a native model past the live-memory check (`GET /v1/runtime/plan`).
  */
 
@@ -41,7 +41,7 @@ data class RuntimeServiceRequest (
     @Json(name = "action")
     val action: RuntimeServiceRequest.Action? = Action.start,
 
-    /* With `action: model` — a catalogue id or a Hugging Face owner/name. */
+    /* With `action: model` or `delete-model` — a catalogue id or a Hugging Face owner/name (a GGUF as owner/repo:QUANT). */
     @Json(name = "model")
     val model: kotlin.String? = null,
 
@@ -54,13 +54,22 @@ data class RuntimeServiceRequest (
     /**
      * 
      *
-     * Values: start,stop,model
+     * Values: start,stop,model,tune,profile,pull,cancel,install,update,build,remove,deleteMinusModel
      */
     @JsonClass(generateAdapter = false)
     enum class Action(val value: kotlin.String) {
         @Json(name = "start") start("start"),
         @Json(name = "stop") stop("stop"),
-        @Json(name = "model") model("model");
+        @Json(name = "model") model("model"),
+        @Json(name = "tune") tune("tune"),
+        @Json(name = "profile") profile("profile"),
+        @Json(name = "pull") pull("pull"),
+        @Json(name = "cancel") cancel("cancel"),
+        @Json(name = "install") install("install"),
+        @Json(name = "update") update("update"),
+        @Json(name = "build") build("build"),
+        @Json(name = "remove") remove("remove"),
+        @Json(name = "delete-model") deleteMinusModel("delete-model");
     }
 
 }

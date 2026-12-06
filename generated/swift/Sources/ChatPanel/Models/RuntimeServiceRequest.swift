@@ -13,9 +13,18 @@ public struct RuntimeServiceRequest: Sendable, Codable, Hashable {
         case start = "start"
         case stop = "stop"
         case model = "model"
+        case tune = "tune"
+        case profile = "profile"
+        case pull = "pull"
+        case cancel = "cancel"
+        case install = "install"
+        case update = "update"
+        case build = "build"
+        case remove = "remove"
+        case deleteModel = "delete-model"
     }
     public var action: Action? = .start
-    /** With `action: model` — a catalogue id or a Hugging Face owner/name. */
+    /** With `action: model` or `delete-model` — a catalogue id or a Hugging Face owner/name (a GGUF as owner/repo:QUANT). */
     public var model: String?
     /** With `action: start` (gateway 0.74+) — start a native model past the live-memory check (`GET /v1/runtime/plan`). */
     public var force: Bool?

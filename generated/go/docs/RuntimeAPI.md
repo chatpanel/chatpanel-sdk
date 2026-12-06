@@ -443,7 +443,7 @@ import (
 )
 
 func main() {
-	id := "id_example" // string | 
+	id := "id_example" // string | A service id from `GET /v1/runtime` — searxng, reranker, opendecision, llama, …
 	runtimeServiceRequest := *openapiclient.NewRuntimeServiceRequest() // RuntimeServiceRequest |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -464,7 +464,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **string** |  | 
+**id** | **string** | A service id from &#x60;GET /v1/runtime&#x60; — searxng, reranker, opendecision, llama, … | 
 
 ### Other Parameters
 

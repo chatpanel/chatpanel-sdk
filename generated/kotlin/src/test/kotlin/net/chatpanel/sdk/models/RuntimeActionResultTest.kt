@@ -94,6 +94,18 @@ class RuntimeActionResultTest : ShouldSpec() {
             //modelInstance.note shouldBe ("TODO")
         }
 
+        // to test the property `freed` - `delete-model` (gateway 0.172+): the bytes removed from the disk.
+        should("test freed") {
+            // uncomment below to test the property
+            //modelInstance.freed shouldBe ("TODO")
+        }
+
+        // to test the property `removed` - `delete-model`: how many files and folders went.
+        should("test removed") {
+            // uncomment below to test the property
+            //modelInstance.removed shouldBe ("TODO")
+        }
+
         // to test the property `plan`
         should("test plan") {
             // uncomment below to test the property

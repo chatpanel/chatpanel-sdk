@@ -24,6 +24,8 @@ part 'runtime_action_result.g.dart';
 /// * [model] - The model the container runs, on a start or a model pick (gateway 0.22+).
 /// * [restarted] - A model pick re-created a running container.
 /// * [note] - A model pick that fits but is tight for the engine's memory.
+/// * [freed] - `delete-model` (gateway 0.172+): the bytes removed from the disk.
+/// * [removed] - `delete-model`: how many files and folders went.
 /// * [plan] 
 @BuiltValue()
 abstract class RuntimeActionResult implements Built<RuntimeActionResult, RuntimeActionResultBuilder> {
@@ -61,6 +63,14 @@ abstract class RuntimeActionResult implements Built<RuntimeActionResult, Runtime
   /// A model pick that fits but is tight for the engine's memory.
   @BuiltValueField(wireName: r'note')
   String? get note;
+
+  /// `delete-model` (gateway 0.172+): the bytes removed from the disk.
+  @BuiltValueField(wireName: r'freed')
+  int? get freed;
+
+  /// `delete-model`: how many files and folders went.
+  @BuiltValueField(wireName: r'removed')
+  int? get removed;
 
   @BuiltValueField(wireName: r'plan')
   RuntimePlan? get plan;
@@ -154,6 +164,20 @@ class _$RuntimeActionResultSerializer implements PrimitiveSerializer<RuntimeActi
       yield serializers.serialize(
         object.note,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.freed != null) {
+      yield r'freed';
+      yield serializers.serialize(
+        object.freed,
+        specifiedType: const FullType(int),
+      );
+    }
+    if (object.removed != null) {
+      yield r'removed';
+      yield serializers.serialize(
+        object.removed,
+        specifiedType: const FullType(int),
       );
     }
     if (object.plan != null) {
@@ -264,6 +288,22 @@ class _$RuntimeActionResultSerializer implements PrimitiveSerializer<RuntimeActi
           ) as String?;
           if (valueDes == null) continue;
           result.note = valueDes;
+          break;
+        case r'freed':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.freed = valueDes;
+          break;
+        case r'removed':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.removed = valueDes;
           break;
         case r'plan':
           final valueDes = serializers.deserialize(

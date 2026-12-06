@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Action** | Pointer to **string** |  | [optional] [default to "start"]
-**Model** | Pointer to **string** | With &#x60;action: model&#x60; — a catalogue id or a Hugging Face owner/name. | [optional] 
+**Model** | Pointer to **string** | With &#x60;action: model&#x60; or &#x60;delete-model&#x60; — a catalogue id or a Hugging Face owner/name (a GGUF as owner/repo:QUANT). | [optional] 
 **Force** | Pointer to **bool** | With &#x60;action: start&#x60; (gateway 0.74+) — start a native model past the live-memory check (&#x60;GET /v1/runtime/plan&#x60;). | [optional] 
 
 ## Methods

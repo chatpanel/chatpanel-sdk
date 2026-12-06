@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.60.0
+  version: 0.61.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -1642,12 +1642,18 @@ paths:
         container runs — an id from its catalogue (`GET /v1/runtime` `services.<id>.models`)
         or a Hugging Face `owner/name` — gated by the container ENGINE's memory (a model it
         cannot hold is refused with the command that raises the ceiling); the container is
-        re-created with the pick and restarted when it ran.
+        re-created with the pick and restarted when it ran. A native engine (`llama` and the other
+        model runners) takes the same actions, and more: `pull` downloads the picked model with
+        progress (gateway 0.171+: a big file in parallel, resumable ranges), `cancel` stops the
+        job on the row (a download keeps its partial file, so `pull` again resumes), `install` /
+        `update` / `build` manage the runner, `tune` / `profile` set the model's settings, and
+        `{ action: 'delete-model', model }` (gateway 0.172+) removes a downloaded model's files from
+        the disk — refused for the model the engine is running; `freed` says how many bytes.
       x-chatpanel-auth: token
       x-chatpanel-since: '0.19.0'
       security: [{ gatewayToken: [] }, { tokenHeader: [] }]
       parameters:
-        - { name: id, in: path, required: true, schema: { type: string, enum: [searxng, reranker, opendecision], maxLength: 32 } }
+        - { name: id, in: path, required: true, schema: { type: string, maxLength: 32 }, description: "A service id from `GET /v1/runtime` — searxng, reranker, opendecision, llama, …" }
       requestBody:
         required: false
         content:
@@ -1655,8 +1661,8 @@ paths:
             schema:
               type: object
               properties:
-                action: { type: string, enum: [start, stop, model], default: start }
-                model: { type: string, description: "With `action: model` — a catalogue id or a Hugging Face owner/name." }
+                action: { type: string, enum: [start, stop, model, tune, profile, pull, cancel, install, update, build, remove, delete-model], default: start }
+                model: { type: string, description: "With `action: model` or `delete-model` — a catalogue id or a Hugging Face owner/name (a GGUF as owner/repo:QUANT)." }
                 force: { type: boolean, description: "With `action: start` (gateway 0.74+) — start a native model past the live-memory check (`GET /v1/runtime/plan`)." }
       responses:
         '200': { description: Done; `url` and `answering` on a start., content: { application/json: { schema: { $ref: '#/components/schemas/RuntimeActionResult' } } } }
@@ -4667,6 +4673,8 @@ components:
         model: { type: string, description: "The model the container runs, on a start or a model pick (gateway 0.22+)." }
         restarted: { type: boolean, description: "A model pick re-created a running container." }
         note: { type: string, description: "A model pick that fits but is tight for the engine's memory." }
+        freed: { type: integer, description: "`delete-model` (gateway 0.172+): the bytes removed from the disk." }
+        removed: { type: integer, description: "`delete-model`: how many files and folders went." }
         plan: { $ref: '#/components/schemas/RuntimePlan' }
       required: [ok]
     RuntimeRecipe:

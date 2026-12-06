@@ -551,28 +551,10 @@ open class RuntimeApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
     }
 
     /**
-     * enum for parameter id
-     */
-     enum class IdRuntimeService(val value: kotlin.String) {
-         @Json(name = "searxng") searxng("searxng"),
-         @Json(name = "reranker") reranker("reranker"),
-         @Json(name = "opendecision") opendecision("opendecision");
-
-        /**
-         * Override [toString()] to avoid using the enum variable name as the value, and instead use
-         * the actual value defined in the API spec file.
-         *
-         * This solves a problem when the variable name and its value are different, and ensures that
-         * the client sends the correct enum values to the server always.
-         */
-        override fun toString(): kotlin.String = "$value"
-     }
-
-    /**
      * POST /v1/runtime/services/{id}
      * Start or stop a catalogue service, or pick a capability container&#39;s model — each runs loopback-only and the gateway points at it.
-     * &#x60;{ action: &#39;start&#39; | &#39;stop&#39; }&#x60;. &#x60;start&#x60; brings the engine up if it is not, runs the service&#39;s container from its kit (SearXNG: &#x60;127.0.0.1:8888&#x60;, JSON on, the limiter off, a random secret, capabilities dropped; &#x60;reranker&#x60; on 8889 and &#x60;opendecision&#x60; on 8890 with the shared model cache mounted, gateway 0.20+) — the first start pulls the image — waits for it to answer, and sets the config that points the gateway at it (&#x60;search.searxng.url&#x60;; &#x60;capabilities.rerank&#x60; / &#x60;capabilities.decide&#x60;, so &#x60;/v1/rerank&#x60; and &#x60;/v1/decide&#x60; are served and listed). &#x60;stop&#x60; stops the container and clears what it set. &#x60;{ action: &#39;model&#39;, model }&#x60; (gateway 0.22+) picks the model a capability container runs — an id from its catalogue (&#x60;GET /v1/runtime&#x60; &#x60;services.&lt;id&gt;.models&#x60;) or a Hugging Face &#x60;owner/name&#x60; — gated by the container ENGINE&#39;s memory (a model it cannot hold is refused with the command that raises the ceiling); the container is re-created with the pick and restarted when it ran. 
-     * @param id 
+     * &#x60;{ action: &#39;start&#39; | &#39;stop&#39; }&#x60;. &#x60;start&#x60; brings the engine up if it is not, runs the service&#39;s container from its kit (SearXNG: &#x60;127.0.0.1:8888&#x60;, JSON on, the limiter off, a random secret, capabilities dropped; &#x60;reranker&#x60; on 8889 and &#x60;opendecision&#x60; on 8890 with the shared model cache mounted, gateway 0.20+) — the first start pulls the image — waits for it to answer, and sets the config that points the gateway at it (&#x60;search.searxng.url&#x60;; &#x60;capabilities.rerank&#x60; / &#x60;capabilities.decide&#x60;, so &#x60;/v1/rerank&#x60; and &#x60;/v1/decide&#x60; are served and listed). &#x60;stop&#x60; stops the container and clears what it set. &#x60;{ action: &#39;model&#39;, model }&#x60; (gateway 0.22+) picks the model a capability container runs — an id from its catalogue (&#x60;GET /v1/runtime&#x60; &#x60;services.&lt;id&gt;.models&#x60;) or a Hugging Face &#x60;owner/name&#x60; — gated by the container ENGINE&#39;s memory (a model it cannot hold is refused with the command that raises the ceiling); the container is re-created with the pick and restarted when it ran. A native engine (&#x60;llama&#x60; and the other model runners) takes the same actions, and more: &#x60;pull&#x60; downloads the picked model with progress (gateway 0.171+: a big file in parallel, resumable ranges), &#x60;cancel&#x60; stops the job on the row (a download keeps its partial file, so &#x60;pull&#x60; again resumes), &#x60;install&#x60; / &#x60;update&#x60; / &#x60;build&#x60; manage the runner, &#x60;tune&#x60; / &#x60;profile&#x60; set the model&#39;s settings, and &#x60;{ action: &#39;delete-model&#39;, model }&#x60; (gateway 0.172+) removes a downloaded model&#39;s files from the disk — refused for the model the engine is running; &#x60;freed&#x60; says how many bytes. 
+     * @param id A service id from &#x60;GET /v1/runtime&#x60; — searxng, reranker, opendecision, llama, …
      * @param runtimeServiceRequest  (optional)
      * @return RuntimeActionResult
      * @throws IllegalStateException If the request is not correctly configured
@@ -583,7 +565,7 @@ open class RuntimeApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun runtimeService(id: IdRuntimeService, runtimeServiceRequest: RuntimeServiceRequest? = null) : RuntimeActionResult {
+    fun runtimeService(id: kotlin.String, runtimeServiceRequest: RuntimeServiceRequest? = null) : RuntimeActionResult {
         val localVarResponse = runtimeServiceWithHttpInfo(id = id, runtimeServiceRequest = runtimeServiceRequest)
 
         return when (localVarResponse.responseType) {
@@ -604,8 +586,8 @@ open class RuntimeApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
     /**
      * POST /v1/runtime/services/{id}
      * Start or stop a catalogue service, or pick a capability container&#39;s model — each runs loopback-only and the gateway points at it.
-     * &#x60;{ action: &#39;start&#39; | &#39;stop&#39; }&#x60;. &#x60;start&#x60; brings the engine up if it is not, runs the service&#39;s container from its kit (SearXNG: &#x60;127.0.0.1:8888&#x60;, JSON on, the limiter off, a random secret, capabilities dropped; &#x60;reranker&#x60; on 8889 and &#x60;opendecision&#x60; on 8890 with the shared model cache mounted, gateway 0.20+) — the first start pulls the image — waits for it to answer, and sets the config that points the gateway at it (&#x60;search.searxng.url&#x60;; &#x60;capabilities.rerank&#x60; / &#x60;capabilities.decide&#x60;, so &#x60;/v1/rerank&#x60; and &#x60;/v1/decide&#x60; are served and listed). &#x60;stop&#x60; stops the container and clears what it set. &#x60;{ action: &#39;model&#39;, model }&#x60; (gateway 0.22+) picks the model a capability container runs — an id from its catalogue (&#x60;GET /v1/runtime&#x60; &#x60;services.&lt;id&gt;.models&#x60;) or a Hugging Face &#x60;owner/name&#x60; — gated by the container ENGINE&#39;s memory (a model it cannot hold is refused with the command that raises the ceiling); the container is re-created with the pick and restarted when it ran. 
-     * @param id 
+     * &#x60;{ action: &#39;start&#39; | &#39;stop&#39; }&#x60;. &#x60;start&#x60; brings the engine up if it is not, runs the service&#39;s container from its kit (SearXNG: &#x60;127.0.0.1:8888&#x60;, JSON on, the limiter off, a random secret, capabilities dropped; &#x60;reranker&#x60; on 8889 and &#x60;opendecision&#x60; on 8890 with the shared model cache mounted, gateway 0.20+) — the first start pulls the image — waits for it to answer, and sets the config that points the gateway at it (&#x60;search.searxng.url&#x60;; &#x60;capabilities.rerank&#x60; / &#x60;capabilities.decide&#x60;, so &#x60;/v1/rerank&#x60; and &#x60;/v1/decide&#x60; are served and listed). &#x60;stop&#x60; stops the container and clears what it set. &#x60;{ action: &#39;model&#39;, model }&#x60; (gateway 0.22+) picks the model a capability container runs — an id from its catalogue (&#x60;GET /v1/runtime&#x60; &#x60;services.&lt;id&gt;.models&#x60;) or a Hugging Face &#x60;owner/name&#x60; — gated by the container ENGINE&#39;s memory (a model it cannot hold is refused with the command that raises the ceiling); the container is re-created with the pick and restarted when it ran. A native engine (&#x60;llama&#x60; and the other model runners) takes the same actions, and more: &#x60;pull&#x60; downloads the picked model with progress (gateway 0.171+: a big file in parallel, resumable ranges), &#x60;cancel&#x60; stops the job on the row (a download keeps its partial file, so &#x60;pull&#x60; again resumes), &#x60;install&#x60; / &#x60;update&#x60; / &#x60;build&#x60; manage the runner, &#x60;tune&#x60; / &#x60;profile&#x60; set the model&#39;s settings, and &#x60;{ action: &#39;delete-model&#39;, model }&#x60; (gateway 0.172+) removes a downloaded model&#39;s files from the disk — refused for the model the engine is running; &#x60;freed&#x60; says how many bytes. 
+     * @param id A service id from &#x60;GET /v1/runtime&#x60; — searxng, reranker, opendecision, llama, …
      * @param runtimeServiceRequest  (optional)
      * @return ApiResponse<RuntimeActionResult?>
      * @throws IllegalStateException If the request is not correctly configured
@@ -613,7 +595,7 @@ open class RuntimeApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun runtimeServiceWithHttpInfo(id: IdRuntimeService, runtimeServiceRequest: RuntimeServiceRequest?) : ApiResponse<RuntimeActionResult?> {
+    fun runtimeServiceWithHttpInfo(id: kotlin.String, runtimeServiceRequest: RuntimeServiceRequest?) : ApiResponse<RuntimeActionResult?> {
         val localVariableConfig = runtimeServiceRequestConfig(id = id, runtimeServiceRequest = runtimeServiceRequest)
 
         return request<RuntimeServiceRequest, RuntimeActionResult>(
@@ -624,11 +606,11 @@ open class RuntimeApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
     /**
      * To obtain the request config of the operation runtimeService
      *
-     * @param id 
+     * @param id A service id from &#x60;GET /v1/runtime&#x60; — searxng, reranker, opendecision, llama, …
      * @param runtimeServiceRequest  (optional)
      * @return RequestConfig
      */
-    fun runtimeServiceRequestConfig(id: IdRuntimeService, runtimeServiceRequest: RuntimeServiceRequest?) : RequestConfig<RuntimeServiceRequest> {
+    fun runtimeServiceRequestConfig(id: kotlin.String, runtimeServiceRequest: RuntimeServiceRequest?) : RequestConfig<RuntimeServiceRequest> {
         val localVariableBody = runtimeServiceRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
@@ -637,7 +619,7 @@ open class RuntimeApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
 
         return RequestConfig(
             method = RequestMethod.POST,
-            path = "/v1/runtime/services/{id}".replace("{"+"id"+"}", encodeURIComponent(id.value.toString())),
+            path = "/v1/runtime/services/{id}".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

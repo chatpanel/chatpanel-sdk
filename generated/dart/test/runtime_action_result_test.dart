@@ -62,6 +62,18 @@ void main() {
       // TODO
     });
 
+    // `delete-model` (gateway 0.172+): the bytes removed from the disk.
+    // int freed
+    test('to test the property `freed`', () async {
+      // TODO
+    });
+
+    // `delete-model`: how many files and folders went.
+    // int removed
+    test('to test the property `removed`', () async {
+      // TODO
+    });
+
     // RuntimePlan plan
     test('to test the property `plan`', () async {
       // TODO

@@ -41,6 +41,8 @@ import com.squareup.moshi.JsonClass
  * @param model The model the container runs, on a start or a model pick (gateway 0.22+).
  * @param restarted A model pick re-created a running container.
  * @param note A model pick that fits but is tight for the engine's memory.
+ * @param freed `delete-model` (gateway 0.172+): the bytes removed from the disk.
+ * @param removed `delete-model`: how many files and folders went.
  * @param plan 
  */
 
@@ -81,6 +83,14 @@ data class RuntimeActionResult (
     /* A model pick that fits but is tight for the engine's memory. */
     @Json(name = "note")
     val note: kotlin.String? = null,
+
+    /* `delete-model` (gateway 0.172+): the bytes removed from the disk. */
+    @Json(name = "freed")
+    val freed: kotlin.Int? = null,
+
+    /* `delete-model`: how many files and folders went. */
+    @Json(name = "removed")
+    val removed: kotlin.Int? = null,
 
     @Json(name = "plan")
     val plan: RuntimePlan? = null

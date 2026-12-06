@@ -14,6 +14,8 @@
 | **model** | **kotlin.String** | The model the container runs, on a start or a model pick (gateway 0.22+). |  [optional] |
 | **restarted** | **kotlin.Boolean** | A model pick re-created a running container. |  [optional] |
 | **note** | **kotlin.String** | A model pick that fits but is tight for the engine&#39;s memory. |  [optional] |
+| **freed** | **kotlin.Int** | &#x60;delete-model&#x60; (gateway 0.172+): the bytes removed from the disk. |  [optional] |
+| **removed** | **kotlin.Int** | &#x60;delete-model&#x60;: how many files and folders went. |  [optional] |
 | **plan** | [**RuntimePlan**](RuntimePlan.md) |  |  [optional] |
 
 

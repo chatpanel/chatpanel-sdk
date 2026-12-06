@@ -12,7 +12,7 @@ void main() {
       // TODO
     });
 
-    // With `action: model` — a catalogue id or a Hugging Face owner/name.
+    // With `action: model` or `delete-model` — a catalogue id or a Hugging Face owner/name (a GGUF as owner/repo:QUANT).
     // String model
     test('to test the property `model`', () async {
       // TODO

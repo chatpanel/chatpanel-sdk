@@ -196,6 +196,8 @@ class RuntimeActionResult(TypedDict, total=False):
     model: NotRequired[str]  # The model the container runs, on a start or a model pick (gateway 0.22+).
     restarted: NotRequired[bool]  # A model pick re-created a running container.
     note: NotRequired[str]  # A model pick that fits but is tight for the engine's memory.
+    freed: NotRequired[int]  # `delete-model` (gateway 0.172+): the bytes removed from the disk.
+    removed: NotRequired[int]  # `delete-model`: how many files and folders went.
     plan: NotRequired["RuntimePlan"]
 
 

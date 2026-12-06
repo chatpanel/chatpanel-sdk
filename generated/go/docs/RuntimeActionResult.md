@@ -14,6 +14,8 @@ Name | Type | Description | Notes
 **Model** | Pointer to **string** | The model the container runs, on a start or a model pick (gateway 0.22+). | [optional] 
 **Restarted** | Pointer to **bool** | A model pick re-created a running container. | [optional] 
 **Note** | Pointer to **string** | A model pick that fits but is tight for the engine&#39;s memory. | [optional] 
+**Freed** | Pointer to **int32** | &#x60;delete-model&#x60; (gateway 0.172+): the bytes removed from the disk. | [optional] 
+**Removed** | Pointer to **int32** | &#x60;delete-model&#x60;: how many files and folders went. | [optional] 
 **Plan** | Pointer to [**RuntimePlan**](RuntimePlan.md) |  | [optional] 
 
 ## Methods
@@ -279,6 +281,56 @@ SetNote sets Note field to given value.
 `func (o *RuntimeActionResult) HasNote() bool`
 
 HasNote returns a boolean if a field has been set.
+
+### GetFreed
+
+`func (o *RuntimeActionResult) GetFreed() int32`
+
+GetFreed returns the Freed field if non-nil, zero value otherwise.
+
+### GetFreedOk
+
+`func (o *RuntimeActionResult) GetFreedOk() (*int32, bool)`
+
+GetFreedOk returns a tuple with the Freed field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFreed
+
+`func (o *RuntimeActionResult) SetFreed(v int32)`
+
+SetFreed sets Freed field to given value.
+
+### HasFreed
+
+`func (o *RuntimeActionResult) HasFreed() bool`
+
+HasFreed returns a boolean if a field has been set.
+
+### GetRemoved
+
+`func (o *RuntimeActionResult) GetRemoved() int32`
+
+GetRemoved returns the Removed field if non-nil, zero value otherwise.
+
+### GetRemovedOk
+
+`func (o *RuntimeActionResult) GetRemovedOk() (*int32, bool)`
+
+GetRemovedOk returns a tuple with the Removed field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRemoved
+
+`func (o *RuntimeActionResult) SetRemoved(v int32)`
+
+SetRemoved sets Removed field to given value.
+
+### HasRemoved
+
+`func (o *RuntimeActionResult) HasRemoved() bool`
+
+HasRemoved returns a boolean if a field has been set.
 
 ### GetPlan
 

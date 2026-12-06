@@ -39,7 +39,7 @@ class RuntimeServiceRequestTest : ShouldSpec() {
             //modelInstance.action shouldBe ("TODO")
         }
 
-        // to test the property `model` - With `action: model` — a catalogue id or a Hugging Face owner/name.
+        // to test the property `model` - With `action: model` or `delete-model` — a catalogue id or a Hugging Face owner/name (a GGUF as owner/repo:QUANT).
         should("test model") {
             // uncomment below to test the property
             //modelInstance.model shouldBe ("TODO")

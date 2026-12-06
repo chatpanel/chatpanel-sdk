@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.60.0
+  version: 0.61.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -2205,18 +2205,22 @@ paths:
         container runs — an id from its catalogue (`GET /v1/runtime` `services.<id>.models`)
         or a Hugging Face `owner/name` — gated by the container ENGINE's memory (a model it
         cannot hold is refused with the command that raises the ceiling); the container is
-        re-created with the pick and restarted when it ran.
+        re-created with the pick and restarted when it ran. A native engine (`llama` and the other
+        model runners) takes the same actions, and more: `pull` downloads the picked model with
+        progress (gateway 0.171+: a big file in parallel, resumable ranges), `cancel` stops the
+        job on the row (a download keeps its partial file, so `pull` again resumes), `install` /
+        `update` / `build` manage the runner, `tune` / `profile` set the model's settings, and
+        `{ action: 'delete-model', model }` (gateway 0.172+) removes a downloaded model's files from
+        the disk — refused for the model the engine is running; `freed` says how many bytes.
       operationId: runtime.service
       parameters:
-      - explode: false
+      - description: "A service id from `GET /v1/runtime` — searxng, reranker, opendecision,\
+          \ llama, …"
+        explode: false
         in: path
         name: id
         required: true
         schema:
-          enum:
-          - searxng
-          - reranker
-          - opendecision
           maxLength: 32
           type: string
         style: simple
@@ -7218,22 +7222,24 @@ components:
         model: model
         restarted: true
         note: note
+        freed: 2
+        removed: 7
         plan:
           ok: true
           service: service
           model: model
-          needMB: 2
-          weightsMB: 7
-          kvMB: 9
-          context: 3
+          needMB: 9
+          weightsMB: 3
+          kvMB: 2
+          context: 4
           contextCounted: true
           source: heatwatch
           fits: true
           live:
             fits: true
-            needMB: 2
-            availableMB: 4
-            shortfallMB: 7
+            needMB: 7
+            availableMB: 1
+            shortfallMB: 1
             fitsGPULimit: true
             gpuWiredLimitMB: 1
             close:
@@ -7272,6 +7278,13 @@ components:
         note:
           description: A model pick that fits but is tight for the engine's memory.
           type: string
+        freed:
+          description: "`delete-model` (gateway 0.172+): the bytes removed from the\
+            \ disk."
+          type: integer
+        removed:
+          description: "`delete-model`: how many files and folders went."
+          type: integer
         plan:
           $ref: "#/components/schemas/RuntimePlan"
       required:
@@ -7353,18 +7366,18 @@ components:
         ok: true
         service: service
         model: model
-        needMB: 2
-        weightsMB: 7
-        kvMB: 9
-        context: 3
+        needMB: 9
+        weightsMB: 3
+        kvMB: 2
+        context: 4
         contextCounted: true
         source: heatwatch
         fits: true
         live:
           fits: true
-          needMB: 2
-          availableMB: 4
-          shortfallMB: 7
+          needMB: 7
+          availableMB: 1
+          shortfallMB: 1
           fitsGPULimit: true
           gpuWiredLimitMB: 1
           close:
@@ -14534,9 +14547,19 @@ components:
           - start
           - stop
           - model
+          - tune
+          - profile
+          - pull
+          - cancel
+          - install
+          - update
+          - build
+          - remove
+          - delete-model
           type: string
         model:
-          description: "With `action: model` — a catalogue id or a Hugging Face owner/name."
+          description: "With `action: model` or `delete-model` — a catalogue id or\
+            \ a Hugging Face owner/name (a GGUF as owner/repo:QUANT)."
           type: string
         force:
           description: "With `action: start` (gateway 0.74+) — start a native model\
@@ -15936,9 +15959,9 @@ components:
       description: Heatwatch's answer; null without it.
       example:
         fits: true
-        needMB: 2
-        availableMB: 4
-        shortfallMB: 7
+        needMB: 7
+        availableMB: 1
+        shortfallMB: 1
         fitsGPULimit: true
         gpuWiredLimitMB: 1
         close:

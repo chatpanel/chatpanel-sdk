@@ -97,7 +97,7 @@ class RuntimeApiTest : ShouldSpec() {
         // to test runtimeService
         should("test runtimeService") {
             // uncomment below to test runtimeService
-            //val id : kotlin.String = id_example // kotlin.String | 
+            //val id : kotlin.String = id_example // kotlin.String | A service id from `GET /v1/runtime` — searxng, reranker, opendecision, llama, …
             //val runtimeServiceRequest : RuntimeServiceRequest =  // RuntimeServiceRequest | 
             //val result : RuntimeActionResult = apiInstance.runtimeService(id, runtimeServiceRequest)
             //result shouldBe ("TODO")

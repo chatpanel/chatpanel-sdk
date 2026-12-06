@@ -277,6 +277,10 @@ export interface RuntimeActionResult {
   restarted?: boolean;
   /** A model pick that fits but is tight for the engine's memory. */
   note?: string;
+  /** `delete-model` (gateway 0.172+): the bytes removed from the disk. */
+  freed?: number;
+  /** `delete-model`: how many files and folders went. */
+  removed?: number;
   plan?: RuntimePlan;
 }
 

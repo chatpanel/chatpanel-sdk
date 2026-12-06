@@ -296,44 +296,35 @@ open class RuntimeAPI {
     }
 
     /**
-     * enum for parameter id
-     */
-    public enum Id_runtimeService: String, Sendable, CaseIterable {
-        case searxng = "searxng"
-        case reranker = "reranker"
-        case opendecision = "opendecision"
-    }
-
-    /**
      Start or stop a catalogue service, or pick a capability container's model — each runs loopback-only and the gateway points at it.
      
-     - parameter id: (path)  
+     - parameter id: (path) A service id from &#x60;GET /v1/runtime&#x60; — searxng, reranker, opendecision, llama, … 
      - parameter runtimeServiceRequest: (body)  (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RuntimeActionResult
      */
-    open class func runtimeService(id: Id_runtimeService, runtimeServiceRequest: RuntimeServiceRequest? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> RuntimeActionResult {
+    open class func runtimeService(id: String, runtimeServiceRequest: RuntimeServiceRequest? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> RuntimeActionResult {
         return try await runtimeServiceWithRequestBuilder(id: id, runtimeServiceRequest: runtimeServiceRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
      Start or stop a catalogue service, or pick a capability container's model — each runs loopback-only and the gateway points at it.
      - POST /v1/runtime/services/{id}
-     - `{ action: 'start' | 'stop' }`. `start` brings the engine up if it is not, runs the service's container from its kit (SearXNG: `127.0.0.1:8888`, JSON on, the limiter off, a random secret, capabilities dropped; `reranker` on 8889 and `opendecision` on 8890 with the shared model cache mounted, gateway 0.20+) — the first start pulls the image — waits for it to answer, and sets the config that points the gateway at it (`search.searxng.url`; `capabilities.rerank` / `capabilities.decide`, so `/v1/rerank` and `/v1/decide` are served and listed). `stop` stops the container and clears what it set. `{ action: 'model', model }` (gateway 0.22+) picks the model a capability container runs — an id from its catalogue (`GET /v1/runtime` `services.<id>.models`) or a Hugging Face `owner/name` — gated by the container ENGINE's memory (a model it cannot hold is refused with the command that raises the ceiling); the container is re-created with the pick and restarted when it ran. 
+     - `{ action: 'start' | 'stop' }`. `start` brings the engine up if it is not, runs the service's container from its kit (SearXNG: `127.0.0.1:8888`, JSON on, the limiter off, a random secret, capabilities dropped; `reranker` on 8889 and `opendecision` on 8890 with the shared model cache mounted, gateway 0.20+) — the first start pulls the image — waits for it to answer, and sets the config that points the gateway at it (`search.searxng.url`; `capabilities.rerank` / `capabilities.decide`, so `/v1/rerank` and `/v1/decide` are served and listed). `stop` stops the container and clears what it set. `{ action: 'model', model }` (gateway 0.22+) picks the model a capability container runs — an id from its catalogue (`GET /v1/runtime` `services.<id>.models`) or a Hugging Face `owner/name` — gated by the container ENGINE's memory (a model it cannot hold is refused with the command that raises the ceiling); the container is re-created with the pick and restarted when it ran. A native engine (`llama` and the other model runners) takes the same actions, and more: `pull` downloads the picked model with progress (gateway 0.171+: a big file in parallel, resumable ranges), `cancel` stops the job on the row (a download keeps its partial file, so `pull` again resumes), `install` / `update` / `build` manage the runner, `tune` / `profile` set the model's settings, and `{ action: 'delete-model', model }` (gateway 0.172+) removes a downloaded model's files from the disk — refused for the model the engine is running; `freed` says how many bytes. 
      - API Key:
        - type: apiKey X-ChatPanel-Token (HEADER)
        - name: tokenHeader
      - Bearer Token:
        - type: http
        - name: gatewayToken
-     - parameter id: (path)  
+     - parameter id: (path) A service id from &#x60;GET /v1/runtime&#x60; — searxng, reranker, opendecision, llama, … 
      - parameter runtimeServiceRequest: (body)  (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<RuntimeActionResult> 
      */
-    open class func runtimeServiceWithRequestBuilder(id: Id_runtimeService, runtimeServiceRequest: RuntimeServiceRequest? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<RuntimeActionResult> {
+    open class func runtimeServiceWithRequestBuilder(id: String, runtimeServiceRequest: RuntimeServiceRequest? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<RuntimeActionResult> {
         var localVariablePath = "/v1/runtime/services/{id}"
-        let idPreEscape = "\(id.rawValue)"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
         localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
         let localVariableURLString = apiConfiguration.basePath + localVariablePath

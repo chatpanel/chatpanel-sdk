@@ -13,15 +13,15 @@ part 'runtime_service_request.g.dart';
 ///
 /// Properties:
 /// * [action] 
-/// * [model] - With `action: model` — a catalogue id or a Hugging Face owner/name.
+/// * [model] - With `action: model` or `delete-model` — a catalogue id or a Hugging Face owner/name (a GGUF as owner/repo:QUANT).
 /// * [force] - With `action: start` (gateway 0.74+) — start a native model past the live-memory check (`GET /v1/runtime/plan`).
 @BuiltValue()
 abstract class RuntimeServiceRequest implements Built<RuntimeServiceRequest, RuntimeServiceRequestBuilder> {
   @BuiltValueField(wireName: r'action')
   RuntimeServiceRequestActionEnum? get action;
-  // enum actionEnum {  start,  stop,  model,  };
+  // enum actionEnum {  start,  stop,  model,  tune,  profile,  pull,  cancel,  install,  update,  build,  remove,  delete-model,  };
 
-  /// With `action: model` — a catalogue id or a Hugging Face owner/name.
+  /// With `action: model` or `delete-model` — a catalogue id or a Hugging Face owner/name (a GGUF as owner/repo:QUANT).
   @BuiltValueField(wireName: r'model')
   String? get model;
 
@@ -159,6 +159,24 @@ class RuntimeServiceRequestActionEnum extends EnumClass {
   static const RuntimeServiceRequestActionEnum stop = _$runtimeServiceRequestActionEnum_stop;
   @BuiltValueEnumConst(wireName: r'model')
   static const RuntimeServiceRequestActionEnum model = _$runtimeServiceRequestActionEnum_model;
+  @BuiltValueEnumConst(wireName: r'tune')
+  static const RuntimeServiceRequestActionEnum tune = _$runtimeServiceRequestActionEnum_tune;
+  @BuiltValueEnumConst(wireName: r'profile')
+  static const RuntimeServiceRequestActionEnum profile = _$runtimeServiceRequestActionEnum_profile;
+  @BuiltValueEnumConst(wireName: r'pull')
+  static const RuntimeServiceRequestActionEnum pull = _$runtimeServiceRequestActionEnum_pull;
+  @BuiltValueEnumConst(wireName: r'cancel')
+  static const RuntimeServiceRequestActionEnum cancel = _$runtimeServiceRequestActionEnum_cancel;
+  @BuiltValueEnumConst(wireName: r'install')
+  static const RuntimeServiceRequestActionEnum install = _$runtimeServiceRequestActionEnum_install;
+  @BuiltValueEnumConst(wireName: r'update')
+  static const RuntimeServiceRequestActionEnum update = _$runtimeServiceRequestActionEnum_update;
+  @BuiltValueEnumConst(wireName: r'build')
+  static const RuntimeServiceRequestActionEnum build = _$runtimeServiceRequestActionEnum_build;
+  @BuiltValueEnumConst(wireName: r'remove')
+  static const RuntimeServiceRequestActionEnum remove = _$runtimeServiceRequestActionEnum_remove;
+  @BuiltValueEnumConst(wireName: r'delete-model')
+  static const RuntimeServiceRequestActionEnum deleteModel = _$runtimeServiceRequestActionEnum_deleteModel;
 
   static Serializer<RuntimeServiceRequestActionEnum> get serializer => _$runtimeServiceRequestActionEnumSerializer;
 
