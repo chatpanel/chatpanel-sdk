@@ -9,6 +9,7 @@ All URIs are relative to http://127.0.0.1:4320, except if the operation defines 
 | [**capabilitiesDecide()**](CapabilitiesApi.md#capabilitiesDecide) | **POST** /v1/decide | Typed decisions over a text — a choice, a score or a yes/no, each with a probability. |
 | [**capabilitiesDetect()**](CapabilitiesApi.md#capabilitiesDetect) | **POST** /v1/detect | Find entities in text — the model&#39;s own labels, with offsets and scores. |
 | [**capabilitiesDictationEdit()**](CapabilitiesApi.md#capabilitiesDictationEdit) | **POST** /v1/dictation/edit | What a finished dictation utterance does — words to write, or an edit — decided in milliseconds. |
+| [**capabilitiesDictationEditStatus()**](CapabilitiesApi.md#capabilitiesDictationEditStatus) | **GET** /v1/dictation/edit | Whether spoken edits work right now — for a settings page to say plainly. |
 | [**capabilitiesEmbed()**](CapabilitiesApi.md#capabilitiesEmbed) | **POST** /v1/embeddings | One unit vector per input — OpenAI-shaped embeddings, in the gateway&#39;s own process by default. |
 | [**capabilitiesList()**](CapabilitiesApi.md#capabilitiesList) | **GET** /v1/capabilities | What this provider can do — which capabilities, models, measured cost and runtime state. |
 | [**capabilitiesRerank()**](CapabilitiesApi.md#capabilitiesRerank) | **POST** /v1/rerank | Order documents by relevance to a query — a cross-encoder, no language model. |
@@ -188,6 +189,63 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `capabilitiesDictationEditStatus()`
+
+```php
+capabilitiesDictationEditStatus(): \ChatPanelSdk\Model\DictationEditStatus
+```
+
+Whether spoken edits work right now — for a settings page to say plainly.
+
+The edit engine's state (`ready`, `loading`, `downloading`, `error` with its reason, `off` until first use), its model, whether the model is on disk, and whether the gateway has the feature enabled. Read-only: it never starts the engine or downloads anything.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: gatewayToken
+$config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new ChatPanelSdk\Api\CapabilitiesApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->capabilitiesDictationEditStatus();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling CapabilitiesApi->capabilitiesDictationEditStatus: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**\ChatPanelSdk\Model\DictationEditStatus**](../Model/DictationEditStatus.md)
+
+### Authorization
+
+[gatewayToken](../../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

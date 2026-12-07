@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**capabilitiesDecide**](CapabilitiesAPI.md#capabilitiesdecide) | **POST** /v1/decide | Typed decisions over a text — a choice, a score or a yes/no, each with a probability.
 [**capabilitiesDetect**](CapabilitiesAPI.md#capabilitiesdetect) | **POST** /v1/detect | Find entities in text — the model&#39;s own labels, with offsets and scores.
 [**capabilitiesDictationEdit**](CapabilitiesAPI.md#capabilitiesdictationedit) | **POST** /v1/dictation/edit | What a finished dictation utterance does — words to write, or an edit — decided in milliseconds.
+[**capabilitiesDictationEditStatus**](CapabilitiesAPI.md#capabilitiesdictationeditstatus) | **GET** /v1/dictation/edit | Whether spoken edits work right now — for a settings page to say plainly.
 [**capabilitiesEmbed**](CapabilitiesAPI.md#capabilitiesembed) | **POST** /v1/embeddings | One unit vector per input — OpenAI-shaped embeddings, in the gateway&#39;s own process by default.
 [**capabilitiesList**](CapabilitiesAPI.md#capabilitieslist) | **GET** /v1/capabilities | What this provider can do — which capabilities, models, measured cost and runtime state.
 [**capabilitiesRerank**](CapabilitiesAPI.md#capabilitiesrerank) | **POST** /v1/rerank | Order documents by relevance to a query — a cross-encoder, no language model.
@@ -158,6 +159,52 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **capabilitiesDictationEditStatus**
+```swift
+    open class func capabilitiesDictationEditStatus(completion: @escaping (_ data: DictationEditStatus?, _ error: Error?) -> Void)
+```
+
+Whether spoken edits work right now — for a settings page to say plainly.
+
+The edit engine's state (`ready`, `loading`, `downloading`, `error` with its reason, `off` until first use), its model, whether the model is on disk, and whether the gateway has the feature enabled. Read-only: it never starts the engine or downloads anything. 
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ChatPanel
+
+
+// Whether spoken edits work right now — for a settings page to say plainly.
+CapabilitiesAPI.capabilitiesDictationEditStatus() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**DictationEditStatus**](DictationEditStatus.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

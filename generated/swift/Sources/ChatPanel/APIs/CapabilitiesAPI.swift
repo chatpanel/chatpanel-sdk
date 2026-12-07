@@ -130,6 +130,44 @@ open class CapabilitiesAPI {
     }
 
     /**
+     Whether spoken edits work right now — for a settings page to say plainly.
+     
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: DictationEditStatus
+     */
+    open class func capabilitiesDictationEditStatus(apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> DictationEditStatus {
+        return try await capabilitiesDictationEditStatusWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Whether spoken edits work right now — for a settings page to say plainly.
+     - GET /v1/dictation/edit
+     - The edit engine's state (`ready`, `loading`, `downloading`, `error` with its reason, `off` until first use), its model, whether the model is on disk, and whether the gateway has the feature enabled. Read-only: it never starts the engine or downloads anything. 
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<DictationEditStatus> 
+     */
+    open class func capabilitiesDictationEditStatusWithRequestBuilder(apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<DictationEditStatus> {
+        let localVariablePath = "/v1/dictation/edit"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DictationEditStatus>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      One unit vector per input — OpenAI-shaped embeddings, in the gateway's own process by default.
      
      - parameter embedRequest: (body)  

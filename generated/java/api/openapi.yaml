@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.62.0
+  version: 0.63.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -2482,6 +2482,26 @@ paths:
       x-accepts:
       - application/json
   /v1/dictation/edit:
+    get:
+      description: |
+        The edit engine's state (`ready`, `loading`, `downloading`, `error` with its reason, `off` until first use),
+        its model, whether the model is on disk, and whether the gateway has the feature enabled. Read-only: it never
+        starts the engine or downloads anything.
+      operationId: capabilities.dictationEditStatus
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DictationEditStatus"
+          description: The engine's state.
+      summary: Whether spoken edits work right now — for a settings page to say plainly.
+      tags:
+      - capabilities
+      x-chatpanel-auth: open
+      x-chatpanel-since: 0.173.5
+      x-accepts:
+      - application/json
     post:
       description: |
         ChatPanel's narrow model (ChatPanel/dictation-edit-mmbert-small on Hugging Face, MIT) reads one finished
@@ -8143,6 +8163,44 @@ components:
           type: string
       required:
       - kind
+    DictationEditStatus:
+      example:
+        state: state
+        ok: true
+        model: model
+        error: error
+        available: true
+        approxMB: 0.8008281904610115
+        enabled: true
+        onDisk: true
+        configured: true
+      properties:
+        state:
+          description: "ready, loading, downloading, error or off (not started yet)."
+          type: string
+        ok:
+          type: boolean
+        model:
+          type: string
+        error:
+          nullable: true
+          type: string
+        available:
+          description: "false on the standalone binary, which cannot run the model."
+          type: boolean
+        approxMB:
+          type: number
+        enabled:
+          type: boolean
+        onDisk:
+          type: boolean
+        configured:
+          type: boolean
+      required:
+      - enabled
+      - model
+      - onDisk
+      - state
     DictationEditResponse:
       example:
         decision:

@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**capabilities_decide**](CapabilitiesApi.md#capabilities_decide) | **POST** /v1/decide | Typed decisions over a text — a choice, a score or a yes/no, each with a probability.
 [**capabilities_detect**](CapabilitiesApi.md#capabilities_detect) | **POST** /v1/detect | Find entities in text — the model's own labels, with offsets and scores.
 [**capabilities_dictation_edit**](CapabilitiesApi.md#capabilities_dictation_edit) | **POST** /v1/dictation/edit | What a finished dictation utterance does — words to write, or an edit — decided in milliseconds.
+[**capabilities_dictation_edit_status**](CapabilitiesApi.md#capabilities_dictation_edit_status) | **GET** /v1/dictation/edit | Whether spoken edits work right now — for a settings page to say plainly.
 [**capabilities_embed**](CapabilitiesApi.md#capabilities_embed) | **POST** /v1/embeddings | One unit vector per input — OpenAI-shaped embeddings, in the gateway's own process by default.
 [**capabilities_list**](CapabilitiesApi.md#capabilities_list) | **GET** /v1/capabilities | What this provider can do — which capabilities, models, measured cost and runtime state.
 [**capabilities_rerank**](CapabilitiesApi.md#capabilities_rerank) | **POST** /v1/rerank | Order documents by relevance to a query — a cross-encoder, no language model.
@@ -98,6 +99,33 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## capabilities_dictation_edit_status
+
+> models::DictationEditStatus capabilities_dictation_edit_status()
+Whether spoken edits work right now — for a settings page to say plainly.
+
+The edit engine's state (`ready`, `loading`, `downloading`, `error` with its reason, `off` until first use), its model, whether the model is on disk, and whether the gateway has the feature enabled. Read-only: it never starts the engine or downloads anything. 
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**models::DictationEditStatus**](DictationEditStatus.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

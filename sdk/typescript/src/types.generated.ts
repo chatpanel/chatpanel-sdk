@@ -413,6 +413,20 @@ export interface DictationEditDecision {
   language?: string;
 }
 
+export interface DictationEditStatus {
+  /** ready, loading, downloading, error or off (not started yet). */
+  state: string;
+  ok?: boolean;
+  model: string;
+  error?: string | null;
+  /** false on the standalone binary, which cannot run the model. */
+  available?: boolean;
+  approxMB?: number;
+  enabled: boolean;
+  onDisk: boolean;
+  configured?: boolean;
+}
+
 export interface DictationEditResponse {
   decision: DictationEditDecision;
   /** The model's probability for the kind; an instruction under 0.9 is already answered as text. */

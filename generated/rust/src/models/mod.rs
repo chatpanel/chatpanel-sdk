@@ -196,6 +196,8 @@ pub mod dictation_edit_request;
 pub use self::dictation_edit_request::DictationEditRequest;
 pub mod dictation_edit_response;
 pub use self::dictation_edit_response::DictationEditResponse;
+pub mod dictation_edit_status;
+pub use self::dictation_edit_status::DictationEditStatus;
 pub mod embed_request;
 pub use self::embed_request::EmbedRequest;
 pub mod embed_request_input;

@@ -136,6 +136,7 @@ export 'package:chatpanel/src/model/detected_entity.dart';
 export 'package:chatpanel/src/model/dictation_edit_decision.dart';
 export 'package:chatpanel/src/model/dictation_edit_request.dart';
 export 'package:chatpanel/src/model/dictation_edit_response.dart';
+export 'package:chatpanel/src/model/dictation_edit_status.dart';
 export 'package:chatpanel/src/model/embed_request.dart';
 export 'package:chatpanel/src/model/embed_request_input.dart';
 export 'package:chatpanel/src/model/embed_response.dart';

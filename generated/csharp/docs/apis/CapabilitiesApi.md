@@ -7,6 +7,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**CapabilitiesDecide**](CapabilitiesApi.md#capabilitiesdecide) | **POST** /v1/decide | Typed decisions over a text — a choice, a score or a yes/no, each with a probability. |
 | [**CapabilitiesDetect**](CapabilitiesApi.md#capabilitiesdetect) | **POST** /v1/detect | Find entities in text — the model&#39;s own labels, with offsets and scores. |
 | [**CapabilitiesDictationEdit**](CapabilitiesApi.md#capabilitiesdictationedit) | **POST** /v1/dictation/edit | What a finished dictation utterance does — words to write, or an edit — decided in milliseconds. |
+| [**CapabilitiesDictationEditStatus**](CapabilitiesApi.md#capabilitiesdictationeditstatus) | **GET** /v1/dictation/edit | Whether spoken edits work right now — for a settings page to say plainly. |
 | [**CapabilitiesEmbed**](CapabilitiesApi.md#capabilitiesembed) | **POST** /v1/embeddings | One unit vector per input — OpenAI-shaped embeddings, in the gateway&#39;s own process by default. |
 | [**CapabilitiesList**](CapabilitiesApi.md#capabilitieslist) | **GET** /v1/capabilities | What this provider can do — which capabilities, models, measured cost and runtime state. |
 | [**CapabilitiesRerank**](CapabilitiesApi.md#capabilitiesrerank) | **POST** /v1/rerank | Order documents by relevance to a query — a cross-encoder, no language model. |
@@ -124,6 +125,38 @@ ChatPanel's narrow model (ChatPanel/dictation-edit-mmbert-small on Hugging Face,
 |-------------|-------------|------------------|
 | **200** | The decision, how sure the model was, and the engine&#39;s state. |  -  |
 | **400** | An error, in the gateway&#39;s words. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="capabilitiesdictationeditstatus"></a>
+# **CapabilitiesDictationEditStatus**
+> DictationEditStatus CapabilitiesDictationEditStatus ()
+
+Whether spoken edits work right now — for a settings page to say plainly.
+
+The edit engine's state (`ready`, `loading`, `downloading`, `error` with its reason, `off` until first use), its model, whether the model is on disk, and whether the gateway has the feature enabled. Read-only: it never starts the engine or downloads anything. 
+
+
+### Parameters
+This endpoint does not need any parameter.
+### Return type
+
+[**DictationEditStatus**](DictationEditStatus.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The engine&#39;s state. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 

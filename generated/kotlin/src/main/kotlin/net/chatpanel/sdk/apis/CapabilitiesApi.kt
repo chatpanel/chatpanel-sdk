@@ -34,6 +34,7 @@ import net.chatpanel.sdk.models.DetectRequest
 import net.chatpanel.sdk.models.DetectResponse
 import net.chatpanel.sdk.models.DictationEditRequest
 import net.chatpanel.sdk.models.DictationEditResponse
+import net.chatpanel.sdk.models.DictationEditStatus
 import net.chatpanel.sdk.models.EmbedRequest
 import net.chatpanel.sdk.models.EmbedResponse
 import net.chatpanel.sdk.models.ErrorResponse
@@ -278,6 +279,76 @@ open class CapabilitiesApi(basePath: kotlin.String = defaultBasePath, client: Ca
 
         return RequestConfig(
             method = RequestMethod.POST,
+            path = "/v1/dictation/edit",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v1/dictation/edit
+     * Whether spoken edits work right now — for a settings page to say plainly.
+     * The edit engine&#39;s state (&#x60;ready&#x60;, &#x60;loading&#x60;, &#x60;downloading&#x60;, &#x60;error&#x60; with its reason, &#x60;off&#x60; until first use), its model, whether the model is on disk, and whether the gateway has the feature enabled. Read-only: it never starts the engine or downloads anything. 
+     * @return DictationEditStatus
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun capabilitiesDictationEditStatus() : DictationEditStatus {
+        val localVarResponse = capabilitiesDictationEditStatusWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DictationEditStatus
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/dictation/edit
+     * Whether spoken edits work right now — for a settings page to say plainly.
+     * The edit engine&#39;s state (&#x60;ready&#x60;, &#x60;loading&#x60;, &#x60;downloading&#x60;, &#x60;error&#x60; with its reason, &#x60;off&#x60; until first use), its model, whether the model is on disk, and whether the gateway has the feature enabled. Read-only: it never starts the engine or downloads anything. 
+     * @return ApiResponse<DictationEditStatus?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun capabilitiesDictationEditStatusWithHttpInfo() : ApiResponse<DictationEditStatus?> {
+        val localVariableConfig = capabilitiesDictationEditStatusRequestConfig()
+
+        return request<Unit, DictationEditStatus>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation capabilitiesDictationEditStatus
+     *
+     * @return RequestConfig
+     */
+    fun capabilitiesDictationEditStatusRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
             path = "/v1/dictation/edit",
             query = localVariableQuery,
             headers = localVariableHeaders,

@@ -113,6 +113,7 @@ import 'package:chatpanel/src/model/detected_entity.dart';
 import 'package:chatpanel/src/model/dictation_edit_decision.dart';
 import 'package:chatpanel/src/model/dictation_edit_request.dart';
 import 'package:chatpanel/src/model/dictation_edit_response.dart';
+import 'package:chatpanel/src/model/dictation_edit_status.dart';
 import 'package:chatpanel/src/model/embed_request.dart';
 import 'package:chatpanel/src/model/embed_request_input.dart';
 import 'package:chatpanel/src/model/embed_response.dart';
@@ -461,6 +462,7 @@ part 'serializers.g.dart';
   DictationEditDecision,
   DictationEditRequest,
   DictationEditResponse,
+  DictationEditStatus,
   EmbedRequest,
   EmbedRequestInput,
   EmbedResponse,

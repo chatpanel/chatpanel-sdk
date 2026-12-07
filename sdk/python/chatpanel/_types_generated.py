@@ -283,6 +283,19 @@ class DictationEditDecision(TypedDict, total=False):
     language: NotRequired[str]  # language: an ISO 639-1 code.
 
 
+class DictationEditStatus(TypedDict, total=False):
+    """DictationEditStatus"""
+    state: str  # ready, loading, downloading, error or off (not started yet).
+    ok: NotRequired[bool]
+    model: str
+    error: NotRequired[Union[str, None]]
+    available: NotRequired[bool]  # false on the standalone binary, which cannot run the model.
+    approxMB: NotRequired[float]
+    enabled: bool
+    onDisk: bool
+    configured: NotRequired[bool]
+
+
 class DictationEditResponse(TypedDict, total=False):
     """DictationEditResponse"""
     decision: "DictationEditDecision"

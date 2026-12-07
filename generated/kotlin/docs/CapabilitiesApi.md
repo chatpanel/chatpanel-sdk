@@ -7,6 +7,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**capabilitiesDecide**](CapabilitiesApi.md#capabilitiesDecide) | **POST** /v1/decide | Typed decisions over a text — a choice, a score or a yes/no, each with a probability. |
 | [**capabilitiesDetect**](CapabilitiesApi.md#capabilitiesDetect) | **POST** /v1/detect | Find entities in text — the model&#39;s own labels, with offsets and scores. |
 | [**capabilitiesDictationEdit**](CapabilitiesApi.md#capabilitiesDictationEdit) | **POST** /v1/dictation/edit | What a finished dictation utterance does — words to write, or an edit — decided in milliseconds. |
+| [**capabilitiesDictationEditStatus**](CapabilitiesApi.md#capabilitiesDictationEditStatus) | **GET** /v1/dictation/edit | Whether spoken edits work right now — for a settings page to say plainly. |
 | [**capabilitiesEmbed**](CapabilitiesApi.md#capabilitiesEmbed) | **POST** /v1/embeddings | One unit vector per input — OpenAI-shaped embeddings, in the gateway&#39;s own process by default. |
 | [**capabilitiesList**](CapabilitiesApi.md#capabilitiesList) | **GET** /v1/capabilities | What this provider can do — which capabilities, models, measured cost and runtime state. |
 | [**capabilitiesRerank**](CapabilitiesApi.md#capabilitiesRerank) | **POST** /v1/rerank | Order documents by relevance to a query — a cross-encoder, no language model. |
@@ -172,6 +173,57 @@ apiInstance.accessTokenProvider = { "" }
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a id="capabilitiesDictationEditStatus"></a>
+# **capabilitiesDictationEditStatus**
+> DictationEditStatus capabilitiesDictationEditStatus()
+
+Whether spoken edits work right now — for a settings page to say plainly.
+
+The edit engine&#39;s state (&#x60;ready&#x60;, &#x60;loading&#x60;, &#x60;downloading&#x60;, &#x60;error&#x60; with its reason, &#x60;off&#x60; until first use), its model, whether the model is on disk, and whether the gateway has the feature enabled. Read-only: it never starts the engine or downloads anything. 
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = CapabilitiesApi()
+try {
+    val result : DictationEditStatus = apiInstance.capabilitiesDictationEditStatus()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling CapabilitiesApi#capabilitiesDictationEditStatus")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling CapabilitiesApi#capabilitiesDictationEditStatus")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**DictationEditStatus**](DictationEditStatus.md)
+
+### Authorization
+
+
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 <a id="capabilitiesEmbed"></a>

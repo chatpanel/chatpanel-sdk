@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.62.0
+  version: 0.63.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -1705,6 +1705,22 @@ paths:
               schema: { $ref: '#/components/schemas/ErrorResponse' }
 
   /v1/dictation/edit:
+    get:
+      operationId: capabilities.dictationEditStatus
+      tags: [capabilities]
+      summary: Whether spoken edits work right now — for a settings page to say plainly.
+      description: |
+        The edit engine's state (`ready`, `loading`, `downloading`, `error` with its reason, `off` until first use),
+        its model, whether the model is on disk, and whether the gateway has the feature enabled. Read-only: it never
+        starts the engine or downloads anything.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.173.5'
+      responses:
+        '200':
+          description: The engine's state.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DictationEditStatus' }
     post:
       operationId: capabilities.dictationEdit
       tags: [capabilities]
@@ -4823,6 +4839,19 @@ components:
         speaker: { type: string, description: "rename_speaker: the label, e.g. 'Speaker 3'." }
         name: { type: string, description: "rename_speaker: who that speaker is." }
         language: { type: string, description: "language: an ISO 639-1 code." }
+    DictationEditStatus:
+      type: object
+      required: [state, model, enabled, onDisk]
+      properties:
+        state: { type: string, description: "ready, loading, downloading, error or off (not started yet)." }
+        ok: { type: boolean }
+        model: { type: string }
+        error: { type: [string, 'null'] }
+        available: { type: boolean, description: "false on the standalone binary, which cannot run the model." }
+        approxMB: { type: number }
+        enabled: { type: boolean }
+        onDisk: { type: boolean }
+        configured: { type: boolean }
     DictationEditResponse:
       type: object
       required: [decision, confidence, state]

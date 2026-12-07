@@ -34,6 +34,15 @@ void main() {
       // TODO
     });
 
+    // Whether spoken edits work right now — for a settings page to say plainly.
+    //
+    // The edit engine's state (`ready`, `loading`, `downloading`, `error` with its reason, `off` until first use), its model, whether the model is on disk, and whether the gateway has the feature enabled. Read-only: it never starts the engine or downloads anything. 
+    //
+    //Future<DictationEditStatus> capabilitiesDictationEditStatus() async
+    test('test capabilitiesDictationEditStatus', () async {
+      // TODO
+    });
+
     // One unit vector per input — OpenAI-shaped embeddings, in the gateway's own process by default.
     //
     // The `embed` capability (docs/capability-endpoints.md C4), served since 0.101.0 by the in-process embedder (`Xenova/multilingual-e5-small` by default, 384 dimensions, q8 on the ONNX runtime; `Xenova/all-MiniLM-L6-v2` as the lighter English-only pick) — or by the server `capabilities.embed` names, through its adapter. `input` is a string or up to 256 strings; `kind` says whether they are queries or passages (E5 prefixes each). The vectors are unit length, so cosine is a dot product. 503 `provider_warming` while the model downloads (the first call starts it; a caller is never held), 404 `no_provider` when it is turned off (`capabilities.embed.provider = none`), `budgetMs` refused from the record like every capability. The knowledge base (`/v1/kb`) uses this for its vector lane; it works on words and the graph until the model is on disk. 
