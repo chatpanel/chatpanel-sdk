@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.63.0
+  version: 0.63.1
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -4858,6 +4858,7 @@ components:
       properties:
         decision: { $ref: '#/components/schemas/DictationEditDecision' }
         confidence: { type: number, description: "The model's probability for the kind; an instruction under 0.9 is already answered as text." }
+        heard: { type: string, description: "The command the model leaned to when it held it under the floor and answered text (for example change at 0.825) — a near-miss for the activity log. Absent otherwise. Since gateway 0.173.6." }
         ms: { type: number }
         model: { type: [string, 'null'] }
         state: { type: string, description: "The engine's state: ready, loading, downloading, error or off." }

@@ -300,6 +300,7 @@ class DictationEditResponse(TypedDict, total=False):
     """DictationEditResponse"""
     decision: "DictationEditDecision"
     confidence: float  # The model's probability for the kind; an instruction under 0.9 is already answered as text.
+    heard: NotRequired[str]  # The command the model leaned to when it held it under the floor and answered text (for example change at 0.825) — a near-miss for the activity log. Absent otherwise. Since gateway 0.173.6.
     ms: NotRequired[float]
     model: NotRequired[Union[str, None]]
     state: str  # The engine's state: ready, loading, downloading, error or off.

@@ -34,6 +34,7 @@ import com.squareup.moshi.JsonClass
  * @param decision 
  * @param confidence The model's probability for the kind; an instruction under 0.9 is already answered as text.
  * @param state The engine's state: ready, loading, downloading, error or off.
+ * @param heard The command the model leaned to when it held it under the floor and answered text (for example change at 0.825) — a near-miss for the activity log. Absent otherwise. Since gateway 0.173.6.
  * @param ms 
  * @param model 
  */
@@ -51,6 +52,10 @@ data class DictationEditResponse (
     /* The engine's state: ready, loading, downloading, error or off. */
     @Json(name = "state")
     val state: kotlin.String,
+
+    /* The command the model leaned to when it held it under the floor and answered text (for example change at 0.825) — a near-miss for the activity log. Absent otherwise. Since gateway 0.173.6. */
+    @Json(name = "heard")
+    val heard: kotlin.String? = null,
 
     @Json(name = "ms")
     val ms: java.math.BigDecimal? = null,

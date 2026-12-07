@@ -14,6 +14,7 @@ part 'dictation_edit_response.g.dart';
 /// Properties:
 /// * [decision] 
 /// * [confidence] - The model's probability for the kind; an instruction under 0.9 is already answered as text.
+/// * [heard] - The command the model leaned to when it held it under the floor and answered text (for example change at 0.825) — a near-miss for the activity log. Absent otherwise. Since gateway 0.173.6.
 /// * [ms] 
 /// * [model] 
 /// * [state] - The engine's state: ready, loading, downloading, error or off.
@@ -25,6 +26,10 @@ abstract class DictationEditResponse implements Built<DictationEditResponse, Dic
   /// The model's probability for the kind; an instruction under 0.9 is already answered as text.
   @BuiltValueField(wireName: r'confidence')
   num get confidence;
+
+  /// The command the model leaned to when it held it under the floor and answered text (for example change at 0.825) — a near-miss for the activity log. Absent otherwise. Since gateway 0.173.6.
+  @BuiltValueField(wireName: r'heard')
+  String? get heard;
 
   @BuiltValueField(wireName: r'ms')
   num? get ms;
@@ -69,6 +74,13 @@ class _$DictationEditResponseSerializer implements PrimitiveSerializer<Dictation
       object.confidence,
       specifiedType: const FullType(num),
     );
+    if (object.heard != null) {
+      yield r'heard';
+      yield serializers.serialize(
+        object.heard,
+        specifiedType: const FullType(String),
+      );
+    }
     if (object.ms != null) {
       yield r'ms';
       yield serializers.serialize(
@@ -124,6 +136,14 @@ class _$DictationEditResponseSerializer implements PrimitiveSerializer<Dictation
             specifiedType: const FullType(num),
           ) as num;
           result.confidence = valueDes;
+          break;
+        case r'heard':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.heard = valueDes;
           break;
         case r'ms':
           final valueDes = serializers.deserialize(

@@ -431,6 +431,8 @@ export interface DictationEditResponse {
   decision: DictationEditDecision;
   /** The model's probability for the kind; an instruction under 0.9 is already answered as text. */
   confidence: number;
+  /** The command the model leaned to when it held it under the floor and answered text (for example change at 0.825) — a near-miss for the activity log. Absent otherwise. Since gateway 0.173.6. */
+  heard?: string;
   ms?: number;
   model?: string | null;
   /** The engine's state: ready, loading, downloading, error or off. */

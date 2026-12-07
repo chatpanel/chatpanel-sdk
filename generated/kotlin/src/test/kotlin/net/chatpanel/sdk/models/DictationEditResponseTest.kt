@@ -52,6 +52,12 @@ class DictationEditResponseTest : ShouldSpec() {
             //modelInstance.state shouldBe ("TODO")
         }
 
+        // to test the property `heard` - The command the model leaned to when it held it under the floor and answered text (for example change at 0.825) — a near-miss for the activity log. Absent otherwise. Since gateway 0.173.6.
+        should("test heard") {
+            // uncomment below to test the property
+            //modelInstance.heard shouldBe ("TODO")
+        }
+
         // to test the property `ms`
         should("test ms") {
             // uncomment below to test the property
