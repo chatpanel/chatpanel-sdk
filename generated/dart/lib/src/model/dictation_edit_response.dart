@@ -14,7 +14,8 @@ part 'dictation_edit_response.g.dart';
 /// Properties:
 /// * [decision] 
 /// * [confidence] - The model's probability for the kind; an instruction under 0.9 is already answered as text.
-/// * [heard] - The command the model leaned to when it held it under the floor and answered text (for example change at 0.825) — a near-miss for the activity log. Absent otherwise. Since gateway 0.173.6.
+/// * [heard] - When the answer is text: the likeliest command, if at least 5 % likely — a near-miss for the activity log (a line read as words at 0.899, change behind it). Absent otherwise. Since gateway 0.173.6.
+/// * [heardConfidence] - How likely `heard` was. Since gateway 0.173.6.
 /// * [ms] 
 /// * [model] 
 /// * [state] - The engine's state: ready, loading, downloading, error or off.
@@ -27,9 +28,13 @@ abstract class DictationEditResponse implements Built<DictationEditResponse, Dic
   @BuiltValueField(wireName: r'confidence')
   num get confidence;
 
-  /// The command the model leaned to when it held it under the floor and answered text (for example change at 0.825) — a near-miss for the activity log. Absent otherwise. Since gateway 0.173.6.
+  /// When the answer is text: the likeliest command, if at least 5 % likely — a near-miss for the activity log (a line read as words at 0.899, change behind it). Absent otherwise. Since gateway 0.173.6.
   @BuiltValueField(wireName: r'heard')
   String? get heard;
+
+  /// How likely `heard` was. Since gateway 0.173.6.
+  @BuiltValueField(wireName: r'heardConfidence')
+  num? get heardConfidence;
 
   @BuiltValueField(wireName: r'ms')
   num? get ms;
@@ -79,6 +84,13 @@ class _$DictationEditResponseSerializer implements PrimitiveSerializer<Dictation
       yield serializers.serialize(
         object.heard,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.heardConfidence != null) {
+      yield r'heardConfidence';
+      yield serializers.serialize(
+        object.heardConfidence,
+        specifiedType: const FullType(num),
       );
     }
     if (object.ms != null) {
@@ -144,6 +156,14 @@ class _$DictationEditResponseSerializer implements PrimitiveSerializer<Dictation
           ) as String?;
           if (valueDes == null) continue;
           result.heard = valueDes;
+          break;
+        case r'heardConfidence':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
+          if (valueDes == null) continue;
+          result.heardConfidence = valueDes;
           break;
         case r'ms':
           final valueDes = serializers.deserialize(

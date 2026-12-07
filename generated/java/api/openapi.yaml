@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.63.1
+  version: 0.63.2
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -8214,7 +8214,8 @@ components:
           language: language
         confidence: 0.8008281904610115
         heard: heard
-        ms: 6.027456183070403
+        heardConfidence: 6.027456183070403
+        ms: 1.4658129805029452
         model: model
         state: state
       properties:
@@ -8225,10 +8226,13 @@ components:
             0.9 is already answered as text.
           type: number
         heard:
-          description: The command the model leaned to when it held it under the floor
-            and answered text (for example change at 0.825) — a near-miss for the
-            activity log. Absent otherwise. Since gateway 0.173.6.
+          description: "When the answer is text: the likeliest command, if at least\
+            \ 5 % likely — a near-miss for the activity log (a line read as words\
+            \ at 0.899, change behind it). Absent otherwise. Since gateway 0.173.6."
           type: string
+        heardConfidence:
+          description: How likely `heard` was. Since gateway 0.173.6.
+          type: number
         ms:
           type: number
         model:

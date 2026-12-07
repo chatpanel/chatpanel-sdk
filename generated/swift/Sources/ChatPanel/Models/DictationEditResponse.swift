@@ -12,17 +12,20 @@ public struct DictationEditResponse: Sendable, Codable, Hashable {
     public var decision: DictationEditDecision
     /** The model's probability for the kind; an instruction under 0.9 is already answered as text. */
     public var confidence: Double
-    /** The command the model leaned to when it held it under the floor and answered text (for example change at 0.825) — a near-miss for the activity log. Absent otherwise. Since gateway 0.173.6. */
+    /** When the answer is text: the likeliest command, if at least 5 % likely — a near-miss for the activity log (a line read as words at 0.899, change behind it). Absent otherwise. Since gateway 0.173.6. */
     public var heard: String?
+    /** How likely `heard` was. Since gateway 0.173.6. */
+    public var heardConfidence: Double?
     public var ms: Double?
     public var model: String?
     /** The engine's state: ready, loading, downloading, error or off. */
     public var state: String
 
-    public init(decision: DictationEditDecision, confidence: Double, heard: String? = nil, ms: Double? = nil, model: String? = nil, state: String) {
+    public init(decision: DictationEditDecision, confidence: Double, heard: String? = nil, heardConfidence: Double? = nil, ms: Double? = nil, model: String? = nil, state: String) {
         self.decision = decision
         self.confidence = confidence
         self.heard = heard
+        self.heardConfidence = heardConfidence
         self.ms = ms
         self.model = model
         self.state = state
@@ -32,6 +35,7 @@ public struct DictationEditResponse: Sendable, Codable, Hashable {
         case decision
         case confidence
         case heard
+        case heardConfidence
         case ms
         case model
         case state
@@ -44,6 +48,7 @@ public struct DictationEditResponse: Sendable, Codable, Hashable {
         try container.encode(decision, forKey: .decision)
         try container.encode(confidence, forKey: .confidence)
         try container.encodeIfPresent(heard, forKey: .heard)
+        try container.encodeIfPresent(heardConfidence, forKey: .heardConfidence)
         try container.encodeIfPresent(ms, forKey: .ms)
         try container.encodeIfPresent(model, forKey: .model)
         try container.encode(state, forKey: .state)

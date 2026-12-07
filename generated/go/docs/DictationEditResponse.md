@@ -6,7 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Decision** | [**DictationEditDecision**](DictationEditDecision.md) |  | 
 **Confidence** | **float32** | The model&#39;s probability for the kind; an instruction under 0.9 is already answered as text. | 
-**Heard** | Pointer to **string** | The command the model leaned to when it held it under the floor and answered text (for example change at 0.825) — a near-miss for the activity log. Absent otherwise. Since gateway 0.173.6. | [optional] 
+**Heard** | Pointer to **string** | When the answer is text: the likeliest command, if at least 5 % likely — a near-miss for the activity log (a line read as words at 0.899, change behind it). Absent otherwise. Since gateway 0.173.6. | [optional] 
+**HeardConfidence** | Pointer to **float32** | How likely &#x60;heard&#x60; was. Since gateway 0.173.6. | [optional] 
 **Ms** | Pointer to **float32** |  | [optional] 
 **Model** | Pointer to **NullableString** |  | [optional] 
 **State** | **string** | The engine&#39;s state: ready, loading, downloading, error or off. | 
@@ -94,6 +95,31 @@ SetHeard sets Heard field to given value.
 `func (o *DictationEditResponse) HasHeard() bool`
 
 HasHeard returns a boolean if a field has been set.
+
+### GetHeardConfidence
+
+`func (o *DictationEditResponse) GetHeardConfidence() float32`
+
+GetHeardConfidence returns the HeardConfidence field if non-nil, zero value otherwise.
+
+### GetHeardConfidenceOk
+
+`func (o *DictationEditResponse) GetHeardConfidenceOk() (*float32, bool)`
+
+GetHeardConfidenceOk returns a tuple with the HeardConfidence field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHeardConfidence
+
+`func (o *DictationEditResponse) SetHeardConfidence(v float32)`
+
+SetHeardConfidence sets HeardConfidence field to given value.
+
+### HasHeardConfidence
+
+`func (o *DictationEditResponse) HasHeardConfidence() bool`
+
+HasHeardConfidence returns a boolean if a field has been set.
 
 ### GetMs
 
