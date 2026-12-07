@@ -32,6 +32,8 @@ import net.chatpanel.sdk.models.DecideRequest
 import net.chatpanel.sdk.models.DecideResponse
 import net.chatpanel.sdk.models.DetectRequest
 import net.chatpanel.sdk.models.DetectResponse
+import net.chatpanel.sdk.models.DictationEditRequest
+import net.chatpanel.sdk.models.DictationEditResponse
 import net.chatpanel.sdk.models.EmbedRequest
 import net.chatpanel.sdk.models.EmbedResponse
 import net.chatpanel.sdk.models.ErrorResponse
@@ -56,6 +58,14 @@ class CapabilitiesApiTest : ShouldSpec() {
             // uncomment below to test capabilitiesDetect
             //val detectRequest : DetectRequest =  // DetectRequest | 
             //val result : DetectResponse = apiInstance.capabilitiesDetect(detectRequest)
+            //result shouldBe ("TODO")
+        }
+
+        // to test capabilitiesDictationEdit
+        should("test capabilitiesDictationEdit") {
+            // uncomment below to test capabilitiesDictationEdit
+            //val dictationEditRequest : DictationEditRequest =  // DictationEditRequest | 
+            //val result : DictationEditResponse = apiInstance.capabilitiesDictationEdit(dictationEditRequest)
             //result shouldBe ("TODO")
         }
 

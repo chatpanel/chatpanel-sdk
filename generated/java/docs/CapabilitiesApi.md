@@ -8,6 +8,8 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**capabilitiesDecideWithHttpInfo**](CapabilitiesApi.md#capabilitiesDecideWithHttpInfo) | **POST** /v1/decide | Typed decisions over a text — a choice, a score or a yes/no, each with a probability. |
 | [**capabilitiesDetect**](CapabilitiesApi.md#capabilitiesDetect) | **POST** /v1/detect | Find entities in text — the model&#39;s own labels, with offsets and scores. |
 | [**capabilitiesDetectWithHttpInfo**](CapabilitiesApi.md#capabilitiesDetectWithHttpInfo) | **POST** /v1/detect | Find entities in text — the model&#39;s own labels, with offsets and scores. |
+| [**capabilitiesDictationEdit**](CapabilitiesApi.md#capabilitiesDictationEdit) | **POST** /v1/dictation/edit | What a finished dictation utterance does — words to write, or an edit — decided in milliseconds. |
+| [**capabilitiesDictationEditWithHttpInfo**](CapabilitiesApi.md#capabilitiesDictationEditWithHttpInfo) | **POST** /v1/dictation/edit | What a finished dictation utterance does — words to write, or an edit — decided in milliseconds. |
 | [**capabilitiesEmbed**](CapabilitiesApi.md#capabilitiesEmbed) | **POST** /v1/embeddings | One unit vector per input — OpenAI-shaped embeddings, in the gateway&#39;s own process by default. |
 | [**capabilitiesEmbedWithHttpInfo**](CapabilitiesApi.md#capabilitiesEmbedWithHttpInfo) | **POST** /v1/embeddings | One unit vector per input — OpenAI-shaped embeddings, in the gateway&#39;s own process by default. |
 | [**capabilitiesList**](CapabilitiesApi.md#capabilitiesList) | **GET** /v1/capabilities | What this provider can do — which capabilities, models, measured cost and runtime state. |
@@ -317,6 +319,152 @@ ApiResponse<[**DetectResponse**](DetectResponse.md)>
 | **400** | An error, in the gateway&#39;s words. |  -  |
 | **404** | An error, in the gateway&#39;s words. |  -  |
 | **503** | The detector is not ready (&#x60;detector_unready&#x60;, &#x60;detector_error&#x60;) or the budget cannot be met (&#x60;over_budget&#x60;, with &#x60;predictedMs&#x60; and &#x60;budgetMs&#x60;). |  -  |
+
+
+## capabilitiesDictationEdit
+
+> DictationEditResponse capabilitiesDictationEdit(dictationEditRequest)
+
+What a finished dictation utterance does — words to write, or an edit — decided in milliseconds.
+
+ChatPanel&#39;s narrow model (ChatPanel/dictation-edit-mmbert-small on Hugging Face, MIT) reads one finished utterance with the end of what was written and classifies it: &#x60;text&#x60; (the usual case), &#x60;scratch&#x60;, &#x60;replace&#x60;, &#x60;change&#x60;, &#x60;rename_speaker&#x60;, &#x60;language&#x60;, &#x60;transform&#x60; (a rewrite request) or &#x60;transform_stop&#x60;. It never generates text: the words of an edit are the utterance&#39;s own. The CLIENT applies the decision with &#x60;@chatpanel/events&#x60; &#x60;dictation-edit.js&#x60;, whose rules keep what was heard (nothing removed by voice in a room or a meeting, a large removal asks first, the original kept for Undo). The first request starts the engine (a one-time download); until it is ready, when &#x60;dictationEdit.enabled&#x60; is false, and on any failure the answer is &#x60;text&#x60; — the words written as heard. The npm gateway runs the model; the standalone binary answers &#x60;text&#x60; with &#x60;state: error&#x60;. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.CapabilitiesApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        CapabilitiesApi apiInstance = new CapabilitiesApi(defaultClient);
+        DictationEditRequest dictationEditRequest = new DictationEditRequest(); // DictationEditRequest | 
+        try {
+            DictationEditResponse result = apiInstance.capabilitiesDictationEdit(dictationEditRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling CapabilitiesApi#capabilitiesDictationEdit");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **dictationEditRequest** | [**DictationEditRequest**](DictationEditRequest.md)|  | |
+
+### Return type
+
+[**DictationEditResponse**](DictationEditResponse.md)
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The decision, how sure the model was, and the engine&#39;s state. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+
+## capabilitiesDictationEditWithHttpInfo
+
+> ApiResponse<DictationEditResponse> capabilitiesDictationEditWithHttpInfo(dictationEditRequest)
+
+What a finished dictation utterance does — words to write, or an edit — decided in milliseconds.
+
+ChatPanel&#39;s narrow model (ChatPanel/dictation-edit-mmbert-small on Hugging Face, MIT) reads one finished utterance with the end of what was written and classifies it: &#x60;text&#x60; (the usual case), &#x60;scratch&#x60;, &#x60;replace&#x60;, &#x60;change&#x60;, &#x60;rename_speaker&#x60;, &#x60;language&#x60;, &#x60;transform&#x60; (a rewrite request) or &#x60;transform_stop&#x60;. It never generates text: the words of an edit are the utterance&#39;s own. The CLIENT applies the decision with &#x60;@chatpanel/events&#x60; &#x60;dictation-edit.js&#x60;, whose rules keep what was heard (nothing removed by voice in a room or a meeting, a large removal asks first, the original kept for Undo). The first request starts the engine (a one-time download); until it is ready, when &#x60;dictationEdit.enabled&#x60; is false, and on any failure the answer is &#x60;text&#x60; — the words written as heard. The npm gateway runs the model; the standalone binary answers &#x60;text&#x60; with &#x60;state: error&#x60;. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.CapabilitiesApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        CapabilitiesApi apiInstance = new CapabilitiesApi(defaultClient);
+        DictationEditRequest dictationEditRequest = new DictationEditRequest(); // DictationEditRequest | 
+        try {
+            ApiResponse<DictationEditResponse> response = apiInstance.capabilitiesDictationEditWithHttpInfo(dictationEditRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling CapabilitiesApi#capabilitiesDictationEdit");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **dictationEditRequest** | [**DictationEditRequest**](DictationEditRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**DictationEditResponse**](DictationEditResponse.md)>
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The decision, how sure the model was, and the engine&#39;s state. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
 
 
 ## capabilitiesEmbed

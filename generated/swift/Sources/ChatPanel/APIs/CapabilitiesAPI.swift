@@ -90,6 +90,46 @@ open class CapabilitiesAPI {
     }
 
     /**
+     What a finished dictation utterance does — words to write, or an edit — decided in milliseconds.
+     
+     - parameter dictationEditRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: DictationEditResponse
+     */
+    open class func capabilitiesDictationEdit(dictationEditRequest: DictationEditRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> DictationEditResponse {
+        return try await capabilitiesDictationEditWithRequestBuilder(dictationEditRequest: dictationEditRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     What a finished dictation utterance does — words to write, or an edit — decided in milliseconds.
+     - POST /v1/dictation/edit
+     - ChatPanel's narrow model (ChatPanel/dictation-edit-mmbert-small on Hugging Face, MIT) reads one finished utterance with the end of what was written and classifies it: `text` (the usual case), `scratch`, `replace`, `change`, `rename_speaker`, `language`, `transform` (a rewrite request) or `transform_stop`. It never generates text: the words of an edit are the utterance's own. The CLIENT applies the decision with `@chatpanel/events` `dictation-edit.js`, whose rules keep what was heard (nothing removed by voice in a room or a meeting, a large removal asks first, the original kept for Undo). The first request starts the engine (a one-time download); until it is ready, when `dictationEdit.enabled` is false, and on any failure the answer is `text` — the words written as heard. The npm gateway runs the model; the standalone binary answers `text` with `state: error`. 
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter dictationEditRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<DictationEditResponse> 
+     */
+    open class func capabilitiesDictationEditWithRequestBuilder(dictationEditRequest: DictationEditRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<DictationEditResponse> {
+        let localVariablePath = "/v1/dictation/edit"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: dictationEditRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<DictationEditResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      One unit vector per input — OpenAI-shaped embeddings, in the gateway's own process by default.
      
      - parameter embedRequest: (body)  

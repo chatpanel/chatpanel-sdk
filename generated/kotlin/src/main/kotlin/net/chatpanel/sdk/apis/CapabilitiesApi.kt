@@ -32,6 +32,8 @@ import net.chatpanel.sdk.models.DecideRequest
 import net.chatpanel.sdk.models.DecideResponse
 import net.chatpanel.sdk.models.DetectRequest
 import net.chatpanel.sdk.models.DetectResponse
+import net.chatpanel.sdk.models.DictationEditRequest
+import net.chatpanel.sdk.models.DictationEditResponse
 import net.chatpanel.sdk.models.EmbedRequest
 import net.chatpanel.sdk.models.EmbedResponse
 import net.chatpanel.sdk.models.ErrorResponse
@@ -203,6 +205,80 @@ open class CapabilitiesApi(basePath: kotlin.String = defaultBasePath, client: Ca
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/detect",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/dictation/edit
+     * What a finished dictation utterance does — words to write, or an edit — decided in milliseconds.
+     * ChatPanel&#39;s narrow model (ChatPanel/dictation-edit-mmbert-small on Hugging Face, MIT) reads one finished utterance with the end of what was written and classifies it: &#x60;text&#x60; (the usual case), &#x60;scratch&#x60;, &#x60;replace&#x60;, &#x60;change&#x60;, &#x60;rename_speaker&#x60;, &#x60;language&#x60;, &#x60;transform&#x60; (a rewrite request) or &#x60;transform_stop&#x60;. It never generates text: the words of an edit are the utterance&#39;s own. The CLIENT applies the decision with &#x60;@chatpanel/events&#x60; &#x60;dictation-edit.js&#x60;, whose rules keep what was heard (nothing removed by voice in a room or a meeting, a large removal asks first, the original kept for Undo). The first request starts the engine (a one-time download); until it is ready, when &#x60;dictationEdit.enabled&#x60; is false, and on any failure the answer is &#x60;text&#x60; — the words written as heard. The npm gateway runs the model; the standalone binary answers &#x60;text&#x60; with &#x60;state: error&#x60;. 
+     * @param dictationEditRequest 
+     * @return DictationEditResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun capabilitiesDictationEdit(dictationEditRequest: DictationEditRequest) : DictationEditResponse {
+        val localVarResponse = capabilitiesDictationEditWithHttpInfo(dictationEditRequest = dictationEditRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as DictationEditResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/dictation/edit
+     * What a finished dictation utterance does — words to write, or an edit — decided in milliseconds.
+     * ChatPanel&#39;s narrow model (ChatPanel/dictation-edit-mmbert-small on Hugging Face, MIT) reads one finished utterance with the end of what was written and classifies it: &#x60;text&#x60; (the usual case), &#x60;scratch&#x60;, &#x60;replace&#x60;, &#x60;change&#x60;, &#x60;rename_speaker&#x60;, &#x60;language&#x60;, &#x60;transform&#x60; (a rewrite request) or &#x60;transform_stop&#x60;. It never generates text: the words of an edit are the utterance&#39;s own. The CLIENT applies the decision with &#x60;@chatpanel/events&#x60; &#x60;dictation-edit.js&#x60;, whose rules keep what was heard (nothing removed by voice in a room or a meeting, a large removal asks first, the original kept for Undo). The first request starts the engine (a one-time download); until it is ready, when &#x60;dictationEdit.enabled&#x60; is false, and on any failure the answer is &#x60;text&#x60; — the words written as heard. The npm gateway runs the model; the standalone binary answers &#x60;text&#x60; with &#x60;state: error&#x60;. 
+     * @param dictationEditRequest 
+     * @return ApiResponse<DictationEditResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun capabilitiesDictationEditWithHttpInfo(dictationEditRequest: DictationEditRequest) : ApiResponse<DictationEditResponse?> {
+        val localVariableConfig = capabilitiesDictationEditRequestConfig(dictationEditRequest = dictationEditRequest)
+
+        return request<DictationEditRequest, DictationEditResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation capabilitiesDictationEdit
+     *
+     * @param dictationEditRequest 
+     * @return RequestConfig
+     */
+    fun capabilitiesDictationEditRequestConfig(dictationEditRequest: DictationEditRequest) : RequestConfig<DictationEditRequest> {
+        val localVariableBody = dictationEditRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/dictation/edit",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

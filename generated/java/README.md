@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.61.0
+- API version: 0.62.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.61.0</version>
+  <version>0.62.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.61.0"
+compile "net.chatpanel:chatpanel-sdk:0.62.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.61.0.jar`
+- `target/chatpanel-sdk-0.62.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -168,6 +168,8 @@ Class | Method | HTTP request | Description
 *CapabilitiesApi* | [**capabilitiesDecideWithHttpInfo**](docs/CapabilitiesApi.md#capabilitiesDecideWithHttpInfo) | **POST** /v1/decide | Typed decisions over a text — a choice, a score or a yes/no, each with a probability.
 *CapabilitiesApi* | [**capabilitiesDetect**](docs/CapabilitiesApi.md#capabilitiesDetect) | **POST** /v1/detect | Find entities in text — the model&#39;s own labels, with offsets and scores.
 *CapabilitiesApi* | [**capabilitiesDetectWithHttpInfo**](docs/CapabilitiesApi.md#capabilitiesDetectWithHttpInfo) | **POST** /v1/detect | Find entities in text — the model&#39;s own labels, with offsets and scores.
+*CapabilitiesApi* | [**capabilitiesDictationEdit**](docs/CapabilitiesApi.md#capabilitiesDictationEdit) | **POST** /v1/dictation/edit | What a finished dictation utterance does — words to write, or an edit — decided in milliseconds.
+*CapabilitiesApi* | [**capabilitiesDictationEditWithHttpInfo**](docs/CapabilitiesApi.md#capabilitiesDictationEditWithHttpInfo) | **POST** /v1/dictation/edit | What a finished dictation utterance does — words to write, or an edit — decided in milliseconds.
 *CapabilitiesApi* | [**capabilitiesEmbed**](docs/CapabilitiesApi.md#capabilitiesEmbed) | **POST** /v1/embeddings | One unit vector per input — OpenAI-shaped embeddings, in the gateway&#39;s own process by default.
 *CapabilitiesApi* | [**capabilitiesEmbedWithHttpInfo**](docs/CapabilitiesApi.md#capabilitiesEmbedWithHttpInfo) | **POST** /v1/embeddings | One unit vector per input — OpenAI-shaped embeddings, in the gateway&#39;s own process by default.
 *CapabilitiesApi* | [**capabilitiesList**](docs/CapabilitiesApi.md#capabilitiesList) | **GET** /v1/capabilities | What this provider can do — which capabilities, models, measured cost and runtime state.
@@ -566,6 +568,9 @@ Class | Method | HTTP request | Description
  - [DetectRequest](docs/DetectRequest.md)
  - [DetectResponse](docs/DetectResponse.md)
  - [DetectedEntity](docs/DetectedEntity.md)
+ - [DictationEditDecision](docs/DictationEditDecision.md)
+ - [DictationEditRequest](docs/DictationEditRequest.md)
+ - [DictationEditResponse](docs/DictationEditResponse.md)
  - [EmbedRequest](docs/EmbedRequest.md)
  - [EmbedRequestInput](docs/EmbedRequestInput.md)
  - [EmbedResponse](docs/EmbedResponse.md)

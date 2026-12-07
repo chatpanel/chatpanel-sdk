@@ -265,6 +265,33 @@ class CapabilityStats(TypedDict, total=False):
     charsPerSec: NotRequired[Union[float, None]]
 
 
+class DictationEditRequest(TypedDict, total=False):
+    """DictationEditRequest"""
+    utterance: str  # One finished utterance from speech-to-text, as heard (up to 2,000 characters).
+    text: NotRequired[str]  # What this dictation wrote so far; only its last 4,000 characters are read.
+
+
+class DictationEditDecision(TypedDict, total=False):
+    """DictationEditDecision"""
+    kind: Literal["text", "scratch", "replace", "change", "rename_speaker", "language", "transform", "transform_stop"]
+    scope: NotRequired[Literal["last_sentence", "last_paragraph", "all", "from_now_on"]]  # scratch / replace / transform: how much it covers; from_now_on (transform) is a standing mode.
+    text: NotRequired[str]  # replace: the new words, as the utterance spells them.
+    find: NotRequired[str]  # change: the written words to swap.
+    to: NotRequired[str]  # change: what they become.
+    speaker: NotRequired[str]  # rename_speaker: the label, e.g. 'Speaker 3'.
+    name: NotRequired[str]  # rename_speaker: who that speaker is.
+    language: NotRequired[str]  # language: an ISO 639-1 code.
+
+
+class DictationEditResponse(TypedDict, total=False):
+    """DictationEditResponse"""
+    decision: "DictationEditDecision"
+    confidence: float  # The model's probability for the kind; an instruction under 0.9 is already answered as text.
+    ms: NotRequired[float]
+    model: NotRequired[Union[str, None]]
+    state: str  # The engine's state: ready, loading, downloading, error or off.
+
+
 class DetectRequest(TypedDict, total=False):
     """DetectRequest"""
     text: str

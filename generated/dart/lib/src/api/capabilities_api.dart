@@ -13,6 +13,8 @@ import 'package:chatpanel/src/model/decide_request.dart';
 import 'package:chatpanel/src/model/decide_response.dart';
 import 'package:chatpanel/src/model/detect_request.dart';
 import 'package:chatpanel/src/model/detect_response.dart';
+import 'package:chatpanel/src/model/dictation_edit_request.dart';
+import 'package:chatpanel/src/model/dictation_edit_response.dart';
 import 'package:chatpanel/src/model/embed_request.dart';
 import 'package:chatpanel/src/model/embed_response.dart';
 import 'package:chatpanel/src/model/error_response.dart';
@@ -218,6 +220,107 @@ class CapabilitiesApi {
     }
 
     return Response<DetectResponse>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// What a finished dictation utterance does — words to write, or an edit — decided in milliseconds.
+  /// ChatPanel&#39;s narrow model (ChatPanel/dictation-edit-mmbert-small on Hugging Face, MIT) reads one finished utterance with the end of what was written and classifies it: &#x60;text&#x60; (the usual case), &#x60;scratch&#x60;, &#x60;replace&#x60;, &#x60;change&#x60;, &#x60;rename_speaker&#x60;, &#x60;language&#x60;, &#x60;transform&#x60; (a rewrite request) or &#x60;transform_stop&#x60;. It never generates text: the words of an edit are the utterance&#39;s own. The CLIENT applies the decision with &#x60;@chatpanel/events&#x60; &#x60;dictation-edit.js&#x60;, whose rules keep what was heard (nothing removed by voice in a room or a meeting, a large removal asks first, the original kept for Undo). The first request starts the engine (a one-time download); until it is ready, when &#x60;dictationEdit.enabled&#x60; is false, and on any failure the answer is &#x60;text&#x60; — the words written as heard. The npm gateway runs the model; the standalone binary answers &#x60;text&#x60; with &#x60;state: error&#x60;. 
+  ///
+  /// Parameters:
+  /// * [dictationEditRequest] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [DictationEditResponse] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<DictationEditResponse>> capabilitiesDictationEdit({ 
+    required DictationEditRequest dictationEditRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/dictation/edit';
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'gatewayToken',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(DictationEditRequest);
+      _bodyData = _serializers.serialize(dictationEditRequest, specifiedType: _type);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    DictationEditResponse? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(DictationEditResponse),
+      ) as DictationEditResponse;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<DictationEditResponse>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

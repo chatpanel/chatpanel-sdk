@@ -388,6 +388,41 @@ export interface CapabilityStats {
   charsPerSec?: number | null;
 }
 
+export interface DictationEditRequest {
+  /** One finished utterance from speech-to-text, as heard (up to 2,000 characters). */
+  utterance: string;
+  /** What this dictation wrote so far; only its last 4,000 characters are read. */
+  text?: string;
+}
+
+export interface DictationEditDecision {
+  kind: "text" | "scratch" | "replace" | "change" | "rename_speaker" | "language" | "transform" | "transform_stop";
+  /** scratch / replace / transform: how much it covers; from_now_on (transform) is a standing mode. */
+  scope?: "last_sentence" | "last_paragraph" | "all" | "from_now_on";
+  /** replace: the new words, as the utterance spells them. */
+  text?: string;
+  /** change: the written words to swap. */
+  find?: string;
+  /** change: what they become. */
+  to?: string;
+  /** rename_speaker: the label, e.g. 'Speaker 3'. */
+  speaker?: string;
+  /** rename_speaker: who that speaker is. */
+  name?: string;
+  /** language: an ISO 639-1 code. */
+  language?: string;
+}
+
+export interface DictationEditResponse {
+  decision: DictationEditDecision;
+  /** The model's probability for the kind; an instruction under 0.9 is already answered as text. */
+  confidence: number;
+  ms?: number;
+  model?: string | null;
+  /** The engine's state: ready, loading, downloading, error or off. */
+  state: string;
+}
+
 export interface DetectRequest {
   text: string;
   /** A model this provider lists; 404 otherwise. */

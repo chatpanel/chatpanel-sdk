@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.61.0
+  version: 0.62.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -1703,6 +1703,36 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/ErrorResponse' }
+
+  /v1/dictation/edit:
+    post:
+      operationId: capabilities.dictationEdit
+      tags: [capabilities]
+      summary: What a finished dictation utterance does — words to write, or an edit — decided in milliseconds.
+      description: |
+        ChatPanel's narrow model (ChatPanel/dictation-edit-mmbert-small on Hugging Face, MIT) reads one finished
+        utterance with the end of what was written and classifies it: `text` (the usual case), `scratch`, `replace`,
+        `change`, `rename_speaker`, `language`, `transform` (a rewrite request) or `transform_stop`. It never generates
+        text: the words of an edit are the utterance's own. The CLIENT applies the decision with `@chatpanel/events`
+        `dictation-edit.js`, whose rules keep what was heard (nothing removed by voice in a room or a meeting, a large
+        removal asks first, the original kept for Undo). The first request starts the engine (a one-time download);
+        until it is ready, when `dictationEdit.enabled` is false, and on any failure the answer is `text` — the words
+        written as heard. The npm gateway runs the model; the standalone binary answers `text` with `state: error`.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.173.0'
+      x-chatpanel-scope: the utterance and the end of the written text, in this process
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DictationEditRequest' }
+      responses:
+        '200':
+          description: The decision, how sure the model was, and the engine's state.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DictationEditResponse' }
+        '400': { $ref: '#/components/responses/Error' }
 
   /v1/rerank:
     post:
@@ -4775,6 +4805,33 @@ components:
         maxMs: { type: number }
         lastMs: { type: number }
         charsPerSec: { type: [number, 'null'] }
+    DictationEditRequest:
+      type: object
+      required: [utterance]
+      properties:
+        utterance: { type: string, description: "One finished utterance from speech-to-text, as heard (up to 2,000 characters)." }
+        text: { type: string, description: "What this dictation wrote so far; only its last 4,000 characters are read." }
+    DictationEditDecision:
+      type: object
+      required: [kind]
+      properties:
+        kind: { type: string, enum: [text, scratch, replace, change, rename_speaker, language, transform, transform_stop] }
+        scope: { type: string, enum: [last_sentence, last_paragraph, all, from_now_on], description: "scratch / replace / transform: how much it covers; from_now_on (transform) is a standing mode." }
+        text: { type: string, description: "replace: the new words, as the utterance spells them." }
+        find: { type: string, description: "change: the written words to swap." }
+        to: { type: string, description: "change: what they become." }
+        speaker: { type: string, description: "rename_speaker: the label, e.g. 'Speaker 3'." }
+        name: { type: string, description: "rename_speaker: who that speaker is." }
+        language: { type: string, description: "language: an ISO 639-1 code." }
+    DictationEditResponse:
+      type: object
+      required: [decision, confidence, state]
+      properties:
+        decision: { $ref: '#/components/schemas/DictationEditDecision' }
+        confidence: { type: number, description: "The model's probability for the kind; an instruction under 0.9 is already answered as text." }
+        ms: { type: number }
+        model: { type: [string, 'null'] }
+        state: { type: string, description: "The engine's state: ready, loading, downloading, error or off." }
     DetectRequest:
       type: object
       required: [text]
