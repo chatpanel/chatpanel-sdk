@@ -36,6 +36,20 @@ test('the token travels as a bearer header and is never printed', async () => {
   } finally { await gw.close(); }
 });
 
+test('the version probe carries the credential — a gateway behind a tunnel answers /health only with it', async () => {
+  const gw = await scripted({ 'GET /v1/models': json(200, { object: 'list', data: [] }) });
+  try {
+    const cp = new ChatPanel({ baseUrl: gw.url, token: () => 'cpk_app-key-value' });
+    await cp.runtime.version();
+    assert.equal(gw.calls.find((c) => c.path === '/health').headers.authorization, 'Bearer cpk_app-key-value');
+    const anon = new ChatPanel({ baseUrl: gw.url });
+    anon.runtime.forgetVersion();
+    gw.calls.length = 0;
+    await anon.runtime.version();
+    assert.equal(gw.calls.find((c) => c.path === '/health').headers.authorization, undefined, 'no token, no header');
+  } finally { await gw.close(); }
+});
+
 test('an application cannot override the managed headers, and a header must be one line', async () => {
   const gw = await scripted();
   try {

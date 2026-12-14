@@ -171,7 +171,11 @@ class Runtime:
         now = time.monotonic()
         if v and now - at < _VERSION_TTL:
             return v
-        status, text = self._send("GET", f"{self.base_url}/health", {}, None, 4.0, "gateway.health")
+        # With the credential when there is one: a gateway reached through a tunnel (Tailscale serve) answers
+        # /health only to a caller holding its token or an app key, and an unanswered probe reads as unreachable.
+        token = self.token()
+        headers = {"Authorization": f"Bearer {token}"} if token else {}
+        status, text = self._send("GET", f"{self.base_url}/health", headers, None, 4.0, "gateway.health")
         version = ""
         try:
             version = str(json.loads(text).get("version") or "")

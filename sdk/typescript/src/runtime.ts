@@ -137,7 +137,11 @@ export class Runtime {
   async version(): Promise<string> {
     const now = Date.now();
     if (this.versionCache.version && now - this.versionCache.at < VERSION_TTL_MS) return this.versionCache.version;
-    const res = await this.send('GET', `${this.baseUrl}/health`, {}, undefined, 4000, undefined, 'gateway.health');
+    // With the credential when there is one: a gateway reached through a tunnel (Tailscale serve) answers
+    // /health only to a caller holding its token or an app key, and an unanswered probe reads as unreachable.
+    const token = await this.token();
+    const headers: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : {};
+    const res = await this.send('GET', `${this.baseUrl}/health`, headers, undefined, 4000, undefined, 'gateway.health');
     const text = await res.text();
     let version = '';
     try { version = String((JSON.parse(text) as { version?: string })?.version || ''); } catch { /* not JSON */ }

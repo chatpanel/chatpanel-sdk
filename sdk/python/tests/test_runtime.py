@@ -47,6 +47,17 @@ class TokenRule(unittest.TestCase):
             for s in (repr(cp), str(cp.runtime), repr(cp.runtime)):
                 self.assertNotIn("sekrit", s)
 
+    def test_version_probe_carries_the_credential(self):
+        # A gateway behind a tunnel (Tailscale serve) answers /health only with its token or an app key.
+        with ScriptedGateway() as gw:
+            ChatPanel(gw.url, token="cpk_app-key-value").runtime.version()
+            call = next(c for c in gw.calls if c["path"] == "/health")
+            self.assertEqual(call["headers"]["authorization"], "Bearer cpk_app-key-value")
+            gw.calls.clear()
+            ChatPanel(gw.url).runtime.version()
+            call = next(c for c in gw.calls if c["path"] == "/health")
+            self.assertNotIn("authorization", call["headers"])
+
     def test_managed_headers_cannot_be_overridden(self):
         with ScriptedGateway() as gw:
             cp = ChatPanel(gw.url, token="t")
