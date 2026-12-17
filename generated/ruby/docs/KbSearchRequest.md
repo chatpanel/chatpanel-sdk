@@ -12,6 +12,7 @@
 | **rerank** | **Boolean** | &#x60;false&#x60;: skip the reranker. | [optional][default to true] |
 | **budget_ms** | **Float** |  | [optional] |
 | **filters** | [**KbFilters**](KbFilters.md) |  | [optional] |
+| **exclude** | **Array&lt;String&gt;** | Record ids never to answer with (&#x60;chat:…&#x60;) — the conversation that is asking. | [optional] |
 
 ## Example
 
@@ -26,7 +27,8 @@ instance = ChatPanel::KbSearchRequest.new(
   queries: null,
   rerank: null,
   budget_ms: null,
-  filters: null
+  filters: null,
+  exclude: null
 )
 ```
 

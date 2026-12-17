@@ -22,6 +22,9 @@ Name | Type | Description | Notes
 **lanes** | Option<**Vec<Lanes>**> |  (enum: text, vector, graph, notes, rerank) | [optional]
 **via** | Option<**Vec<String>**> | For a graph hit: the node(s) it was reached through. | [optional]
 **cite** | Option<**String**> | As the model is told to write it: `[report.pdf p.12]`. | [optional]
+**r#type** | Option<**String**> | What it is from: a document's type, or `meeting`, `note`, `chat` in the Library. | [optional]
+**origin** | Option<**String**> | Of one of the person's records, as a model is told it: `meeting, 2026-11-03`. | [optional]
+**date** | Option<**i64**> | Of one of the person's records. | [optional]
 **status** | Option<**Status**> | A note's. (enum: proposed, accepted) | [optional]
 **cites** | Option<**Vec<String>**> | A note's passage ids. | [optional]
 

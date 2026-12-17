@@ -6,6 +6,7 @@
 import 'package:chatpanel/src/model/kb_whole_graph_total.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:chatpanel/src/model/kb_whole_graph_edges_inner.dart';
+import 'package:chatpanel/src/model/kb_whole_graph_items_inner.dart';
 import 'package:chatpanel/src/model/kb_whole_graph_communities_inner.dart';
 import 'package:chatpanel/src/model/kb_whole_graph_nodes_inner.dart';
 import 'package:built_value/built_value.dart';
@@ -20,6 +21,7 @@ part 'kb_whole_graph.g.dart';
 /// * [edges] 
 /// * [communities] 
 /// * [total] 
+/// * [items] - The Library only: every thing it holds, each beside the names it says.
 @BuiltValue()
 abstract class KbWholeGraph implements Built<KbWholeGraph, KbWholeGraphBuilder> {
   @BuiltValueField(wireName: r'nodes')
@@ -33,6 +35,10 @@ abstract class KbWholeGraph implements Built<KbWholeGraph, KbWholeGraphBuilder> 
 
   @BuiltValueField(wireName: r'total')
   KbWholeGraphTotal? get total;
+
+  /// The Library only: every thing it holds, each beside the names it says.
+  @BuiltValueField(wireName: r'items')
+  BuiltList<KbWholeGraphItemsInner>? get items;
 
   KbWholeGraph._();
 
@@ -77,6 +83,13 @@ class _$KbWholeGraphSerializer implements PrimitiveSerializer<KbWholeGraph> {
       yield serializers.serialize(
         object.total,
         specifiedType: const FullType(KbWholeGraphTotal),
+      );
+    }
+    if (object.items != null) {
+      yield r'items';
+      yield serializers.serialize(
+        object.items,
+        specifiedType: const FullType(BuiltList, [FullType(KbWholeGraphItemsInner)]),
       );
     }
   }
@@ -130,6 +143,14 @@ class _$KbWholeGraphSerializer implements PrimitiveSerializer<KbWholeGraph> {
           ) as KbWholeGraphTotal?;
           if (valueDes == null) continue;
           result.total.replace(valueDes);
+          break;
+        case r'items':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(KbWholeGraphItemsInner)]),
+          ) as BuiltList<KbWholeGraphItemsInner>?;
+          if (valueDes == null) continue;
+          result.items.replace(valueDes);
           break;
         default:
           unhandled.add(key);

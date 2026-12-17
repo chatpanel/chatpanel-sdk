@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **Instructions** | Pointer to [**KbInstructions**](KbInstructions.md) |  | [optional] 
 **CanInstruct** | Pointer to **bool** | May this caller set the base&#39;s instructions (GET /v1/kb/{id} only). | [optional] 
 **Documents** | [**[]KbDocument**](KbDocument.md) |  | 
+**Records** | Pointer to [**KbRecordCounts**](KbRecordCounts.md) |  | [optional] 
 **Bytes** | Pointer to **int64** | On disk. | [optional] 
 **Dir** | Pointer to **string** | The folder on disk — to a caller with the token only. | [optional] 
 
@@ -500,6 +501,31 @@ and a boolean to check if the value has been set.
 
 SetDocuments sets Documents field to given value.
 
+
+### GetRecords
+
+`func (o *KbStatus) GetRecords() KbRecordCounts`
+
+GetRecords returns the Records field if non-nil, zero value otherwise.
+
+### GetRecordsOk
+
+`func (o *KbStatus) GetRecordsOk() (*KbRecordCounts, bool)`
+
+GetRecordsOk returns a tuple with the Records field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRecords
+
+`func (o *KbStatus) SetRecords(v KbRecordCounts)`
+
+SetRecords sets Records field to given value.
+
+### HasRecords
+
+`func (o *KbStatus) HasRecords() bool`
+
+HasRecords returns a boolean if a field has been set.
 
 ### GetBytes
 

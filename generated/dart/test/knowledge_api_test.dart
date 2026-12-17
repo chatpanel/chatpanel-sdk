@@ -69,6 +69,15 @@ void main() {
       // TODO
     });
 
+    // Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
+    //
+    // The person's meetings, notes and chats are listed only for a caller who may read `/v1/history`; anyone else gets the videos. Open one with `GET /v1/kb/{id}/documents/{doc}` and its id. Another base answers 404: its documents are in `GET /v1/kb/{id}`. 
+    //
+    //Future<KbItems> knowledgeItems(String id, { String kind, String q, int offset, int limit }) async
+    test('test knowledgeItems', () async {
+      // TODO
+    });
+
     // The knowledge bases on this machine.
     //
     // Each base with its id, name, document count, vector count and model. Loads no passages. `view=card` (gateway 0.147.0) answers `cards` instead — every base's library card in one answer (counts, type mix, the largest sections, health, a team base's revision and where its bucket is) — and, for the owner, `remote`: the bases of the other gateways configured as context providers, each group tagged with its gateway. 
@@ -214,6 +223,8 @@ void main() {
     });
 
     // The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+    //
+    // The Library (`chap-library`, gateway 0.184.0) answers with everything it holds: the names its videos and the person's meetings, notes and chats share, and each of those things as an `items` row `near` the names it says. The person's records are there only for a caller who may read `/v1/history`; anyone else gets the videos. 
     //
     //Future<KbWholeGraph> knowledgeWholeGraph(String id, { int limit }) async
     test('test knowledgeWholeGraph', () async {

@@ -48,6 +48,9 @@ import com.squareup.moshi.JsonClass
  * @param lanes 
  * @param via For a graph hit: the node(s) it was reached through.
  * @param cite As the model is told to write it: `[report.pdf p.12]`.
+ * @param type What it is from: a document's type, or `meeting`, `note`, `chat` in the Library.
+ * @param origin Of one of the person's records, as a model is told it: `meeting, 2026-11-03`.
+ * @param date Of one of the person's records.
  * @param status A note's.
  * @param cites A note's passage ids.
  */
@@ -118,6 +121,18 @@ data class KbPassage (
     /* As the model is told to write it: `[report.pdf p.12]`. */
     @Json(name = "cite")
     val cite: kotlin.String? = null,
+
+    /* What it is from: a document's type, or `meeting`, `note`, `chat` in the Library. */
+    @Json(name = "type")
+    val type: kotlin.String? = null,
+
+    /* Of one of the person's records, as a model is told it: `meeting, 2026-11-03`. */
+    @Json(name = "origin")
+    val origin: kotlin.String? = null,
+
+    /* Of one of the person's records. */
+    @Json(name = "date")
+    val date: kotlin.Long? = null,
 
     /* A note's. */
     @Json(name = "status")

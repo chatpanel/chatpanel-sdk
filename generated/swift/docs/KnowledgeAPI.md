@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**knowledgeEmbed**](KnowledgeAPI.md#knowledgeembed) | **POST** /v1/kb/{id}/embed | Embed every passage that has no vector yet, and say where the embedder stands.
 [**knowledgeGraph**](KnowledgeAPI.md#knowledgegraph) | **POST** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two.
 [**knowledgeInstructions**](KnowledgeAPI.md#knowledgeinstructions) | **GET** /v1/kb/{id}/instructions | How a model should answer from a base — its administrator&#39;s instructions, or null.
+[**knowledgeItems**](KnowledgeAPI.md#knowledgeitems) | **GET** /v1/kb/{id}/items | Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
 [**knowledgeList**](KnowledgeAPI.md#knowledgelist) | **GET** /v1/kb | The knowledge bases on this machine.
 [**knowledgeNote**](KnowledgeAPI.md#knowledgenote) | **POST** /v1/kb/{id}/notes | File a note — a fact, a summary, a correction — cited to passages; proposed until accepted.
 [**knowledgeNoteStatus**](KnowledgeAPI.md#knowledgenotestatus) | **POST** /v1/kb/{id}/notes/{note} | Accept a proposed note, withdraw it to proposed, or remove it.
@@ -417,6 +418,64 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**KbInstructionsResponse**](KbInstructionsResponse.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **knowledgeItems**
+```swift
+    open class func knowledgeItems(id: String, kind: Kind_knowledgeItems? = nil, q: String? = nil, offset: Int? = nil, limit: Int? = nil, completion: @escaping (_ data: KbItems?, _ error: Error?) -> Void)
+```
+
+Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
+
+The person's meetings, notes and chats are listed only for a caller who may read `/v1/history`; anyone else gets the videos. Open one with `GET /v1/kb/{id}/documents/{doc}` and its id. Another base answers 404: its documents are in `GET /v1/kb/{id}`. 
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ChatPanel
+
+let id = "id_example" // String | The Library, `chap-library`.
+let kind = "kind_example" // String | One kind; every kind when omitted. (optional)
+let q = "q_example" // String | Words the title has. (optional)
+let offset = 987 // Int | Where to start. (optional) (default to 0)
+let limit = 987 // Int | How many. (optional) (default to 100)
+
+// Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
+KnowledgeAPI.knowledgeItems(id: id, kind: kind, q: q, offset: offset, limit: limit) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** | The Library, &#x60;chap-library&#x60;. | 
+ **kind** | **String** | One kind; every kind when omitted. | [optional] 
+ **q** | **String** | Words the title has. | [optional] 
+ **offset** | **Int** | Where to start. | [optional] [default to 0]
+ **limit** | **Int** | How many. | [optional] [default to 100]
+
+### Return type
+
+[**KbItems**](KbItems.md)
 
 ### Authorization
 
@@ -1102,7 +1161,7 @@ The words in up to four query shapes (BM25), the meaning when the base has vecto
 import ChatPanel
 
 let id = "id_example" // String | The base id.
-let kbSearchRequest = KbSearchRequest(query: "query_example", limit: 123, hops: 123, docs: ["docs_example"], queries: ["queries_example"], rerank: false, budgetMs: 123, filters: KbFilters(pages: [123], label: "label_example", section: "section_example", form: "form_example", types: ["types_example"], docs: ["docs_example"])) // KbSearchRequest | 
+let kbSearchRequest = KbSearchRequest(query: "query_example", limit: 123, hops: 123, docs: ["docs_example"], queries: ["queries_example"], rerank: false, budgetMs: 123, filters: KbFilters(pages: [123], label: "label_example", section: "section_example", form: "form_example", types: ["types_example"], docs: ["docs_example"]), exclude: ["exclude_example"]) // KbSearchRequest | 
 
 // The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation.
 KnowledgeAPI.knowledgeSearch(id: id, kbSearchRequest: kbSearchRequest) { (response, error) in
@@ -1349,6 +1408,8 @@ Name | Type | Description  | Notes
 ```
 
 The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+
+The Library (`chap-library`, gateway 0.184.0) answers with everything it holds: the names its videos and the person's meetings, notes and chats share, and each of those things as an `items` row `near` the names it says. The person's records are there only for a caller who may read `/v1/history`; anyone else gets the videos. 
 
 ### Example
 ```swift

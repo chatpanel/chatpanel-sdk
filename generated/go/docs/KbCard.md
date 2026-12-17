@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **Notes** | Pointer to **int32** |  | [optional] 
 **Coverage** | Pointer to **int32** | Percent of passages meaning search reaches. | [optional] 
 **Types** | Pointer to [**[]KbCardTypesInner**](KbCardTypesInner.md) |  | [optional] 
+**Records** | Pointer to [**KbRecordCounts**](KbRecordCounts.md) |  | [optional] 
 **Strip** | Pointer to [**[]KbCardStripInner**](KbCardStripInner.md) |  | [optional] 
 **Health** | Pointer to [**[]KbCardHealthInner**](KbCardHealthInner.md) |  | [optional] 
 **Pill** | Pointer to [**KbCardPill**](KbCardPill.md) |  | [optional] 
@@ -327,6 +328,31 @@ SetTypes sets Types field to given value.
 `func (o *KbCard) HasTypes() bool`
 
 HasTypes returns a boolean if a field has been set.
+
+### GetRecords
+
+`func (o *KbCard) GetRecords() KbRecordCounts`
+
+GetRecords returns the Records field if non-nil, zero value otherwise.
+
+### GetRecordsOk
+
+`func (o *KbCard) GetRecordsOk() (*KbRecordCounts, bool)`
+
+GetRecordsOk returns a tuple with the Records field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRecords
+
+`func (o *KbCard) SetRecords(v KbRecordCounts)`
+
+SetRecords sets Records field to given value.
+
+### HasRecords
+
+`func (o *KbCard) HasRecords() bool`
+
+HasRecords returns a boolean if a field has been set.
 
 ### GetStrip
 

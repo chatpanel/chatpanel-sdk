@@ -21,6 +21,7 @@ part 'kb_search_request.g.dart';
 /// * [rerank] - `false`: skip the reranker.
 /// * [budgetMs] 
 /// * [filters] 
+/// * [exclude] - Record ids never to answer with (`chat:…`) — the conversation that is asking.
 @BuiltValue()
 abstract class KbSearchRequest implements Built<KbSearchRequest, KbSearchRequestBuilder> {
   @BuiltValueField(wireName: r'query')
@@ -50,6 +51,10 @@ abstract class KbSearchRequest implements Built<KbSearchRequest, KbSearchRequest
 
   @BuiltValueField(wireName: r'filters')
   KbFilters? get filters;
+
+  /// Record ids never to answer with (`chat:…`) — the conversation that is asking.
+  @BuiltValueField(wireName: r'exclude')
+  BuiltList<String>? get exclude;
 
   KbSearchRequest._();
 
@@ -129,6 +134,13 @@ class _$KbSearchRequestSerializer implements PrimitiveSerializer<KbSearchRequest
       yield serializers.serialize(
         object.filters,
         specifiedType: const FullType(KbFilters),
+      );
+    }
+    if (object.exclude != null) {
+      yield r'exclude';
+      yield serializers.serialize(
+        object.exclude,
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
       );
     }
   }
@@ -216,6 +228,14 @@ class _$KbSearchRequestSerializer implements PrimitiveSerializer<KbSearchRequest
           ) as KbFilters?;
           if (valueDes == null) continue;
           result.filters.replace(valueDes);
+          break;
+        case r'exclude':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
+          result.exclude.replace(valueDes);
           break;
         default:
           unhandled.add(key);

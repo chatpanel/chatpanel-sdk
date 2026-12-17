@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.64.0
+- API version: 0.65.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.64.0</version>
+  <version>0.65.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.64.0"
+compile "net.chatpanel:chatpanel-sdk:0.65.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.64.0.jar`
+- `target/chatpanel-sdk-0.65.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -294,6 +294,8 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgeGraphWithHttpInfo**](docs/KnowledgeApi.md#knowledgeGraphWithHttpInfo) | **POST** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two.
 *KnowledgeApi* | [**knowledgeInstructions**](docs/KnowledgeApi.md#knowledgeInstructions) | **GET** /v1/kb/{id}/instructions | How a model should answer from a base — its administrator&#39;s instructions, or null.
 *KnowledgeApi* | [**knowledgeInstructionsWithHttpInfo**](docs/KnowledgeApi.md#knowledgeInstructionsWithHttpInfo) | **GET** /v1/kb/{id}/instructions | How a model should answer from a base — its administrator&#39;s instructions, or null.
+*KnowledgeApi* | [**knowledgeItems**](docs/KnowledgeApi.md#knowledgeItems) | **GET** /v1/kb/{id}/items | Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
+*KnowledgeApi* | [**knowledgeItemsWithHttpInfo**](docs/KnowledgeApi.md#knowledgeItemsWithHttpInfo) | **GET** /v1/kb/{id}/items | Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
 *KnowledgeApi* | [**knowledgeList**](docs/KnowledgeApi.md#knowledgeList) | **GET** /v1/kb | The knowledge bases on this machine.
 *KnowledgeApi* | [**knowledgeListWithHttpInfo**](docs/KnowledgeApi.md#knowledgeListWithHttpInfo) | **GET** /v1/kb | The knowledge bases on this machine.
 *KnowledgeApi* | [**knowledgeNote**](docs/KnowledgeApi.md#knowledgeNote) | **POST** /v1/kb/{id}/notes | File a note — a fact, a summary, a correction — cited to passages; proposed until accepted.
@@ -658,6 +660,8 @@ Class | Method | HTTP request | Description
  - [KbInstructions](docs/KbInstructions.md)
  - [KbInstructionsRequest](docs/KbInstructionsRequest.md)
  - [KbInstructionsResponse](docs/KbInstructionsResponse.md)
+ - [KbItems](docs/KbItems.md)
+ - [KbItemsItemsInner](docs/KbItemsItemsInner.md)
  - [KbList](docs/KbList.md)
  - [KbListKbsInner](docs/KbListKbsInner.md)
  - [KbListRemoteInner](docs/KbListRemoteInner.md)
@@ -674,6 +678,7 @@ Class | Method | HTTP request | Description
  - [KbPageStripPagesInner](docs/KbPageStripPagesInner.md)
  - [KbPageStripPagesInnerForms](docs/KbPageStripPagesInnerForms.md)
  - [KbPassage](docs/KbPassage.md)
+ - [KbRecordCounts](docs/KbRecordCounts.md)
  - [KbResearchRequest](docs/KbResearchRequest.md)
  - [KbResearchResponse](docs/KbResearchResponse.md)
  - [KbResearchResponseAsk](docs/KbResearchResponseAsk.md)
@@ -690,6 +695,7 @@ Class | Method | HTTP request | Description
  - [KbWholeGraph](docs/KbWholeGraph.md)
  - [KbWholeGraphCommunitiesInner](docs/KbWholeGraphCommunitiesInner.md)
  - [KbWholeGraphEdgesInner](docs/KbWholeGraphEdgesInner.md)
+ - [KbWholeGraphItemsInner](docs/KbWholeGraphItemsInner.md)
  - [KbWholeGraphNodesInner](docs/KbWholeGraphNodesInner.md)
  - [KbWholeGraphTotal](docs/KbWholeGraphTotal.md)
  - [KnowledgeRenameRequest](docs/KnowledgeRenameRequest.md)

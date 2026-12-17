@@ -23,6 +23,7 @@ import 'package:chatpanel/src/model/kb_graph_request.dart';
 import 'package:chatpanel/src/model/kb_graph_response.dart';
 import 'package:chatpanel/src/model/kb_instructions_request.dart';
 import 'package:chatpanel/src/model/kb_instructions_response.dart';
+import 'package:chatpanel/src/model/kb_items.dart';
 import 'package:chatpanel/src/model/kb_list.dart';
 import 'package:chatpanel/src/model/kb_note_request.dart';
 import 'package:chatpanel/src/model/kb_note_response.dart';
@@ -780,6 +781,103 @@ class KnowledgeApi {
     }
 
     return Response<KbInstructionsResponse>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
+  /// The person&#39;s meetings, notes and chats are listed only for a caller who may read &#x60;/v1/history&#x60;; anyone else gets the videos. Open one with &#x60;GET /v1/kb/{id}/documents/{doc}&#x60; and its id. Another base answers 404: its documents are in &#x60;GET /v1/kb/{id}&#x60;. 
+  ///
+  /// Parameters:
+  /// * [id] - The Library, `chap-library`.
+  /// * [kind] - One kind; every kind when omitted.
+  /// * [q] - Words the title has.
+  /// * [offset] - Where to start.
+  /// * [limit] - How many.
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [KbItems] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<KbItems>> knowledgeItems({ 
+    required String id,
+    String? kind,
+    String? q,
+    int? offset = 0,
+    int? limit = 100,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/kb/{id}/items'.replaceAll('{' r'id' '}', encodeQueryParameter(_serializers, id, const FullType(String)).toString());
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'gatewayToken',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (kind != null) r'kind': encodeQueryParameter(_serializers, kind, const FullType(String)),
+      if (q != null) r'q': encodeQueryParameter(_serializers, q, const FullType(String)),
+      if (offset != null) r'offset': encodeQueryParameter(_serializers, offset, const FullType(int)),
+      if (limit != null) r'limit': encodeQueryParameter(_serializers, limit, const FullType(int)),
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    KbItems? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(KbItems),
+      ) as KbItems;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<KbItems>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -2514,7 +2612,7 @@ class KnowledgeApi {
   }
 
   /// The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
-  /// 
+  /// The Library (&#x60;chap-library&#x60;, gateway 0.184.0) answers with everything it holds: the names its videos and the person&#39;s meetings, notes and chats share, and each of those things as an &#x60;items&#x60; row &#x60;near&#x60; the names it says. The person&#39;s records are there only for a caller who may read &#x60;/v1/history&#x60;; anyone else gets the videos. 
   ///
   /// Parameters:
   /// * [id] - The base id.

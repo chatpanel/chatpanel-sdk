@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.64.0
+  version: 0.65.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -3353,6 +3353,11 @@ paths:
       x-chatpanel-since: 0.101.0
   /v1/kb/{id}/graph:
     get:
+      description: |
+        The Library (`chap-library`, gateway 0.184.0) answers with everything it holds: the names
+        its videos and the person's meetings, notes and chats share, and each of those things as
+        an `items` row `near` the names it says. The person's records are there only for a caller
+        who may read `/v1/history`; anyone else gets the videos.
       operationId: knowledge.wholeGraph
       parameters:
       - description: How many entities (by mention weight).
@@ -3991,6 +3996,94 @@ paths:
       x-chatpanel-since: 0.147.0
     parameters:
     - description: The base id.
+      explode: false
+      in: path
+      name: id
+      required: true
+      schema:
+        pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+        type: string
+      style: simple
+  /v1/kb/{id}/items:
+    get:
+      description: |
+        The person's meetings, notes and chats are listed only for a caller who may read
+        `/v1/history`; anyone else gets the videos. Open one with
+        `GET /v1/kb/{id}/documents/{doc}` and its id. Another base answers 404: its documents are
+        in `GET /v1/kb/{id}`.
+      operationId: knowledge.items
+      parameters:
+      - description: One kind; every kind when omitted.
+        explode: true
+        in: query
+        name: kind
+        required: false
+        schema:
+          enum:
+          - videos
+          - meetings
+          - notes
+          - chats
+          type: string
+        style: form
+      - description: Words the title has.
+        explode: true
+        in: query
+        name: q
+        required: false
+        schema:
+          maxLength: 200
+          type: string
+        style: form
+      - description: Where to start.
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          default: 0
+          minimum: 0
+          type: integer
+        style: form
+      - description: How many.
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 100
+          maximum: 500
+          minimum: 1
+          type: integer
+        style: form
+      - description: "The Library, `chap-library`."
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KbItems"
+          description: "One page of the list, and how many there are."
+        "400":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+      summary: "Everything in the Library as a list by kind — videos, meetings, notes,\
+        \ chats — newest first, found by words of the title."
+      tags:
+      - knowledge
+      x-chatpanel-auth: open
+      x-chatpanel-since: 0.184.0
+    parameters:
+    - description: "The Library, `chap-library`."
       explode: false
       in: path
       name: id
@@ -8985,36 +9078,40 @@ components:
             docs: 9
             chunks: 3
             share: 2.027123023002322
+          records:
+            meeting: 4
+            note: 7
+            chat: 1
           strip:
           - section: section
             doc: doc
-            chars: 4
-            share: 7.386281948385884
+            chars: 1
+            share: 1.4894159098541704
             table: true
           - section: section
             doc: doc
-            chars: 4
-            share: 7.386281948385884
+            chars: 1
+            share: 1.4894159098541704
             table: true
           health:
           - id: id
             severity: ok
             label: label
-            value: 1.2315135367772556
+            value: 6.84685269835264
             action: action
           - id: id
             severity: ok
             label: label
-            value: 1.2315135367772556
+            value: 6.84685269835264
             action: action
           pill:
             severity: severity
             label: label
-          updatedAt: 1
+          updatedAt: 7
           syncedAt: 1
           team:
-            revision: 6
-            builtAt: 7
+            revision: 4
+            builtAt: 5
             builtBy: builtBy
             where:
               key: ""
@@ -9042,36 +9139,40 @@ components:
             docs: 9
             chunks: 3
             share: 2.027123023002322
+          records:
+            meeting: 4
+            note: 7
+            chat: 1
           strip:
           - section: section
             doc: doc
-            chars: 4
-            share: 7.386281948385884
+            chars: 1
+            share: 1.4894159098541704
             table: true
           - section: section
             doc: doc
-            chars: 4
-            share: 7.386281948385884
+            chars: 1
+            share: 1.4894159098541704
             table: true
           health:
           - id: id
             severity: ok
             label: label
-            value: 1.2315135367772556
+            value: 6.84685269835264
             action: action
           - id: id
             severity: ok
             label: label
-            value: 1.2315135367772556
+            value: 6.84685269835264
             action: action
           pill:
             severity: severity
             label: label
-          updatedAt: 1
+          updatedAt: 7
           syncedAt: 1
           team:
-            revision: 6
-            builtAt: 7
+            revision: 4
+            builtAt: 5
             builtBy: builtBy
             where:
               key: ""
@@ -9104,36 +9205,40 @@ components:
               docs: 9
               chunks: 3
               share: 2.027123023002322
+            records:
+              meeting: 4
+              note: 7
+              chat: 1
             strip:
             - section: section
               doc: doc
-              chars: 4
-              share: 7.386281948385884
+              chars: 1
+              share: 1.4894159098541704
               table: true
             - section: section
               doc: doc
-              chars: 4
-              share: 7.386281948385884
+              chars: 1
+              share: 1.4894159098541704
               table: true
             health:
             - id: id
               severity: ok
               label: label
-              value: 1.2315135367772556
+              value: 6.84685269835264
               action: action
             - id: id
               severity: ok
               label: label
-              value: 1.2315135367772556
+              value: 6.84685269835264
               action: action
             pill:
               severity: severity
               label: label
-            updatedAt: 1
+            updatedAt: 7
             syncedAt: 1
             team:
-              revision: 6
-              builtAt: 7
+              revision: 4
+              builtAt: 5
               builtBy: builtBy
               where:
                 key: ""
@@ -9161,36 +9266,40 @@ components:
               docs: 9
               chunks: 3
               share: 2.027123023002322
+            records:
+              meeting: 4
+              note: 7
+              chat: 1
             strip:
             - section: section
               doc: doc
-              chars: 4
-              share: 7.386281948385884
+              chars: 1
+              share: 1.4894159098541704
               table: true
             - section: section
               doc: doc
-              chars: 4
-              share: 7.386281948385884
+              chars: 1
+              share: 1.4894159098541704
               table: true
             health:
             - id: id
               severity: ok
               label: label
-              value: 1.2315135367772556
+              value: 6.84685269835264
               action: action
             - id: id
               severity: ok
               label: label
-              value: 1.2315135367772556
+              value: 6.84685269835264
               action: action
             pill:
               severity: severity
               label: label
-            updatedAt: 1
+            updatedAt: 7
             syncedAt: 1
             team:
-              revision: 6
-              builtAt: 7
+              revision: 4
+              builtAt: 5
               builtBy: builtBy
               where:
                 key: ""
@@ -9223,36 +9332,40 @@ components:
               docs: 9
               chunks: 3
               share: 2.027123023002322
+            records:
+              meeting: 4
+              note: 7
+              chat: 1
             strip:
             - section: section
               doc: doc
-              chars: 4
-              share: 7.386281948385884
+              chars: 1
+              share: 1.4894159098541704
               table: true
             - section: section
               doc: doc
-              chars: 4
-              share: 7.386281948385884
+              chars: 1
+              share: 1.4894159098541704
               table: true
             health:
             - id: id
               severity: ok
               label: label
-              value: 1.2315135367772556
+              value: 6.84685269835264
               action: action
             - id: id
               severity: ok
               label: label
-              value: 1.2315135367772556
+              value: 6.84685269835264
               action: action
             pill:
               severity: severity
               label: label
-            updatedAt: 1
+            updatedAt: 7
             syncedAt: 1
             team:
-              revision: 6
-              builtAt: 7
+              revision: 4
+              builtAt: 5
               builtBy: builtBy
               where:
                 key: ""
@@ -9280,36 +9393,40 @@ components:
               docs: 9
               chunks: 3
               share: 2.027123023002322
+            records:
+              meeting: 4
+              note: 7
+              chat: 1
             strip:
             - section: section
               doc: doc
-              chars: 4
-              share: 7.386281948385884
+              chars: 1
+              share: 1.4894159098541704
               table: true
             - section: section
               doc: doc
-              chars: 4
-              share: 7.386281948385884
+              chars: 1
+              share: 1.4894159098541704
               table: true
             health:
             - id: id
               severity: ok
               label: label
-              value: 1.2315135367772556
+              value: 6.84685269835264
               action: action
             - id: id
               severity: ok
               label: label
-              value: 1.2315135367772556
+              value: 6.84685269835264
               action: action
             pill:
               severity: severity
               label: label
-            updatedAt: 1
+            updatedAt: 7
             syncedAt: 1
             team:
-              revision: 6
-              builtAt: 7
+              revision: 4
+              builtAt: 5
               builtBy: builtBy
               where:
                 key: ""
@@ -9321,17 +9438,17 @@ components:
         kbs:
         - id: id
           name: name
-          docs: 1
-          updatedAt: 4
-          vectors: 5
+          docs: 9
+          updatedAt: 9
+          vectors: 6
           model: model
           access:
             agents: all
         - id: id
           name: name
-          docs: 1
-          updatedAt: 4
-          vectors: 5
+          docs: 9
+          updatedAt: 9
+          vectors: 6
           model: model
           access:
             agents: all
@@ -9433,36 +9550,40 @@ components:
           docs: 9
           chunks: 3
           share: 2.027123023002322
+        records:
+          meeting: 4
+          note: 7
+          chat: 1
         strip:
         - section: section
           doc: doc
-          chars: 4
-          share: 7.386281948385884
+          chars: 1
+          share: 1.4894159098541704
           table: true
         - section: section
           doc: doc
-          chars: 4
-          share: 7.386281948385884
+          chars: 1
+          share: 1.4894159098541704
           table: true
         health:
         - id: id
           severity: ok
           label: label
-          value: 1.2315135367772556
+          value: 6.84685269835264
           action: action
         - id: id
           severity: ok
           label: label
-          value: 1.2315135367772556
+          value: 6.84685269835264
           action: action
         pill:
           severity: severity
           label: label
-        updatedAt: 1
+        updatedAt: 7
         syncedAt: 1
         team:
-          revision: 6
-          builtAt: 7
+          revision: 4
+          builtAt: 5
           builtBy: builtBy
           where:
             key: ""
@@ -9506,6 +9627,8 @@ components:
             $ref: "#/components/schemas/KbCard_types_inner"
           type: array
           default: null
+        records:
+          $ref: "#/components/schemas/KbRecordCounts"
         strip:
           items:
             $ref: "#/components/schemas/KbCard_strip_inner"
@@ -9573,6 +9696,23 @@ components:
         total:
           nodes: 5
           edges: 2
+        items:
+        - id: id
+          label: label
+          type: type
+          kind: videos
+          date: 7
+          near:
+          - near
+          - near
+        - id: id
+          label: label
+          type: type
+          kind: videos
+          date: 7
+          near:
+          - near
+          - near
       properties:
         nodes:
           items:
@@ -9591,6 +9731,14 @@ components:
           default: null
         total:
           $ref: "#/components/schemas/KbWholeGraph_total"
+        items:
+          description: "The Library only: every thing it holds, each beside the names\
+            \ it says."
+          items:
+            $ref: "#/components/schemas/KbWholeGraph_items_inner"
+          type: array
+          x-chatpanel-since: 0.184.0
+          default: null
       required:
       - communities
       - edges
@@ -10208,6 +10356,10 @@ components:
             url: url
             name: name
           addedAt: 1
+        records:
+          meeting: 4
+          note: 7
+          chat: 1
         bytes: 6
         dir: dir
       properties:
@@ -10265,6 +10417,8 @@ components:
             $ref: "#/components/schemas/KbDocument"
           type: array
           default: null
+        records:
+          $ref: "#/components/schemas/KbRecordCounts"
         bytes:
           description: On disk.
           format: int64
@@ -10331,6 +10485,10 @@ components:
               url: url
               name: name
             addedAt: 1
+          records:
+            meeting: 4
+            note: 7
+            chat: 1
           bytes: 6
           dir: dir
         existed: true
@@ -10692,6 +10850,10 @@ components:
               url: url
               name: name
             addedAt: 1
+          records:
+            meeting: 4
+            note: 7
+            chat: 1
           bytes: 6
           dir: dir
         ms: 5.962133916683182
@@ -10717,6 +10879,45 @@ components:
       - added
       - kb
       - skipped
+    KbRecordCounts:
+      description: "The Library only, and only to a caller who may read `/v1/history`:\
+        \ how many of the person's records it answers from. A kind with none is absent."
+      example:
+        meeting: 4
+        note: 7
+        chat: 1
+      properties:
+        meeting:
+          type: integer
+        note:
+          type: integer
+        chat:
+          type: integer
+      x-chatpanel-since: 0.184.0
+    KbItems:
+      example:
+        total: 0
+        items:
+        - id: id
+          title: title
+          type: youtube
+          date: 6
+        - id: id
+          title: title
+          type: youtube
+          date: 6
+      properties:
+        total:
+          description: "How many match, over every page."
+          type: integer
+        items:
+          items:
+            $ref: "#/components/schemas/KbItems_items_inner"
+          type: array
+          default: null
+      required:
+      - items
+      - total
     KbPassage:
       example:
         id: id
@@ -10742,6 +10943,9 @@ components:
         - via
         - via
         cite: cite
+        type: type
+        origin: origin
+        date: 7
         status: proposed
         cites:
         - cites
@@ -10823,6 +11027,21 @@ components:
         cite:
           description: "As the model is told to write it: `[report.pdf p.12]`."
           type: string
+        type:
+          description: "What it is from: a document's type, or `meeting`, `note`,\
+            \ `chat` in the Library."
+          type: string
+          x-chatpanel-since: 0.184.0
+        origin:
+          description: "Of one of the person's records, as a model is told it: `meeting,\
+            \ 2026-11-03`."
+          type: string
+          x-chatpanel-since: 0.184.0
+        date:
+          description: Of one of the person's records.
+          format: int64
+          type: integer
+          x-chatpanel-since: 0.184.0
         status:
           description: A note's.
           enum:
@@ -10873,6 +11092,9 @@ components:
           - docs
           - docs
           - docs
+        exclude:
+        - exclude
+        - exclude
       properties:
         query:
           maxLength: 2000
@@ -10910,6 +11132,14 @@ components:
           type: number
         filters:
           $ref: "#/components/schemas/KbFilters"
+        exclude:
+          description: Record ids never to answer with (`chat:…`) — the conversation
+            that is asking.
+          items:
+            type: string
+          type: array
+          x-chatpanel-since: 0.184.0
+          default: null
       required:
       - query
     KbSearchResponse:
@@ -10938,6 +11168,9 @@ components:
           - via
           - via
           cite: cite
+          type: type
+          origin: origin
+          date: 7
           status: proposed
           cites:
           - cites
@@ -10965,6 +11198,9 @@ components:
           - via
           - via
           cite: cite
+          type: type
+          origin: origin
+          date: 7
           status: proposed
           cites:
           - cites
@@ -16727,36 +16963,40 @@ components:
             docs: 9
             chunks: 3
             share: 2.027123023002322
+          records:
+            meeting: 4
+            note: 7
+            chat: 1
           strip:
           - section: section
             doc: doc
-            chars: 4
-            share: 7.386281948385884
+            chars: 1
+            share: 1.4894159098541704
             table: true
           - section: section
             doc: doc
-            chars: 4
-            share: 7.386281948385884
+            chars: 1
+            share: 1.4894159098541704
             table: true
           health:
           - id: id
             severity: ok
             label: label
-            value: 1.2315135367772556
+            value: 6.84685269835264
             action: action
           - id: id
             severity: ok
             label: label
-            value: 1.2315135367772556
+            value: 6.84685269835264
             action: action
           pill:
             severity: severity
             label: label
-          updatedAt: 1
+          updatedAt: 7
           syncedAt: 1
           team:
-            revision: 6
-            builtAt: 7
+            revision: 4
+            builtAt: 5
             builtBy: builtBy
             where:
               key: ""
@@ -16784,36 +17024,40 @@ components:
             docs: 9
             chunks: 3
             share: 2.027123023002322
+          records:
+            meeting: 4
+            note: 7
+            chat: 1
           strip:
           - section: section
             doc: doc
-            chars: 4
-            share: 7.386281948385884
+            chars: 1
+            share: 1.4894159098541704
             table: true
           - section: section
             doc: doc
-            chars: 4
-            share: 7.386281948385884
+            chars: 1
+            share: 1.4894159098541704
             table: true
           health:
           - id: id
             severity: ok
             label: label
-            value: 1.2315135367772556
+            value: 6.84685269835264
             action: action
           - id: id
             severity: ok
             label: label
-            value: 1.2315135367772556
+            value: 6.84685269835264
             action: action
           pill:
             severity: severity
             label: label
-          updatedAt: 1
+          updatedAt: 7
           syncedAt: 1
           team:
-            revision: 6
-            builtAt: 7
+            revision: 4
+            builtAt: 5
             builtBy: builtBy
             where:
               key: ""
@@ -16840,9 +17084,9 @@ components:
       example:
         id: id
         name: name
-        docs: 1
-        updatedAt: 4
-        vectors: 5
+        docs: 9
+        updatedAt: 9
+        vectors: 6
         model: model
         access:
           agents: all
@@ -16885,8 +17129,8 @@ components:
       example:
         section: section
         doc: doc
-        chars: 4
-        share: 7.386281948385884
+        chars: 1
+        share: 1.4894159098541704
         table: true
       properties:
         section:
@@ -16904,7 +17148,7 @@ components:
         id: id
         severity: ok
         label: label
-        value: 1.2315135367772556
+        value: 6.84685269835264
         action: action
       properties:
         id:
@@ -16949,8 +17193,8 @@ components:
           type: string
     KbCard_team:
       example:
-        revision: 6
-        builtAt: 7
+        revision: 4
+        builtAt: 5
         builtBy: builtBy
         where:
           key: ""
@@ -17036,6 +17280,44 @@ components:
           type: integer
         edges:
           type: integer
+    KbWholeGraph_items_inner:
+      example:
+        id: id
+        label: label
+        type: type
+        kind: videos
+        date: 7
+        near:
+        - near
+        - near
+      properties:
+        id:
+          type: string
+        label:
+          description: Its title.
+          type: string
+        type:
+          type: string
+        kind:
+          enum:
+          - videos
+          - meetings
+          - notes
+          - chats
+          type: string
+        date:
+          format: int64
+          type: integer
+        near:
+          description: "Ids of `nodes`, the ones it is most about first."
+          items:
+            type: string
+          type: array
+          default: null
+      required:
+      - id
+      - kind
+      - label
     KbPageStrip_pages_inner_forms:
       example:
         prose: 5
@@ -17263,6 +17545,34 @@ components:
           type: string
         why:
           type: string
+    KbItems_items_inner:
+      example:
+        id: id
+        title: title
+        type: youtube
+        date: 6
+      properties:
+        id:
+          description: "A document's id, or a record's (`meeting:…`, `note:…`, `chat:…\
+            `)."
+          type: string
+        title:
+          type: string
+        type:
+          enum:
+          - youtube
+          - video
+          - meeting
+          - note
+          - chat
+          type: string
+        date:
+          format: int64
+          type: integer
+      required:
+      - id
+      - title
+      - type
     KbSearchResponse_lanes:
       description: How many candidates each lane found.
       example:

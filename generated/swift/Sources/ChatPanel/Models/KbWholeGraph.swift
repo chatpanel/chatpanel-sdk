@@ -13,12 +13,15 @@ public struct KbWholeGraph: Sendable, Codable, Hashable {
     public var edges: [KbWholeGraphEdgesInner]
     public var communities: [KbWholeGraphCommunitiesInner]
     public var total: KbWholeGraphTotal?
+    /** The Library only: every thing it holds, each beside the names it says. */
+    public var items: [KbWholeGraphItemsInner]?
 
-    public init(nodes: [KbWholeGraphNodesInner], edges: [KbWholeGraphEdgesInner], communities: [KbWholeGraphCommunitiesInner], total: KbWholeGraphTotal? = nil) {
+    public init(nodes: [KbWholeGraphNodesInner], edges: [KbWholeGraphEdgesInner], communities: [KbWholeGraphCommunitiesInner], total: KbWholeGraphTotal? = nil, items: [KbWholeGraphItemsInner]? = nil) {
         self.nodes = nodes
         self.edges = edges
         self.communities = communities
         self.total = total
+        self.items = items
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -26,6 +29,7 @@ public struct KbWholeGraph: Sendable, Codable, Hashable {
         case edges
         case communities
         case total
+        case items
     }
 
     // Encodable protocol methods
@@ -36,6 +40,7 @@ public struct KbWholeGraph: Sendable, Codable, Hashable {
         try container.encode(edges, forKey: .edges)
         try container.encode(communities, forKey: .communities)
         try container.encodeIfPresent(total, forKey: .total)
+        try container.encodeIfPresent(items, forKey: .items)
     }
 }
 

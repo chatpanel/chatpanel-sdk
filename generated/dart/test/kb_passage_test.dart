@@ -107,6 +107,24 @@ void main() {
       // TODO
     });
 
+    // What it is from: a document's type, or `meeting`, `note`, `chat` in the Library.
+    // String type
+    test('to test the property `type`', () async {
+      // TODO
+    });
+
+    // Of one of the person's records, as a model is told it: `meeting, 2026-11-03`.
+    // String origin
+    test('to test the property `origin`', () async {
+      // TODO
+    });
+
+    // Of one of the person's records.
+    // int date
+    test('to test the property `date`', () async {
+      // TODO
+    });
+
     // A note's.
     // String status
     test('to test the property `status`', () async {

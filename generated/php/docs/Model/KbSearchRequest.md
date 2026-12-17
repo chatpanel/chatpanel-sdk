@@ -12,5 +12,6 @@ Name | Type | Description | Notes
 **rerank** | **bool** | &#x60;false&#x60;: skip the reranker. | [optional] [default to true]
 **budget_ms** | **float** |  | [optional]
 **filters** | [**\ChatPanelSdk\Model\KbFilters**](KbFilters.md) |  | [optional]
+**exclude** | **string[]** | Record ids never to answer with (&#x60;chat:…&#x60;) — the conversation that is asking. | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

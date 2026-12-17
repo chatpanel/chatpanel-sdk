@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**knowledge_embed**](KnowledgeApi.md#knowledge_embed) | **POST** /v1/kb/{id}/embed | Embed every passage that has no vector yet, and say where the embedder stands.
 [**knowledge_graph**](KnowledgeApi.md#knowledge_graph) | **POST** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward `query`), its neighbours up to `hops` away — or the path between two.
 [**knowledge_instructions**](KnowledgeApi.md#knowledge_instructions) | **GET** /v1/kb/{id}/instructions | How a model should answer from a base — its administrator's instructions, or null.
+[**knowledge_items**](KnowledgeApi.md#knowledge_items) | **GET** /v1/kb/{id}/items | Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
 [**knowledge_list**](KnowledgeApi.md#knowledge_list) | **GET** /v1/kb | The knowledge bases on this machine.
 [**knowledge_note**](KnowledgeApi.md#knowledge_note) | **POST** /v1/kb/{id}/notes | File a note — a fact, a summary, a correction — cited to passages; proposed until accepted.
 [**knowledge_note_status**](KnowledgeApi.md#knowledge_note_status) | **POST** /v1/kb/{id}/notes/{note} | Accept a proposed note, withdraw it to proposed, or remove it.
@@ -254,6 +255,40 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::KbInstructionsResponse**](KbInstructionsResponse.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## knowledge_items
+
+> models::KbItems knowledge_items(id, kind, q, offset, limit)
+Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
+
+The person's meetings, notes and chats are listed only for a caller who may read `/v1/history`; anyone else gets the videos. Open one with `GET /v1/kb/{id}/documents/{doc}` and its id. Another base answers 404: its documents are in `GET /v1/kb/{id}`. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** | The Library, `chap-library`. | [required] |
+**kind** | Option<**String**> | One kind; every kind when omitted. |  |
+**q** | Option<**String**> | Words the title has. |  |
+**offset** | Option<**i32**> | Where to start. |  |[default to 0]
+**limit** | Option<**i32**> | How many. |  |[default to 100]
+
+### Return type
+
+[**models::KbItems**](KbItems.md)
 
 ### Authorization
 
@@ -809,6 +844,8 @@ Name | Type | Description  | Required | Notes
 
 > models::KbWholeGraph knowledge_whole_graph(id, limit)
 The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+
+The Library (`chap-library`, gateway 0.184.0) answers with everything it holds: the names its videos and the person's meetings, notes and chats share, and each of those things as an `items` row `near` the names it says. The person's records are there only for a caller who may read `/v1/history`; anyone else gets the videos. 
 
 ### Parameters
 

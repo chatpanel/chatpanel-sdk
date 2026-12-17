@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **rerank** | **Bool** | &#x60;false&#x60;: skip the reranker. | [optional] [default to true]
 **budgetMs** | **Double** |  | [optional] 
 **filters** | [**KbFilters**](KbFilters.md) |  | [optional] 
+**exclude** | **[String]** | Record ids never to answer with (&#x60;chat:…&#x60;) — the conversation that is asking. | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

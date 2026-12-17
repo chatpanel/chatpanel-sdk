@@ -113,6 +113,7 @@ OPERATIONS: Dict[str, Operation] = {
     "knowledge.embed": Operation(id="knowledge.embed", method="POST", path="/v1/kb/{id}/embed", auth="open", since="0.101.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.sync": Operation(id="knowledge.sync", method="POST", path="/v1/kb/{id}/sync", auth="token", since="0.142.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.pages": Operation(id="knowledge.pages", method="GET", path="/v1/kb/{id}/pages", auth="open", since="0.147.0", stream=None, path_params=("id",), query_params=("doc",)),
+    "knowledge.items": Operation(id="knowledge.items", method="GET", path="/v1/kb/{id}/items", auth="open", since="0.184.0", stream=None, path_params=("id",), query_params=("kind", "q", "offset", "limit",)),
     "knowledge.reveal": Operation(id="knowledge.reveal", method="POST", path="/v1/kb/{id}/reveal", auth="token", since="0.147.0", stream=None, path_params=("id",), query_params=()),
     "context.search": Operation(id="context.search", method="POST", path="/v1/context", auth="open", since="0.147.0", stream=None, path_params=(), query_params=()),
     "destinations.list": Operation(id="destinations.list", method="GET", path="/v1/destinations", auth="token", since="0.152.0", stream=None, path_params=(), query_params=()),
@@ -699,7 +700,7 @@ class KnowledgeApi:
         return self._rt.request(OPERATIONS["knowledge.research"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
 
     def whole_graph(self, id: str, query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbWholeGraph":
-        """The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities. — Gateway 0.147.0+."""
+        """The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities. The Library (`chap-library`, gateway 0.184.0) answers with everything it holds: the names its videos and the person's meetings, notes and chats share, and each of those things as an `items` row `near` the names it says. The person's records are there only for a caller who may read `/v1/history`; anyone else gets the videos. — Gateway 0.147.0+."""
         return self._rt.request(OPERATIONS["knowledge.wholeGraph"], path={"id": id}, query=query, headers=headers, body=None, timeout=timeout)
 
     def graph(self, id: str, body: "T.KbGraphRequest", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbGraphResponse":
@@ -749,6 +750,10 @@ class KnowledgeApi:
     def pages(self, id: str, query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbPageStrip":
         """One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label. — Gateway 0.147.0+."""
         return self._rt.request(OPERATIONS["knowledge.pages"], path={"id": id}, query=query, headers=headers, body=None, timeout=timeout)
+
+    def items(self, id: str, query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbItems":
+        """Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title. The person's meetings, notes and chats are listed only for a caller who may read `/v1/history`; anyone else gets the videos. Open one with `GET /v1/kb/{id}/documents/{doc}` and its id. Another base answers 404: its documents are in `GET /v1/kb/{id}`. — Gateway 0.184.0+."""
+        return self._rt.request(OPERATIONS["knowledge.items"], path={"id": id}, query=query, headers=headers, body=None, timeout=timeout)
 
     def reveal(self, id: str, body: "T.KbRevealRequest", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbRevealResponse":
         """Show a document, a kept folder or the base's own folder in the file manager of the computer the gateway runs on. Ids in, never a path: the gateway resolves the path from the base's own records and opens Finder / Explorer / the Linux file manager without a shell. A LOCAL action — the owner's client on this computer only (403 without the token, 501 `local_only` from a linked device or a remote gateway's members, 403 `confined` under `--confined`); a team base has nothing on disk (409 `not_on_disk`); a file moved since the last sync is 410 `gone`. — Requires the gateway token. Gateway 0.147.0+."""

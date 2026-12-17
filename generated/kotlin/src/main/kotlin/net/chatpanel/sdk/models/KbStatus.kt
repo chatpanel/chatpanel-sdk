@@ -26,6 +26,7 @@ package net.chatpanel.sdk.models
 import net.chatpanel.sdk.models.KbAccess
 import net.chatpanel.sdk.models.KbDocument
 import net.chatpanel.sdk.models.KbInstructions
+import net.chatpanel.sdk.models.KbRecordCounts
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -53,6 +54,7 @@ import com.squareup.moshi.JsonClass
  * @param access 
  * @param instructions 
  * @param canInstruct May this caller set the base's instructions (GET /v1/kb/{id} only).
+ * @param records 
  * @param bytes On disk.
  * @param dir The folder on disk — to a caller with the token only.
  */
@@ -123,6 +125,9 @@ data class KbStatus (
     /* May this caller set the base's instructions (GET /v1/kb/{id} only). */
     @Json(name = "canInstruct")
     val canInstruct: kotlin.Boolean? = null,
+
+    @Json(name = "records")
+    val records: KbRecordCounts? = null,
 
     /* On disk. */
     @Json(name = "bytes")

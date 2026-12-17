@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.64.0
+  version: 0.65.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -2363,6 +2363,11 @@ paths:
       operationId: knowledge.wholeGraph
       tags: [knowledge]
       summary: The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+      description: |
+        The Library (`chap-library`, gateway 0.184.0) answers with everything it holds: the names
+        its videos and the person's meetings, notes and chats share, and each of those things as
+        an `items` row `near` the names it says. The person's records are there only for a caller
+        who may read `/v1/history`; anyone else gets the videos.
       x-chatpanel-auth: open
       x-chatpanel-since: '0.147.0'
       parameters:
@@ -2685,6 +2690,33 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/KbPageStrip' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/kb/{id}/items:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' }, description: "The Library, `chap-library`." }
+    get:
+      operationId: knowledge.items
+      tags: [knowledge]
+      summary: Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
+      description: |
+        The person's meetings, notes and chats are listed only for a caller who may read
+        `/v1/history`; anyone else gets the videos. Open one with
+        `GET /v1/kb/{id}/documents/{doc}` and its id. Another base answers 404: its documents are
+        in `GET /v1/kb/{id}`.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.184.0'
+      parameters:
+        - { name: kind, in: query, required: false, schema: { type: string, enum: [videos, meetings, notes, chats] }, description: One kind; every kind when omitted. }
+        - { name: q, in: query, required: false, schema: { type: string, maxLength: 200 }, description: Words the title has. }
+        - { name: offset, in: query, required: false, schema: { type: integer, minimum: 0, default: 0 }, description: Where to start. }
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 500, default: 100 }, description: How many. }
+      responses:
+        '200':
+          description: One page of the list, and how many there are.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KbItems' }
+        '400': { $ref: '#/components/responses/Error' }
         '404': { $ref: '#/components/responses/Error' }
   /v1/kb/{id}/reveal:
     parameters:
@@ -5311,6 +5343,7 @@ components:
         notes: { type: integer }
         coverage: { type: integer, description: "Percent of passages meaning search reaches." }
         types: { type: array, items: { type: object, properties: { type: { type: string }, docs: { type: integer }, chunks: { type: integer }, share: { type: number } } } }
+        records: { $ref: '#/components/schemas/KbRecordCounts' }
         strip: { type: array, items: { type: object, properties: { section: { type: string }, doc: { type: string }, chars: { type: integer }, share: { type: number }, table: { type: boolean } } } }
         health: { type: array, items: { type: object, properties: { id: { type: string }, severity: { type: string, enum: [ok, info, warn, risk] }, label: { type: string }, value: { type: number }, action: { type: string } } } }
         pill: { type: object, properties: { severity: { type: string }, label: { type: string } } }
@@ -5334,6 +5367,20 @@ components:
         edges: { type: array, items: { type: object, properties: { from: { type: string }, to: { type: string }, kind: { type: string }, weight: { type: number } } } }
         communities: { type: array, items: { type: object, properties: { id: { type: string }, label: { type: string }, members: { type: array, items: { type: string } }, size: { type: integer } } } }
         total: { type: object, properties: { nodes: { type: integer }, edges: { type: integer } } }
+        items:
+          type: array
+          x-chatpanel-since: '0.184.0'
+          description: "The Library only: every thing it holds, each beside the names it says."
+          items:
+            type: object
+            required: [id, label, kind]
+            properties:
+              id: { type: string }
+              label: { type: string, description: "Its title." }
+              type: { type: string }
+              kind: { type: string, enum: [videos, meetings, notes, chats] }
+              date: { type: integer, format: int64 }
+              near: { type: array, items: { type: string }, description: "Ids of `nodes`, the ones it is most about first." }
     KbPageStrip:
       type: object
       required: [doc, pages]
@@ -5531,6 +5578,7 @@ components:
         instructions: { $ref: '#/components/schemas/KbInstructions' }
         canInstruct: { type: boolean, description: "May this caller set the base's instructions (GET /v1/kb/{id} only)." }
         documents: { type: array, items: { $ref: '#/components/schemas/KbDocument' } }
+        records: { $ref: '#/components/schemas/KbRecordCounts' }
         bytes: { type: integer, format: int64, description: "On disk." }
         dir: { type: string, description: "The folder on disk — to a caller with the token only." }
     KbStatusResponse:
@@ -5639,6 +5687,29 @@ components:
         embedded: { type: integer, description: "Passages given a vector in this call." }
         kb: { $ref: '#/components/schemas/KbStatus' }
         ms: { type: number }
+    KbRecordCounts:
+      type: object
+      x-chatpanel-since: '0.184.0'
+      description: "The Library only, and only to a caller who may read `/v1/history`: how many of the person's records it answers from. A kind with none is absent."
+      properties:
+        meeting: { type: integer }
+        note: { type: integer }
+        chat: { type: integer }
+    KbItems:
+      type: object
+      required: [total, items]
+      properties:
+        total: { type: integer, description: "How many match, over every page." }
+        items:
+          type: array
+          items:
+            type: object
+            required: [id, title, type]
+            properties:
+              id: { type: string, description: "A document's id, or a record's (`meeting:…`, `note:…`, `chat:…`)." }
+              title: { type: string }
+              type: { type: string, enum: [youtube, video, meeting, note, chat] }
+              date: { type: integer, format: int64 }
     KbPassage:
       type: object
       required: [id, text]
@@ -5671,6 +5742,9 @@ components:
         lanes: { type: array, items: { type: string, enum: [text, vector, graph, notes, rerank] } }
         via: { type: array, items: { type: string }, description: "For a graph hit: the node(s) it was reached through." }
         cite: { type: string, description: "As the model is told to write it: `[report.pdf p.12]`." }
+        type: { type: string, x-chatpanel-since: '0.184.0', description: "What it is from: a document's type, or `meeting`, `note`, `chat` in the Library." }
+        origin: { type: string, x-chatpanel-since: '0.184.0', description: "Of one of the person's records, as a model is told it: `meeting, 2026-11-03`." }
+        date: { type: integer, format: int64, x-chatpanel-since: '0.184.0', description: "Of one of the person's records." }
         status: { type: string, enum: [proposed, accepted], description: "A note's." }
         cites: { type: array, items: { type: string }, description: "A note's passage ids." }
     KbSearchRequest:
@@ -5685,6 +5759,7 @@ components:
         rerank: { type: boolean, default: true, description: "`false`: skip the reranker." }
         budgetMs: { type: number, minimum: 0 }
         filters: { $ref: '#/components/schemas/KbFilters' }
+        exclude: { type: array, items: { type: string }, x-chatpanel-since: '0.184.0', description: "Record ids never to answer with (`chat:…`) — the conversation that is asking." }
     KbSearchResponse:
       type: object
       required: [results, lanes, queries, ms]

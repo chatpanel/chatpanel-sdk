@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Edges** | [**[]KbWholeGraphEdgesInner**](KbWholeGraphEdgesInner.md) |  | 
 **Communities** | [**[]KbWholeGraphCommunitiesInner**](KbWholeGraphCommunitiesInner.md) |  | 
 **Total** | Pointer to [**KbWholeGraphTotal**](KbWholeGraphTotal.md) |  | [optional] 
+**Items** | Pointer to [**[]KbWholeGraphItemsInner**](KbWholeGraphItemsInner.md) | The Library only: every thing it holds, each beside the names it says. | [optional] 
 
 ## Methods
 
@@ -112,6 +113,31 @@ SetTotal sets Total field to given value.
 `func (o *KbWholeGraph) HasTotal() bool`
 
 HasTotal returns a boolean if a field has been set.
+
+### GetItems
+
+`func (o *KbWholeGraph) GetItems() []KbWholeGraphItemsInner`
+
+GetItems returns the Items field if non-nil, zero value otherwise.
+
+### GetItemsOk
+
+`func (o *KbWholeGraph) GetItemsOk() (*[]KbWholeGraphItemsInner, bool)`
+
+GetItemsOk returns a tuple with the Items field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetItems
+
+`func (o *KbWholeGraph) SetItems(v []KbWholeGraphItemsInner)`
+
+SetItems sets Items field to given value.
+
+### HasItems
+
+`func (o *KbWholeGraph) HasItems() bool`
+
+HasItems returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

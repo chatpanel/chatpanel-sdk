@@ -12,6 +12,7 @@
 | **rerank** | **kotlin.Boolean** | &#x60;false&#x60;: skip the reranker. |  [optional] |
 | **budgetMs** | [**java.math.BigDecimal**](java.math.BigDecimal.md) |  |  [optional] |
 | **filters** | [**KbFilters**](KbFilters.md) |  |  [optional] |
+| **exclude** | **kotlin.collections.List&lt;kotlin.String&gt;** | Record ids never to answer with (&#x60;chat:…&#x60;) — the conversation that is asking. |  [optional] |
 
 
 

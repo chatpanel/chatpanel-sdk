@@ -19,6 +19,7 @@
 |**notes** | **Integer** |  |  [optional] |
 |**coverage** | **Integer** | Percent of passages meaning search reaches. |  [optional] |
 |**types** | [**List&lt;KbCardTypesInner&gt;**](KbCardTypesInner.md) |  |  [optional] |
+|**records** | [**KbRecordCounts**](KbRecordCounts.md) |  |  [optional] |
 |**strip** | [**List&lt;KbCardStripInner&gt;**](KbCardStripInner.md) |  |  [optional] |
 |**health** | [**List&lt;KbCardHealthInner&gt;**](KbCardHealthInner.md) |  |  [optional] |
 |**pill** | [**KbCardPill**](KbCardPill.md) |  |  [optional] |

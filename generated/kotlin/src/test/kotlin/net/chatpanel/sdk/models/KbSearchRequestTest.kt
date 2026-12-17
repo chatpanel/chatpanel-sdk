@@ -82,5 +82,11 @@ class KbSearchRequestTest : ShouldSpec() {
             //modelInstance.filters shouldBe ("TODO")
         }
 
+        // to test the property `exclude` - Record ids never to answer with (`chat:…`) — the conversation that is asking.
+        should("test exclude") {
+            // uncomment below to test the property
+            //modelInstance.exclude shouldBe ("TODO")
+        }
+
     }
 }

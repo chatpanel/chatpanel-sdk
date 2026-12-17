@@ -29,6 +29,7 @@ public struct KbCard: Sendable, Codable, Hashable {
     /** Percent of passages meaning search reaches. */
     public var coverage: Int?
     public var types: [KbCardTypesInner]?
+    public var records: KbRecordCounts?
     public var strip: [KbCardStripInner]?
     public var health: [KbCardHealthInner]?
     public var pill: KbCardPill?
@@ -38,7 +39,7 @@ public struct KbCard: Sendable, Codable, Hashable {
     /** Whether this computer has a file to show. */
     public var reveal: Bool?
 
-    public init(id: String, name: String, kind: Kind, gateway: String? = nil, docs: Int? = nil, pages: Int? = nil, chunks: Int? = nil, vectors: Int? = nil, entities: Int? = nil, notes: Int? = nil, coverage: Int? = nil, types: [KbCardTypesInner]? = nil, strip: [KbCardStripInner]? = nil, health: [KbCardHealthInner]? = nil, pill: KbCardPill? = nil, updatedAt: Int64? = nil, syncedAt: Int64? = nil, team: KbCardTeam? = nil, reveal: Bool? = nil) {
+    public init(id: String, name: String, kind: Kind, gateway: String? = nil, docs: Int? = nil, pages: Int? = nil, chunks: Int? = nil, vectors: Int? = nil, entities: Int? = nil, notes: Int? = nil, coverage: Int? = nil, types: [KbCardTypesInner]? = nil, records: KbRecordCounts? = nil, strip: [KbCardStripInner]? = nil, health: [KbCardHealthInner]? = nil, pill: KbCardPill? = nil, updatedAt: Int64? = nil, syncedAt: Int64? = nil, team: KbCardTeam? = nil, reveal: Bool? = nil) {
         self.id = id
         self.name = name
         self.kind = kind
@@ -51,6 +52,7 @@ public struct KbCard: Sendable, Codable, Hashable {
         self.notes = notes
         self.coverage = coverage
         self.types = types
+        self.records = records
         self.strip = strip
         self.health = health
         self.pill = pill
@@ -73,6 +75,7 @@ public struct KbCard: Sendable, Codable, Hashable {
         case notes
         case coverage
         case types
+        case records
         case strip
         case health
         case pill
@@ -113,6 +116,7 @@ public struct KbCard: Sendable, Codable, Hashable {
         try container.encodeIfPresent(notes, forKey: .notes)
         try container.encodeIfPresent(coverage, forKey: .coverage)
         try container.encodeIfPresent(types, forKey: .types)
+        try container.encodeIfPresent(records, forKey: .records)
         try container.encodeIfPresent(strip, forKey: .strip)
         try container.encodeIfPresent(health, forKey: .health)
         try container.encodeIfPresent(pill, forKey: .pill)
@@ -141,6 +145,7 @@ public struct KbCard: Sendable, Codable, Hashable {
         notes = try container.decodeIfPresent(Int.self, forKey: .notes)
         coverage = try container.decodeIfPresent(Int.self, forKey: .coverage)
         types = try container.decodeIfPresent([KbCardTypesInner].self, forKey: .types)
+        records = try container.decodeIfPresent(KbRecordCounts.self, forKey: .records)
         strip = try container.decodeIfPresent([KbCardStripInner].self, forKey: .strip)
         health = try container.decodeIfPresent([KbCardHealthInner].self, forKey: .health)
         pill = try container.decodeIfPresent(KbCardPill.self, forKey: .pill)
@@ -161,6 +166,7 @@ public struct KbCard: Sendable, Codable, Hashable {
         nonAdditionalPropertyKeys.insert("notes")
         nonAdditionalPropertyKeys.insert("coverage")
         nonAdditionalPropertyKeys.insert("types")
+        nonAdditionalPropertyKeys.insert("records")
         nonAdditionalPropertyKeys.insert("strip")
         nonAdditionalPropertyKeys.insert("health")
         nonAdditionalPropertyKeys.insert("pill")

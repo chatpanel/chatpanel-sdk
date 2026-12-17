@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**KnowledgeEmbed**](KnowledgeAPI.md#KnowledgeEmbed) | **Post** /v1/kb/{id}/embed | Embed every passage that has no vector yet, and say where the embedder stands.
 [**KnowledgeGraph**](KnowledgeAPI.md#KnowledgeGraph) | **Post** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two.
 [**KnowledgeInstructions**](KnowledgeAPI.md#KnowledgeInstructions) | **Get** /v1/kb/{id}/instructions | How a model should answer from a base — its administrator&#39;s instructions, or null.
+[**KnowledgeItems**](KnowledgeAPI.md#KnowledgeItems) | **Get** /v1/kb/{id}/items | Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
 [**KnowledgeList**](KnowledgeAPI.md#KnowledgeList) | **Get** /v1/kb | The knowledge bases on this machine.
 [**KnowledgeNote**](KnowledgeAPI.md#KnowledgeNote) | **Post** /v1/kb/{id}/notes | File a note — a fact, a summary, a correction — cited to passages; proposed until accepted.
 [**KnowledgeNoteStatus**](KnowledgeAPI.md#KnowledgeNoteStatus) | **Post** /v1/kb/{id}/notes/{note} | Accept a proposed note, withdraw it to proposed, or remove it.
@@ -571,6 +572,84 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**KbInstructionsResponse**](KbInstructionsResponse.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## KnowledgeItems
+
+> KbItems KnowledgeItems(ctx, id).Kind(kind).Q(q).Offset(offset).Limit(limit).Execute()
+
+Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	id := "id_example" // string | The Library, `chap-library`.
+	kind := "kind_example" // string | One kind; every kind when omitted. (optional)
+	q := "q_example" // string | Words the title has. (optional)
+	offset := int32(56) // int32 | Where to start. (optional) (default to 0)
+	limit := int32(56) // int32 | How many. (optional) (default to 100)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.KnowledgeAPI.KnowledgeItems(context.Background(), id).Kind(kind).Q(q).Offset(offset).Limit(limit).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `KnowledgeAPI.KnowledgeItems``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `KnowledgeItems`: KbItems
+	fmt.Fprintf(os.Stdout, "Response from `KnowledgeAPI.KnowledgeItems`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | The Library, &#x60;chap-library&#x60;. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiKnowledgeItemsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **kind** | **string** | One kind; every kind when omitted. | 
+ **q** | **string** | Words the title has. | 
+ **offset** | **int32** | Where to start. | [default to 0]
+ **limit** | **int32** | How many. | [default to 100]
+
+### Return type
+
+[**KbItems**](KbItems.md)
 
 ### Authorization
 
@@ -1865,6 +1944,8 @@ Name | Type | Description  | Notes
 > KbWholeGraph KnowledgeWholeGraph(ctx, id).Limit(limit).Execute()
 
 The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+
+
 
 ### Example
 

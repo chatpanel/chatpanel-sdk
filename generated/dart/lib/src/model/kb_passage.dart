@@ -30,6 +30,9 @@ part 'kb_passage.g.dart';
 /// * [lanes] 
 /// * [via] - For a graph hit: the node(s) it was reached through.
 /// * [cite] - As the model is told to write it: `[report.pdf p.12]`.
+/// * [type] - What it is from: a document's type, or `meeting`, `note`, `chat` in the Library.
+/// * [origin] - Of one of the person's records, as a model is told it: `meeting, 2026-11-03`.
+/// * [date] - Of one of the person's records.
 /// * [status] - A note's.
 /// * [cites] - A note's passage ids.
 @BuiltValue()
@@ -100,6 +103,18 @@ abstract class KbPassage implements Built<KbPassage, KbPassageBuilder> {
   /// As the model is told to write it: `[report.pdf p.12]`.
   @BuiltValueField(wireName: r'cite')
   String? get cite;
+
+  /// What it is from: a document's type, or `meeting`, `note`, `chat` in the Library.
+  @BuiltValueField(wireName: r'type')
+  String? get type;
+
+  /// Of one of the person's records, as a model is told it: `meeting, 2026-11-03`.
+  @BuiltValueField(wireName: r'origin')
+  String? get origin;
+
+  /// Of one of the person's records.
+  @BuiltValueField(wireName: r'date')
+  int? get date;
 
   /// A note's.
   @BuiltValueField(wireName: r'status')
@@ -253,6 +268,27 @@ class _$KbPassageSerializer implements PrimitiveSerializer<KbPassage> {
       yield serializers.serialize(
         object.cite,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.type != null) {
+      yield r'type';
+      yield serializers.serialize(
+        object.type,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.origin != null) {
+      yield r'origin';
+      yield serializers.serialize(
+        object.origin,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.date != null) {
+      yield r'date';
+      yield serializers.serialize(
+        object.date,
+        specifiedType: const FullType(int),
       );
     }
     if (object.status != null) {
@@ -433,6 +469,30 @@ class _$KbPassageSerializer implements PrimitiveSerializer<KbPassage> {
           ) as String?;
           if (valueDes == null) continue;
           result.cite = valueDes;
+          break;
+        case r'type':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.type = valueDes;
+          break;
+        case r'origin':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.origin = valueDes;
+          break;
+        case r'date':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.date = valueDes;
           break;
         case r'status':
           final valueDes = serializers.deserialize(

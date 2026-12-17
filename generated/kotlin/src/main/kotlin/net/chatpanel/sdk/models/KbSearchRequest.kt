@@ -39,6 +39,7 @@ import com.squareup.moshi.JsonClass
  * @param rerank `false`: skip the reranker.
  * @param budgetMs 
  * @param filters 
+ * @param exclude Record ids never to answer with (`chat:…`) — the conversation that is asking.
  */
 
 
@@ -70,7 +71,11 @@ data class KbSearchRequest (
     val budgetMs: java.math.BigDecimal? = null,
 
     @Json(name = "filters")
-    val filters: KbFilters? = null
+    val filters: KbFilters? = null,
+
+    /* Record ids never to answer with (`chat:…`) — the conversation that is asking. */
+    @Json(name = "exclude")
+    val exclude: kotlin.collections.List<kotlin.String>? = null
 
 ) {
 

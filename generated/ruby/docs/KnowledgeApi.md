@@ -12,6 +12,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledge_embed**](KnowledgeApi.md#knowledge_embed) | **POST** /v1/kb/{id}/embed | Embed every passage that has no vector yet, and say where the embedder stands. |
 | [**knowledge_graph**](KnowledgeApi.md#knowledge_graph) | **POST** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two. |
 | [**knowledge_instructions**](KnowledgeApi.md#knowledge_instructions) | **GET** /v1/kb/{id}/instructions | How a model should answer from a base — its administrator&#39;s instructions, or null. |
+| [**knowledge_items**](KnowledgeApi.md#knowledge_items) | **GET** /v1/kb/{id}/items | Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title. |
 | [**knowledge_list**](KnowledgeApi.md#knowledge_list) | **GET** /v1/kb | The knowledge bases on this machine. |
 | [**knowledge_note**](KnowledgeApi.md#knowledge_note) | **POST** /v1/kb/{id}/notes | File a note — a fact, a summary, a correction — cited to passages; proposed until accepted. |
 | [**knowledge_note_status**](KnowledgeApi.md#knowledge_note_status) | **POST** /v1/kb/{id}/notes/{note} | Accept a proposed note, withdraw it to proposed, or remove it. |
@@ -577,6 +578,85 @@ end
 ### Return type
 
 [**KbInstructionsResponse**](KbInstructionsResponse.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## knowledge_items
+
+> <KbItems> knowledge_items(id, opts)
+
+Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
+
+The person's meetings, notes and chats are listed only for a caller who may read `/v1/history`; anyone else gets the videos. Open one with `GET /v1/kb/{id}/documents/{doc}` and its id. Another base answers 404: its documents are in `GET /v1/kb/{id}`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::KnowledgeApi.new
+id = 'id_example' # String | The Library, `chap-library`.
+opts = {
+  kind: 'videos', # String | One kind; every kind when omitted.
+  q: 'q_example', # String | Words the title has.
+  offset: 56, # Integer | Where to start.
+  limit: 56 # Integer | How many.
+}
+
+begin
+  # Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
+  result = api_instance.knowledge_items(id, opts)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_items: #{e}"
+end
+```
+
+#### Using the knowledge_items_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<KbItems>, Integer, Hash)> knowledge_items_with_http_info(id, opts)
+
+```ruby
+begin
+  # Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
+  data, status_code, headers = api_instance.knowledge_items_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <KbItems>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_items_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** | The Library, &#x60;chap-library&#x60;. |  |
+| **kind** | **String** | One kind; every kind when omitted. | [optional] |
+| **q** | **String** | Words the title has. | [optional] |
+| **offset** | **Integer** | Where to start. | [optional][default to 0] |
+| **limit** | **Integer** | How many. | [optional][default to 100] |
+
+### Return type
+
+[**KbItems**](KbItems.md)
 
 ### Authorization
 
@@ -1894,6 +1974,8 @@ end
 > <KbWholeGraph> knowledge_whole_graph(id, opts)
 
 The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+
+The Library (`chap-library`, gateway 0.184.0) answers with everything it holds: the names its videos and the person's meetings, notes and chats share, and each of those things as an `items` row `near` the names it says. The person's records are there only for a caller who may read `/v1/history`; anyone else gets the videos. 
 
 ### Examples
 

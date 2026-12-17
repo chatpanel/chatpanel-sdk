@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **instructions** | [**\ChatPanelSdk\Model\KbInstructions**](KbInstructions.md) |  | [optional]
 **can_instruct** | **bool** | May this caller set the base&#39;s instructions (GET /v1/kb/{id} only). | [optional]
 **documents** | [**\ChatPanelSdk\Model\KbDocument[]**](KbDocument.md) |  |
+**records** | [**\ChatPanelSdk\Model\KbRecordCounts**](KbRecordCounts.md) |  | [optional]
 **bytes** | **int** | On disk. | [optional]
 **dir** | **string** | The folder on disk — to a caller with the token only. | [optional]
 

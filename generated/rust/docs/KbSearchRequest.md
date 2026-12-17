@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **rerank** | Option<**bool**> | `false`: skip the reranker. | [optional][default to true]
 **budget_ms** | Option<**f64**> |  | [optional]
 **filters** | Option<[**models::KbFilters**](KbFilters.md)> |  | [optional]
+**exclude** | Option<**Vec<String>**> | Record ids never to answer with (`chat:…`) — the conversation that is asking. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

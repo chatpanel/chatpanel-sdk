@@ -20,6 +20,8 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledgeGraphWithHttpInfo**](KnowledgeApi.md#knowledgeGraphWithHttpInfo) | **POST** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two. |
 | [**knowledgeInstructions**](KnowledgeApi.md#knowledgeInstructions) | **GET** /v1/kb/{id}/instructions | How a model should answer from a base — its administrator&#39;s instructions, or null. |
 | [**knowledgeInstructionsWithHttpInfo**](KnowledgeApi.md#knowledgeInstructionsWithHttpInfo) | **GET** /v1/kb/{id}/instructions | How a model should answer from a base — its administrator&#39;s instructions, or null. |
+| [**knowledgeItems**](KnowledgeApi.md#knowledgeItems) | **GET** /v1/kb/{id}/items | Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title. |
+| [**knowledgeItemsWithHttpInfo**](KnowledgeApi.md#knowledgeItemsWithHttpInfo) | **GET** /v1/kb/{id}/items | Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title. |
 | [**knowledgeList**](KnowledgeApi.md#knowledgeList) | **GET** /v1/kb | The knowledge bases on this machine. |
 | [**knowledgeListWithHttpInfo**](KnowledgeApi.md#knowledgeListWithHttpInfo) | **GET** /v1/kb | The knowledge bases on this machine. |
 | [**knowledgeNote**](KnowledgeApi.md#knowledgeNote) | **POST** /v1/kb/{id}/notes | File a note — a fact, a summary, a correction — cited to passages; proposed until accepted. |
@@ -1248,6 +1250,170 @@ ApiResponse<[**KbInstructionsResponse**](KbInstructionsResponse.md)>
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The instructions in force. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+
+
+## knowledgeItems
+
+> KbItems knowledgeItems(id, kind, q, offset, limit)
+
+Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
+
+The person&#39;s meetings, notes and chats are listed only for a caller who may read &#x60;/v1/history&#x60;; anyone else gets the videos. Open one with &#x60;GET /v1/kb/{id}/documents/{doc}&#x60; and its id. Another base answers 404: its documents are in &#x60;GET /v1/kb/{id}&#x60;. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.KnowledgeApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        KnowledgeApi apiInstance = new KnowledgeApi(defaultClient);
+        String id = "id_example"; // String | The Library, `chap-library`.
+        String kind = "videos"; // String | One kind; every kind when omitted.
+        String q = "q_example"; // String | Words the title has.
+        Integer offset = 0; // Integer | Where to start.
+        Integer limit = 100; // Integer | How many.
+        try {
+            KbItems result = apiInstance.knowledgeItems(id, kind, q, offset, limit);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling KnowledgeApi#knowledgeItems");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**| The Library, &#x60;chap-library&#x60;. | |
+| **kind** | **String**| One kind; every kind when omitted. | [optional] [enum: videos, meetings, notes, chats] |
+| **q** | **String**| Words the title has. | [optional] |
+| **offset** | **Integer**| Where to start. | [optional] [default to 0] |
+| **limit** | **Integer**| How many. | [optional] [default to 100] |
+
+### Return type
+
+[**KbItems**](KbItems.md)
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | One page of the list, and how many there are. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+
+## knowledgeItemsWithHttpInfo
+
+> ApiResponse<KbItems> knowledgeItemsWithHttpInfo(id, kind, q, offset, limit)
+
+Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
+
+The person&#39;s meetings, notes and chats are listed only for a caller who may read &#x60;/v1/history&#x60;; anyone else gets the videos. Open one with &#x60;GET /v1/kb/{id}/documents/{doc}&#x60; and its id. Another base answers 404: its documents are in &#x60;GET /v1/kb/{id}&#x60;. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.KnowledgeApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        KnowledgeApi apiInstance = new KnowledgeApi(defaultClient);
+        String id = "id_example"; // String | The Library, `chap-library`.
+        String kind = "videos"; // String | One kind; every kind when omitted.
+        String q = "q_example"; // String | Words the title has.
+        Integer offset = 0; // Integer | Where to start.
+        Integer limit = 100; // Integer | How many.
+        try {
+            ApiResponse<KbItems> response = apiInstance.knowledgeItemsWithHttpInfo(id, kind, q, offset, limit);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling KnowledgeApi#knowledgeItems");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**| The Library, &#x60;chap-library&#x60;. | |
+| **kind** | **String**| One kind; every kind when omitted. | [optional] [enum: videos, meetings, notes, chats] |
+| **q** | **String**| Words the title has. | [optional] |
+| **offset** | **Integer**| Where to start. | [optional] [default to 0] |
+| **limit** | **Integer**| How many. | [optional] [default to 100] |
+
+### Return type
+
+ApiResponse<[**KbItems**](KbItems.md)>
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | One page of the list, and how many there are. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
 | **404** | An error, in the gateway&#39;s words. |  -  |
 
 
@@ -4035,6 +4201,8 @@ ApiResponse<[**KnowledgeSync200Response**](KnowledgeSync200Response.md)>
 
 The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
 
+The Library (&#x60;chap-library&#x60;, gateway 0.184.0) answers with everything it holds: the names its videos and the person&#39;s meetings, notes and chats share, and each of those things as an &#x60;items&#x60; row &#x60;near&#x60; the names it says. The person&#39;s records are there only for a caller who may read &#x60;/v1/history&#x60;; anyone else gets the videos. 
+
 ### Example
 
 ```java
@@ -4105,6 +4273,8 @@ public class Example {
 > ApiResponse<KbWholeGraph> knowledgeWholeGraphWithHttpInfo(id, limit)
 
 The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+
+The Library (&#x60;chap-library&#x60;, gateway 0.184.0) answers with everything it holds: the names its videos and the person&#39;s meetings, notes and chats share, and each of those things as an &#x60;items&#x60; row &#x60;near&#x60; the names it says. The person&#39;s records are there only for a caller who may read &#x60;/v1/history&#x60;; anyone else gets the videos. 
 
 ### Example
 

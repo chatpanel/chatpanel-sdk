@@ -113,6 +113,7 @@ export const OPERATIONS = {
   "knowledge.embed": { id: "knowledge.embed", method: "POST", path: "/v1/kb/{id}/embed", auth: "open", since: "0.101.0", stream: null, pathParams: ["id"], queryParams: [] },
   "knowledge.sync": { id: "knowledge.sync", method: "POST", path: "/v1/kb/{id}/sync", auth: "token", since: "0.142.0", stream: null, pathParams: ["id"], queryParams: [] },
   "knowledge.pages": { id: "knowledge.pages", method: "GET", path: "/v1/kb/{id}/pages", auth: "open", since: "0.147.0", stream: null, pathParams: ["id"], queryParams: ["doc"] },
+  "knowledge.items": { id: "knowledge.items", method: "GET", path: "/v1/kb/{id}/items", auth: "open", since: "0.184.0", stream: null, pathParams: ["id"], queryParams: ["kind","q","offset","limit"] },
   "knowledge.reveal": { id: "knowledge.reveal", method: "POST", path: "/v1/kb/{id}/reveal", auth: "token", since: "0.147.0", stream: null, pathParams: ["id"], queryParams: [] },
   "context.search": { id: "context.search", method: "POST", path: "/v1/context", auth: "open", since: "0.147.0", stream: null, pathParams: [], queryParams: [] },
   "destinations.list": { id: "destinations.list", method: "GET", path: "/v1/destinations", auth: "token", since: "0.152.0", stream: null, pathParams: [], queryParams: [] },
@@ -892,7 +893,7 @@ export class KnowledgeApi {
   research(id: string, body: T.KbResearchRequest, opts?: RequestOptions): Promise<T.KbResearchResponse> {
     return this.rt.request(OPERATIONS["knowledge.research"], { path: { id }, query: undefined, headers: opts?.headers, body: body, opts });
   }
-  /** The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities. — Gateway 0.147.0+. */
+  /** The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities. The Library (`chap-library`, gateway 0.184.0) answers with everything it holds: the names its videos and the person's meetings, notes and chats share, and each of those things as an `items` row `near` the names it says. The person's records are there only for a caller who may read `/v1/history`; anyone else gets the videos. — Gateway 0.147.0+. */
   wholeGraph(id: string, query?: { limit?: number }, opts?: RequestOptions): Promise<T.KbWholeGraph> {
     return this.rt.request(OPERATIONS["knowledge.wholeGraph"], { path: { id }, query: query, headers: opts?.headers, body: undefined, opts });
   }
@@ -979,6 +980,10 @@ export class KnowledgeApi {
   /** One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label. — Gateway 0.147.0+. */
   pages(id: string, query?: { doc?: string }, opts?: RequestOptions): Promise<T.KbPageStrip> {
     return this.rt.request(OPERATIONS["knowledge.pages"], { path: { id }, query: query, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title. The person's meetings, notes and chats are listed only for a caller who may read `/v1/history`; anyone else gets the videos. Open one with `GET /v1/kb/{id}/documents/{doc}` and its id. Another base answers 404: its documents are in `GET /v1/kb/{id}`. — Gateway 0.184.0+. */
+  items(id: string, query?: { kind?: "videos" | "meetings" | "notes" | "chats"; q?: string; offset?: number; limit?: number }, opts?: RequestOptions): Promise<T.KbItems> {
+    return this.rt.request(OPERATIONS["knowledge.items"], { path: { id }, query: query, headers: opts?.headers, body: undefined, opts });
   }
   /** Show a document, a kept folder or the base's own folder in the file manager of the computer the gateway runs on. Ids in, never a path: the gateway resolves the path from the base's own records and opens Finder / Explorer / the Linux file manager without a shell. A LOCAL action — the owner's client on this computer only (403 without the token, 501 `local_only` from a linked device or a remote gateway's members, 403 `confined` under `--confined`); a team base has nothing on disk (409 `not_on_disk`); a file moved since the last sync is 410 `gone`. — Requires the gateway token. Gateway 0.147.0+. */
   reveal(id: string, body: T.KbRevealRequest, opts?: RequestOptions): Promise<T.KbRevealResponse> {

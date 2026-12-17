@@ -27,5 +27,11 @@ void main() {
       // TODO
     });
 
+    // The Library only: every thing it holds, each beside the names it says.
+    // BuiltList<KbWholeGraphItemsInner> items
+    test('to test the property `items`', () async {
+      // TODO
+    });
+
   });
 }

@@ -40,6 +40,7 @@ import net.chatpanel.sdk.models.KbGraphRequest
 import net.chatpanel.sdk.models.KbGraphResponse
 import net.chatpanel.sdk.models.KbInstructionsRequest
 import net.chatpanel.sdk.models.KbInstructionsResponse
+import net.chatpanel.sdk.models.KbItems
 import net.chatpanel.sdk.models.KbList
 import net.chatpanel.sdk.models.KbNoteRequest
 import net.chatpanel.sdk.models.KbNoteResponse
@@ -676,6 +677,124 @@ open class KnowledgeApi(basePath: kotlin.String = defaultBasePath, client: Call.
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/kb/{id}/instructions".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter kind
+     */
+     enum class KindKnowledgeItems(val value: kotlin.String) {
+         @Json(name = "videos") videos("videos"),
+         @Json(name = "meetings") meetings("meetings"),
+         @Json(name = "notes") notes("notes"),
+         @Json(name = "chats") chats("chats");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * GET /v1/kb/{id}/items
+     * Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
+     * The person&#39;s meetings, notes and chats are listed only for a caller who may read &#x60;/v1/history&#x60;; anyone else gets the videos. Open one with &#x60;GET /v1/kb/{id}/documents/{doc}&#x60; and its id. Another base answers 404: its documents are in &#x60;GET /v1/kb/{id}&#x60;. 
+     * @param id The Library, &#x60;chap-library&#x60;.
+     * @param kind One kind; every kind when omitted. (optional)
+     * @param q Words the title has. (optional)
+     * @param offset Where to start. (optional, default to 0)
+     * @param limit How many. (optional, default to 100)
+     * @return KbItems
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun knowledgeItems(id: kotlin.String, kind: KindKnowledgeItems? = null, q: kotlin.String? = null, offset: kotlin.Int? = 0, limit: kotlin.Int? = 100) : KbItems {
+        val localVarResponse = knowledgeItemsWithHttpInfo(id = id, kind = kind, q = q, offset = offset, limit = limit)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as KbItems
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/kb/{id}/items
+     * Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
+     * The person&#39;s meetings, notes and chats are listed only for a caller who may read &#x60;/v1/history&#x60;; anyone else gets the videos. Open one with &#x60;GET /v1/kb/{id}/documents/{doc}&#x60; and its id. Another base answers 404: its documents are in &#x60;GET /v1/kb/{id}&#x60;. 
+     * @param id The Library, &#x60;chap-library&#x60;.
+     * @param kind One kind; every kind when omitted. (optional)
+     * @param q Words the title has. (optional)
+     * @param offset Where to start. (optional, default to 0)
+     * @param limit How many. (optional, default to 100)
+     * @return ApiResponse<KbItems?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun knowledgeItemsWithHttpInfo(id: kotlin.String, kind: KindKnowledgeItems?, q: kotlin.String?, offset: kotlin.Int?, limit: kotlin.Int?) : ApiResponse<KbItems?> {
+        val localVariableConfig = knowledgeItemsRequestConfig(id = id, kind = kind, q = q, offset = offset, limit = limit)
+
+        return request<Unit, KbItems>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation knowledgeItems
+     *
+     * @param id The Library, &#x60;chap-library&#x60;.
+     * @param kind One kind; every kind when omitted. (optional)
+     * @param q Words the title has. (optional)
+     * @param offset Where to start. (optional, default to 0)
+     * @param limit How many. (optional, default to 100)
+     * @return RequestConfig
+     */
+    fun knowledgeItemsRequestConfig(id: kotlin.String, kind: KindKnowledgeItems?, q: kotlin.String?, offset: kotlin.Int?, limit: kotlin.Int?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (kind != null) {
+                    put("kind", listOf(kind.value))
+                }
+                if (q != null) {
+                    put("q", listOf(q.toString()))
+                }
+                if (offset != null) {
+                    put("offset", listOf(offset.toString()))
+                }
+                if (limit != null) {
+                    put("limit", listOf(limit.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/kb/{id}/items".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,
@@ -2093,7 +2212,7 @@ open class KnowledgeApi(basePath: kotlin.String = defaultBasePath, client: Call.
     /**
      * GET /v1/kb/{id}/graph
      * The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
-     * 
+     * The Library (&#x60;chap-library&#x60;, gateway 0.184.0) answers with everything it holds: the names its videos and the person&#39;s meetings, notes and chats share, and each of those things as an &#x60;items&#x60; row &#x60;near&#x60; the names it says. The person&#39;s records are there only for a caller who may read &#x60;/v1/history&#x60;; anyone else gets the videos. 
      * @param id The base id.
      * @param limit How many entities (by mention weight). (optional, default to 60)
      * @return KbWholeGraph
@@ -2126,7 +2245,7 @@ open class KnowledgeApi(basePath: kotlin.String = defaultBasePath, client: Call.
     /**
      * GET /v1/kb/{id}/graph
      * The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
-     * 
+     * The Library (&#x60;chap-library&#x60;, gateway 0.184.0) answers with everything it holds: the names its videos and the person&#39;s meetings, notes and chats share, and each of those things as an &#x60;items&#x60; row &#x60;near&#x60; the names it says. The person&#39;s records are there only for a caller who may read &#x60;/v1/history&#x60;; anyone else gets the videos. 
      * @param id The base id.
      * @param limit How many entities (by mention weight). (optional, default to 60)
      * @return ApiResponse<KbWholeGraph?>

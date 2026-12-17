@@ -32,6 +32,7 @@ import net.chatpanel.sdk.models.KbCardPill
 import net.chatpanel.sdk.models.KbCardStripInner
 import net.chatpanel.sdk.models.KbCardTeam
 import net.chatpanel.sdk.models.KbCardTypesInner
+import net.chatpanel.sdk.models.KbRecordCounts
 
 class KbCardTest : ShouldSpec() {
     init {
@@ -108,6 +109,12 @@ class KbCardTest : ShouldSpec() {
         should("test types") {
             // uncomment below to test the property
             //modelInstance.types shouldBe ("TODO")
+        }
+
+        // to test the property `records`
+        should("test records") {
+            // uncomment below to test the property
+            //modelInstance.records shouldBe ("TODO")
         }
 
         // to test the property `strip`

@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **notes** | Option<**i32**> |  | [optional]
 **coverage** | Option<**i32**> | Percent of passages meaning search reaches. | [optional]
 **types** | Option<[**Vec<models::KbCardTypesInner>**](KbCardTypesInner.md)> |  | [optional]
+**records** | Option<[**models::KbRecordCounts**](KbRecordCounts.md)> |  | [optional]
 **strip** | Option<[**Vec<models::KbCardStripInner>**](KbCardStripInner.md)> |  | [optional]
 **health** | Option<[**Vec<models::KbCardHealthInner>**](KbCardHealthInner.md)> |  | [optional]
 **pill** | Option<[**models::KbCardPill**](KbCardPill.md)> |  | [optional]

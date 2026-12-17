@@ -14,6 +14,7 @@ All URIs are relative to http://127.0.0.1:4320, except if the operation defines 
 | [**knowledgeEmbed()**](KnowledgeApi.md#knowledgeEmbed) | **POST** /v1/kb/{id}/embed | Embed every passage that has no vector yet, and say where the embedder stands. |
 | [**knowledgeGraph()**](KnowledgeApi.md#knowledgeGraph) | **POST** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two. |
 | [**knowledgeInstructions()**](KnowledgeApi.md#knowledgeInstructions) | **GET** /v1/kb/{id}/instructions | How a model should answer from a base — its administrator&#39;s instructions, or null. |
+| [**knowledgeItems()**](KnowledgeApi.md#knowledgeItems) | **GET** /v1/kb/{id}/items | Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title. |
 | [**knowledgeList()**](KnowledgeApi.md#knowledgeList) | **GET** /v1/kb | The knowledge bases on this machine. |
 | [**knowledgeNote()**](KnowledgeApi.md#knowledgeNote) | **POST** /v1/kb/{id}/notes | File a note — a fact, a summary, a correction — cited to passages; proposed until accepted. |
 | [**knowledgeNoteStatus()**](KnowledgeApi.md#knowledgeNoteStatus) | **POST** /v1/kb/{id}/notes/{note} | Accept a proposed note, withdraw it to proposed, or remove it. |
@@ -502,6 +503,74 @@ try {
 ### Return type
 
 [**\ChatPanelSdk\Model\KbInstructionsResponse**](../Model/KbInstructionsResponse.md)
+
+### Authorization
+
+[gatewayToken](../../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `knowledgeItems()`
+
+```php
+knowledgeItems($id, $kind, $q, $offset, $limit): \ChatPanelSdk\Model\KbItems
+```
+
+Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
+
+The person's meetings, notes and chats are listed only for a caller who may read `/v1/history`; anyone else gets the videos. Open one with `GET /v1/kb/{id}/documents/{doc}` and its id. Another base answers 404: its documents are in `GET /v1/kb/{id}`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: gatewayToken
+$config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new ChatPanelSdk\Api\KnowledgeApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 'id_example'; // string | The Library, `chap-library`.
+$kind = 'kind_example'; // string | One kind; every kind when omitted.
+$q = 'q_example'; // string | Words the title has.
+$offset = 0; // int | Where to start.
+$limit = 100; // int | How many.
+
+try {
+    $result = $apiInstance->knowledgeItems($id, $kind, $q, $offset, $limit);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling KnowledgeApi->knowledgeItems: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **string**| The Library, &#x60;chap-library&#x60;. | |
+| **kind** | **string**| One kind; every kind when omitted. | [optional] |
+| **q** | **string**| Words the title has. | [optional] |
+| **offset** | **int**| Where to start. | [optional] [default to 0] |
+| **limit** | **int**| How many. | [optional] [default to 100] |
+
+### Return type
+
+[**\ChatPanelSdk\Model\KbItems**](../Model/KbItems.md)
 
 ### Authorization
 
@@ -1652,6 +1721,8 @@ knowledgeWholeGraph($id, $limit): \ChatPanelSdk\Model\KbWholeGraph
 ```
 
 The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+
+The Library (`chap-library`, gateway 0.184.0) answers with everything it holds: the names its videos and the person's meetings, notes and chats share, and each of those things as an `items` row `near` the names it says. The person's records are there only for a caller who may read `/v1/history`; anyone else gets the videos.
 
 ### Example
 

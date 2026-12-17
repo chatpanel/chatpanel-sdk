@@ -29,6 +29,7 @@ import io.kotlintest.specs.ShouldSpec
 import net.chatpanel.sdk.models.KbWholeGraph
 import net.chatpanel.sdk.models.KbWholeGraphCommunitiesInner
 import net.chatpanel.sdk.models.KbWholeGraphEdgesInner
+import net.chatpanel.sdk.models.KbWholeGraphItemsInner
 import net.chatpanel.sdk.models.KbWholeGraphNodesInner
 import net.chatpanel.sdk.models.KbWholeGraphTotal
 
@@ -59,6 +60,12 @@ class KbWholeGraphTest : ShouldSpec() {
         should("test total") {
             // uncomment below to test the property
             //modelInstance.total shouldBe ("TODO")
+        }
+
+        // to test the property `items` - The Library only: every thing it holds, each beside the names it says.
+        should("test items") {
+            // uncomment below to test the property
+            //modelInstance.items shouldBe ("TODO")
         }
 
     }

@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **Access** | [**KbAccess**](KbAccess.md) |  | [optional] 
 **Instructions** | [**KbInstructions**](KbInstructions.md) |  | [optional] 
 **CanInstruct** | **bool** | May this caller set the base&#39;s instructions (GET /v1/kb/{id} only). | [optional] 
+**Records** | [**KbRecordCounts**](KbRecordCounts.md) |  | [optional] 
 **Bytes** | **long** | On disk. | [optional] 
 **Dir** | **string** | The folder on disk — to a caller with the token only. | [optional] 
 

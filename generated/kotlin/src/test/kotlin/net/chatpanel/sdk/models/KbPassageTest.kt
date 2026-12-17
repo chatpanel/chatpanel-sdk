@@ -141,6 +141,24 @@ class KbPassageTest : ShouldSpec() {
             //modelInstance.cite shouldBe ("TODO")
         }
 
+        // to test the property `type` - What it is from: a document's type, or `meeting`, `note`, `chat` in the Library.
+        should("test type") {
+            // uncomment below to test the property
+            //modelInstance.type shouldBe ("TODO")
+        }
+
+        // to test the property `origin` - Of one of the person's records, as a model is told it: `meeting, 2026-11-03`.
+        should("test origin") {
+            // uncomment below to test the property
+            //modelInstance.origin shouldBe ("TODO")
+        }
+
+        // to test the property `date` - Of one of the person's records.
+        should("test date") {
+            // uncomment below to test the property
+            //modelInstance.date shouldBe ("TODO")
+        }
+
         // to test the property `status` - A note's.
         should("test status") {
             // uncomment below to test the property

@@ -51,5 +51,11 @@ void main() {
       // TODO
     });
 
+    // Record ids never to answer with (`chat:…`) — the conversation that is asking.
+    // BuiltList<String> exclude
+    test('to test the property `exclude`', () async {
+      // TODO
+    });
+
   });
 }

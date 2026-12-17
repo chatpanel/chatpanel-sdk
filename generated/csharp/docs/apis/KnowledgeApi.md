@@ -12,6 +12,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**KnowledgeEmbed**](KnowledgeApi.md#knowledgeembed) | **POST** /v1/kb/{id}/embed | Embed every passage that has no vector yet, and say where the embedder stands. |
 | [**KnowledgeGraph**](KnowledgeApi.md#knowledgegraph) | **POST** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two. |
 | [**KnowledgeInstructions**](KnowledgeApi.md#knowledgeinstructions) | **GET** /v1/kb/{id}/instructions | How a model should answer from a base — its administrator&#39;s instructions, or null. |
+| [**KnowledgeItems**](KnowledgeApi.md#knowledgeitems) | **GET** /v1/kb/{id}/items | Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title. |
 | [**KnowledgeList**](KnowledgeApi.md#knowledgelist) | **GET** /v1/kb | The knowledge bases on this machine. |
 | [**KnowledgeNote**](KnowledgeApi.md#knowledgenote) | **POST** /v1/kb/{id}/notes | File a note — a fact, a summary, a correction — cited to passages; proposed until accepted. |
 | [**KnowledgeNoteStatus**](KnowledgeApi.md#knowledgenotestatus) | **POST** /v1/kb/{id}/notes/{note} | Accept a proposed note, withdraw it to proposed, or remove it. |
@@ -326,6 +327,48 @@ Anyone the base is granted to reads them; they also come with the base's status 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The instructions in force. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="knowledgeitems"></a>
+# **KnowledgeItems**
+> KbItems KnowledgeItems (string id, string kind = null, string q = null, int offset = null, int limit = null)
+
+Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
+
+The person's meetings, notes and chats are listed only for a caller who may read `/v1/history`; anyone else gets the videos. Open one with `GET /v1/kb/{id}/documents/{doc}` and its id. Another base answers 404: its documents are in `GET /v1/kb/{id}`. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **id** | **string** | The Library, &#x60;chap-library&#x60;. |  |
+| **kind** | **string** | One kind; every kind when omitted. | [optional]  |
+| **q** | **string** | Words the title has. | [optional]  |
+| **offset** | **int** | Where to start. | [optional] [default to 0] |
+| **limit** | **int** | How many. | [optional] [default to 100] |
+
+### Return type
+
+[**KbItems**](KbItems.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | One page of the list, and how many there are. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
 | **404** | An error, in the gateway&#39;s words. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
@@ -1018,6 +1061,8 @@ A folder becomes a SOURCE of its base (events kb-folder-sync.js). The first sync
 > KbWholeGraph KnowledgeWholeGraph (string id, int limit = null)
 
 The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+
+The Library (`chap-library`, gateway 0.184.0) answers with everything it holds: the names its videos and the person's meetings, notes and chats share, and each of those things as an `items` row `near` the names it says. The person's records are there only for a caller who may read `/v1/history`; anyone else gets the videos. 
 
 
 ### Parameters

@@ -111,6 +111,11 @@ void main() {
       // TODO
     });
 
+    // KbRecordCounts records
+    test('to test the property `records`', () async {
+      // TODO
+    });
+
     // On disk.
     // int bytes
     test('to test the property `bytes`', () async {

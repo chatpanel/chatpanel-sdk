@@ -355,6 +355,73 @@ open class KnowledgeAPI {
     }
 
     /**
+     * enum for parameter kind
+     */
+    public enum Kind_knowledgeItems: String, Sendable, CaseIterable {
+        case videos = "videos"
+        case meetings = "meetings"
+        case notes = "notes"
+        case chats = "chats"
+    }
+
+    /**
+     Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
+     
+     - parameter id: (path) The Library, &#x60;chap-library&#x60;. 
+     - parameter kind: (query) One kind; every kind when omitted. (optional)
+     - parameter q: (query) Words the title has. (optional)
+     - parameter offset: (query) Where to start. (optional, default to 0)
+     - parameter limit: (query) How many. (optional, default to 100)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: KbItems
+     */
+    open class func knowledgeItems(id: String, kind: Kind_knowledgeItems? = nil, q: String? = nil, offset: Int? = nil, limit: Int? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> KbItems {
+        return try await knowledgeItemsWithRequestBuilder(id: id, kind: kind, q: q, offset: offset, limit: limit, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
+     - GET /v1/kb/{id}/items
+     - The person's meetings, notes and chats are listed only for a caller who may read `/v1/history`; anyone else gets the videos. Open one with `GET /v1/kb/{id}/documents/{doc}` and its id. Another base answers 404: its documents are in `GET /v1/kb/{id}`. 
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter id: (path) The Library, &#x60;chap-library&#x60;. 
+     - parameter kind: (query) One kind; every kind when omitted. (optional)
+     - parameter q: (query) Words the title has. (optional)
+     - parameter offset: (query) Where to start. (optional, default to 0)
+     - parameter limit: (query) How many. (optional, default to 100)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<KbItems> 
+     */
+    open class func knowledgeItemsWithRequestBuilder(id: String, kind: Kind_knowledgeItems? = nil, q: String? = nil, offset: Int? = nil, limit: Int? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<KbItems> {
+        var localVariablePath = "/v1/kb/{id}/items"
+        let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
+        let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{id}", with: idPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "kind": (wrappedValue: kind?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "q": (wrappedValue: q?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "offset": (wrappedValue: offset?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "limit": (wrappedValue: limit?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<KbItems>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      * enum for parameter view
      */
     public enum View_knowledgeList: String, Sendable, CaseIterable {
@@ -1215,6 +1282,7 @@ open class KnowledgeAPI {
     /**
      The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
      - GET /v1/kb/{id}/graph
+     - The Library (`chap-library`, gateway 0.184.0) answers with everything it holds: the names its videos and the person's meetings, notes and chats share, and each of those things as an `items` row `near` the names it says. The person's records are there only for a caller who may read `/v1/history`; anyone else gets the videos. 
      - Bearer Token:
        - type: http
        - name: gatewayToken

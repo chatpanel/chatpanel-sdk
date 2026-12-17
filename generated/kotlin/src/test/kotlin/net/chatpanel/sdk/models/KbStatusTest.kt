@@ -30,6 +30,7 @@ import net.chatpanel.sdk.models.KbStatus
 import net.chatpanel.sdk.models.KbAccess
 import net.chatpanel.sdk.models.KbDocument
 import net.chatpanel.sdk.models.KbInstructions
+import net.chatpanel.sdk.models.KbRecordCounts
 
 class KbStatusTest : ShouldSpec() {
     init {
@@ -154,6 +155,12 @@ class KbStatusTest : ShouldSpec() {
         should("test canInstruct") {
             // uncomment below to test the property
             //modelInstance.canInstruct shouldBe ("TODO")
+        }
+
+        // to test the property `records`
+        should("test records") {
+            // uncomment below to test the property
+            //modelInstance.records shouldBe ("TODO")
         }
 
         // to test the property `bytes` - On disk.

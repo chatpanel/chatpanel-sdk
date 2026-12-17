@@ -600,6 +600,7 @@ class KbCard(TypedDict, total=False):
     notes: NotRequired[int]
     coverage: NotRequired[int]  # Percent of passages meaning search reaches.
     types: NotRequired[List[Dict[str, Any]]]
+    records: NotRequired["KbRecordCounts"]
     strip: NotRequired[List[Dict[str, Any]]]
     health: NotRequired[List[Dict[str, Any]]]
     pill: NotRequired[Dict[str, Any]]
@@ -615,6 +616,7 @@ class KbWholeGraph(TypedDict, total=False):
     edges: List[Dict[str, Any]]
     communities: List[Dict[str, Any]]
     total: NotRequired[Dict[str, Any]]
+    items: NotRequired[List[Dict[str, Any]]]  # The Library only: every thing it holds, each beside the names it says.
 
 
 class KbPageStrip(TypedDict, total=False):
@@ -766,6 +768,7 @@ class KbStatus(TypedDict, total=False):
     instructions: NotRequired["KbInstructions"]
     canInstruct: NotRequired[bool]  # May this caller set the base's instructions (GET /v1/kb/{id} only).
     documents: List["KbDocument"]
+    records: NotRequired["KbRecordCounts"]
     bytes: NotRequired[int]  # On disk.
     dir: NotRequired[str]  # The folder on disk — to a caller with the token only.
 
@@ -858,6 +861,19 @@ class KbAddResponse(TypedDict, total=False):
     ms: NotRequired[float]
 
 
+class KbRecordCounts(TypedDict, total=False):
+    """The Library only, and only to a caller who may read `/v1/history`: how many of the person's records it answers from. A kind with none is absent."""
+    meeting: NotRequired[int]
+    note: NotRequired[int]
+    chat: NotRequired[int]
+
+
+class KbItems(TypedDict, total=False):
+    """KbItems"""
+    total: int  # How many match, over every page.
+    items: List[Dict[str, Any]]
+
+
 class KbPassage(TypedDict, total=False):
     """KbPassage"""
     id: str  # `<doc>#<n>`, or `note:<id>`.
@@ -878,6 +894,9 @@ class KbPassage(TypedDict, total=False):
     lanes: NotRequired[List[Literal["text", "vector", "graph", "notes", "rerank"]]]
     via: NotRequired[List[str]]  # For a graph hit: the node(s) it was reached through.
     cite: NotRequired[str]  # As the model is told to write it: `[report.pdf p.12]`.
+    type: NotRequired[str]  # What it is from: a document's type, or `meeting`, `note`, `chat` in the Library.
+    origin: NotRequired[str]  # Of one of the person's records, as a model is told it: `meeting, 2026-11-03`.
+    date: NotRequired[int]  # Of one of the person's records.
     status: NotRequired[Literal["proposed", "accepted"]]  # A note's.
     cites: NotRequired[List[str]]  # A note's passage ids.
 
@@ -892,6 +911,7 @@ class KbSearchRequest(TypedDict, total=False):
     rerank: NotRequired[bool]  # `false`: skip the reranker.
     budgetMs: NotRequired[float]
     filters: NotRequired["KbFilters"]
+    exclude: NotRequired[List[str]]  # Record ids never to answer with (`chat:…`) — the conversation that is asking.
 
 
 class KbSearchResponse(TypedDict, total=False):

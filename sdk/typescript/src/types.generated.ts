@@ -858,6 +858,7 @@ export interface KbCard {
     chunks?: number;
     share?: number;
   }>;
+  records?: KbRecordCounts;
   strip?: Array<{
     section?: string;
     doc?: string;
@@ -922,6 +923,17 @@ export interface KbWholeGraph {
     nodes?: number;
     edges?: number;
   };
+  /** The Library only: every thing it holds, each beside the names it says. */
+  items?: Array<{
+    id: string;
+    /** Its title. */
+    label: string;
+    type?: string;
+    kind: "videos" | "meetings" | "notes" | "chats";
+    date?: number;
+    /** Ids of `nodes`, the ones it is most about first. */
+    near?: Array<string>;
+  }>;
 }
 
 export interface KbPageStrip {
@@ -1144,6 +1156,7 @@ export interface KbStatus {
   /** May this caller set the base's instructions (GET /v1/kb/{id} only). */
   canInstruct?: boolean;
   documents: Array<KbDocument>;
+  records?: KbRecordCounts;
   /** On disk. */
   bytes?: number;
   /** The folder on disk — to a caller with the token only. */
@@ -1270,6 +1283,25 @@ export interface KbAddResponse {
   ms?: number;
 }
 
+/** The Library only, and only to a caller who may read `/v1/history`: how many of the person's records it answers from. A kind with none is absent. */
+export interface KbRecordCounts {
+  meeting?: number;
+  note?: number;
+  chat?: number;
+}
+
+export interface KbItems {
+  /** How many match, over every page. */
+  total: number;
+  items: Array<{
+    /** A document's id, or a record's (`meeting:…`, `note:…`, `chat:…`). */
+    id: string;
+    title: string;
+    type: "youtube" | "video" | "meeting" | "note" | "chat";
+    date?: number;
+  }>;
+}
+
 export interface KbPassage {
   /** `<doc>#<n>`, or `note:<id>`. */
   id: string;
@@ -1301,6 +1333,12 @@ export interface KbPassage {
   via?: Array<string>;
   /** As the model is told to write it: `[report.pdf p.12]`. */
   cite?: string;
+  /** What it is from: a document's type, or `meeting`, `note`, `chat` in the Library. */
+  type?: string;
+  /** Of one of the person's records, as a model is told it: `meeting, 2026-11-03`. */
+  origin?: string;
+  /** Of one of the person's records. */
+  date?: number;
   /** A note's. */
   status?: "proposed" | "accepted";
   /** A note's passage ids. */
@@ -1320,6 +1358,8 @@ export interface KbSearchRequest {
   rerank?: boolean;
   budgetMs?: number;
   filters?: KbFilters;
+  /** Record ids never to answer with (`chat:…`) — the conversation that is asking. */
+  exclude?: Array<string>;
 }
 
 export interface KbSearchResponse {

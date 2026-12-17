@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **instructions** | [**KbInstructions**](KbInstructions.md) |  | [optional] 
 **canInstruct** | **Bool** | May this caller set the base&#39;s instructions (GET /v1/kb/{id} only). | [optional] 
 **documents** | [KbDocument] |  | 
+**records** | [**KbRecordCounts**](KbRecordCounts.md) |  | [optional] 
 **bytes** | **Int64** | On disk. | [optional] 
 **dir** | **String** | The folder on disk — to a caller with the token only. | [optional] 
 

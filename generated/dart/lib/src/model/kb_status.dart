@@ -7,6 +7,7 @@ import 'package:built_collection/built_collection.dart';
 import 'package:chatpanel/src/model/kb_access.dart';
 import 'package:chatpanel/src/model/kb_document.dart';
 import 'package:chatpanel/src/model/kb_instructions.dart';
+import 'package:chatpanel/src/model/kb_record_counts.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -35,6 +36,7 @@ part 'kb_status.g.dart';
 /// * [instructions] 
 /// * [canInstruct] - May this caller set the base's instructions (GET /v1/kb/{id} only).
 /// * [documents] 
+/// * [records] 
 /// * [bytes] - On disk.
 /// * [dir] - The folder on disk — to a caller with the token only.
 @BuiltValue()
@@ -103,6 +105,9 @@ abstract class KbStatus implements Built<KbStatus, KbStatusBuilder> {
 
   @BuiltValueField(wireName: r'documents')
   BuiltList<KbDocument> get documents;
+
+  @BuiltValueField(wireName: r'records')
+  KbRecordCounts? get records;
 
   /// On disk.
   @BuiltValueField(wireName: r'bytes')
@@ -257,6 +262,13 @@ class _$KbStatusSerializer implements PrimitiveSerializer<KbStatus> {
       object.documents,
       specifiedType: const FullType(BuiltList, [FullType(KbDocument)]),
     );
+    if (object.records != null) {
+      yield r'records';
+      yield serializers.serialize(
+        object.records,
+        specifiedType: const FullType(KbRecordCounts),
+      );
+    }
     if (object.bytes != null) {
       yield r'bytes';
       yield serializers.serialize(
@@ -444,6 +456,14 @@ class _$KbStatusSerializer implements PrimitiveSerializer<KbStatus> {
             specifiedType: const FullType(BuiltList, [FullType(KbDocument)]),
           ) as BuiltList<KbDocument>;
           result.documents.replace(valueDes);
+          break;
+        case r'records':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(KbRecordCounts),
+          ) as KbRecordCounts?;
+          if (valueDes == null) continue;
+          result.records.replace(valueDes);
           break;
         case r'bytes':
           final valueDes = serializers.deserialize(

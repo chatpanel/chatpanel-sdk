@@ -196,6 +196,8 @@ import 'package:chatpanel/src/model/kb_graph_response_path_inner.dart';
 import 'package:chatpanel/src/model/kb_instructions.dart';
 import 'package:chatpanel/src/model/kb_instructions_request.dart';
 import 'package:chatpanel/src/model/kb_instructions_response.dart';
+import 'package:chatpanel/src/model/kb_items.dart';
+import 'package:chatpanel/src/model/kb_items_items_inner.dart';
 import 'package:chatpanel/src/model/kb_list.dart';
 import 'package:chatpanel/src/model/kb_list_kbs_inner.dart';
 import 'package:chatpanel/src/model/kb_list_remote_inner.dart';
@@ -212,6 +214,7 @@ import 'package:chatpanel/src/model/kb_page_strip.dart';
 import 'package:chatpanel/src/model/kb_page_strip_pages_inner.dart';
 import 'package:chatpanel/src/model/kb_page_strip_pages_inner_forms.dart';
 import 'package:chatpanel/src/model/kb_passage.dart';
+import 'package:chatpanel/src/model/kb_record_counts.dart';
 import 'package:chatpanel/src/model/kb_research_request.dart';
 import 'package:chatpanel/src/model/kb_research_response.dart';
 import 'package:chatpanel/src/model/kb_research_response_ask.dart';
@@ -228,6 +231,7 @@ import 'package:chatpanel/src/model/kb_status_response.dart';
 import 'package:chatpanel/src/model/kb_whole_graph.dart';
 import 'package:chatpanel/src/model/kb_whole_graph_communities_inner.dart';
 import 'package:chatpanel/src/model/kb_whole_graph_edges_inner.dart';
+import 'package:chatpanel/src/model/kb_whole_graph_items_inner.dart';
 import 'package:chatpanel/src/model/kb_whole_graph_nodes_inner.dart';
 import 'package:chatpanel/src/model/kb_whole_graph_total.dart';
 import 'package:chatpanel/src/model/knowledge_rename_request.dart';
@@ -551,6 +555,8 @@ part 'serializers.g.dart';
   KbInstructions,
   KbInstructionsRequest,
   KbInstructionsResponse,
+  KbItems,
+  KbItemsItemsInner,
   KbList,
   KbListKbsInner,
   KbListRemoteInner,
@@ -567,6 +573,7 @@ part 'serializers.g.dart';
   KbPageStripPagesInner,
   KbPageStripPagesInnerForms,
   KbPassage,
+  KbRecordCounts,
   KbResearchRequest,
   KbResearchResponse,
   KbResearchResponseAsk,
@@ -583,6 +590,7 @@ part 'serializers.g.dart';
   KbWholeGraph,
   KbWholeGraphCommunitiesInner,
   KbWholeGraphEdgesInner,
+  KbWholeGraphItemsInner,
   KbWholeGraphNodesInner,
   KbWholeGraphTotal,
   KnowledgeRenameRequest,
@@ -735,36 +743,12 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<ResearchResponseReadInnerSpeakersInner>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(RunEvent)]),
-        () => ListBuilder<RunEvent>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(FusionListFusionsInner)]),
-        () => ListBuilder<FusionListFusionsInner>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(KbCardStripInner)]),
-        () => ListBuilder<KbCardStripInner>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(CloudEvent)]),
-        () => ListBuilder<CloudEvent>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(RetrievalSearchAlias200ResponseDataInner)]),
         () => ListBuilder<RetrievalSearchAlias200ResponseDataInner>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(RuntimePluginsRefusedInner)]),
-        () => ListBuilder<RuntimePluginsRefusedInner>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(Skill)]),
         () => ListBuilder<Skill>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(TranscriptionSegmentsInner)]),
-        () => ListBuilder<TranscriptionSegmentsInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(TeamRun)]),
@@ -773,10 +757,6 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(QuarantinedSkill)]),
         () => ListBuilder<QuarantinedSkill>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(ChatCompletionChoicesInner)]),
-        () => ListBuilder<ChatCompletionChoicesInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(AgentDef)]),
@@ -795,16 +775,8 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<KbGraphResponseNeighboursInner>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(DecideQuestionOptionsInner)]),
-        () => ListBuilder<DecideQuestionOptionsInner>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ExtractContextResponseReadInner)]),
         () => ListBuilder<ExtractContextResponseReadInner>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(KbWholeGraphNodesInner)]),
-        () => ListBuilder<KbWholeGraphNodesInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType.nullable(String)]),
@@ -815,24 +787,12 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<HistoryItem>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(Memory)]),
-        () => ListBuilder<Memory>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(EmbedResponseDataInner)]),
         () => ListBuilder<EmbedResponseDataInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbNote)]),
         () => ListBuilder<KbNote>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(KbDocument)]),
-        () => ListBuilder<KbDocument>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(LinkPartnerFile)]),
-        () => ListBuilder<LinkPartnerFile>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(DecideAnswerOption)]),
@@ -843,16 +803,184 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<KbAddResponseAddedInner>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(ContextsResourcesRequestAddInner)]),
-        () => ListBuilder<ContextsResourcesRequestAddInner>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(LinkApproval)]),
         () => ListBuilder<LinkApproval>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType.nullable(String)]),
         () => ListBuilder<String>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(AgentCardSupportedInterfacesInner)]),
+        () => ListBuilder<AgentCardSupportedInterfacesInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ReadSection)]),
+        () => ListBuilder<ReadSection>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(SearchHit)]),
+        () => ListBuilder<SearchHit>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbWholeGraphEdgesInner)]),
+        () => ListBuilder<KbWholeGraphEdgesInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbResearchResponseHitsInner)]),
+        () => ListBuilder<KbResearchResponseHitsInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ContextRef)]),
+        () => ListBuilder<ContextRef>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(DetectedEntity)]),
+        () => ListBuilder<DetectedEntity>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltMap, [FullType(String), FullType(String)]),
+        () => MapBuilder<String, String>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbAddResponseSkippedInner)]),
+        () => ListBuilder<KbAddResponseSkippedInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(Context)]),
+        () => ListBuilder<Context>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(Capability)]),
+        () => ListBuilder<Capability>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltMap, [FullType(String), FullType(num)]),
+        () => MapBuilder<String, num>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(SearchTrailAsk)]),
+        () => ListBuilder<SearchTrailAsk>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbWholeGraphItemsInner)]),
+        () => ListBuilder<KbWholeGraphItemsInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(Model)]),
+        () => ListBuilder<Model>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ChatMessage)]),
+        () => ListBuilder<ChatMessage>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbGraphResponsePathInner)]),
+        () => ListBuilder<KbGraphResponsePathInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbGraphResponseNextInner)]),
+        () => ListBuilder<KbGraphResponseNextInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(SearchTrailResting)]),
+        () => ListBuilder<SearchTrailResting>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltMap, [FullType(String), FullType(DecideQuestion)]),
+        () => MapBuilder<String, DecideQuestion>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ContextsSuggest200ResponseSuggestionsInner)]),
+        () => ListBuilder<ContextsSuggest200ResponseSuggestionsInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbOutlineOutlineInner)]),
+        () => ListBuilder<KbOutlineOutlineInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(num)]),
+        () => ListBuilder<num>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltMap, [FullType(String), FullType(PrefSection)]),
+        () => MapBuilder<String, PrefSection>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbPageStripPagesInner)]),
+        () => ListBuilder<KbPageStripPagesInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(FusionListFusionsInnerMembersInner)]),
+        () => ListBuilder<FusionListFusionsInnerMembersInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ContextProviderEdit)]),
+        () => ListBuilder<ContextProviderEdit>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+        () => MapBuilder<String, JsonObject?>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(RerankResult)]),
+        () => ListBuilder<RerankResult>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(String)]),
+        () => ListBuilder<String>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(RunEvent)]),
+        () => ListBuilder<RunEvent>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(FusionListFusionsInner)]),
+        () => ListBuilder<FusionListFusionsInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbCardStripInner)]),
+        () => ListBuilder<KbCardStripInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(CloudEvent)]),
+        () => ListBuilder<CloudEvent>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(RuntimePluginsRefusedInner)]),
+        () => ListBuilder<RuntimePluginsRefusedInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(TranscriptionSegmentsInner)]),
+        () => ListBuilder<TranscriptionSegmentsInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ChatCompletionChoicesInner)]),
+        () => ListBuilder<ChatCompletionChoicesInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(DecideQuestionOptionsInner)]),
+        () => ListBuilder<DecideQuestionOptionsInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbWholeGraphNodesInner)]),
+        () => ListBuilder<KbWholeGraphNodesInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(Memory)]),
+        () => ListBuilder<Memory>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbDocument)]),
+        () => ListBuilder<KbDocument>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(LinkPartnerFile)]),
+        () => ListBuilder<LinkPartnerFile>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ContextsResourcesRequestAddInner)]),
+        () => ListBuilder<ContextsResourcesRequestAddInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ExtractContextRequestDocumentsInner)]),
@@ -863,10 +991,6 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<KbListRemoteInner>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(AgentCardSupportedInterfacesInner)]),
-        () => ListBuilder<AgentCardSupportedInterfacesInner>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(IngestRequestUpsertsInner)]),
         () => ListBuilder<IngestRequestUpsertsInner>(),
       )
@@ -875,24 +999,12 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<Destination>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(ReadSection)]),
-        () => ListBuilder<ReadSection>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ResearchResponseReadInner)]),
         () => ListBuilder<ResearchResponseReadInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(AgentFidelityDroppedInner)]),
         () => ListBuilder<AgentFidelityDroppedInner>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(SearchHit)]),
-        () => ListBuilder<SearchHit>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(KbWholeGraphEdgesInner)]),
-        () => ListBuilder<KbWholeGraphEdgesInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType(ContextResponseProvidersValue)]),
@@ -911,18 +1023,6 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<ContextsGet200ResponseItemsInner>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(KbResearchResponseHitsInner)]),
-        () => ListBuilder<KbResearchResponseHitsInner>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(ContextRef)]),
-        () => ListBuilder<ContextRef>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(DetectedEntity)]),
-        () => ListBuilder<DetectedEntity>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbCard)]),
         () => ListBuilder<KbCard>(),
       )
@@ -935,24 +1035,8 @@ Serializers serializers = (_$serializers.toBuilder()
         () => MapBuilder<String, JsonObject>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltMap, [FullType(String), FullType(String)]),
-        () => MapBuilder<String, String>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ExtractContextResponseSkippedInner)]),
         () => ListBuilder<ExtractContextResponseSkippedInner>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(KbAddResponseSkippedInner)]),
-        () => ListBuilder<KbAddResponseSkippedInner>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(Context)]),
-        () => ListBuilder<Context>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(Capability)]),
-        () => ListBuilder<Capability>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ExtractOutlineEntry)]),
@@ -963,24 +1047,8 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<KbCardHealthInner>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltMap, [FullType(String), FullType(num)]),
-        () => MapBuilder<String, num>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ExtractContextResponseAttachmentDocsInner)]),
         () => ListBuilder<ExtractContextResponseAttachmentDocsInner>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(SearchTrailAsk)]),
-        () => ListBuilder<SearchTrailAsk>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(Model)]),
-        () => ListBuilder<Model>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(ChatMessage)]),
-        () => ListBuilder<ChatMessage>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbPassage)]),
@@ -991,24 +1059,12 @@ Serializers serializers = (_$serializers.toBuilder()
         () => MapBuilder<String, DecideAnswer>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(KbGraphResponsePathInner)]),
-        () => ListBuilder<KbGraphResponsePathInner>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(CloudProfileListProfilesInner)]),
         () => ListBuilder<CloudProfileListProfilesInner>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(KbGraphResponseNextInner)]),
-        () => ListBuilder<KbGraphResponseNextInner>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(Project)]),
         () => ListBuilder<Project>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(SearchTrailResting)]),
-        () => ListBuilder<SearchTrailResting>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType(int)]),
@@ -1019,24 +1075,8 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<PushEventsResponseRejectedInner>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltMap, [FullType(String), FullType(DecideQuestion)]),
-        () => MapBuilder<String, DecideQuestion>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(RuntimePluginsEnginesInner)]),
         () => ListBuilder<RuntimePluginsEnginesInner>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(ContextsSuggest200ResponseSuggestionsInner)]),
-        () => ListBuilder<ContextsSuggest200ResponseSuggestionsInner>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(KbOutlineOutlineInner)]),
-        () => ListBuilder<KbOutlineOutlineInner>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(num)]),
-        () => ListBuilder<num>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbGraphResponsePassagesInner)]),
@@ -1047,20 +1087,8 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<ResearchResponseRowsInner>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltMap, [FullType(String), FullType(PrefSection)]),
-        () => MapBuilder<String, PrefSection>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbCardTypesInner)]),
         () => ListBuilder<KbCardTypesInner>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(KbPageStripPagesInner)]),
-        () => ListBuilder<KbPageStripPagesInner>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(FusionListFusionsInnerMembersInner)]),
-        () => ListBuilder<FusionListFusionsInnerMembersInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType(FusionListKindsValue)]),
@@ -1083,24 +1111,12 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<KbWholeGraphCommunitiesInner>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(ContextProviderEdit)]),
-        () => ListBuilder<ContextProviderEdit>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
-        () => MapBuilder<String, JsonObject?>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(RerankResult)]),
-        () => ListBuilder<RerankResult>(),
+        const FullType(BuiltList, [FullType(KbItemsItemsInner)]),
+        () => ListBuilder<KbItemsItemsInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ContextChunk)]),
         () => ListBuilder<ContextChunk>(),
-      )
-      ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(String)]),
-        () => ListBuilder<String>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ChatCompletionChunkChoicesInner)]),

@@ -21,6 +21,9 @@ Name | Type | Description | Notes
 **lanes** | **[String]** |  | [optional] 
 **via** | **[String]** | For a graph hit: the node(s) it was reached through. | [optional] 
 **cite** | **String** | As the model is told to write it: &#x60;[report.pdf p.12]&#x60;. | [optional] 
+**type** | **String** | What it is from: a document&#39;s type, or &#x60;meeting&#x60;, &#x60;note&#x60;, &#x60;chat&#x60; in the Library. | [optional] 
+**origin** | **String** | Of one of the person&#39;s records, as a model is told it: &#x60;meeting, 2026-11-03&#x60;. | [optional] 
+**date** | **Int64** | Of one of the person&#39;s records. | [optional] 
 **status** | **String** | A note&#39;s. | [optional] 
 **cites** | **[String]** | A note&#39;s passage ids. | [optional] 
 

@@ -40,6 +40,7 @@ import net.chatpanel.sdk.models.KbGraphRequest
 import net.chatpanel.sdk.models.KbGraphResponse
 import net.chatpanel.sdk.models.KbInstructionsRequest
 import net.chatpanel.sdk.models.KbInstructionsResponse
+import net.chatpanel.sdk.models.KbItems
 import net.chatpanel.sdk.models.KbList
 import net.chatpanel.sdk.models.KbNoteRequest
 import net.chatpanel.sdk.models.KbNoteResponse
@@ -131,6 +132,18 @@ class KnowledgeApiTest : ShouldSpec() {
             // uncomment below to test knowledgeInstructions
             //val id : kotlin.String = id_example // kotlin.String | The base id.
             //val result : KbInstructionsResponse = apiInstance.knowledgeInstructions(id)
+            //result shouldBe ("TODO")
+        }
+
+        // to test knowledgeItems
+        should("test knowledgeItems") {
+            // uncomment below to test knowledgeItems
+            //val id : kotlin.String = id_example // kotlin.String | The Library, `chap-library`.
+            //val kind : kotlin.String = kind_example // kotlin.String | One kind; every kind when omitted.
+            //val q : kotlin.String = q_example // kotlin.String | Words the title has.
+            //val offset : kotlin.Int = 56 // kotlin.Int | Where to start.
+            //val limit : kotlin.Int = 56 // kotlin.Int | How many.
+            //val result : KbItems = apiInstance.knowledgeItems(id, kind, q, offset, limit)
             //result shouldBe ("TODO")
         }
 

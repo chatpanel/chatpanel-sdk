@@ -16,6 +16,7 @@
 | **notes** | **Integer** |  | [optional] |
 | **coverage** | **Integer** | Percent of passages meaning search reaches. | [optional] |
 | **types** | [**Array&lt;KbCardTypesInner&gt;**](KbCardTypesInner.md) |  | [optional] |
+| **records** | [**KbRecordCounts**](KbRecordCounts.md) |  | [optional] |
 | **strip** | [**Array&lt;KbCardStripInner&gt;**](KbCardStripInner.md) |  | [optional] |
 | **health** | [**Array&lt;KbCardHealthInner&gt;**](KbCardHealthInner.md) |  | [optional] |
 | **pill** | [**KbCardPill**](KbCardPill.md) |  | [optional] |
@@ -42,6 +43,7 @@ instance = ChatPanel::KbCard.new(
   notes: null,
   coverage: null,
   types: null,
+  records: null,
   strip: null,
   health: null,
   pill: null,

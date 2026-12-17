@@ -57,12 +57,18 @@ public struct KbPassage: Sendable, Codable, Hashable {
     public var via: [String]?
     /** As the model is told to write it: `[report.pdf p.12]`. */
     public var cite: String?
+    /** What it is from: a document's type, or `meeting`, `note`, `chat` in the Library. */
+    public var type: String?
+    /** Of one of the person's records, as a model is told it: `meeting, 2026-11-03`. */
+    public var origin: String?
+    /** Of one of the person's records. */
+    public var date: Int64?
     /** A note's. */
     public var status: Status?
     /** A note's passage ids. */
     public var cites: [String]?
 
-    public init(id: String, doc: String? = nil, title: String? = nil, kind: Kind? = nil, page: Int? = nil, pageEnd: Int? = nil, label: String? = nil, labelEnd: String? = nil, section: String? = nil, form: Form? = nil, text: String, chars: Int? = nil, score: Double? = nil, scores: [String: Double]? = nil, rerank: Double? = nil, lanes: [Lanes]? = nil, via: [String]? = nil, cite: String? = nil, status: Status? = nil, cites: [String]? = nil) {
+    public init(id: String, doc: String? = nil, title: String? = nil, kind: Kind? = nil, page: Int? = nil, pageEnd: Int? = nil, label: String? = nil, labelEnd: String? = nil, section: String? = nil, form: Form? = nil, text: String, chars: Int? = nil, score: Double? = nil, scores: [String: Double]? = nil, rerank: Double? = nil, lanes: [Lanes]? = nil, via: [String]? = nil, cite: String? = nil, type: String? = nil, origin: String? = nil, date: Int64? = nil, status: Status? = nil, cites: [String]? = nil) {
         self.id = id
         self.doc = doc
         self.title = title
@@ -81,6 +87,9 @@ public struct KbPassage: Sendable, Codable, Hashable {
         self.lanes = lanes
         self.via = via
         self.cite = cite
+        self.type = type
+        self.origin = origin
+        self.date = date
         self.status = status
         self.cites = cites
     }
@@ -104,6 +113,9 @@ public struct KbPassage: Sendable, Codable, Hashable {
         case lanes
         case via
         case cite
+        case type
+        case origin
+        case date
         case status
         case cites
     }
@@ -130,6 +142,9 @@ public struct KbPassage: Sendable, Codable, Hashable {
         try container.encodeIfPresent(lanes, forKey: .lanes)
         try container.encodeIfPresent(via, forKey: .via)
         try container.encodeIfPresent(cite, forKey: .cite)
+        try container.encodeIfPresent(type, forKey: .type)
+        try container.encodeIfPresent(origin, forKey: .origin)
+        try container.encodeIfPresent(date, forKey: .date)
         try container.encodeIfPresent(status, forKey: .status)
         try container.encodeIfPresent(cites, forKey: .cites)
     }

@@ -25,6 +25,7 @@ package net.chatpanel.sdk.models
 
 import net.chatpanel.sdk.models.KbWholeGraphCommunitiesInner
 import net.chatpanel.sdk.models.KbWholeGraphEdgesInner
+import net.chatpanel.sdk.models.KbWholeGraphItemsInner
 import net.chatpanel.sdk.models.KbWholeGraphNodesInner
 import net.chatpanel.sdk.models.KbWholeGraphTotal
 
@@ -38,6 +39,7 @@ import com.squareup.moshi.JsonClass
  * @param edges 
  * @param communities 
  * @param total 
+ * @param items The Library only: every thing it holds, each beside the names it says.
  */
 
 
@@ -53,7 +55,11 @@ data class KbWholeGraph (
     val communities: kotlin.collections.List<KbWholeGraphCommunitiesInner>,
 
     @Json(name = "total")
-    val total: KbWholeGraphTotal? = null
+    val total: KbWholeGraphTotal? = null,
+
+    /* The Library only: every thing it holds, each beside the names it says. */
+    @Json(name = "items")
+    val items: kotlin.collections.List<KbWholeGraphItemsInner>? = null
 
 ) {
 

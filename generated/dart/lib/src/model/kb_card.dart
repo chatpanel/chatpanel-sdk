@@ -10,6 +10,7 @@ import 'package:chatpanel/src/model/kb_card_health_inner.dart';
 import 'package:chatpanel/src/model/kb_card_pill.dart';
 import 'package:chatpanel/src/model/kb_card_team.dart';
 import 'package:built_value/json_object.dart';
+import 'package:chatpanel/src/model/kb_record_counts.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -30,6 +31,7 @@ part 'kb_card.g.dart';
 /// * [notes] 
 /// * [coverage] - Percent of passages meaning search reaches.
 /// * [types] 
+/// * [records] 
 /// * [strip] 
 /// * [health] 
 /// * [pill] 
@@ -78,6 +80,9 @@ abstract class KbCard implements Built<KbCard, KbCardBuilder> {
 
   @BuiltValueField(wireName: r'types')
   BuiltList<KbCardTypesInner>? get types;
+
+  @BuiltValueField(wireName: r'records')
+  KbRecordCounts? get records;
 
   @BuiltValueField(wireName: r'strip')
   BuiltList<KbCardStripInner>? get strip;
@@ -200,6 +205,13 @@ class _$KbCardSerializer implements PrimitiveSerializer<KbCard> {
       yield serializers.serialize(
         object.types,
         specifiedType: const FullType(BuiltList, [FullType(KbCardTypesInner)]),
+      );
+    }
+    if (object.records != null) {
+      yield r'records';
+      yield serializers.serialize(
+        object.records,
+        specifiedType: const FullType(KbRecordCounts),
       );
     }
     if (object.strip != null) {
@@ -366,6 +378,14 @@ class _$KbCardSerializer implements PrimitiveSerializer<KbCard> {
           ) as BuiltList<KbCardTypesInner>?;
           if (valueDes == null) continue;
           result.types.replace(valueDes);
+          break;
+        case r'records':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(KbRecordCounts),
+          ) as KbRecordCounts?;
+          if (valueDes == null) continue;
+          result.records.replace(valueDes);
           break;
         case r'strip':
           final valueDes = serializers.deserialize(

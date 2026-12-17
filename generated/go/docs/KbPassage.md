@@ -22,6 +22,9 @@ Name | Type | Description | Notes
 **Lanes** | Pointer to **[]string** |  | [optional] 
 **Via** | Pointer to **[]string** | For a graph hit: the node(s) it was reached through. | [optional] 
 **Cite** | Pointer to **string** | As the model is told to write it: &#x60;[report.pdf p.12]&#x60;. | [optional] 
+**Type** | Pointer to **string** | What it is from: a document&#39;s type, or &#x60;meeting&#x60;, &#x60;note&#x60;, &#x60;chat&#x60; in the Library. | [optional] 
+**Origin** | Pointer to **string** | Of one of the person&#39;s records, as a model is told it: &#x60;meeting, 2026-11-03&#x60;. | [optional] 
+**Date** | Pointer to **int64** | Of one of the person&#39;s records. | [optional] 
 **Status** | Pointer to **string** | A note&#39;s. | [optional] 
 **Cites** | Pointer to **[]string** | A note&#39;s passage ids. | [optional] 
 
@@ -483,6 +486,81 @@ SetCite sets Cite field to given value.
 `func (o *KbPassage) HasCite() bool`
 
 HasCite returns a boolean if a field has been set.
+
+### GetType
+
+`func (o *KbPassage) GetType() string`
+
+GetType returns the Type field if non-nil, zero value otherwise.
+
+### GetTypeOk
+
+`func (o *KbPassage) GetTypeOk() (*string, bool)`
+
+GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetType
+
+`func (o *KbPassage) SetType(v string)`
+
+SetType sets Type field to given value.
+
+### HasType
+
+`func (o *KbPassage) HasType() bool`
+
+HasType returns a boolean if a field has been set.
+
+### GetOrigin
+
+`func (o *KbPassage) GetOrigin() string`
+
+GetOrigin returns the Origin field if non-nil, zero value otherwise.
+
+### GetOriginOk
+
+`func (o *KbPassage) GetOriginOk() (*string, bool)`
+
+GetOriginOk returns a tuple with the Origin field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOrigin
+
+`func (o *KbPassage) SetOrigin(v string)`
+
+SetOrigin sets Origin field to given value.
+
+### HasOrigin
+
+`func (o *KbPassage) HasOrigin() bool`
+
+HasOrigin returns a boolean if a field has been set.
+
+### GetDate
+
+`func (o *KbPassage) GetDate() int64`
+
+GetDate returns the Date field if non-nil, zero value otherwise.
+
+### GetDateOk
+
+`func (o *KbPassage) GetDateOk() (*int64, bool)`
+
+GetDateOk returns a tuple with the Date field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDate
+
+`func (o *KbPassage) SetDate(v int64)`
+
+SetDate sets Date field to given value.
+
+### HasDate
+
+`func (o *KbPassage) HasDate() bool`
+
+HasDate returns a boolean if a field has been set.
 
 ### GetStatus
 

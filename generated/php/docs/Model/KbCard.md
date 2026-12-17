@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **notes** | **int** |  | [optional]
 **coverage** | **int** | Percent of passages meaning search reaches. | [optional]
 **types** | [**\ChatPanelSdk\Model\KbCardTypesInner[]**](KbCardTypesInner.md) |  | [optional]
+**records** | [**\ChatPanelSdk\Model\KbRecordCounts**](KbRecordCounts.md) |  | [optional]
 **strip** | [**\ChatPanelSdk\Model\KbCardStripInner[]**](KbCardStripInner.md) |  | [optional]
 **health** | [**\ChatPanelSdk\Model\KbCardHealthInner[]**](KbCardHealthInner.md) |  | [optional]
 **pill** | [**\ChatPanelSdk\Model\KbCardPill**](KbCardPill.md) |  | [optional]

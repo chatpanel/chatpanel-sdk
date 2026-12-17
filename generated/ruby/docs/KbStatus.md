@@ -24,6 +24,7 @@
 | **instructions** | [**KbInstructions**](KbInstructions.md) |  | [optional] |
 | **can_instruct** | **Boolean** | May this caller set the base&#39;s instructions (GET /v1/kb/{id} only). | [optional] |
 | **documents** | [**Array&lt;KbDocument&gt;**](KbDocument.md) |  |  |
+| **records** | [**KbRecordCounts**](KbRecordCounts.md) |  | [optional] |
 | **bytes** | **Integer** | On disk. | [optional] |
 | **dir** | **String** | The folder on disk — to a caller with the token only. | [optional] |
 
@@ -53,6 +54,7 @@ instance = ChatPanel::KbStatus.new(
   instructions: null,
   can_instruct: null,
   documents: null,
+  records: null,
   bytes: null,
   dir: null
 )

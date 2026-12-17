@@ -28,6 +28,7 @@ import net.chatpanel.sdk.models.KbCardPill
 import net.chatpanel.sdk.models.KbCardStripInner
 import net.chatpanel.sdk.models.KbCardTeam
 import net.chatpanel.sdk.models.KbCardTypesInner
+import net.chatpanel.sdk.models.KbRecordCounts
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -47,6 +48,7 @@ import com.squareup.moshi.JsonClass
  * @param notes 
  * @param coverage Percent of passages meaning search reaches.
  * @param types 
+ * @param records 
  * @param strip 
  * @param health 
  * @param pill 
@@ -97,6 +99,9 @@ data class KbCard (
 
     @Json(name = "types")
     val types: kotlin.collections.List<KbCardTypesInner>? = null,
+
+    @Json(name = "records")
+    val records: KbRecordCounts? = null,
 
     @Json(name = "strip")
     val strip: kotlin.collections.List<KbCardStripInner>? = null,

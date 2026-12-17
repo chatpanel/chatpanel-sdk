@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **notes** | **Int** |  | [optional] 
 **coverage** | **Int** | Percent of passages meaning search reaches. | [optional] 
 **types** | [KbCardTypesInner] |  | [optional] 
+**records** | [**KbRecordCounts**](KbRecordCounts.md) |  | [optional] 
 **strip** | [KbCardStripInner] |  | [optional] 
 **health** | [KbCardHealthInner] |  | [optional] 
 **pill** | [**KbCardPill**](KbCardPill.md) |  | [optional] 

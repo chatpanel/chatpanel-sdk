@@ -12,6 +12,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledgeEmbed**](KnowledgeApi.md#knowledgeEmbed) | **POST** /v1/kb/{id}/embed | Embed every passage that has no vector yet, and say where the embedder stands. |
 | [**knowledgeGraph**](KnowledgeApi.md#knowledgeGraph) | **POST** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two. |
 | [**knowledgeInstructions**](KnowledgeApi.md#knowledgeInstructions) | **GET** /v1/kb/{id}/instructions | How a model should answer from a base — its administrator&#39;s instructions, or null. |
+| [**knowledgeItems**](KnowledgeApi.md#knowledgeItems) | **GET** /v1/kb/{id}/items | Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title. |
 | [**knowledgeList**](KnowledgeApi.md#knowledgeList) | **GET** /v1/kb | The knowledge bases on this machine. |
 | [**knowledgeNote**](KnowledgeApi.md#knowledgeNote) | **POST** /v1/kb/{id}/notes | File a note — a fact, a summary, a correction — cited to passages; proposed until accepted. |
 | [**knowledgeNoteStatus**](KnowledgeApi.md#knowledgeNoteStatus) | **POST** /v1/kb/{id}/notes/{note} | Accept a proposed note, withdraw it to proposed, or remove it. |
@@ -446,6 +447,68 @@ try {
 ### Return type
 
 [**KbInstructionsResponse**](KbInstructionsResponse.md)
+
+### Authorization
+
+
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a id="knowledgeItems"></a>
+# **knowledgeItems**
+> KbItems knowledgeItems(id, kind, q, offset, limit)
+
+Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
+
+The person&#39;s meetings, notes and chats are listed only for a caller who may read &#x60;/v1/history&#x60;; anyone else gets the videos. Open one with &#x60;GET /v1/kb/{id}/documents/{doc}&#x60; and its id. Another base answers 404: its documents are in &#x60;GET /v1/kb/{id}&#x60;. 
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = KnowledgeApi()
+val id : kotlin.String = id_example // kotlin.String | The Library, `chap-library`.
+val kind : kotlin.String = kind_example // kotlin.String | One kind; every kind when omitted.
+val q : kotlin.String = q_example // kotlin.String | Words the title has.
+val offset : kotlin.Int = 56 // kotlin.Int | Where to start.
+val limit : kotlin.Int = 56 // kotlin.Int | How many.
+try {
+    val result : KbItems = apiInstance.knowledgeItems(id, kind, q, offset, limit)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling KnowledgeApi#knowledgeItems")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling KnowledgeApi#knowledgeItems")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **kotlin.String**| The Library, &#x60;chap-library&#x60;. | |
+| **kind** | **kotlin.String**| One kind; every kind when omitted. | [optional] [enum: videos, meetings, notes, chats] |
+| **q** | **kotlin.String**| Words the title has. | [optional] |
+| **offset** | **kotlin.Int**| Where to start. | [optional] [default to 0] |
+| **limit** | **kotlin.Int**| How many. | [optional] [default to 100] |
+
+### Return type
+
+[**KbItems**](KbItems.md)
 
 ### Authorization
 
@@ -1476,6 +1539,8 @@ apiInstance.accessTokenProvider = { "" }
 > KbWholeGraph knowledgeWholeGraph(id, limit)
 
 The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
+
+The Library (&#x60;chap-library&#x60;, gateway 0.184.0) answers with everything it holds: the names its videos and the person&#39;s meetings, notes and chats share, and each of those things as an &#x60;items&#x60; row &#x60;near&#x60; the names it says. The person&#39;s records are there only for a caller who may read &#x60;/v1/history&#x60;; anyone else gets the videos. 
 
 ### Example
 ```kotlin

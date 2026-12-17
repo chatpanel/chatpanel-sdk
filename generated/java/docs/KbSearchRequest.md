@@ -15,6 +15,7 @@
 |**rerank** | **Boolean** | &#x60;false&#x60;: skip the reranker. |  [optional] |
 |**budgetMs** | **BigDecimal** |  |  [optional] |
 |**filters** | [**KbFilters**](KbFilters.md) |  |  [optional] |
+|**exclude** | **List&lt;String&gt;** | Record ids never to answer with (&#x60;chat:…&#x60;) — the conversation that is asking. |  [optional] |
 
 
 

@@ -37,12 +37,13 @@ public struct KbStatus: Sendable, Codable, Hashable {
     /** May this caller set the base's instructions (GET /v1/kb/{id} only). */
     public var canInstruct: Bool?
     public var documents: [KbDocument]
+    public var records: KbRecordCounts?
     /** On disk. */
     public var bytes: Int64?
     /** The folder on disk — to a caller with the token only. */
     public var dir: String?
 
-    public init(id: String, name: String, v: Int? = nil, createdAt: Int64? = nil, updatedAt: Int64? = nil, docs: Int, chunks: Int, notes: Int, proposed: Int? = nil, vectors: Int, model: String? = nil, dims: Int? = nil, embed: Embed? = nil, entities: Int, edges: Int, reach: String? = nil, access: KbAccess? = nil, instructions: KbInstructions? = nil, canInstruct: Bool? = nil, documents: [KbDocument], bytes: Int64? = nil, dir: String? = nil) {
+    public init(id: String, name: String, v: Int? = nil, createdAt: Int64? = nil, updatedAt: Int64? = nil, docs: Int, chunks: Int, notes: Int, proposed: Int? = nil, vectors: Int, model: String? = nil, dims: Int? = nil, embed: Embed? = nil, entities: Int, edges: Int, reach: String? = nil, access: KbAccess? = nil, instructions: KbInstructions? = nil, canInstruct: Bool? = nil, documents: [KbDocument], records: KbRecordCounts? = nil, bytes: Int64? = nil, dir: String? = nil) {
         self.id = id
         self.name = name
         self.v = v
@@ -63,6 +64,7 @@ public struct KbStatus: Sendable, Codable, Hashable {
         self.instructions = instructions
         self.canInstruct = canInstruct
         self.documents = documents
+        self.records = records
         self.bytes = bytes
         self.dir = dir
     }
@@ -88,6 +90,7 @@ public struct KbStatus: Sendable, Codable, Hashable {
         case instructions
         case canInstruct
         case documents
+        case records
         case bytes
         case dir
     }
@@ -116,6 +119,7 @@ public struct KbStatus: Sendable, Codable, Hashable {
         try container.encodeIfPresent(instructions, forKey: .instructions)
         try container.encodeIfPresent(canInstruct, forKey: .canInstruct)
         try container.encode(documents, forKey: .documents)
+        try container.encodeIfPresent(records, forKey: .records)
         try container.encodeIfPresent(bytes, forKey: .bytes)
         try container.encodeIfPresent(dir, forKey: .dir)
     }

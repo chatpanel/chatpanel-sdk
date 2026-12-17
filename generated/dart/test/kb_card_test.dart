@@ -70,6 +70,11 @@ void main() {
       // TODO
     });
 
+    // KbRecordCounts records
+    test('to test the property `records`', () async {
+      // TODO
+    });
+
     // BuiltList<KbCardStripInner> strip
     test('to test the property `strip`', () async {
       // TODO
