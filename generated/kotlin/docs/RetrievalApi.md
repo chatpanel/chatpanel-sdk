@@ -10,6 +10,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**retrievalReadAlias**](RetrievalApi.md#retrievalReadAlias) | **GET** /v1/read/{url} | The r.jina.ai-shaped alias — &#x60;GET /v1/read/https://…&#x60; — for clients that already speak it. |
 | [**retrievalSearch**](RetrievalApi.md#retrievalSearch) | **POST** /v1/search | Search the web through the provider this gateway is configured with; optionally read the top results in the same request. |
 | [**retrievalSearchAlias**](RetrievalApi.md#retrievalSearchAlias) | **GET** /v1/search/{q} | The s.jina.ai-shaped alias — &#x60;GET /v1/search/&lt;query&gt;&#x60; — the top results WITH their content. |
+| [**retrievalVideoTranscript**](RetrievalApi.md#retrievalVideoTranscript) | **POST** /v1/video/transcript | What a video or audio recording says — a link or a file on this machine. |
 
 
 <a id="retrievalExtract"></a>
@@ -126,7 +127,7 @@ apiInstance.accessTokenProvider = { "" }
 
 Read one public page as LLM-ready Markdown, cited where it landed, with its sections.
 
-The &#x60;read&#x60; capability (docs/web-retrieval.md §4.2). The page is fetched from this machine as the user&#39;s agent — public web only (the shared SSRF guard, re-checked where a redirect lands), a browser User-Agent, no cookies — and turned into Markdown that keeps headings, lists, tables, code and links. &#x60;url&#x60; in the answer is where the page should be CITED: the same-origin canonical when it declares one, else where the fetch landed; &#x60;sections&#x60; are the page&#39;s own heading ids with their offset into the content so a citation can point at &#x60;url#section&#x60;. A page that could not be read as the article — a login wall, a paywall, a 429 — is a 200 with &#x60;restricted.reason&#x60; and the caller&#39;s &#x60;snippet&#x60; standing in for the content, never the wall rendered as prose. &#x60;maxChars&#x60; cuts at a section boundary. A read is served from this process&#39;s page cache when fresh (&#x60;cached: true&#x60;), revalidated with its ETag when stale. &#x60;budgetMs&#x60; is refused (503 &#x60;over_budget&#x60;) from the provider&#39;s own record, never missed. Providers are listed by &#x60;GET /v1/capabilities&#x60;: &#x60;defuddle&#x60; (in-process), &#x60;text&#x60; (the DOM-less fallback), &#x60;remote&#x60; (an &#x60;r.jina.ai&#x60;-shaped reader configured under &#x60;read.remote&#x60;). 
+The &#x60;read&#x60; capability (docs/web-retrieval.md §4.2). The page is fetched from this machine as the user&#39;s agent — public web only (the shared SSRF guard, re-checked where a redirect lands), a browser User-Agent, no cookies — and turned into Markdown that keeps headings, lists, tables, code and links. &#x60;url&#x60; in the answer is where the page should be CITED: the same-origin canonical when it declares one, else where the fetch landed; &#x60;sections&#x60; are the page&#39;s own heading ids with their offset into the content so a citation can point at &#x60;url#section&#x60;. A page that could not be read as the article — a login wall, a paywall, a 429 — is a 200 with &#x60;restricted.reason&#x60; and the caller&#39;s &#x60;snippet&#x60; standing in for the content, never the wall rendered as prose. &#x60;maxChars&#x60; cuts at a section boundary. A read is served from this process&#39;s page cache when fresh (&#x60;cached: true&#x60;), revalidated with its ETag when stale. &#x60;budgetMs&#x60; is refused (503 &#x60;over_budget&#x60;) from the provider&#39;s own record, never missed. Providers are listed by &#x60;GET /v1/capabilities&#x60;: &#x60;defuddle&#x60; (in-process), &#x60;text&#x60; (the DOM-less fallback), &#x60;remote&#x60; (an &#x60;r.jina.ai&#x60;-shaped reader configured under &#x60;read.remote&#x60;). A YouTube link is read as its captions (gateway 0.184.0+), never as its page; with none, 502 &#x60;no_transcript&#x60; — or, with &#x60;listen&#x60;, its sound transcribed on this machine. 
 
 ### Example
 ```kotlin
@@ -340,5 +341,59 @@ apiInstance.accessTokenProvider = { "" }
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a id="retrievalVideoTranscript"></a>
+# **retrievalVideoTranscript**
+> VideoTranscriptResponse retrievalVideoTranscript(videoTranscriptRequest)
+
+What a video or audio recording says — a link or a file on this machine.
+
+Its captions when its site has them; else its sound, taken with &#x60;ffmpeg&#x60; (or macOS&#39;s own converter) and, for a site whose player hides it, &#x60;yt-dlp&#x60; when installed, through this gateway&#39;s speech-to-text. The sound is deleted once heard; the transcript stays in memory for half an hour. One recording is transcribed at a time. Past &#x60;waitMs&#x60; the answer is 202 with how far it is, and the same request again is the same job. Links are public web only. A &#x60;path&#x60; is a read on this machine: 403 to anyone but the owner&#39;s own client on it. 
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = RetrievalApi()
+val videoTranscriptRequest : VideoTranscriptRequest =  // VideoTranscriptRequest | 
+try {
+    val result : VideoTranscriptResponse = apiInstance.retrievalVideoTranscript(videoTranscriptRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling RetrievalApi#retrievalVideoTranscript")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling RetrievalApi#retrievalVideoTranscript")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **videoTranscriptRequest** | [**VideoTranscriptRequest**](VideoTranscriptRequest.md)|  | |
+
+### Return type
+
+[**VideoTranscriptResponse**](VideoTranscriptResponse.md)
+
+### Authorization
+
+
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 

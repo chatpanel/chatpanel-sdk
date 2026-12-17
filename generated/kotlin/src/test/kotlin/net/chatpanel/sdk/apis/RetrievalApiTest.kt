@@ -36,6 +36,9 @@ import net.chatpanel.sdk.models.ReadRequest
 import net.chatpanel.sdk.models.ReadResponse
 import net.chatpanel.sdk.models.RetrievalReadAlias200Response
 import net.chatpanel.sdk.models.RetrievalSearchAlias200Response
+import net.chatpanel.sdk.models.VideoTranscriptRequest
+import net.chatpanel.sdk.models.VideoTranscriptResponse
+import net.chatpanel.sdk.models.VideoTranscriptRunning
 import net.chatpanel.sdk.models.WebSearchRequest
 import net.chatpanel.sdk.models.WebSearchResponse
 
@@ -92,6 +95,14 @@ class RetrievalApiTest : ShouldSpec() {
             //val q : kotlin.String = q_example // kotlin.String | The query, percent-encoded.
             //val read : kotlin.Int = 56 // kotlin.Int | 
             //val result : RetrievalSearchAlias200Response = apiInstance.retrievalSearchAlias(q, read)
+            //result shouldBe ("TODO")
+        }
+
+        // to test retrievalVideoTranscript
+        should("test retrievalVideoTranscript") {
+            // uncomment below to test retrievalVideoTranscript
+            //val videoTranscriptRequest : VideoTranscriptRequest =  // VideoTranscriptRequest | 
+            //val result : VideoTranscriptResponse = apiInstance.retrievalVideoTranscript(videoTranscriptRequest)
             //result shouldBe ("TODO")
         }
 

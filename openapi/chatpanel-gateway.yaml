@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.63.2
+  version: 0.64.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -2181,6 +2181,10 @@ paths:
         withheld and named, `node_modules` and hidden folders skipped, documents up to 64 MB;
         TOKEN-GATED: a path is a read on the machine, so it is 403 to a caller without the token
         or the extension origin); `url` (a public page through the `read` capability); `text`.
+        A VIDEO OR AUDIO FILE, by `path` or by `url`, is added as what it says (gateway 0.184.0+):
+        its captions when its site has them, else its sound through this gateway's speech-to-text.
+        That can take minutes: past `waitMs` the answer is 202 with how far it is, the document
+        joins the base when it is done, and the same request again asks after the same job.
         The same bytes added again REPLACE the document. Passages are chunked by the document's
         own headings with page citations, indexed by words and in the graph, and embedded when
         the embedder's model is on disk (`embedded` says how many); the report is rewritten.
@@ -2198,6 +2202,11 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/KbAddResponse' }
+        '202':
+          description: A recording is still being transcribed; it is added when that is done (gateway 0.184.0+).
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KbAddRunning' }
         '400': { $ref: '#/components/responses/Error' }
         '403':
           description: A `path` from a caller without the token (`forbidden`), or a credential by content (`refused`).
@@ -2970,6 +2979,47 @@ paths:
         '400': { $ref: '#/components/responses/Error' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '502': { $ref: '#/components/responses/Error' }
+  /v1/video/transcript:
+    post:
+      operationId: retrieval.videoTranscript
+      tags: [retrieval]
+      summary: What a video or audio recording says — a link or a file on this machine.
+      description: |
+        Its captions when its site has them; else its sound, taken with `ffmpeg` (or macOS's own
+        converter) and, for a site whose player hides it, `yt-dlp` when installed, through this
+        gateway's speech-to-text. The sound is deleted once heard; the transcript stays in memory
+        for half an hour. One recording is transcribed at a time. Past `waitMs` the answer is 202
+        with how far it is, and the same request again is the same job. Links are public web only.
+        A `path` is a read on this machine: 403 to anyone but the owner's own client on it.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.184.0'
+      x-chatpanel-scope: one recording, fetched and transcribed on request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/VideoTranscriptRequest' }
+      responses:
+        '200':
+          description: The transcript.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VideoTranscriptResponse' }
+        '202':
+          description: Still being transcribed.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VideoTranscriptRunning' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403':
+          description: A `path` from a caller that may not read this machine (`forbidden`), a file that is withheld (`refused`), or speech-to-text switched off (`stt_disabled`).
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+        '404':
+          description: There is no file at that path (`not_found`).
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+        '502':
+          description: It could not be heard, and the message says why (`no_sound`, `no_speech`, `sign_in`, `tool_missing`, `too_large`).
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
   /v1/read:
     post:
       operationId: retrieval.read
@@ -2990,6 +3040,8 @@ paths:
         is refused (503 `over_budget`) from the provider's own record, never missed. Providers
         are listed by `GET /v1/capabilities`: `defuddle` (in-process), `text` (the DOM-less
         fallback), `remote` (an `r.jina.ai`-shaped reader configured under `read.remote`).
+        A YouTube link is read as its captions (gateway 0.184.0+), never as its page; with none,
+        502 `no_transcript` — or, with `listen`, its sound transcribed on this machine.
       x-chatpanel-auth: open
       x-chatpanel-since: '0.14.0'
       x-chatpanel-scope: one public page, fetched on request
@@ -3015,7 +3067,7 @@ paths:
           description: The page could not be fetched (`fetch_failed`), or its host — or where it redirected — is not public web (`blocked_host`).
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
         '503':
-          description: The budget cannot be met (`over_budget`, with `predictedMs` and `budgetMs`).
+          description: The budget cannot be met (`over_budget`, with `predictedMs` and `budgetMs`), or a recording is still being transcribed (`transcribing`).
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
         '504':
           description: The page did not answer within the budget (`fetch_timeout`).
@@ -5503,10 +5555,62 @@ components:
         path: { type: string, description: "A file or folder on this machine (token-gated)." }
         recursive: { type: boolean, default: true, description: "With a folder: walk subfolders." }
         include: { type: array, items: { type: string }, description: "With a folder: only these extensions (`*.pdf`, `.md`)." }
-        url: { type: string, description: "A public http(s) page, read as Markdown." }
+        url: { type: string, description: "A public http(s) page, read as Markdown; a link to a video, as its transcript." }
         text: { type: string, description: "Plain text or Markdown, up to 4 M characters." }
+        sourceUrl: { type: string, maxLength: 2000, description: "With `text`: the http(s) address it was read from (gateway 0.184.0+). The document opens there, and a transcript read from a video link is kept as that video, cited at its moments." }
+        waitMs: { type: integer, minimum: 0, maximum: 25000, description: "With a recording: how long the answer may be held before it is 202 (gateway 0.184.0+). Default 5000." }
         title: { type: string, maxLength: 200 }
         reach: { type: string, description: "Provenance to record on the document (`internal` narrows a turn that uses it)." }
+    KbAddRunning:
+      type: object
+      required: [running, message, added]
+      properties:
+        running: { type: boolean }
+        message: { type: string, description: "How far it is, as a sentence to pass on." }
+        progress: { $ref: '#/components/schemas/VideoProgress' }
+        added: { type: array, items: { $ref: '#/components/schemas/AnyObject' }, description: "Empty: nothing has been added yet." }
+        skipped: { type: array, items: { $ref: '#/components/schemas/AnyObject' } }
+    VideoProgress:
+      type: object
+      properties:
+        stage: { type: string, enum: [waiting, fetching, loading, transcribing] }
+        seconds: { type: number, description: "Seconds of the recording heard so far." }
+        of: { type: number, description: "Its length in seconds, once known." }
+        left: { type: number, description: "About how many seconds of work are left." }
+    VideoTranscriptRequest:
+      type: object
+      description: "One of `url` or `path`."
+      properties:
+        url: { type: string, description: "An http(s) link: a YouTube video, a media file, or a page that plays one." }
+        path: { type: string, description: "The full path of a video or audio file on this machine (the owner's own client, on this machine)." }
+        media: { type: array, maxItems: 4, items: { type: string }, description: "With `url`: addresses the person's own tab saw the page's player load, tried before the page." }
+        title: { type: string, maxLength: 200, description: "With `url`: what the page calls it." }
+        waitMs: { type: integer, minimum: 0, maximum: 60000, default: 20000, description: "How long the answer may be held before it is 202." }
+    VideoTranscriptResponse:
+      type: object
+      required: [transcript]
+      properties:
+        transcript: { $ref: '#/components/schemas/VideoTranscript' }
+    VideoTranscript:
+      type: object
+      required: [title, text]
+      properties:
+        title: { type: string }
+        url: { type: string }
+        path: { type: string }
+        language: { type: string }
+        source: { type: string, description: "`captions`, or `speech`: a speech model's words, where a name may be misspelt." }
+        heard: { type: boolean, description: "Transcribed from its sound." }
+        durationSec: { type: integer }
+        text: { type: string, description: "Markdown: what it is, then `## Transcript` with a `[m:ss]` moment on each paragraph." }
+        chars: { type: integer }
+    VideoTranscriptRunning:
+      type: object
+      required: [running, message]
+      properties:
+        running: { type: boolean }
+        message: { type: string, description: "How far it is, as a sentence to pass on." }
+        progress: { $ref: '#/components/schemas/VideoProgress' }
     KbAddResponse:
       type: object
       required: [added, skipped, kb]
@@ -5806,6 +5910,7 @@ components:
         snippet: { type: string, description: "A search snippet to stand in for the content when the page cannot be read." }
         provider: { type: string, description: "One of the providers `GET /v1/capabilities` lists for `read`; 404 otherwise." }
         budgetMs: { type: number, minimum: 0, description: "Refused before fetching if the provider's record predicts it cannot be met." }
+        listen: { type: boolean, description: "The person asked about THIS link (gateway 0.184.0+): a recording with no captions is transcribed from its sound. Not finished in time is 503 `transcribing` with `progress`; ask again. Leave it off for reads made in bulk." }
     ReadSection:
       type: object
       required: [id, heading, level, offset]

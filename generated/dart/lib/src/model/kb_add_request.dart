@@ -18,8 +18,10 @@ part 'kb_add_request.g.dart';
 /// * [path] - A file or folder on this machine (token-gated).
 /// * [recursive] - With a folder: walk subfolders.
 /// * [include] - With a folder: only these extensions (`*.pdf`, `.md`).
-/// * [url] - A public http(s) page, read as Markdown.
+/// * [url] - A public http(s) page, read as Markdown; a link to a video, as its transcript.
 /// * [text] - Plain text or Markdown, up to 4 M characters.
+/// * [sourceUrl] - With `text`: the http(s) address it was read from (gateway 0.184.0+). The document opens there, and a transcript read from a video link is kept as that video, cited at its moments.
+/// * [waitMs] - With a recording: how long the answer may be held before it is 202 (gateway 0.184.0+). Default 5000.
 /// * [title] 
 /// * [reach] - Provenance to record on the document (`internal` narrows a turn that uses it).
 @BuiltValue()
@@ -48,13 +50,21 @@ abstract class KbAddRequest implements Built<KbAddRequest, KbAddRequestBuilder> 
   @BuiltValueField(wireName: r'include')
   BuiltList<String>? get include;
 
-  /// A public http(s) page, read as Markdown.
+  /// A public http(s) page, read as Markdown; a link to a video, as its transcript.
   @BuiltValueField(wireName: r'url')
   String? get url;
 
   /// Plain text or Markdown, up to 4 M characters.
   @BuiltValueField(wireName: r'text')
   String? get text;
+
+  /// With `text`: the http(s) address it was read from (gateway 0.184.0+). The document opens there, and a transcript read from a video link is kept as that video, cited at its moments.
+  @BuiltValueField(wireName: r'sourceUrl')
+  String? get sourceUrl;
+
+  /// With a recording: how long the answer may be held before it is 202 (gateway 0.184.0+). Default 5000.
+  @BuiltValueField(wireName: r'waitMs')
+  int? get waitMs;
 
   @BuiltValueField(wireName: r'title')
   String? get title;
@@ -141,6 +151,20 @@ class _$KbAddRequestSerializer implements PrimitiveSerializer<KbAddRequest> {
       yield serializers.serialize(
         object.text,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.sourceUrl != null) {
+      yield r'sourceUrl';
+      yield serializers.serialize(
+        object.sourceUrl,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.waitMs != null) {
+      yield r'waitMs';
+      yield serializers.serialize(
+        object.waitMs,
+        specifiedType: const FullType(int),
       );
     }
     if (object.title != null) {
@@ -243,6 +267,22 @@ class _$KbAddRequestSerializer implements PrimitiveSerializer<KbAddRequest> {
           ) as String?;
           if (valueDes == null) continue;
           result.text = valueDes;
+          break;
+        case r'sourceUrl':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.sourceUrl = valueDes;
+          break;
+        case r'waitMs':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.waitMs = valueDes;
           break;
         case r'title':
           final valueDes = serializers.deserialize(

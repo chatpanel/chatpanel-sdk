@@ -10,6 +10,7 @@ Method | HTTP request | Description
 [**RetrievalReadAlias**](RetrievalAPI.md#RetrievalReadAlias) | **Get** /v1/read/{url} | The r.jina.ai-shaped alias — &#x60;GET /v1/read/https://…&#x60; — for clients that already speak it.
 [**RetrievalSearch**](RetrievalAPI.md#RetrievalSearch) | **Post** /v1/search | Search the web through the provider this gateway is configured with; optionally read the top results in the same request.
 [**RetrievalSearchAlias**](RetrievalAPI.md#RetrievalSearchAlias) | **Get** /v1/search/{q} | The s.jina.ai-shaped alias — &#x60;GET /v1/search/&lt;query&gt;&#x60; — the top results WITH their content.
+[**RetrievalVideoTranscript**](RetrievalAPI.md#RetrievalVideoTranscript) | **Post** /v1/video/transcript | What a video or audio recording says — a link or a file on this machine.
 
 
 
@@ -416,6 +417,72 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## RetrievalVideoTranscript
+
+> VideoTranscriptResponse RetrievalVideoTranscript(ctx).VideoTranscriptRequest(videoTranscriptRequest).Execute()
+
+What a video or audio recording says — a link or a file on this machine.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	videoTranscriptRequest := *openapiclient.NewVideoTranscriptRequest() // VideoTranscriptRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.RetrievalAPI.RetrievalVideoTranscript(context.Background()).VideoTranscriptRequest(videoTranscriptRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `RetrievalAPI.RetrievalVideoTranscript``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `RetrievalVideoTranscript`: VideoTranscriptResponse
+	fmt.Fprintf(os.Stdout, "Response from `RetrievalAPI.RetrievalVideoTranscript`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiRetrievalVideoTranscriptRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **videoTranscriptRequest** | [**VideoTranscriptRequest**](VideoTranscriptRequest.md) |  | 
+
+### Return type
+
+[**VideoTranscriptResponse**](VideoTranscriptResponse.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

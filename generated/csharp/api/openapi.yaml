@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.63.2
+  version: 0.64.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -2951,6 +2951,10 @@ paths:
         withheld and named, `node_modules` and hidden folders skipped, documents up to 64 MB;
         TOKEN-GATED: a path is a read on the machine, so it is 403 to a caller without the token
         or the extension origin); `url` (a public page through the `read` capability); `text`.
+        A VIDEO OR AUDIO FILE, by `path` or by `url`, is added as what it says (gateway 0.184.0+):
+        its captions when its site has them, else its sound through this gateway's speech-to-text.
+        That can take minutes: past `waitMs` the answer is 202 with how far it is, the document
+        joins the base when it is done, and the same request again asks after the same job.
         The same bytes added again REPLACE the document. Passages are chunked by the document's
         own headings with page citations, indexed by words and in the graph, and embedded when
         the embedder's model is on disk (`embedded` says how many); the report is rewritten.
@@ -2978,6 +2982,13 @@ paths:
               schema:
                 $ref: "#/components/schemas/KbAddResponse"
           description: "What was added and what was skipped, with why."
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KbAddRunning"
+          description: A recording is still being transcribed; it is added when that
+            is done (gateway 0.184.0+).
         "400":
           $ref: "#/components/responses/Error"
         "403":
@@ -4479,6 +4490,64 @@ paths:
       - context
       x-chatpanel-auth: token
       x-chatpanel-since: 0.147.0
+  /v1/video/transcript:
+    post:
+      description: |
+        Its captions when its site has them; else its sound, taken with `ffmpeg` (or macOS's own
+        converter) and, for a site whose player hides it, `yt-dlp` when installed, through this
+        gateway's speech-to-text. The sound is deleted once heard; the transcript stays in memory
+        for half an hour. One recording is transcribed at a time. Past `waitMs` the answer is 202
+        with how far it is, and the same request again is the same job. Links are public web only.
+        A `path` is a read on this machine: 403 to anyone but the owner's own client on it.
+      operationId: retrieval.videoTranscript
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VideoTranscriptRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VideoTranscriptResponse"
+          description: The transcript.
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VideoTranscriptRunning"
+          description: Still being transcribed.
+        "400":
+          $ref: "#/components/responses/Error"
+        "403":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "A `path` from a caller that may not read this machine (`forbidden`),\
+            \ a file that is withheld (`refused`), or speech-to-text switched off\
+            \ (`stt_disabled`)."
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: There is no file at that path (`not_found`).
+        "502":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "It could not be heard, and the message says why (`no_sound`,\
+            \ `no_speech`, `sign_in`, `tool_missing`, `too_large`)."
+      summary: What a video or audio recording says — a link or a file on this machine.
+      tags:
+      - retrieval
+      x-chatpanel-auth: open
+      x-chatpanel-since: 0.184.0
+      x-chatpanel-scope: "one recording, fetched and transcribed on request"
   /v1/read:
     post:
       description: |
@@ -4496,6 +4565,8 @@ paths:
         is refused (503 `over_budget`) from the provider's own record, never missed. Providers
         are listed by `GET /v1/capabilities`: `defuddle` (in-process), `text` (the DOM-less
         fallback), `remote` (an `r.jina.ai`-shaped reader configured under `read.remote`).
+        A YouTube link is read as its captions (gateway 0.184.0+), never as its page; with none,
+        502 `no_transcript` — or, with `listen`, its sound transcribed on this machine.
       operationId: retrieval.read
       requestBody:
         content:
@@ -4538,7 +4609,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: "The budget cannot be met (`over_budget`, with `predictedMs`\
-            \ and `budgetMs`)."
+            \ and `budgetMs`), or a recording is still being transcribed (`transcribing`)."
         "504":
           content:
             application/json:
@@ -10319,6 +10390,8 @@ components:
         - include
         url: url
         text: text
+        sourceUrl: sourceUrl
+        waitMs: 2002
         title: title
         reach: reach
       properties:
@@ -10347,11 +10420,24 @@ components:
           type: array
           default: null
         url:
-          description: "A public http(s) page, read as Markdown."
+          description: "A public http(s) page, read as Markdown; a link to a video,\
+            \ as its transcript."
           type: string
         text:
           description: "Plain text or Markdown, up to 4 M characters."
           type: string
+        sourceUrl:
+          description: "With `text`: the http(s) address it was read from (gateway\
+            \ 0.184.0+). The document opens there, and a transcript read from a video\
+            \ link is kept as that video, cited at its moments."
+          maxLength: 2000
+          type: string
+        waitMs:
+          description: "With a recording: how long the answer may be held before it\
+            \ is 202 (gateway 0.184.0+). Default 5000."
+          maximum: 25000
+          minimum: 0
+          type: integer
         title:
           maxLength: 200
           type: string
@@ -10359,6 +10445,181 @@ components:
           description: Provenance to record on the document (`internal` narrows a
             turn that uses it).
           type: string
+    KbAddRunning:
+      example:
+        running: true
+        message: message
+        progress:
+          stage: waiting
+          seconds: 5.637376656633329
+          of: 2.3021358869347655
+          left: 7.061401241503109
+        added:
+        - null
+        - null
+        skipped:
+        - null
+        - null
+      properties:
+        running:
+          type: boolean
+        message:
+          description: "How far it is, as a sentence to pass on."
+          type: string
+        progress:
+          $ref: "#/components/schemas/VideoProgress"
+        added:
+          description: "Empty: nothing has been added yet."
+          items:
+            $ref: "#/components/schemas/AnyObject"
+          type: array
+          default: null
+        skipped:
+          items:
+            $ref: "#/components/schemas/AnyObject"
+          type: array
+          default: null
+      required:
+      - added
+      - message
+      - running
+    VideoProgress:
+      example:
+        stage: waiting
+        seconds: 5.637376656633329
+        of: 2.3021358869347655
+        left: 7.061401241503109
+      properties:
+        stage:
+          enum:
+          - waiting
+          - fetching
+          - loading
+          - transcribing
+          type: string
+        seconds:
+          description: Seconds of the recording heard so far.
+          type: number
+        of:
+          description: "Its length in seconds, once known."
+          type: number
+        left:
+          description: About how many seconds of work are left.
+          type: number
+    VideoTranscriptRequest:
+      description: One of `url` or `path`.
+      example:
+        url: url
+        path: path
+        media:
+        - media
+        - media
+        - media
+        - media
+        title: title
+        waitMs: 4804
+      properties:
+        url:
+          description: "An http(s) link: a YouTube video, a media file, or a page\
+            \ that plays one."
+          type: string
+        path:
+          description: "The full path of a video or audio file on this machine (the\
+            \ owner's own client, on this machine)."
+          type: string
+        media:
+          description: "With `url`: addresses the person's own tab saw the page's\
+            \ player load, tried before the page."
+          items:
+            type: string
+          maxItems: 4
+          type: array
+          default: null
+        title:
+          description: "With `url`: what the page calls it."
+          maxLength: 200
+          type: string
+        waitMs:
+          default: 20000
+          description: How long the answer may be held before it is 202.
+          maximum: 60000
+          minimum: 0
+          type: integer
+    VideoTranscriptResponse:
+      example:
+        transcript:
+          title: title
+          url: url
+          path: path
+          language: language
+          source: source
+          heard: true
+          durationSec: 0
+          text: text
+          chars: 6
+      properties:
+        transcript:
+          $ref: "#/components/schemas/VideoTranscript"
+      required:
+      - transcript
+    VideoTranscript:
+      example:
+        title: title
+        url: url
+        path: path
+        language: language
+        source: source
+        heard: true
+        durationSec: 0
+        text: text
+        chars: 6
+      properties:
+        title:
+          type: string
+        url:
+          type: string
+        path:
+          type: string
+        language:
+          type: string
+        source:
+          description: "`captions`, or `speech`: a speech model's words, where a name\
+            \ may be misspelt."
+          type: string
+        heard:
+          description: Transcribed from its sound.
+          type: boolean
+        durationSec:
+          type: integer
+        text:
+          description: "Markdown: what it is, then `## Transcript` with a `[m:ss]`\
+            \ moment on each paragraph."
+          type: string
+        chars:
+          type: integer
+      required:
+      - text
+      - title
+    VideoTranscriptRunning:
+      example:
+        running: true
+        message: message
+        progress:
+          stage: waiting
+          seconds: 5.637376656633329
+          of: 2.3021358869347655
+          left: 7.061401241503109
+      properties:
+        running:
+          type: boolean
+        message:
+          description: "How far it is, as a sentence to pass on."
+          type: string
+        progress:
+          $ref: "#/components/schemas/VideoProgress"
+      required:
+      - message
+      - running
     KbAddResponse:
       example:
         added:
@@ -11243,6 +11504,7 @@ components:
         snippet: snippet
         provider: provider
         budgetMs: 0.6027456183070403
+        listen: true
       properties:
         url:
           description: Absolute http(s) URL of a public page.
@@ -11271,6 +11533,12 @@ components:
             cannot be met.
           minimum: 0
           type: number
+        listen:
+          description: "The person asked about THIS link (gateway 0.184.0+): a recording\
+            \ with no captions is transcribed from its sound. Not finished in time\
+            \ is 503 `transcribing` with `progress`; ask again. Leave it off for reads\
+            \ made in bulk."
+          type: boolean
       required:
       - url
     ReadSection:

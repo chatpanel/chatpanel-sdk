@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Snippet** | Pointer to **string** | A search snippet to stand in for the content when the page cannot be read. | [optional] 
 **Provider** | Pointer to **string** | One of the providers &#x60;GET /v1/capabilities&#x60; lists for &#x60;read&#x60;; 404 otherwise. | [optional] 
 **BudgetMs** | Pointer to **float32** | Refused before fetching if the provider&#39;s record predicts it cannot be met. | [optional] 
+**Listen** | Pointer to **bool** | The person asked about THIS link (gateway 0.184.0+): a recording with no captions is transcribed from its sound. Not finished in time is 503 &#x60;transcribing&#x60; with &#x60;progress&#x60;; ask again. Leave it off for reads made in bulk. | [optional] 
 
 ## Methods
 
@@ -174,6 +175,31 @@ SetBudgetMs sets BudgetMs field to given value.
 `func (o *ReadRequest) HasBudgetMs() bool`
 
 HasBudgetMs returns a boolean if a field has been set.
+
+### GetListen
+
+`func (o *ReadRequest) GetListen() bool`
+
+GetListen returns the Listen field if non-nil, zero value otherwise.
+
+### GetListenOk
+
+`func (o *ReadRequest) GetListenOk() (*bool, bool)`
+
+GetListenOk returns a tuple with the Listen field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetListen
+
+`func (o *ReadRequest) SetListen(v bool)`
+
+SetListen sets Listen field to given value.
+
+### HasListen
+
+`func (o *ReadRequest) HasListen() bool`
+
+HasListen returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

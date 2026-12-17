@@ -1174,13 +1174,77 @@ export interface KbAddRequest {
   recursive?: boolean;
   /** With a folder: only these extensions (`*.pdf`, `.md`). */
   include?: Array<string>;
-  /** A public http(s) page, read as Markdown. */
+  /** A public http(s) page, read as Markdown; a link to a video, as its transcript. */
   url?: string;
   /** Plain text or Markdown, up to 4 M characters. */
   text?: string;
+  /** With `text`: the http(s) address it was read from (gateway 0.184.0+). The document opens there, and a transcript read from a video link is kept as that video, cited at its moments. */
+  sourceUrl?: string;
+  /** With a recording: how long the answer may be held before it is 202 (gateway 0.184.0+). Default 5000. */
+  waitMs?: number;
   title?: string;
   /** Provenance to record on the document (`internal` narrows a turn that uses it). */
   reach?: string;
+}
+
+export interface KbAddRunning {
+  running: boolean;
+  /** How far it is, as a sentence to pass on. */
+  message: string;
+  progress?: VideoProgress;
+  /** Empty: nothing has been added yet. */
+  added: Array<AnyObject>;
+  skipped?: Array<AnyObject>;
+}
+
+export interface VideoProgress {
+  stage?: "waiting" | "fetching" | "loading" | "transcribing";
+  /** Seconds of the recording heard so far. */
+  seconds?: number;
+  /** Its length in seconds, once known. */
+  of?: number;
+  /** About how many seconds of work are left. */
+  left?: number;
+}
+
+/** One of `url` or `path`. */
+export interface VideoTranscriptRequest {
+  /** An http(s) link: a YouTube video, a media file, or a page that plays one. */
+  url?: string;
+  /** The full path of a video or audio file on this machine (the owner's own client, on this machine). */
+  path?: string;
+  /** With `url`: addresses the person's own tab saw the page's player load, tried before the page. */
+  media?: Array<string>;
+  /** With `url`: what the page calls it. */
+  title?: string;
+  /** How long the answer may be held before it is 202. */
+  waitMs?: number;
+}
+
+export interface VideoTranscriptResponse {
+  transcript: VideoTranscript;
+}
+
+export interface VideoTranscript {
+  title: string;
+  url?: string;
+  path?: string;
+  language?: string;
+  /** `captions`, or `speech`: a speech model's words, where a name may be misspelt. */
+  source?: string;
+  /** Transcribed from its sound. */
+  heard?: boolean;
+  durationSec?: number;
+  /** Markdown: what it is, then `## Transcript` with a `[m:ss]` moment on each paragraph. */
+  text: string;
+  chars?: number;
+}
+
+export interface VideoTranscriptRunning {
+  running: boolean;
+  /** How far it is, as a sentence to pass on. */
+  message: string;
+  progress?: VideoProgress;
 }
 
 export interface KbAddResponse {
@@ -1470,6 +1534,8 @@ export interface ReadRequest {
   provider?: string;
   /** Refused before fetching if the provider's record predicts it cannot be met. */
   budgetMs?: number;
+  /** The person asked about THIS link (gateway 0.184.0+): a recording with no captions is transcribed from its sound. Not finished in time is 503 `transcribing` with `progress`; ask again. Leave it off for reads made in bulk. */
+  listen?: boolean;
 }
 
 export interface ReadSection {

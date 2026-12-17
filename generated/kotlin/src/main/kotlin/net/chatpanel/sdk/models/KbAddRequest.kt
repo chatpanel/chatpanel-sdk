@@ -36,8 +36,10 @@ import com.squareup.moshi.JsonClass
  * @param path A file or folder on this machine (token-gated).
  * @param recursive With a folder: walk subfolders.
  * @param include With a folder: only these extensions (`*.pdf`, `.md`).
- * @param url A public http(s) page, read as Markdown.
+ * @param url A public http(s) page, read as Markdown; a link to a video, as its transcript.
  * @param text Plain text or Markdown, up to 4 M characters.
+ * @param sourceUrl With `text`: the http(s) address it was read from (gateway 0.184.0+). The document opens there, and a transcript read from a video link is kept as that video, cited at its moments.
+ * @param waitMs With a recording: how long the answer may be held before it is 202 (gateway 0.184.0+). Default 5000.
  * @param title 
  * @param reach Provenance to record on the document (`internal` narrows a turn that uses it).
  */
@@ -69,13 +71,21 @@ data class KbAddRequest (
     @Json(name = "include")
     val include: kotlin.collections.List<kotlin.String>? = null,
 
-    /* A public http(s) page, read as Markdown. */
+    /* A public http(s) page, read as Markdown; a link to a video, as its transcript. */
     @Json(name = "url")
     val url: kotlin.String? = null,
 
     /* Plain text or Markdown, up to 4 M characters. */
     @Json(name = "text")
     val text: kotlin.String? = null,
+
+    /* With `text`: the http(s) address it was read from (gateway 0.184.0+). The document opens there, and a transcript read from a video link is kept as that video, cited at its moments. */
+    @Json(name = "sourceUrl")
+    val sourceUrl: kotlin.String? = null,
+
+    /* With a recording: how long the answer may be held before it is 202 (gateway 0.184.0+). Default 5000. */
+    @Json(name = "waitMs")
+    val waitMs: kotlin.Int? = null,
 
     @Json(name = "title")
     val title: kotlin.String? = null,

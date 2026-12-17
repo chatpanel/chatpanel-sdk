@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.63.2
+- API version: 0.64.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.63.2</version>
+  <version>0.64.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.63.2"
+compile "net.chatpanel:chatpanel-sdk:0.64.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.63.2.jar`
+- `target/chatpanel-sdk-0.64.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -414,6 +414,8 @@ Class | Method | HTTP request | Description
 *RetrievalApi* | [**retrievalSearchWithHttpInfo**](docs/RetrievalApi.md#retrievalSearchWithHttpInfo) | **POST** /v1/search | Search the web through the provider this gateway is configured with; optionally read the top results in the same request.
 *RetrievalApi* | [**retrievalSearchAlias**](docs/RetrievalApi.md#retrievalSearchAlias) | **GET** /v1/search/{q} | The s.jina.ai-shaped alias — &#x60;GET /v1/search/&lt;query&gt;&#x60; — the top results WITH their content.
 *RetrievalApi* | [**retrievalSearchAliasWithHttpInfo**](docs/RetrievalApi.md#retrievalSearchAliasWithHttpInfo) | **GET** /v1/search/{q} | The s.jina.ai-shaped alias — &#x60;GET /v1/search/&lt;query&gt;&#x60; — the top results WITH their content.
+*RetrievalApi* | [**retrievalVideoTranscript**](docs/RetrievalApi.md#retrievalVideoTranscript) | **POST** /v1/video/transcript | What a video or audio recording says — a link or a file on this machine.
+*RetrievalApi* | [**retrievalVideoTranscriptWithHttpInfo**](docs/RetrievalApi.md#retrievalVideoTranscriptWithHttpInfo) | **POST** /v1/video/transcript | What a video or audio recording says — a link or a file on this machine.
 *RuntimeApi* | [**runtimeAddPlugin**](docs/RuntimeApi.md#runtimeAddPlugin) | **POST** /v1/runtime/plugins | Bring an engine — a manifest validated, then saved to ~/.chatpanel/engines (0600). The machine&#39;s owner only.
 *RuntimeApi* | [**runtimeAddPluginWithHttpInfo**](docs/RuntimeApi.md#runtimeAddPluginWithHttpInfo) | **POST** /v1/runtime/plugins | Bring an engine — a manifest validated, then saved to ~/.chatpanel/engines (0600). The machine&#39;s owner only.
 *RuntimeApi* | [**runtimeEngine**](docs/RuntimeApi.md#runtimeEngine) | **POST** /v1/runtime/engines/{name} | Start the container engine (Podman — creates and starts its machine where one is needed).
@@ -632,6 +634,7 @@ Class | Method | HTTP request | Description
  - [KbAddResponse](docs/KbAddResponse.md)
  - [KbAddResponseAddedInner](docs/KbAddResponseAddedInner.md)
  - [KbAddResponseSkippedInner](docs/KbAddResponseSkippedInner.md)
+ - [KbAddRunning](docs/KbAddRunning.md)
  - [KbCard](docs/KbCard.md)
  - [KbCardHealthInner](docs/KbCardHealthInner.md)
  - [KbCardPill](docs/KbCardPill.md)
@@ -814,6 +817,11 @@ Class | Method | HTTP request | Description
  - [ThreadsSendRequestFrom](docs/ThreadsSendRequestFrom.md)
  - [Transcription](docs/Transcription.md)
  - [TranscriptionSegmentsInner](docs/TranscriptionSegmentsInner.md)
+ - [VideoProgress](docs/VideoProgress.md)
+ - [VideoTranscript](docs/VideoTranscript.md)
+ - [VideoTranscriptRequest](docs/VideoTranscriptRequest.md)
+ - [VideoTranscriptResponse](docs/VideoTranscriptResponse.md)
+ - [VideoTranscriptRunning](docs/VideoTranscriptRunning.md)
  - [VoiceEmbed200Response](docs/VoiceEmbed200Response.md)
  - [WebSearchRequest](docs/WebSearchRequest.md)
  - [WebSearchResponse](docs/WebSearchResponse.md)

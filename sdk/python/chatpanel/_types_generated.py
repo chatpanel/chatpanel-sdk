@@ -790,10 +790,63 @@ class KbAddRequest(TypedDict, total=False):
     path: NotRequired[str]  # A file or folder on this machine (token-gated).
     recursive: NotRequired[bool]  # With a folder: walk subfolders.
     include: NotRequired[List[str]]  # With a folder: only these extensions (`*.pdf`, `.md`).
-    url: NotRequired[str]  # A public http(s) page, read as Markdown.
+    url: NotRequired[str]  # A public http(s) page, read as Markdown; a link to a video, as its transcript.
     text: NotRequired[str]  # Plain text or Markdown, up to 4 M characters.
+    sourceUrl: NotRequired[str]  # With `text`: the http(s) address it was read from (gateway 0.184.0+). The document opens there, and a transcript read from a video link is kept as that video, cited at its moments.
+    waitMs: NotRequired[int]  # With a recording: how long the answer may be held before it is 202 (gateway 0.184.0+). Default 5000.
     title: NotRequired[str]
     reach: NotRequired[str]  # Provenance to record on the document (`internal` narrows a turn that uses it).
+
+
+class KbAddRunning(TypedDict, total=False):
+    """KbAddRunning"""
+    running: bool
+    message: str  # How far it is, as a sentence to pass on.
+    progress: NotRequired["VideoProgress"]
+    added: List["AnyObject"]  # Empty: nothing has been added yet.
+    skipped: NotRequired[List["AnyObject"]]
+
+
+class VideoProgress(TypedDict, total=False):
+    """VideoProgress"""
+    stage: NotRequired[Literal["waiting", "fetching", "loading", "transcribing"]]
+    seconds: NotRequired[float]  # Seconds of the recording heard so far.
+    of: NotRequired[float]  # Its length in seconds, once known.
+    left: NotRequired[float]  # About how many seconds of work are left.
+
+
+class VideoTranscriptRequest(TypedDict, total=False):
+    """One of `url` or `path`."""
+    url: NotRequired[str]  # An http(s) link: a YouTube video, a media file, or a page that plays one.
+    path: NotRequired[str]  # The full path of a video or audio file on this machine (the owner's own client, on this machine).
+    media: NotRequired[List[str]]  # With `url`: addresses the person's own tab saw the page's player load, tried before the page.
+    title: NotRequired[str]  # With `url`: what the page calls it.
+    waitMs: NotRequired[int]  # How long the answer may be held before it is 202.
+
+
+class VideoTranscriptResponse(TypedDict, total=False):
+    """VideoTranscriptResponse"""
+    transcript: "VideoTranscript"
+
+
+class VideoTranscript(TypedDict, total=False):
+    """VideoTranscript"""
+    title: str
+    url: NotRequired[str]
+    path: NotRequired[str]
+    language: NotRequired[str]
+    source: NotRequired[str]  # `captions`, or `speech`: a speech model's words, where a name may be misspelt.
+    heard: NotRequired[bool]  # Transcribed from its sound.
+    durationSec: NotRequired[int]
+    text: str  # Markdown: what it is, then `## Transcript` with a `[m:ss]` moment on each paragraph.
+    chars: NotRequired[int]
+
+
+class VideoTranscriptRunning(TypedDict, total=False):
+    """VideoTranscriptRunning"""
+    running: bool
+    message: str  # How far it is, as a sentence to pass on.
+    progress: NotRequired["VideoProgress"]
 
 
 class KbAddResponse(TypedDict, total=False):
@@ -961,6 +1014,7 @@ class ReadRequest(TypedDict, total=False):
     snippet: NotRequired[str]  # A search snippet to stand in for the content when the page cannot be read.
     provider: NotRequired[str]  # One of the providers `GET /v1/capabilities` lists for `read`; 404 otherwise.
     budgetMs: NotRequired[float]  # Refused before fetching if the provider's record predicts it cannot be met.
+    listen: NotRequired[bool]  # The person asked about THIS link (gateway 0.184.0+): a recording with no captions is transcribed from its sound. Not finished in time is 503 `transcribing` with `progress`; ask again. Leave it off for reads made in bulk.
 
 
 class ReadSection(TypedDict, total=False):

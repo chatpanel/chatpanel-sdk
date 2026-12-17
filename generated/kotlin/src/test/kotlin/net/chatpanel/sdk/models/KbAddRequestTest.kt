@@ -69,7 +69,7 @@ class KbAddRequestTest : ShouldSpec() {
             //modelInstance.include shouldBe ("TODO")
         }
 
-        // to test the property `url` - A public http(s) page, read as Markdown.
+        // to test the property `url` - A public http(s) page, read as Markdown; a link to a video, as its transcript.
         should("test url") {
             // uncomment below to test the property
             //modelInstance.url shouldBe ("TODO")
@@ -79,6 +79,18 @@ class KbAddRequestTest : ShouldSpec() {
         should("test text") {
             // uncomment below to test the property
             //modelInstance.text shouldBe ("TODO")
+        }
+
+        // to test the property `sourceUrl` - With `text`: the http(s) address it was read from (gateway 0.184.0+). The document opens there, and a transcript read from a video link is kept as that video, cited at its moments.
+        should("test sourceUrl") {
+            // uncomment below to test the property
+            //modelInstance.sourceUrl shouldBe ("TODO")
+        }
+
+        // to test the property `waitMs` - With a recording: how long the answer may be held before it is 202 (gateway 0.184.0+). Default 5000.
+        should("test waitMs") {
+            // uncomment below to test the property
+            //modelInstance.waitMs shouldBe ("TODO")
         }
 
         // to test the property `title`

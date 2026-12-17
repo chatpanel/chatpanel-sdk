@@ -36,6 +36,7 @@ import com.squareup.moshi.JsonClass
  * @param snippet A search snippet to stand in for the content when the page cannot be read.
  * @param provider One of the providers `GET /v1/capabilities` lists for `read`; 404 otherwise.
  * @param budgetMs Refused before fetching if the provider's record predicts it cannot be met.
+ * @param listen The person asked about THIS link (gateway 0.184.0+): a recording with no captions is transcribed from its sound. Not finished in time is 503 `transcribing` with `progress`; ask again. Leave it off for reads made in bulk.
  */
 
 
@@ -62,7 +63,11 @@ data class ReadRequest (
 
     /* Refused before fetching if the provider's record predicts it cannot be met. */
     @Json(name = "budgetMs")
-    val budgetMs: java.math.BigDecimal? = null
+    val budgetMs: java.math.BigDecimal? = null,
+
+    /* The person asked about THIS link (gateway 0.184.0+): a recording with no captions is transcribed from its sound. Not finished in time is 503 `transcribing` with `progress`; ask again. Leave it off for reads made in bulk. */
+    @Json(name = "listen")
+    val listen: kotlin.Boolean? = null
 
 ) {
 

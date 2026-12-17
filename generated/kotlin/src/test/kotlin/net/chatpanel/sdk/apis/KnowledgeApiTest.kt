@@ -32,6 +32,7 @@ import net.chatpanel.sdk.models.KbAccessRequest
 import net.chatpanel.sdk.models.KbAccessResponse
 import net.chatpanel.sdk.models.KbAddRequest
 import net.chatpanel.sdk.models.KbAddResponse
+import net.chatpanel.sdk.models.KbAddRunning
 import net.chatpanel.sdk.models.KbCreateRequest
 import net.chatpanel.sdk.models.KbDocuments
 import net.chatpanel.sdk.models.KbEmbedResponse

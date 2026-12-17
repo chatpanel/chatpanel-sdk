@@ -16,6 +16,8 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**retrievalSearchWithHttpInfo**](RetrievalApi.md#retrievalSearchWithHttpInfo) | **POST** /v1/search | Search the web through the provider this gateway is configured with; optionally read the top results in the same request. |
 | [**retrievalSearchAlias**](RetrievalApi.md#retrievalSearchAlias) | **GET** /v1/search/{q} | The s.jina.ai-shaped alias — &#x60;GET /v1/search/&lt;query&gt;&#x60; — the top results WITH their content. |
 | [**retrievalSearchAliasWithHttpInfo**](RetrievalApi.md#retrievalSearchAliasWithHttpInfo) | **GET** /v1/search/{q} | The s.jina.ai-shaped alias — &#x60;GET /v1/search/&lt;query&gt;&#x60; — the top results WITH their content. |
+| [**retrievalVideoTranscript**](RetrievalApi.md#retrievalVideoTranscript) | **POST** /v1/video/transcript | What a video or audio recording says — a link or a file on this machine. |
+| [**retrievalVideoTranscriptWithHttpInfo**](RetrievalApi.md#retrievalVideoTranscriptWithHttpInfo) | **POST** /v1/video/transcript | What a video or audio recording says — a link or a file on this machine. |
 
 
 
@@ -333,7 +335,7 @@ ApiResponse<[**ExtractContextResponse**](ExtractContextResponse.md)>
 
 Read one public page as LLM-ready Markdown, cited where it landed, with its sections.
 
-The &#x60;read&#x60; capability (docs/web-retrieval.md §4.2). The page is fetched from this machine as the user&#39;s agent — public web only (the shared SSRF guard, re-checked where a redirect lands), a browser User-Agent, no cookies — and turned into Markdown that keeps headings, lists, tables, code and links. &#x60;url&#x60; in the answer is where the page should be CITED: the same-origin canonical when it declares one, else where the fetch landed; &#x60;sections&#x60; are the page&#39;s own heading ids with their offset into the content so a citation can point at &#x60;url#section&#x60;. A page that could not be read as the article — a login wall, a paywall, a 429 — is a 200 with &#x60;restricted.reason&#x60; and the caller&#39;s &#x60;snippet&#x60; standing in for the content, never the wall rendered as prose. &#x60;maxChars&#x60; cuts at a section boundary. A read is served from this process&#39;s page cache when fresh (&#x60;cached: true&#x60;), revalidated with its ETag when stale. &#x60;budgetMs&#x60; is refused (503 &#x60;over_budget&#x60;) from the provider&#39;s own record, never missed. Providers are listed by &#x60;GET /v1/capabilities&#x60;: &#x60;defuddle&#x60; (in-process), &#x60;text&#x60; (the DOM-less fallback), &#x60;remote&#x60; (an &#x60;r.jina.ai&#x60;-shaped reader configured under &#x60;read.remote&#x60;). 
+The &#x60;read&#x60; capability (docs/web-retrieval.md §4.2). The page is fetched from this machine as the user&#39;s agent — public web only (the shared SSRF guard, re-checked where a redirect lands), a browser User-Agent, no cookies — and turned into Markdown that keeps headings, lists, tables, code and links. &#x60;url&#x60; in the answer is where the page should be CITED: the same-origin canonical when it declares one, else where the fetch landed; &#x60;sections&#x60; are the page&#39;s own heading ids with their offset into the content so a citation can point at &#x60;url#section&#x60;. A page that could not be read as the article — a login wall, a paywall, a 429 — is a 200 with &#x60;restricted.reason&#x60; and the caller&#39;s &#x60;snippet&#x60; standing in for the content, never the wall rendered as prose. &#x60;maxChars&#x60; cuts at a section boundary. A read is served from this process&#39;s page cache when fresh (&#x60;cached: true&#x60;), revalidated with its ETag when stale. &#x60;budgetMs&#x60; is refused (503 &#x60;over_budget&#x60;) from the provider&#39;s own record, never missed. Providers are listed by &#x60;GET /v1/capabilities&#x60;: &#x60;defuddle&#x60; (in-process), &#x60;text&#x60; (the DOM-less fallback), &#x60;remote&#x60; (an &#x60;r.jina.ai&#x60;-shaped reader configured under &#x60;read.remote&#x60;). A YouTube link is read as its captions (gateway 0.184.0+), never as its page; with none, 502 &#x60;no_transcript&#x60; — or, with &#x60;listen&#x60;, its sound transcribed on this machine. 
 
 ### Example
 
@@ -400,7 +402,7 @@ public class Example {
 | **404** | The named provider is not available here (&#x60;provider_not_found&#x60;). |  -  |
 | **415** | The page is not HTML or text (&#x60;unsupported_content&#x60;). |  -  |
 | **502** | The page could not be fetched (&#x60;fetch_failed&#x60;), or its host — or where it redirected — is not public web (&#x60;blocked_host&#x60;). |  -  |
-| **503** | The budget cannot be met (&#x60;over_budget&#x60;, with &#x60;predictedMs&#x60; and &#x60;budgetMs&#x60;). |  -  |
+| **503** | The budget cannot be met (&#x60;over_budget&#x60;, with &#x60;predictedMs&#x60; and &#x60;budgetMs&#x60;), or a recording is still being transcribed (&#x60;transcribing&#x60;). |  -  |
 | **504** | The page did not answer within the budget (&#x60;fetch_timeout&#x60;). |  -  |
 
 ## retrievalReadWithHttpInfo
@@ -409,7 +411,7 @@ public class Example {
 
 Read one public page as LLM-ready Markdown, cited where it landed, with its sections.
 
-The &#x60;read&#x60; capability (docs/web-retrieval.md §4.2). The page is fetched from this machine as the user&#39;s agent — public web only (the shared SSRF guard, re-checked where a redirect lands), a browser User-Agent, no cookies — and turned into Markdown that keeps headings, lists, tables, code and links. &#x60;url&#x60; in the answer is where the page should be CITED: the same-origin canonical when it declares one, else where the fetch landed; &#x60;sections&#x60; are the page&#39;s own heading ids with their offset into the content so a citation can point at &#x60;url#section&#x60;. A page that could not be read as the article — a login wall, a paywall, a 429 — is a 200 with &#x60;restricted.reason&#x60; and the caller&#39;s &#x60;snippet&#x60; standing in for the content, never the wall rendered as prose. &#x60;maxChars&#x60; cuts at a section boundary. A read is served from this process&#39;s page cache when fresh (&#x60;cached: true&#x60;), revalidated with its ETag when stale. &#x60;budgetMs&#x60; is refused (503 &#x60;over_budget&#x60;) from the provider&#39;s own record, never missed. Providers are listed by &#x60;GET /v1/capabilities&#x60;: &#x60;defuddle&#x60; (in-process), &#x60;text&#x60; (the DOM-less fallback), &#x60;remote&#x60; (an &#x60;r.jina.ai&#x60;-shaped reader configured under &#x60;read.remote&#x60;). 
+The &#x60;read&#x60; capability (docs/web-retrieval.md §4.2). The page is fetched from this machine as the user&#39;s agent — public web only (the shared SSRF guard, re-checked where a redirect lands), a browser User-Agent, no cookies — and turned into Markdown that keeps headings, lists, tables, code and links. &#x60;url&#x60; in the answer is where the page should be CITED: the same-origin canonical when it declares one, else where the fetch landed; &#x60;sections&#x60; are the page&#39;s own heading ids with their offset into the content so a citation can point at &#x60;url#section&#x60;. A page that could not be read as the article — a login wall, a paywall, a 429 — is a 200 with &#x60;restricted.reason&#x60; and the caller&#39;s &#x60;snippet&#x60; standing in for the content, never the wall rendered as prose. &#x60;maxChars&#x60; cuts at a section boundary. A read is served from this process&#39;s page cache when fresh (&#x60;cached: true&#x60;), revalidated with its ETag when stale. &#x60;budgetMs&#x60; is refused (503 &#x60;over_budget&#x60;) from the provider&#39;s own record, never missed. Providers are listed by &#x60;GET /v1/capabilities&#x60;: &#x60;defuddle&#x60; (in-process), &#x60;text&#x60; (the DOM-less fallback), &#x60;remote&#x60; (an &#x60;r.jina.ai&#x60;-shaped reader configured under &#x60;read.remote&#x60;). A YouTube link is read as its captions (gateway 0.184.0+), never as its page; with none, 502 &#x60;no_transcript&#x60; — or, with &#x60;listen&#x60;, its sound transcribed on this machine. 
 
 ### Example
 
@@ -479,7 +481,7 @@ ApiResponse<[**ReadResponse**](ReadResponse.md)>
 | **404** | The named provider is not available here (&#x60;provider_not_found&#x60;). |  -  |
 | **415** | The page is not HTML or text (&#x60;unsupported_content&#x60;). |  -  |
 | **502** | The page could not be fetched (&#x60;fetch_failed&#x60;), or its host — or where it redirected — is not public web (&#x60;blocked_host&#x60;). |  -  |
-| **503** | The budget cannot be met (&#x60;over_budget&#x60;, with &#x60;predictedMs&#x60; and &#x60;budgetMs&#x60;). |  -  |
+| **503** | The budget cannot be met (&#x60;over_budget&#x60;, with &#x60;predictedMs&#x60; and &#x60;budgetMs&#x60;), or a recording is still being transcribed (&#x60;transcribing&#x60;). |  -  |
 | **504** | The page did not answer within the budget (&#x60;fetch_timeout&#x60;). |  -  |
 
 
@@ -951,4 +953,158 @@ ApiResponse<[**RetrievalSearchAlias200Response**](RetrievalSearchAlias200Respons
 | **502** | An error, in the gateway&#39;s words. |  -  |
 | **503** | An error, in the gateway&#39;s words. |  -  |
 | **504** | An error, in the gateway&#39;s words. |  -  |
+
+
+## retrievalVideoTranscript
+
+> VideoTranscriptResponse retrievalVideoTranscript(videoTranscriptRequest)
+
+What a video or audio recording says — a link or a file on this machine.
+
+Its captions when its site has them; else its sound, taken with &#x60;ffmpeg&#x60; (or macOS&#39;s own converter) and, for a site whose player hides it, &#x60;yt-dlp&#x60; when installed, through this gateway&#39;s speech-to-text. The sound is deleted once heard; the transcript stays in memory for half an hour. One recording is transcribed at a time. Past &#x60;waitMs&#x60; the answer is 202 with how far it is, and the same request again is the same job. Links are public web only. A &#x60;path&#x60; is a read on this machine: 403 to anyone but the owner&#39;s own client on it. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.RetrievalApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        RetrievalApi apiInstance = new RetrievalApi(defaultClient);
+        VideoTranscriptRequest videoTranscriptRequest = new VideoTranscriptRequest(); // VideoTranscriptRequest | 
+        try {
+            VideoTranscriptResponse result = apiInstance.retrievalVideoTranscript(videoTranscriptRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling RetrievalApi#retrievalVideoTranscript");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **videoTranscriptRequest** | [**VideoTranscriptRequest**](VideoTranscriptRequest.md)|  | |
+
+### Return type
+
+[**VideoTranscriptResponse**](VideoTranscriptResponse.md)
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The transcript. |  -  |
+| **202** | Still being transcribed. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **403** | A &#x60;path&#x60; from a caller that may not read this machine (&#x60;forbidden&#x60;), a file that is withheld (&#x60;refused&#x60;), or speech-to-text switched off (&#x60;stt_disabled&#x60;). |  -  |
+| **404** | There is no file at that path (&#x60;not_found&#x60;). |  -  |
+| **502** | It could not be heard, and the message says why (&#x60;no_sound&#x60;, &#x60;no_speech&#x60;, &#x60;sign_in&#x60;, &#x60;tool_missing&#x60;, &#x60;too_large&#x60;). |  -  |
+
+## retrievalVideoTranscriptWithHttpInfo
+
+> ApiResponse<VideoTranscriptResponse> retrievalVideoTranscriptWithHttpInfo(videoTranscriptRequest)
+
+What a video or audio recording says — a link or a file on this machine.
+
+Its captions when its site has them; else its sound, taken with &#x60;ffmpeg&#x60; (or macOS&#39;s own converter) and, for a site whose player hides it, &#x60;yt-dlp&#x60; when installed, through this gateway&#39;s speech-to-text. The sound is deleted once heard; the transcript stays in memory for half an hour. One recording is transcribed at a time. Past &#x60;waitMs&#x60; the answer is 202 with how far it is, and the same request again is the same job. Links are public web only. A &#x60;path&#x60; is a read on this machine: 403 to anyone but the owner&#39;s own client on it. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.RetrievalApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        RetrievalApi apiInstance = new RetrievalApi(defaultClient);
+        VideoTranscriptRequest videoTranscriptRequest = new VideoTranscriptRequest(); // VideoTranscriptRequest | 
+        try {
+            ApiResponse<VideoTranscriptResponse> response = apiInstance.retrievalVideoTranscriptWithHttpInfo(videoTranscriptRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling RetrievalApi#retrievalVideoTranscript");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **videoTranscriptRequest** | [**VideoTranscriptRequest**](VideoTranscriptRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**VideoTranscriptResponse**](VideoTranscriptResponse.md)>
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The transcript. |  -  |
+| **202** | Still being transcribed. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **403** | A &#x60;path&#x60; from a caller that may not read this machine (&#x60;forbidden&#x60;), a file that is withheld (&#x60;refused&#x60;), or speech-to-text switched off (&#x60;stt_disabled&#x60;). |  -  |
+| **404** | There is no file at that path (&#x60;not_found&#x60;). |  -  |
+| **502** | It could not be heard, and the message says why (&#x60;no_sound&#x60;, &#x60;no_speech&#x60;, &#x60;sign_in&#x60;, &#x60;tool_missing&#x60;, &#x60;too_large&#x60;). |  -  |
 

@@ -172,6 +172,7 @@ import 'package:chatpanel/src/model/kb_add_request.dart';
 import 'package:chatpanel/src/model/kb_add_response.dart';
 import 'package:chatpanel/src/model/kb_add_response_added_inner.dart';
 import 'package:chatpanel/src/model/kb_add_response_skipped_inner.dart';
+import 'package:chatpanel/src/model/kb_add_running.dart';
 import 'package:chatpanel/src/model/kb_card.dart';
 import 'package:chatpanel/src/model/kb_card_health_inner.dart';
 import 'package:chatpanel/src/model/kb_card_pill.dart';
@@ -354,6 +355,11 @@ import 'package:chatpanel/src/model/threads_send_request.dart';
 import 'package:chatpanel/src/model/threads_send_request_from.dart';
 import 'package:chatpanel/src/model/transcription.dart';
 import 'package:chatpanel/src/model/transcription_segments_inner.dart';
+import 'package:chatpanel/src/model/video_progress.dart';
+import 'package:chatpanel/src/model/video_transcript.dart';
+import 'package:chatpanel/src/model/video_transcript_request.dart';
+import 'package:chatpanel/src/model/video_transcript_response.dart';
+import 'package:chatpanel/src/model/video_transcript_running.dart';
 import 'package:chatpanel/src/model/voice_embed200_response.dart';
 import 'package:chatpanel/src/model/web_search_request.dart';
 import 'package:chatpanel/src/model/web_search_response.dart';
@@ -521,6 +527,7 @@ part 'serializers.g.dart';
   KbAddResponse,
   KbAddResponseAddedInner,
   KbAddResponseSkippedInner,
+  KbAddRunning,
   KbCard,
   KbCardHealthInner,
   KbCardPill,
@@ -703,6 +710,11 @@ part 'serializers.g.dart';
   ThreadsSendRequestFrom,
   Transcription,
   TranscriptionSegmentsInner,
+  VideoProgress,
+  VideoTranscript,
+  VideoTranscriptRequest,
+  VideoTranscriptResponse,
+  VideoTranscriptRunning,
   VoiceEmbed200Response,
   WebSearchRequest,
   WebSearchResponse,

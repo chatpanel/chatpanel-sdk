@@ -10,8 +10,10 @@ Name | Type | Description | Notes
 **Path** | Pointer to **string** | A file or folder on this machine (token-gated). | [optional] 
 **Recursive** | Pointer to **bool** | With a folder: walk subfolders. | [optional] [default to true]
 **Include** | Pointer to **[]string** | With a folder: only these extensions (&#x60;*.pdf&#x60;, &#x60;.md&#x60;). | [optional] 
-**Url** | Pointer to **string** | A public http(s) page, read as Markdown. | [optional] 
+**Url** | Pointer to **string** | A public http(s) page, read as Markdown; a link to a video, as its transcript. | [optional] 
 **Text** | Pointer to **string** | Plain text or Markdown, up to 4 M characters. | [optional] 
+**SourceUrl** | Pointer to **string** | With &#x60;text&#x60;: the http(s) address it was read from (gateway 0.184.0+). The document opens there, and a transcript read from a video link is kept as that video, cited at its moments. | [optional] 
+**WaitMs** | Pointer to **int32** | With a recording: how long the answer may be held before it is 202 (gateway 0.184.0+). Default 5000. | [optional] 
 **Title** | Pointer to **string** |  | [optional] 
 **Reach** | Pointer to **string** | Provenance to record on the document (&#x60;internal&#x60; narrows a turn that uses it). | [optional] 
 
@@ -233,6 +235,56 @@ SetText sets Text field to given value.
 `func (o *KbAddRequest) HasText() bool`
 
 HasText returns a boolean if a field has been set.
+
+### GetSourceUrl
+
+`func (o *KbAddRequest) GetSourceUrl() string`
+
+GetSourceUrl returns the SourceUrl field if non-nil, zero value otherwise.
+
+### GetSourceUrlOk
+
+`func (o *KbAddRequest) GetSourceUrlOk() (*string, bool)`
+
+GetSourceUrlOk returns a tuple with the SourceUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSourceUrl
+
+`func (o *KbAddRequest) SetSourceUrl(v string)`
+
+SetSourceUrl sets SourceUrl field to given value.
+
+### HasSourceUrl
+
+`func (o *KbAddRequest) HasSourceUrl() bool`
+
+HasSourceUrl returns a boolean if a field has been set.
+
+### GetWaitMs
+
+`func (o *KbAddRequest) GetWaitMs() int32`
+
+GetWaitMs returns the WaitMs field if non-nil, zero value otherwise.
+
+### GetWaitMsOk
+
+`func (o *KbAddRequest) GetWaitMsOk() (*int32, bool)`
+
+GetWaitMsOk returns a tuple with the WaitMs field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWaitMs
+
+`func (o *KbAddRequest) SetWaitMs(v int32)`
+
+SetWaitMs sets WaitMs field to given value.
+
+### HasWaitMs
+
+`func (o *KbAddRequest) HasWaitMs() bool`
+
+HasWaitMs returns a boolean if a field has been set.
 
 ### GetTitle
 

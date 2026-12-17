@@ -88,7 +88,7 @@ Name | Type | Description  | Notes
 
 Add a document — bytes, a path on this machine, a URL, or text — and index it.
 
-One of four sources: `name` + `data` (the file, base64, up to 64 MB — a PDF, DOCX, XLSX, PPTX, ODF, Markdown or text, parsed in the extract worker); `path` (a file or folder on this machine, walked with the same refusals the `files` tool applies — credential stores withheld and named, `node_modules` and hidden folders skipped, documents up to 64 MB; TOKEN-GATED: a path is a read on the machine, so it is 403 to a caller without the token or the extension origin); `url` (a public page through the `read` capability); `text`. The same bytes added again REPLACE the document. Passages are chunked by the document's own headings with page citations, indexed by words and in the graph, and embedded when the embedder's model is on disk (`embedded` says how many); the report is rewritten. 
+One of four sources: `name` + `data` (the file, base64, up to 64 MB — a PDF, DOCX, XLSX, PPTX, ODF, Markdown or text, parsed in the extract worker); `path` (a file or folder on this machine, walked with the same refusals the `files` tool applies — credential stores withheld and named, `node_modules` and hidden folders skipped, documents up to 64 MB; TOKEN-GATED: a path is a read on the machine, so it is 403 to a caller without the token or the extension origin); `url` (a public page through the `read` capability); `text`. A VIDEO OR AUDIO FILE, by `path` or by `url`, is added as what it says (gateway 0.184.0+): its captions when its site has them, else its sound through this gateway's speech-to-text. That can take minutes: past `waitMs` the answer is 202 with how far it is, the document joins the base when it is done, and the same request again asks after the same job. The same bytes added again REPLACE the document. Passages are chunked by the document's own headings with page citations, indexed by words and in the graph, and embedded when the embedder's model is on disk (`embedded` says how many); the report is rewritten. 
 
 ### Example
 ```swift
@@ -96,7 +96,7 @@ One of four sources: `name` + `data` (the file, base64, up to 64 MB — a PDF, D
 import ChatPanel
 
 let id = "id_example" // String | The base id.
-let kbAddRequest = KbAddRequest(name: "name_example", type: "type_example", data: 123, path: "path_example", recursive: false, include: ["include_example"], url: "url_example", text: "text_example", title: "title_example", reach: "reach_example") // KbAddRequest | 
+let kbAddRequest = KbAddRequest(name: "name_example", type: "type_example", data: 123, path: "path_example", recursive: false, include: ["include_example"], url: "url_example", text: "text_example", sourceUrl: "sourceUrl_example", waitMs: 123, title: "title_example", reach: "reach_example") // KbAddRequest | 
 
 // Add a document — bytes, a path on this machine, a URL, or text — and index it.
 KnowledgeAPI.knowledgeAdd(id: id, kbAddRequest: kbAddRequest) { (response, error) in

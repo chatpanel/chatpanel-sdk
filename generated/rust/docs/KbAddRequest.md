@@ -10,8 +10,10 @@ Name | Type | Description | Notes
 **path** | Option<**String**> | A file or folder on this machine (token-gated). | [optional]
 **recursive** | Option<**bool**> | With a folder: walk subfolders. | [optional][default to true]
 **include** | Option<**Vec<String>**> | With a folder: only these extensions (`*.pdf`, `.md`). | [optional]
-**url** | Option<**String**> | A public http(s) page, read as Markdown. | [optional]
+**url** | Option<**String**> | A public http(s) page, read as Markdown; a link to a video, as its transcript. | [optional]
 **text** | Option<**String**> | Plain text or Markdown, up to 4 M characters. | [optional]
+**source_url** | Option<**String**> | With `text`: the http(s) address it was read from (gateway 0.184.0+). The document opens there, and a transcript read from a video link is kept as that video, cited at its moments. | [optional]
+**wait_ms** | Option<**i32**> | With a recording: how long the answer may be held before it is 202 (gateway 0.184.0+). Default 5000. | [optional]
 **title** | Option<**String**> |  | [optional]
 **reach** | Option<**String**> | Provenance to record on the document (`internal` narrows a turn that uses it). | [optional]
 

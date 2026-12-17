@@ -43,7 +43,7 @@ void main() {
       // TODO
     });
 
-    // A public http(s) page, read as Markdown.
+    // A public http(s) page, read as Markdown; a link to a video, as its transcript.
     // String url
     test('to test the property `url`', () async {
       // TODO
@@ -52,6 +52,18 @@ void main() {
     // Plain text or Markdown, up to 4 M characters.
     // String text
     test('to test the property `text`', () async {
+      // TODO
+    });
+
+    // With `text`: the http(s) address it was read from (gateway 0.184.0+). The document opens there, and a transcript read from a video link is kept as that video, cited at its moments.
+    // String sourceUrl
+    test('to test the property `sourceUrl`', () async {
+      // TODO
+    });
+
+    // With a recording: how long the answer may be held before it is 202 (gateway 0.184.0+). Default 5000.
+    // int waitMs
+    test('to test the property `waitMs`', () async {
       // TODO
     });
 

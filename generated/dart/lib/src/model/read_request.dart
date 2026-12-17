@@ -18,6 +18,7 @@ part 'read_request.g.dart';
 /// * [snippet] - A search snippet to stand in for the content when the page cannot be read.
 /// * [provider] - One of the providers `GET /v1/capabilities` lists for `read`; 404 otherwise.
 /// * [budgetMs] - Refused before fetching if the provider's record predicts it cannot be met.
+/// * [listen] - The person asked about THIS link (gateway 0.184.0+): a recording with no captions is transcribed from its sound. Not finished in time is 503 `transcribing` with `progress`; ask again. Leave it off for reads made in bulk.
 @BuiltValue()
 abstract class ReadRequest implements Built<ReadRequest, ReadRequestBuilder> {
   /// Absolute http(s) URL of a public page.
@@ -43,6 +44,10 @@ abstract class ReadRequest implements Built<ReadRequest, ReadRequestBuilder> {
   /// Refused before fetching if the provider's record predicts it cannot be met.
   @BuiltValueField(wireName: r'budgetMs')
   num? get budgetMs;
+
+  /// The person asked about THIS link (gateway 0.184.0+): a recording with no captions is transcribed from its sound. Not finished in time is 503 `transcribing` with `progress`; ask again. Leave it off for reads made in bulk.
+  @BuiltValueField(wireName: r'listen')
+  bool? get listen;
 
   ReadRequest._();
 
@@ -106,6 +111,13 @@ class _$ReadRequestSerializer implements PrimitiveSerializer<ReadRequest> {
       yield serializers.serialize(
         object.budgetMs,
         specifiedType: const FullType(num),
+      );
+    }
+    if (object.listen != null) {
+      yield r'listen';
+      yield serializers.serialize(
+        object.listen,
+        specifiedType: const FullType(bool),
       );
     }
   }
@@ -177,6 +189,14 @@ class _$ReadRequestSerializer implements PrimitiveSerializer<ReadRequest> {
           ) as num?;
           if (valueDes == null) continue;
           result.budgetMs = valueDes;
+          break;
+        case r'listen':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.listen = valueDes;
           break;
         default:
           unhandled.add(key);

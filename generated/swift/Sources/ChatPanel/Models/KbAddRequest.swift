@@ -10,6 +10,8 @@ import Foundation
 /** One source: &#x60;name&#x60; + &#x60;data&#x60;, or &#x60;path&#x60;, or &#x60;url&#x60;, or &#x60;text&#x60;. */
 public struct KbAddRequest: Sendable, Codable, Hashable {
 
+    public static let sourceUrlRule = StringRule(minLength: nil, maxLength: 2000, pattern: nil)
+    public static let waitMsRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 25000, exclusiveMaximum: false, multipleOf: nil)
     public static let titleRule = StringRule(minLength: nil, maxLength: 200, pattern: nil)
     /** The file name (with `data`); the title for `text` when none is given. */
     public var name: String?
@@ -23,15 +25,19 @@ public struct KbAddRequest: Sendable, Codable, Hashable {
     public var recursive: Bool? = true
     /** With a folder: only these extensions (`*.pdf`, `.md`). */
     public var include: [String]?
-    /** A public http(s) page, read as Markdown. */
+    /** A public http(s) page, read as Markdown; a link to a video, as its transcript. */
     public var url: String?
     /** Plain text or Markdown, up to 4 M characters. */
     public var text: String?
+    /** With `text`: the http(s) address it was read from (gateway 0.184.0+). The document opens there, and a transcript read from a video link is kept as that video, cited at its moments. */
+    public var sourceUrl: String?
+    /** With a recording: how long the answer may be held before it is 202 (gateway 0.184.0+). Default 5000. */
+    public var waitMs: Int?
     public var title: String?
     /** Provenance to record on the document (`internal` narrows a turn that uses it). */
     public var reach: String?
 
-    public init(name: String? = nil, type: String? = nil, data: Data? = nil, path: String? = nil, recursive: Bool? = true, include: [String]? = nil, url: String? = nil, text: String? = nil, title: String? = nil, reach: String? = nil) {
+    public init(name: String? = nil, type: String? = nil, data: Data? = nil, path: String? = nil, recursive: Bool? = true, include: [String]? = nil, url: String? = nil, text: String? = nil, sourceUrl: String? = nil, waitMs: Int? = nil, title: String? = nil, reach: String? = nil) {
         self.name = name
         self.type = type
         self.data = data
@@ -40,6 +46,8 @@ public struct KbAddRequest: Sendable, Codable, Hashable {
         self.include = include
         self.url = url
         self.text = text
+        self.sourceUrl = sourceUrl
+        self.waitMs = waitMs
         self.title = title
         self.reach = reach
     }
@@ -53,6 +61,8 @@ public struct KbAddRequest: Sendable, Codable, Hashable {
         case include
         case url
         case text
+        case sourceUrl
+        case waitMs
         case title
         case reach
     }
@@ -69,6 +79,8 @@ public struct KbAddRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(include, forKey: .include)
         try container.encodeIfPresent(url, forKey: .url)
         try container.encodeIfPresent(text, forKey: .text)
+        try container.encodeIfPresent(sourceUrl, forKey: .sourceUrl)
+        try container.encodeIfPresent(waitMs, forKey: .waitMs)
         try container.encodeIfPresent(title, forKey: .title)
         try container.encodeIfPresent(reach, forKey: .reach)
     }

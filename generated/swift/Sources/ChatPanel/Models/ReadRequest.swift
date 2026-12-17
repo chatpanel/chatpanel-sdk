@@ -26,14 +26,17 @@ public struct ReadRequest: Sendable, Codable, Hashable {
     public var provider: String?
     /** Refused before fetching if the provider's record predicts it cannot be met. */
     public var budgetMs: Double?
+    /** The person asked about THIS link (gateway 0.184.0+): a recording with no captions is transcribed from its sound. Not finished in time is 503 `transcribing` with `progress`; ask again. Leave it off for reads made in bulk. */
+    public var listen: Bool?
 
-    public init(url: String, format: Format? = .markdown, maxChars: Int? = nil, snippet: String? = nil, provider: String? = nil, budgetMs: Double? = nil) {
+    public init(url: String, format: Format? = .markdown, maxChars: Int? = nil, snippet: String? = nil, provider: String? = nil, budgetMs: Double? = nil, listen: Bool? = nil) {
         self.url = url
         self.format = format
         self.maxChars = maxChars
         self.snippet = snippet
         self.provider = provider
         self.budgetMs = budgetMs
+        self.listen = listen
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -43,6 +46,7 @@ public struct ReadRequest: Sendable, Codable, Hashable {
         case snippet
         case provider
         case budgetMs
+        case listen
     }
 
     // Encodable protocol methods
@@ -55,6 +59,7 @@ public struct ReadRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(snippet, forKey: .snippet)
         try container.encodeIfPresent(provider, forKey: .provider)
         try container.encodeIfPresent(budgetMs, forKey: .budgetMs)
+        try container.encodeIfPresent(listen, forKey: .listen)
     }
 }
 
