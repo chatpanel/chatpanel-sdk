@@ -28,7 +28,7 @@ import okhttp3.Call
 import okhttp3.HttpUrl
 
 import net.chatpanel.sdk.models.ErrorResponse
-import net.chatpanel.sdk.models.InlineObject2
+import net.chatpanel.sdk.models.InlineObject3
 import net.chatpanel.sdk.models.PrefsDelete200Response
 import net.chatpanel.sdk.models.ProjectsCreateRequest
 import net.chatpanel.sdk.models.ProjectsJobBoard200Response
@@ -68,7 +68,7 @@ open class ProjectsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      * 
      * @param projectId 
      * @param teamsAppendRunEventsRequest 
-     * @return InlineObject2
+     * @return InlineObject3
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -77,11 +77,11 @@ open class ProjectsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun projectsAppendEvents(projectId: kotlin.String, teamsAppendRunEventsRequest: TeamsAppendRunEventsRequest) : InlineObject2 {
+    fun projectsAppendEvents(projectId: kotlin.String, teamsAppendRunEventsRequest: TeamsAppendRunEventsRequest) : InlineObject3 {
         val localVarResponse = projectsAppendEventsWithHttpInfo(projectId = projectId, teamsAppendRunEventsRequest = teamsAppendRunEventsRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject2
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject3
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -101,16 +101,16 @@ open class ProjectsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      * 
      * @param projectId 
      * @param teamsAppendRunEventsRequest 
-     * @return ApiResponse<InlineObject2?>
+     * @return ApiResponse<InlineObject3?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun projectsAppendEventsWithHttpInfo(projectId: kotlin.String, teamsAppendRunEventsRequest: TeamsAppendRunEventsRequest) : ApiResponse<InlineObject2?> {
+    fun projectsAppendEventsWithHttpInfo(projectId: kotlin.String, teamsAppendRunEventsRequest: TeamsAppendRunEventsRequest) : ApiResponse<InlineObject3?> {
         val localVariableConfig = projectsAppendEventsRequestConfig(projectId = projectId, teamsAppendRunEventsRequest = teamsAppendRunEventsRequest)
 
-        return request<TeamsAppendRunEventsRequest, InlineObject2>(
+        return request<TeamsAppendRunEventsRequest, InlineObject3>(
             localVariableConfig
         )
     }
@@ -234,7 +234,7 @@ open class ProjectsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      * Open a record (idempotent) or update the page.
      * 
      * @param projectsCreateRequest 
-     * @return InlineObject2
+     * @return InlineObject3
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -243,11 +243,11 @@ open class ProjectsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun projectsCreate(projectsCreateRequest: ProjectsCreateRequest) : InlineObject2 {
+    fun projectsCreate(projectsCreateRequest: ProjectsCreateRequest) : InlineObject3 {
         val localVarResponse = projectsCreateWithHttpInfo(projectsCreateRequest = projectsCreateRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject2
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject3
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -266,16 +266,16 @@ open class ProjectsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      * Open a record (idempotent) or update the page.
      * 
      * @param projectsCreateRequest 
-     * @return ApiResponse<InlineObject2?>
+     * @return ApiResponse<InlineObject3?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun projectsCreateWithHttpInfo(projectsCreateRequest: ProjectsCreateRequest) : ApiResponse<InlineObject2?> {
+    fun projectsCreateWithHttpInfo(projectsCreateRequest: ProjectsCreateRequest) : ApiResponse<InlineObject3?> {
         val localVariableConfig = projectsCreateRequestConfig(projectsCreateRequest = projectsCreateRequest)
 
-        return request<ProjectsCreateRequest, InlineObject2>(
+        return request<ProjectsCreateRequest, InlineObject3>(
             localVariableConfig
         )
     }
@@ -463,7 +463,7 @@ open class ProjectsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      * 
      * @param projectId 
      * @param events  (optional)
-     * @return InlineObject2
+     * @return InlineObject3
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -472,11 +472,11 @@ open class ProjectsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun projectsGet(projectId: kotlin.String, events: kotlin.Boolean? = null) : InlineObject2 {
+    fun projectsGet(projectId: kotlin.String, events: kotlin.Boolean? = null) : InlineObject3 {
         val localVarResponse = projectsGetWithHttpInfo(projectId = projectId, events = events)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject2
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject3
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -496,16 +496,16 @@ open class ProjectsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      * 
      * @param projectId 
      * @param events  (optional)
-     * @return ApiResponse<InlineObject2?>
+     * @return ApiResponse<InlineObject3?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun projectsGetWithHttpInfo(projectId: kotlin.String, events: kotlin.Boolean?) : ApiResponse<InlineObject2?> {
+    fun projectsGetWithHttpInfo(projectId: kotlin.String, events: kotlin.Boolean?) : ApiResponse<InlineObject3?> {
         val localVariableConfig = projectsGetRequestConfig(projectId = projectId, events = events)
 
-        return request<Unit, InlineObject2>(
+        return request<Unit, InlineObject3>(
             localVariableConfig
         )
     }
@@ -699,7 +699,7 @@ open class ProjectsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      * @param projectId 
      * @param jobId 
      * @param projectsPatchJobRequest 
-     * @return InlineObject2
+     * @return InlineObject3
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -708,11 +708,11 @@ open class ProjectsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun projectsPatchJob(projectId: kotlin.String, jobId: kotlin.String, projectsPatchJobRequest: ProjectsPatchJobRequest) : InlineObject2 {
+    fun projectsPatchJob(projectId: kotlin.String, jobId: kotlin.String, projectsPatchJobRequest: ProjectsPatchJobRequest) : InlineObject3 {
         val localVarResponse = projectsPatchJobWithHttpInfo(projectId = projectId, jobId = jobId, projectsPatchJobRequest = projectsPatchJobRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject2
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject3
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -733,16 +733,16 @@ open class ProjectsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      * @param projectId 
      * @param jobId 
      * @param projectsPatchJobRequest 
-     * @return ApiResponse<InlineObject2?>
+     * @return ApiResponse<InlineObject3?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun projectsPatchJobWithHttpInfo(projectId: kotlin.String, jobId: kotlin.String, projectsPatchJobRequest: ProjectsPatchJobRequest) : ApiResponse<InlineObject2?> {
+    fun projectsPatchJobWithHttpInfo(projectId: kotlin.String, jobId: kotlin.String, projectsPatchJobRequest: ProjectsPatchJobRequest) : ApiResponse<InlineObject3?> {
         val localVariableConfig = projectsPatchJobRequestConfig(projectId = projectId, jobId = jobId, projectsPatchJobRequest = projectsPatchJobRequest)
 
-        return request<ProjectsPatchJobRequest, InlineObject2>(
+        return request<ProjectsPatchJobRequest, InlineObject3>(
             localVariableConfig
         )
     }
@@ -778,7 +778,7 @@ open class ProjectsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      * 
      * @param projectId 
      * @param projectsPostJobRequest 
-     * @return InlineObject2
+     * @return InlineObject3
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -787,11 +787,11 @@ open class ProjectsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun projectsPostJob(projectId: kotlin.String, projectsPostJobRequest: ProjectsPostJobRequest) : InlineObject2 {
+    fun projectsPostJob(projectId: kotlin.String, projectsPostJobRequest: ProjectsPostJobRequest) : InlineObject3 {
         val localVarResponse = projectsPostJobWithHttpInfo(projectId = projectId, projectsPostJobRequest = projectsPostJobRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject2
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject3
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -811,16 +811,16 @@ open class ProjectsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      * 
      * @param projectId 
      * @param projectsPostJobRequest 
-     * @return ApiResponse<InlineObject2?>
+     * @return ApiResponse<InlineObject3?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun projectsPostJobWithHttpInfo(projectId: kotlin.String, projectsPostJobRequest: ProjectsPostJobRequest) : ApiResponse<InlineObject2?> {
+    fun projectsPostJobWithHttpInfo(projectId: kotlin.String, projectsPostJobRequest: ProjectsPostJobRequest) : ApiResponse<InlineObject3?> {
         val localVariableConfig = projectsPostJobRequestConfig(projectId = projectId, projectsPostJobRequest = projectsPostJobRequest)
 
-        return request<ProjectsPostJobRequest, InlineObject2>(
+        return request<ProjectsPostJobRequest, InlineObject3>(
             localVariableConfig
         )
     }

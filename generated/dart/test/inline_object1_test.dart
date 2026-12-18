@@ -12,8 +12,8 @@ void main() {
       // TODO
     });
 
-    // TeamRun run
-    test('to test the property `run`', () async {
+    // TaskSummary task
+    test('to test the property `task`', () async {
       // TODO
     });
 

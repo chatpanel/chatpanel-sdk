@@ -27,7 +27,7 @@ Method | HTTP request | Description
 
 
 # **teamsAnswer**
-> InlineObject1 teamsAnswer(runId, teamsAnswerRequest)
+> InlineObject2 teamsAnswer(runId, teamsAnswerRequest)
 
 A person answers an ask on the board.
 
@@ -56,7 +56,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -70,7 +70,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **teamsAppendRunEvents**
-> InlineObject1 teamsAppendRunEvents(runId, teamsAppendRunEventsRequest)
+> InlineObject2 teamsAppendRunEvents(runId, teamsAppendRunEventsRequest)
 
 The running client appends events.
 
@@ -99,7 +99,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -154,7 +154,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **teamsClaim**
-> InlineObject1 teamsClaim(runId, teamsClaimRequest)
+> InlineObject2 teamsClaim(runId, teamsClaimRequest)
 
 A client takes a stopped or stale run over.
 
@@ -183,7 +183,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -197,7 +197,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **teamsCreateRun**
-> InlineObject1 teamsCreateRun(teamRunCreate)
+> InlineObject2 teamsCreateRun(teamRunCreate)
 
 Open a run record.
 
@@ -224,7 +224,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -238,7 +238,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **teamsDecide**
-> InlineObject1 teamsDecide(runId, teamsDecideRequest)
+> InlineObject2 teamsDecide(runId, teamsDecideRequest)
 
 Approve or reject a post.
 
@@ -267,7 +267,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -322,7 +322,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **teamsGetRun**
-> InlineObject1 teamsGetRun(runId, events)
+> InlineObject2 teamsGetRun(runId, events)
 
 One run, optionally with its events.
 
@@ -351,7 +351,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -365,7 +365,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **teamsHandoff**
-> InlineObject1 teamsHandoff(runId, teamsHandoffRequest)
+> InlineObject2 teamsHandoff(runId, teamsHandoffRequest)
 
 Continue a task on another model.
 
@@ -394,7 +394,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -451,7 +451,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **teamsPost**
-> InlineObject1 teamsPost(runId, teamsPostRequest)
+> InlineObject2 teamsPost(runId, teamsPostRequest)
 
 Post a note to a thread.
 
@@ -480,7 +480,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -494,7 +494,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **teamsRemoveThread**
-> InlineObject1 teamsRemoveThread(runId, threadId)
+> InlineObject2 teamsRemoveThread(runId, threadId)
 
 A person removes a thread from the board.
 
@@ -523,7 +523,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -580,7 +580,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **teamsStopRun**
-> InlineObject1 teamsStopRun(runId)
+> InlineObject2 teamsStopRun(runId)
 
 Ask the running client to stop.
 
@@ -607,7 +607,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 

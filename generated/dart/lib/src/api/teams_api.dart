@@ -10,7 +10,7 @@ import 'package:dio/dio.dart';
 
 import 'package:chatpanel/src/api_util.dart';
 import 'package:chatpanel/src/model/error_response.dart';
-import 'package:chatpanel/src/model/inline_object1.dart';
+import 'package:chatpanel/src/model/inline_object2.dart';
 import 'package:chatpanel/src/model/prefs_delete200_response.dart';
 import 'package:chatpanel/src/model/team_run_create.dart';
 import 'package:chatpanel/src/model/teams_answer_request.dart';
@@ -43,9 +43,9 @@ class TeamsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [InlineObject1] as data
+  /// Returns a [Future] containing a [Response] with a [InlineObject2] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<InlineObject1>> teamsAnswer({ 
+  Future<Response<InlineObject2>> teamsAnswer({ 
     required String runId,
     required TeamsAnswerRequest teamsAnswerRequest,
     CancelToken? cancelToken,
@@ -102,14 +102,14 @@ class TeamsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    InlineObject1? _responseData;
+    InlineObject2? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(InlineObject1),
-      ) as InlineObject1;
+        specifiedType: const FullType(InlineObject2),
+      ) as InlineObject2;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -121,7 +121,7 @@ class TeamsApi {
       );
     }
 
-    return Response<InlineObject1>(
+    return Response<InlineObject2>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -146,9 +146,9 @@ class TeamsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [InlineObject1] as data
+  /// Returns a [Future] containing a [Response] with a [InlineObject2] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<InlineObject1>> teamsAppendRunEvents({ 
+  Future<Response<InlineObject2>> teamsAppendRunEvents({ 
     required String runId,
     required TeamsAppendRunEventsRequest teamsAppendRunEventsRequest,
     CancelToken? cancelToken,
@@ -205,14 +205,14 @@ class TeamsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    InlineObject1? _responseData;
+    InlineObject2? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(InlineObject1),
-      ) as InlineObject1;
+        specifiedType: const FullType(InlineObject2),
+      ) as InlineObject2;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -224,7 +224,7 @@ class TeamsApi {
       );
     }
 
-    return Response<InlineObject1>(
+    return Response<InlineObject2>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -330,9 +330,9 @@ class TeamsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [InlineObject1] as data
+  /// Returns a [Future] containing a [Response] with a [InlineObject2] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<InlineObject1>> teamsClaim({ 
+  Future<Response<InlineObject2>> teamsClaim({ 
     required String runId,
     required TeamsClaimRequest teamsClaimRequest,
     CancelToken? cancelToken,
@@ -389,14 +389,14 @@ class TeamsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    InlineObject1? _responseData;
+    InlineObject2? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(InlineObject1),
-      ) as InlineObject1;
+        specifiedType: const FullType(InlineObject2),
+      ) as InlineObject2;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -408,7 +408,7 @@ class TeamsApi {
       );
     }
 
-    return Response<InlineObject1>(
+    return Response<InlineObject2>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -432,9 +432,9 @@ class TeamsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [InlineObject1] as data
+  /// Returns a [Future] containing a [Response] with a [InlineObject2] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<InlineObject1>> teamsCreateRun({ 
+  Future<Response<InlineObject2>> teamsCreateRun({ 
     required TeamRunCreate teamRunCreate,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -490,14 +490,14 @@ class TeamsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    InlineObject1? _responseData;
+    InlineObject2? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(InlineObject1),
-      ) as InlineObject1;
+        specifiedType: const FullType(InlineObject2),
+      ) as InlineObject2;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -509,7 +509,7 @@ class TeamsApi {
       );
     }
 
-    return Response<InlineObject1>(
+    return Response<InlineObject2>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -534,9 +534,9 @@ class TeamsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [InlineObject1] as data
+  /// Returns a [Future] containing a [Response] with a [InlineObject2] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<InlineObject1>> teamsDecide({ 
+  Future<Response<InlineObject2>> teamsDecide({ 
     required String runId,
     required TeamsDecideRequest teamsDecideRequest,
     CancelToken? cancelToken,
@@ -593,14 +593,14 @@ class TeamsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    InlineObject1? _responseData;
+    InlineObject2? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(InlineObject1),
-      ) as InlineObject1;
+        specifiedType: const FullType(InlineObject2),
+      ) as InlineObject2;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -612,7 +612,7 @@ class TeamsApi {
       );
     }
 
-    return Response<InlineObject1>(
+    return Response<InlineObject2>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -718,9 +718,9 @@ class TeamsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [InlineObject1] as data
+  /// Returns a [Future] containing a [Response] with a [InlineObject2] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<InlineObject1>> teamsGetRun({ 
+  Future<Response<InlineObject2>> teamsGetRun({ 
     required String runId,
     bool? events,
     CancelToken? cancelToken,
@@ -762,14 +762,14 @@ class TeamsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    InlineObject1? _responseData;
+    InlineObject2? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(InlineObject1),
-      ) as InlineObject1;
+        specifiedType: const FullType(InlineObject2),
+      ) as InlineObject2;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -781,7 +781,7 @@ class TeamsApi {
       );
     }
 
-    return Response<InlineObject1>(
+    return Response<InlineObject2>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -806,9 +806,9 @@ class TeamsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [InlineObject1] as data
+  /// Returns a [Future] containing a [Response] with a [InlineObject2] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<InlineObject1>> teamsHandoff({ 
+  Future<Response<InlineObject2>> teamsHandoff({ 
     required String runId,
     required TeamsHandoffRequest teamsHandoffRequest,
     CancelToken? cancelToken,
@@ -865,14 +865,14 @@ class TeamsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    InlineObject1? _responseData;
+    InlineObject2? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(InlineObject1),
-      ) as InlineObject1;
+        specifiedType: const FullType(InlineObject2),
+      ) as InlineObject2;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -884,7 +884,7 @@ class TeamsApi {
       );
     }
 
-    return Response<InlineObject1>(
+    return Response<InlineObject2>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -998,9 +998,9 @@ class TeamsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [InlineObject1] as data
+  /// Returns a [Future] containing a [Response] with a [InlineObject2] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<InlineObject1>> teamsPost({ 
+  Future<Response<InlineObject2>> teamsPost({ 
     required String runId,
     required TeamsPostRequest teamsPostRequest,
     CancelToken? cancelToken,
@@ -1057,14 +1057,14 @@ class TeamsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    InlineObject1? _responseData;
+    InlineObject2? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(InlineObject1),
-      ) as InlineObject1;
+        specifiedType: const FullType(InlineObject2),
+      ) as InlineObject2;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -1076,7 +1076,7 @@ class TeamsApi {
       );
     }
 
-    return Response<InlineObject1>(
+    return Response<InlineObject2>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1101,9 +1101,9 @@ class TeamsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [InlineObject1] as data
+  /// Returns a [Future] containing a [Response] with a [InlineObject2] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<InlineObject1>> teamsRemoveThread({ 
+  Future<Response<InlineObject2>> teamsRemoveThread({ 
     required String runId,
     required String threadId,
     CancelToken? cancelToken,
@@ -1140,14 +1140,14 @@ class TeamsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    InlineObject1? _responseData;
+    InlineObject2? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(InlineObject1),
-      ) as InlineObject1;
+        specifiedType: const FullType(InlineObject2),
+      ) as InlineObject2;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -1159,7 +1159,7 @@ class TeamsApi {
       );
     }
 
-    return Response<InlineObject1>(
+    return Response<InlineObject2>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1268,9 +1268,9 @@ class TeamsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [InlineObject1] as data
+  /// Returns a [Future] containing a [Response] with a [InlineObject2] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<InlineObject1>> teamsStopRun({ 
+  Future<Response<InlineObject2>> teamsStopRun({ 
     required String runId,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1306,14 +1306,14 @@ class TeamsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    InlineObject1? _responseData;
+    InlineObject2? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(InlineObject1),
-      ) as InlineObject1;
+        specifiedType: const FullType(InlineObject2),
+      ) as InlineObject2;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -1325,7 +1325,7 @@ class TeamsApi {
       );
     }
 
-    return Response<InlineObject1>(
+    return Response<InlineObject2>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

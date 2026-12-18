@@ -20,7 +20,7 @@ Method | HTTP request | Description
 
 ## ProjectsAppendEvents
 
-> InlineObject2 ProjectsAppendEvents(ctx, projectId).TeamsAppendRunEventsRequest(teamsAppendRunEventsRequest).Execute()
+> InlineObject3 ProjectsAppendEvents(ctx, projectId).TeamsAppendRunEventsRequest(teamsAppendRunEventsRequest).Execute()
 
 The executive loop appends (status, run.linked, run.spent, decision, report).
 
@@ -47,7 +47,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.ProjectsAppendEvents``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ProjectsAppendEvents`: InlineObject2
+	// response from `ProjectsAppendEvents`: InlineObject3
 	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.ProjectsAppendEvents`: %v\n", resp)
 }
 ```
@@ -72,7 +72,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject2**](InlineObject2.md)
+[**InlineObject3**](InlineObject3.md)
 
 ### Authorization
 
@@ -165,7 +165,7 @@ Name | Type | Description  | Notes
 
 ## ProjectsCreate
 
-> InlineObject2 ProjectsCreate(ctx).ProjectsCreateRequest(projectsCreateRequest).Execute()
+> InlineObject3 ProjectsCreate(ctx).ProjectsCreateRequest(projectsCreateRequest).Execute()
 
 Open a record (idempotent) or update the page.
 
@@ -191,7 +191,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.ProjectsCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ProjectsCreate`: InlineObject2
+	// response from `ProjectsCreate`: InlineObject3
 	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.ProjectsCreate`: %v\n", resp)
 }
 ```
@@ -211,7 +211,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject2**](InlineObject2.md)
+[**InlineObject3**](InlineObject3.md)
 
 ### Authorization
 
@@ -367,7 +367,7 @@ Name | Type | Description  | Notes
 
 ## ProjectsGet
 
-> InlineObject2 ProjectsGet(ctx, projectId).Events(events).Execute()
+> InlineObject3 ProjectsGet(ctx, projectId).Events(events).Execute()
 
 The record — jobs, runs, spend, decisions, report.
 
@@ -394,7 +394,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.ProjectsGet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ProjectsGet`: InlineObject2
+	// response from `ProjectsGet`: InlineObject3
 	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.ProjectsGet`: %v\n", resp)
 }
 ```
@@ -419,7 +419,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject2**](InlineObject2.md)
+[**InlineObject3**](InlineObject3.md)
 
 ### Authorization
 
@@ -562,7 +562,7 @@ Name | Type | Description  | Notes
 
 ## ProjectsPatchJob
 
-> InlineObject2 ProjectsPatchJob(ctx, projectId, jobId).ProjectsPatchJobRequest(projectsPatchJobRequest).Execute()
+> InlineObject3 ProjectsPatchJob(ctx, projectId, jobId).ProjectsPatchJobRequest(projectsPatchJobRequest).Execute()
 
 Move a job along its state machine.
 
@@ -590,7 +590,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.ProjectsPatchJob``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ProjectsPatchJob`: InlineObject2
+	// response from `ProjectsPatchJob`: InlineObject3
 	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.ProjectsPatchJob`: %v\n", resp)
 }
 ```
@@ -617,7 +617,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject2**](InlineObject2.md)
+[**InlineObject3**](InlineObject3.md)
 
 ### Authorization
 
@@ -635,7 +635,7 @@ Name | Type | Description  | Notes
 
 ## ProjectsPostJob
 
-> InlineObject2 ProjectsPostJob(ctx, projectId).ProjectsPostJobRequest(projectsPostJobRequest).Execute()
+> InlineObject3 ProjectsPostJob(ctx, projectId).ProjectsPostJobRequest(projectsPostJobRequest).Execute()
 
 Post a job.
 
@@ -662,7 +662,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProjectsAPI.ProjectsPostJob``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ProjectsPostJob`: InlineObject2
+	// response from `ProjectsPostJob`: InlineObject3
 	fmt.Fprintf(os.Stdout, "Response from `ProjectsAPI.ProjectsPostJob`: %v\n", resp)
 }
 ```
@@ -687,7 +687,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject2**](InlineObject2.md)
+[**InlineObject3**](InlineObject3.md)
 
 ### Authorization
 

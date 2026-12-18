@@ -40,6 +40,17 @@ export const OPERATIONS = {
   "prefs.put": { id: "prefs.put", method: "POST", path: "/v1/prefs", auth: "open", since: "0.6.77", stream: null, pathParams: [], queryParams: [] },
   "prefs.delete": { id: "prefs.delete", method: "DELETE", path: "/v1/prefs", auth: "open", since: "0.6.77", stream: null, pathParams: [], queryParams: ["section"] },
   "prefs.events": { id: "prefs.events", method: "GET", path: "/v1/prefs/events", auth: "open", since: "0.6.77", stream: "sse", pathParams: [], queryParams: [] },
+  "tasks.list": { id: "tasks.list", method: "GET", path: "/v1/tasks", auth: "token", since: "0.187.0", stream: null, pathParams: [], queryParams: ["limit"] },
+  "tasks.create": { id: "tasks.create", method: "POST", path: "/v1/tasks", auth: "token", since: "0.187.0", stream: null, pathParams: [], queryParams: [] },
+  "tasks.stream": { id: "tasks.stream", method: "GET", path: "/v1/tasks/stream", auth: "token", since: "0.187.0", stream: "sse", pathParams: [], queryParams: [] },
+  "tasks.show": { id: "tasks.show", method: "POST", path: "/v1/tasks/show", auth: "token", since: "0.187.0", stream: null, pathParams: [], queryParams: [] },
+  "tasks.get": { id: "tasks.get", method: "GET", path: "/v1/tasks/{taskId}", auth: "token", since: "0.187.0", stream: null, pathParams: ["taskId"], queryParams: [] },
+  "tasks.delete": { id: "tasks.delete", method: "DELETE", path: "/v1/tasks/{taskId}", auth: "token", since: "0.187.0", stream: null, pathParams: ["taskId"], queryParams: [] },
+  "tasks.follow": { id: "tasks.follow", method: "GET", path: "/v1/tasks/{taskId}/events", auth: "token", since: "0.187.0", stream: "sse", pathParams: ["taskId"], queryParams: [] },
+  "tasks.steer": { id: "tasks.steer", method: "POST", path: "/v1/tasks/{taskId}/steer", auth: "token", since: "0.187.0", stream: null, pathParams: ["taskId"], queryParams: [] },
+  "tasks.answer": { id: "tasks.answer", method: "POST", path: "/v1/tasks/{taskId}/answer", auth: "token", since: "0.187.0", stream: null, pathParams: ["taskId"], queryParams: [] },
+  "tasks.stop": { id: "tasks.stop", method: "POST", path: "/v1/tasks/{taskId}/stop", auth: "token", since: "0.187.0", stream: null, pathParams: ["taskId"], queryParams: [] },
+  "tasks.resume": { id: "tasks.resume", method: "POST", path: "/v1/tasks/{taskId}/resume", auth: "token", since: "0.187.0", stream: null, pathParams: ["taskId"], queryParams: [] },
   "teams.listRuns": { id: "teams.listRuns", method: "GET", path: "/v1/teams/runs", auth: "open", since: "0.6.78", stream: null, pathParams: [], queryParams: ["limit","team"] },
   "teams.createRun": { id: "teams.createRun", method: "POST", path: "/v1/teams/runs", auth: "open", since: "0.6.78", stream: null, pathParams: [], queryParams: [] },
   "teams.stream": { id: "teams.stream", method: "GET", path: "/v1/teams/stream", auth: "token", since: "0.55.0", stream: "sse", pathParams: [], queryParams: [] },
@@ -414,6 +425,95 @@ export class PrefsApi {
   /** Live — which sections another client wrote. — Gateway 0.6.77+. */
   events(opts?: RequestOptions): AsyncIterable<SseFrame<T.PrefsEvent>> {
     return this.rt.stream<T.PrefsEvent>(OPERATIONS["prefs.events"], { path: {  }, query: undefined, headers: opts?.headers, opts });
+  }
+}
+
+/** Agent tasks — goals the agent carries out on its own, in a browser of its own, waiting on its person for sign-ins and payments. */
+export class TasksApi {
+  private readonly rt: Runtime;
+  constructor(rt: Runtime) { this.rt = rt; }
+  /** Agent tasks, newest first, as list rows — no goal, no log. — Requires the gateway token. Gateway 0.187.0+. */
+  list(query?: { limit?: number }, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    tasks: Array<T.TaskSummary>;
+    browser?: T.AgentBrowserStatus;
+  }> {
+    return this.rt.request(OPERATIONS["tasks.list"], { path: {  }, query: query, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Start a task — a goal the agent carries out on its own, in a browser of its own. Queued at once and picked up by the gateway's task host, which runs it with every window closed and resumes it after a restart. The model is the one named here, else the gateway's `tasks.model`. A payment, a booking or sending the person's details waits for their Allow; a sign-in or a bot check shows the browser window and waits for I'm done. — Requires the gateway token. Gateway 0.187.0+. */
+  create(body: T.TaskCreate, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    task: T.TaskSummary;
+  }> {
+    return this.rt.request(OPERATIONS["tasks.create"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed. — Requires the gateway token. Gateway 0.187.0+. */
+  stream(opts?: RequestOptions): AsyncIterable<SseFrame<T.TasksStreamEvent>> {
+    return this.rt.stream<T.TasksStreamEvent>(OPERATIONS["tasks.stream"], { path: {  }, query: undefined, headers: opts?.headers, opts });
+  }
+  /** Show a task's browser window on this computer — never from another device. — Requires the gateway token. Gateway 0.187.0+. */
+  show(body: {
+    id: string;
+  }, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    task: T.TaskSummary;
+  }> {
+    return this.rt.request(OPERATIONS["tasks.show"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** One task — the whole record — goal, step log, what it waits on, its result — and its list row. — Requires the gateway token. Gateway 0.187.0+. */
+  get(taskId: string, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    task: T.Task;
+  }> {
+    return this.rt.request(OPERATIONS["tasks.get"], { path: { taskId }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Remove a finished task; a live one is refused — stop it first. — Requires the gateway token. Gateway 0.187.0+. */
+  delete(taskId: string, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    removed: boolean;
+  }> {
+    return this.rt.request(OPERATIONS["tasks.delete"], { path: { taskId }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Follow one task live — the whole record now, then again on every move. — Requires the gateway token. Gateway 0.187.0+. */
+  follow(taskId: string, opts?: RequestOptions): AsyncIterable<SseFrame<T.TaskEvent>> {
+    return this.rt.stream<T.TaskEvent>(OPERATIONS["tasks.follow"], { path: { taskId }, query: undefined, headers: opts?.headers, opts });
+  }
+  /** Tell a task something while it runs; it reads it at its next step. — Requires the gateway token. Gateway 0.187.0+. */
+  steer(taskId: string, body: {
+    text: string;
+  }, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    task: T.TaskSummary;
+  }> {
+    return this.rt.request(OPERATIONS["tasks.steer"], { path: { taskId }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Answer what a task waits on — one of the choices its need lists. `takeover` takes done, skip or stop; `approve` takes allow, deny or stop; `question` takes reply (with text) or stop. An ask answered elsewhere or expired is a 409. An ask nobody answers within 30 minutes pauses the task — silence approves nothing. — Requires the gateway token. Gateway 0.187.0+. */
+  answer(taskId: string, body: {
+    needId: string;
+    choice: "done" | "skip" | "allow" | "deny" | "reply" | "stop";
+    text?: string;
+  }, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    task: T.TaskSummary;
+  }> {
+    return this.rt.request(OPERATIONS["tasks.answer"], { path: { taskId }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Stop a task, in any state that is not already final. — Requires the gateway token. Gateway 0.187.0+. */
+  stop(taskId: string, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    task: T.TaskSummary;
+  }> {
+    return this.rt.request(OPERATIONS["tasks.stop"], { path: { taskId }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Let a paused task go on, optionally with more budget. — Requires the gateway token. Gateway 0.187.0+. */
+  resume(taskId: string, body: {
+    addSteps?: number;
+    addMinutes?: number;
+  }, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    task: T.TaskSummary;
+  }> {
+    return this.rt.request(OPERATIONS["tasks.resume"], { path: { taskId }, query: undefined, headers: opts?.headers, body: body, opts });
   }
 }
 
@@ -1400,6 +1500,7 @@ export function buildApi(rt: Runtime) {
     memory: new MemoryApi(rt),
     threads: new ThreadsApi(rt),
     prefs: new PrefsApi(rt),
+    tasks: new TasksApi(rt),
     teams: new TeamsApi(rt),
     projects: new ProjectsApi(rt),
     agents: new AgentsApi(rt),

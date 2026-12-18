@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.65.0
+- API version: 0.66.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.65.0</version>
+  <version>0.66.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.65.0"
+compile "net.chatpanel:chatpanel-sdk:0.66.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.65.0.jar`
+- `target/chatpanel-sdk-0.66.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -442,6 +442,30 @@ Class | Method | HTTP request | Description
 *SkillsApi* | [**skillsListWithHttpInfo**](docs/SkillsApi.md#skillsListWithHttpInfo) | **GET** /skills | The skills on this machine — with a prompt character count, not the prompt.
 *SkillsApi* | [**skillsQuarantined**](docs/SkillsApi.md#skillsQuarantined) | **GET** /skills-quarantined | Packages the admission scanner refused — what is on disk and deliberately not listed.
 *SkillsApi* | [**skillsQuarantinedWithHttpInfo**](docs/SkillsApi.md#skillsQuarantinedWithHttpInfo) | **GET** /skills-quarantined | Packages the admission scanner refused — what is on disk and deliberately not listed.
+*TasksApi* | [**tasksAnswer**](docs/TasksApi.md#tasksAnswer) | **POST** /v1/tasks/{taskId}/answer | Answer what a task waits on — one of the choices its need lists.
+*TasksApi* | [**tasksAnswerWithHttpInfo**](docs/TasksApi.md#tasksAnswerWithHttpInfo) | **POST** /v1/tasks/{taskId}/answer | Answer what a task waits on — one of the choices its need lists.
+*TasksApi* | [**tasksCreate**](docs/TasksApi.md#tasksCreate) | **POST** /v1/tasks | Start a task — a goal the agent carries out on its own, in a browser of its own.
+*TasksApi* | [**tasksCreateWithHttpInfo**](docs/TasksApi.md#tasksCreateWithHttpInfo) | **POST** /v1/tasks | Start a task — a goal the agent carries out on its own, in a browser of its own.
+*TasksApi* | [**tasksDelete**](docs/TasksApi.md#tasksDelete) | **DELETE** /v1/tasks/{taskId} | Remove a finished task; a live one is refused — stop it first.
+*TasksApi* | [**tasksDeleteWithHttpInfo**](docs/TasksApi.md#tasksDeleteWithHttpInfo) | **DELETE** /v1/tasks/{taskId} | Remove a finished task; a live one is refused — stop it first.
+*TasksApi* | [**tasksFollow**](docs/TasksApi.md#tasksFollow) | **GET** /v1/tasks/{taskId}/events | Follow one task live — the whole record now, then again on every move.
+*TasksApi* | [**tasksFollowWithHttpInfo**](docs/TasksApi.md#tasksFollowWithHttpInfo) | **GET** /v1/tasks/{taskId}/events | Follow one task live — the whole record now, then again on every move.
+*TasksApi* | [**tasksGet**](docs/TasksApi.md#tasksGet) | **GET** /v1/tasks/{taskId} | One task — the whole record — goal, step log, what it waits on, its result — and its list row.
+*TasksApi* | [**tasksGetWithHttpInfo**](docs/TasksApi.md#tasksGetWithHttpInfo) | **GET** /v1/tasks/{taskId} | One task — the whole record — goal, step log, what it waits on, its result — and its list row.
+*TasksApi* | [**tasksList**](docs/TasksApi.md#tasksList) | **GET** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log.
+*TasksApi* | [**tasksListWithHttpInfo**](docs/TasksApi.md#tasksListWithHttpInfo) | **GET** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log.
+*TasksApi* | [**tasksResume**](docs/TasksApi.md#tasksResume) | **POST** /v1/tasks/{taskId}/resume | Let a paused task go on, optionally with more budget.
+*TasksApi* | [**tasksResumeWithHttpInfo**](docs/TasksApi.md#tasksResumeWithHttpInfo) | **POST** /v1/tasks/{taskId}/resume | Let a paused task go on, optionally with more budget.
+*TasksApi* | [**tasksScreen**](docs/TasksApi.md#tasksScreen) | **GET** /v1/tasks/{taskId}/screen | Watch — a picture of the task&#39;s browser tab now.
+*TasksApi* | [**tasksScreenWithHttpInfo**](docs/TasksApi.md#tasksScreenWithHttpInfo) | **GET** /v1/tasks/{taskId}/screen | Watch — a picture of the task&#39;s browser tab now.
+*TasksApi* | [**tasksShow**](docs/TasksApi.md#tasksShow) | **POST** /v1/tasks/show | Show a task&#39;s browser window on this computer — never from another device.
+*TasksApi* | [**tasksShowWithHttpInfo**](docs/TasksApi.md#tasksShowWithHttpInfo) | **POST** /v1/tasks/show | Show a task&#39;s browser window on this computer — never from another device.
+*TasksApi* | [**tasksSteer**](docs/TasksApi.md#tasksSteer) | **POST** /v1/tasks/{taskId}/steer | Tell a task something while it runs; it reads it at its next step.
+*TasksApi* | [**tasksSteerWithHttpInfo**](docs/TasksApi.md#tasksSteerWithHttpInfo) | **POST** /v1/tasks/{taskId}/steer | Tell a task something while it runs; it reads it at its next step.
+*TasksApi* | [**tasksStop**](docs/TasksApi.md#tasksStop) | **POST** /v1/tasks/{taskId}/stop | Stop a task, in any state that is not already final.
+*TasksApi* | [**tasksStopWithHttpInfo**](docs/TasksApi.md#tasksStopWithHttpInfo) | **POST** /v1/tasks/{taskId}/stop | Stop a task, in any state that is not already final.
+*TasksApi* | [**tasksStream**](docs/TasksApi.md#tasksStream) | **GET** /v1/tasks/stream | Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed.
+*TasksApi* | [**tasksStreamWithHttpInfo**](docs/TasksApi.md#tasksStreamWithHttpInfo) | **GET** /v1/tasks/stream | Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed.
 *TeamsApi* | [**teamsAnswer**](docs/TeamsApi.md#teamsAnswer) | **POST** /v1/teams/runs/{runId}/answer | A person answers an ask on the board.
 *TeamsApi* | [**teamsAnswerWithHttpInfo**](docs/TeamsApi.md#teamsAnswerWithHttpInfo) | **POST** /v1/teams/runs/{runId}/answer | A person answers an ask on the board.
 *TeamsApi* | [**teamsAppendRunEvents**](docs/TeamsApi.md#teamsAppendRunEvents) | **POST** /v1/teams/runs/{runId}/events | The running client appends events.
@@ -484,6 +508,7 @@ Class | Method | HTTP request | Description
  - [A2aCard200Response](docs/A2aCard200Response.md)
  - [A2aCardRequest](docs/A2aCardRequest.md)
  - [A2aTaskRequest](docs/A2aTaskRequest.md)
+ - [AgentBrowserStatus](docs/AgentBrowserStatus.md)
  - [AgentCard](docs/AgentCard.md)
  - [AgentCardCapabilities](docs/AgentCardCapabilities.md)
  - [AgentCardProvider](docs/AgentCardProvider.md)
@@ -627,6 +652,7 @@ Class | Method | HTTP request | Description
  - [InlineObject](docs/InlineObject.md)
  - [InlineObject1](docs/InlineObject1.md)
  - [InlineObject2](docs/InlineObject2.md)
+ - [InlineObject3](docs/InlineObject3.md)
  - [KbAccess](docs/KbAccess.md)
  - [KbAccessAgents](docs/KbAccessAgents.md)
  - [KbAccessRequest](docs/KbAccessRequest.md)
@@ -807,6 +833,23 @@ Class | Method | HTTP request | Description
  - [SmartSearchResponse](docs/SmartSearchResponse.md)
  - [TailscaleState](docs/TailscaleState.md)
  - [TailscaleStateRow](docs/TailscaleStateRow.md)
+ - [Task](docs/Task.md)
+ - [TaskChoice](docs/TaskChoice.md)
+ - [TaskCreate](docs/TaskCreate.md)
+ - [TaskCreateBudget](docs/TaskCreateBudget.md)
+ - [TaskEvent](docs/TaskEvent.md)
+ - [TaskLogLine](docs/TaskLogLine.md)
+ - [TaskNeed](docs/TaskNeed.md)
+ - [TaskStatus](docs/TaskStatus.md)
+ - [TaskSummary](docs/TaskSummary.md)
+ - [TaskSummaryBudget](docs/TaskSummaryBudget.md)
+ - [TasksAnswerRequest](docs/TasksAnswerRequest.md)
+ - [TasksGet200Response](docs/TasksGet200Response.md)
+ - [TasksList200Response](docs/TasksList200Response.md)
+ - [TasksResumeRequest](docs/TasksResumeRequest.md)
+ - [TasksShowRequest](docs/TasksShowRequest.md)
+ - [TasksSteerRequest](docs/TasksSteerRequest.md)
+ - [TasksStreamEvent](docs/TasksStreamEvent.md)
  - [TeamRun](docs/TeamRun.md)
  - [TeamRunCreate](docs/TeamRunCreate.md)
  - [TeamsAnswerRequest](docs/TeamsAnswerRequest.md)

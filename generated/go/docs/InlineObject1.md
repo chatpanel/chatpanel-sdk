@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Ok** | **bool** |  | 
-**Run** | [**TeamRun**](TeamRun.md) |  | 
+**Task** | [**TaskSummary**](TaskSummary.md) |  | 
 
 ## Methods
 
 ### NewInlineObject1
 
-`func NewInlineObject1(ok bool, run TeamRun, ) *InlineObject1`
+`func NewInlineObject1(ok bool, task TaskSummary, ) *InlineObject1`
 
 NewInlineObject1 instantiates a new InlineObject1 object
 This constructor will assign default values to properties that have it defined,
@@ -46,24 +46,24 @@ and a boolean to check if the value has been set.
 SetOk sets Ok field to given value.
 
 
-### GetRun
+### GetTask
 
-`func (o *InlineObject1) GetRun() TeamRun`
+`func (o *InlineObject1) GetTask() TaskSummary`
 
-GetRun returns the Run field if non-nil, zero value otherwise.
+GetTask returns the Task field if non-nil, zero value otherwise.
 
-### GetRunOk
+### GetTaskOk
 
-`func (o *InlineObject1) GetRunOk() (*TeamRun, bool)`
+`func (o *InlineObject1) GetTaskOk() (*TaskSummary, bool)`
 
-GetRunOk returns a tuple with the Run field if it's non-nil, zero value otherwise
+GetTaskOk returns a tuple with the Task field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetRun
+### SetTask
 
-`func (o *InlineObject1) SetRun(v TeamRun)`
+`func (o *InlineObject1) SetTask(v TaskSummary)`
 
-SetRun sets Run field to given value.
+SetTask sets Task field to given value.
 
 
 

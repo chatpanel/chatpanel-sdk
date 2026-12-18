@@ -256,6 +256,18 @@ Class | Method | HTTP request | Description
 *SkillsApi* | [**skillsGet**](docs/Api/SkillsApi.md#skillsget) | **GET** /skills/{skillId} | One skill, with its prompt.
 *SkillsApi* | [**skillsList**](docs/Api/SkillsApi.md#skillslist) | **GET** /skills | The skills on this machine — with a prompt character count, not the prompt.
 *SkillsApi* | [**skillsQuarantined**](docs/Api/SkillsApi.md#skillsquarantined) | **GET** /skills-quarantined | Packages the admission scanner refused — what is on disk and deliberately not listed.
+*TasksApi* | [**tasksAnswer**](docs/Api/TasksApi.md#tasksanswer) | **POST** /v1/tasks/{taskId}/answer | Answer what a task waits on — one of the choices its need lists.
+*TasksApi* | [**tasksCreate**](docs/Api/TasksApi.md#taskscreate) | **POST** /v1/tasks | Start a task — a goal the agent carries out on its own, in a browser of its own.
+*TasksApi* | [**tasksDelete**](docs/Api/TasksApi.md#tasksdelete) | **DELETE** /v1/tasks/{taskId} | Remove a finished task; a live one is refused — stop it first.
+*TasksApi* | [**tasksFollow**](docs/Api/TasksApi.md#tasksfollow) | **GET** /v1/tasks/{taskId}/events | Follow one task live — the whole record now, then again on every move.
+*TasksApi* | [**tasksGet**](docs/Api/TasksApi.md#tasksget) | **GET** /v1/tasks/{taskId} | One task — the whole record — goal, step log, what it waits on, its result — and its list row.
+*TasksApi* | [**tasksList**](docs/Api/TasksApi.md#taskslist) | **GET** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log.
+*TasksApi* | [**tasksResume**](docs/Api/TasksApi.md#tasksresume) | **POST** /v1/tasks/{taskId}/resume | Let a paused task go on, optionally with more budget.
+*TasksApi* | [**tasksScreen**](docs/Api/TasksApi.md#tasksscreen) | **GET** /v1/tasks/{taskId}/screen | Watch — a picture of the task&#39;s browser tab now.
+*TasksApi* | [**tasksShow**](docs/Api/TasksApi.md#tasksshow) | **POST** /v1/tasks/show | Show a task&#39;s browser window on this computer — never from another device.
+*TasksApi* | [**tasksSteer**](docs/Api/TasksApi.md#taskssteer) | **POST** /v1/tasks/{taskId}/steer | Tell a task something while it runs; it reads it at its next step.
+*TasksApi* | [**tasksStop**](docs/Api/TasksApi.md#tasksstop) | **POST** /v1/tasks/{taskId}/stop | Stop a task, in any state that is not already final.
+*TasksApi* | [**tasksStream**](docs/Api/TasksApi.md#tasksstream) | **GET** /v1/tasks/stream | Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed.
 *TeamsApi* | [**teamsAnswer**](docs/Api/TeamsApi.md#teamsanswer) | **POST** /v1/teams/runs/{runId}/answer | A person answers an ask on the board.
 *TeamsApi* | [**teamsAppendRunEvents**](docs/Api/TeamsApi.md#teamsappendrunevents) | **POST** /v1/teams/runs/{runId}/events | The running client appends events.
 *TeamsApi* | [**teamsCheckpoint**](docs/Api/TeamsApi.md#teamscheckpoint) | **GET** /v1/teams/runs/{runId}/checkpoint | What a client needs to resume a run whose client went away.
@@ -281,6 +293,7 @@ Class | Method | HTTP request | Description
 - [A2aCard200Response](docs/Model/A2aCard200Response.md)
 - [A2aCardRequest](docs/Model/A2aCardRequest.md)
 - [A2aTaskRequest](docs/Model/A2aTaskRequest.md)
+- [AgentBrowserStatus](docs/Model/AgentBrowserStatus.md)
 - [AgentCard](docs/Model/AgentCard.md)
 - [AgentCardCapabilities](docs/Model/AgentCardCapabilities.md)
 - [AgentCardProvider](docs/Model/AgentCardProvider.md)
@@ -424,6 +437,7 @@ Class | Method | HTTP request | Description
 - [InlineObject](docs/Model/InlineObject.md)
 - [InlineObject1](docs/Model/InlineObject1.md)
 - [InlineObject2](docs/Model/InlineObject2.md)
+- [InlineObject3](docs/Model/InlineObject3.md)
 - [KbAccess](docs/Model/KbAccess.md)
 - [KbAccessAgents](docs/Model/KbAccessAgents.md)
 - [KbAccessRequest](docs/Model/KbAccessRequest.md)
@@ -604,6 +618,23 @@ Class | Method | HTTP request | Description
 - [SmartSearchResponse](docs/Model/SmartSearchResponse.md)
 - [TailscaleState](docs/Model/TailscaleState.md)
 - [TailscaleStateRow](docs/Model/TailscaleStateRow.md)
+- [Task](docs/Model/Task.md)
+- [TaskChoice](docs/Model/TaskChoice.md)
+- [TaskCreate](docs/Model/TaskCreate.md)
+- [TaskCreateBudget](docs/Model/TaskCreateBudget.md)
+- [TaskEvent](docs/Model/TaskEvent.md)
+- [TaskLogLine](docs/Model/TaskLogLine.md)
+- [TaskNeed](docs/Model/TaskNeed.md)
+- [TaskStatus](docs/Model/TaskStatus.md)
+- [TaskSummary](docs/Model/TaskSummary.md)
+- [TaskSummaryBudget](docs/Model/TaskSummaryBudget.md)
+- [TasksAnswerRequest](docs/Model/TasksAnswerRequest.md)
+- [TasksGet200Response](docs/Model/TasksGet200Response.md)
+- [TasksList200Response](docs/Model/TasksList200Response.md)
+- [TasksResumeRequest](docs/Model/TasksResumeRequest.md)
+- [TasksShowRequest](docs/Model/TasksShowRequest.md)
+- [TasksSteerRequest](docs/Model/TasksSteerRequest.md)
+- [TasksStreamEvent](docs/Model/TasksStreamEvent.md)
 - [TeamRun](docs/Model/TeamRun.md)
 - [TeamRunCreate](docs/Model/TeamRunCreate.md)
 - [TeamsAnswerRequest](docs/Model/TeamsAnswerRequest.md)
@@ -662,6 +693,6 @@ vendor/bin/phpunit
 
 This PHP package is automatically generated by the [OpenAPI Generator](https://openapi-generator.tech) project:
 
-- API version: `0.65.0`
+- API version: `0.66.0`
     - Generator version: `7.25.0`
 - Build package: `org.openapitools.codegen.languages.PhpClientCodegen`

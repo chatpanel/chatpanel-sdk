@@ -1400,6 +1400,93 @@ class HistoryStreamEvent(TypedDict, total=False):
     at: NotRequired[int]
 
 
+TaskStatus = Literal["queued", "running", "waiting", "paused", "done", "failed", "stopped"]
+
+TaskCreate = TypedDict("TaskCreate", {
+    "goal": str,  # The person's own words.
+    "model": NotRequired[str],  # The model to run it with; absent means the gateway's tasks.model.
+    "from": NotRequired[Literal["panel", "desktop", "cli", "channel", "schedule", "mcp"]],
+    "budget": NotRequired[Dict[str, Any]],
+}, total=False)
+"""TaskCreate"""
+
+
+class TaskChoice(TypedDict, total=False):
+    """TaskChoice"""
+    choice: Literal["done", "skip", "allow", "deny", "reply", "stop"]
+    label: str  # The card's words: I'm done, Skip, Allow, Deny, Reply, Stop task.
+
+
+class TaskNeed(TypedDict, total=False):
+    """TaskNeed"""
+    id: str  # Answer with this as needId.
+    kind: Literal["takeover", "approve", "question"]
+    prompt: str
+    url: NotRequired[str]
+    expiresAt: int
+    choices: NotRequired[List["TaskChoice"]]
+
+
+TaskSummary = TypedDict("TaskSummary", {
+    "id": str,
+    "title": str,
+    "from": NotRequired[str],
+    "status": "TaskStatus",
+    "reason": NotRequired[str],
+    "need": NotRequired[Dict[str, Any]],
+    "steps": int,
+    "budget": NotRequired[Dict[str, Any]],
+    "activeMs": NotRequired[int],
+    "createdAt": NotRequired[int],
+    "updatedAt": NotRequired[int],
+}, total=False)
+"""TaskSummary"""
+
+
+class TaskLogLine(TypedDict, total=False):
+    """TaskLogLine"""
+    n: int
+    at: int
+    kind: Literal["step", "note", "steer", "ask", "answer", "error", "result"]
+    text: str
+
+
+class Task(TypedDict, total=False):
+    """The whole record (events agent-task.js), with its list row as `summary`."""
+    id: str
+    goal: str
+    title: NotRequired[str]
+    status: "TaskStatus"
+    result: NotRequired[str]
+    reason: NotRequired[str]
+    log: List["TaskLogLine"]
+    summary: NotRequired["TaskSummary"]
+
+
+class AgentBrowserStatus(TypedDict, total=False):
+    """AgentBrowserStatus"""
+    available: NotRequired[bool]  # A Chromium-family browser is installed for tasks to use.
+    running: NotRequired[bool]
+    headless: NotRequired[bool]
+    tabs: NotRequired[int]
+    reason: NotRequired[str]
+
+
+class TasksStreamEvent(TypedDict, total=False):
+    """TasksStreamEvent"""
+    type: Literal["hello", "task"]
+    at: NotRequired[int]  # On `hello`.
+    id: NotRequired[str]  # The task that changed.
+    removed: NotRequired[bool]
+
+
+class TaskEvent(TypedDict, total=False):
+    """TaskEvent"""
+    type: Literal["task"]
+    task: "Task"
+    summary: "TaskSummary"
+
+
 class TeamsStreamEvent(TypedDict, total=False):
     """TeamsStreamEvent"""
     type: Literal["hello", "run"]

@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.65.0
+  version: 0.66.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -60,6 +60,9 @@ tags:
   name: threads
 - description: The settings every client shares.
   name: prefs
+- description: "Agent tasks — goals the agent carries out on its own, in a browser\
+    \ of its own, waiting on its person for sign-ins and payments."
+  name: tasks
 - description: Team runs — the board every client can read.
   name: teams
 - description: The project record — the page a goal starts on and everything done
@@ -1264,6 +1267,376 @@ paths:
       x-chatpanel-stream: sse
       x-accepts:
       - text/event-stream
+  /v1/tasks:
+    get:
+      operationId: tasks.list
+      parameters:
+      - explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 50
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/tasks_list_200_response"
+          description: "Tasks, and whether the agent browser is there to run them."
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: "Agent tasks, newest first, as list rows — no goal, no log."
+      tags:
+      - tasks
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.187.0
+      x-accepts:
+      - application/json
+    post:
+      description: |
+        Queued at once and picked up by the gateway's task host, which runs it with every window
+        closed and resumes it after a restart. The model is the one named here, else the
+        gateway's `tasks.model`. A payment, a booking or sending the person's details waits for
+        their Allow; a sign-in or a bot check shows the browser window and waits for I'm done.
+      operationId: tasks.create
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TaskCreate"
+        required: true
+      responses:
+        "200":
+          $ref: "#/components/responses/TaskResult"
+        "400":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: "Start a task — a goal the agent carries out on its own, in a browser\
+        \ of its own."
+      tags:
+      - tasks
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.187.0
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /v1/tasks/stream:
+    get:
+      operationId: tasks.stream
+      responses:
+        "200":
+          content:
+            text/event-stream:
+              schema:
+                type: string
+              x-chatpanel-frame:
+                $ref: "#/components/schemas/TasksStreamEvent"
+          description: "`data: { type: hello, at }`, then `data: { type: task, id,\
+            \ removed }` per change; a comment ping every 25 s."
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: "Task changes, pushed — `hello` once, then a `task` notice whenever\
+        \ one is created, moves or is removed."
+      tags:
+      - tasks
+      x-chatpanel-stream: sse
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.187.0
+      x-accepts:
+      - application/json
+      - text/event-stream
+  /v1/tasks/show:
+    post:
+      operationId: tasks.show
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/tasks_show_request"
+        required: true
+      responses:
+        "200":
+          $ref: "#/components/responses/TaskResult"
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: Show a task's browser window on this computer — never from another
+        device.
+      tags:
+      - tasks
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.187.0
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /v1/tasks/{taskId}:
+    delete:
+      operationId: tasks.delete
+      parameters:
+      - $ref: "#/components/parameters/TaskId"
+      responses:
+        "200":
+          $ref: "#/components/responses/Removed"
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: Remove a finished task; a live one is refused — stop it first.
+      tags:
+      - tasks
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.187.0
+      x-accepts:
+      - application/json
+    get:
+      operationId: tasks.get
+      parameters:
+      - $ref: "#/components/parameters/TaskId"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/tasks_get_200_response"
+          description: The task.
+        "404":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: "One task — the whole record — goal, step log, what it waits on, its\
+        \ result — and its list row."
+      tags:
+      - tasks
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.187.0
+      x-accepts:
+      - application/json
+    parameters:
+    - $ref: "#/components/parameters/TaskId"
+  /v1/tasks/{taskId}/events:
+    get:
+      operationId: tasks.follow
+      parameters:
+      - $ref: "#/components/parameters/TaskId"
+      responses:
+        "200":
+          content:
+            text/event-stream:
+              schema:
+                type: string
+              x-chatpanel-frame:
+                $ref: "#/components/schemas/TaskEvent"
+          description: "`data: { type: task, task, summary }` per move; a comment\
+            \ ping every 25 s."
+        "404":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: "Follow one task live — the whole record now, then again on every move."
+      tags:
+      - tasks
+      x-chatpanel-stream: sse
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.187.0
+      x-accepts:
+      - application/json
+      - text/event-stream
+    parameters:
+    - $ref: "#/components/parameters/TaskId"
+  /v1/tasks/{taskId}/screen:
+    get:
+      operationId: tasks.screen
+      parameters:
+      - $ref: "#/components/parameters/TaskId"
+      responses:
+        "200":
+          content:
+            image/jpeg:
+              schema:
+                format: binary
+                type: string
+          description: A JPEG of the tab.
+        "404":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: Watch — a picture of the task's browser tab now.
+      tags:
+      - tasks
+      x-chatpanel-sdk: manual
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.187.0
+      x-accepts:
+      - application/json
+      - image/jpeg
+    parameters:
+    - $ref: "#/components/parameters/TaskId"
+  /v1/tasks/{taskId}/steer:
+    parameters:
+    - $ref: "#/components/parameters/TaskId"
+    post:
+      operationId: tasks.steer
+      parameters:
+      - $ref: "#/components/parameters/TaskId"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/tasks_steer_request"
+        required: true
+      responses:
+        "200":
+          $ref: "#/components/responses/TaskResult"
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: Tell a task something while it runs; it reads it at its next step.
+      tags:
+      - tasks
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.187.0
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /v1/tasks/{taskId}/answer:
+    parameters:
+    - $ref: "#/components/parameters/TaskId"
+    post:
+      description: |
+        `takeover` takes done, skip or stop; `approve` takes allow, deny or stop; `question` takes
+        reply (with text) or stop. An ask answered elsewhere or expired is a 409. An ask nobody
+        answers within 30 minutes pauses the task — silence approves nothing.
+      operationId: tasks.answer
+      parameters:
+      - $ref: "#/components/parameters/TaskId"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/tasks_answer_request"
+        required: true
+      responses:
+        "200":
+          $ref: "#/components/responses/TaskResult"
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: Answer what a task waits on — one of the choices its need lists.
+      tags:
+      - tasks
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.187.0
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /v1/tasks/{taskId}/stop:
+    parameters:
+    - $ref: "#/components/parameters/TaskId"
+    post:
+      operationId: tasks.stop
+      parameters:
+      - $ref: "#/components/parameters/TaskId"
+      responses:
+        "200":
+          $ref: "#/components/responses/TaskResult"
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: "Stop a task, in any state that is not already final."
+      tags:
+      - tasks
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.187.0
+      x-accepts:
+      - application/json
+  /v1/tasks/{taskId}/resume:
+    parameters:
+    - $ref: "#/components/parameters/TaskId"
+    post:
+      operationId: tasks.resume
+      parameters:
+      - $ref: "#/components/parameters/TaskId"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/tasks_resume_request"
+        required: true
+      responses:
+        "200":
+          $ref: "#/components/responses/TaskResult"
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: "Let a paused task go on, optionally with more budget."
+      tags:
+      - tasks
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.187.0
+      x-content-type: application/json
+      x-accepts:
+      - application/json
   /v1/teams/runs:
     get:
       operationId: teams.listRuns
@@ -6924,6 +7297,15 @@ components:
         maxLength: 512
         type: string
       style: simple
+    TaskId:
+      explode: false
+      in: path
+      name: taskId
+      required: true
+      schema:
+        pattern: "^[A-Za-z0-9_-]{1,64}$"
+        type: string
+      style: simple
     RunId:
       explode: false
       in: path
@@ -6992,6 +7374,12 @@ components:
           schema:
             $ref: "#/components/schemas/ErrorResponse"
       description: The caller lacks the token this route needs.
+    TaskResult:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/inline_object_1"
+      description: The task's list row after the change.
     Removed:
       content:
         application/json:
@@ -7002,13 +7390,13 @@ components:
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/inline_object_1"
+            $ref: "#/components/schemas/inline_object_2"
       description: The run as it now stands.
     ProjectResult:
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/inline_object_2"
+            $ref: "#/components/schemas/inline_object_3"
       description: The project as it now stands.
   schemas:
     Context:
@@ -13819,6 +14207,283 @@ components:
           type: integer
       required:
       - event
+    TaskStatus:
+      enum:
+      - queued
+      - running
+      - waiting
+      - paused
+      - done
+      - failed
+      - stopped
+      type: string
+    TaskCreate:
+      example:
+        goal: goal
+        model: model
+        from: panel
+        budget:
+          steps: 40
+          minutes: 145
+      properties:
+        goal:
+          description: The person's own words.
+          maxLength: 4000
+          type: string
+        model:
+          description: The model to run it with; absent means the gateway's tasks.model.
+          type: string
+        from:
+          default: panel
+          enum:
+          - panel
+          - desktop
+          - cli
+          - channel
+          - schedule
+          - mcp
+          type: string
+        budget:
+          $ref: "#/components/schemas/TaskCreate_budget"
+      required:
+      - goal
+    TaskChoice:
+      properties:
+        choice:
+          enum:
+          - done
+          - skip
+          - allow
+          - deny
+          - reply
+          - stop
+          type: string
+        label:
+          description: "The card's words: I'm done, Skip, Allow, Deny, Reply, Stop\
+            \ task."
+          type: string
+      required:
+      - choice
+      - label
+    TaskNeed:
+      properties:
+        id:
+          description: Answer with this as needId.
+          type: string
+        kind:
+          enum:
+          - takeover
+          - approve
+          - question
+          type: string
+        prompt:
+          type: string
+        url:
+          type: string
+          nullable: true
+        expiresAt:
+          format: int64
+          type: integer
+        choices:
+          items:
+            $ref: "#/components/schemas/TaskChoice"
+          type: array
+          default: null
+      required:
+      - expiresAt
+      - id
+      - kind
+      - prompt
+    TaskSummary:
+      example:
+        id: id
+        title: title
+        from: from
+        status: queued
+        reason: reason
+        need: ""
+        steps: 0
+        budget:
+          steps: 6
+          minutes: 1
+        activeMs: 5
+        createdAt: 5
+        updatedAt: 2
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        from:
+          type: string
+        status:
+          $ref: "#/components/schemas/TaskStatus"
+        reason:
+          type: string
+          nullable: true
+        need:
+          allOf:
+          - $ref: "#/components/schemas/TaskNeed"
+          nullable: true
+        steps:
+          type: integer
+        budget:
+          $ref: "#/components/schemas/TaskSummary_budget"
+        activeMs:
+          format: int64
+          type: integer
+        createdAt:
+          format: int64
+          type: integer
+        updatedAt:
+          format: int64
+          type: integer
+      required:
+      - id
+      - status
+      - steps
+      - title
+    TaskLogLine:
+      example:
+        "n": 0
+        at: 6
+        kind: step
+        text: text
+      properties:
+        "n":
+          type: integer
+        at:
+          format: int64
+          type: integer
+        kind:
+          enum:
+          - step
+          - note
+          - steer
+          - ask
+          - answer
+          - error
+          - result
+          type: string
+        text:
+          type: string
+      required:
+      - at
+      - kind
+      - "n"
+      - text
+    Task:
+      additionalProperties: true
+      description: "The whole record (events agent-task.js), with its list row as\
+        \ `summary`."
+      example:
+        id: id
+        goal: goal
+        title: title
+        status: queued
+        result: result
+        reason: reason
+        log:
+        - "n": 0
+          at: 6
+          kind: step
+          text: text
+        - "n": 0
+          at: 6
+          kind: step
+          text: text
+        summary:
+          id: id
+          title: title
+          from: from
+          status: queued
+          reason: reason
+          need: ""
+          steps: 0
+          budget:
+            steps: 6
+            minutes: 1
+          activeMs: 5
+          createdAt: 5
+          updatedAt: 2
+      properties:
+        id:
+          type: string
+        goal:
+          type: string
+        title:
+          type: string
+        status:
+          $ref: "#/components/schemas/TaskStatus"
+        result:
+          type: string
+          nullable: true
+        reason:
+          type: string
+          nullable: true
+        log:
+          items:
+            $ref: "#/components/schemas/TaskLogLine"
+          type: array
+          default: null
+        summary:
+          $ref: "#/components/schemas/TaskSummary"
+      required:
+      - goal
+      - id
+      - log
+      - status
+    AgentBrowserStatus:
+      example:
+        available: true
+        running: true
+        headless: true
+        tabs: 7
+        reason: reason
+      properties:
+        available:
+          description: A Chromium-family browser is installed for tasks to use.
+          type: boolean
+        running:
+          type: boolean
+        headless:
+          type: boolean
+        tabs:
+          type: integer
+        reason:
+          type: string
+    TasksStreamEvent:
+      properties:
+        type:
+          enum:
+          - hello
+          - task
+          type: string
+        at:
+          description: On `hello`.
+          format: int64
+          type: integer
+        id:
+          description: The task that changed.
+          type: string
+        removed:
+          type: boolean
+      required:
+      - type
+    TaskEvent:
+      properties:
+        type:
+          enum:
+          - task
+          type: string
+        task:
+          $ref: "#/components/schemas/Task"
+        summary:
+          $ref: "#/components/schemas/TaskSummary"
+      required:
+      - summary
+      - task
+      - type
     TeamsStreamEvent:
       properties:
         type:
@@ -15409,6 +16074,138 @@ components:
       required:
       - ok
       - removed
+    tasks_list_200_response:
+      example:
+        ok: true
+        tasks:
+        - id: id
+          title: title
+          from: from
+          status: queued
+          reason: reason
+          need: ""
+          steps: 0
+          budget:
+            steps: 6
+            minutes: 1
+          activeMs: 5
+          createdAt: 5
+          updatedAt: 2
+        - id: id
+          title: title
+          from: from
+          status: queued
+          reason: reason
+          need: ""
+          steps: 0
+          budget:
+            steps: 6
+            minutes: 1
+          activeMs: 5
+          createdAt: 5
+          updatedAt: 2
+        browser:
+          available: true
+          running: true
+          headless: true
+          tabs: 7
+          reason: reason
+      properties:
+        ok:
+          type: boolean
+        tasks:
+          items:
+            $ref: "#/components/schemas/TaskSummary"
+          type: array
+          default: null
+        browser:
+          $ref: "#/components/schemas/AgentBrowserStatus"
+      required:
+      - ok
+      - tasks
+    tasks_show_request:
+      properties:
+        id:
+          type: string
+      required:
+      - id
+    tasks_get_200_response:
+      example:
+        ok: true
+        task:
+          id: id
+          goal: goal
+          title: title
+          status: queued
+          result: result
+          reason: reason
+          log:
+          - "n": 0
+            at: 6
+            kind: step
+            text: text
+          - "n": 0
+            at: 6
+            kind: step
+            text: text
+          summary:
+            id: id
+            title: title
+            from: from
+            status: queued
+            reason: reason
+            need: ""
+            steps: 0
+            budget:
+              steps: 6
+              minutes: 1
+            activeMs: 5
+            createdAt: 5
+            updatedAt: 2
+      properties:
+        ok:
+          type: boolean
+        task:
+          $ref: "#/components/schemas/Task"
+      required:
+      - ok
+      - task
+    tasks_steer_request:
+      properties:
+        text:
+          maxLength: 2000
+          type: string
+      required:
+      - text
+    tasks_answer_request:
+      properties:
+        needId:
+          type: string
+        choice:
+          enum:
+          - done
+          - skip
+          - allow
+          - deny
+          - reply
+          - stop
+          type: string
+        text:
+          maxLength: 600
+          type: string
+      required:
+      - choice
+      - needId
+    tasks_resume_request:
+      properties:
+        addSteps:
+          maximum: 500
+          minimum: 0
+          type: integer
+        addMinutes:
+          maximum: 240
+          minimum: 0
+          type: integer
     teams_listRuns_200_response:
       example:
         ok: true
@@ -18486,6 +19283,31 @@ components:
       required:
       - id
       - text
+    TaskCreate_budget:
+      example:
+        steps: 40
+        minutes: 145
+      properties:
+        steps:
+          default: 40
+          maximum: 500
+          minimum: 1
+          type: integer
+        minutes:
+          default: 20
+          description: Active minutes; time spent waiting on the person does not count.
+          maximum: 240
+          minimum: 1
+          type: integer
+    TaskSummary_budget:
+      example:
+        steps: 6
+        minutes: 1
+      properties:
+        steps:
+          type: integer
+        minutes:
+          type: integer
     AgentCard_supportedInterfaces_inner:
       example:
         url: url
@@ -18833,6 +19655,31 @@ components:
     inline_object_1:
       example:
         ok: true
+        task:
+          id: id
+          title: title
+          from: from
+          status: queued
+          reason: reason
+          need: ""
+          steps: 0
+          budget:
+            steps: 6
+            minutes: 1
+          activeMs: 5
+          createdAt: 5
+          updatedAt: 2
+      properties:
+        ok:
+          type: boolean
+        task:
+          $ref: "#/components/schemas/TaskSummary"
+      required:
+      - ok
+      - task
+    inline_object_2:
+      example:
+        ok: true
         run:
           id: id
           client: client
@@ -18858,7 +19705,7 @@ components:
       required:
       - ok
       - run
-    inline_object_2:
+    inline_object_3:
       example:
         ok: true
         project:

@@ -135,6 +135,7 @@ pub mod redaction_api;
 pub mod retrieval_api;
 pub mod runtime_api;
 pub mod skills_api;
+pub mod tasks_api;
 pub mod teams_api;
 pub mod threads_api;
 

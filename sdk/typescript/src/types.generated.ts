@@ -2053,6 +2053,98 @@ export interface HistoryStreamEvent {
   at?: number;
 }
 
+export type TaskStatus = "queued" | "running" | "waiting" | "paused" | "done" | "failed" | "stopped";
+
+export interface TaskCreate {
+  /** The person's own words. */
+  goal: string;
+  /** The model to run it with; absent means the gateway's tasks.model. */
+  model?: string;
+  from?: "panel" | "desktop" | "cli" | "channel" | "schedule" | "mcp";
+  budget?: {
+    steps?: number;
+    /** Active minutes; time spent waiting on the person does not count. */
+    minutes?: number;
+  };
+}
+
+export interface TaskChoice {
+  choice: "done" | "skip" | "allow" | "deny" | "reply" | "stop";
+  /** The card's words: I'm done, Skip, Allow, Deny, Reply, Stop task. */
+  label: string;
+}
+
+export interface TaskNeed {
+  /** Answer with this as needId. */
+  id: string;
+  kind: "takeover" | "approve" | "question";
+  prompt: string;
+  url?: string;
+  expiresAt: number;
+  choices?: Array<TaskChoice>;
+}
+
+export interface TaskSummary {
+  id: string;
+  title: string;
+  from?: string;
+  status: TaskStatus;
+  reason?: string;
+  need?: (TaskNeed);
+  steps: number;
+  budget?: {
+    steps?: number;
+    minutes?: number;
+  };
+  activeMs?: number;
+  createdAt?: number;
+  updatedAt?: number;
+}
+
+export interface TaskLogLine {
+  n: number;
+  at: number;
+  kind: "step" | "note" | "steer" | "ask" | "answer" | "error" | "result";
+  text: string;
+}
+
+/** The whole record (events agent-task.js), with its list row as `summary`. */
+export interface Task {
+  id: string;
+  goal: string;
+  title?: string;
+  status: TaskStatus;
+  result?: string;
+  reason?: string;
+  log: Array<TaskLogLine>;
+  summary?: TaskSummary;
+  [key: string]: unknown;
+}
+
+export interface AgentBrowserStatus {
+  /** A Chromium-family browser is installed for tasks to use. */
+  available?: boolean;
+  running?: boolean;
+  headless?: boolean;
+  tabs?: number;
+  reason?: string;
+}
+
+export interface TasksStreamEvent {
+  type: "hello" | "task";
+  /** On `hello`. */
+  at?: number;
+  /** The task that changed. */
+  id?: string;
+  removed?: boolean;
+}
+
+export interface TaskEvent {
+  type: "task";
+  task: Task;
+  summary: TaskSummary;
+}
+
 export interface TeamsStreamEvent {
   type: "hello" | "run";
   /** On `hello`. */

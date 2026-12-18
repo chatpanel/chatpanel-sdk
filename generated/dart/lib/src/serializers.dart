@@ -20,6 +20,7 @@ import 'package:chatpanel/src/model/a2a_agents200_response.dart';
 import 'package:chatpanel/src/model/a2a_card200_response.dart';
 import 'package:chatpanel/src/model/a2a_card_request.dart';
 import 'package:chatpanel/src/model/a2a_task_request.dart';
+import 'package:chatpanel/src/model/agent_browser_status.dart';
 import 'package:chatpanel/src/model/agent_card.dart';
 import 'package:chatpanel/src/model/agent_card_capabilities.dart';
 import 'package:chatpanel/src/model/agent_card_provider.dart';
@@ -163,6 +164,7 @@ import 'package:chatpanel/src/model/ingest_request_upserts_inner.dart';
 import 'package:chatpanel/src/model/inline_object.dart';
 import 'package:chatpanel/src/model/inline_object1.dart';
 import 'package:chatpanel/src/model/inline_object2.dart';
+import 'package:chatpanel/src/model/inline_object3.dart';
 import 'package:chatpanel/src/model/kb_access.dart';
 import 'package:chatpanel/src/model/kb_access_agents.dart';
 import 'package:chatpanel/src/model/kb_access_request.dart';
@@ -343,6 +345,23 @@ import 'package:chatpanel/src/model/smart_search_request.dart';
 import 'package:chatpanel/src/model/smart_search_response.dart';
 import 'package:chatpanel/src/model/tailscale_state.dart';
 import 'package:chatpanel/src/model/tailscale_state_row.dart';
+import 'package:chatpanel/src/model/task.dart';
+import 'package:chatpanel/src/model/task_choice.dart';
+import 'package:chatpanel/src/model/task_create.dart';
+import 'package:chatpanel/src/model/task_create_budget.dart';
+import 'package:chatpanel/src/model/task_event.dart';
+import 'package:chatpanel/src/model/task_log_line.dart';
+import 'package:chatpanel/src/model/task_need.dart';
+import 'package:chatpanel/src/model/task_status.dart';
+import 'package:chatpanel/src/model/task_summary.dart';
+import 'package:chatpanel/src/model/task_summary_budget.dart';
+import 'package:chatpanel/src/model/tasks_answer_request.dart';
+import 'package:chatpanel/src/model/tasks_get200_response.dart';
+import 'package:chatpanel/src/model/tasks_list200_response.dart';
+import 'package:chatpanel/src/model/tasks_resume_request.dart';
+import 'package:chatpanel/src/model/tasks_show_request.dart';
+import 'package:chatpanel/src/model/tasks_steer_request.dart';
+import 'package:chatpanel/src/model/tasks_stream_event.dart';
 import 'package:chatpanel/src/model/team_run.dart';
 import 'package:chatpanel/src/model/team_run_create.dart';
 import 'package:chatpanel/src/model/teams_answer_request.dart';
@@ -379,6 +398,7 @@ part 'serializers.g.dart';
   A2aCard200Response,
   A2aCardRequest,
   A2aTaskRequest,
+  AgentBrowserStatus,
   AgentCard,
   AgentCardCapabilities,
   AgentCardProvider,
@@ -522,6 +542,7 @@ part 'serializers.g.dart';
   InlineObject,
   InlineObject1,
   InlineObject2,
+  InlineObject3,
   KbAccess,
   KbAccessAgents,
   KbAccessRequest,
@@ -702,6 +723,23 @@ part 'serializers.g.dart';
   SmartSearchResponse,
   TailscaleState,
   TailscaleStateRow,
+  Task,
+  TaskChoice,
+  TaskCreate,
+  TaskCreateBudget,
+  TaskEvent,
+  TaskLogLine,
+  TaskNeed,
+  TaskStatus,
+  TaskSummary,
+  TaskSummaryBudget,
+  TasksAnswerRequest,
+  TasksGet200Response,
+  TasksList200Response,
+  TasksResumeRequest,
+  TasksShowRequest,
+  TasksSteerRequest,
+  TasksStreamEvent,
   TeamRun,
   TeamRunCreate,
   TeamsAnswerRequest,
@@ -851,6 +889,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<Context>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(TaskLogLine)]),
+        () => ListBuilder<TaskLogLine>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(Capability)]),
         () => ListBuilder<Capability>(),
       )
@@ -915,6 +957,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<FusionListFusionsInnerMembersInner>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(TaskSummary)]),
+        () => ListBuilder<TaskSummary>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ContextProviderEdit)]),
         () => ListBuilder<ContextProviderEdit>(),
       )
@@ -965,6 +1011,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbWholeGraphNodesInner)]),
         () => ListBuilder<KbWholeGraphNodesInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(TaskChoice)]),
+        () => ListBuilder<TaskChoice>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(Memory)]),

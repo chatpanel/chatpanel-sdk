@@ -33,6 +33,7 @@ import 'package:chatpanel/src/api/redaction_api.dart';
 import 'package:chatpanel/src/api/retrieval_api.dart';
 import 'package:chatpanel/src/api/runtime_api.dart';
 import 'package:chatpanel/src/api/skills_api.dart';
+import 'package:chatpanel/src/api/tasks_api.dart';
 import 'package:chatpanel/src/api/teams_api.dart';
 import 'package:chatpanel/src/api/threads_api.dart';
 
@@ -272,6 +273,12 @@ class Chatpanel {
   /// by doing that all interceptors will not be executed
   SkillsApi getSkillsApi() {
     return SkillsApi(dio, serializers);
+  }
+
+  /// Get TasksApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  TasksApi getTasksApi() {
+    return TasksApi(dio, serializers);
   }
 
   /// Get TeamsApi instance, base route and serializer can be overridden by a given but be careful,

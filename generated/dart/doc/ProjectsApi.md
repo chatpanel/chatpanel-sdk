@@ -23,7 +23,7 @@ Method | HTTP request | Description
 
 
 # **projectsAppendEvents**
-> InlineObject2 projectsAppendEvents(projectId, teamsAppendRunEventsRequest)
+> InlineObject3 projectsAppendEvents(projectId, teamsAppendRunEventsRequest)
 
 The executive loop appends (status, run.linked, run.spent, decision, report).
 
@@ -52,7 +52,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject2**](InlineObject2.md)
+[**InlineObject3**](InlineObject3.md)
 
 ### Authorization
 
@@ -113,7 +113,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **projectsCreate**
-> InlineObject2 projectsCreate(projectsCreateRequest)
+> InlineObject3 projectsCreate(projectsCreateRequest)
 
 Open a record (idempotent) or update the page.
 
@@ -140,7 +140,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject2**](InlineObject2.md)
+[**InlineObject3**](InlineObject3.md)
 
 ### Authorization
 
@@ -238,7 +238,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **projectsGet**
-> InlineObject2 projectsGet(projectId, events)
+> InlineObject3 projectsGet(projectId, events)
 
 The record — jobs, runs, spend, decisions, report.
 
@@ -267,7 +267,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject2**](InlineObject2.md)
+[**InlineObject3**](InlineObject3.md)
 
 ### Authorization
 
@@ -361,7 +361,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **projectsPatchJob**
-> InlineObject2 projectsPatchJob(projectId, jobId, projectsPatchJobRequest)
+> InlineObject3 projectsPatchJob(projectId, jobId, projectsPatchJobRequest)
 
 Move a job along its state machine.
 
@@ -392,7 +392,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject2**](InlineObject2.md)
+[**InlineObject3**](InlineObject3.md)
 
 ### Authorization
 
@@ -406,7 +406,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **projectsPostJob**
-> InlineObject2 projectsPostJob(projectId, projectsPostJobRequest)
+> InlineObject3 projectsPostJob(projectId, projectsPostJobRequest)
 
 Post a job.
 
@@ -435,7 +435,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject2**](InlineObject2.md)
+[**InlineObject3**](InlineObject3.md)
 
 ### Authorization
 

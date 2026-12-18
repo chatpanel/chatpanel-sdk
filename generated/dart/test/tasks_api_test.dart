@@ -1,0 +1,99 @@
+import 'package:test/test.dart';
+import 'package:chatpanel/chatpanel.dart';
+
+
+/// tests for TasksApi
+void main() {
+  final instance = Chatpanel().getTasksApi();
+
+  group(TasksApi, () {
+    // Answer what a task waits on — one of the choices its need lists.
+    //
+    // `takeover` takes done, skip or stop; `approve` takes allow, deny or stop; `question` takes reply (with text) or stop. An ask answered elsewhere or expired is a 409. An ask nobody answers within 30 minutes pauses the task — silence approves nothing. 
+    //
+    //Future<InlineObject1> tasksAnswer(String taskId, TasksAnswerRequest tasksAnswerRequest) async
+    test('test tasksAnswer', () async {
+      // TODO
+    });
+
+    // Start a task — a goal the agent carries out on its own, in a browser of its own.
+    //
+    // Queued at once and picked up by the gateway's task host, which runs it with every window closed and resumes it after a restart. The model is the one named here, else the gateway's `tasks.model`. A payment, a booking or sending the person's details waits for their Allow; a sign-in or a bot check shows the browser window and waits for I'm done. 
+    //
+    //Future<InlineObject1> tasksCreate(TaskCreate taskCreate) async
+    test('test tasksCreate', () async {
+      // TODO
+    });
+
+    // Remove a finished task; a live one is refused — stop it first.
+    //
+    //Future<PrefsDelete200Response> tasksDelete(String taskId) async
+    test('test tasksDelete', () async {
+      // TODO
+    });
+
+    // Follow one task live — the whole record now, then again on every move.
+    //
+    //Future<String> tasksFollow(String taskId) async
+    test('test tasksFollow', () async {
+      // TODO
+    });
+
+    // One task — the whole record — goal, step log, what it waits on, its result — and its list row.
+    //
+    //Future<TasksGet200Response> tasksGet(String taskId) async
+    test('test tasksGet', () async {
+      // TODO
+    });
+
+    // Agent tasks, newest first, as list rows — no goal, no log.
+    //
+    //Future<TasksList200Response> tasksList({ int limit }) async
+    test('test tasksList', () async {
+      // TODO
+    });
+
+    // Let a paused task go on, optionally with more budget.
+    //
+    //Future<InlineObject1> tasksResume(String taskId, TasksResumeRequest tasksResumeRequest) async
+    test('test tasksResume', () async {
+      // TODO
+    });
+
+    // Watch — a picture of the task's browser tab now.
+    //
+    //Future<Uint8List> tasksScreen(String taskId) async
+    test('test tasksScreen', () async {
+      // TODO
+    });
+
+    // Show a task's browser window on this computer — never from another device.
+    //
+    //Future<InlineObject1> tasksShow(TasksShowRequest tasksShowRequest) async
+    test('test tasksShow', () async {
+      // TODO
+    });
+
+    // Tell a task something while it runs; it reads it at its next step.
+    //
+    //Future<InlineObject1> tasksSteer(String taskId, TasksSteerRequest tasksSteerRequest) async
+    test('test tasksSteer', () async {
+      // TODO
+    });
+
+    // Stop a task, in any state that is not already final.
+    //
+    //Future<InlineObject1> tasksStop(String taskId) async
+    test('test tasksStop', () async {
+      // TODO
+    });
+
+    // Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed.
+    //
+    //Future<String> tasksStream() async
+    test('test tasksStream', () async {
+      // TODO
+    });
+
+  });
+}

@@ -148,6 +148,7 @@ export type OperationId = keyof typeof OPERATIONS;
 }
 
 // ------------------------------------------------------------------ Python types
+const PY_KEYWORDS = new Set(['False', 'None', 'True', 'and', 'as', 'assert', 'async', 'await', 'break', 'class', 'continue', 'def', 'del', 'elif', 'else', 'except', 'finally', 'for', 'from', 'global', 'if', 'import', 'in', 'is', 'lambda', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return', 'try', 'while', 'with', 'yield']);
 function pyType(s) {
   if (!s || Object.keys(s).length === 0) return 'Any';
   if (s.$ref) return `"${refName(s.$ref)}"`;
@@ -177,8 +178,19 @@ function pyTypes() {
     const isDict = s.type === 'object' && s.properties && !s.allOf && !s.oneOf;
     if (!isDict) { out += `${name} = ${pyType(s).replace(/^"(.+)"$/, '$1')}\n${s.description ? `"""${doc(s.description)}"""\n` : ''}\n`; continue; }
     const req = new Set(s.required || []);
-    out += `class ${name}(TypedDict, total=False):\n    """${doc(s.description) || name}"""\n`;
     const entries = Object.entries(s.properties);
+    // A key Python reserves (`from`) or cannot name cannot be a class field: those types take
+    // TypedDict's functional form, which accepts any string key.
+    if (entries.some(([k]) => PY_KEYWORDS.has(k) || !/^[A-Za-z_][A-Za-z0-9_]*$/.test(k))) {
+      out += `${name} = TypedDict(${JSON.stringify(name)}, {\n`;
+      for (const [k, v] of entries) {
+        const t = pyType(v);
+        out += `    ${JSON.stringify(k)}: ${req.has(k) ? t : `NotRequired[${t}]`},${v.description ? `  # ${doc(v.description)}` : ''}\n`;
+      }
+      out += `}, total=False)\n"""${doc(s.description) || name}"""\n\n\n`;
+      continue;
+    }
+    out += `class ${name}(TypedDict, total=False):\n    """${doc(s.description) || name}"""\n`;
     if (!entries.length) out += '    pass\n';
     for (const [k, v] of entries) {
       const t = pyType(v);

@@ -40,6 +40,17 @@ OPERATIONS: Dict[str, Operation] = {
     "prefs.put": Operation(id="prefs.put", method="POST", path="/v1/prefs", auth="open", since="0.6.77", stream=None, path_params=(), query_params=()),
     "prefs.delete": Operation(id="prefs.delete", method="DELETE", path="/v1/prefs", auth="open", since="0.6.77", stream=None, path_params=(), query_params=("section",)),
     "prefs.events": Operation(id="prefs.events", method="GET", path="/v1/prefs/events", auth="open", since="0.6.77", stream="sse", path_params=(), query_params=()),
+    "tasks.list": Operation(id="tasks.list", method="GET", path="/v1/tasks", auth="token", since="0.187.0", stream=None, path_params=(), query_params=("limit",)),
+    "tasks.create": Operation(id="tasks.create", method="POST", path="/v1/tasks", auth="token", since="0.187.0", stream=None, path_params=(), query_params=()),
+    "tasks.stream": Operation(id="tasks.stream", method="GET", path="/v1/tasks/stream", auth="token", since="0.187.0", stream="sse", path_params=(), query_params=()),
+    "tasks.show": Operation(id="tasks.show", method="POST", path="/v1/tasks/show", auth="token", since="0.187.0", stream=None, path_params=(), query_params=()),
+    "tasks.get": Operation(id="tasks.get", method="GET", path="/v1/tasks/{taskId}", auth="token", since="0.187.0", stream=None, path_params=("taskId",), query_params=()),
+    "tasks.delete": Operation(id="tasks.delete", method="DELETE", path="/v1/tasks/{taskId}", auth="token", since="0.187.0", stream=None, path_params=("taskId",), query_params=()),
+    "tasks.follow": Operation(id="tasks.follow", method="GET", path="/v1/tasks/{taskId}/events", auth="token", since="0.187.0", stream="sse", path_params=("taskId",), query_params=()),
+    "tasks.steer": Operation(id="tasks.steer", method="POST", path="/v1/tasks/{taskId}/steer", auth="token", since="0.187.0", stream=None, path_params=("taskId",), query_params=()),
+    "tasks.answer": Operation(id="tasks.answer", method="POST", path="/v1/tasks/{taskId}/answer", auth="token", since="0.187.0", stream=None, path_params=("taskId",), query_params=()),
+    "tasks.stop": Operation(id="tasks.stop", method="POST", path="/v1/tasks/{taskId}/stop", auth="token", since="0.187.0", stream=None, path_params=("taskId",), query_params=()),
+    "tasks.resume": Operation(id="tasks.resume", method="POST", path="/v1/tasks/{taskId}/resume", auth="token", since="0.187.0", stream=None, path_params=("taskId",), query_params=()),
     "teams.listRuns": Operation(id="teams.listRuns", method="GET", path="/v1/teams/runs", auth="open", since="0.6.78", stream=None, path_params=(), query_params=("limit", "team",)),
     "teams.createRun": Operation(id="teams.createRun", method="POST", path="/v1/teams/runs", auth="open", since="0.6.78", stream=None, path_params=(), query_params=()),
     "teams.stream": Operation(id="teams.stream", method="GET", path="/v1/teams/stream", auth="token", since="0.55.0", stream="sse", path_params=(), query_params=()),
@@ -381,6 +392,57 @@ class PrefsApi:
     def events(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Iterator[SseFrame["T.PrefsEvent"]]:
         """Live — which sections another client wrote. — Gateway 0.6.77+."""
         return self._rt.stream(OPERATIONS["prefs.events"], path={}, query=None, headers=headers, timeout=timeout)
+
+
+class TasksApi:
+    """Agent tasks — goals the agent carries out on its own, in a browser of its own, waiting on its person for sign-ins and payments."""
+
+    def __init__(self, rt: Runtime) -> None:
+        self._rt = rt
+
+    def list(self, query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Agent tasks, newest first, as list rows — no goal, no log. — Requires the gateway token. Gateway 0.187.0+."""
+        return self._rt.request(OPERATIONS["tasks.list"], path={}, query=query, headers=headers, body=None, timeout=timeout)
+
+    def create(self, body: "T.TaskCreate", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Start a task — a goal the agent carries out on its own, in a browser of its own. Queued at once and picked up by the gateway's task host, which runs it with every window closed and resumes it after a restart. The model is the one named here, else the gateway's `tasks.model`. A payment, a booking or sending the person's details waits for their Allow; a sign-in or a bot check shows the browser window and waits for I'm done. — Requires the gateway token. Gateway 0.187.0+."""
+        return self._rt.request(OPERATIONS["tasks.create"], path={}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def stream(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Iterator[SseFrame["T.TasksStreamEvent"]]:
+        """Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed. — Requires the gateway token. Gateway 0.187.0+."""
+        return self._rt.stream(OPERATIONS["tasks.stream"], path={}, query=None, headers=headers, timeout=timeout)
+
+    def show(self, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Show a task's browser window on this computer — never from another device. — Requires the gateway token. Gateway 0.187.0+."""
+        return self._rt.request(OPERATIONS["tasks.show"], path={}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def get(self, task_id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """One task — the whole record — goal, step log, what it waits on, its result — and its list row. — Requires the gateway token. Gateway 0.187.0+."""
+        return self._rt.request(OPERATIONS["tasks.get"], path={"taskId": task_id}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def delete(self, task_id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Remove a finished task; a live one is refused — stop it first. — Requires the gateway token. Gateway 0.187.0+."""
+        return self._rt.request(OPERATIONS["tasks.delete"], path={"taskId": task_id}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def follow(self, task_id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Iterator[SseFrame["T.TaskEvent"]]:
+        """Follow one task live — the whole record now, then again on every move. — Requires the gateway token. Gateway 0.187.0+."""
+        return self._rt.stream(OPERATIONS["tasks.follow"], path={"taskId": task_id}, query=None, headers=headers, timeout=timeout)
+
+    def steer(self, task_id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Tell a task something while it runs; it reads it at its next step. — Requires the gateway token. Gateway 0.187.0+."""
+        return self._rt.request(OPERATIONS["tasks.steer"], path={"taskId": task_id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def answer(self, task_id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Answer what a task waits on — one of the choices its need lists. `takeover` takes done, skip or stop; `approve` takes allow, deny or stop; `question` takes reply (with text) or stop. An ask answered elsewhere or expired is a 409. An ask nobody answers within 30 minutes pauses the task — silence approves nothing. — Requires the gateway token. Gateway 0.187.0+."""
+        return self._rt.request(OPERATIONS["tasks.answer"], path={"taskId": task_id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def stop(self, task_id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Stop a task, in any state that is not already final. — Requires the gateway token. Gateway 0.187.0+."""
+        return self._rt.request(OPERATIONS["tasks.stop"], path={"taskId": task_id}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def resume(self, task_id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Let a paused task go on, optionally with more budget. — Requires the gateway token. Gateway 0.187.0+."""
+        return self._rt.request(OPERATIONS["tasks.resume"], path={"taskId": task_id}, query=query, headers=headers, body=body, timeout=timeout)
 
 
 class TeamsApi:
@@ -1040,6 +1102,7 @@ class Api:
         self.memory = MemoryApi(rt)
         self.threads = ThreadsApi(rt)
         self.prefs = PrefsApi(rt)
+        self.tasks = TasksApi(rt)
         self.teams = TeamsApi(rt)
         self.projects = ProjectsApi(rt)
         self.agents = AgentsApi(rt)

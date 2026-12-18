@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**ok** | **Boolean** |  |  |
-|**run** | **TeamRun** |  |  |
+|**task** | [**TaskSummary**](TaskSummary.md) |  |  |
 
 
 
