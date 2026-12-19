@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { inspect } from 'node:util';
-import { ChatPanel, ForbiddenError, GatewayTooOldError, GatewayUnreachableError, InvalidRequestError, NotFoundError, ChatPanelError, OPERATIONS } from '../dist/index.js';
+import { ChatPanel, ForbiddenError, GatewayTooOldError, GatewayUnreachableError, InvalidRequestError, NotFoundError, ChatPanelError, OPERATIONS, buildApi } from '../dist/index.js';
 import { scripted, json, sse } from './scripted-gateway.mjs';
 
 test('refuses a non-loopback base URL unless allowRemote + https', () => {
@@ -222,4 +222,15 @@ test('an anonymous chat turn to an agent destination is a ForbiddenError with st
     try { for await (const _ of cp.chat.text({ model: 'codex', messages: [] })) { /* none */ } } catch (e) { threw = e; }
     assert.ok(threw instanceof ForbiddenError && threw.status === 401);
   } finally { await gw.close(); }
+});
+
+test('every generated group is on the client — a group in the contract is never undefined here', () => {
+  const cp = new ChatPanel();
+  for (const group of Object.keys(buildApi(cp.runtime))) {
+    const on = group === 'runtime' ? cp.engineRuntime : cp[group];
+    assert.ok(on && typeof on === 'object', `cp.${group} is missing`);
+  }
+  assert.equal(typeof cp.knowledge.search, 'function');
+  assert.equal(typeof cp.capabilities.rerank, 'function');
+  assert.equal(cp.runtime.baseUrl, 'http://127.0.0.1:4320', 'runtime stays the transport');
 });

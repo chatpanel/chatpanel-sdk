@@ -33,39 +33,26 @@ export function deltaText(frame: SseFrame<T.ChatCompletionChunk>): string {
   return typeof delta?.content === 'string' ? delta.content : '';
 }
 
+/** The generated groups (`history`, `knowledge`, `capabilities`, …), attached by the constructor. */
+export interface ChatPanel extends Omit<Api, 'chat' | 'runtime'> {}
+
 export class ChatPanel {
   readonly runtime: Runtime;
-  readonly gateway: Api['gateway'];
-  readonly models: Api['models'];
   readonly chat: Api['chat'] & {
     /** Stream just the text of a reply. Tool calls and usage frames are skipped; use `completionsStream` for those. */
     text(body: T.ChatCompletionRequest, opts?: Parameters<Api['chat']['completionsStream']>[1]): AsyncGenerator<string>;
   };
-  readonly redaction: Api['redaction'];
-  readonly history: Api['history'];
-  readonly memory: Api['memory'];
-  readonly prefs: Api['prefs'];
-  readonly teams: Api['teams'];
-  readonly projects: Api['projects'];
-  readonly agents: Api['agents'];
-  readonly engines: Api['engines'];
-  readonly skills: Api['skills'];
+  /** The generated `runtime` group (the gateway's model runtime), under this name because `runtime` is the transport. */
+  readonly engineRuntime: Api['runtime'];
 
   constructor(options: ChatPanelOptions = {}) {
     this.runtime = new Runtime(options);
     const api = buildApi(this.runtime);
-    this.gateway = api.gateway;
-    this.models = api.models;
-    this.redaction = api.redaction;
-    this.history = api.history;
-    this.memory = api.memory;
-    this.prefs = api.prefs;
-    this.teams = api.teams;
-    this.projects = api.projects;
-    this.agents = api.agents;
-    this.engines = api.engines;
-    this.skills = api.skills;
-    const chat = api.chat;
+    // Every generated group, so one added to the contract is never missing here: `knowledge`, `capabilities` and
+    // `retrieval` were generated and documented, yet undefined on the client, because this list was typed by hand.
+    const { chat, runtime, ...groups } = api;
+    Object.assign(this, groups);
+    this.engineRuntime = runtime;
     this.chat = Object.assign(chat, {
       async *text(body: T.ChatCompletionRequest, opts?: Parameters<Api['chat']['completionsStream']>[1]) {
         for await (const frame of chat.completionsStream(body, opts)) {
