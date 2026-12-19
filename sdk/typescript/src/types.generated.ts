@@ -1119,6 +1119,8 @@ export interface KbDocument {
   id: string;
   title: string;
   pages: number;
+  /** Pages past the reader's limit: in the file, not in the index (gateway 0.199.0+). */
+  unread?: number;
   /** Passages. */
   chunks: number;
   type?: string;
@@ -1375,6 +1377,114 @@ export interface KbSearchResponse {
   /** The query shapes searched. */
   queries: Array<string>;
   ms: number;
+}
+
+export interface KbExtractField {
+  id: string;
+  /** What the field is called; the id's words when absent. */
+  title?: string;
+  /** What it means — searched, and told to the model. */
+  description?: string;
+  section?: string;
+  type?: "string" | "number" | "integer" | "boolean" | "enum" | "date";
+  /** The choices of an `enum`. */
+  values?: Array<string>;
+  /** The field may hold several values; otherwise two for one case are a conflict. */
+  many?: boolean;
+  min?: number;
+  max?: number;
+  unit?: string;
+  /** Other words documents use for it. */
+  terms?: Array<string>;
+}
+
+/** `schema` or `fields`, one of them. */
+export interface KbExtractRequest {
+  /** Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit` and `x-terms` (the words documents use) are read too. */
+  schema?: {
+    [key: string]: unknown;
+  };
+  fields?: Array<KbExtractField>;
+  /** Only these ids, and everything under them. */
+  only?: Array<string>;
+  /** What every field is about, in the documents' words — searched, and told to the model. */
+  scope?: string;
+  /** A model (from `GET /v1/models`) that reads; token-gated. None: the map of evidence. */
+  model?: string;
+  /** Another model for the second look — a very small one calls all its own values right. */
+  checkModel?: string;
+  /** Only these documents. */
+  docs?: Array<string>;
+  /** As in a search. */
+  filters?: {
+    [key: string]: unknown;
+  };
+  /** Read at a time; the next as many when those state nothing. */
+  passages?: number;
+  parallel?: number;
+}
+
+export interface KbExtractCite {
+  passage: string;
+  kb?: string;
+  doc: string;
+  title?: string;
+  page: number;
+  /** The number printed on the page. */
+  label?: string;
+  section?: string;
+  cite?: string;
+  url?: string;
+  k?: string;
+  /** On a field's `passages`: the share of the field's own words it carries. */
+  cover?: number;
+}
+
+export interface KbExtractValue {
+  /** Typed as the field is; as written, when rejected. */
+  value: unknown;
+  unit?: string;
+  /** The case it is limited to, in the document's words. */
+  appliesTo?: string;
+  quote: string;
+  cite?: KbExtractCite;
+  /** The second look was read and did not refuse it. */
+  confirmed?: boolean;
+  /** On a rejected value: the check it failed. */
+  why?: string;
+  /** On one refused by the second look: what the quote is about. */
+  is?: string;
+}
+
+export interface KbExtractResult {
+  id: string;
+  title: string;
+  state: "found" | "conflict" | "not_stated" | "no_evidence" | "not_reached" | "error" | "evidence" | "weak";
+  values: Array<KbExtractValue>;
+  rejected: Array<KbExtractValue>;
+  passages: Array<KbExtractCite>;
+  error?: string;
+  /** What was searched, read and spent; `lost` says where a field with no value was lost (search, read, gate). */
+  trace: {
+    queries?: Array<string>;
+    read?: Array<string>;
+    rounds?: number;
+    calls?: number;
+    searchMs?: number;
+    modelMs?: number;
+    lost?: string;
+  };
+}
+
+export interface KbExtractResponse {
+  fields: Array<KbExtractResult>;
+  /** Counts only, no content: fields by state, values refused by reason, calls and time. */
+  report: {
+    [key: string]: unknown;
+  };
+  /** The fields not reached, for the next call's `only`. */
+  next: Array<string>;
+  model?: string;
 }
 
 export interface KbResearchRequest {

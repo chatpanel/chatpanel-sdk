@@ -740,6 +740,7 @@ class KbDocument(TypedDict, total=False):
     id: str
     title: str
     pages: int
+    unread: NotRequired[int]  # Pages past the reader's limit: in the file, not in the index (gateway 0.199.0+).
     chunks: int  # Passages.
     type: NotRequired[str]
     source: NotRequired[Dict[str, Any]]
@@ -921,6 +922,83 @@ class KbSearchResponse(TypedDict, total=False):
     lanes: Dict[str, Any]  # How many candidates each lane found.
     queries: List[str]  # The query shapes searched.
     ms: float
+
+
+class KbExtractField(TypedDict, total=False):
+    """KbExtractField"""
+    id: str
+    title: NotRequired[str]  # What the field is called; the id's words when absent.
+    description: NotRequired[str]  # What it means — searched, and told to the model.
+    section: NotRequired[str]
+    type: NotRequired[Literal["string", "number", "integer", "boolean", "enum", "date"]]
+    values: NotRequired[List[str]]  # The choices of an `enum`.
+    many: NotRequired[bool]  # The field may hold several values; otherwise two for one case are a conflict.
+    min: NotRequired[float]
+    max: NotRequired[float]
+    unit: NotRequired[str]
+    terms: NotRequired[List[str]]  # Other words documents use for it.
+
+
+class KbExtractRequest(TypedDict, total=False):
+    """`schema` or `fields`, one of them."""
+    schema: NotRequired[Dict[str, Any]]  # Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit` and `x-terms` (the words documents use) are read too.
+    fields: NotRequired[List["KbExtractField"]]
+    only: NotRequired[List[str]]  # Only these ids, and everything under them.
+    scope: NotRequired[str]  # What every field is about, in the documents' words — searched, and told to the model.
+    model: NotRequired[str]  # A model (from `GET /v1/models`) that reads; token-gated. None: the map of evidence.
+    checkModel: NotRequired[str]  # Another model for the second look — a very small one calls all its own values right.
+    docs: NotRequired[List[str]]  # Only these documents.
+    filters: NotRequired[Dict[str, Any]]  # As in a search.
+    passages: NotRequired[int]  # Read at a time; the next as many when those state nothing.
+    parallel: NotRequired[int]
+
+
+class KbExtractCite(TypedDict, total=False):
+    """KbExtractCite"""
+    passage: str
+    kb: NotRequired[str]
+    doc: str
+    title: NotRequired[str]
+    page: int
+    label: NotRequired[str]  # The number printed on the page.
+    section: NotRequired[str]
+    cite: NotRequired[str]
+    url: NotRequired[str]
+    k: NotRequired[str]
+    cover: NotRequired[float]  # On a field's `passages`: the share of the field's own words it carries.
+
+
+KbExtractValue = TypedDict("KbExtractValue", {
+    "value": Any,  # Typed as the field is; as written, when rejected.
+    "unit": NotRequired[str],
+    "appliesTo": NotRequired[str],  # The case it is limited to, in the document's words.
+    "quote": str,
+    "cite": NotRequired["KbExtractCite"],
+    "confirmed": NotRequired[bool],  # The second look was read and did not refuse it.
+    "why": NotRequired[str],  # On a rejected value: the check it failed.
+    "is": NotRequired[str],  # On one refused by the second look: what the quote is about.
+}, total=False)
+"""KbExtractValue"""
+
+
+class KbExtractResult(TypedDict, total=False):
+    """KbExtractResult"""
+    id: str
+    title: str
+    state: Literal["found", "conflict", "not_stated", "no_evidence", "not_reached", "error", "evidence", "weak"]
+    values: List["KbExtractValue"]
+    rejected: List["KbExtractValue"]
+    passages: List["KbExtractCite"]
+    error: NotRequired[str]
+    trace: Dict[str, Any]  # What was searched, read and spent; `lost` says where a field with no value was lost (search, read, gate).
+
+
+class KbExtractResponse(TypedDict, total=False):
+    """KbExtractResponse"""
+    fields: List["KbExtractResult"]
+    report: Dict[str, Any]  # Counts only, no content: fields by state, values refused by reason, calls and time.
+    next: List[str]  # The fields not reached, for the next call's `only`.
+    model: NotRequired[str]
 
 
 class KbResearchRequest(TypedDict, total=False):

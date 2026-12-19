@@ -2759,6 +2759,41 @@ paths:
           description: '`model` from a caller without the token (`forbidden`).'
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
         '404': { $ref: '#/components/responses/Error' }
+  /v1/kb/{id}/extract:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' }, description: The base id. }
+    post:
+      operationId: knowledge.extract
+      tags: [knowledge]
+      summary: A JSON Schema filled from a base — every value with the words that state it and where they are.
+      description: |
+        Each field of the schema is searched, read by `model` (TOKEN-GATED: the reading runs on this
+        gateway's own chat route) and checked in code: the quote is in the passage it cites, the value
+        is in the quote, its type, choices and bounds hold, and the words are not struck or repealed.
+        A second look then asks whether the quote is about the field at all. What fails comes back in
+        `rejected` with the reason. Every field ends in one `state`; a field the documents do not
+        answer is `not_stated`, never a guess, and two values for one case are a `conflict`, both
+        returned. A quote that stands is evidence, not proof: check what matters.
+        With no `model` the answer is the map — the passages where each field is answered, no model
+        called. One call takes 60 fields and about four minutes; `next` names the rest, for `only`.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.199.0'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/KbExtractRequest' }
+      responses:
+        '200':
+          description: The fields, in the schema's order, and the run in numbers.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KbExtractResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403':
+          description: '`model` from a caller without the token (`forbidden`).'
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+        '404': { $ref: '#/components/responses/Error' }
   /v1/kb/{id}/graph:
     parameters:
       - { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' }, description: The base id. }
@@ -5972,6 +6007,7 @@ components:
         id: { type: string }
         title: { type: string }
         pages: { type: integer }
+        unread: { type: integer, description: "Pages past the reader's limit: in the file, not in the index (gateway 0.199.0+)." }
         chunks: { type: integer, description: "Passages." }
         type: { type: string }
         source:
@@ -6204,6 +6240,95 @@ components:
             notes: { type: integer }
         queries: { type: array, items: { type: string }, description: "The query shapes searched." }
         ms: { type: number }
+    KbExtractField:
+      type: object
+      required: [id]
+      properties:
+        id: { type: string, maxLength: 300 }
+        title: { type: string, description: "What the field is called; the id's words when absent." }
+        description: { type: string, description: "What it means — searched, and told to the model." }
+        section: { type: string }
+        type: { type: string, enum: [string, number, integer, boolean, enum, date], default: string }
+        values: { type: array, items: { type: string }, description: "The choices of an `enum`." }
+        many: { type: boolean, default: false, description: "The field may hold several values; otherwise two for one case are a conflict." }
+        min: { type: number }
+        max: { type: number }
+        unit: { type: string }
+        terms: { type: array, maxItems: 12, items: { type: string }, description: "Other words documents use for it." }
+    KbExtractRequest:
+      type: object
+      description: "`schema` or `fields`, one of them."
+      properties:
+        schema: { type: object, additionalProperties: true, description: "Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit` and `x-terms` (the words documents use) are read too." }
+        fields: { type: array, maxItems: 5000, items: { $ref: '#/components/schemas/KbExtractField' } }
+        only: { type: array, items: { type: string }, description: "Only these ids, and everything under them." }
+        scope: { type: string, maxLength: 300, description: "What every field is about, in the documents' words — searched, and told to the model." }
+        model: { type: string, description: "A model (from `GET /v1/models`) that reads; token-gated. None: the map of evidence." }
+        checkModel: { type: string, description: "Another model for the second look — a very small one calls all its own values right." }
+        docs: { type: array, maxItems: 1000, items: { type: string }, description: "Only these documents." }
+        filters: { type: object, additionalProperties: true, description: "As in a search." }
+        passages: { type: integer, minimum: 1, maximum: 10, default: 5, description: "Read at a time; the next as many when those state nothing." }
+        parallel: { type: integer, minimum: 1, maximum: 4, default: 1 }
+    KbExtractCite:
+      type: object
+      required: [passage, doc, page]
+      properties:
+        passage: { type: string }
+        kb: { type: string }
+        doc: { type: string }
+        title: { type: string }
+        page: { type: integer }
+        label: { type: string, description: "The number printed on the page." }
+        section: { type: string }
+        cite: { type: string }
+        url: { type: string }
+        k: { type: string }
+        cover: { type: number, description: "On a field's `passages`: the share of the field's own words it carries." }
+    KbExtractValue:
+      type: object
+      required: [value, quote]
+      properties:
+        value: { description: "Typed as the field is; as written, when rejected." }
+        unit: { type: string }
+        appliesTo: { type: string, description: "The case it is limited to, in the document's words." }
+        quote: { type: string }
+        cite: { $ref: '#/components/schemas/KbExtractCite' }
+        confirmed: { type: boolean, description: "The second look was read and did not refuse it." }
+        why: { type: string, description: "On a rejected value: the check it failed." }
+        is: { type: string, description: "On one refused by the second look: what the quote is about." }
+    KbExtractResult:
+      type: object
+      required: [id, title, state, values, rejected, passages, trace]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        state: { type: string, enum: [found, conflict, not_stated, no_evidence, not_reached, error, evidence, weak] }
+        values: { type: array, items: { $ref: '#/components/schemas/KbExtractValue' } }
+        rejected: { type: array, items: { $ref: '#/components/schemas/KbExtractValue' } }
+        passages: { type: array, items: { $ref: '#/components/schemas/KbExtractCite' } }
+        error: { type: string }
+        trace:
+          type: object
+          description: "What was searched, read and spent; `lost` says where a field with no value was lost (search, read, gate)."
+          properties:
+            queries: { type: array, items: { type: string } }
+            read: { type: array, items: { type: string } }
+            rounds: { type: integer }
+            calls: { type: integer }
+            searchMs: { type: number }
+            modelMs: { type: number }
+            lost: { type: string }
+    KbExtractResponse:
+      type: object
+      required: [fields, report, next]
+      properties:
+        fields: { type: array, items: { $ref: '#/components/schemas/KbExtractResult' } }
+        report:
+          type: object
+          description: "Counts only, no content: fields by state, values refused by reason, calls and time."
+          additionalProperties: true
+        next: { type: array, items: { type: string }, description: "The fields not reached, for the next call's `only`." }
+        model: { type: string }
     KbResearchRequest:
       type: object
       required: [question]
