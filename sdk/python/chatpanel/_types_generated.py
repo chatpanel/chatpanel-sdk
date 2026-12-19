@@ -960,11 +960,18 @@ class KbExtractField(TypedDict, total=False):
     sameAs: NotRequired[str]  # The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+).
 
 
+class KbExtractCase(TypedDict, total=False):
+    """KbExtractCase"""
+    id: str
+    names: NotRequired[List[str]]  # Other ways the documents write it, besides the id.
+
+
 class KbExtractRequest(TypedDict, total=False):
     """`schema` or `fields`, one of them."""
     schema: NotRequired[Dict[str, Any]]  # Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use) and `x-same-as` (the path of the field it repeats) are read too.
     fields: NotRequired[List["KbExtractField"]]
-    only: NotRequired[List[str]]  # Only these ids, and everything under them.
+    only: NotRequired[List[str]]  # Only these: an id and everything under it, a pattern (`*.amount`), or a section's title (gateway 0.204.0+). A name that is no field is an error, never an empty run.
+    cases: NotRequired[List[Union[str, "KbExtractCase"]]]  # What every field is wanted for — plans, regions, models: a name, or `{ id, names }` where the documents write one several ways. Each is answered by itself (gateway 0.204.0+).
     scope: NotRequired[str]  # What every field is about, in the documents' words — searched, and told to the model.
     model: NotRequired[str]  # A model (from `GET /v1/models`) that reads; token-gated. None: the map of evidence.
     checkModel: NotRequired[str]  # Another model for the second look — a very small one calls all its own values right.
@@ -1016,6 +1023,7 @@ class KbExtractResult(TypedDict, total=False):
     passages: List["KbExtractCite"]
     error: NotRequired[str]
     sameAs: NotRequired[str]  # Answered by this field's lookup.
+    cases: NotRequired[List[Dict[str, Any]]]  # With `cases` asked: each by its state. `general`: no value of its own, and one that is limited to no case.
     more: NotRequired[bool]  # Its passages or its time ran out while they were still giving values: there may be more than these.
     trace: Dict[str, Any]  # What was searched, read and spent; `lost` says where a field with no value was lost (search, read, gate).
 
@@ -1023,7 +1031,7 @@ class KbExtractResult(TypedDict, total=False):
 class KbExtractResponse(TypedDict, total=False):
     """KbExtractResponse"""
     fields: List["KbExtractResult"]
-    report: Dict[str, Any]  # Counts only, no content: fields by state, values refused by reason, calls and time. With `filters.asOf`, `undated` names the documents relied on whose first day nobody stated.
+    report: Dict[str, Any]  # Counts only, no content: fields by state, values refused by reason, calls and time. With `filters.asOf`, `undated` names the documents relied on whose first day nobody stated. With `cases`, `casesLeft` names those time ran out on, field by field. `alike` pairs fields defined in the same words that are not declared `sameAs`.
     next: List[str]  # The fields not reached, for the next call's `only`.
     model: NotRequired[str]
 

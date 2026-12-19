@@ -1438,6 +1438,12 @@ export interface KbExtractField {
   sameAs?: string;
 }
 
+export interface KbExtractCase {
+  id: string;
+  /** Other ways the documents write it, besides the id. */
+  names?: Array<string>;
+}
+
 /** `schema` or `fields`, one of them. */
 export interface KbExtractRequest {
   /** Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use) and `x-same-as` (the path of the field it repeats) are read too. */
@@ -1445,8 +1451,10 @@ export interface KbExtractRequest {
     [key: string]: unknown;
   };
   fields?: Array<KbExtractField>;
-  /** Only these ids, and everything under them. */
+  /** Only these: an id and everything under it, a pattern (`*.amount`), or a section's title (gateway 0.204.0+). A name that is no field is an error, never an empty run. */
   only?: Array<string>;
+  /** What every field is wanted for — plans, regions, models: a name, or `{ id, names }` where the documents write one several ways. Each is answered by itself (gateway 0.204.0+). */
+  cases?: Array<string | KbExtractCase>;
   /** What every field is about, in the documents' words — searched, and told to the model. */
   scope?: string;
   /** A model (from `GET /v1/models`) that reads; token-gated. None: the map of evidence. */
@@ -1511,6 +1519,11 @@ export interface KbExtractResult {
   error?: string;
   /** Answered by this field's lookup. */
   sameAs?: string;
+  /** With `cases` asked: each by its state. `general`: no value of its own, and one that is limited to no case. */
+  cases?: Array<{
+    case: string;
+    state: "found" | "general" | "not_stated" | "not_reached" | "error" | "evidence" | "weak" | "no_evidence";
+  }>;
   /** Its passages or its time ran out while they were still giving values: there may be more than these. */
   more?: boolean;
   /** What was searched, read and spent; `lost` says where a field with no value was lost (search, read, gate). */
@@ -1531,7 +1544,7 @@ export interface KbExtractResult {
 
 export interface KbExtractResponse {
   fields: Array<KbExtractResult>;
-  /** Counts only, no content: fields by state, values refused by reason, calls and time. With `filters.asOf`, `undated` names the documents relied on whose first day nobody stated. */
+  /** Counts only, no content: fields by state, values refused by reason, calls and time. With `filters.asOf`, `undated` names the documents relied on whose first day nobody stated. With `cases`, `casesLeft` names those time ran out on, field by field. `alike` pairs fields defined in the same words that are not declared `sameAs`. */
   report: {
     [key: string]: unknown;
   };
