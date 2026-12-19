@@ -1198,6 +1198,20 @@ export interface KbCreateRequest {
   embed?: "auto" | "off";
 }
 
+/** The pages that carry a picture, known from a PDF's first reading, and what became of them (`knowledge.pictures`). */
+export interface KbDocumentPictures {
+  found: number;
+  described: number;
+  /** Looked at, and nothing to say: a logo, a border. */
+  nothing: number;
+  failed: number;
+  waiting: number;
+  /** Statements left out because a figure in them is not on the page. */
+  dropped: number;
+  /** The pages that ARE a picture and whose writing nobody has read: `3787-4007, 84`. */
+  unread?: string;
+}
+
 export interface KbDocument {
   id: string;
   title: string;
@@ -1208,6 +1222,7 @@ export interface KbDocument {
   only?: string;
   tables?: KbDocumentTables;
   guides?: Array<KbGuide>;
+  pictures?: KbDocumentPictures;
   /** Passages. */
   chunks: number;
   type?: string;
@@ -1614,6 +1629,8 @@ export interface KbPassage {
   date?: number;
   /** A note's. */
   status?: "proposed" | "accepted";
+  /** How many more passages of the same section say these very words (a caption on every sheet); only the first is returned. */
+  same?: number;
   /** A note's passage ids. */
   cites?: Array<string>;
 }
@@ -1631,6 +1648,8 @@ export interface KbSearchRequest {
   rerank?: boolean;
   /** Give each table passage its `table`, cell by cell, to draw it. `GET …/passages/{pid}` always has it. */
   tables?: boolean;
+  /** Words to count in every passage, not only the best. One with a capital or a figure is matched as written, any other in either case. */
+  count?: Array<string>;
   budgetMs?: number;
   filters?: KbFilters;
   /** The order of authority, over the base's own: each step down costs a passage a few places. */
@@ -1652,6 +1671,41 @@ export interface KbSearchResponse {
   /** The query shapes searched. */
   queries: Array<string>;
   ms: number;
+  /** Pages this search could not see. Absent when there are none. */
+  unread?: Array<KbUnread>;
+  /** One for each word of the request's `count`, in its order. */
+  count?: Array<KbWordCount>;
+}
+
+/** A document's pages that are a picture — a scan, a map sheet with a caption — whose writing is in no passage. */
+export interface KbUnread {
+  doc: string;
+  title: string;
+  /** How many pages. */
+  n: number;
+  /** Which, the longest runs first: `3787-4007, 84`; ends in `…` when cut. */
+  pages: string;
+}
+
+export interface KbWordCount {
+  word: string;
+  /** How often it stands in the passages. */
+  places: number;
+  /** On how many pages. */
+  pages: number;
+  /** The first of those pages. */
+  on: Array<number>;
+  /** The word with what is joined to it (`LR3`, `LR3-40 (M)`), the most frequent first. */
+  forms: Array<{
+    text: string;
+    n: number;
+    /** Where it stands first. */
+    page: number;
+    /** The passage it stands in first. */
+    id: string;
+  }>;
+  /** Forms not listed. */
+  more?: number;
 }
 
 export interface KbExtractField {

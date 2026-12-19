@@ -799,6 +799,17 @@ class KbCreateRequest(TypedDict, total=False):
     embed: NotRequired[Literal["auto", "off"]]  # `off`: words and graph only, no vectors.
 
 
+class KbDocumentPictures(TypedDict, total=False):
+    """The pages that carry a picture, known from a PDF's first reading, and what became of them (`knowledge.pictures`)."""
+    found: int
+    described: int
+    nothing: int  # Looked at, and nothing to say: a logo, a border.
+    failed: int
+    waiting: int
+    dropped: int  # Statements left out because a figure in them is not on the page.
+    unread: NotRequired[str]  # The pages that ARE a picture and whose writing nobody has read: `3787-4007, 84`.
+
+
 class KbDocument(TypedDict, total=False):
     """KbDocument"""
     id: str
@@ -808,6 +819,7 @@ class KbDocument(TypedDict, total=False):
     only: NotRequired[str]  # The pages that were read, when only some were asked for.
     tables: NotRequired["KbDocumentTables"]
     guides: NotRequired[List["KbGuide"]]
+    pictures: NotRequired["KbDocumentPictures"]
     chunks: int  # Passages.
     type: NotRequired[str]
     source: NotRequired[Dict[str, Any]]
@@ -1097,6 +1109,7 @@ class KbPassage(TypedDict, total=False):
     origin: NotRequired[str]  # Of one of the person's records, as a model is told it: `meeting, 2026-11-03`.
     date: NotRequired[int]  # Of one of the person's records.
     status: NotRequired[Literal["proposed", "accepted"]]  # A note's.
+    same: NotRequired[int]  # How many more passages of the same section say these very words (a caption on every sheet); only the first is returned.
     cites: NotRequired[List[str]]  # A note's passage ids.
 
 
@@ -1109,6 +1122,7 @@ class KbSearchRequest(TypedDict, total=False):
     queries: NotRequired[List[str]]  # The caller's own phrasings, searched too.
     rerank: NotRequired[bool]  # `false`: skip the reranker.
     tables: NotRequired[bool]  # Give each table passage its `table`, cell by cell, to draw it. `GET …/passages/{pid}` always has it.
+    count: NotRequired[List[str]]  # Words to count in every passage, not only the best. One with a capital or a figure is matched as written, any other in either case.
     budgetMs: NotRequired[float]
     filters: NotRequired["KbFilters"]
     prefer: NotRequired[List["KbPreferGroup"]]  # The order of authority, over the base's own: each step down costs a passage a few places.
@@ -1122,6 +1136,26 @@ class KbSearchResponse(TypedDict, total=False):
     lanes: Dict[str, Any]  # How many candidates each lane found.
     queries: List[str]  # The query shapes searched.
     ms: float
+    unread: NotRequired[List["KbUnread"]]  # Pages this search could not see. Absent when there are none.
+    count: NotRequired[List["KbWordCount"]]  # One for each word of the request's `count`, in its order.
+
+
+class KbUnread(TypedDict, total=False):
+    """A document's pages that are a picture — a scan, a map sheet with a caption — whose writing is in no passage."""
+    doc: str
+    title: str
+    n: int  # How many pages.
+    pages: str  # Which, the longest runs first: `3787-4007, 84`; ends in `…` when cut.
+
+
+class KbWordCount(TypedDict, total=False):
+    """KbWordCount"""
+    word: str
+    places: int  # How often it stands in the passages.
+    pages: int  # On how many pages.
+    on: List[int]  # The first of those pages.
+    forms: List[Dict[str, Any]]  # The word with what is joined to it (`LR3`, `LR3-40 (M)`), the most frequent first.
+    more: NotRequired[int]  # Forms not listed.
 
 
 class KbExtractField(TypedDict, total=False):

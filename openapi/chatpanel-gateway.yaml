@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.80.0
+  version: 0.81.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -2709,6 +2709,11 @@ paths:
         it), `scores` (each lane's own, comparable within one query) and `cite` as the model is
         told to write it (`[report.pdf p.12]`). `docs` scopes to documents; `queries` adds the
         caller's own phrasings.
+
+        The best passages cannot answer "how many" or "list all": `count` reads EVERY passage for
+        the words given and says how often each stands, on which pages and in which forms. `unread`
+        names the pages that are pictures nobody has read (`knowledge.pictures` reads them), so what
+        a search could not see is never taken for what is not there.
       x-chatpanel-auth: open
       x-chatpanel-since: '0.101.0'
       requestBody:
@@ -6251,6 +6256,18 @@ components:
         id: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$', description: "Chosen by the caller; made up when absent." }
         name: { type: string, maxLength: 120 }
         embed: { type: string, enum: [auto, off], default: auto, description: "`off`: words and graph only, no vectors." }
+    KbDocumentPictures:
+      type: object
+      required: [found, described, nothing, failed, waiting, dropped]
+      description: "The pages that carry a picture, known from a PDF's first reading, and what became of them (`knowledge.pictures`)."
+      properties:
+        found: { type: integer }
+        described: { type: integer }
+        nothing: { type: integer, description: "Looked at, and nothing to say: a logo, a border." }
+        failed: { type: integer }
+        waiting: { type: integer }
+        dropped: { type: integer, description: "Statements left out because a figure in them is not on the page." }
+        unread: { type: string, description: "The pages that ARE a picture and whose writing nobody has read: `3787-4007, 84`." }
     KbDocument:
       type: object
       required: [id, title, pages, chunks]
@@ -6262,6 +6279,7 @@ components:
         only: { type: string, description: "The pages that were read, when only some were asked for." }
         tables: { $ref: '#/components/schemas/KbDocumentTables', x-chatpanel-since: '0.214.0' }
         guides: { type: array, items: { $ref: '#/components/schemas/KbGuide' }, x-chatpanel-since: '0.214.0' }
+        pictures: { $ref: '#/components/schemas/KbDocumentPictures', x-chatpanel-since: '0.217.0' }
         chunks: { type: integer, description: "Passages." }
         type: { type: string }
         source:
@@ -6610,6 +6628,7 @@ components:
         origin: { type: string, x-chatpanel-since: '0.184.0', description: "Of one of the person's records, as a model is told it: `meeting, 2026-11-03`." }
         date: { type: integer, format: int64, x-chatpanel-since: '0.184.0', description: "Of one of the person's records." }
         status: { type: string, enum: [proposed, accepted], description: "A note's." }
+        same: { type: integer, x-chatpanel-since: '0.217.0', description: "How many more passages of the same section say these very words (a caption on every sheet); only the first is returned." }
         cites: { type: array, items: { type: string }, description: "A note's passage ids." }
     KbSearchRequest:
       type: object
@@ -6622,6 +6641,7 @@ components:
         queries: { type: array, items: { type: string }, maxItems: 6, description: "The caller's own phrasings, searched too." }
         rerank: { type: boolean, default: true, description: "`false`: skip the reranker." }
         tables: { type: boolean, default: false, x-chatpanel-since: '0.214.0', description: "Give each table passage its `table`, cell by cell, to draw it. `GET …/passages/{pid}` always has it." }
+        count: { type: array, maxItems: 60, items: { type: string, maxLength: 80 }, x-chatpanel-since: '0.217.0', description: "Words to count in every passage, not only the best. One with a capital or a figure is matched as written, any other in either case." }
         budgetMs: { type: number, minimum: 0 }
         filters: { $ref: '#/components/schemas/KbFilters' }
         prefer: { type: array, maxItems: 10, items: { $ref: '#/components/schemas/KbPreferGroup' }, x-chatpanel-since: '0.207.0', description: "The order of authority, over the base's own: each step down costs a passage a few places." }
@@ -6642,6 +6662,37 @@ components:
             notes: { type: integer }
         queries: { type: array, items: { type: string }, description: "The query shapes searched." }
         ms: { type: number }
+        unread: { type: array, items: { $ref: '#/components/schemas/KbUnread' }, x-chatpanel-since: '0.217.0', description: "Pages this search could not see. Absent when there are none." }
+        count: { type: array, items: { $ref: '#/components/schemas/KbWordCount' }, x-chatpanel-since: '0.217.0', description: "One for each word of the request's `count`, in its order." }
+    KbUnread:
+      type: object
+      required: [doc, title, n, pages]
+      description: "A document's pages that are a picture — a scan, a map sheet with a caption — whose writing is in no passage."
+      properties:
+        doc: { type: string }
+        title: { type: string }
+        n: { type: integer, description: "How many pages." }
+        pages: { type: string, description: "Which, the longest runs first: `3787-4007, 84`; ends in `…` when cut." }
+    KbWordCount:
+      type: object
+      required: [word, places, pages, on, forms]
+      properties:
+        word: { type: string }
+        places: { type: integer, description: "How often it stands in the passages." }
+        pages: { type: integer, description: "On how many pages." }
+        on: { type: array, items: { type: integer }, description: "The first of those pages." }
+        forms:
+          type: array
+          description: "The word with what is joined to it (`LR3`, `LR3-40 (M)`), the most frequent first."
+          items:
+            type: object
+            required: [text, n, page, id]
+            properties:
+              text: { type: string }
+              n: { type: integer }
+              page: { type: integer, description: "Where it stands first." }
+              id: { type: string, description: "The passage it stands in first." }
+        more: { type: integer, description: "Forms not listed." }
     KbExtractField:
       type: object
       required: [id]

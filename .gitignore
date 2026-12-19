@@ -1,4 +1,5 @@
-node_modules/
+# No slash: a link of that name is one too.
+node_modules
 dist/
 *.map
 __pycache__/
