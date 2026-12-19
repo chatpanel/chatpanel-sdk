@@ -165,6 +165,7 @@ import 'package:chatpanel/src/model/inline_object.dart';
 import 'package:chatpanel/src/model/inline_object1.dart';
 import 'package:chatpanel/src/model/inline_object2.dart';
 import 'package:chatpanel/src/model/inline_object3.dart';
+import 'package:chatpanel/src/model/inline_object4.dart';
 import 'package:chatpanel/src/model/kb_access.dart';
 import 'package:chatpanel/src/model/kb_access_agents.dart';
 import 'package:chatpanel/src/model/kb_access_request.dart';
@@ -312,6 +313,13 @@ import 'package:chatpanel/src/model/research_response_rows_inner.dart';
 import 'package:chatpanel/src/model/retrieval_read_alias200_response.dart';
 import 'package:chatpanel/src/model/retrieval_search_alias200_response.dart';
 import 'package:chatpanel/src/model/retrieval_search_alias200_response_data_inner.dart';
+import 'package:chatpanel/src/model/routine.dart';
+import 'package:chatpanel/src/model/routine_budget.dart';
+import 'package:chatpanel/src/model/routine_create.dart';
+import 'package:chatpanel/src/model/routine_create_budget.dart';
+import 'package:chatpanel/src/model/routine_patch.dart';
+import 'package:chatpanel/src/model/routines_list200_response.dart';
+import 'package:chatpanel/src/model/routines_run200_response.dart';
 import 'package:chatpanel/src/model/run_event.dart';
 import 'package:chatpanel/src/model/runtime_action_result.dart';
 import 'package:chatpanel/src/model/runtime_add_plugin_request.dart';
@@ -329,6 +337,7 @@ import 'package:chatpanel/src/model/runtime_recipe_draft.dart';
 import 'package:chatpanel/src/model/runtime_recipe_projector.dart';
 import 'package:chatpanel/src/model/runtime_recipe_quants_inner.dart';
 import 'package:chatpanel/src/model/runtime_service_request.dart';
+import 'package:chatpanel/src/model/schedule.dart';
 import 'package:chatpanel/src/model/search_filters.dart';
 import 'package:chatpanel/src/model/search_hit.dart';
 import 'package:chatpanel/src/model/search_request.dart';
@@ -355,7 +364,6 @@ import 'package:chatpanel/src/model/task_log_line.dart';
 import 'package:chatpanel/src/model/task_need.dart';
 import 'package:chatpanel/src/model/task_status.dart';
 import 'package:chatpanel/src/model/task_summary.dart';
-import 'package:chatpanel/src/model/task_summary_budget.dart';
 import 'package:chatpanel/src/model/tasks_answer_request.dart';
 import 'package:chatpanel/src/model/tasks_get200_response.dart';
 import 'package:chatpanel/src/model/tasks_list200_response.dart';
@@ -545,6 +553,7 @@ part 'serializers.g.dart';
   InlineObject1,
   InlineObject2,
   InlineObject3,
+  InlineObject4,
   KbAccess,
   KbAccessAgents,
   KbAccessRequest,
@@ -692,6 +701,13 @@ part 'serializers.g.dart';
   RetrievalReadAlias200Response,
   RetrievalSearchAlias200Response,
   RetrievalSearchAlias200ResponseDataInner,
+  Routine,
+  RoutineBudget,
+  RoutineCreate,
+  RoutineCreateBudget,
+  RoutinePatch,
+  RoutinesList200Response,
+  RoutinesRun200Response,
   RunEvent,
   RuntimeActionResult,
   RuntimeAddPluginRequest,
@@ -709,6 +725,7 @@ part 'serializers.g.dart';
   RuntimeRecipeProjector,
   RuntimeRecipeQuantsInner,
   RuntimeServiceRequest,
+  Schedule,
   SearchFilters,$SearchFilters,
   SearchHit,
   SearchRequest,
@@ -735,7 +752,6 @@ part 'serializers.g.dart';
   TaskNeed,
   TaskStatus,
   TaskSummary,
-  TaskSummaryBudget,
   TasksAnswerRequest,
   TasksGet200Response,
   TasksList200Response,
@@ -963,6 +979,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(TaskSummary)]),
         () => ListBuilder<TaskSummary>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(Routine)]),
+        () => ListBuilder<Routine>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ContextProviderEdit)]),

@@ -28,7 +28,7 @@ import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.apis.TasksApi
 import net.chatpanel.sdk.models.ErrorResponse
-import net.chatpanel.sdk.models.InlineObject1
+import net.chatpanel.sdk.models.InlineObject2
 import net.chatpanel.sdk.models.PrefsDelete200Response
 import net.chatpanel.sdk.models.TaskCreate
 import net.chatpanel.sdk.models.TasksAnswerRequest
@@ -49,7 +49,7 @@ class TasksApiTest : ShouldSpec() {
             // uncomment below to test tasksAnswer
             //val taskId : kotlin.String = taskId_example // kotlin.String | 
             //val tasksAnswerRequest : TasksAnswerRequest =  // TasksAnswerRequest | 
-            //val result : InlineObject1 = apiInstance.tasksAnswer(taskId, tasksAnswerRequest)
+            //val result : InlineObject2 = apiInstance.tasksAnswer(taskId, tasksAnswerRequest)
             //result shouldBe ("TODO")
         }
 
@@ -57,7 +57,7 @@ class TasksApiTest : ShouldSpec() {
         should("test tasksCreate") {
             // uncomment below to test tasksCreate
             //val taskCreate : TaskCreate =  // TaskCreate | 
-            //val result : InlineObject1 = apiInstance.tasksCreate(taskCreate)
+            //val result : InlineObject2 = apiInstance.tasksCreate(taskCreate)
             //result shouldBe ("TODO")
         }
 
@@ -98,7 +98,7 @@ class TasksApiTest : ShouldSpec() {
             // uncomment below to test tasksResume
             //val taskId : kotlin.String = taskId_example // kotlin.String | 
             //val tasksResumeRequest : TasksResumeRequest =  // TasksResumeRequest | 
-            //val result : InlineObject1 = apiInstance.tasksResume(taskId, tasksResumeRequest)
+            //val result : InlineObject2 = apiInstance.tasksResume(taskId, tasksResumeRequest)
             //result shouldBe ("TODO")
         }
 
@@ -115,7 +115,7 @@ class TasksApiTest : ShouldSpec() {
             // uncomment below to test tasksSetApprovals
             //val taskId : kotlin.String = taskId_example // kotlin.String | 
             //val tasksSetApprovalsRequest : TasksSetApprovalsRequest =  // TasksSetApprovalsRequest | 
-            //val result : InlineObject1 = apiInstance.tasksSetApprovals(taskId, tasksSetApprovalsRequest)
+            //val result : InlineObject2 = apiInstance.tasksSetApprovals(taskId, tasksSetApprovalsRequest)
             //result shouldBe ("TODO")
         }
 
@@ -123,7 +123,7 @@ class TasksApiTest : ShouldSpec() {
         should("test tasksShow") {
             // uncomment below to test tasksShow
             //val tasksShowRequest : TasksShowRequest =  // TasksShowRequest | 
-            //val result : InlineObject1 = apiInstance.tasksShow(tasksShowRequest)
+            //val result : InlineObject2 = apiInstance.tasksShow(tasksShowRequest)
             //result shouldBe ("TODO")
         }
 
@@ -132,7 +132,7 @@ class TasksApiTest : ShouldSpec() {
             // uncomment below to test tasksSteer
             //val taskId : kotlin.String = taskId_example // kotlin.String | 
             //val tasksSteerRequest : TasksSteerRequest =  // TasksSteerRequest | 
-            //val result : InlineObject1 = apiInstance.tasksSteer(taskId, tasksSteerRequest)
+            //val result : InlineObject2 = apiInstance.tasksSteer(taskId, tasksSteerRequest)
             //result shouldBe ("TODO")
         }
 
@@ -140,7 +140,7 @@ class TasksApiTest : ShouldSpec() {
         should("test tasksStop") {
             // uncomment below to test tasksStop
             //val taskId : kotlin.String = taskId_example // kotlin.String | 
-            //val result : InlineObject1 = apiInstance.tasksStop(taskId)
+            //val result : InlineObject2 = apiInstance.tasksStop(taskId)
             //result shouldBe ("TODO")
         }
 

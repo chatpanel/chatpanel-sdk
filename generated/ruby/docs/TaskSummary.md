@@ -12,7 +12,7 @@
 | **approvals** | [**TaskApprovals**](TaskApprovals.md) |  | [optional][default to &#39;ask&#39;] |
 | **need** | [**TaskNeed**](TaskNeed.md) |  | [optional] |
 | **steps** | **Integer** |  |  |
-| **budget** | [**TaskSummaryBudget**](TaskSummaryBudget.md) |  | [optional] |
+| **budget** | [**RoutineBudget**](RoutineBudget.md) |  | [optional] |
 | **active_ms** | **Integer** |  | [optional] |
 | **created_at** | **Integer** |  | [optional] |
 | **updated_at** | **Integer** |  | [optional] |

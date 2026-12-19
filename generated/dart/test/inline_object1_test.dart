@@ -12,8 +12,8 @@ void main() {
       // TODO
     });
 
-    // TaskSummary task
-    test('to test the property `task`', () async {
+    // Routine routine
+    test('to test the property `routine`', () async {
       // TODO
     });
 

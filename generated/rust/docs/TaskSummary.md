@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **approvals** | Option<[**models::TaskApprovals**](TaskApprovals.md)> |  | [optional]
 **need** | Option<[**models::TaskNeed**](TaskNeed.md)> |  | [optional]
 **steps** | **i32** |  | 
-**budget** | Option<[**models::TaskSummaryBudget**](TaskSummaryBudget.md)> |  | [optional]
+**budget** | Option<[**models::RoutineBudget**](RoutineBudget.md)> |  | [optional]
 **active_ms** | Option<**i64**> |  | [optional]
 **created_at** | Option<**i64**> |  | [optional]
 **updated_at** | Option<**i64**> |  | [optional]

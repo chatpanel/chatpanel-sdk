@@ -28,7 +28,7 @@ import okhttp3.Call
 import okhttp3.HttpUrl
 
 import net.chatpanel.sdk.models.ErrorResponse
-import net.chatpanel.sdk.models.InlineObject1
+import net.chatpanel.sdk.models.InlineObject2
 import net.chatpanel.sdk.models.PrefsDelete200Response
 import net.chatpanel.sdk.models.TaskCreate
 import net.chatpanel.sdk.models.TasksAnswerRequest
@@ -69,7 +69,7 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * &#x60;takeover&#x60; takes done, skip or stop; &#x60;approve&#x60; takes allow, deny or stop; &#x60;question&#x60; takes reply (with text) or stop. An ask answered elsewhere or expired is a 409. An ask nobody answers within 30 minutes pauses the task — silence approves nothing.  &#x60;via: channel&#x60; marks an answer relayed from a chat app (Telegram), which is not end-to-end encrypted: it may say no to anything, but &#x60;allow&#x60; on an approval whose &#x60;commit&#x60; is always asked (pay, book, delete, signin, account, publish) or unknown is a 400 — that yes is given only in ChatPanel itself. Since 0.189.0. 
      * @param taskId 
      * @param tasksAnswerRequest 
-     * @return InlineObject1
+     * @return InlineObject2
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -78,11 +78,11 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun tasksAnswer(taskId: kotlin.String, tasksAnswerRequest: TasksAnswerRequest) : InlineObject1 {
+    fun tasksAnswer(taskId: kotlin.String, tasksAnswerRequest: TasksAnswerRequest) : InlineObject2 {
         val localVarResponse = tasksAnswerWithHttpInfo(taskId = taskId, tasksAnswerRequest = tasksAnswerRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject1
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject2
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -102,16 +102,16 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * &#x60;takeover&#x60; takes done, skip or stop; &#x60;approve&#x60; takes allow, deny or stop; &#x60;question&#x60; takes reply (with text) or stop. An ask answered elsewhere or expired is a 409. An ask nobody answers within 30 minutes pauses the task — silence approves nothing.  &#x60;via: channel&#x60; marks an answer relayed from a chat app (Telegram), which is not end-to-end encrypted: it may say no to anything, but &#x60;allow&#x60; on an approval whose &#x60;commit&#x60; is always asked (pay, book, delete, signin, account, publish) or unknown is a 400 — that yes is given only in ChatPanel itself. Since 0.189.0. 
      * @param taskId 
      * @param tasksAnswerRequest 
-     * @return ApiResponse<InlineObject1?>
+     * @return ApiResponse<InlineObject2?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun tasksAnswerWithHttpInfo(taskId: kotlin.String, tasksAnswerRequest: TasksAnswerRequest) : ApiResponse<InlineObject1?> {
+    fun tasksAnswerWithHttpInfo(taskId: kotlin.String, tasksAnswerRequest: TasksAnswerRequest) : ApiResponse<InlineObject2?> {
         val localVariableConfig = tasksAnswerRequestConfig(taskId = taskId, tasksAnswerRequest = tasksAnswerRequest)
 
-        return request<TasksAnswerRequest, InlineObject1>(
+        return request<TasksAnswerRequest, InlineObject2>(
             localVariableConfig
         )
     }
@@ -145,7 +145,7 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * Start a task — a goal the agent carries out on its own, in a browser of its own.
      * Queued at once and picked up by the gateway&#39;s task host, which runs it with every window closed and resumes it after a restart. The model is the one named here, else the gateway&#39;s &#x60;tasks.model&#x60;. A payment, a booking or sending the person&#39;s details waits for their Allow; a sign-in or a bot check shows the browser window and waits for I&#39;m done. 
      * @param taskCreate 
-     * @return InlineObject1
+     * @return InlineObject2
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -154,11 +154,11 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun tasksCreate(taskCreate: TaskCreate) : InlineObject1 {
+    fun tasksCreate(taskCreate: TaskCreate) : InlineObject2 {
         val localVarResponse = tasksCreateWithHttpInfo(taskCreate = taskCreate)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject1
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject2
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -177,16 +177,16 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * Start a task — a goal the agent carries out on its own, in a browser of its own.
      * Queued at once and picked up by the gateway&#39;s task host, which runs it with every window closed and resumes it after a restart. The model is the one named here, else the gateway&#39;s &#x60;tasks.model&#x60;. A payment, a booking or sending the person&#39;s details waits for their Allow; a sign-in or a bot check shows the browser window and waits for I&#39;m done. 
      * @param taskCreate 
-     * @return ApiResponse<InlineObject1?>
+     * @return ApiResponse<InlineObject2?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun tasksCreateWithHttpInfo(taskCreate: TaskCreate) : ApiResponse<InlineObject1?> {
+    fun tasksCreateWithHttpInfo(taskCreate: TaskCreate) : ApiResponse<InlineObject2?> {
         val localVariableConfig = tasksCreateRequestConfig(taskCreate = taskCreate)
 
-        return request<TaskCreate, InlineObject1>(
+        return request<TaskCreate, InlineObject2>(
             localVariableConfig
         )
     }
@@ -517,7 +517,7 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param taskId 
      * @param tasksResumeRequest 
-     * @return InlineObject1
+     * @return InlineObject2
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -526,11 +526,11 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun tasksResume(taskId: kotlin.String, tasksResumeRequest: TasksResumeRequest) : InlineObject1 {
+    fun tasksResume(taskId: kotlin.String, tasksResumeRequest: TasksResumeRequest) : InlineObject2 {
         val localVarResponse = tasksResumeWithHttpInfo(taskId = taskId, tasksResumeRequest = tasksResumeRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject1
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject2
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -550,16 +550,16 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param taskId 
      * @param tasksResumeRequest 
-     * @return ApiResponse<InlineObject1?>
+     * @return ApiResponse<InlineObject2?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun tasksResumeWithHttpInfo(taskId: kotlin.String, tasksResumeRequest: TasksResumeRequest) : ApiResponse<InlineObject1?> {
+    fun tasksResumeWithHttpInfo(taskId: kotlin.String, tasksResumeRequest: TasksResumeRequest) : ApiResponse<InlineObject2?> {
         val localVariableConfig = tasksResumeRequestConfig(taskId = taskId, tasksResumeRequest = tasksResumeRequest)
 
-        return request<TasksResumeRequest, InlineObject1>(
+        return request<TasksResumeRequest, InlineObject2>(
             localVariableConfig
         )
     }
@@ -667,7 +667,7 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param taskId 
      * @param tasksSetApprovalsRequest 
-     * @return InlineObject1
+     * @return InlineObject2
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -676,11 +676,11 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun tasksSetApprovals(taskId: kotlin.String, tasksSetApprovalsRequest: TasksSetApprovalsRequest) : InlineObject1 {
+    fun tasksSetApprovals(taskId: kotlin.String, tasksSetApprovalsRequest: TasksSetApprovalsRequest) : InlineObject2 {
         val localVarResponse = tasksSetApprovalsWithHttpInfo(taskId = taskId, tasksSetApprovalsRequest = tasksSetApprovalsRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject1
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject2
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -700,16 +700,16 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param taskId 
      * @param tasksSetApprovalsRequest 
-     * @return ApiResponse<InlineObject1?>
+     * @return ApiResponse<InlineObject2?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun tasksSetApprovalsWithHttpInfo(taskId: kotlin.String, tasksSetApprovalsRequest: TasksSetApprovalsRequest) : ApiResponse<InlineObject1?> {
+    fun tasksSetApprovalsWithHttpInfo(taskId: kotlin.String, tasksSetApprovalsRequest: TasksSetApprovalsRequest) : ApiResponse<InlineObject2?> {
         val localVariableConfig = tasksSetApprovalsRequestConfig(taskId = taskId, tasksSetApprovalsRequest = tasksSetApprovalsRequest)
 
-        return request<TasksSetApprovalsRequest, InlineObject1>(
+        return request<TasksSetApprovalsRequest, InlineObject2>(
             localVariableConfig
         )
     }
@@ -743,7 +743,7 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * Show a task&#39;s browser window on this computer — never from another device.
      * 
      * @param tasksShowRequest 
-     * @return InlineObject1
+     * @return InlineObject2
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -752,11 +752,11 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun tasksShow(tasksShowRequest: TasksShowRequest) : InlineObject1 {
+    fun tasksShow(tasksShowRequest: TasksShowRequest) : InlineObject2 {
         val localVarResponse = tasksShowWithHttpInfo(tasksShowRequest = tasksShowRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject1
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject2
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -775,16 +775,16 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * Show a task&#39;s browser window on this computer — never from another device.
      * 
      * @param tasksShowRequest 
-     * @return ApiResponse<InlineObject1?>
+     * @return ApiResponse<InlineObject2?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun tasksShowWithHttpInfo(tasksShowRequest: TasksShowRequest) : ApiResponse<InlineObject1?> {
+    fun tasksShowWithHttpInfo(tasksShowRequest: TasksShowRequest) : ApiResponse<InlineObject2?> {
         val localVariableConfig = tasksShowRequestConfig(tasksShowRequest = tasksShowRequest)
 
-        return request<TasksShowRequest, InlineObject1>(
+        return request<TasksShowRequest, InlineObject2>(
             localVariableConfig
         )
     }
@@ -818,7 +818,7 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param taskId 
      * @param tasksSteerRequest 
-     * @return InlineObject1
+     * @return InlineObject2
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -827,11 +827,11 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun tasksSteer(taskId: kotlin.String, tasksSteerRequest: TasksSteerRequest) : InlineObject1 {
+    fun tasksSteer(taskId: kotlin.String, tasksSteerRequest: TasksSteerRequest) : InlineObject2 {
         val localVarResponse = tasksSteerWithHttpInfo(taskId = taskId, tasksSteerRequest = tasksSteerRequest)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject1
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject2
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -851,16 +851,16 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * 
      * @param taskId 
      * @param tasksSteerRequest 
-     * @return ApiResponse<InlineObject1?>
+     * @return ApiResponse<InlineObject2?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun tasksSteerWithHttpInfo(taskId: kotlin.String, tasksSteerRequest: TasksSteerRequest) : ApiResponse<InlineObject1?> {
+    fun tasksSteerWithHttpInfo(taskId: kotlin.String, tasksSteerRequest: TasksSteerRequest) : ApiResponse<InlineObject2?> {
         val localVariableConfig = tasksSteerRequestConfig(taskId = taskId, tasksSteerRequest = tasksSteerRequest)
 
-        return request<TasksSteerRequest, InlineObject1>(
+        return request<TasksSteerRequest, InlineObject2>(
             localVariableConfig
         )
     }
@@ -894,7 +894,7 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * Stop a task, in any state that is not already final.
      * 
      * @param taskId 
-     * @return InlineObject1
+     * @return InlineObject2
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -903,11 +903,11 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun tasksStop(taskId: kotlin.String) : InlineObject1 {
+    fun tasksStop(taskId: kotlin.String) : InlineObject2 {
         val localVarResponse = tasksStopWithHttpInfo(taskId = taskId)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject1
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject2
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -926,16 +926,16 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
      * Stop a task, in any state that is not already final.
      * 
      * @param taskId 
-     * @return ApiResponse<InlineObject1?>
+     * @return ApiResponse<InlineObject2?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun tasksStopWithHttpInfo(taskId: kotlin.String) : ApiResponse<InlineObject1?> {
+    fun tasksStopWithHttpInfo(taskId: kotlin.String) : ApiResponse<InlineObject2?> {
         val localVariableConfig = tasksStopRequestConfig(taskId = taskId)
 
-        return request<Unit, InlineObject1>(
+        return request<Unit, InlineObject2>(
             localVariableConfig
         )
     }

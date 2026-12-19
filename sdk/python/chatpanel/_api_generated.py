@@ -42,6 +42,12 @@ OPERATIONS: Dict[str, Operation] = {
     "prefs.events": Operation(id="prefs.events", method="GET", path="/v1/prefs/events", auth="open", since="0.6.77", stream="sse", path_params=(), query_params=()),
     "tasks.list": Operation(id="tasks.list", method="GET", path="/v1/tasks", auth="token", since="0.187.0", stream=None, path_params=(), query_params=("limit",)),
     "tasks.create": Operation(id="tasks.create", method="POST", path="/v1/tasks", auth="token", since="0.187.0", stream=None, path_params=(), query_params=()),
+    "routines.list": Operation(id="routines.list", method="GET", path="/v1/routines", auth="token", since="0.190.0", stream=None, path_params=(), query_params=()),
+    "routines.create": Operation(id="routines.create", method="POST", path="/v1/routines", auth="token", since="0.190.0", stream=None, path_params=(), query_params=()),
+    "routines.get": Operation(id="routines.get", method="GET", path="/v1/routines/{routineId}", auth="token", since="0.190.0", stream=None, path_params=("routineId",), query_params=()),
+    "routines.update": Operation(id="routines.update", method="POST", path="/v1/routines/{routineId}", auth="token", since="0.190.0", stream=None, path_params=("routineId",), query_params=()),
+    "routines.delete": Operation(id="routines.delete", method="DELETE", path="/v1/routines/{routineId}", auth="token", since="0.190.0", stream=None, path_params=("routineId",), query_params=()),
+    "routines.run": Operation(id="routines.run", method="POST", path="/v1/routines/{routineId}/run", auth="token", since="0.190.0", stream=None, path_params=("routineId",), query_params=()),
     "tasks.stream": Operation(id="tasks.stream", method="GET", path="/v1/tasks/stream", auth="token", since="0.187.0", stream="sse", path_params=(), query_params=()),
     "tasks.show": Operation(id="tasks.show", method="POST", path="/v1/tasks/show", auth="token", since="0.187.0", stream=None, path_params=(), query_params=()),
     "tasks.get": Operation(id="tasks.get", method="GET", path="/v1/tasks/{taskId}", auth="token", since="0.187.0", stream=None, path_params=("taskId",), query_params=()),
@@ -448,6 +454,37 @@ class TasksApi:
     def resume(self, task_id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
         """Let a paused task go on, optionally with more budget. — Requires the gateway token. Gateway 0.187.0+."""
         return self._rt.request(OPERATIONS["tasks.resume"], path={"taskId": task_id}, query=query, headers=headers, body=body, timeout=timeout)
+
+
+class RoutinesApi:
+    """Routines — a task that starts itself on a schedule, from the gateway, with every window closed."""
+
+    def __init__(self, rt: Runtime) -> None:
+        self._rt = rt
+
+    def list(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Routines, oldest first, as list rows — no goal. — Requires the gateway token. Gateway 0.190.0+."""
+        return self._rt.request(OPERATIONS["routines.list"], path={}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def create(self, body: "T.RoutineCreate", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Make a routine — a goal the task host starts as a fresh task on a schedule. Each run is a new task (`from: schedule`) in the routine's approval mode, so its asks reach the person wherever task asks do. A routine runs at most every 15 minutes; a run whose last run is still going or waiting is skipped and the routine's `note` says so. Missed runs while the computer was off follow `onMissed`. At most 50 routines. — Requires the gateway token. Gateway 0.190.0+."""
+        return self._rt.request(OPERATIONS["routines.create"], path={}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def get(self, routine_id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """One routine, with its goal. — Requires the gateway token. Gateway 0.190.0+."""
+        return self._rt.request(OPERATIONS["routines.get"], path={"routineId": routine_id}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def update(self, routine_id: str, body: "T.RoutinePatch", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Change a routine — its goal, schedule, mode, model, budget, missed-run policy, or switch it off and on. Switching one back on, or moving its schedule, starts it from now; the runs it missed while off are not owed. — Requires the gateway token. Gateway 0.190.0+."""
+        return self._rt.request(OPERATIONS["routines.update"], path={"routineId": routine_id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def delete(self, routine_id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Delete a routine. The tasks it started stay. — Requires the gateway token. Gateway 0.190.0+."""
+        return self._rt.request(OPERATIONS["routines.delete"], path={"routineId": routine_id}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def run(self, routine_id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Start a run now. The schedule stays where it was; a run still going is a 409. — Requires the gateway token. Gateway 0.190.0+."""
+        return self._rt.request(OPERATIONS["routines.run"], path={"routineId": routine_id}, query=None, headers=headers, body=None, timeout=timeout)
 
 
 class TeamsApi:
@@ -1108,6 +1145,7 @@ class Api:
         self.threads = ThreadsApi(rt)
         self.prefs = PrefsApi(rt)
         self.tasks = TasksApi(rt)
+        self.routines = RoutinesApi(rt)
         self.teams = TeamsApi(rt)
         self.projects = ProjectsApi(rt)
         self.agents = AgentsApi(rt)

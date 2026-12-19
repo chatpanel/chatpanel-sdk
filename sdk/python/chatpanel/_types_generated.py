@@ -1412,6 +1412,60 @@ TaskCreate = TypedDict("TaskCreate", {
 """TaskCreate"""
 
 
+class Schedule(TypedDict, total=False):
+    """When — wall clock, in the gateway's local time. `once` takes `at`; `interval` `everyMs`; `daily` `hour`, `minute` and `weekdaysOnly`; `weekly` also `weekday` (Sunday = 0); `cron` a five-field `expr`."""
+    kind: Literal["once", "interval", "daily", "weekly", "cron"]
+    at: NotRequired[int]
+    everyMs: NotRequired[int]
+    hour: NotRequired[int]
+    minute: NotRequired[int]
+    weekday: NotRequired[int]
+    weekdaysOnly: NotRequired[bool]
+    expr: NotRequired[str]
+
+
+class RoutineCreate(TypedDict, total=False):
+    """RoutineCreate"""
+    goal: str  # The person's own words — each run's goal.
+    schedule: "Schedule"
+    approvals: NotRequired["TaskApprovals"]
+    model: NotRequired[str]  # The model each run uses; absent means the gateway's tasks.model.
+    onMissed: NotRequired[Literal["skip", "runOnce", "runAll"]]
+    budget: NotRequired[Dict[str, Any]]
+
+
+class RoutinePatch(TypedDict, total=False):
+    """RoutinePatch"""
+    goal: NotRequired[str]
+    schedule: NotRequired["Schedule"]
+    approvals: NotRequired["TaskApprovals"]
+    model: NotRequired[str]
+    onMissed: NotRequired[Literal["skip", "runOnce", "runAll"]]
+    enabled: NotRequired[bool]
+    budget: NotRequired[Dict[str, Any]]
+
+
+class Routine(TypedDict, total=False):
+    """Routine"""
+    id: str
+    title: str
+    goal: NotRequired[str]  # Only when one routine is read (routines.get).
+    schedule: "Schedule"
+    when: str  # The schedule in words
+    enabled: bool
+    nextAt: NotRequired[int]
+    approvals: "TaskApprovals"
+    model: NotRequired[str]
+    budget: NotRequired[Dict[str, Any]]
+    onMissed: NotRequired[Literal["skip", "runOnce", "runAll"]]
+    runs: int
+    lastAt: NotRequired[int]
+    lastTaskId: NotRequired[str]
+    note: NotRequired[str]  # Why the last occurrence did not run; empty when it did.
+    createdAt: NotRequired[int]
+    updatedAt: NotRequired[int]
+
+
 TaskApprovals = Literal["ask", "auto", "never"]
 """Who says yes when the task would commit its person (gateway 0.188.0; events task-approval.js). ask — every commit waits for the person (the default, and what older tasks read as). never — the task commits nothing; a commit is refused and it finishes with what is left to do. auto — the gateway's on-device decide model may say yes, seeing only the person's own words, and only for a form step on a site they named; paying, booking, deleting, signing in, creating an account and posting always ask."""
 

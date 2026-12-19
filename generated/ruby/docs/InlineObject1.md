@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **ok** | **Boolean** |  |  |
-| **task** | [**TaskSummary**](TaskSummary.md) |  |  |
+| **routine** | [**Routine**](Routine.md) |  |  |
 
 ## Example
 
@@ -14,7 +14,7 @@ require 'chatpanel'
 
 instance = ChatPanel::InlineObject1.new(
   ok: null,
-  task: null
+  routine: null
 )
 ```
 

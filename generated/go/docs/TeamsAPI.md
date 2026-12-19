@@ -24,7 +24,7 @@ Method | HTTP request | Description
 
 ## TeamsAnswer
 
-> InlineObject2 TeamsAnswer(ctx, runId).TeamsAnswerRequest(teamsAnswerRequest).Execute()
+> InlineObject3 TeamsAnswer(ctx, runId).TeamsAnswerRequest(teamsAnswerRequest).Execute()
 
 A person answers an ask on the board.
 
@@ -51,7 +51,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `TeamsAPI.TeamsAnswer``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `TeamsAnswer`: InlineObject2
+	// response from `TeamsAnswer`: InlineObject3
 	fmt.Fprintf(os.Stdout, "Response from `TeamsAPI.TeamsAnswer`: %v\n", resp)
 }
 ```
@@ -76,7 +76,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject2**](InlineObject2.md)
+[**InlineObject3**](InlineObject3.md)
 
 ### Authorization
 
@@ -94,7 +94,7 @@ Name | Type | Description  | Notes
 
 ## TeamsAppendRunEvents
 
-> InlineObject2 TeamsAppendRunEvents(ctx, runId).TeamsAppendRunEventsRequest(teamsAppendRunEventsRequest).Execute()
+> InlineObject3 TeamsAppendRunEvents(ctx, runId).TeamsAppendRunEventsRequest(teamsAppendRunEventsRequest).Execute()
 
 The running client appends events.
 
@@ -121,7 +121,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `TeamsAPI.TeamsAppendRunEvents``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `TeamsAppendRunEvents`: InlineObject2
+	// response from `TeamsAppendRunEvents`: InlineObject3
 	fmt.Fprintf(os.Stdout, "Response from `TeamsAPI.TeamsAppendRunEvents`: %v\n", resp)
 }
 ```
@@ -146,7 +146,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject2**](InlineObject2.md)
+[**InlineObject3**](InlineObject3.md)
 
 ### Authorization
 
@@ -232,7 +232,7 @@ Name | Type | Description  | Notes
 
 ## TeamsClaim
 
-> InlineObject2 TeamsClaim(ctx, runId).TeamsClaimRequest(teamsClaimRequest).Execute()
+> InlineObject3 TeamsClaim(ctx, runId).TeamsClaimRequest(teamsClaimRequest).Execute()
 
 A client takes a stopped or stale run over.
 
@@ -259,7 +259,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `TeamsAPI.TeamsClaim``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `TeamsClaim`: InlineObject2
+	// response from `TeamsClaim`: InlineObject3
 	fmt.Fprintf(os.Stdout, "Response from `TeamsAPI.TeamsClaim`: %v\n", resp)
 }
 ```
@@ -284,7 +284,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject2**](InlineObject2.md)
+[**InlineObject3**](InlineObject3.md)
 
 ### Authorization
 
@@ -302,7 +302,7 @@ Name | Type | Description  | Notes
 
 ## TeamsCreateRun
 
-> InlineObject2 TeamsCreateRun(ctx).TeamRunCreate(teamRunCreate).Execute()
+> InlineObject3 TeamsCreateRun(ctx).TeamRunCreate(teamRunCreate).Execute()
 
 Open a run record.
 
@@ -328,7 +328,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `TeamsAPI.TeamsCreateRun``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `TeamsCreateRun`: InlineObject2
+	// response from `TeamsCreateRun`: InlineObject3
 	fmt.Fprintf(os.Stdout, "Response from `TeamsAPI.TeamsCreateRun`: %v\n", resp)
 }
 ```
@@ -348,7 +348,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject2**](InlineObject2.md)
+[**InlineObject3**](InlineObject3.md)
 
 ### Authorization
 
@@ -366,7 +366,7 @@ Name | Type | Description  | Notes
 
 ## TeamsDecide
 
-> InlineObject2 TeamsDecide(ctx, runId).TeamsDecideRequest(teamsDecideRequest).Execute()
+> InlineObject3 TeamsDecide(ctx, runId).TeamsDecideRequest(teamsDecideRequest).Execute()
 
 Approve or reject a post.
 
@@ -393,7 +393,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `TeamsAPI.TeamsDecide``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `TeamsDecide`: InlineObject2
+	// response from `TeamsDecide`: InlineObject3
 	fmt.Fprintf(os.Stdout, "Response from `TeamsAPI.TeamsDecide`: %v\n", resp)
 }
 ```
@@ -418,7 +418,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject2**](InlineObject2.md)
+[**InlineObject3**](InlineObject3.md)
 
 ### Authorization
 
@@ -504,7 +504,7 @@ Name | Type | Description  | Notes
 
 ## TeamsGetRun
 
-> InlineObject2 TeamsGetRun(ctx, runId).Events(events).Execute()
+> InlineObject3 TeamsGetRun(ctx, runId).Events(events).Execute()
 
 One run, optionally with its events.
 
@@ -531,7 +531,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `TeamsAPI.TeamsGetRun``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `TeamsGetRun`: InlineObject2
+	// response from `TeamsGetRun`: InlineObject3
 	fmt.Fprintf(os.Stdout, "Response from `TeamsAPI.TeamsGetRun`: %v\n", resp)
 }
 ```
@@ -556,7 +556,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject2**](InlineObject2.md)
+[**InlineObject3**](InlineObject3.md)
 
 ### Authorization
 
@@ -574,7 +574,7 @@ Name | Type | Description  | Notes
 
 ## TeamsHandoff
 
-> InlineObject2 TeamsHandoff(ctx, runId).TeamsHandoffRequest(teamsHandoffRequest).Execute()
+> InlineObject3 TeamsHandoff(ctx, runId).TeamsHandoffRequest(teamsHandoffRequest).Execute()
 
 Continue a task on another model.
 
@@ -601,7 +601,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `TeamsAPI.TeamsHandoff``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `TeamsHandoff`: InlineObject2
+	// response from `TeamsHandoff`: InlineObject3
 	fmt.Fprintf(os.Stdout, "Response from `TeamsAPI.TeamsHandoff`: %v\n", resp)
 }
 ```
@@ -626,7 +626,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject2**](InlineObject2.md)
+[**InlineObject3**](InlineObject3.md)
 
 ### Authorization
 
@@ -710,7 +710,7 @@ Name | Type | Description  | Notes
 
 ## TeamsPost
 
-> InlineObject2 TeamsPost(ctx, runId).TeamsPostRequest(teamsPostRequest).Execute()
+> InlineObject3 TeamsPost(ctx, runId).TeamsPostRequest(teamsPostRequest).Execute()
 
 Post a note to a thread.
 
@@ -737,7 +737,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `TeamsAPI.TeamsPost``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `TeamsPost`: InlineObject2
+	// response from `TeamsPost`: InlineObject3
 	fmt.Fprintf(os.Stdout, "Response from `TeamsAPI.TeamsPost`: %v\n", resp)
 }
 ```
@@ -762,7 +762,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject2**](InlineObject2.md)
+[**InlineObject3**](InlineObject3.md)
 
 ### Authorization
 
@@ -780,7 +780,7 @@ Name | Type | Description  | Notes
 
 ## TeamsRemoveThread
 
-> InlineObject2 TeamsRemoveThread(ctx, runId, threadId).Execute()
+> InlineObject3 TeamsRemoveThread(ctx, runId, threadId).Execute()
 
 A person removes a thread from the board.
 
@@ -807,7 +807,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `TeamsAPI.TeamsRemoveThread``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `TeamsRemoveThread`: InlineObject2
+	// response from `TeamsRemoveThread`: InlineObject3
 	fmt.Fprintf(os.Stdout, "Response from `TeamsAPI.TeamsRemoveThread`: %v\n", resp)
 }
 ```
@@ -833,7 +833,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject2**](InlineObject2.md)
+[**InlineObject3**](InlineObject3.md)
 
 ### Authorization
 
@@ -921,7 +921,7 @@ Name | Type | Description  | Notes
 
 ## TeamsStopRun
 
-> InlineObject2 TeamsStopRun(ctx, runId).Execute()
+> InlineObject3 TeamsStopRun(ctx, runId).Execute()
 
 Ask the running client to stop.
 
@@ -947,7 +947,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `TeamsAPI.TeamsStopRun``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `TeamsStopRun`: InlineObject2
+	// response from `TeamsStopRun`: InlineObject3
 	fmt.Fprintf(os.Stdout, "Response from `TeamsAPI.TeamsStopRun`: %v\n", resp)
 }
 ```
@@ -971,7 +971,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject2**](InlineObject2.md)
+[**InlineObject3**](InlineObject3.md)
 
 ### Authorization
 

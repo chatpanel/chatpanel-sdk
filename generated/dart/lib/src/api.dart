@@ -31,6 +31,7 @@ import 'package:chatpanel/src/api/prefs_api.dart';
 import 'package:chatpanel/src/api/projects_api.dart';
 import 'package:chatpanel/src/api/redaction_api.dart';
 import 'package:chatpanel/src/api/retrieval_api.dart';
+import 'package:chatpanel/src/api/routines_api.dart';
 import 'package:chatpanel/src/api/runtime_api.dart';
 import 'package:chatpanel/src/api/skills_api.dart';
 import 'package:chatpanel/src/api/tasks_api.dart';
@@ -261,6 +262,12 @@ class Chatpanel {
   /// by doing that all interceptors will not be executed
   RetrievalApi getRetrievalApi() {
     return RetrievalApi(dio, serializers);
+  }
+
+  /// Get RoutinesApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  RoutinesApi getRoutinesApi() {
+    return RoutinesApi(dio, serializers);
   }
 
   /// Get RuntimeApi instance, base route and serializer can be overridden by a given but be careful,

@@ -17,12 +17,12 @@ public struct TaskSummary: Sendable, Codable, Hashable {
     public var approvals: TaskApprovals?
     public var need: TaskNeed?
     public var steps: Int
-    public var budget: TaskSummaryBudget?
+    public var budget: RoutineBudget?
     public var activeMs: Int64?
     public var createdAt: Int64?
     public var updatedAt: Int64?
 
-    public init(id: String, title: String, from: String? = nil, status: TaskStatus, reason: String? = nil, approvals: TaskApprovals? = nil, need: TaskNeed? = nil, steps: Int, budget: TaskSummaryBudget? = nil, activeMs: Int64? = nil, createdAt: Int64? = nil, updatedAt: Int64? = nil) {
+    public init(id: String, title: String, from: String? = nil, status: TaskStatus, reason: String? = nil, approvals: TaskApprovals? = nil, need: TaskNeed? = nil, steps: Int, budget: RoutineBudget? = nil, activeMs: Int64? = nil, createdAt: Int64? = nil, updatedAt: Int64? = nil) {
         self.id = id
         self.title = title
         self.from = from

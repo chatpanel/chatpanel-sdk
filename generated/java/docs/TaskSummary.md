@@ -15,7 +15,7 @@
 |**approvals** | **TaskApprovals** |  |  [optional] |
 |**need** | [**TaskNeed**](TaskNeed.md) |  |  [optional] |
 |**steps** | **Integer** |  |  |
-|**budget** | [**TaskSummaryBudget**](TaskSummaryBudget.md) |  |  [optional] |
+|**budget** | [**RoutineBudget**](RoutineBudget.md) |  |  [optional] |
 |**activeMs** | **Long** |  |  [optional] |
 |**createdAt** | **Long** |  |  [optional] |
 |**updatedAt** | **Long** |  |  [optional] |

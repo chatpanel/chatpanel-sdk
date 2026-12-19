@@ -4,7 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:chatpanel/src/model/task_approvals.dart';
-import 'package:chatpanel/src/model/task_summary_budget.dart';
+import 'package:chatpanel/src/model/routine_budget.dart';
 import 'package:chatpanel/src/model/task_need.dart';
 import 'package:chatpanel/src/model/task_status.dart';
 import 'package:built_value/built_value.dart';
@@ -56,7 +56,7 @@ abstract class TaskSummary implements Built<TaskSummary, TaskSummaryBuilder> {
   int get steps;
 
   @BuiltValueField(wireName: r'budget')
-  TaskSummaryBudget? get budget;
+  RoutineBudget? get budget;
 
   @BuiltValueField(wireName: r'activeMs')
   int? get activeMs;
@@ -142,7 +142,7 @@ class _$TaskSummarySerializer implements PrimitiveSerializer<TaskSummary> {
       yield r'budget';
       yield serializers.serialize(
         object.budget,
-        specifiedType: const FullType(TaskSummaryBudget),
+        specifiedType: const FullType(RoutineBudget),
       );
     }
     if (object.activeMs != null) {
@@ -252,8 +252,8 @@ class _$TaskSummarySerializer implements PrimitiveSerializer<TaskSummary> {
         case r'budget':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(TaskSummaryBudget),
-          ) as TaskSummaryBudget?;
+            specifiedType: const FullType.nullable(RoutineBudget),
+          ) as RoutineBudget?;
           if (valueDes == null) continue;
           result.budget.replace(valueDes);
           break;

@@ -23,10 +23,10 @@
 
 package net.chatpanel.sdk.models
 
+import net.chatpanel.sdk.models.RoutineBudget
 import net.chatpanel.sdk.models.TaskApprovals
 import net.chatpanel.sdk.models.TaskNeed
 import net.chatpanel.sdk.models.TaskStatus
-import net.chatpanel.sdk.models.TaskSummaryBudget
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -76,7 +76,7 @@ data class TaskSummary (
     val need: TaskNeed? = null,
 
     @Json(name = "budget")
-    val budget: TaskSummaryBudget? = null,
+    val budget: RoutineBudget? = null,
 
     @Json(name = "activeMs")
     val activeMs: kotlin.Long? = null,

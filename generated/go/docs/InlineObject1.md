@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Ok** | **bool** |  | 
-**Task** | [**TaskSummary**](TaskSummary.md) |  | 
+**Routine** | [**Routine**](Routine.md) |  | 
 
 ## Methods
 
 ### NewInlineObject1
 
-`func NewInlineObject1(ok bool, task TaskSummary, ) *InlineObject1`
+`func NewInlineObject1(ok bool, routine Routine, ) *InlineObject1`
 
 NewInlineObject1 instantiates a new InlineObject1 object
 This constructor will assign default values to properties that have it defined,
@@ -46,24 +46,24 @@ and a boolean to check if the value has been set.
 SetOk sets Ok field to given value.
 
 
-### GetTask
+### GetRoutine
 
-`func (o *InlineObject1) GetTask() TaskSummary`
+`func (o *InlineObject1) GetRoutine() Routine`
 
-GetTask returns the Task field if non-nil, zero value otherwise.
+GetRoutine returns the Routine field if non-nil, zero value otherwise.
 
-### GetTaskOk
+### GetRoutineOk
 
-`func (o *InlineObject1) GetTaskOk() (*TaskSummary, bool)`
+`func (o *InlineObject1) GetRoutineOk() (*Routine, bool)`
 
-GetTaskOk returns a tuple with the Task field if it's non-nil, zero value otherwise
+GetRoutineOk returns a tuple with the Routine field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetTask
+### SetRoutine
 
-`func (o *InlineObject1) SetTask(v TaskSummary)`
+`func (o *InlineObject1) SetRoutine(v Routine)`
 
-SetTask sets Task field to given value.
+SetRoutine sets Routine field to given value.
 
 
 

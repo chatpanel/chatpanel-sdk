@@ -27,7 +27,7 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.InlineObject1
-import net.chatpanel.sdk.models.TaskSummary
+import net.chatpanel.sdk.models.Routine
 
 class InlineObject1Test : ShouldSpec() {
     init {
@@ -40,10 +40,10 @@ class InlineObject1Test : ShouldSpec() {
             //modelInstance.ok shouldBe ("TODO")
         }
 
-        // to test the property `task`
-        should("test task") {
+        // to test the property `routine`
+        should("test routine") {
             // uncomment below to test the property
-            //modelInstance.task shouldBe ("TODO")
+            //modelInstance.routine shouldBe ("TODO")
         }
 
     }

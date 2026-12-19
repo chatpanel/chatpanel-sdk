@@ -21,7 +21,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 <a id="tasksAnswer"></a>
 # **tasksAnswer**
-> InlineObject1 tasksAnswer(taskId, tasksAnswerRequest)
+> InlineObject2 tasksAnswer(taskId, tasksAnswerRequest)
 
 Answer what a task waits on — one of the choices its need lists.
 
@@ -37,7 +37,7 @@ val apiInstance = TasksApi()
 val taskId : kotlin.String = taskId_example // kotlin.String | 
 val tasksAnswerRequest : TasksAnswerRequest =  // TasksAnswerRequest | 
 try {
-    val result : InlineObject1 = apiInstance.tasksAnswer(taskId, tasksAnswerRequest)
+    val result : InlineObject2 = apiInstance.tasksAnswer(taskId, tasksAnswerRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TasksApi#tasksAnswer")
@@ -56,7 +56,7 @@ try {
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -80,7 +80,7 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="tasksCreate"></a>
 # **tasksCreate**
-> InlineObject1 tasksCreate(taskCreate)
+> InlineObject2 tasksCreate(taskCreate)
 
 Start a task — a goal the agent carries out on its own, in a browser of its own.
 
@@ -95,7 +95,7 @@ Queued at once and picked up by the gateway&#39;s task host, which runs it with 
 val apiInstance = TasksApi()
 val taskCreate : TaskCreate =  // TaskCreate | 
 try {
-    val result : InlineObject1 = apiInstance.tasksCreate(taskCreate)
+    val result : InlineObject2 = apiInstance.tasksCreate(taskCreate)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TasksApi#tasksCreate")
@@ -113,7 +113,7 @@ try {
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -357,7 +357,7 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="tasksResume"></a>
 # **tasksResume**
-> InlineObject1 tasksResume(taskId, tasksResumeRequest)
+> InlineObject2 tasksResume(taskId, tasksResumeRequest)
 
 Let a paused task go on, optionally with more budget.
 
@@ -371,7 +371,7 @@ val apiInstance = TasksApi()
 val taskId : kotlin.String = taskId_example // kotlin.String | 
 val tasksResumeRequest : TasksResumeRequest =  // TasksResumeRequest | 
 try {
-    val result : InlineObject1 = apiInstance.tasksResume(taskId, tasksResumeRequest)
+    val result : InlineObject2 = apiInstance.tasksResume(taskId, tasksResumeRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TasksApi#tasksResume")
@@ -390,7 +390,7 @@ try {
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -469,7 +469,7 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="tasksSetApprovals"></a>
 # **tasksSetApprovals**
-> InlineObject1 tasksSetApprovals(taskId, tasksSetApprovalsRequest)
+> InlineObject2 tasksSetApprovals(taskId, tasksSetApprovalsRequest)
 
 Change who says yes to the task&#39;s commits — ask, auto or never — read at its next commit.
 
@@ -483,7 +483,7 @@ val apiInstance = TasksApi()
 val taskId : kotlin.String = taskId_example // kotlin.String | 
 val tasksSetApprovalsRequest : TasksSetApprovalsRequest =  // TasksSetApprovalsRequest | 
 try {
-    val result : InlineObject1 = apiInstance.tasksSetApprovals(taskId, tasksSetApprovalsRequest)
+    val result : InlineObject2 = apiInstance.tasksSetApprovals(taskId, tasksSetApprovalsRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TasksApi#tasksSetApprovals")
@@ -502,7 +502,7 @@ try {
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -526,7 +526,7 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="tasksShow"></a>
 # **tasksShow**
-> InlineObject1 tasksShow(tasksShowRequest)
+> InlineObject2 tasksShow(tasksShowRequest)
 
 Show a task&#39;s browser window on this computer — never from another device.
 
@@ -539,7 +539,7 @@ Show a task&#39;s browser window on this computer — never from another device.
 val apiInstance = TasksApi()
 val tasksShowRequest : TasksShowRequest =  // TasksShowRequest | 
 try {
-    val result : InlineObject1 = apiInstance.tasksShow(tasksShowRequest)
+    val result : InlineObject2 = apiInstance.tasksShow(tasksShowRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TasksApi#tasksShow")
@@ -557,7 +557,7 @@ try {
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -581,7 +581,7 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="tasksSteer"></a>
 # **tasksSteer**
-> InlineObject1 tasksSteer(taskId, tasksSteerRequest)
+> InlineObject2 tasksSteer(taskId, tasksSteerRequest)
 
 Tell a task something while it runs; it reads it at its next step.
 
@@ -595,7 +595,7 @@ val apiInstance = TasksApi()
 val taskId : kotlin.String = taskId_example // kotlin.String | 
 val tasksSteerRequest : TasksSteerRequest =  // TasksSteerRequest | 
 try {
-    val result : InlineObject1 = apiInstance.tasksSteer(taskId, tasksSteerRequest)
+    val result : InlineObject2 = apiInstance.tasksSteer(taskId, tasksSteerRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TasksApi#tasksSteer")
@@ -614,7 +614,7 @@ try {
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -638,7 +638,7 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="tasksStop"></a>
 # **tasksStop**
-> InlineObject1 tasksStop(taskId)
+> InlineObject2 tasksStop(taskId)
 
 Stop a task, in any state that is not already final.
 
@@ -651,7 +651,7 @@ Stop a task, in any state that is not already final.
 val apiInstance = TasksApi()
 val taskId : kotlin.String = taskId_example // kotlin.String | 
 try {
-    val result : InlineObject1 = apiInstance.tasksStop(taskId)
+    val result : InlineObject2 = apiInstance.tasksStop(taskId)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling TasksApi#tasksStop")
@@ -669,7 +669,7 @@ try {
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 

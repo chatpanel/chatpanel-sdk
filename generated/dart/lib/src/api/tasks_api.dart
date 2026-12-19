@@ -11,7 +11,7 @@ import 'package:dio/dio.dart';
 import 'dart:typed_data';
 import 'package:chatpanel/src/api_util.dart';
 import 'package:chatpanel/src/model/error_response.dart';
-import 'package:chatpanel/src/model/inline_object1.dart';
+import 'package:chatpanel/src/model/inline_object2.dart';
 import 'package:chatpanel/src/model/prefs_delete200_response.dart';
 import 'package:chatpanel/src/model/task_create.dart';
 import 'package:chatpanel/src/model/tasks_answer_request.dart';
@@ -43,9 +43,9 @@ class TasksApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [InlineObject1] as data
+  /// Returns a [Future] containing a [Response] with a [InlineObject2] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<InlineObject1>> tasksAnswer({ 
+  Future<Response<InlineObject2>> tasksAnswer({ 
     required String taskId,
     required TasksAnswerRequest tasksAnswerRequest,
     CancelToken? cancelToken,
@@ -107,14 +107,14 @@ class TasksApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    InlineObject1? _responseData;
+    InlineObject2? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(InlineObject1),
-      ) as InlineObject1;
+        specifiedType: const FullType(InlineObject2),
+      ) as InlineObject2;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -126,7 +126,7 @@ class TasksApi {
       );
     }
 
-    return Response<InlineObject1>(
+    return Response<InlineObject2>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -150,9 +150,9 @@ class TasksApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [InlineObject1] as data
+  /// Returns a [Future] containing a [Response] with a [InlineObject2] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<InlineObject1>> tasksCreate({ 
+  Future<Response<InlineObject2>> tasksCreate({ 
     required TaskCreate taskCreate,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -213,14 +213,14 @@ class TasksApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    InlineObject1? _responseData;
+    InlineObject2? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(InlineObject1),
-      ) as InlineObject1;
+        specifiedType: const FullType(InlineObject2),
+      ) as InlineObject2;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -232,7 +232,7 @@ class TasksApi {
       );
     }
 
-    return Response<InlineObject1>(
+    return Response<InlineObject2>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -603,9 +603,9 @@ class TasksApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [InlineObject1] as data
+  /// Returns a [Future] containing a [Response] with a [InlineObject2] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<InlineObject1>> tasksResume({ 
+  Future<Response<InlineObject2>> tasksResume({ 
     required String taskId,
     required TasksResumeRequest tasksResumeRequest,
     CancelToken? cancelToken,
@@ -667,14 +667,14 @@ class TasksApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    InlineObject1? _responseData;
+    InlineObject2? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(InlineObject1),
-      ) as InlineObject1;
+        specifiedType: const FullType(InlineObject2),
+      ) as InlineObject2;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -686,7 +686,7 @@ class TasksApi {
       );
     }
 
-    return Response<InlineObject1>(
+    return Response<InlineObject2>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -795,9 +795,9 @@ class TasksApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [InlineObject1] as data
+  /// Returns a [Future] containing a [Response] with a [InlineObject2] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<InlineObject1>> tasksSetApprovals({ 
+  Future<Response<InlineObject2>> tasksSetApprovals({ 
     required String taskId,
     required TasksSetApprovalsRequest tasksSetApprovalsRequest,
     CancelToken? cancelToken,
@@ -859,14 +859,14 @@ class TasksApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    InlineObject1? _responseData;
+    InlineObject2? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(InlineObject1),
-      ) as InlineObject1;
+        specifiedType: const FullType(InlineObject2),
+      ) as InlineObject2;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -878,7 +878,7 @@ class TasksApi {
       );
     }
 
-    return Response<InlineObject1>(
+    return Response<InlineObject2>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -902,9 +902,9 @@ class TasksApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [InlineObject1] as data
+  /// Returns a [Future] containing a [Response] with a [InlineObject2] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<InlineObject1>> tasksShow({ 
+  Future<Response<InlineObject2>> tasksShow({ 
     required TasksShowRequest tasksShowRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -965,14 +965,14 @@ class TasksApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    InlineObject1? _responseData;
+    InlineObject2? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(InlineObject1),
-      ) as InlineObject1;
+        specifiedType: const FullType(InlineObject2),
+      ) as InlineObject2;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -984,7 +984,7 @@ class TasksApi {
       );
     }
 
-    return Response<InlineObject1>(
+    return Response<InlineObject2>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1009,9 +1009,9 @@ class TasksApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [InlineObject1] as data
+  /// Returns a [Future] containing a [Response] with a [InlineObject2] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<InlineObject1>> tasksSteer({ 
+  Future<Response<InlineObject2>> tasksSteer({ 
     required String taskId,
     required TasksSteerRequest tasksSteerRequest,
     CancelToken? cancelToken,
@@ -1073,14 +1073,14 @@ class TasksApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    InlineObject1? _responseData;
+    InlineObject2? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(InlineObject1),
-      ) as InlineObject1;
+        specifiedType: const FullType(InlineObject2),
+      ) as InlineObject2;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -1092,7 +1092,7 @@ class TasksApi {
       );
     }
 
-    return Response<InlineObject1>(
+    return Response<InlineObject2>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1116,9 +1116,9 @@ class TasksApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [InlineObject1] as data
+  /// Returns a [Future] containing a [Response] with a [InlineObject2] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<InlineObject1>> tasksStop({ 
+  Future<Response<InlineObject2>> tasksStop({ 
     required String taskId,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -1159,14 +1159,14 @@ class TasksApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    InlineObject1? _responseData;
+    InlineObject2? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(InlineObject1),
-      ) as InlineObject1;
+        specifiedType: const FullType(InlineObject2),
+      ) as InlineObject2;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -1178,7 +1178,7 @@ class TasksApi {
       );
     }
 
-    return Response<InlineObject1>(
+    return Response<InlineObject2>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

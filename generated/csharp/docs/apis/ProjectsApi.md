@@ -18,7 +18,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 <a id="projectsappendevents"></a>
 # **ProjectsAppendEvents**
-> InlineObject3 ProjectsAppendEvents (string projectId, TeamsAppendRunEventsRequest teamsAppendRunEventsRequest)
+> InlineObject4 ProjectsAppendEvents (string projectId, TeamsAppendRunEventsRequest teamsAppendRunEventsRequest)
 
 The executive loop appends (status, run.linked, run.spent, decision, report).
 
@@ -32,7 +32,7 @@ The executive loop appends (status, run.linked, run.spent, decision, report).
 
 ### Return type
 
-[**InlineObject3**](InlineObject3.md)
+[**InlineObject4**](InlineObject4.md)
 
 ### Authorization
 
@@ -92,7 +92,7 @@ The pool applies at once; `prompt` is the evaluator's, for a structured call.
 
 <a id="projectscreate"></a>
 # **ProjectsCreate**
-> InlineObject3 ProjectsCreate (ProjectsCreateRequest projectsCreateRequest)
+> InlineObject4 ProjectsCreate (ProjectsCreateRequest projectsCreateRequest)
 
 Open a record (idempotent) or update the page.
 
@@ -105,7 +105,7 @@ Open a record (idempotent) or update the page.
 
 ### Return type
 
-[**InlineObject3**](InlineObject3.md)
+[**InlineObject4**](InlineObject4.md)
 
 ### Authorization
 
@@ -197,7 +197,7 @@ Tail a project — hello, replay, then live.
 
 <a id="projectsget"></a>
 # **ProjectsGet**
-> InlineObject3 ProjectsGet (string projectId, bool events = null)
+> InlineObject4 ProjectsGet (string projectId, bool events = null)
 
 The record — jobs, runs, spend, decisions, report.
 
@@ -211,7 +211,7 @@ The record — jobs, runs, spend, decisions, report.
 
 ### Return type
 
-[**InlineObject3**](InlineObject3.md)
+[**InlineObject4**](InlineObject4.md)
 
 ### Authorization
 
@@ -298,7 +298,7 @@ Projects, newest activity first, jobs counted.
 
 <a id="projectspatchjob"></a>
 # **ProjectsPatchJob**
-> InlineObject3 ProjectsPatchJob (string projectId, string jobId, ProjectsPatchJobRequest projectsPatchJobRequest)
+> InlineObject4 ProjectsPatchJob (string projectId, string jobId, ProjectsPatchJobRequest projectsPatchJobRequest)
 
 Move a job along its state machine.
 
@@ -313,7 +313,7 @@ Move a job along its state machine.
 
 ### Return type
 
-[**InlineObject3**](InlineObject3.md)
+[**InlineObject4**](InlineObject4.md)
 
 ### Authorization
 
@@ -335,7 +335,7 @@ Move a job along its state machine.
 
 <a id="projectspostjob"></a>
 # **ProjectsPostJob**
-> InlineObject3 ProjectsPostJob (string projectId, ProjectsPostJobRequest projectsPostJobRequest)
+> InlineObject4 ProjectsPostJob (string projectId, ProjectsPostJobRequest projectsPostJobRequest)
 
 Post a job.
 
@@ -349,7 +349,7 @@ Post a job.
 
 ### Return type
 
-[**InlineObject3**](InlineObject3.md)
+[**InlineObject4**](InlineObject4.md)
 
 ### Authorization
 

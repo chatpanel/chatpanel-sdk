@@ -25,7 +25,7 @@ Method | HTTP request | Description
 
 
 # **tasksAnswer**
-> InlineObject1 tasksAnswer(taskId, tasksAnswerRequest)
+> InlineObject2 tasksAnswer(taskId, tasksAnswerRequest)
 
 Answer what a task waits on — one of the choices its need lists.
 
@@ -60,7 +60,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -74,7 +74,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tasksCreate**
-> InlineObject1 tasksCreate(taskCreate)
+> InlineObject2 tasksCreate(taskCreate)
 
 Start a task — a goal the agent carries out on its own, in a browser of its own.
 
@@ -107,7 +107,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -301,7 +301,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tasksResume**
-> InlineObject1 tasksResume(taskId, tasksResumeRequest)
+> InlineObject2 tasksResume(taskId, tasksResumeRequest)
 
 Let a paused task go on, optionally with more budget.
 
@@ -334,7 +334,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -393,7 +393,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tasksSetApprovals**
-> InlineObject1 tasksSetApprovals(taskId, tasksSetApprovalsRequest)
+> InlineObject2 tasksSetApprovals(taskId, tasksSetApprovalsRequest)
 
 Change who says yes to the task's commits — ask, auto or never — read at its next commit.
 
@@ -426,7 +426,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -440,7 +440,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tasksShow**
-> InlineObject1 tasksShow(tasksShowRequest)
+> InlineObject2 tasksShow(tasksShowRequest)
 
 Show a task's browser window on this computer — never from another device.
 
@@ -471,7 +471,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -485,7 +485,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tasksSteer**
-> InlineObject1 tasksSteer(taskId, tasksSteerRequest)
+> InlineObject2 tasksSteer(taskId, tasksSteerRequest)
 
 Tell a task something while it runs; it reads it at its next step.
 
@@ -518,7 +518,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -532,7 +532,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **tasksStop**
-> InlineObject1 tasksStop(taskId)
+> InlineObject2 tasksStop(taskId)
 
 Stop a task, in any state that is not already final.
 
@@ -563,7 +563,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 

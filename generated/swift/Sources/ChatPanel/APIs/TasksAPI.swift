@@ -15,9 +15,9 @@ open class TasksAPI {
      - parameter taskId: (path)  
      - parameter tasksAnswerRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: InlineObject1
+     - returns: InlineObject2
      */
-    open class func tasksAnswer(taskId: String, tasksAnswerRequest: TasksAnswerRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject1 {
+    open class func tasksAnswer(taskId: String, tasksAnswerRequest: TasksAnswerRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject2 {
         return try await tasksAnswerWithRequestBuilder(taskId: taskId, tasksAnswerRequest: tasksAnswerRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -34,9 +34,9 @@ open class TasksAPI {
      - parameter taskId: (path)  
      - parameter tasksAnswerRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<InlineObject1> 
+     - returns: RequestBuilder<InlineObject2> 
      */
-    open class func tasksAnswerWithRequestBuilder(taskId: String, tasksAnswerRequest: TasksAnswerRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject1> {
+    open class func tasksAnswerWithRequestBuilder(taskId: String, tasksAnswerRequest: TasksAnswerRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject2> {
         var localVariablePath = "/v1/tasks/{taskId}/answer"
         let taskIdPreEscape = "\(APIHelper.mapValueToPathItem(taskId))"
         let taskIdPostEscape = taskIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -52,7 +52,7 @@ open class TasksAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<InlineObject1>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<InlineObject2>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -62,9 +62,9 @@ open class TasksAPI {
      
      - parameter taskCreate: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: InlineObject1
+     - returns: InlineObject2
      */
-    open class func tasksCreate(taskCreate: TaskCreate, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject1 {
+    open class func tasksCreate(taskCreate: TaskCreate, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject2 {
         return try await tasksCreateWithRequestBuilder(taskCreate: taskCreate, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -80,9 +80,9 @@ open class TasksAPI {
        - name: gatewayToken
      - parameter taskCreate: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<InlineObject1> 
+     - returns: RequestBuilder<InlineObject2> 
      */
-    open class func tasksCreateWithRequestBuilder(taskCreate: TaskCreate, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject1> {
+    open class func tasksCreateWithRequestBuilder(taskCreate: TaskCreate, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject2> {
         let localVariablePath = "/v1/tasks"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: taskCreate, codableHelper: apiConfiguration.codableHelper)
@@ -95,7 +95,7 @@ open class TasksAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<InlineObject1>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<InlineObject2>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -286,9 +286,9 @@ open class TasksAPI {
      - parameter taskId: (path)  
      - parameter tasksResumeRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: InlineObject1
+     - returns: InlineObject2
      */
-    open class func tasksResume(taskId: String, tasksResumeRequest: TasksResumeRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject1 {
+    open class func tasksResume(taskId: String, tasksResumeRequest: TasksResumeRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject2 {
         return try await tasksResumeWithRequestBuilder(taskId: taskId, tasksResumeRequest: tasksResumeRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -304,9 +304,9 @@ open class TasksAPI {
      - parameter taskId: (path)  
      - parameter tasksResumeRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<InlineObject1> 
+     - returns: RequestBuilder<InlineObject2> 
      */
-    open class func tasksResumeWithRequestBuilder(taskId: String, tasksResumeRequest: TasksResumeRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject1> {
+    open class func tasksResumeWithRequestBuilder(taskId: String, tasksResumeRequest: TasksResumeRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject2> {
         var localVariablePath = "/v1/tasks/{taskId}/resume"
         let taskIdPreEscape = "\(APIHelper.mapValueToPathItem(taskId))"
         let taskIdPostEscape = taskIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -322,7 +322,7 @@ open class TasksAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<InlineObject1>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<InlineObject2>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -378,9 +378,9 @@ open class TasksAPI {
      - parameter taskId: (path)  
      - parameter tasksSetApprovalsRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: InlineObject1
+     - returns: InlineObject2
      */
-    open class func tasksSetApprovals(taskId: String, tasksSetApprovalsRequest: TasksSetApprovalsRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject1 {
+    open class func tasksSetApprovals(taskId: String, tasksSetApprovalsRequest: TasksSetApprovalsRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject2 {
         return try await tasksSetApprovalsWithRequestBuilder(taskId: taskId, tasksSetApprovalsRequest: tasksSetApprovalsRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -396,9 +396,9 @@ open class TasksAPI {
      - parameter taskId: (path)  
      - parameter tasksSetApprovalsRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<InlineObject1> 
+     - returns: RequestBuilder<InlineObject2> 
      */
-    open class func tasksSetApprovalsWithRequestBuilder(taskId: String, tasksSetApprovalsRequest: TasksSetApprovalsRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject1> {
+    open class func tasksSetApprovalsWithRequestBuilder(taskId: String, tasksSetApprovalsRequest: TasksSetApprovalsRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject2> {
         var localVariablePath = "/v1/tasks/{taskId}/approvals"
         let taskIdPreEscape = "\(APIHelper.mapValueToPathItem(taskId))"
         let taskIdPostEscape = taskIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -414,7 +414,7 @@ open class TasksAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<InlineObject1>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<InlineObject2>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -424,9 +424,9 @@ open class TasksAPI {
      
      - parameter tasksShowRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: InlineObject1
+     - returns: InlineObject2
      */
-    open class func tasksShow(tasksShowRequest: TasksShowRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject1 {
+    open class func tasksShow(tasksShowRequest: TasksShowRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject2 {
         return try await tasksShowWithRequestBuilder(tasksShowRequest: tasksShowRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -441,9 +441,9 @@ open class TasksAPI {
        - name: gatewayToken
      - parameter tasksShowRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<InlineObject1> 
+     - returns: RequestBuilder<InlineObject2> 
      */
-    open class func tasksShowWithRequestBuilder(tasksShowRequest: TasksShowRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject1> {
+    open class func tasksShowWithRequestBuilder(tasksShowRequest: TasksShowRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject2> {
         let localVariablePath = "/v1/tasks/show"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: tasksShowRequest, codableHelper: apiConfiguration.codableHelper)
@@ -456,7 +456,7 @@ open class TasksAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<InlineObject1>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<InlineObject2>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -467,9 +467,9 @@ open class TasksAPI {
      - parameter taskId: (path)  
      - parameter tasksSteerRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: InlineObject1
+     - returns: InlineObject2
      */
-    open class func tasksSteer(taskId: String, tasksSteerRequest: TasksSteerRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject1 {
+    open class func tasksSteer(taskId: String, tasksSteerRequest: TasksSteerRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject2 {
         return try await tasksSteerWithRequestBuilder(taskId: taskId, tasksSteerRequest: tasksSteerRequest, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -485,9 +485,9 @@ open class TasksAPI {
      - parameter taskId: (path)  
      - parameter tasksSteerRequest: (body)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<InlineObject1> 
+     - returns: RequestBuilder<InlineObject2> 
      */
-    open class func tasksSteerWithRequestBuilder(taskId: String, tasksSteerRequest: TasksSteerRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject1> {
+    open class func tasksSteerWithRequestBuilder(taskId: String, tasksSteerRequest: TasksSteerRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject2> {
         var localVariablePath = "/v1/tasks/{taskId}/steer"
         let taskIdPreEscape = "\(APIHelper.mapValueToPathItem(taskId))"
         let taskIdPostEscape = taskIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -503,7 +503,7 @@ open class TasksAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<InlineObject1>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<InlineObject2>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }
@@ -513,9 +513,9 @@ open class TasksAPI {
      
      - parameter taskId: (path)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: InlineObject1
+     - returns: InlineObject2
      */
-    open class func tasksStop(taskId: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject1 {
+    open class func tasksStop(taskId: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject2 {
         return try await tasksStopWithRequestBuilder(taskId: taskId, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -530,9 +530,9 @@ open class TasksAPI {
        - name: gatewayToken
      - parameter taskId: (path)  
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<InlineObject1> 
+     - returns: RequestBuilder<InlineObject2> 
      */
-    open class func tasksStopWithRequestBuilder(taskId: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject1> {
+    open class func tasksStopWithRequestBuilder(taskId: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject2> {
         var localVariablePath = "/v1/tasks/{taskId}/stop"
         let taskIdPreEscape = "\(APIHelper.mapValueToPathItem(taskId))"
         let taskIdPostEscape = taskIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -548,7 +548,7 @@ open class TasksAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<InlineObject1>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<InlineObject2>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }

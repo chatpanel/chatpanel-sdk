@@ -116,6 +116,8 @@ if (!existsSync(join(GATEWAY, 'src', 'server.js'))) {
     ['/v1/runtime/plugins/{id}', /pathname\.startsWith\('\/v1\/runtime\/plugins\/'\)/.test(src)],
     // Agent tasks (0.187.0): one family under /v1/tasks, src/task-host.js decides the sub-route.
     ['/v1/tasks', /taskHost\.handle\(req/.test(src)],
+    // Routines (0.190.0): the same handler decides /v1/routines/:id and /run; server.js gates the family.
+    ['/v1/routines', /taskHost\.handle\(req/.test(src) && /pathname\.startsWith\('\/v1\/routines\/'\)/.test(src)],
     // Contexts (0.141.0): one family, src/contexts-api.js decides the sub-route.
     ['/v1/contexts', /pathname\.startsWith\('\/v1\/contexts'\)/.test(src)],
     ['/v1/contexts/suggest', /pathname\.startsWith\('\/v1\/contexts'\)/.test(src)],

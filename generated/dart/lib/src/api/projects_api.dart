@@ -12,7 +12,7 @@ import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
 import 'package:chatpanel/src/api_util.dart';
 import 'package:chatpanel/src/model/error_response.dart';
-import 'package:chatpanel/src/model/inline_object3.dart';
+import 'package:chatpanel/src/model/inline_object4.dart';
 import 'package:chatpanel/src/model/prefs_delete200_response.dart';
 import 'package:chatpanel/src/model/projects_create_request.dart';
 import 'package:chatpanel/src/model/projects_job_board200_response.dart';
@@ -43,9 +43,9 @@ class ProjectsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [InlineObject3] as data
+  /// Returns a [Future] containing a [Response] with a [InlineObject4] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<InlineObject3>> projectsAppendEvents({ 
+  Future<Response<InlineObject4>> projectsAppendEvents({ 
     required String projectId,
     required TeamsAppendRunEventsRequest teamsAppendRunEventsRequest,
     CancelToken? cancelToken,
@@ -102,14 +102,14 @@ class ProjectsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    InlineObject3? _responseData;
+    InlineObject4? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(InlineObject3),
-      ) as InlineObject3;
+        specifiedType: const FullType(InlineObject4),
+      ) as InlineObject4;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -121,7 +121,7 @@ class ProjectsApi {
       );
     }
 
-    return Response<InlineObject3>(
+    return Response<InlineObject4>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -238,9 +238,9 @@ class ProjectsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [InlineObject3] as data
+  /// Returns a [Future] containing a [Response] with a [InlineObject4] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<InlineObject3>> projectsCreate({ 
+  Future<Response<InlineObject4>> projectsCreate({ 
     required ProjectsCreateRequest projectsCreateRequest,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -296,14 +296,14 @@ class ProjectsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    InlineObject3? _responseData;
+    InlineObject4? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(InlineObject3),
-      ) as InlineObject3;
+        specifiedType: const FullType(InlineObject4),
+      ) as InlineObject4;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -315,7 +315,7 @@ class ProjectsApi {
       );
     }
 
-    return Response<InlineObject3>(
+    return Response<InlineObject4>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -506,9 +506,9 @@ class ProjectsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [InlineObject3] as data
+  /// Returns a [Future] containing a [Response] with a [InlineObject4] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<InlineObject3>> projectsGet({ 
+  Future<Response<InlineObject4>> projectsGet({ 
     required String projectId,
     bool? events,
     CancelToken? cancelToken,
@@ -550,14 +550,14 @@ class ProjectsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    InlineObject3? _responseData;
+    InlineObject4? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(InlineObject3),
-      ) as InlineObject3;
+        specifiedType: const FullType(InlineObject4),
+      ) as InlineObject4;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -569,7 +569,7 @@ class ProjectsApi {
       );
     }
 
-    return Response<InlineObject3>(
+    return Response<InlineObject4>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -763,9 +763,9 @@ class ProjectsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [InlineObject3] as data
+  /// Returns a [Future] containing a [Response] with a [InlineObject4] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<InlineObject3>> projectsPatchJob({ 
+  Future<Response<InlineObject4>> projectsPatchJob({ 
     required String projectId,
     required String jobId,
     required ProjectsPatchJobRequest projectsPatchJobRequest,
@@ -823,14 +823,14 @@ class ProjectsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    InlineObject3? _responseData;
+    InlineObject4? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(InlineObject3),
-      ) as InlineObject3;
+        specifiedType: const FullType(InlineObject4),
+      ) as InlineObject4;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -842,7 +842,7 @@ class ProjectsApi {
       );
     }
 
-    return Response<InlineObject3>(
+    return Response<InlineObject4>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -867,9 +867,9 @@ class ProjectsApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [InlineObject3] as data
+  /// Returns a [Future] containing a [Response] with a [InlineObject4] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<InlineObject3>> projectsPostJob({ 
+  Future<Response<InlineObject4>> projectsPostJob({ 
     required String projectId,
     required ProjectsPostJobRequest projectsPostJobRequest,
     CancelToken? cancelToken,
@@ -926,14 +926,14 @@ class ProjectsApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    InlineObject3? _responseData;
+    InlineObject4? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(InlineObject3),
-      ) as InlineObject3;
+        specifiedType: const FullType(InlineObject4),
+      ) as InlineObject4;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -945,7 +945,7 @@ class ProjectsApi {
       );
     }
 
-    return Response<InlineObject3>(
+    return Response<InlineObject4>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

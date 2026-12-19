@@ -19,7 +19,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 <a id="projectsAppendEvents"></a>
 # **projectsAppendEvents**
-> InlineObject3 projectsAppendEvents(projectId, teamsAppendRunEventsRequest)
+> InlineObject4 projectsAppendEvents(projectId, teamsAppendRunEventsRequest)
 
 The executive loop appends (status, run.linked, run.spent, decision, report).
 
@@ -33,7 +33,7 @@ val apiInstance = ProjectsApi()
 val projectId : kotlin.String = projectId_example // kotlin.String | 
 val teamsAppendRunEventsRequest : TeamsAppendRunEventsRequest =  // TeamsAppendRunEventsRequest | 
 try {
-    val result : InlineObject3 = apiInstance.projectsAppendEvents(projectId, teamsAppendRunEventsRequest)
+    val result : InlineObject4 = apiInstance.projectsAppendEvents(projectId, teamsAppendRunEventsRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProjectsApi#projectsAppendEvents")
@@ -52,7 +52,7 @@ try {
 
 ### Return type
 
-[**InlineObject3**](InlineObject3.md)
+[**InlineObject4**](InlineObject4.md)
 
 ### Authorization
 
@@ -131,7 +131,7 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="projectsCreate"></a>
 # **projectsCreate**
-> InlineObject3 projectsCreate(projectsCreateRequest)
+> InlineObject4 projectsCreate(projectsCreateRequest)
 
 Open a record (idempotent) or update the page.
 
@@ -144,7 +144,7 @@ Open a record (idempotent) or update the page.
 val apiInstance = ProjectsApi()
 val projectsCreateRequest : ProjectsCreateRequest =  // ProjectsCreateRequest | 
 try {
-    val result : InlineObject3 = apiInstance.projectsCreate(projectsCreateRequest)
+    val result : InlineObject4 = apiInstance.projectsCreate(projectsCreateRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProjectsApi#projectsCreate")
@@ -162,7 +162,7 @@ try {
 
 ### Return type
 
-[**InlineObject3**](InlineObject3.md)
+[**InlineObject4**](InlineObject4.md)
 
 ### Authorization
 
@@ -289,7 +289,7 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="projectsGet"></a>
 # **projectsGet**
-> InlineObject3 projectsGet(projectId, events)
+> InlineObject4 projectsGet(projectId, events)
 
 The record — jobs, runs, spend, decisions, report.
 
@@ -303,7 +303,7 @@ val apiInstance = ProjectsApi()
 val projectId : kotlin.String = projectId_example // kotlin.String | 
 val events : kotlin.Boolean = true // kotlin.Boolean | 
 try {
-    val result : InlineObject3 = apiInstance.projectsGet(projectId, events)
+    val result : InlineObject4 = apiInstance.projectsGet(projectId, events)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProjectsApi#projectsGet")
@@ -322,7 +322,7 @@ try {
 
 ### Return type
 
-[**InlineObject3**](InlineObject3.md)
+[**InlineObject4**](InlineObject4.md)
 
 ### Authorization
 
@@ -446,7 +446,7 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="projectsPatchJob"></a>
 # **projectsPatchJob**
-> InlineObject3 projectsPatchJob(projectId, jobId, projectsPatchJobRequest)
+> InlineObject4 projectsPatchJob(projectId, jobId, projectsPatchJobRequest)
 
 Move a job along its state machine.
 
@@ -461,7 +461,7 @@ val projectId : kotlin.String = projectId_example // kotlin.String |
 val jobId : kotlin.String = jobId_example // kotlin.String | 
 val projectsPatchJobRequest : ProjectsPatchJobRequest =  // ProjectsPatchJobRequest | 
 try {
-    val result : InlineObject3 = apiInstance.projectsPatchJob(projectId, jobId, projectsPatchJobRequest)
+    val result : InlineObject4 = apiInstance.projectsPatchJob(projectId, jobId, projectsPatchJobRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProjectsApi#projectsPatchJob")
@@ -481,7 +481,7 @@ try {
 
 ### Return type
 
-[**InlineObject3**](InlineObject3.md)
+[**InlineObject4**](InlineObject4.md)
 
 ### Authorization
 
@@ -502,7 +502,7 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="projectsPostJob"></a>
 # **projectsPostJob**
-> InlineObject3 projectsPostJob(projectId, projectsPostJobRequest)
+> InlineObject4 projectsPostJob(projectId, projectsPostJobRequest)
 
 Post a job.
 
@@ -516,7 +516,7 @@ val apiInstance = ProjectsApi()
 val projectId : kotlin.String = projectId_example // kotlin.String | 
 val projectsPostJobRequest : ProjectsPostJobRequest =  // ProjectsPostJobRequest | 
 try {
-    val result : InlineObject3 = apiInstance.projectsPostJob(projectId, projectsPostJobRequest)
+    val result : InlineObject4 = apiInstance.projectsPostJob(projectId, projectsPostJobRequest)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ProjectsApi#projectsPostJob")
@@ -535,7 +535,7 @@ try {
 
 ### Return type
 
-[**InlineObject3**](InlineObject3.md)
+[**InlineObject4**](InlineObject4.md)
 
 ### Authorization
 

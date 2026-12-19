@@ -12,7 +12,7 @@
 | **reason** | **kotlin.String** |  |  [optional] |
 | **approvals** | [**TaskApprovals**](TaskApprovals.md) |  |  [optional] |
 | **need** | [**TaskNeed**](TaskNeed.md) |  |  [optional] |
-| **budget** | [**TaskSummaryBudget**](TaskSummaryBudget.md) |  |  [optional] |
+| **budget** | [**RoutineBudget**](RoutineBudget.md) |  |  [optional] |
 | **activeMs** | **kotlin.Long** |  |  [optional] |
 | **createdAt** | **kotlin.Long** |  |  [optional] |
 | **updatedAt** | **kotlin.Long** |  |  [optional] |

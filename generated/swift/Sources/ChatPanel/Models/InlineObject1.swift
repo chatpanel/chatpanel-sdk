@@ -10,16 +10,16 @@ import Foundation
 public struct InlineObject1: Sendable, Codable, Hashable {
 
     public var ok: Bool
-    public var task: TaskSummary
+    public var routine: Routine
 
-    public init(ok: Bool, task: TaskSummary) {
+    public init(ok: Bool, routine: Routine) {
         self.ok = ok
-        self.task = task
+        self.routine = routine
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case ok
-        case task
+        case routine
     }
 
     // Encodable protocol methods
@@ -27,7 +27,7 @@ public struct InlineObject1: Sendable, Codable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(ok, forKey: .ok)
-        try container.encode(task, forKey: .task)
+        try container.encode(routine, forKey: .routine)
     }
 }
 

@@ -22,7 +22,7 @@ Method | HTTP request | Description
 
 ## TasksAnswer
 
-> InlineObject1 TasksAnswer(ctx, taskId).TasksAnswerRequest(tasksAnswerRequest).Execute()
+> InlineObject2 TasksAnswer(ctx, taskId).TasksAnswerRequest(tasksAnswerRequest).Execute()
 
 Answer what a task waits on — one of the choices its need lists.
 
@@ -51,7 +51,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `TasksAPI.TasksAnswer``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `TasksAnswer`: InlineObject1
+	// response from `TasksAnswer`: InlineObject2
 	fmt.Fprintf(os.Stdout, "Response from `TasksAPI.TasksAnswer`: %v\n", resp)
 }
 ```
@@ -76,7 +76,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -94,7 +94,7 @@ Name | Type | Description  | Notes
 
 ## TasksCreate
 
-> InlineObject1 TasksCreate(ctx).TaskCreate(taskCreate).Execute()
+> InlineObject2 TasksCreate(ctx).TaskCreate(taskCreate).Execute()
 
 Start a task — a goal the agent carries out on its own, in a browser of its own.
 
@@ -122,7 +122,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `TasksAPI.TasksCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `TasksCreate`: InlineObject1
+	// response from `TasksCreate`: InlineObject2
 	fmt.Fprintf(os.Stdout, "Response from `TasksAPI.TasksCreate`: %v\n", resp)
 }
 ```
@@ -142,7 +142,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -428,7 +428,7 @@ Name | Type | Description  | Notes
 
 ## TasksResume
 
-> InlineObject1 TasksResume(ctx, taskId).TasksResumeRequest(tasksResumeRequest).Execute()
+> InlineObject2 TasksResume(ctx, taskId).TasksResumeRequest(tasksResumeRequest).Execute()
 
 Let a paused task go on, optionally with more budget.
 
@@ -455,7 +455,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `TasksAPI.TasksResume``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `TasksResume`: InlineObject1
+	// response from `TasksResume`: InlineObject2
 	fmt.Fprintf(os.Stdout, "Response from `TasksAPI.TasksResume`: %v\n", resp)
 }
 ```
@@ -480,7 +480,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -566,7 +566,7 @@ Name | Type | Description  | Notes
 
 ## TasksSetApprovals
 
-> InlineObject1 TasksSetApprovals(ctx, taskId).TasksSetApprovalsRequest(tasksSetApprovalsRequest).Execute()
+> InlineObject2 TasksSetApprovals(ctx, taskId).TasksSetApprovalsRequest(tasksSetApprovalsRequest).Execute()
 
 Change who says yes to the task's commits — ask, auto or never — read at its next commit.
 
@@ -593,7 +593,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `TasksAPI.TasksSetApprovals``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `TasksSetApprovals`: InlineObject1
+	// response from `TasksSetApprovals`: InlineObject2
 	fmt.Fprintf(os.Stdout, "Response from `TasksAPI.TasksSetApprovals`: %v\n", resp)
 }
 ```
@@ -618,7 +618,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -636,7 +636,7 @@ Name | Type | Description  | Notes
 
 ## TasksShow
 
-> InlineObject1 TasksShow(ctx).TasksShowRequest(tasksShowRequest).Execute()
+> InlineObject2 TasksShow(ctx).TasksShowRequest(tasksShowRequest).Execute()
 
 Show a task's browser window on this computer — never from another device.
 
@@ -662,7 +662,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `TasksAPI.TasksShow``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `TasksShow`: InlineObject1
+	// response from `TasksShow`: InlineObject2
 	fmt.Fprintf(os.Stdout, "Response from `TasksAPI.TasksShow`: %v\n", resp)
 }
 ```
@@ -682,7 +682,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -700,7 +700,7 @@ Name | Type | Description  | Notes
 
 ## TasksSteer
 
-> InlineObject1 TasksSteer(ctx, taskId).TasksSteerRequest(tasksSteerRequest).Execute()
+> InlineObject2 TasksSteer(ctx, taskId).TasksSteerRequest(tasksSteerRequest).Execute()
 
 Tell a task something while it runs; it reads it at its next step.
 
@@ -727,7 +727,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `TasksAPI.TasksSteer``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `TasksSteer`: InlineObject1
+	// response from `TasksSteer`: InlineObject2
 	fmt.Fprintf(os.Stdout, "Response from `TasksAPI.TasksSteer`: %v\n", resp)
 }
 ```
@@ -752,7 +752,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -770,7 +770,7 @@ Name | Type | Description  | Notes
 
 ## TasksStop
 
-> InlineObject1 TasksStop(ctx, taskId).Execute()
+> InlineObject2 TasksStop(ctx, taskId).Execute()
 
 Stop a task, in any state that is not already final.
 
@@ -796,7 +796,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `TasksAPI.TasksStop``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `TasksStop`: InlineObject1
+	// response from `TasksStop`: InlineObject2
 	fmt.Fprintf(os.Stdout, "Response from `TasksAPI.TasksStop`: %v\n", resp)
 }
 ```
@@ -820,7 +820,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 

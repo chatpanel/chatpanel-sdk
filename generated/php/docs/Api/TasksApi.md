@@ -24,7 +24,7 @@ All URIs are relative to http://127.0.0.1:4320, except if the operation defines 
 ## `tasksAnswer()`
 
 ```php
-tasksAnswer($task_id, $tasks_answer_request): \ChatPanelSdk\Model\InlineObject1
+tasksAnswer($task_id, $tasks_answer_request): \ChatPanelSdk\Model\InlineObject2
 ```
 
 Answer what a task waits on — one of the choices its need lists.
@@ -73,7 +73,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\InlineObject1**](../Model/InlineObject1.md)
+[**\ChatPanelSdk\Model\InlineObject2**](../Model/InlineObject2.md)
 
 ### Authorization
 
@@ -91,7 +91,7 @@ try {
 ## `tasksCreate()`
 
 ```php
-tasksCreate($task_create): \ChatPanelSdk\Model\InlineObject1
+tasksCreate($task_create): \ChatPanelSdk\Model\InlineObject2
 ```
 
 Start a task — a goal the agent carries out on its own, in a browser of its own.
@@ -138,7 +138,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\InlineObject1**](../Model/InlineObject1.md)
+[**\ChatPanelSdk\Model\InlineObject2**](../Model/InlineObject2.md)
 
 ### Authorization
 
@@ -408,7 +408,7 @@ try {
 ## `tasksResume()`
 
 ```php
-tasksResume($task_id, $tasks_resume_request): \ChatPanelSdk\Model\InlineObject1
+tasksResume($task_id, $tasks_resume_request): \ChatPanelSdk\Model\InlineObject2
 ```
 
 Let a paused task go on, optionally with more budget.
@@ -455,7 +455,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\InlineObject1**](../Model/InlineObject1.md)
+[**\ChatPanelSdk\Model\InlineObject2**](../Model/InlineObject2.md)
 
 ### Authorization
 
@@ -536,7 +536,7 @@ try {
 ## `tasksSetApprovals()`
 
 ```php
-tasksSetApprovals($task_id, $tasks_set_approvals_request): \ChatPanelSdk\Model\InlineObject1
+tasksSetApprovals($task_id, $tasks_set_approvals_request): \ChatPanelSdk\Model\InlineObject2
 ```
 
 Change who says yes to the task's commits — ask, auto or never — read at its next commit.
@@ -583,7 +583,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\InlineObject1**](../Model/InlineObject1.md)
+[**\ChatPanelSdk\Model\InlineObject2**](../Model/InlineObject2.md)
 
 ### Authorization
 
@@ -601,7 +601,7 @@ try {
 ## `tasksShow()`
 
 ```php
-tasksShow($tasks_show_request): \ChatPanelSdk\Model\InlineObject1
+tasksShow($tasks_show_request): \ChatPanelSdk\Model\InlineObject2
 ```
 
 Show a task's browser window on this computer — never from another device.
@@ -646,7 +646,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\InlineObject1**](../Model/InlineObject1.md)
+[**\ChatPanelSdk\Model\InlineObject2**](../Model/InlineObject2.md)
 
 ### Authorization
 
@@ -664,7 +664,7 @@ try {
 ## `tasksSteer()`
 
 ```php
-tasksSteer($task_id, $tasks_steer_request): \ChatPanelSdk\Model\InlineObject1
+tasksSteer($task_id, $tasks_steer_request): \ChatPanelSdk\Model\InlineObject2
 ```
 
 Tell a task something while it runs; it reads it at its next step.
@@ -711,7 +711,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\InlineObject1**](../Model/InlineObject1.md)
+[**\ChatPanelSdk\Model\InlineObject2**](../Model/InlineObject2.md)
 
 ### Authorization
 
@@ -729,7 +729,7 @@ try {
 ## `tasksStop()`
 
 ```php
-tasksStop($task_id): \ChatPanelSdk\Model\InlineObject1
+tasksStop($task_id): \ChatPanelSdk\Model\InlineObject2
 ```
 
 Stop a task, in any state that is not already final.
@@ -774,7 +774,7 @@ try {
 
 ### Return type
 
-[**\ChatPanelSdk\Model\InlineObject1**](../Model/InlineObject1.md)
+[**\ChatPanelSdk\Model\InlineObject2**](../Model/InlineObject2.md)
 
 ### Authorization
 

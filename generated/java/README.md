@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.68.0
+- API version: 0.69.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.68.0</version>
+  <version>0.69.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.68.0"
+compile "net.chatpanel:chatpanel-sdk:0.69.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.68.0.jar`
+- `target/chatpanel-sdk-0.69.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -418,6 +418,18 @@ Class | Method | HTTP request | Description
 *RetrievalApi* | [**retrievalSearchAliasWithHttpInfo**](docs/RetrievalApi.md#retrievalSearchAliasWithHttpInfo) | **GET** /v1/search/{q} | The s.jina.ai-shaped alias — &#x60;GET /v1/search/&lt;query&gt;&#x60; — the top results WITH their content.
 *RetrievalApi* | [**retrievalVideoTranscript**](docs/RetrievalApi.md#retrievalVideoTranscript) | **POST** /v1/video/transcript | What a video or audio recording says — a link or a file on this machine.
 *RetrievalApi* | [**retrievalVideoTranscriptWithHttpInfo**](docs/RetrievalApi.md#retrievalVideoTranscriptWithHttpInfo) | **POST** /v1/video/transcript | What a video or audio recording says — a link or a file on this machine.
+*RoutinesApi* | [**routinesCreate**](docs/RoutinesApi.md#routinesCreate) | **POST** /v1/routines | Make a routine — a goal the task host starts as a fresh task on a schedule.
+*RoutinesApi* | [**routinesCreateWithHttpInfo**](docs/RoutinesApi.md#routinesCreateWithHttpInfo) | **POST** /v1/routines | Make a routine — a goal the task host starts as a fresh task on a schedule.
+*RoutinesApi* | [**routinesDelete**](docs/RoutinesApi.md#routinesDelete) | **DELETE** /v1/routines/{routineId} | Delete a routine. The tasks it started stay.
+*RoutinesApi* | [**routinesDeleteWithHttpInfo**](docs/RoutinesApi.md#routinesDeleteWithHttpInfo) | **DELETE** /v1/routines/{routineId} | Delete a routine. The tasks it started stay.
+*RoutinesApi* | [**routinesGet**](docs/RoutinesApi.md#routinesGet) | **GET** /v1/routines/{routineId} | One routine, with its goal.
+*RoutinesApi* | [**routinesGetWithHttpInfo**](docs/RoutinesApi.md#routinesGetWithHttpInfo) | **GET** /v1/routines/{routineId} | One routine, with its goal.
+*RoutinesApi* | [**routinesList**](docs/RoutinesApi.md#routinesList) | **GET** /v1/routines | Routines, oldest first, as list rows — no goal.
+*RoutinesApi* | [**routinesListWithHttpInfo**](docs/RoutinesApi.md#routinesListWithHttpInfo) | **GET** /v1/routines | Routines, oldest first, as list rows — no goal.
+*RoutinesApi* | [**routinesRun**](docs/RoutinesApi.md#routinesRun) | **POST** /v1/routines/{routineId}/run | Start a run now. The schedule stays where it was; a run still going is a 409.
+*RoutinesApi* | [**routinesRunWithHttpInfo**](docs/RoutinesApi.md#routinesRunWithHttpInfo) | **POST** /v1/routines/{routineId}/run | Start a run now. The schedule stays where it was; a run still going is a 409.
+*RoutinesApi* | [**routinesUpdate**](docs/RoutinesApi.md#routinesUpdate) | **POST** /v1/routines/{routineId} | Change a routine — its goal, schedule, mode, model, budget, missed-run policy, or switch it off and on.
+*RoutinesApi* | [**routinesUpdateWithHttpInfo**](docs/RoutinesApi.md#routinesUpdateWithHttpInfo) | **POST** /v1/routines/{routineId} | Change a routine — its goal, schedule, mode, model, budget, missed-run policy, or switch it off and on.
 *RuntimeApi* | [**runtimeAddPlugin**](docs/RuntimeApi.md#runtimeAddPlugin) | **POST** /v1/runtime/plugins | Bring an engine — a manifest validated, then saved to ~/.chatpanel/engines (0600). The machine&#39;s owner only.
 *RuntimeApi* | [**runtimeAddPluginWithHttpInfo**](docs/RuntimeApi.md#runtimeAddPluginWithHttpInfo) | **POST** /v1/runtime/plugins | Bring an engine — a manifest validated, then saved to ~/.chatpanel/engines (0600). The machine&#39;s owner only.
 *RuntimeApi* | [**runtimeEngine**](docs/RuntimeApi.md#runtimeEngine) | **POST** /v1/runtime/engines/{name} | Start the container engine (Podman — creates and starts its machine where one is needed).
@@ -655,6 +667,7 @@ Class | Method | HTTP request | Description
  - [InlineObject1](docs/InlineObject1.md)
  - [InlineObject2](docs/InlineObject2.md)
  - [InlineObject3](docs/InlineObject3.md)
+ - [InlineObject4](docs/InlineObject4.md)
  - [KbAccess](docs/KbAccess.md)
  - [KbAccessAgents](docs/KbAccessAgents.md)
  - [KbAccessRequest](docs/KbAccessRequest.md)
@@ -802,6 +815,13 @@ Class | Method | HTTP request | Description
  - [RetrievalReadAlias200Response](docs/RetrievalReadAlias200Response.md)
  - [RetrievalSearchAlias200Response](docs/RetrievalSearchAlias200Response.md)
  - [RetrievalSearchAlias200ResponseDataInner](docs/RetrievalSearchAlias200ResponseDataInner.md)
+ - [Routine](docs/Routine.md)
+ - [RoutineBudget](docs/RoutineBudget.md)
+ - [RoutineCreate](docs/RoutineCreate.md)
+ - [RoutineCreateBudget](docs/RoutineCreateBudget.md)
+ - [RoutinePatch](docs/RoutinePatch.md)
+ - [RoutinesList200Response](docs/RoutinesList200Response.md)
+ - [RoutinesRun200Response](docs/RoutinesRun200Response.md)
  - [RunEvent](docs/RunEvent.md)
  - [RuntimeActionResult](docs/RuntimeActionResult.md)
  - [RuntimeAddPluginRequest](docs/RuntimeAddPluginRequest.md)
@@ -819,6 +839,7 @@ Class | Method | HTTP request | Description
  - [RuntimeRecipeProjector](docs/RuntimeRecipeProjector.md)
  - [RuntimeRecipeQuantsInner](docs/RuntimeRecipeQuantsInner.md)
  - [RuntimeServiceRequest](docs/RuntimeServiceRequest.md)
+ - [Schedule](docs/Schedule.md)
  - [SearchFilters](docs/SearchFilters.md)
  - [SearchHit](docs/SearchHit.md)
  - [SearchRequest](docs/SearchRequest.md)
@@ -845,7 +866,6 @@ Class | Method | HTTP request | Description
  - [TaskNeed](docs/TaskNeed.md)
  - [TaskStatus](docs/TaskStatus.md)
  - [TaskSummary](docs/TaskSummary.md)
- - [TaskSummaryBudget](docs/TaskSummaryBudget.md)
  - [TasksAnswerRequest](docs/TasksAnswerRequest.md)
  - [TasksGet200Response](docs/TasksGet200Response.md)
  - [TasksList200Response](docs/TasksList200Response.md)

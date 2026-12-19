@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **Reason** | **string** |  | [optional] 
 **Approvals** | **TaskApprovals** |  | [optional] 
 **Need** | [**TaskNeed**](TaskNeed.md) |  | [optional] 
-**Budget** | [**TaskSummaryBudget**](TaskSummaryBudget.md) |  | [optional] 
+**Budget** | [**RoutineBudget**](RoutineBudget.md) |  | [optional] 
 **ActiveMs** | **long** |  | [optional] 
 **CreatedAt** | **long** |  | [optional] 
 **UpdatedAt** | **long** |  | [optional] 

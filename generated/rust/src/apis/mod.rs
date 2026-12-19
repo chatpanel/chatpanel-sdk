@@ -133,6 +133,7 @@ pub mod prefs_api;
 pub mod projects_api;
 pub mod redaction_api;
 pub mod retrieval_api;
+pub mod routines_api;
 pub mod runtime_api;
 pub mod skills_api;
 pub mod tasks_api;

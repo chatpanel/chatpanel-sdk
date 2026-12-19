@@ -2069,6 +2069,71 @@ export interface TaskCreate {
   };
 }
 
+/** When — wall clock, in the gateway's local time. `once` takes `at`; `interval` `everyMs`; `daily` `hour`, `minute` and `weekdaysOnly`; `weekly` also `weekday` (Sunday = 0); `cron` a five-field `expr`. */
+export interface Schedule {
+  kind: "once" | "interval" | "daily" | "weekly" | "cron";
+  at?: number;
+  everyMs?: number;
+  hour?: number;
+  minute?: number;
+  weekday?: number;
+  weekdaysOnly?: boolean;
+  expr?: string;
+}
+
+export interface RoutineCreate {
+  /** The person's own words — each run's goal. */
+  goal: string;
+  schedule: Schedule;
+  approvals?: TaskApprovals;
+  /** The model each run uses; absent means the gateway's tasks.model. */
+  model?: string;
+  onMissed?: "skip" | "runOnce" | "runAll";
+  budget?: {
+    steps?: number;
+    minutes?: number;
+  };
+}
+
+export interface RoutinePatch {
+  goal?: string;
+  schedule?: Schedule;
+  approvals?: TaskApprovals;
+  model?: string;
+  onMissed?: "skip" | "runOnce" | "runAll";
+  enabled?: boolean;
+  budget?: {
+    steps?: number;
+    minutes?: number;
+  };
+}
+
+export interface Routine {
+  id: string;
+  title: string;
+  /** Only when one routine is read (routines.get). */
+  goal?: string;
+  schedule: Schedule;
+  /** The schedule in words */
+  when: string;
+  enabled: boolean;
+  nextAt?: number;
+  approvals: TaskApprovals;
+  model?: string;
+  budget?: {
+    steps?: number;
+    minutes?: number;
+  };
+  onMissed?: "skip" | "runOnce" | "runAll";
+  runs: number;
+  lastAt?: number;
+  lastTaskId?: string;
+  /** Why the last occurrence did not run; empty when it did. */
+  note?: string;
+  createdAt?: number;
+  updatedAt?: number;
+}
+
 /** Who says yes when the task would commit its person (gateway 0.188.0; events task-approval.js). ask — every commit waits for the person (the default, and what older tasks read as). never — the task commits nothing; a commit is refused and it finishes with what is left to do. auto — the gateway's on-device decide model may say yes, seeing only the person's own words, and only for a form step on a site they named; paying, booking, deleting, signing in, creating an account and posting always ask. */
 export type TaskApprovals = "ask" | "auto" | "never";
 

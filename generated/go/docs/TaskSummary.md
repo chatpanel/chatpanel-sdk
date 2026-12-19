@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **Approvals** | Pointer to [**TaskApprovals**](TaskApprovals.md) |  | [optional] [default to ASK]
 **Need** | Pointer to [**TaskNeed**](TaskNeed.md) |  | [optional] 
 **Steps** | **int32** |  | 
-**Budget** | Pointer to [**TaskSummaryBudget**](TaskSummaryBudget.md) |  | [optional] 
+**Budget** | Pointer to [**RoutineBudget**](RoutineBudget.md) |  | [optional] 
 **ActiveMs** | Pointer to **int64** |  | [optional] 
 **CreatedAt** | Pointer to **int64** |  | [optional] 
 **UpdatedAt** | Pointer to **int64** |  | [optional] 
@@ -218,20 +218,20 @@ SetSteps sets Steps field to given value.
 
 ### GetBudget
 
-`func (o *TaskSummary) GetBudget() TaskSummaryBudget`
+`func (o *TaskSummary) GetBudget() RoutineBudget`
 
 GetBudget returns the Budget field if non-nil, zero value otherwise.
 
 ### GetBudgetOk
 
-`func (o *TaskSummary) GetBudgetOk() (*TaskSummaryBudget, bool)`
+`func (o *TaskSummary) GetBudgetOk() (*RoutineBudget, bool)`
 
 GetBudgetOk returns a tuple with the Budget field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBudget
 
-`func (o *TaskSummary) SetBudget(v TaskSummaryBudget)`
+`func (o *TaskSummary) SetBudget(v RoutineBudget)`
 
 SetBudget sets Budget field to given value.
 

@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **approvals** | [**\ChatPanelSdk\Model\TaskApprovals**](TaskApprovals.md) |  | [optional]
 **need** | [**\ChatPanelSdk\Model\TaskNeed**](TaskNeed.md) |  | [optional]
 **steps** | **int** |  |
-**budget** | [**\ChatPanelSdk\Model\TaskSummaryBudget**](TaskSummaryBudget.md) |  | [optional]
+**budget** | [**\ChatPanelSdk\Model\RoutineBudget**](RoutineBudget.md) |  | [optional]
 **active_ms** | **int** |  | [optional]
 **created_at** | **int** |  | [optional]
 **updated_at** | **int** |  | [optional]

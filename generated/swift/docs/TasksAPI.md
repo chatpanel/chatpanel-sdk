@@ -21,7 +21,7 @@ Method | HTTP request | Description
 
 # **tasksAnswer**
 ```swift
-    open class func tasksAnswer(taskId: String, tasksAnswerRequest: TasksAnswerRequest, completion: @escaping (_ data: InlineObject1?, _ error: Error?) -> Void)
+    open class func tasksAnswer(taskId: String, tasksAnswerRequest: TasksAnswerRequest, completion: @escaping (_ data: InlineObject2?, _ error: Error?) -> Void)
 ```
 
 Answer what a task waits on — one of the choices its need lists.
@@ -58,7 +58,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -73,7 +73,7 @@ Name | Type | Description  | Notes
 
 # **tasksCreate**
 ```swift
-    open class func tasksCreate(taskCreate: TaskCreate, completion: @escaping (_ data: InlineObject1?, _ error: Error?) -> Void)
+    open class func tasksCreate(taskCreate: TaskCreate, completion: @escaping (_ data: InlineObject2?, _ error: Error?) -> Void)
 ```
 
 Start a task — a goal the agent carries out on its own, in a browser of its own.
@@ -108,7 +108,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -315,7 +315,7 @@ Name | Type | Description  | Notes
 
 # **tasksResume**
 ```swift
-    open class func tasksResume(taskId: String, tasksResumeRequest: TasksResumeRequest, completion: @escaping (_ data: InlineObject1?, _ error: Error?) -> Void)
+    open class func tasksResume(taskId: String, tasksResumeRequest: TasksResumeRequest, completion: @escaping (_ data: InlineObject2?, _ error: Error?) -> Void)
 ```
 
 Let a paused task go on, optionally with more budget.
@@ -350,7 +350,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -413,7 +413,7 @@ Name | Type | Description  | Notes
 
 # **tasksSetApprovals**
 ```swift
-    open class func tasksSetApprovals(taskId: String, tasksSetApprovalsRequest: TasksSetApprovalsRequest, completion: @escaping (_ data: InlineObject1?, _ error: Error?) -> Void)
+    open class func tasksSetApprovals(taskId: String, tasksSetApprovalsRequest: TasksSetApprovalsRequest, completion: @escaping (_ data: InlineObject2?, _ error: Error?) -> Void)
 ```
 
 Change who says yes to the task's commits — ask, auto or never — read at its next commit.
@@ -448,7 +448,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -463,7 +463,7 @@ Name | Type | Description  | Notes
 
 # **tasksShow**
 ```swift
-    open class func tasksShow(tasksShowRequest: TasksShowRequest, completion: @escaping (_ data: InlineObject1?, _ error: Error?) -> Void)
+    open class func tasksShow(tasksShowRequest: TasksShowRequest, completion: @escaping (_ data: InlineObject2?, _ error: Error?) -> Void)
 ```
 
 Show a task's browser window on this computer — never from another device.
@@ -496,7 +496,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -511,7 +511,7 @@ Name | Type | Description  | Notes
 
 # **tasksSteer**
 ```swift
-    open class func tasksSteer(taskId: String, tasksSteerRequest: TasksSteerRequest, completion: @escaping (_ data: InlineObject1?, _ error: Error?) -> Void)
+    open class func tasksSteer(taskId: String, tasksSteerRequest: TasksSteerRequest, completion: @escaping (_ data: InlineObject2?, _ error: Error?) -> Void)
 ```
 
 Tell a task something while it runs; it reads it at its next step.
@@ -546,7 +546,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -561,7 +561,7 @@ Name | Type | Description  | Notes
 
 # **tasksStop**
 ```swift
-    open class func tasksStop(taskId: String, completion: @escaping (_ data: InlineObject1?, _ error: Error?) -> Void)
+    open class func tasksStop(taskId: String, completion: @escaping (_ data: InlineObject2?, _ error: Error?) -> Void)
 ```
 
 Stop a task, in any state that is not already final.
@@ -594,7 +594,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 

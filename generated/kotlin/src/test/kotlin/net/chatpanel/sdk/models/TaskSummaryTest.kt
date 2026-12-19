@@ -27,10 +27,10 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.TaskSummary
+import net.chatpanel.sdk.models.RoutineBudget
 import net.chatpanel.sdk.models.TaskApprovals
 import net.chatpanel.sdk.models.TaskNeed
 import net.chatpanel.sdk.models.TaskStatus
-import net.chatpanel.sdk.models.TaskSummaryBudget
 
 class TaskSummaryTest : ShouldSpec() {
     init {

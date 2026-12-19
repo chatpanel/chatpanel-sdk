@@ -1,0 +1,26 @@
+# Routine
+
+## Properties
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**id** | **String** |  | 
+**title** | **String** |  | 
+**goal** | **String** | Only when one routine is read (routines.get). | [optional] 
+**schedule** | [**Schedule**](Schedule.md) |  | 
+**when** | **String** | The schedule in words | 
+**enabled** | **Bool** |  | 
+**nextAt** | **Int64** |  | [optional] 
+**approvals** | [**TaskApprovals**](TaskApprovals.md) |  | 
+**model** | **String** |  | [optional] 
+**budget** | [**RoutineBudget**](RoutineBudget.md) |  | [optional] 
+**onMissed** | **String** |  | [optional] 
+**runs** | **Int** |  | 
+**lastAt** | **Int64** |  | [optional] 
+**lastTaskId** | **String** |  | [optional] 
+**note** | **String** | Why the last occurrence did not run; empty when it did. | [optional] 
+**createdAt** | **Int64** |  | [optional] 
+**updatedAt** | **Int64** |  | [optional] 
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

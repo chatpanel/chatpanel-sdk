@@ -11,7 +11,7 @@ void main() {
     //
     // `takeover` takes done, skip or stop; `approve` takes allow, deny or stop; `question` takes reply (with text) or stop. An ask answered elsewhere or expired is a 409. An ask nobody answers within 30 minutes pauses the task — silence approves nothing.  `via: channel` marks an answer relayed from a chat app (Telegram), which is not end-to-end encrypted: it may say no to anything, but `allow` on an approval whose `commit` is always asked (pay, book, delete, signin, account, publish) or unknown is a 400 — that yes is given only in ChatPanel itself. Since 0.189.0. 
     //
-    //Future<InlineObject1> tasksAnswer(String taskId, TasksAnswerRequest tasksAnswerRequest) async
+    //Future<InlineObject2> tasksAnswer(String taskId, TasksAnswerRequest tasksAnswerRequest) async
     test('test tasksAnswer', () async {
       // TODO
     });
@@ -20,7 +20,7 @@ void main() {
     //
     // Queued at once and picked up by the gateway's task host, which runs it with every window closed and resumes it after a restart. The model is the one named here, else the gateway's `tasks.model`. A payment, a booking or sending the person's details waits for their Allow; a sign-in or a bot check shows the browser window and waits for I'm done. 
     //
-    //Future<InlineObject1> tasksCreate(TaskCreate taskCreate) async
+    //Future<InlineObject2> tasksCreate(TaskCreate taskCreate) async
     test('test tasksCreate', () async {
       // TODO
     });
@@ -55,7 +55,7 @@ void main() {
 
     // Let a paused task go on, optionally with more budget.
     //
-    //Future<InlineObject1> tasksResume(String taskId, TasksResumeRequest tasksResumeRequest) async
+    //Future<InlineObject2> tasksResume(String taskId, TasksResumeRequest tasksResumeRequest) async
     test('test tasksResume', () async {
       // TODO
     });
@@ -69,28 +69,28 @@ void main() {
 
     // Change who says yes to the task's commits — ask, auto or never — read at its next commit.
     //
-    //Future<InlineObject1> tasksSetApprovals(String taskId, TasksSetApprovalsRequest tasksSetApprovalsRequest) async
+    //Future<InlineObject2> tasksSetApprovals(String taskId, TasksSetApprovalsRequest tasksSetApprovalsRequest) async
     test('test tasksSetApprovals', () async {
       // TODO
     });
 
     // Show a task's browser window on this computer — never from another device.
     //
-    //Future<InlineObject1> tasksShow(TasksShowRequest tasksShowRequest) async
+    //Future<InlineObject2> tasksShow(TasksShowRequest tasksShowRequest) async
     test('test tasksShow', () async {
       // TODO
     });
 
     // Tell a task something while it runs; it reads it at its next step.
     //
-    //Future<InlineObject1> tasksSteer(String taskId, TasksSteerRequest tasksSteerRequest) async
+    //Future<InlineObject2> tasksSteer(String taskId, TasksSteerRequest tasksSteerRequest) async
     test('test tasksSteer', () async {
       // TODO
     });
 
     // Stop a task, in any state that is not already final.
     //
-    //Future<InlineObject1> tasksStop(String taskId) async
+    //Future<InlineObject2> tasksStop(String taskId) async
     test('test tasksStop', () async {
       // TODO
     });

@@ -3,7 +3,7 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:chatpanel/src/model/team_run.dart';
+import 'package:chatpanel/src/model/task_summary.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -13,14 +13,14 @@ part 'inline_object2.g.dart';
 ///
 /// Properties:
 /// * [ok] 
-/// * [run] 
+/// * [task] 
 @BuiltValue()
 abstract class InlineObject2 implements Built<InlineObject2, InlineObject2Builder> {
   @BuiltValueField(wireName: r'ok')
   bool get ok;
 
-  @BuiltValueField(wireName: r'run')
-  TeamRun get run;
+  @BuiltValueField(wireName: r'task')
+  TaskSummary get task;
 
   InlineObject2._();
 
@@ -50,10 +50,10 @@ class _$InlineObject2Serializer implements PrimitiveSerializer<InlineObject2> {
       object.ok,
       specifiedType: const FullType(bool),
     );
-    yield r'run';
+    yield r'task';
     yield serializers.serialize(
-      object.run,
-      specifiedType: const FullType(TeamRun),
+      object.task,
+      specifiedType: const FullType(TaskSummary),
     );
   }
 
@@ -85,12 +85,12 @@ class _$InlineObject2Serializer implements PrimitiveSerializer<InlineObject2> {
           ) as bool;
           result.ok = valueDes;
           break;
-        case r'run':
+        case r'task':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(TeamRun),
-          ) as TeamRun;
-          result.run = valueDes;
+            specifiedType: const FullType(TaskSummary),
+          ) as TaskSummary;
+          result.task.replace(valueDes);
           break;
         default:
           unhandled.add(key);

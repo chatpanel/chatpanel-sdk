@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ------------ | ------------- | ------------- | ------------- |
 | **ok** | **kotlin.Boolean** |  |  |
-| **task** | [**TaskSummary**](TaskSummary.md) |  |  |
+| **routine** | [**Routine**](Routine.md) |  |  |
 
 
 

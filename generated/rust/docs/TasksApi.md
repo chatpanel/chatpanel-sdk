@@ -22,7 +22,7 @@ Method | HTTP request | Description
 
 ## tasks_answer
 
-> models::InlineObject1 tasks_answer(task_id, tasks_answer_request)
+> models::InlineObject2 tasks_answer(task_id, tasks_answer_request)
 Answer what a task waits on — one of the choices its need lists.
 
 `takeover` takes done, skip or stop; `approve` takes allow, deny or stop; `question` takes reply (with text) or stop. An ask answered elsewhere or expired is a 409. An ask nobody answers within 30 minutes pauses the task — silence approves nothing.  `via: channel` marks an answer relayed from a chat app (Telegram), which is not end-to-end encrypted: it may say no to anything, but `allow` on an approval whose `commit` is always asked (pay, book, delete, signin, account, publish) or unknown is a 400 — that yes is given only in ChatPanel itself. Since 0.189.0. 
@@ -37,7 +37,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::InlineObject1**](inline_object_1.md)
+[**models::InlineObject2**](inline_object_2.md)
 
 ### Authorization
 
@@ -53,7 +53,7 @@ Name | Type | Description  | Required | Notes
 
 ## tasks_create
 
-> models::InlineObject1 tasks_create(task_create)
+> models::InlineObject2 tasks_create(task_create)
 Start a task — a goal the agent carries out on its own, in a browser of its own.
 
 Queued at once and picked up by the gateway's task host, which runs it with every window closed and resumes it after a restart. The model is the one named here, else the gateway's `tasks.model`. A payment, a booking or sending the person's details waits for their Allow; a sign-in or a bot check shows the browser window and waits for I'm done. 
@@ -67,7 +67,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::InlineObject1**](inline_object_1.md)
+[**models::InlineObject2**](inline_object_2.md)
 
 ### Authorization
 
@@ -195,7 +195,7 @@ Name | Type | Description  | Required | Notes
 
 ## tasks_resume
 
-> models::InlineObject1 tasks_resume(task_id, tasks_resume_request)
+> models::InlineObject2 tasks_resume(task_id, tasks_resume_request)
 Let a paused task go on, optionally with more budget.
 
 ### Parameters
@@ -208,7 +208,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::InlineObject1**](inline_object_1.md)
+[**models::InlineObject2**](inline_object_2.md)
 
 ### Authorization
 
@@ -252,7 +252,7 @@ Name | Type | Description  | Required | Notes
 
 ## tasks_set_approvals
 
-> models::InlineObject1 tasks_set_approvals(task_id, tasks_set_approvals_request)
+> models::InlineObject2 tasks_set_approvals(task_id, tasks_set_approvals_request)
 Change who says yes to the task's commits — ask, auto or never — read at its next commit.
 
 ### Parameters
@@ -265,7 +265,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::InlineObject1**](inline_object_1.md)
+[**models::InlineObject2**](inline_object_2.md)
 
 ### Authorization
 
@@ -281,7 +281,7 @@ Name | Type | Description  | Required | Notes
 
 ## tasks_show
 
-> models::InlineObject1 tasks_show(tasks_show_request)
+> models::InlineObject2 tasks_show(tasks_show_request)
 Show a task's browser window on this computer — never from another device.
 
 ### Parameters
@@ -293,7 +293,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::InlineObject1**](inline_object_1.md)
+[**models::InlineObject2**](inline_object_2.md)
 
 ### Authorization
 
@@ -309,7 +309,7 @@ Name | Type | Description  | Required | Notes
 
 ## tasks_steer
 
-> models::InlineObject1 tasks_steer(task_id, tasks_steer_request)
+> models::InlineObject2 tasks_steer(task_id, tasks_steer_request)
 Tell a task something while it runs; it reads it at its next step.
 
 ### Parameters
@@ -322,7 +322,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::InlineObject1**](inline_object_1.md)
+[**models::InlineObject2**](inline_object_2.md)
 
 ### Authorization
 
@@ -338,7 +338,7 @@ Name | Type | Description  | Required | Notes
 
 ## tasks_stop
 
-> models::InlineObject1 tasks_stop(task_id)
+> models::InlineObject2 tasks_stop(task_id)
 Stop a task, in any state that is not already final.
 
 ### Parameters
@@ -350,7 +350,7 @@ Name | Type | Description  | Required | Notes
 
 ### Return type
 
-[**models::InlineObject1**](inline_object_1.md)
+[**models::InlineObject2**](inline_object_2.md)
 
 ### Authorization
 

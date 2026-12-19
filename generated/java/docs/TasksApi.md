@@ -35,7 +35,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 ## tasksAnswer
 
-> InlineObject1 tasksAnswer(taskId, tasksAnswerRequest)
+> InlineObject2 tasksAnswer(taskId, tasksAnswerRequest)
 
 Answer what a task waits on — one of the choices its need lists.
 
@@ -71,7 +71,7 @@ public class Example {
         String taskId = "taskId_example"; // String | 
         TasksAnswerRequest tasksAnswerRequest = new TasksAnswerRequest(); // TasksAnswerRequest | 
         try {
-            InlineObject1 result = apiInstance.tasksAnswer(taskId, tasksAnswerRequest);
+            InlineObject2 result = apiInstance.tasksAnswer(taskId, tasksAnswerRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling TasksApi#tasksAnswer");
@@ -94,7 +94,7 @@ public class Example {
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 
 ### Authorization
@@ -117,7 +117,7 @@ public class Example {
 
 ## tasksAnswerWithHttpInfo
 
-> ApiResponse<InlineObject1> tasksAnswerWithHttpInfo(taskId, tasksAnswerRequest)
+> ApiResponse<InlineObject2> tasksAnswerWithHttpInfo(taskId, tasksAnswerRequest)
 
 Answer what a task waits on — one of the choices its need lists.
 
@@ -154,7 +154,7 @@ public class Example {
         String taskId = "taskId_example"; // String | 
         TasksAnswerRequest tasksAnswerRequest = new TasksAnswerRequest(); // TasksAnswerRequest | 
         try {
-            ApiResponse<InlineObject1> response = apiInstance.tasksAnswerWithHttpInfo(taskId, tasksAnswerRequest);
+            ApiResponse<InlineObject2> response = apiInstance.tasksAnswerWithHttpInfo(taskId, tasksAnswerRequest);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -179,7 +179,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**InlineObject1**](InlineObject1.md)>
+ApiResponse<[**InlineObject2**](InlineObject2.md)>
 
 
 ### Authorization
@@ -203,7 +203,7 @@ ApiResponse<[**InlineObject1**](InlineObject1.md)>
 
 ## tasksCreate
 
-> InlineObject1 tasksCreate(taskCreate)
+> InlineObject2 tasksCreate(taskCreate)
 
 Start a task — a goal the agent carries out on its own, in a browser of its own.
 
@@ -238,7 +238,7 @@ public class Example {
         TasksApi apiInstance = new TasksApi(defaultClient);
         TaskCreate taskCreate = new TaskCreate(); // TaskCreate | 
         try {
-            InlineObject1 result = apiInstance.tasksCreate(taskCreate);
+            InlineObject2 result = apiInstance.tasksCreate(taskCreate);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling TasksApi#tasksCreate");
@@ -260,7 +260,7 @@ public class Example {
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 
 ### Authorization
@@ -282,7 +282,7 @@ public class Example {
 
 ## tasksCreateWithHttpInfo
 
-> ApiResponse<InlineObject1> tasksCreateWithHttpInfo(taskCreate)
+> ApiResponse<InlineObject2> tasksCreateWithHttpInfo(taskCreate)
 
 Start a task — a goal the agent carries out on its own, in a browser of its own.
 
@@ -318,7 +318,7 @@ public class Example {
         TasksApi apiInstance = new TasksApi(defaultClient);
         TaskCreate taskCreate = new TaskCreate(); // TaskCreate | 
         try {
-            ApiResponse<InlineObject1> response = apiInstance.tasksCreateWithHttpInfo(taskCreate);
+            ApiResponse<InlineObject2> response = apiInstance.tasksCreateWithHttpInfo(taskCreate);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -342,7 +342,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**InlineObject1**](InlineObject1.md)>
+ApiResponse<[**InlineObject2**](InlineObject2.md)>
 
 
 ### Authorization
@@ -989,7 +989,7 @@ ApiResponse<[**TasksList200Response**](TasksList200Response.md)>
 
 ## tasksResume
 
-> InlineObject1 tasksResume(taskId, tasksResumeRequest)
+> InlineObject2 tasksResume(taskId, tasksResumeRequest)
 
 Let a paused task go on, optionally with more budget.
 
@@ -1023,7 +1023,7 @@ public class Example {
         String taskId = "taskId_example"; // String | 
         TasksResumeRequest tasksResumeRequest = new TasksResumeRequest(); // TasksResumeRequest | 
         try {
-            InlineObject1 result = apiInstance.tasksResume(taskId, tasksResumeRequest);
+            InlineObject2 result = apiInstance.tasksResume(taskId, tasksResumeRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling TasksApi#tasksResume");
@@ -1046,7 +1046,7 @@ public class Example {
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 
 ### Authorization
@@ -1068,7 +1068,7 @@ public class Example {
 
 ## tasksResumeWithHttpInfo
 
-> ApiResponse<InlineObject1> tasksResumeWithHttpInfo(taskId, tasksResumeRequest)
+> ApiResponse<InlineObject2> tasksResumeWithHttpInfo(taskId, tasksResumeRequest)
 
 Let a paused task go on, optionally with more budget.
 
@@ -1103,7 +1103,7 @@ public class Example {
         String taskId = "taskId_example"; // String | 
         TasksResumeRequest tasksResumeRequest = new TasksResumeRequest(); // TasksResumeRequest | 
         try {
-            ApiResponse<InlineObject1> response = apiInstance.tasksResumeWithHttpInfo(taskId, tasksResumeRequest);
+            ApiResponse<InlineObject2> response = apiInstance.tasksResumeWithHttpInfo(taskId, tasksResumeRequest);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1128,7 +1128,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**InlineObject1**](InlineObject1.md)>
+ApiResponse<[**InlineObject2**](InlineObject2.md)>
 
 
 ### Authorization
@@ -1307,7 +1307,7 @@ ApiResponse<[**File**](File.md)>
 
 ## tasksSetApprovals
 
-> InlineObject1 tasksSetApprovals(taskId, tasksSetApprovalsRequest)
+> InlineObject2 tasksSetApprovals(taskId, tasksSetApprovalsRequest)
 
 Change who says yes to the task&#39;s commits — ask, auto or never — read at its next commit.
 
@@ -1341,7 +1341,7 @@ public class Example {
         String taskId = "taskId_example"; // String | 
         TasksSetApprovalsRequest tasksSetApprovalsRequest = new TasksSetApprovalsRequest(); // TasksSetApprovalsRequest | 
         try {
-            InlineObject1 result = apiInstance.tasksSetApprovals(taskId, tasksSetApprovalsRequest);
+            InlineObject2 result = apiInstance.tasksSetApprovals(taskId, tasksSetApprovalsRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling TasksApi#tasksSetApprovals");
@@ -1364,7 +1364,7 @@ public class Example {
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 
 ### Authorization
@@ -1387,7 +1387,7 @@ public class Example {
 
 ## tasksSetApprovalsWithHttpInfo
 
-> ApiResponse<InlineObject1> tasksSetApprovalsWithHttpInfo(taskId, tasksSetApprovalsRequest)
+> ApiResponse<InlineObject2> tasksSetApprovalsWithHttpInfo(taskId, tasksSetApprovalsRequest)
 
 Change who says yes to the task&#39;s commits — ask, auto or never — read at its next commit.
 
@@ -1422,7 +1422,7 @@ public class Example {
         String taskId = "taskId_example"; // String | 
         TasksSetApprovalsRequest tasksSetApprovalsRequest = new TasksSetApprovalsRequest(); // TasksSetApprovalsRequest | 
         try {
-            ApiResponse<InlineObject1> response = apiInstance.tasksSetApprovalsWithHttpInfo(taskId, tasksSetApprovalsRequest);
+            ApiResponse<InlineObject2> response = apiInstance.tasksSetApprovalsWithHttpInfo(taskId, tasksSetApprovalsRequest);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1447,7 +1447,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**InlineObject1**](InlineObject1.md)>
+ApiResponse<[**InlineObject2**](InlineObject2.md)>
 
 
 ### Authorization
@@ -1471,7 +1471,7 @@ ApiResponse<[**InlineObject1**](InlineObject1.md)>
 
 ## tasksShow
 
-> InlineObject1 tasksShow(tasksShowRequest)
+> InlineObject2 tasksShow(tasksShowRequest)
 
 Show a task&#39;s browser window on this computer — never from another device.
 
@@ -1504,7 +1504,7 @@ public class Example {
         TasksApi apiInstance = new TasksApi(defaultClient);
         TasksShowRequest tasksShowRequest = new TasksShowRequest(); // TasksShowRequest | 
         try {
-            InlineObject1 result = apiInstance.tasksShow(tasksShowRequest);
+            InlineObject2 result = apiInstance.tasksShow(tasksShowRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling TasksApi#tasksShow");
@@ -1526,7 +1526,7 @@ public class Example {
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 
 ### Authorization
@@ -1548,7 +1548,7 @@ public class Example {
 
 ## tasksShowWithHttpInfo
 
-> ApiResponse<InlineObject1> tasksShowWithHttpInfo(tasksShowRequest)
+> ApiResponse<InlineObject2> tasksShowWithHttpInfo(tasksShowRequest)
 
 Show a task&#39;s browser window on this computer — never from another device.
 
@@ -1582,7 +1582,7 @@ public class Example {
         TasksApi apiInstance = new TasksApi(defaultClient);
         TasksShowRequest tasksShowRequest = new TasksShowRequest(); // TasksShowRequest | 
         try {
-            ApiResponse<InlineObject1> response = apiInstance.tasksShowWithHttpInfo(tasksShowRequest);
+            ApiResponse<InlineObject2> response = apiInstance.tasksShowWithHttpInfo(tasksShowRequest);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1606,7 +1606,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**InlineObject1**](InlineObject1.md)>
+ApiResponse<[**InlineObject2**](InlineObject2.md)>
 
 
 ### Authorization
@@ -1629,7 +1629,7 @@ ApiResponse<[**InlineObject1**](InlineObject1.md)>
 
 ## tasksSteer
 
-> InlineObject1 tasksSteer(taskId, tasksSteerRequest)
+> InlineObject2 tasksSteer(taskId, tasksSteerRequest)
 
 Tell a task something while it runs; it reads it at its next step.
 
@@ -1663,7 +1663,7 @@ public class Example {
         String taskId = "taskId_example"; // String | 
         TasksSteerRequest tasksSteerRequest = new TasksSteerRequest(); // TasksSteerRequest | 
         try {
-            InlineObject1 result = apiInstance.tasksSteer(taskId, tasksSteerRequest);
+            InlineObject2 result = apiInstance.tasksSteer(taskId, tasksSteerRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling TasksApi#tasksSteer");
@@ -1686,7 +1686,7 @@ public class Example {
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 
 ### Authorization
@@ -1708,7 +1708,7 @@ public class Example {
 
 ## tasksSteerWithHttpInfo
 
-> ApiResponse<InlineObject1> tasksSteerWithHttpInfo(taskId, tasksSteerRequest)
+> ApiResponse<InlineObject2> tasksSteerWithHttpInfo(taskId, tasksSteerRequest)
 
 Tell a task something while it runs; it reads it at its next step.
 
@@ -1743,7 +1743,7 @@ public class Example {
         String taskId = "taskId_example"; // String | 
         TasksSteerRequest tasksSteerRequest = new TasksSteerRequest(); // TasksSteerRequest | 
         try {
-            ApiResponse<InlineObject1> response = apiInstance.tasksSteerWithHttpInfo(taskId, tasksSteerRequest);
+            ApiResponse<InlineObject2> response = apiInstance.tasksSteerWithHttpInfo(taskId, tasksSteerRequest);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1768,7 +1768,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**InlineObject1**](InlineObject1.md)>
+ApiResponse<[**InlineObject2**](InlineObject2.md)>
 
 
 ### Authorization
@@ -1791,7 +1791,7 @@ ApiResponse<[**InlineObject1**](InlineObject1.md)>
 
 ## tasksStop
 
-> InlineObject1 tasksStop(taskId)
+> InlineObject2 tasksStop(taskId)
 
 Stop a task, in any state that is not already final.
 
@@ -1824,7 +1824,7 @@ public class Example {
         TasksApi apiInstance = new TasksApi(defaultClient);
         String taskId = "taskId_example"; // String | 
         try {
-            InlineObject1 result = apiInstance.tasksStop(taskId);
+            InlineObject2 result = apiInstance.tasksStop(taskId);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling TasksApi#tasksStop");
@@ -1846,7 +1846,7 @@ public class Example {
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 
 ### Authorization
@@ -1868,7 +1868,7 @@ public class Example {
 
 ## tasksStopWithHttpInfo
 
-> ApiResponse<InlineObject1> tasksStopWithHttpInfo(taskId)
+> ApiResponse<InlineObject2> tasksStopWithHttpInfo(taskId)
 
 Stop a task, in any state that is not already final.
 
@@ -1902,7 +1902,7 @@ public class Example {
         TasksApi apiInstance = new TasksApi(defaultClient);
         String taskId = "taskId_example"; // String | 
         try {
-            ApiResponse<InlineObject1> response = apiInstance.tasksStopWithHttpInfo(taskId);
+            ApiResponse<InlineObject2> response = apiInstance.tasksStopWithHttpInfo(taskId);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1926,7 +1926,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**InlineObject1**](InlineObject1.md)>
+ApiResponse<[**InlineObject2**](InlineObject2.md)>
 
 
 ### Authorization

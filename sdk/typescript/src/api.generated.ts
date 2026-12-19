@@ -42,6 +42,12 @@ export const OPERATIONS = {
   "prefs.events": { id: "prefs.events", method: "GET", path: "/v1/prefs/events", auth: "open", since: "0.6.77", stream: "sse", pathParams: [], queryParams: [] },
   "tasks.list": { id: "tasks.list", method: "GET", path: "/v1/tasks", auth: "token", since: "0.187.0", stream: null, pathParams: [], queryParams: ["limit"] },
   "tasks.create": { id: "tasks.create", method: "POST", path: "/v1/tasks", auth: "token", since: "0.187.0", stream: null, pathParams: [], queryParams: [] },
+  "routines.list": { id: "routines.list", method: "GET", path: "/v1/routines", auth: "token", since: "0.190.0", stream: null, pathParams: [], queryParams: [] },
+  "routines.create": { id: "routines.create", method: "POST", path: "/v1/routines", auth: "token", since: "0.190.0", stream: null, pathParams: [], queryParams: [] },
+  "routines.get": { id: "routines.get", method: "GET", path: "/v1/routines/{routineId}", auth: "token", since: "0.190.0", stream: null, pathParams: ["routineId"], queryParams: [] },
+  "routines.update": { id: "routines.update", method: "POST", path: "/v1/routines/{routineId}", auth: "token", since: "0.190.0", stream: null, pathParams: ["routineId"], queryParams: [] },
+  "routines.delete": { id: "routines.delete", method: "DELETE", path: "/v1/routines/{routineId}", auth: "token", since: "0.190.0", stream: null, pathParams: ["routineId"], queryParams: [] },
+  "routines.run": { id: "routines.run", method: "POST", path: "/v1/routines/{routineId}/run", auth: "token", since: "0.190.0", stream: null, pathParams: ["routineId"], queryParams: [] },
   "tasks.stream": { id: "tasks.stream", method: "GET", path: "/v1/tasks/stream", auth: "token", since: "0.187.0", stream: "sse", pathParams: [], queryParams: [] },
   "tasks.show": { id: "tasks.show", method: "POST", path: "/v1/tasks/show", auth: "token", since: "0.187.0", stream: null, pathParams: [], queryParams: [] },
   "tasks.get": { id: "tasks.get", method: "GET", path: "/v1/tasks/{taskId}", auth: "token", since: "0.187.0", stream: null, pathParams: ["taskId"], queryParams: [] },
@@ -526,6 +532,55 @@ export class TasksApi {
     task: T.TaskSummary;
   }> {
     return this.rt.request(OPERATIONS["tasks.resume"], { path: { taskId }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+}
+
+/** Routines — a task that starts itself on a schedule, from the gateway, with every window closed. */
+export class RoutinesApi {
+  private readonly rt: Runtime;
+  constructor(rt: Runtime) { this.rt = rt; }
+  /** Routines, oldest first, as list rows — no goal. — Requires the gateway token. Gateway 0.190.0+. */
+  list(opts?: RequestOptions): Promise<{
+    ok: boolean;
+    routines: Array<T.Routine>;
+  }> {
+    return this.rt.request(OPERATIONS["routines.list"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Make a routine — a goal the task host starts as a fresh task on a schedule. Each run is a new task (`from: schedule`) in the routine's approval mode, so its asks reach the person wherever task asks do. A routine runs at most every 15 minutes; a run whose last run is still going or waiting is skipped and the routine's `note` says so. Missed runs while the computer was off follow `onMissed`. At most 50 routines. — Requires the gateway token. Gateway 0.190.0+. */
+  create(body: T.RoutineCreate, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    routine: T.Routine;
+  }> {
+    return this.rt.request(OPERATIONS["routines.create"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** One routine, with its goal. — Requires the gateway token. Gateway 0.190.0+. */
+  get(routineId: string, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    routine: T.Routine;
+  }> {
+    return this.rt.request(OPERATIONS["routines.get"], { path: { routineId }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Change a routine — its goal, schedule, mode, model, budget, missed-run policy, or switch it off and on. Switching one back on, or moving its schedule, starts it from now; the runs it missed while off are not owed. — Requires the gateway token. Gateway 0.190.0+. */
+  update(routineId: string, body: T.RoutinePatch, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    routine: T.Routine;
+  }> {
+    return this.rt.request(OPERATIONS["routines.update"], { path: { routineId }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Delete a routine. The tasks it started stay. — Requires the gateway token. Gateway 0.190.0+. */
+  delete(routineId: string, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    removed: boolean;
+  }> {
+    return this.rt.request(OPERATIONS["routines.delete"], { path: { routineId }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Start a run now. The schedule stays where it was; a run still going is a 409. — Requires the gateway token. Gateway 0.190.0+. */
+  run(routineId: string, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    routine: T.Routine;
+    task: T.TaskSummary;
+  }> {
+    return this.rt.request(OPERATIONS["routines.run"], { path: { routineId }, query: undefined, headers: opts?.headers, body: undefined, opts });
   }
 }
 
@@ -1513,6 +1568,7 @@ export function buildApi(rt: Runtime) {
     threads: new ThreadsApi(rt),
     prefs: new PrefsApi(rt),
     tasks: new TasksApi(rt),
+    routines: new RoutinesApi(rt),
     teams: new TeamsApi(rt),
     projects: new ProjectsApi(rt),
     agents: new AgentsApi(rt),

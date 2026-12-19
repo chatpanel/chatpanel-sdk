@@ -23,7 +23,7 @@
 
 package net.chatpanel.sdk.models
 
-import net.chatpanel.sdk.models.TaskSummary
+import net.chatpanel.sdk.models.Routine
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -32,7 +32,7 @@ import com.squareup.moshi.JsonClass
  * 
  *
  * @param ok 
- * @param task 
+ * @param routine 
  */
 
 
@@ -41,8 +41,8 @@ data class InlineObject1 (
     @Json(name = "ok")
     val ok: kotlin.Boolean,
 
-    @Json(name = "task")
-    val task: TaskSummary
+    @Json(name = "routine")
+    val routine: Routine
 
 ) {
 

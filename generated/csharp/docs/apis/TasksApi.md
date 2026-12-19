@@ -20,7 +20,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 <a id="tasksanswer"></a>
 # **TasksAnswer**
-> InlineObject1 TasksAnswer (string taskId, TasksAnswerRequest tasksAnswerRequest)
+> InlineObject2 TasksAnswer (string taskId, TasksAnswerRequest tasksAnswerRequest)
 
 Answer what a task waits on — one of the choices its need lists.
 
@@ -36,7 +36,7 @@ Answer what a task waits on — one of the choices its need lists.
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -61,7 +61,7 @@ Answer what a task waits on — one of the choices its need lists.
 
 <a id="taskscreate"></a>
 # **TasksCreate**
-> InlineObject1 TasksCreate (TaskCreate taskCreate)
+> InlineObject2 TasksCreate (TaskCreate taskCreate)
 
 Start a task — a goal the agent carries out on its own, in a browser of its own.
 
@@ -76,7 +76,7 @@ Queued at once and picked up by the gateway's task host, which runs it with ever
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -244,7 +244,7 @@ Agent tasks, newest first, as list rows — no goal, no log.
 
 <a id="tasksresume"></a>
 # **TasksResume**
-> InlineObject1 TasksResume (string taskId, TasksResumeRequest tasksResumeRequest)
+> InlineObject2 TasksResume (string taskId, TasksResumeRequest tasksResumeRequest)
 
 Let a paused task go on, optionally with more budget.
 
@@ -258,7 +258,7 @@ Let a paused task go on, optionally with more budget.
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -318,7 +318,7 @@ Watch — a picture of the task's browser tab now.
 
 <a id="taskssetapprovals"></a>
 # **TasksSetApprovals**
-> InlineObject1 TasksSetApprovals (string taskId, TasksSetApprovalsRequest tasksSetApprovalsRequest)
+> InlineObject2 TasksSetApprovals (string taskId, TasksSetApprovalsRequest tasksSetApprovalsRequest)
 
 Change who says yes to the task's commits — ask, auto or never — read at its next commit.
 
@@ -332,7 +332,7 @@ Change who says yes to the task's commits — ask, auto or never — read at its
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -357,7 +357,7 @@ Change who says yes to the task's commits — ask, auto or never — read at its
 
 <a id="tasksshow"></a>
 # **TasksShow**
-> InlineObject1 TasksShow (TasksShowRequest tasksShowRequest)
+> InlineObject2 TasksShow (TasksShowRequest tasksShowRequest)
 
 Show a task's browser window on this computer — never from another device.
 
@@ -370,7 +370,7 @@ Show a task's browser window on this computer — never from another device.
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -394,7 +394,7 @@ Show a task's browser window on this computer — never from another device.
 
 <a id="taskssteer"></a>
 # **TasksSteer**
-> InlineObject1 TasksSteer (string taskId, TasksSteerRequest tasksSteerRequest)
+> InlineObject2 TasksSteer (string taskId, TasksSteerRequest tasksSteerRequest)
 
 Tell a task something while it runs; it reads it at its next step.
 
@@ -408,7 +408,7 @@ Tell a task something while it runs; it reads it at its next step.
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -432,7 +432,7 @@ Tell a task something while it runs; it reads it at its next step.
 
 <a id="tasksstop"></a>
 # **TasksStop**
-> InlineObject1 TasksStop (string taskId)
+> InlineObject2 TasksStop (string taskId)
 
 Stop a task, in any state that is not already final.
 
@@ -445,7 +445,7 @@ Stop a task, in any state that is not already final.
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 

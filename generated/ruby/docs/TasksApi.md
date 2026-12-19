@@ -21,7 +21,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 ## tasks_answer
 
-> <InlineObject1> tasks_answer(task_id, tasks_answer_request)
+> <InlineObject2> tasks_answer(task_id, tasks_answer_request)
 
 Answer what a task waits on — one of the choices its need lists.
 
@@ -60,7 +60,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject1>, Integer, Hash)> tasks_answer_with_http_info(task_id, tasks_answer_request)
+> <Array(<InlineObject2>, Integer, Hash)> tasks_answer_with_http_info(task_id, tasks_answer_request)
 
 ```ruby
 begin
@@ -68,7 +68,7 @@ begin
   data, status_code, headers = api_instance.tasks_answer_with_http_info(task_id, tasks_answer_request)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <InlineObject1>
+  p data # => <InlineObject2>
 rescue ChatPanel::ApiError => e
   puts "Error when calling TasksApi->tasks_answer_with_http_info: #{e}"
 end
@@ -83,7 +83,7 @@ end
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -97,7 +97,7 @@ end
 
 ## tasks_create
 
-> <InlineObject1> tasks_create(task_create)
+> <InlineObject2> tasks_create(task_create)
 
 Start a task — a goal the agent carries out on its own, in a browser of its own.
 
@@ -135,7 +135,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject1>, Integer, Hash)> tasks_create_with_http_info(task_create)
+> <Array(<InlineObject2>, Integer, Hash)> tasks_create_with_http_info(task_create)
 
 ```ruby
 begin
@@ -143,7 +143,7 @@ begin
   data, status_code, headers = api_instance.tasks_create_with_http_info(task_create)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <InlineObject1>
+  p data # => <InlineObject2>
 rescue ChatPanel::ApiError => e
   puts "Error when calling TasksApi->tasks_create_with_http_info: #{e}"
 end
@@ -157,7 +157,7 @@ end
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -461,7 +461,7 @@ end
 
 ## tasks_resume
 
-> <InlineObject1> tasks_resume(task_id, tasks_resume_request)
+> <InlineObject2> tasks_resume(task_id, tasks_resume_request)
 
 Let a paused task go on, optionally with more budget.
 
@@ -498,7 +498,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject1>, Integer, Hash)> tasks_resume_with_http_info(task_id, tasks_resume_request)
+> <Array(<InlineObject2>, Integer, Hash)> tasks_resume_with_http_info(task_id, tasks_resume_request)
 
 ```ruby
 begin
@@ -506,7 +506,7 @@ begin
   data, status_code, headers = api_instance.tasks_resume_with_http_info(task_id, tasks_resume_request)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <InlineObject1>
+  p data # => <InlineObject2>
 rescue ChatPanel::ApiError => e
   puts "Error when calling TasksApi->tasks_resume_with_http_info: #{e}"
 end
@@ -521,7 +521,7 @@ end
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -607,7 +607,7 @@ end
 
 ## tasks_set_approvals
 
-> <InlineObject1> tasks_set_approvals(task_id, tasks_set_approvals_request)
+> <InlineObject2> tasks_set_approvals(task_id, tasks_set_approvals_request)
 
 Change who says yes to the task's commits — ask, auto or never — read at its next commit.
 
@@ -644,7 +644,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject1>, Integer, Hash)> tasks_set_approvals_with_http_info(task_id, tasks_set_approvals_request)
+> <Array(<InlineObject2>, Integer, Hash)> tasks_set_approvals_with_http_info(task_id, tasks_set_approvals_request)
 
 ```ruby
 begin
@@ -652,7 +652,7 @@ begin
   data, status_code, headers = api_instance.tasks_set_approvals_with_http_info(task_id, tasks_set_approvals_request)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <InlineObject1>
+  p data # => <InlineObject2>
 rescue ChatPanel::ApiError => e
   puts "Error when calling TasksApi->tasks_set_approvals_with_http_info: #{e}"
 end
@@ -667,7 +667,7 @@ end
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -681,7 +681,7 @@ end
 
 ## tasks_show
 
-> <InlineObject1> tasks_show(tasks_show_request)
+> <InlineObject2> tasks_show(tasks_show_request)
 
 Show a task's browser window on this computer — never from another device.
 
@@ -717,7 +717,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject1>, Integer, Hash)> tasks_show_with_http_info(tasks_show_request)
+> <Array(<InlineObject2>, Integer, Hash)> tasks_show_with_http_info(tasks_show_request)
 
 ```ruby
 begin
@@ -725,7 +725,7 @@ begin
   data, status_code, headers = api_instance.tasks_show_with_http_info(tasks_show_request)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <InlineObject1>
+  p data # => <InlineObject2>
 rescue ChatPanel::ApiError => e
   puts "Error when calling TasksApi->tasks_show_with_http_info: #{e}"
 end
@@ -739,7 +739,7 @@ end
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -753,7 +753,7 @@ end
 
 ## tasks_steer
 
-> <InlineObject1> tasks_steer(task_id, tasks_steer_request)
+> <InlineObject2> tasks_steer(task_id, tasks_steer_request)
 
 Tell a task something while it runs; it reads it at its next step.
 
@@ -790,7 +790,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject1>, Integer, Hash)> tasks_steer_with_http_info(task_id, tasks_steer_request)
+> <Array(<InlineObject2>, Integer, Hash)> tasks_steer_with_http_info(task_id, tasks_steer_request)
 
 ```ruby
 begin
@@ -798,7 +798,7 @@ begin
   data, status_code, headers = api_instance.tasks_steer_with_http_info(task_id, tasks_steer_request)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <InlineObject1>
+  p data # => <InlineObject2>
 rescue ChatPanel::ApiError => e
   puts "Error when calling TasksApi->tasks_steer_with_http_info: #{e}"
 end
@@ -813,7 +813,7 @@ end
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 
@@ -827,7 +827,7 @@ end
 
 ## tasks_stop
 
-> <InlineObject1> tasks_stop(task_id)
+> <InlineObject2> tasks_stop(task_id)
 
 Stop a task, in any state that is not already final.
 
@@ -863,7 +863,7 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<InlineObject1>, Integer, Hash)> tasks_stop_with_http_info(task_id)
+> <Array(<InlineObject2>, Integer, Hash)> tasks_stop_with_http_info(task_id)
 
 ```ruby
 begin
@@ -871,7 +871,7 @@ begin
   data, status_code, headers = api_instance.tasks_stop_with_http_info(task_id)
   p status_code # => 2xx
   p headers # => { ... }
-  p data # => <InlineObject1>
+  p data # => <InlineObject2>
 rescue ChatPanel::ApiError => e
   puts "Error when calling TasksApi->tasks_stop_with_http_info: #{e}"
 end
@@ -885,7 +885,7 @@ end
 
 ### Return type
 
-[**InlineObject1**](InlineObject1.md)
+[**InlineObject2**](InlineObject2.md)
 
 ### Authorization
 

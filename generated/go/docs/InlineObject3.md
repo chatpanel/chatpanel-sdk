@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Ok** | **bool** |  | 
-**Project** | [**Project**](Project.md) |  | 
+**Run** | [**TeamRun**](TeamRun.md) |  | 
 
 ## Methods
 
 ### NewInlineObject3
 
-`func NewInlineObject3(ok bool, project Project, ) *InlineObject3`
+`func NewInlineObject3(ok bool, run TeamRun, ) *InlineObject3`
 
 NewInlineObject3 instantiates a new InlineObject3 object
 This constructor will assign default values to properties that have it defined,
@@ -46,24 +46,24 @@ and a boolean to check if the value has been set.
 SetOk sets Ok field to given value.
 
 
-### GetProject
+### GetRun
 
-`func (o *InlineObject3) GetProject() Project`
+`func (o *InlineObject3) GetRun() TeamRun`
 
-GetProject returns the Project field if non-nil, zero value otherwise.
+GetRun returns the Run field if non-nil, zero value otherwise.
 
-### GetProjectOk
+### GetRunOk
 
-`func (o *InlineObject3) GetProjectOk() (*Project, bool)`
+`func (o *InlineObject3) GetRunOk() (*TeamRun, bool)`
 
-GetProjectOk returns a tuple with the Project field if it's non-nil, zero value otherwise
+GetRunOk returns a tuple with the Run field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetProject
+### SetRun
 
-`func (o *InlineObject3) SetProject(v Project)`
+`func (o *InlineObject3) SetRun(v TeamRun)`
 
-SetProject sets Project field to given value.
+SetRun sets Run field to given value.
 
 
 

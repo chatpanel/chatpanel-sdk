@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **approvals** | [**TaskApprovals**](TaskApprovals.md) |  | [optional] 
 **need** | [**TaskNeed**](TaskNeed.md) |  | [optional] 
 **steps** | **Int** |  | 
-**budget** | [**TaskSummaryBudget**](TaskSummaryBudget.md) |  | [optional] 
+**budget** | [**RoutineBudget**](RoutineBudget.md) |  | [optional] 
 **activeMs** | **Int64** |  | [optional] 
 **createdAt** | **Int64** |  | [optional] 
 **updatedAt** | **Int64** |  | [optional] 

@@ -27,7 +27,7 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.InlineObject2
-import net.chatpanel.sdk.models.TeamRun
+import net.chatpanel.sdk.models.TaskSummary
 
 class InlineObject2Test : ShouldSpec() {
     init {
@@ -40,10 +40,10 @@ class InlineObject2Test : ShouldSpec() {
             //modelInstance.ok shouldBe ("TODO")
         }
 
-        // to test the property `run`
-        should("test run") {
+        // to test the property `task`
+        should("test task") {
             // uncomment below to test the property
-            //modelInstance.run shouldBe ("TODO")
+            //modelInstance.task shouldBe ("TODO")
         }
 
     }

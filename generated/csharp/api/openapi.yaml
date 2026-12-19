@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.68.0
+  version: 0.69.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -63,6 +63,9 @@ tags:
 - description: "Agent tasks — goals the agent carries out on its own, in a browser\
     \ of its own, waiting on its person for sign-ins and payments."
   name: tasks
+- description: "Routines — a task that starts itself on a schedule, from the gateway,\
+    \ with every window closed."
+  name: routines
 - description: Team runs — the board every client can read.
   name: teams
 - description: The project record — the page a goal starts on and everything done
@@ -1241,6 +1244,204 @@ paths:
       - tasks
       x-chatpanel-auth: token
       x-chatpanel-since: 0.187.0
+  /v1/routines:
+    get:
+      operationId: routines.list
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/routines_list_200_response"
+          description: Every routine.
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/Error"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: "Routines, oldest first, as list rows — no goal."
+      tags:
+      - routines
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.190.0
+    post:
+      description: |
+        Each run is a new task (`from: schedule`) in the routine's approval mode, so its asks reach
+        the person wherever task asks do. A routine runs at most every 15 minutes; a run whose last
+        run is still going or waiting is skipped and the routine's `note` says so. Missed runs while
+        the computer was off follow `onMissed`. At most 50 routines.
+      operationId: routines.create
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RoutineCreate"
+        required: true
+      responses:
+        "200":
+          $ref: "#/components/responses/RoutineResult"
+        "400":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/Error"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: Make a routine — a goal the task host starts as a fresh task on a schedule.
+      tags:
+      - routines
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.190.0
+  /v1/routines/{routineId}:
+    delete:
+      operationId: routines.delete
+      parameters:
+      - explode: false
+        in: path
+        name: routineId
+        required: true
+        schema:
+          pattern: "^[A-Za-z0-9_-]{1,64}$"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/prefs_delete_200_response"
+          description: Removed.
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/Error"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: Delete a routine. The tasks it started stay.
+      tags:
+      - routines
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.190.0
+    get:
+      operationId: routines.get
+      parameters:
+      - explode: false
+        in: path
+        name: routineId
+        required: true
+        schema:
+          pattern: "^[A-Za-z0-9_-]{1,64}$"
+          type: string
+        style: simple
+      responses:
+        "200":
+          $ref: "#/components/responses/RoutineResult"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/Error"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: "One routine, with its goal."
+      tags:
+      - routines
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.190.0
+    parameters:
+    - explode: false
+      in: path
+      name: routineId
+      required: true
+      schema:
+        pattern: "^[A-Za-z0-9_-]{1,64}$"
+        type: string
+      style: simple
+    post:
+      description: "Switching one back on, or moving its schedule, starts it from\
+        \ now; the runs it missed while off are not owed."
+      operationId: routines.update
+      parameters:
+      - explode: false
+        in: path
+        name: routineId
+        required: true
+        schema:
+          pattern: "^[A-Za-z0-9_-]{1,64}$"
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RoutinePatch"
+        required: true
+      responses:
+        "200":
+          $ref: "#/components/responses/RoutineResult"
+        "400":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/Error"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: "Change a routine — its goal, schedule, mode, model, budget, missed-run\
+        \ policy, or switch it off and on."
+      tags:
+      - routines
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.190.0
+  /v1/routines/{routineId}/run:
+    parameters:
+    - explode: false
+      in: path
+      name: routineId
+      required: true
+      schema:
+        pattern: "^[A-Za-z0-9_-]{1,64}$"
+        type: string
+      style: simple
+    post:
+      operationId: routines.run
+      parameters:
+      - explode: false
+        in: path
+        name: routineId
+        required: true
+        schema:
+          pattern: "^[A-Za-z0-9_-]{1,64}$"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/routines_run_200_response"
+          description: The routine and the task it started.
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: Start a run now. The schedule stays where it was; a run still going
+        is a 409.
+      tags:
+      - routines
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.190.0
   /v1/tasks/stream:
     get:
       operationId: tasks.stream
@@ -6935,11 +7136,17 @@ components:
           schema:
             $ref: "#/components/schemas/ErrorResponse"
       description: The caller lacks the token this route needs.
-    TaskResult:
+    RoutineResult:
       content:
         application/json:
           schema:
             $ref: "#/components/schemas/inline_object_1"
+      description: The routine.
+    TaskResult:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/inline_object_2"
       description: The task's list row after the change.
     Removed:
       content:
@@ -6951,13 +7158,13 @@ components:
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/inline_object_2"
+            $ref: "#/components/schemas/inline_object_3"
       description: The run as it now stands.
     ProjectResult:
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/inline_object_3"
+            $ref: "#/components/schemas/inline_object_4"
       description: The project as it now stands.
   schemas:
     Context:
@@ -13811,6 +14018,221 @@ components:
           $ref: "#/components/schemas/TaskCreate_budget"
       required:
       - goal
+    Schedule:
+      description: "When — wall clock, in the gateway's local time. `once` takes `at`;\
+        \ `interval` `everyMs`; `daily` `hour`, `minute` and `weekdaysOnly`; `weekly`\
+        \ also `weekday` (Sunday = 0); `cron` a five-field `expr`."
+      example:
+        kind: once
+        at: 0
+        everyMs: 60000
+        hour: 3
+        minute: 35
+        weekday: 3
+        weekdaysOnly: true
+        expr: expr
+      properties:
+        kind:
+          enum:
+          - once
+          - interval
+          - daily
+          - weekly
+          - cron
+          type: string
+        at:
+          format: int64
+          type: integer
+        everyMs:
+          minimum: 60000
+          type: integer
+        hour:
+          maximum: 23
+          minimum: 0
+          type: integer
+        minute:
+          maximum: 59
+          minimum: 0
+          type: integer
+        weekday:
+          maximum: 6
+          minimum: 0
+          type: integer
+        weekdaysOnly:
+          type: boolean
+        expr:
+          type: string
+      required:
+      - kind
+    RoutineCreate:
+      example:
+        goal: goal
+        schedule:
+          kind: once
+          at: 0
+          everyMs: 60000
+          hour: 3
+          minute: 35
+          weekday: 3
+          weekdaysOnly: true
+          expr: expr
+        approvals: ask
+        model: model
+        onMissed: runOnce
+        budget:
+          steps: 40
+          minutes: 145
+      properties:
+        goal:
+          description: The person's own words — each run's goal.
+          maxLength: 4000
+          type: string
+        schedule:
+          $ref: "#/components/schemas/Schedule"
+        approvals:
+          $ref: "#/components/schemas/TaskApprovals"
+        model:
+          description: The model each run uses; absent means the gateway's tasks.model.
+          type: string
+        onMissed:
+          default: runOnce
+          enum:
+          - skip
+          - runOnce
+          - runAll
+          type: string
+        budget:
+          $ref: "#/components/schemas/RoutineCreate_budget"
+      required:
+      - goal
+      - schedule
+    RoutinePatch:
+      example:
+        goal: goal
+        schedule:
+          kind: once
+          at: 0
+          everyMs: 60000
+          hour: 3
+          minute: 35
+          weekday: 3
+          weekdaysOnly: true
+          expr: expr
+        approvals: ask
+        model: model
+        onMissed: skip
+        enabled: true
+        budget:
+          steps: 40
+          minutes: 145
+      properties:
+        goal:
+          maxLength: 4000
+          type: string
+        schedule:
+          $ref: "#/components/schemas/Schedule"
+        approvals:
+          $ref: "#/components/schemas/TaskApprovals"
+        model:
+          type: string
+          nullable: true
+        onMissed:
+          enum:
+          - skip
+          - runOnce
+          - runAll
+          type: string
+        enabled:
+          type: boolean
+        budget:
+          $ref: "#/components/schemas/RoutineCreate_budget"
+    Routine:
+      example:
+        id: id
+        title: title
+        goal: goal
+        schedule:
+          kind: once
+          at: 0
+          everyMs: 60000
+          hour: 3
+          minute: 35
+          weekday: 3
+          weekdaysOnly: true
+          expr: expr
+        when: when
+        enabled: true
+        nextAt: 2
+        approvals: ask
+        model: model
+        budget:
+          steps: 6
+          minutes: 1
+        onMissed: skip
+        runs: 7
+        lastAt: 9
+        lastTaskId: lastTaskId
+        note: note
+        createdAt: 3
+        updatedAt: 2
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        goal:
+          description: Only when one routine is read (routines.get).
+          type: string
+        schedule:
+          $ref: "#/components/schemas/Schedule"
+        when:
+          description: The schedule in words
+          type: string
+        enabled:
+          type: boolean
+        nextAt:
+          format: int64
+          type: integer
+          nullable: true
+        approvals:
+          $ref: "#/components/schemas/TaskApprovals"
+        model:
+          type: string
+          nullable: true
+        budget:
+          $ref: "#/components/schemas/Routine_budget"
+        onMissed:
+          enum:
+          - skip
+          - runOnce
+          - runAll
+          type: string
+        runs:
+          type: integer
+        lastAt:
+          format: int64
+          type: integer
+          nullable: true
+        lastTaskId:
+          type: string
+          nullable: true
+        note:
+          description: Why the last occurrence did not run; empty when it did.
+          type: string
+        createdAt:
+          format: int64
+          type: integer
+        updatedAt:
+          format: int64
+          type: integer
+      required:
+      - approvals
+      - enabled
+      - id
+      - runs
+      - schedule
+      - title
+      - when
     TaskApprovals:
       default: ask
       description: |
@@ -13925,7 +14347,7 @@ components:
         steps:
           type: integer
         budget:
-          $ref: "#/components/schemas/TaskSummary_budget"
+          $ref: "#/components/schemas/Routine_budget"
         activeMs:
           format: int64
           type: integer
@@ -15726,6 +16148,132 @@ components:
       required:
       - ok
       - tasks
+    routines_list_200_response:
+      example:
+        ok: true
+        routines:
+        - id: id
+          title: title
+          goal: goal
+          schedule:
+            kind: once
+            at: 0
+            everyMs: 60000
+            hour: 3
+            minute: 35
+            weekday: 3
+            weekdaysOnly: true
+            expr: expr
+          when: when
+          enabled: true
+          nextAt: 2
+          approvals: ask
+          model: model
+          budget:
+            steps: 6
+            minutes: 1
+          onMissed: skip
+          runs: 7
+          lastAt: 9
+          lastTaskId: lastTaskId
+          note: note
+          createdAt: 3
+          updatedAt: 2
+        - id: id
+          title: title
+          goal: goal
+          schedule:
+            kind: once
+            at: 0
+            everyMs: 60000
+            hour: 3
+            minute: 35
+            weekday: 3
+            weekdaysOnly: true
+            expr: expr
+          when: when
+          enabled: true
+          nextAt: 2
+          approvals: ask
+          model: model
+          budget:
+            steps: 6
+            minutes: 1
+          onMissed: skip
+          runs: 7
+          lastAt: 9
+          lastTaskId: lastTaskId
+          note: note
+          createdAt: 3
+          updatedAt: 2
+      properties:
+        ok:
+          type: boolean
+        routines:
+          items:
+            $ref: "#/components/schemas/Routine"
+          type: array
+          default: null
+      required:
+      - ok
+      - routines
+    routines_run_200_response:
+      example:
+        ok: true
+        routine:
+          id: id
+          title: title
+          goal: goal
+          schedule:
+            kind: once
+            at: 0
+            everyMs: 60000
+            hour: 3
+            minute: 35
+            weekday: 3
+            weekdaysOnly: true
+            expr: expr
+          when: when
+          enabled: true
+          nextAt: 2
+          approvals: ask
+          model: model
+          budget:
+            steps: 6
+            minutes: 1
+          onMissed: skip
+          runs: 7
+          lastAt: 9
+          lastTaskId: lastTaskId
+          note: note
+          createdAt: 3
+          updatedAt: 2
+        task:
+          id: id
+          title: title
+          from: from
+          status: queued
+          reason: reason
+          approvals: ask
+          need: ""
+          steps: 0
+          budget:
+            steps: 6
+            minutes: 1
+          activeMs: 5
+          createdAt: 5
+          updatedAt: 2
+      properties:
+        ok:
+          type: boolean
+        routine:
+          $ref: "#/components/schemas/Routine"
+        task:
+          $ref: "#/components/schemas/TaskSummary"
+      required:
+      - ok
+      - routine
+      - task
     tasks_show_request:
       properties:
         id:
@@ -18915,7 +19463,20 @@ components:
           maximum: 240
           minimum: 1
           type: integer
-    TaskSummary_budget:
+    RoutineCreate_budget:
+      example:
+        steps: 40
+        minutes: 145
+      properties:
+        steps:
+          maximum: 500
+          minimum: 1
+          type: integer
+        minutes:
+          maximum: 240
+          minimum: 1
+          type: integer
+    Routine_budget:
       example:
         steps: 6
         minutes: 1
@@ -19271,6 +19832,45 @@ components:
     inline_object_1:
       example:
         ok: true
+        routine:
+          id: id
+          title: title
+          goal: goal
+          schedule:
+            kind: once
+            at: 0
+            everyMs: 60000
+            hour: 3
+            minute: 35
+            weekday: 3
+            weekdaysOnly: true
+            expr: expr
+          when: when
+          enabled: true
+          nextAt: 2
+          approvals: ask
+          model: model
+          budget:
+            steps: 6
+            minutes: 1
+          onMissed: skip
+          runs: 7
+          lastAt: 9
+          lastTaskId: lastTaskId
+          note: note
+          createdAt: 3
+          updatedAt: 2
+      properties:
+        ok:
+          type: boolean
+        routine:
+          $ref: "#/components/schemas/Routine"
+      required:
+      - ok
+      - routine
+    inline_object_2:
+      example:
+        ok: true
         task:
           id: id
           title: title
@@ -19294,7 +19894,7 @@ components:
       required:
       - ok
       - task
-    inline_object_2:
+    inline_object_3:
       example:
         ok: true
         run:
@@ -19322,7 +19922,7 @@ components:
       required:
       - ok
       - run
-    inline_object_3:
+    inline_object_4:
       example:
         ok: true
         project:

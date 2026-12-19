@@ -31,7 +31,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 ## projectsAppendEvents
 
-> InlineObject3 projectsAppendEvents(projectId, teamsAppendRunEventsRequest)
+> InlineObject4 projectsAppendEvents(projectId, teamsAppendRunEventsRequest)
 
 The executive loop appends (status, run.linked, run.spent, decision, report).
 
@@ -59,7 +59,7 @@ public class Example {
         String projectId = "projectId_example"; // String | 
         TeamsAppendRunEventsRequest teamsAppendRunEventsRequest = new TeamsAppendRunEventsRequest(); // TeamsAppendRunEventsRequest | 
         try {
-            InlineObject3 result = apiInstance.projectsAppendEvents(projectId, teamsAppendRunEventsRequest);
+            InlineObject4 result = apiInstance.projectsAppendEvents(projectId, teamsAppendRunEventsRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling ProjectsApi#projectsAppendEvents");
@@ -82,7 +82,7 @@ public class Example {
 
 ### Return type
 
-[**InlineObject3**](InlineObject3.md)
+[**InlineObject4**](InlineObject4.md)
 
 
 ### Authorization
@@ -102,7 +102,7 @@ public class Example {
 
 ## projectsAppendEventsWithHttpInfo
 
-> ApiResponse<InlineObject3> projectsAppendEventsWithHttpInfo(projectId, teamsAppendRunEventsRequest)
+> ApiResponse<InlineObject4> projectsAppendEventsWithHttpInfo(projectId, teamsAppendRunEventsRequest)
 
 The executive loop appends (status, run.linked, run.spent, decision, report).
 
@@ -131,7 +131,7 @@ public class Example {
         String projectId = "projectId_example"; // String | 
         TeamsAppendRunEventsRequest teamsAppendRunEventsRequest = new TeamsAppendRunEventsRequest(); // TeamsAppendRunEventsRequest | 
         try {
-            ApiResponse<InlineObject3> response = apiInstance.projectsAppendEventsWithHttpInfo(projectId, teamsAppendRunEventsRequest);
+            ApiResponse<InlineObject4> response = apiInstance.projectsAppendEventsWithHttpInfo(projectId, teamsAppendRunEventsRequest);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -156,7 +156,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**InlineObject3**](InlineObject3.md)>
+ApiResponse<[**InlineObject4**](InlineObject4.md)>
 
 
 ### Authorization
@@ -331,7 +331,7 @@ ApiResponse<**Map&lt;String, Object&gt;**>
 
 ## projectsCreate
 
-> InlineObject3 projectsCreate(projectsCreateRequest)
+> InlineObject4 projectsCreate(projectsCreateRequest)
 
 Open a record (idempotent) or update the page.
 
@@ -358,7 +358,7 @@ public class Example {
         ProjectsApi apiInstance = new ProjectsApi(defaultClient);
         ProjectsCreateRequest projectsCreateRequest = new ProjectsCreateRequest(); // ProjectsCreateRequest | 
         try {
-            InlineObject3 result = apiInstance.projectsCreate(projectsCreateRequest);
+            InlineObject4 result = apiInstance.projectsCreate(projectsCreateRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling ProjectsApi#projectsCreate");
@@ -380,7 +380,7 @@ public class Example {
 
 ### Return type
 
-[**InlineObject3**](InlineObject3.md)
+[**InlineObject4**](InlineObject4.md)
 
 
 ### Authorization
@@ -400,7 +400,7 @@ public class Example {
 
 ## projectsCreateWithHttpInfo
 
-> ApiResponse<InlineObject3> projectsCreateWithHttpInfo(projectsCreateRequest)
+> ApiResponse<InlineObject4> projectsCreateWithHttpInfo(projectsCreateRequest)
 
 Open a record (idempotent) or update the page.
 
@@ -428,7 +428,7 @@ public class Example {
         ProjectsApi apiInstance = new ProjectsApi(defaultClient);
         ProjectsCreateRequest projectsCreateRequest = new ProjectsCreateRequest(); // ProjectsCreateRequest | 
         try {
-            ApiResponse<InlineObject3> response = apiInstance.projectsCreateWithHttpInfo(projectsCreateRequest);
+            ApiResponse<InlineObject4> response = apiInstance.projectsCreateWithHttpInfo(projectsCreateRequest);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -452,7 +452,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**InlineObject3**](InlineObject3.md)>
+ApiResponse<[**InlineObject4**](InlineObject4.md)>
 
 
 ### Authorization
@@ -759,7 +759,7 @@ ApiResponse<**String**>
 
 ## projectsGet
 
-> InlineObject3 projectsGet(projectId, events)
+> InlineObject4 projectsGet(projectId, events)
 
 The record — jobs, runs, spend, decisions, report.
 
@@ -787,7 +787,7 @@ public class Example {
         String projectId = "projectId_example"; // String | 
         Boolean events = true; // Boolean | 
         try {
-            InlineObject3 result = apiInstance.projectsGet(projectId, events);
+            InlineObject4 result = apiInstance.projectsGet(projectId, events);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling ProjectsApi#projectsGet");
@@ -810,7 +810,7 @@ public class Example {
 
 ### Return type
 
-[**InlineObject3**](InlineObject3.md)
+[**InlineObject4**](InlineObject4.md)
 
 
 ### Authorization
@@ -830,7 +830,7 @@ public class Example {
 
 ## projectsGetWithHttpInfo
 
-> ApiResponse<InlineObject3> projectsGetWithHttpInfo(projectId, events)
+> ApiResponse<InlineObject4> projectsGetWithHttpInfo(projectId, events)
 
 The record — jobs, runs, spend, decisions, report.
 
@@ -859,7 +859,7 @@ public class Example {
         String projectId = "projectId_example"; // String | 
         Boolean events = true; // Boolean | 
         try {
-            ApiResponse<InlineObject3> response = apiInstance.projectsGetWithHttpInfo(projectId, events);
+            ApiResponse<InlineObject4> response = apiInstance.projectsGetWithHttpInfo(projectId, events);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -884,7 +884,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**InlineObject3**](InlineObject3.md)>
+ApiResponse<[**InlineObject4**](InlineObject4.md)>
 
 
 ### Authorization
@@ -1181,7 +1181,7 @@ ApiResponse<[**ProjectsList200Response**](ProjectsList200Response.md)>
 
 ## projectsPatchJob
 
-> InlineObject3 projectsPatchJob(projectId, jobId, projectsPatchJobRequest)
+> InlineObject4 projectsPatchJob(projectId, jobId, projectsPatchJobRequest)
 
 Move a job along its state machine.
 
@@ -1210,7 +1210,7 @@ public class Example {
         String jobId = "jobId_example"; // String | 
         ProjectsPatchJobRequest projectsPatchJobRequest = new ProjectsPatchJobRequest(); // ProjectsPatchJobRequest | 
         try {
-            InlineObject3 result = apiInstance.projectsPatchJob(projectId, jobId, projectsPatchJobRequest);
+            InlineObject4 result = apiInstance.projectsPatchJob(projectId, jobId, projectsPatchJobRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling ProjectsApi#projectsPatchJob");
@@ -1234,7 +1234,7 @@ public class Example {
 
 ### Return type
 
-[**InlineObject3**](InlineObject3.md)
+[**InlineObject4**](InlineObject4.md)
 
 
 ### Authorization
@@ -1254,7 +1254,7 @@ public class Example {
 
 ## projectsPatchJobWithHttpInfo
 
-> ApiResponse<InlineObject3> projectsPatchJobWithHttpInfo(projectId, jobId, projectsPatchJobRequest)
+> ApiResponse<InlineObject4> projectsPatchJobWithHttpInfo(projectId, jobId, projectsPatchJobRequest)
 
 Move a job along its state machine.
 
@@ -1284,7 +1284,7 @@ public class Example {
         String jobId = "jobId_example"; // String | 
         ProjectsPatchJobRequest projectsPatchJobRequest = new ProjectsPatchJobRequest(); // ProjectsPatchJobRequest | 
         try {
-            ApiResponse<InlineObject3> response = apiInstance.projectsPatchJobWithHttpInfo(projectId, jobId, projectsPatchJobRequest);
+            ApiResponse<InlineObject4> response = apiInstance.projectsPatchJobWithHttpInfo(projectId, jobId, projectsPatchJobRequest);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1310,7 +1310,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**InlineObject3**](InlineObject3.md)>
+ApiResponse<[**InlineObject4**](InlineObject4.md)>
 
 
 ### Authorization
@@ -1331,7 +1331,7 @@ ApiResponse<[**InlineObject3**](InlineObject3.md)>
 
 ## projectsPostJob
 
-> InlineObject3 projectsPostJob(projectId, projectsPostJobRequest)
+> InlineObject4 projectsPostJob(projectId, projectsPostJobRequest)
 
 Post a job.
 
@@ -1359,7 +1359,7 @@ public class Example {
         String projectId = "projectId_example"; // String | 
         ProjectsPostJobRequest projectsPostJobRequest = new ProjectsPostJobRequest(); // ProjectsPostJobRequest | 
         try {
-            InlineObject3 result = apiInstance.projectsPostJob(projectId, projectsPostJobRequest);
+            InlineObject4 result = apiInstance.projectsPostJob(projectId, projectsPostJobRequest);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling ProjectsApi#projectsPostJob");
@@ -1382,7 +1382,7 @@ public class Example {
 
 ### Return type
 
-[**InlineObject3**](InlineObject3.md)
+[**InlineObject4**](InlineObject4.md)
 
 
 ### Authorization
@@ -1402,7 +1402,7 @@ public class Example {
 
 ## projectsPostJobWithHttpInfo
 
-> ApiResponse<InlineObject3> projectsPostJobWithHttpInfo(projectId, projectsPostJobRequest)
+> ApiResponse<InlineObject4> projectsPostJobWithHttpInfo(projectId, projectsPostJobRequest)
 
 Post a job.
 
@@ -1431,7 +1431,7 @@ public class Example {
         String projectId = "projectId_example"; // String | 
         ProjectsPostJobRequest projectsPostJobRequest = new ProjectsPostJobRequest(); // ProjectsPostJobRequest | 
         try {
-            ApiResponse<InlineObject3> response = apiInstance.projectsPostJobWithHttpInfo(projectId, projectsPostJobRequest);
+            ApiResponse<InlineObject4> response = apiInstance.projectsPostJobWithHttpInfo(projectId, projectsPostJobRequest);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1456,7 +1456,7 @@ public class Example {
 
 ### Return type
 
-ApiResponse<[**InlineObject3**](InlineObject3.md)>
+ApiResponse<[**InlineObject4**](InlineObject4.md)>
 
 
 ### Authorization

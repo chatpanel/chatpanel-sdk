@@ -1,0 +1,18 @@
+# Schedule
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**kind** | **Kind** |  (enum: once, interval, daily, weekly, cron) | 
+**at** | Option<**i64**> |  | [optional]
+**every_ms** | Option<**i32**> |  | [optional]
+**hour** | Option<**i32**> |  | [optional]
+**minute** | Option<**i32**> |  | [optional]
+**weekday** | Option<**i32**> |  | [optional]
+**weekdays_only** | Option<**bool**> |  | [optional]
+**expr** | Option<**String**> |  | [optional]
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

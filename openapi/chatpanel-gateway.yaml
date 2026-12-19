@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.68.0
+  version: 0.69.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -86,6 +86,8 @@ tags:
     description: The settings every client shares.
   - name: tasks
     description: Agent tasks — goals the agent carries out on its own, in a browser of its own, waiting on its person for sign-ins and payments.
+  - name: routines
+    description: Routines — a task that starts itself on a schedule, from the gateway, with every window closed.
   - name: teams
     description: Team runs — the board every client can read.
   - name: projects
@@ -917,6 +919,121 @@ paths:
         '400': { $ref: '#/components/responses/Error' }
         '404': { $ref: '#/components/responses/Error' }
         '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/routines:
+    get:
+      operationId: routines.list
+      tags: [routines]
+      summary: Routines, oldest first, as list rows — no goal.
+      x-chatpanel-auth: token
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      x-chatpanel-since: '0.190.0'
+      responses:
+        '200':
+          description: Every routine.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, routines]
+                properties:
+                  ok: { type: boolean }
+                  routines: { type: array, items: { $ref: '#/components/schemas/Routine' } }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+    post:
+      operationId: routines.create
+      tags: [routines]
+      summary: Make a routine — a goal the task host starts as a fresh task on a schedule.
+      description: |
+        Each run is a new task (`from: schedule`) in the routine's approval mode, so its asks reach
+        the person wherever task asks do. A routine runs at most every 15 minutes; a run whose last
+        run is still going or waiting is skipped and the routine's `note` says so. Missed runs while
+        the computer was off follow `onMissed`. At most 50 routines.
+      x-chatpanel-auth: token
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      x-chatpanel-since: '0.190.0'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RoutineCreate' }
+      responses:
+        '200': { $ref: '#/components/responses/RoutineResult' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/routines/{routineId}:
+    parameters:
+      - { name: routineId, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9_-]{1,64}$' } }
+    get:
+      operationId: routines.get
+      tags: [routines]
+      summary: One routine, with its goal.
+      x-chatpanel-auth: token
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      x-chatpanel-since: '0.190.0'
+      responses:
+        '200': { $ref: '#/components/responses/RoutineResult' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+    post:
+      operationId: routines.update
+      tags: [routines]
+      summary: Change a routine — its goal, schedule, mode, model, budget, missed-run policy, or switch it off and on.
+      description: Switching one back on, or moving its schedule, starts it from now; the runs it missed while off are not owed.
+      x-chatpanel-auth: token
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      x-chatpanel-since: '0.190.0'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RoutinePatch' }
+      responses:
+        '200': { $ref: '#/components/responses/RoutineResult' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+    delete:
+      operationId: routines.delete
+      tags: [routines]
+      summary: Delete a routine. The tasks it started stay.
+      x-chatpanel-auth: token
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      x-chatpanel-since: '0.190.0'
+      responses:
+        '200':
+          description: Removed.
+          content:
+            application/json:
+              schema: { type: object, required: [ok, removed], properties: { ok: { type: boolean }, removed: { type: boolean } } }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/routines/{routineId}/run:
+    parameters:
+      - { name: routineId, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9_-]{1,64}$' } }
+    post:
+      operationId: routines.run
+      tags: [routines]
+      summary: Start a run now. The schedule stays where it was; a run still going is a 409.
+      x-chatpanel-auth: token
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      x-chatpanel-since: '0.190.0'
+      responses:
+        '200':
+          description: The routine and the task it started.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, routine, task]
+                properties:
+                  ok: { type: boolean }
+                  routine: { $ref: '#/components/schemas/Routine' }
+                  task: { $ref: '#/components/schemas/TaskSummary' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
   /v1/tasks/stream:
     get:
       operationId: tasks.stream
@@ -4796,6 +4913,16 @@ components:
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ErrorResponse' }
+    RoutineResult:
+      description: The routine.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [ok, routine]
+            properties:
+              ok: { type: boolean }
+              routine: { $ref: '#/components/schemas/Routine' }
     TaskResult:
       description: The task's list row after the change.
       content:
@@ -6794,6 +6921,68 @@ components:
           properties:
             steps: { type: integer, minimum: 1, maximum: 500, default: 40 }
             minutes: { type: integer, minimum: 1, maximum: 240, default: 20, description: Active minutes; time spent waiting on the person does not count. }
+    Schedule:
+      type: object
+      description: When — wall clock, in the gateway's local time. `once` takes `at`; `interval` `everyMs`; `daily` `hour`, `minute` and `weekdaysOnly`; `weekly` also `weekday` (Sunday = 0); `cron` a five-field `expr`.
+      required: [kind]
+      properties:
+        kind: { type: string, enum: [once, interval, daily, weekly, cron] }
+        at: { type: integer, format: int64 }
+        everyMs: { type: integer, minimum: 60000 }
+        hour: { type: integer, minimum: 0, maximum: 23 }
+        minute: { type: integer, minimum: 0, maximum: 59 }
+        weekday: { type: integer, minimum: 0, maximum: 6 }
+        weekdaysOnly: { type: boolean }
+        expr: { type: string }
+    RoutineCreate:
+      type: object
+      required: [goal, schedule]
+      properties:
+        goal: { type: string, maxLength: 4000, description: The person's own words — each run's goal. }
+        schedule: { $ref: '#/components/schemas/Schedule' }
+        approvals: { $ref: '#/components/schemas/TaskApprovals' }
+        model: { type: string, description: The model each run uses; absent means the gateway's tasks.model. }
+        onMissed: { type: string, enum: [skip, runOnce, runAll], default: runOnce }
+        budget:
+          type: object
+          properties:
+            steps: { type: integer, minimum: 1, maximum: 500 }
+            minutes: { type: integer, minimum: 1, maximum: 240 }
+    RoutinePatch:
+      type: object
+      properties:
+        goal: { type: string, maxLength: 4000 }
+        schedule: { $ref: '#/components/schemas/Schedule' }
+        approvals: { $ref: '#/components/schemas/TaskApprovals' }
+        model: { type: string, nullable: true }
+        onMissed: { type: string, enum: [skip, runOnce, runAll] }
+        enabled: { type: boolean }
+        budget:
+          type: object
+          properties:
+            steps: { type: integer, minimum: 1, maximum: 500 }
+            minutes: { type: integer, minimum: 1, maximum: 240 }
+    Routine:
+      type: object
+      required: [id, title, schedule, when, enabled, approvals, runs]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        goal: { type: string, description: Only when one routine is read (routines.get). }
+        schedule: { $ref: '#/components/schemas/Schedule' }
+        when: { type: string, description: The schedule in words, e.g. every weekday at 08:00. }
+        enabled: { type: boolean }
+        nextAt: { type: integer, format: int64, nullable: true }
+        approvals: { $ref: '#/components/schemas/TaskApprovals' }
+        model: { type: string, nullable: true }
+        budget: { type: object, properties: { steps: { type: integer }, minutes: { type: integer } } }
+        onMissed: { type: string, enum: [skip, runOnce, runAll] }
+        runs: { type: integer }
+        lastAt: { type: integer, format: int64, nullable: true }
+        lastTaskId: { type: string, nullable: true }
+        note: { type: string, description: Why the last occurrence did not run; empty when it did. }
+        createdAt: { type: integer, format: int64 }
+        updatedAt: { type: integer, format: int64 }
     TaskApprovals:
       type: string
       enum: [ask, auto, never]

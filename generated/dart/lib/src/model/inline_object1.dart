@@ -3,7 +3,7 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:chatpanel/src/model/task_summary.dart';
+import 'package:chatpanel/src/model/routine.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -13,14 +13,14 @@ part 'inline_object1.g.dart';
 ///
 /// Properties:
 /// * [ok] 
-/// * [task] 
+/// * [routine] 
 @BuiltValue()
 abstract class InlineObject1 implements Built<InlineObject1, InlineObject1Builder> {
   @BuiltValueField(wireName: r'ok')
   bool get ok;
 
-  @BuiltValueField(wireName: r'task')
-  TaskSummary get task;
+  @BuiltValueField(wireName: r'routine')
+  Routine get routine;
 
   InlineObject1._();
 
@@ -50,10 +50,10 @@ class _$InlineObject1Serializer implements PrimitiveSerializer<InlineObject1> {
       object.ok,
       specifiedType: const FullType(bool),
     );
-    yield r'task';
+    yield r'routine';
     yield serializers.serialize(
-      object.task,
-      specifiedType: const FullType(TaskSummary),
+      object.routine,
+      specifiedType: const FullType(Routine),
     );
   }
 
@@ -85,12 +85,12 @@ class _$InlineObject1Serializer implements PrimitiveSerializer<InlineObject1> {
           ) as bool;
           result.ok = valueDes;
           break;
-        case r'task':
+        case r'routine':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(TaskSummary),
-          ) as TaskSummary;
-          result.task.replace(valueDes);
+            specifiedType: const FullType(Routine),
+          ) as Routine;
+          result.routine.replace(valueDes);
           break;
         default:
           unhandled.add(key);

@@ -8,7 +8,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 |**ok** | **Boolean** |  |  |
-|**task** | [**TaskSummary**](TaskSummary.md) |  |  |
+|**routine** | [**Routine**](Routine.md) |  |  |
 
 
 
