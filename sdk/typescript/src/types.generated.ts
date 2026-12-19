@@ -867,6 +867,8 @@ export interface KbMark {
   excluded?: boolean | null;
   /** Why it is excluded. */
   why?: string | null;
+  /** Pages that say where the rest is, beyond those found; or one found that is none (`off`). Replaces what was said before. */
+  guides?: Array<KbGuideMark> | null;
 }
 
 export interface KbMarksRequest {
@@ -1204,6 +1206,8 @@ export interface KbDocument {
   unread?: number;
   /** The pages that were read, when only some were asked for. */
   only?: string;
+  tables?: KbDocumentTables;
+  guides?: Array<KbGuide>;
   /** Passages. */
   chunks: number;
   type?: string;
@@ -1244,6 +1248,8 @@ export interface KbStatus {
   notes: number;
   /** Notes awaiting acceptance. */
   proposed?: number;
+  /** Documents an older reader read: a sync with `rebuild` reads them again. */
+  readBefore?: number;
   vectors: number;
   /** The embedding model the vectors came from. */
   model?: string;
@@ -1438,6 +1444,132 @@ export interface KbItems {
   }>;
 }
 
+/** A table as its cells, whatever it was read from: enough to draw it again. A merged cell is one cell with `rs` or `cs`. A raised mark is written in place, `80[^1]`, and its note is in `notes`. */
+export interface KbTable {
+  /** `p2862.1`: its page, and its place there. */
+  id?: string;
+  page?: number;
+  caption?: string;
+  rows: number;
+  cols: number;
+  /** How many of its first rows are headings. */
+  head: number;
+  cells: Array<KbTableCell>;
+  notes?: Array<KbTableNote>;
+  /** What its cells were known by: drawn lines, the file's own markup, or only words lined up by spaces. */
+  how: "ruled" | "markup" | "spacing";
+  /** The reading was checked and held. */
+  sure: boolean;
+  /** What did not hold, when it is not sure. */
+  why?: Array<string>;
+  /** Where it stands on the page: left, bottom, right, top, in the page's points (a PDF). */
+  box?: Array<number>;
+  /** The size of that page. */
+  of?: Array<number>;
+  /** `[2, 3]`: the second of three pages it goes over. */
+  part?: Array<number>;
+  /** The id of its first part. */
+  first?: string;
+}
+
+export interface KbTableCell {
+  r: number;
+  c: number;
+  /** Rows it covers, when more than one. */
+  rs?: number;
+  /** Columns it covers, when more than one. */
+  cs?: number;
+  text: string;
+  /** How far a label is set in: what is under what. */
+  in?: number;
+  box?: Array<number>;
+}
+
+export interface KbTableNote {
+  mark?: string;
+  text: string;
+  /** In a citation: what the mark stands on - the `value`, its `row`, its `column` or the `caption`. */
+  on?: string;
+  /** In a citation: the value is stated by this note, not by a cell. */
+  states?: boolean;
+  page?: number;
+  box?: Array<number>;
+}
+
+/** How a value was read out of a table: its row, its column, its notes and its place - said by code from the table's cells, never by the model. */
+export interface KbCellCite {
+  id?: string;
+  caption: string;
+  how: "ruled" | "markup" | "spacing";
+  sure: boolean;
+  why?: Array<string>;
+  page?: number;
+  box?: Array<number>;
+  of?: Array<number>;
+  part?: Array<number>;
+  cell?: KbTableCell;
+  /** The headings of its row, from the outermost in. */
+  row: Array<string>;
+  column: Array<string>;
+  notes: Array<KbTableNote>;
+  /** When a note states the value: the cells that carry the note. */
+  on?: Array<{
+    [key: string]: unknown;
+  }>;
+}
+
+/** What an answer rests on and the base does not hold. Fetch it, add it to the base, and ask for `fields` again. */
+export interface KbNeed {
+  /** As a person would say it: `Ordinance 127376`. */
+  ref: string;
+  kind: string;
+  number: string;
+  key: string;
+  /** A document of its own, not a section. */
+  document?: boolean;
+  /** The passage that sends there. */
+  from: string;
+  /** Its words. */
+  why: string;
+  /** In `report.needs`: the fields that rest on it. */
+  fields?: Array<string>;
+}
+
+/** Pages of a document that say where the rest is. */
+export interface KbGuide {
+  kind: "contents" | "references";
+  title: string;
+  /** `161-181`. */
+  pages: string;
+  entries: number;
+  /** How many of its entries are in the document. */
+  points: number;
+  by: "found" | "person";
+  /** Found, and left out by a person. */
+  off?: boolean;
+  sample?: Array<string>;
+}
+
+export interface KbGuideMark {
+  /** `161-181`. */
+  pages: string;
+  kind?: "contents" | "references";
+  off?: boolean;
+}
+
+export interface KbDocumentTables {
+  read: number;
+  doubted: number;
+  /** How many were known by `ruled` lines, `markup` or `spacing`. */
+  how: {
+    [key: string]: number;
+  };
+  /** The first doubted ones: `{ page, caption, why }`. */
+  see?: Array<{
+    [key: string]: unknown;
+  }>;
+}
+
 export interface KbPassage {
   /** `<doc>#<n>`, or `note:<id>`. */
   id: string;
@@ -1456,6 +1588,7 @@ export interface KbPassage {
   /** What the passage is: running prose, mostly list items, or a table (a passage of its own, Markdown rows, cut only between rows with the header row repeated). Absent on a note. */
   form?: "prose" | "list" | "table";
   text: string;
+  table?: KbTable;
   chars?: number;
   /** The fused rank score (RRF) — only its order means anything. */
   score?: number;
@@ -1496,6 +1629,8 @@ export interface KbSearchRequest {
   queries?: Array<string>;
   /** `false`: skip the reranker. */
   rerank?: boolean;
+  /** Give each table passage its `table`, cell by cell, to draw it. `GET …/passages/{pid}` always has it. */
+  tables?: boolean;
   budgetMs?: number;
   filters?: KbFilters;
   /** The order of authority, over the base's own: each step down costs a passage a few places. */
@@ -1621,6 +1756,10 @@ export interface KbExtractRequest {
   passages?: number;
   /** When a field is still not answered: how many times the model may say where else to look — other words, a section a passage points to, the text around one — and have it searched and read (gateway 0.200.0+). */
   seek?: number;
+  /** How many times to go where the words of a value send the reader - a section, a table - and read it for the same field. What the base does not hold is in `report.needs`. */
+  follow?: number;
+  /** More kinds of document these texts name by number, as they write them: `Technical Memo`. */
+  refWords?: Array<string>;
   parallel?: number;
 }
 
@@ -1640,6 +1779,7 @@ export interface KbExtractCite {
   past?: boolean;
   /** `picture`: read from a picture by a model. */
   form?: string;
+  table?: KbCellCite;
   /** On a field's `passages`: the share of the field's own words it carries. */
   cover?: number;
 }
@@ -1658,6 +1798,13 @@ export interface KbExtractValue {
   /** When the quote is a row of a table: the headings of its columns (gateway 0.203.2+). */
   columns?: string;
   cite?: KbExtractCite;
+  /** Why a person should look at it: the table it was read from did not check out. */
+  doubt?: string;
+  /** It was reached through another passage (`from`) that sends the reader to `ref`. */
+  via?: {
+    ref?: string;
+    from?: string;
+  };
   /** The second look was read and did not refuse it. */
   confirmed?: boolean;
   /** On a rejected value: the check it failed. */
@@ -1676,6 +1823,7 @@ export interface KbExtractResult {
   error?: string;
   /** Answered by this field's lookup. */
   sameAs?: string;
+  needs?: Array<KbNeed>;
   /** With `cases` asked: each by its state. `general`: no value of its own, and one that is limited to no case. */
   cases?: Array<{
     case: string;
@@ -1690,6 +1838,10 @@ export interface KbExtractResult {
     rounds?: number;
     /** Each time it was looked for elsewhere: `{ searches, around, fresh }` — leads asked for, and passages not read before that they brought. */
     seeks?: Array<{
+      [key: string]: unknown;
+    }>;
+    /** Each place it was sent to: `{ ref, from, state, passages }` - `opened`, `read` already, `empty`, `missing`. */
+    follows?: Array<{
       [key: string]: unknown;
     }>;
     calls?: number;

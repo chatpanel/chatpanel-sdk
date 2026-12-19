@@ -6000,6 +6000,7 @@ components:
         proposed: { type: [boolean, 'null'], description: "Published, not adopted: it holds on no day." }
         excluded: { type: [boolean, 'null'], description: "Kept, and never read." }
         why: { type: [string, 'null'], maxLength: 300, description: "Why it is excluded." }
+        guides: { type: [array, 'null'], maxItems: 50, items: { $ref: '#/components/schemas/KbGuideMark' }, x-chatpanel-since: '0.214.0', description: "Pages that say where the rest is, beyond those found; or one found that is none (`off`). Replaces what was said before." }
     KbMarksRequest:
       type: object
       required: [marks]
@@ -6259,6 +6260,8 @@ components:
         pages: { type: integer }
         unread: { type: integer, description: "Pages past the reader's limit: in the file, not in the index (gateway 0.199.0+)." }
         only: { type: string, description: "The pages that were read, when only some were asked for." }
+        tables: { $ref: '#/components/schemas/KbDocumentTables', x-chatpanel-since: '0.214.0' }
+        guides: { type: array, items: { $ref: '#/components/schemas/KbGuide' }, x-chatpanel-since: '0.214.0' }
         chunks: { type: integer, description: "Passages." }
         type: { type: string }
         source:
@@ -6292,6 +6295,7 @@ components:
         chunks: { type: integer }
         notes: { type: integer }
         proposed: { type: integer, description: "Notes awaiting acceptance." }
+        readBefore: { type: integer, x-chatpanel-since: '0.215.0', description: "Documents an older reader read: a sync with `rebuild` reads them again." }
         vectors: { type: integer }
         model: { type: string, description: "The embedding model the vectors came from." }
         dims: { type: integer }
@@ -6462,6 +6466,107 @@ components:
               title: { type: string }
               type: { type: string, enum: [youtube, video, meeting, note, chat] }
               date: { type: integer, format: int64 }
+    KbTable:
+      type: object
+      required: [rows, cols, head, cells, how, sure]
+      description: "A table as its cells, whatever it was read from: enough to draw it again. A merged cell is one cell with `rs` or `cs`. A raised mark is written in place, `80[^1]`, and its note is in `notes`."
+      properties:
+        id: { type: string, description: "`p2862.1`: its page, and its place there." }
+        page: { type: integer }
+        caption: { type: string }
+        rows: { type: integer }
+        cols: { type: integer }
+        head: { type: integer, description: "How many of its first rows are headings." }
+        cells: { type: array, items: { $ref: '#/components/schemas/KbTableCell' } }
+        notes: { type: array, items: { $ref: '#/components/schemas/KbTableNote' } }
+        how: { type: string, enum: [ruled, markup, spacing], description: "What its cells were known by: drawn lines, the file's own markup, or only words lined up by spaces." }
+        sure: { type: boolean, description: "The reading was checked and held." }
+        why: { type: array, items: { type: string }, description: "What did not hold, when it is not sure." }
+        box: { type: array, items: { type: number }, description: "Where it stands on the page: left, bottom, right, top, in the page's points (a PDF)." }
+        of: { type: array, items: { type: number }, description: "The size of that page." }
+        part: { type: array, items: { type: integer }, description: "`[2, 3]`: the second of three pages it goes over." }
+        first: { type: string, description: "The id of its first part." }
+    KbTableCell:
+      type: object
+      required: [r, c, text]
+      properties:
+        r: { type: integer }
+        c: { type: integer }
+        rs: { type: integer, description: "Rows it covers, when more than one." }
+        cs: { type: integer, description: "Columns it covers, when more than one." }
+        text: { type: string }
+        in: { type: number, description: "How far a label is set in: what is under what." }
+        box: { type: array, items: { type: number } }
+    KbTableNote:
+      type: object
+      required: [text]
+      properties:
+        mark: { type: string }
+        text: { type: string }
+        on: { type: string, description: "In a citation: what the mark stands on - the `value`, its `row`, its `column` or the `caption`." }
+        states: { type: boolean, description: "In a citation: the value is stated by this note, not by a cell." }
+        page: { type: integer }
+        box: { type: array, items: { type: number } }
+    KbCellCite:
+      type: object
+      required: [caption, how, sure, row, column, notes]
+      description: "How a value was read out of a table: its row, its column, its notes and its place - said by code from the table's cells, never by the model."
+      properties:
+        id: { type: string }
+        caption: { type: string }
+        how: { type: string, enum: [ruled, markup, spacing] }
+        sure: { type: boolean }
+        why: { type: array, items: { type: string } }
+        page: { type: integer }
+        box: { type: array, items: { type: number } }
+        of: { type: array, items: { type: number } }
+        part: { type: array, items: { type: integer } }
+        cell: { $ref: '#/components/schemas/KbTableCell' }
+        row: { type: array, items: { type: string }, description: "The headings of its row, from the outermost in." }
+        column: { type: array, items: { type: string } }
+        notes: { type: array, items: { $ref: '#/components/schemas/KbTableNote' } }
+        on: { type: array, items: { type: object, additionalProperties: true }, description: "When a note states the value: the cells that carry the note." }
+    KbNeed:
+      type: object
+      required: [ref, kind, number, key, from, why]
+      description: "What an answer rests on and the base does not hold. Fetch it, add it to the base, and ask for `fields` again."
+      properties:
+        ref: { type: string, description: "As a person would say it: `Ordinance 127376`." }
+        kind: { type: string }
+        number: { type: string }
+        key: { type: string }
+        document: { type: boolean, description: "A document of its own, not a section." }
+        from: { type: string, description: "The passage that sends there." }
+        why: { type: string, description: "Its words." }
+        fields: { type: array, items: { type: string }, description: "In `report.needs`: the fields that rest on it." }
+    KbGuide:
+      type: object
+      required: [kind, title, pages, entries, points, by]
+      description: "Pages of a document that say where the rest is."
+      properties:
+        kind: { type: string, enum: [contents, references] }
+        title: { type: string }
+        pages: { type: string, description: "`161-181`." }
+        entries: { type: integer }
+        points: { type: integer, description: "How many of its entries are in the document." }
+        by: { type: string, enum: [found, person] }
+        off: { type: boolean, description: "Found, and left out by a person." }
+        sample: { type: array, items: { type: string } }
+    KbGuideMark:
+      type: object
+      required: [pages]
+      properties:
+        pages: { type: string, description: "`161-181`." }
+        kind: { type: string, enum: [contents, references] }
+        off: { type: boolean }
+    KbDocumentTables:
+      type: object
+      required: [read, doubted, how]
+      properties:
+        read: { type: integer }
+        doubted: { type: integer }
+        how: { type: object, additionalProperties: { type: integer }, description: "How many were known by `ruled` lines, `markup` or `spacing`." }
+        see: { type: array, items: { type: object, additionalProperties: true }, description: "The first doubted ones: `{ page, caption, why }`." }
     KbPassage:
       type: object
       required: [id, text]
@@ -6487,6 +6592,7 @@ components:
           x-chatpanel-since: '0.145.0'
           description: "What the passage is: running prose, mostly list items, or a table (a passage of its own, Markdown rows, cut only between rows with the header row repeated). Absent on a note."
         text: { type: string }
+        table: { $ref: '#/components/schemas/KbTable', x-chatpanel-since: '0.214.0' }
         chars: { type: integer }
         score: { type: number, description: "The fused rank score (RRF) — only its order means anything." }
         scores: { type: object, additionalProperties: { type: number }, description: "Each lane's own score (`text`, `vector`, `rerank`), comparable within one query." }
@@ -6515,6 +6621,7 @@ components:
         docs: { type: array, items: { type: string }, description: "Only these documents." }
         queries: { type: array, items: { type: string }, maxItems: 6, description: "The caller's own phrasings, searched too." }
         rerank: { type: boolean, default: true, description: "`false`: skip the reranker." }
+        tables: { type: boolean, default: false, x-chatpanel-since: '0.214.0', description: "Give each table passage its `table`, cell by cell, to draw it. `GET …/passages/{pid}` always has it." }
         budgetMs: { type: number, minimum: 0 }
         filters: { $ref: '#/components/schemas/KbFilters' }
         prefer: { type: array, maxItems: 10, items: { $ref: '#/components/schemas/KbPreferGroup' }, x-chatpanel-since: '0.207.0', description: "The order of authority, over the base's own: each step down costs a passage a few places." }
@@ -6627,6 +6734,8 @@ components:
         prefer: { type: array, maxItems: 10, items: { $ref: '#/components/schemas/KbPreferGroup' }, x-chatpanel-since: '0.207.0', description: "The order of authority, over the base's own: a field is looked up in one group of documents at a time, in the next only while it has no value, and in an `always` group in any case." }
         passages: { type: integer, minimum: 1, maximum: 10, default: 5, description: "Read at a time; the next as many when those state nothing, or while a field of many values still gains some." }
         seek: { type: integer, minimum: 0, maximum: 4, default: 2, description: "When a field is still not answered: how many times the model may say where else to look — other words, a section a passage points to, the text around one — and have it searched and read (gateway 0.200.0+)." }
+        follow: { type: integer, minimum: 0, maximum: 4, default: 2, x-chatpanel-since: '0.216.0', description: "How many times to go where the words of a value send the reader - a section, a table - and read it for the same field. What the base does not hold is in `report.needs`." }
+        refWords: { type: array, maxItems: 30, items: { type: string, maxLength: 60 }, x-chatpanel-since: '0.216.0', description: "More kinds of document these texts name by number, as they write them: `Technical Memo`." }
         parallel: { type: integer, minimum: 1, maximum: 4, default: 1 }
     KbExtractCite:
       type: object
@@ -6644,6 +6753,7 @@ components:
         k: { type: string }
         past: { type: boolean, description: "From a version that does not hold on the day asked about." }
         form: { type: string, description: "`picture`: read from a picture by a model." }
+        table: { $ref: '#/components/schemas/KbCellCite', x-chatpanel-since: '0.214.0' }
         cover: { type: number, description: "On a field's `passages`: the share of the field's own words it carries." }
     KbExtractValue:
       type: object
@@ -6657,6 +6767,14 @@ components:
         differs: { type: boolean, description: "An earlier step states something else for the same case (gateway 0.207.0+)." }
         columns: { type: string, description: "When the quote is a row of a table: the headings of its columns (gateway 0.203.2+)." }
         cite: { $ref: '#/components/schemas/KbExtractCite' }
+        doubt: { type: string, x-chatpanel-since: '0.214.0', description: "Why a person should look at it: the table it was read from did not check out." }
+        via:
+          type: object
+          x-chatpanel-since: '0.216.0'
+          description: "It was reached through another passage (`from`) that sends the reader to `ref`."
+          properties:
+            ref: { type: string }
+            from: { type: string }
         confirmed: { type: boolean, description: "The second look was read and did not refuse it." }
         why: { type: string, description: "On a rejected value: the check it failed." }
         is: { type: string, description: "On one refused by the second look: what the quote is about." }
@@ -6672,6 +6790,7 @@ components:
         passages: { type: array, items: { $ref: '#/components/schemas/KbExtractCite' } }
         error: { type: string }
         sameAs: { type: string, description: "Answered by this field's lookup." }
+        needs: { type: array, items: { $ref: '#/components/schemas/KbNeed' }, x-chatpanel-since: '0.216.0' }
         cases:
           type: array
           description: "With `cases` asked: each by its state. `general`: no value of its own, and one that is limited to no case."
@@ -6690,6 +6809,7 @@ components:
             read: { type: array, items: { type: string } }
             rounds: { type: integer }
             seeks: { type: array, items: { type: object, additionalProperties: true }, description: "Each time it was looked for elsewhere: `{ searches, around, fresh }` — leads asked for, and passages not read before that they brought." }
+            follows: { type: array, items: { type: object, additionalProperties: true }, x-chatpanel-since: '0.216.0', description: "Each place it was sent to: `{ ref, from, state, passages }` - `opened`, `read` already, `empty`, `missing`." }
             calls: { type: integer }
             searchMs: { type: number }
             modelMs: { type: number }

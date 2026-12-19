@@ -607,6 +607,7 @@ class KbMark(TypedDict, total=False):
     proposed: NotRequired[Union[bool, None]]  # Published, not adopted: it holds on no day.
     excluded: NotRequired[Union[bool, None]]  # Kept, and never read.
     why: NotRequired[Union[str, None]]  # Why it is excluded.
+    guides: NotRequired[Union[List["KbGuideMark"], None]]  # Pages that say where the rest is, beyond those found; or one found that is none (`off`). Replaces what was said before.
 
 
 class KbMarksRequest(TypedDict, total=False):
@@ -805,6 +806,8 @@ class KbDocument(TypedDict, total=False):
     pages: int
     unread: NotRequired[int]  # Pages past the reader's limit: in the file, not in the index (gateway 0.199.0+).
     only: NotRequired[str]  # The pages that were read, when only some were asked for.
+    tables: NotRequired["KbDocumentTables"]
+    guides: NotRequired[List["KbGuide"]]
     chunks: int  # Passages.
     type: NotRequired[str]
     source: NotRequired[Dict[str, Any]]
@@ -832,6 +835,7 @@ class KbStatus(TypedDict, total=False):
     chunks: int
     notes: int
     proposed: NotRequired[int]  # Notes awaiting acceptance.
+    readBefore: NotRequired[int]  # Documents an older reader read: a sync with `rebuild` reads them again.
     vectors: int
     model: NotRequired[str]  # The embedding model the vectors came from.
     dims: NotRequired[int]
@@ -967,6 +971,105 @@ class KbItems(TypedDict, total=False):
     items: List[Dict[str, Any]]
 
 
+class KbTable(TypedDict, total=False):
+    """A table as its cells, whatever it was read from: enough to draw it again. A merged cell is one cell with `rs` or `cs`. A raised mark is written in place, `80[^1]`, and its note is in `notes`."""
+    id: NotRequired[str]  # `p2862.1`: its page, and its place there.
+    page: NotRequired[int]
+    caption: NotRequired[str]
+    rows: int
+    cols: int
+    head: int  # How many of its first rows are headings.
+    cells: List["KbTableCell"]
+    notes: NotRequired[List["KbTableNote"]]
+    how: Literal["ruled", "markup", "spacing"]  # What its cells were known by: drawn lines, the file's own markup, or only words lined up by spaces.
+    sure: bool  # The reading was checked and held.
+    why: NotRequired[List[str]]  # What did not hold, when it is not sure.
+    box: NotRequired[List[float]]  # Where it stands on the page: left, bottom, right, top, in the page's points (a PDF).
+    of: NotRequired[List[float]]  # The size of that page.
+    part: NotRequired[List[int]]  # `[2, 3]`: the second of three pages it goes over.
+    first: NotRequired[str]  # The id of its first part.
+
+
+KbTableCell = TypedDict("KbTableCell", {
+    "r": int,
+    "c": int,
+    "rs": NotRequired[int],  # Rows it covers, when more than one.
+    "cs": NotRequired[int],  # Columns it covers, when more than one.
+    "text": str,
+    "in": NotRequired[float],  # How far a label is set in: what is under what.
+    "box": NotRequired[List[float]],
+}, total=False)
+"""KbTableCell"""
+
+
+class KbTableNote(TypedDict, total=False):
+    """KbTableNote"""
+    mark: NotRequired[str]
+    text: str
+    on: NotRequired[str]  # In a citation: what the mark stands on - the `value`, its `row`, its `column` or the `caption`.
+    states: NotRequired[bool]  # In a citation: the value is stated by this note, not by a cell.
+    page: NotRequired[int]
+    box: NotRequired[List[float]]
+
+
+class KbCellCite(TypedDict, total=False):
+    """How a value was read out of a table: its row, its column, its notes and its place - said by code from the table's cells, never by the model."""
+    id: NotRequired[str]
+    caption: str
+    how: Literal["ruled", "markup", "spacing"]
+    sure: bool
+    why: NotRequired[List[str]]
+    page: NotRequired[int]
+    box: NotRequired[List[float]]
+    of: NotRequired[List[float]]
+    part: NotRequired[List[int]]
+    cell: NotRequired["KbTableCell"]
+    row: List[str]  # The headings of its row, from the outermost in.
+    column: List[str]
+    notes: List["KbTableNote"]
+    on: NotRequired[List[Dict[str, Any]]]  # When a note states the value: the cells that carry the note.
+
+
+KbNeed = TypedDict("KbNeed", {
+    "ref": str,  # As a person would say it: `Ordinance 127376`.
+    "kind": str,
+    "number": str,
+    "key": str,
+    "document": NotRequired[bool],  # A document of its own, not a section.
+    "from": str,  # The passage that sends there.
+    "why": str,  # Its words.
+    "fields": NotRequired[List[str]],  # In `report.needs`: the fields that rest on it.
+}, total=False)
+"""What an answer rests on and the base does not hold. Fetch it, add it to the base, and ask for `fields` again."""
+
+
+class KbGuide(TypedDict, total=False):
+    """Pages of a document that say where the rest is."""
+    kind: Literal["contents", "references"]
+    title: str
+    pages: str  # `161-181`.
+    entries: int
+    points: int  # How many of its entries are in the document.
+    by: Literal["found", "person"]
+    off: NotRequired[bool]  # Found, and left out by a person.
+    sample: NotRequired[List[str]]
+
+
+class KbGuideMark(TypedDict, total=False):
+    """KbGuideMark"""
+    pages: str  # `161-181`.
+    kind: NotRequired[Literal["contents", "references"]]
+    off: NotRequired[bool]
+
+
+class KbDocumentTables(TypedDict, total=False):
+    """KbDocumentTables"""
+    read: int
+    doubted: int
+    how: Dict[str, int]  # How many were known by `ruled` lines, `markup` or `spacing`.
+    see: NotRequired[List[Dict[str, Any]]]  # The first doubted ones: `{ page, caption, why }`.
+
+
 class KbPassage(TypedDict, total=False):
     """KbPassage"""
     id: str  # `<doc>#<n>`, or `note:<id>`.
@@ -980,6 +1083,7 @@ class KbPassage(TypedDict, total=False):
     section: NotRequired[str]  # The heading path, ` › `-joined.
     form: NotRequired[Literal["prose", "list", "table"]]  # What the passage is: running prose, mostly list items, or a table (a passage of its own, Markdown rows, cut only between rows with the header row repeated). Absent on a note.
     text: str
+    table: NotRequired["KbTable"]
     chars: NotRequired[int]
     score: NotRequired[float]  # The fused rank score (RRF) — only its order means anything.
     scores: NotRequired[Dict[str, float]]  # Each lane's own score (`text`, `vector`, `rerank`), comparable within one query.
@@ -1004,6 +1108,7 @@ class KbSearchRequest(TypedDict, total=False):
     docs: NotRequired[List[str]]  # Only these documents.
     queries: NotRequired[List[str]]  # The caller's own phrasings, searched too.
     rerank: NotRequired[bool]  # `false`: skip the reranker.
+    tables: NotRequired[bool]  # Give each table passage its `table`, cell by cell, to draw it. `GET …/passages/{pid}` always has it.
     budgetMs: NotRequired[float]
     filters: NotRequired["KbFilters"]
     prefer: NotRequired[List["KbPreferGroup"]]  # The order of authority, over the base's own: each step down costs a passage a few places.
@@ -1080,6 +1185,8 @@ class KbExtractRequest(TypedDict, total=False):
     prefer: NotRequired[List["KbPreferGroup"]]  # The order of authority, over the base's own: a field is looked up in one group of documents at a time, in the next only while it has no value, and in an `always` group in any case.
     passages: NotRequired[int]  # Read at a time; the next as many when those state nothing, or while a field of many values still gains some.
     seek: NotRequired[int]  # When a field is still not answered: how many times the model may say where else to look — other words, a section a passage points to, the text around one — and have it searched and read (gateway 0.200.0+).
+    follow: NotRequired[int]  # How many times to go where the words of a value send the reader - a section, a table - and read it for the same field. What the base does not hold is in `report.needs`.
+    refWords: NotRequired[List[str]]  # More kinds of document these texts name by number, as they write them: `Technical Memo`.
     parallel: NotRequired[int]
 
 
@@ -1097,6 +1204,7 @@ class KbExtractCite(TypedDict, total=False):
     k: NotRequired[str]
     past: NotRequired[bool]  # From a version that does not hold on the day asked about.
     form: NotRequired[str]  # `picture`: read from a picture by a model.
+    table: NotRequired["KbCellCite"]
     cover: NotRequired[float]  # On a field's `passages`: the share of the field's own words it carries.
 
 
@@ -1109,6 +1217,8 @@ KbExtractValue = TypedDict("KbExtractValue", {
     "differs": NotRequired[bool],  # An earlier step states something else for the same case (gateway 0.207.0+).
     "columns": NotRequired[str],  # When the quote is a row of a table: the headings of its columns (gateway 0.203.2+).
     "cite": NotRequired["KbExtractCite"],
+    "doubt": NotRequired[str],  # Why a person should look at it: the table it was read from did not check out.
+    "via": NotRequired[Dict[str, Any]],  # It was reached through another passage (`from`) that sends the reader to `ref`.
     "confirmed": NotRequired[bool],  # The second look was read and did not refuse it.
     "why": NotRequired[str],  # On a rejected value: the check it failed.
     "is": NotRequired[str],  # On one refused by the second look: what the quote is about.
@@ -1126,6 +1236,7 @@ class KbExtractResult(TypedDict, total=False):
     passages: List["KbExtractCite"]
     error: NotRequired[str]
     sameAs: NotRequired[str]  # Answered by this field's lookup.
+    needs: NotRequired[List["KbNeed"]]
     cases: NotRequired[List[Dict[str, Any]]]  # With `cases` asked: each by its state. `general`: no value of its own, and one that is limited to no case.
     more: NotRequired[bool]  # Its passages or its time ran out while they were still giving values: there may be more than these.
     trace: Dict[str, Any]  # What was searched, read and spent; `lost` says where a field with no value was lost (search, read, gate).
