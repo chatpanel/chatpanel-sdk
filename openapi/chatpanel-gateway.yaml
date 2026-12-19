@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.73.0
+  version: 0.74.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -2795,6 +2795,85 @@ paths:
         '403':
           description: '`model` from a caller without the token (`forbidden`).'
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/kb/{id}/pictures:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' }, description: The base id. }
+    post:
+      operationId: knowledge.pictures
+      tags: [knowledge]
+      summary: The pictures in a base's PDFs read by a model that sees, checked and added to what a search finds.
+      description: |
+        Scans, figures, drawings and maps hold what the text layer does not. Each page with one is shown
+        to `model`: it copies out the writing, then says what a map or a drawing shows; a number that is
+        in neither the copy nor the page's text is dropped. What is made is indexed as passages of form
+        `picture`, and a page crossed out is marked repealed. TOKEN-GATED. A picture cannot be redacted,
+        so a model that is not on this machine or this network is refused unless `cloud: true`. A call
+        works for its share of time and says how many are `left`; ask again until that is 0.
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.201.0'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/KbPicturesRequest' }
+      responses:
+        '200':
+          description: What was read, and what is left.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KbPicturesResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/kb/{id}/versions:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' }, description: The base id. }
+    get:
+      operationId: knowledge.versions
+      tags: [knowledge]
+      summary: The documents that are published again and again, each with its versions and which one holds.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.203.0'
+      parameters:
+        - { name: asOf, in: query, required: false, schema: { type: string, format: date }, description: The day asked about; today without it. }
+      responses:
+        '200':
+          description: Each work, its versions oldest first.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KbVersions' }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/kb/{id}/changes:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' }, description: The base id. }
+    post:
+      operationId: knowledge.changes
+      tags: [knowledge]
+      summary: What is new in a base since a day — the statements that changed — and which fields to ask again.
+      description: |
+        Compared by code, no model: each document added `since` against the version before it (reworded
+        statements with the numbers that moved, new ones, gone ones). With the schema as it is now and
+        the last run (`before`), `plan` names the fields to ask again and why — a new field, one asked
+        differently, one whose source no longer holds, one the new text speaks of — and those to keep;
+        `schema` compares the two schemas. With `answers`, a new run, it also says what the two runs
+        disagree on.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.203.0'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/KbChangesRequest' }
+      responses:
+        '200':
+          description: What changed.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KbChanges' }
+        '400': { $ref: '#/components/responses/Error' }
         '404': { $ref: '#/components/responses/Error' }
   /v1/kb/{id}/graph:
     parameters:
@@ -5792,6 +5871,8 @@ components:
         form: { type: string, enum: [prose, list, table] }
         types: { type: array, items: { type: string }, maxItems: 20 }
         docs: { type: array, items: { type: string }, maxItems: 100 }
+        asOf: { type: string, format: date, description: "Read each document's version that held on this day (gateway 0.203.0+); without it, the one that holds now." }
+        versions: { type: string, enum: [current, all], default: current, description: "`all`: every version, the past ones marked `past` (gateway 0.203.0+)." }
     KbCard:
       type: object
       required: [id, name, kind]
@@ -6020,6 +6101,11 @@ components:
             url: { type: string }
             name: { type: string }
         addedAt: { type: integer, format: int64 }
+        work: { type: string, description: "What it is a version of." }
+        checkedAt: { type: integer, format: int64, description: "When the same content was last added again." }
+        validFrom: { type: string, format: date }
+        validTo: { type: string, format: date, description: "The first day it no longer holds." }
+        past: { type: boolean, description: "Another version holds now, or it has ended: kept, and left out of a search that does not ask for it." }
     KbStatus:
       type: object
       required: [id, name, docs, chunks, notes, vectors, entities, edges, documents]
@@ -6073,6 +6159,7 @@ components:
           maxItems: 500
           description: "Many files on this machine in one call (token-gated, gateway 0.200.0+): the base is indexed and written once for all of them. One that cannot be read, or that says the same as a document already there, is in `skipped` with why."
           items: { $ref: '#/components/schemas/KbAddFile' }
+        embed: { type: boolean, default: true, description: "With `files`: `false` answers once the words are indexed; vectors are made in the background (gateway 0.201.0+)." }
         recursive: { type: boolean, default: true, description: "With a folder: walk subfolders." }
         include: { type: array, items: { type: string }, description: "With a folder: only these extensions (`*.pdf`, `.md`)." }
         url: { type: string, description: "A public http(s) page, read as Markdown; a link to a video, as its transcript." }
@@ -6087,7 +6174,10 @@ components:
       properties:
         path: { type: string }
         title: { type: string, maxLength: 200 }
-        url: { type: string, maxLength: 2000, description: "The http(s) address it came from, kept with the document." }
+        url: { type: string, maxLength: 2000, description: "The http(s) address it came from, kept with the document. Added again from the same address, unchanged content adds nothing and changed content is the next version of it (gateway 0.203.0+)." }
+        work: { type: string, maxLength: 2000, description: "What it is a version of, when its address does not say: editions published at addresses of their own." }
+        validFrom: { type: string, format: date, description: "The day it took effect. Without one, the day it was first added stands in." }
+        validTo: { type: string, format: date, description: "The first day it no longer holds." }
     KbAddRunning:
       type: object
       required: [running, message, added]
@@ -6155,6 +6245,11 @@ components:
               replaced: { type: boolean }
               scanned: { type: boolean, description: "A PDF with no text layer: indexed empty." }
               path: { type: string, description: "Relative to the folder given." }
+              follows: { type: string, description: "It is a version: the one before it, empty when it is the oldest." }
+        unchanged:
+          type: array
+          description: "With `files`: those whose document is already here as it is (gateway 0.203.0+). `back`: an earlier version published again."
+          items: { type: object, required: [path, id], properties: { path: { type: string }, id: { type: string }, back: { type: boolean } } }
         skipped:
           type: array
           items:
@@ -6270,18 +6365,19 @@ components:
         max: { type: number }
         unit: { type: string }
         terms: { type: array, maxItems: 12, items: { type: string }, description: "Other words documents use for it." }
+        sameAs: { type: string, description: "The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+)." }
     KbExtractRequest:
       type: object
       description: "`schema` or `fields`, one of them."
       properties:
-        schema: { type: object, additionalProperties: true, description: "Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit` and `x-terms` (the words documents use) are read too." }
+        schema: { type: object, additionalProperties: true, description: "Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use) and `x-same-as` (the path of the field it repeats) are read too." }
         fields: { type: array, maxItems: 5000, items: { $ref: '#/components/schemas/KbExtractField' } }
         only: { type: array, items: { type: string }, description: "Only these ids, and everything under them." }
         scope: { type: string, maxLength: 300, description: "What every field is about, in the documents' words — searched, and told to the model." }
         model: { type: string, description: "A model (from `GET /v1/models`) that reads; token-gated. None: the map of evidence." }
         checkModel: { type: string, description: "Another model for the second look — a very small one calls all its own values right." }
         docs: { type: array, maxItems: 1000, items: { type: string }, description: "Only these documents." }
-        filters: { type: object, additionalProperties: true, description: "As in a search." }
+        filters: { $ref: '#/components/schemas/KbFilters' }
         passages: { type: integer, minimum: 1, maximum: 10, default: 5, description: "Read at a time; the next as many when those state nothing, or while a field of many values still gains some." }
         seek: { type: integer, minimum: 0, maximum: 4, default: 2, description: "When a field is still not answered: how many times the model may say where else to look — other words, a section a passage points to, the text around one — and have it searched and read (gateway 0.200.0+)." }
         parallel: { type: integer, minimum: 1, maximum: 4, default: 1 }
@@ -6299,6 +6395,8 @@ components:
         cite: { type: string }
         url: { type: string }
         k: { type: string }
+        past: { type: boolean, description: "From a version that does not hold on the day asked about." }
+        form: { type: string, description: "`picture`: read from a picture by a model." }
         cover: { type: number, description: "On a field's `passages`: the share of the field's own words it carries." }
     KbExtractValue:
       type: object
@@ -6308,6 +6406,7 @@ components:
         unit: { type: string }
         appliesTo: { type: string, description: "The case it is limited to, in the document's words." }
         quote: { type: string }
+        columns: { type: string, description: "When the quote is a row of a table: the headings of its columns (gateway 0.203.2+)." }
         cite: { $ref: '#/components/schemas/KbExtractCite' }
         confirmed: { type: boolean, description: "The second look was read and did not refuse it." }
         why: { type: string, description: "On a rejected value: the check it failed." }
@@ -6323,6 +6422,7 @@ components:
         rejected: { type: array, items: { $ref: '#/components/schemas/KbExtractValue' } }
         passages: { type: array, items: { $ref: '#/components/schemas/KbExtractCite' } }
         error: { type: string }
+        sameAs: { type: string, description: "Answered by this field's lookup." }
         more: { type: boolean, description: "Its passages or its time ran out while they were still giving values: there may be more than these." }
         trace:
           type: object
@@ -6343,10 +6443,122 @@ components:
         fields: { type: array, items: { $ref: '#/components/schemas/KbExtractResult' } }
         report:
           type: object
-          description: "Counts only, no content: fields by state, values refused by reason, calls and time."
+          description: "Counts only, no content: fields by state, values refused by reason, calls and time. With `filters.asOf`, `undated` names the documents relied on whose first day nobody stated."
           additionalProperties: true
         next: { type: array, items: { type: string }, description: "The fields not reached, for the next call's `only`." }
         model: { type: string }
+    KbPicturesRequest:
+      type: object
+      required: [model]
+      properties:
+        model: { type: string, description: "A model that can look at a picture (from `GET /v1/models`)." }
+        docs: { type: array, items: { type: string }, description: "Only these documents." }
+        limit: { type: integer, minimum: 1, description: "At most this many pictures in this call." }
+        parallel: { type: integer, minimum: 1, maximum: 4, default: 1 }
+        again: { type: boolean, default: false, description: "Look at every picture afresh." }
+        cloud: { type: boolean, default: false, description: "The pictures may leave this machine." }
+    KbPicturesResponse:
+      type: object
+      required: [left]
+      additionalProperties: true
+      properties:
+        described: { type: integer }
+        calls: { type: integer }
+        left: { type: integer, description: "Pictures not looked at yet." }
+    KbVersions:
+      type: object
+      required: [works]
+      properties:
+        works:
+          type: array
+          items:
+            type: object
+            required: [work, title, versions]
+            properties:
+              work: { type: string }
+              title: { type: string }
+              versions:
+                type: array
+                items:
+                  type: object
+                  required: [doc, title, seen, holds]
+                  properties:
+                    doc: { type: string }
+                    title: { type: string }
+                    seen: { type: integer, format: int64, description: "When it was added: the latest day it can have begun, not the day it did." }
+                    checked: { type: integer, format: int64 }
+                    validFrom: { type: string, format: date }
+                    validTo: { type: string, format: date }
+                    holds: { type: boolean }
+    KbRun:
+      type: object
+      description: "A run of `extract`: the schema it asked and the `fields` it returned."
+      properties:
+        schema: { type: object, additionalProperties: true }
+        fields: { type: array, maxItems: 5000, items: { $ref: '#/components/schemas/KbExtractField' } }
+        answers: { type: array, items: { $ref: '#/components/schemas/KbExtractResult' } }
+    KbChangesRequest:
+      type: object
+      properties:
+        since: { description: "A date, or a time in ms. Without it, everything.", oneOf: [{ type: string, format: date }, { type: integer, format: int64 }] }
+        docs: { type: array, items: { type: string }, description: "Only these documents, whenever they were added." }
+        limit: { type: integer, minimum: 0, maximum: 1000, default: 50, description: "Statements listed per document and kind; `more` counts the rest." }
+        schema: { type: object, additionalProperties: true, description: "The schema as it is now." }
+        fields: { type: array, maxItems: 5000, items: { $ref: '#/components/schemas/KbExtractField' } }
+        before: { $ref: '#/components/schemas/KbRun' }
+        answers: { type: array, items: { $ref: '#/components/schemas/KbExtractResult' }, description: "A new run, to compare with `before.answers`." }
+    KbStatement:
+      type: object
+      properties:
+        text: { type: string }
+        before: { type: string }
+        after: { type: string }
+        page: { type: integer }
+        pageBefore: { type: integer }
+        section: { type: string }
+        chunk: { type: string }
+        numbers: { type: object, description: "A figure moved.", properties: { before: { type: array, items: { type: string } }, after: { type: array, items: { type: string } } } }
+    KbChanges:
+      type: object
+      required: [documents, gone]
+      properties:
+        documents:
+          type: array
+          items:
+            type: object
+            required: [doc, title, is, holds, same, changed, added, removed]
+            properties:
+              doc: { type: string }
+              title: { type: string }
+              work: { type: string }
+              is: { type: string, enum: [new, version] }
+              before: { type: string, description: "The version it is compared with." }
+              holds: { type: boolean }
+              same: { type: integer, description: "Statements in both." }
+              changed: { type: array, items: { $ref: '#/components/schemas/KbStatement' } }
+              added: { type: array, items: { $ref: '#/components/schemas/KbStatement' } }
+              removed: { type: array, items: { $ref: '#/components/schemas/KbStatement' } }
+              more: { type: object, additionalProperties: { type: integer } }
+        gone: { type: array, items: { type: string }, description: "Documents that do not hold now, or were taken out of the base." }
+        plan:
+          type: object
+          properties:
+            ask: { type: array, items: { type: object, required: [id, why], properties: { id: { type: string }, why: { type: string } } } }
+            keep: { type: array, items: { type: string } }
+        schema:
+          type: object
+          properties:
+            added: { type: array, items: { type: string } }
+            removed: { type: array, items: { type: string } }
+            changed: { type: array, items: { type: object, properties: { id: { type: string }, what: { type: array, items: { type: string } } } } }
+            same: { type: array, items: { type: string } }
+        answers:
+          type: object
+          properties:
+            same: { type: array, items: { type: string } }
+            changed: { type: array, items: { type: object, properties: { id: { type: string }, title: { type: string }, added: { type: array, items: { $ref: '#/components/schemas/KbExtractValue' } }, removed: { type: array, items: { $ref: '#/components/schemas/KbExtractValue' } } } } }
+            cases: { type: array, description: "The same values, for cases worded differently.", items: { type: object, properties: { id: { type: string }, title: { type: string }, added: { type: array, items: { $ref: '#/components/schemas/KbExtractValue' } }, removed: { type: array, items: { $ref: '#/components/schemas/KbExtractValue' } } } } }
+            unknown: { type: array, items: { type: string }, description: "One run did not answer for it: nothing is known of a change." }
     KbResearchRequest:
       type: object
       required: [question]

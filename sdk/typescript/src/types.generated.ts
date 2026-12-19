@@ -835,6 +835,10 @@ export interface KbFilters {
   form?: "prose" | "list" | "table";
   types?: Array<string>;
   docs?: Array<string>;
+  /** Read each document's version that held on this day (gateway 0.203.0+); without it, the one that holds now. */
+  asOf?: string;
+  /** `all`: every version, the past ones marked `past` (gateway 0.203.0+). */
+  versions?: "current" | "all";
 }
 
 export interface KbCard {
@@ -1131,6 +1135,15 @@ export interface KbDocument {
     name?: string;
   };
   addedAt?: number;
+  /** What it is a version of. */
+  work?: string;
+  /** When the same content was last added again. */
+  checkedAt?: number;
+  validFrom?: string;
+  /** The first day it no longer holds. */
+  validTo?: string;
+  /** Another version holds now, or it has ended: kept, and left out of a search that does not ask for it. */
+  past?: boolean;
 }
 
 export interface KbStatus {
@@ -1187,6 +1200,8 @@ export interface KbAddRequest {
   path?: string;
   /** Many files on this machine in one call (token-gated, gateway 0.200.0+): the base is indexed and written once for all of them. One that cannot be read, or that says the same as a document already there, is in `skipped` with why. */
   files?: Array<KbAddFile>;
+  /** With `files`: `false` answers once the words are indexed; vectors are made in the background (gateway 0.201.0+). */
+  embed?: boolean;
   /** With a folder: walk subfolders. */
   recursive?: boolean;
   /** With a folder: only these extensions (`*.pdf`, `.md`). */
@@ -1207,8 +1222,14 @@ export interface KbAddRequest {
 export interface KbAddFile {
   path: string;
   title?: string;
-  /** The http(s) address it came from, kept with the document. */
+  /** The http(s) address it came from, kept with the document. Added again from the same address, unchanged content adds nothing and changed content is the next version of it (gateway 0.203.0+). */
   url?: string;
+  /** What it is a version of, when its address does not say: editions published at addresses of their own. */
+  work?: string;
+  /** The day it took effect. Without one, the day it was first added stands in. */
+  validFrom?: string;
+  /** The first day it no longer holds. */
+  validTo?: string;
 }
 
 export interface KbAddRunning {
@@ -1282,6 +1303,14 @@ export interface KbAddResponse {
     scanned?: boolean;
     /** Relative to the folder given. */
     path?: string;
+    /** It is a version: the one before it, empty when it is the oldest. */
+    follows?: string;
+  }>;
+  /** With `files`: those whose document is already here as it is (gateway 0.203.0+). `back`: an earlier version published again. */
+  unchanged?: Array<{
+    path: string;
+    id: string;
+    back?: boolean;
   }>;
   skipped: Array<{
     path?: string;
@@ -1405,11 +1434,13 @@ export interface KbExtractField {
   unit?: string;
   /** Other words documents use for it. */
   terms?: Array<string>;
+  /** The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+). */
+  sameAs?: string;
 }
 
 /** `schema` or `fields`, one of them. */
 export interface KbExtractRequest {
-  /** Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit` and `x-terms` (the words documents use) are read too. */
+  /** Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use) and `x-same-as` (the path of the field it repeats) are read too. */
   schema?: {
     [key: string]: unknown;
   };
@@ -1424,10 +1455,7 @@ export interface KbExtractRequest {
   checkModel?: string;
   /** Only these documents. */
   docs?: Array<string>;
-  /** As in a search. */
-  filters?: {
-    [key: string]: unknown;
-  };
+  filters?: KbFilters;
   /** Read at a time; the next as many when those state nothing, or while a field of many values still gains some. */
   passages?: number;
   /** When a field is still not answered: how many times the model may say where else to look — other words, a section a passage points to, the text around one — and have it searched and read (gateway 0.200.0+). */
@@ -1447,6 +1475,10 @@ export interface KbExtractCite {
   cite?: string;
   url?: string;
   k?: string;
+  /** From a version that does not hold on the day asked about. */
+  past?: boolean;
+  /** `picture`: read from a picture by a model. */
+  form?: string;
   /** On a field's `passages`: the share of the field's own words it carries. */
   cover?: number;
 }
@@ -1458,6 +1490,8 @@ export interface KbExtractValue {
   /** The case it is limited to, in the document's words. */
   appliesTo?: string;
   quote: string;
+  /** When the quote is a row of a table: the headings of its columns (gateway 0.203.2+). */
+  columns?: string;
   cite?: KbExtractCite;
   /** The second look was read and did not refuse it. */
   confirmed?: boolean;
@@ -1475,6 +1509,8 @@ export interface KbExtractResult {
   rejected: Array<KbExtractValue>;
   passages: Array<KbExtractCite>;
   error?: string;
+  /** Answered by this field's lookup. */
+  sameAs?: string;
   /** Its passages or its time ran out while they were still giving values: there may be more than these. */
   more?: boolean;
   /** What was searched, read and spent; `lost` says where a field with no value was lost (search, read, gate). */
@@ -1495,13 +1531,149 @@ export interface KbExtractResult {
 
 export interface KbExtractResponse {
   fields: Array<KbExtractResult>;
-  /** Counts only, no content: fields by state, values refused by reason, calls and time. */
+  /** Counts only, no content: fields by state, values refused by reason, calls and time. With `filters.asOf`, `undated` names the documents relied on whose first day nobody stated. */
   report: {
     [key: string]: unknown;
   };
   /** The fields not reached, for the next call's `only`. */
   next: Array<string>;
   model?: string;
+}
+
+export interface KbPicturesRequest {
+  /** A model that can look at a picture (from `GET /v1/models`). */
+  model: string;
+  /** Only these documents. */
+  docs?: Array<string>;
+  /** At most this many pictures in this call. */
+  limit?: number;
+  parallel?: number;
+  /** Look at every picture afresh. */
+  again?: boolean;
+  /** The pictures may leave this machine. */
+  cloud?: boolean;
+}
+
+export interface KbPicturesResponse {
+  described?: number;
+  calls?: number;
+  /** Pictures not looked at yet. */
+  left: number;
+  [key: string]: unknown;
+}
+
+export interface KbVersions {
+  works: Array<{
+    work: string;
+    title: string;
+    versions: Array<{
+      doc: string;
+      title: string;
+      /** When it was added: the latest day it can have begun, not the day it did. */
+      seen: number;
+      checked?: number;
+      validFrom?: string;
+      validTo?: string;
+      holds: boolean;
+    }>;
+  }>;
+}
+
+/** A run of `extract`: the schema it asked and the `fields` it returned. */
+export interface KbRun {
+  schema?: {
+    [key: string]: unknown;
+  };
+  fields?: Array<KbExtractField>;
+  answers?: Array<KbExtractResult>;
+}
+
+export interface KbChangesRequest {
+  /** A date, or a time in ms. Without it, everything. */
+  since?: string | number;
+  /** Only these documents, whenever they were added. */
+  docs?: Array<string>;
+  /** Statements listed per document and kind; `more` counts the rest. */
+  limit?: number;
+  /** The schema as it is now. */
+  schema?: {
+    [key: string]: unknown;
+  };
+  fields?: Array<KbExtractField>;
+  before?: KbRun;
+  /** A new run, to compare with `before.answers`. */
+  answers?: Array<KbExtractResult>;
+}
+
+export interface KbStatement {
+  text?: string;
+  before?: string;
+  after?: string;
+  page?: number;
+  pageBefore?: number;
+  section?: string;
+  chunk?: string;
+  /** A figure moved. */
+  numbers?: {
+    before?: Array<string>;
+    after?: Array<string>;
+  };
+}
+
+export interface KbChanges {
+  documents: Array<{
+    doc: string;
+    title: string;
+    work?: string;
+    is: "new" | "version";
+    /** The version it is compared with. */
+    before?: string;
+    holds: boolean;
+    /** Statements in both. */
+    same: number;
+    changed: Array<KbStatement>;
+    added: Array<KbStatement>;
+    removed: Array<KbStatement>;
+    more?: {
+      [key: string]: number;
+    };
+  }>;
+  /** Documents that do not hold now, or were taken out of the base. */
+  gone: Array<string>;
+  plan?: {
+    ask?: Array<{
+      id: string;
+      why: string;
+    }>;
+    keep?: Array<string>;
+  };
+  schema?: {
+    added?: Array<string>;
+    removed?: Array<string>;
+    changed?: Array<{
+      id?: string;
+      what?: Array<string>;
+    }>;
+    same?: Array<string>;
+  };
+  answers?: {
+    same?: Array<string>;
+    changed?: Array<{
+      id?: string;
+      title?: string;
+      added?: Array<KbExtractValue>;
+      removed?: Array<KbExtractValue>;
+    }>;
+    /** The same values, for cases worded differently. */
+    cases?: Array<{
+      id?: string;
+      title?: string;
+      added?: Array<KbExtractValue>;
+      removed?: Array<KbExtractValue>;
+    }>;
+    /** One run did not answer for it: nothing is known of a change. */
+    unknown?: Array<string>;
+  };
 }
 
 export interface KbResearchRequest {

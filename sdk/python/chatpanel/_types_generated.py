@@ -584,6 +584,8 @@ class KbFilters(TypedDict, total=False):
     form: NotRequired[Literal["prose", "list", "table"]]
     types: NotRequired[List[str]]
     docs: NotRequired[List[str]]
+    asOf: NotRequired[str]  # Read each document's version that held on this day (gateway 0.203.0+); without it, the one that holds now.
+    versions: NotRequired[Literal["current", "all"]]  # `all`: every version, the past ones marked `past` (gateway 0.203.0+).
 
 
 class KbCard(TypedDict, total=False):
@@ -745,6 +747,11 @@ class KbDocument(TypedDict, total=False):
     type: NotRequired[str]
     source: NotRequired[Dict[str, Any]]
     addedAt: NotRequired[int]
+    work: NotRequired[str]  # What it is a version of.
+    checkedAt: NotRequired[int]  # When the same content was last added again.
+    validFrom: NotRequired[str]
+    validTo: NotRequired[str]  # The first day it no longer holds.
+    past: NotRequired[bool]  # Another version holds now, or it has ended: kept, and left out of a search that does not ask for it.
 
 
 class KbStatus(TypedDict, total=False):
@@ -793,6 +800,7 @@ class KbAddRequest(TypedDict, total=False):
     data: NotRequired[str]  # The whole file, base64, at most 64 MB decoded.
     path: NotRequired[str]  # A file or folder on this machine (token-gated).
     files: NotRequired[List["KbAddFile"]]  # Many files on this machine in one call (token-gated, gateway 0.200.0+): the base is indexed and written once for all of them. One that cannot be read, or that says the same as a document already there, is in `skipped` with why.
+    embed: NotRequired[bool]  # With `files`: `false` answers once the words are indexed; vectors are made in the background (gateway 0.201.0+).
     recursive: NotRequired[bool]  # With a folder: walk subfolders.
     include: NotRequired[List[str]]  # With a folder: only these extensions (`*.pdf`, `.md`).
     url: NotRequired[str]  # A public http(s) page, read as Markdown; a link to a video, as its transcript.
@@ -807,7 +815,10 @@ class KbAddFile(TypedDict, total=False):
     """KbAddFile"""
     path: str
     title: NotRequired[str]
-    url: NotRequired[str]  # The http(s) address it came from, kept with the document.
+    url: NotRequired[str]  # The http(s) address it came from, kept with the document. Added again from the same address, unchanged content adds nothing and changed content is the next version of it (gateway 0.203.0+).
+    work: NotRequired[str]  # What it is a version of, when its address does not say: editions published at addresses of their own.
+    validFrom: NotRequired[str]  # The day it took effect. Without one, the day it was first added stands in.
+    validTo: NotRequired[str]  # The first day it no longer holds.
 
 
 class KbAddRunning(TypedDict, total=False):
@@ -864,6 +875,7 @@ class VideoTranscriptRunning(TypedDict, total=False):
 class KbAddResponse(TypedDict, total=False):
     """KbAddResponse"""
     added: List[Dict[str, Any]]
+    unchanged: NotRequired[List[Dict[str, Any]]]  # With `files`: those whose document is already here as it is (gateway 0.203.0+). `back`: an earlier version published again.
     skipped: List[Dict[str, Any]]
     embedded: NotRequired[int]  # Passages given a vector in this call.
     kb: "KbStatus"
@@ -945,18 +957,19 @@ class KbExtractField(TypedDict, total=False):
     max: NotRequired[float]
     unit: NotRequired[str]
     terms: NotRequired[List[str]]  # Other words documents use for it.
+    sameAs: NotRequired[str]  # The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+).
 
 
 class KbExtractRequest(TypedDict, total=False):
     """`schema` or `fields`, one of them."""
-    schema: NotRequired[Dict[str, Any]]  # Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit` and `x-terms` (the words documents use) are read too.
+    schema: NotRequired[Dict[str, Any]]  # Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use) and `x-same-as` (the path of the field it repeats) are read too.
     fields: NotRequired[List["KbExtractField"]]
     only: NotRequired[List[str]]  # Only these ids, and everything under them.
     scope: NotRequired[str]  # What every field is about, in the documents' words — searched, and told to the model.
     model: NotRequired[str]  # A model (from `GET /v1/models`) that reads; token-gated. None: the map of evidence.
     checkModel: NotRequired[str]  # Another model for the second look — a very small one calls all its own values right.
     docs: NotRequired[List[str]]  # Only these documents.
-    filters: NotRequired[Dict[str, Any]]  # As in a search.
+    filters: NotRequired["KbFilters"]
     passages: NotRequired[int]  # Read at a time; the next as many when those state nothing, or while a field of many values still gains some.
     seek: NotRequired[int]  # When a field is still not answered: how many times the model may say where else to look — other words, a section a passage points to, the text around one — and have it searched and read (gateway 0.200.0+).
     parallel: NotRequired[int]
@@ -974,6 +987,8 @@ class KbExtractCite(TypedDict, total=False):
     cite: NotRequired[str]
     url: NotRequired[str]
     k: NotRequired[str]
+    past: NotRequired[bool]  # From a version that does not hold on the day asked about.
+    form: NotRequired[str]  # `picture`: read from a picture by a model.
     cover: NotRequired[float]  # On a field's `passages`: the share of the field's own words it carries.
 
 
@@ -982,6 +997,7 @@ KbExtractValue = TypedDict("KbExtractValue", {
     "unit": NotRequired[str],
     "appliesTo": NotRequired[str],  # The case it is limited to, in the document's words.
     "quote": str,
+    "columns": NotRequired[str],  # When the quote is a row of a table: the headings of its columns (gateway 0.203.2+).
     "cite": NotRequired["KbExtractCite"],
     "confirmed": NotRequired[bool],  # The second look was read and did not refuse it.
     "why": NotRequired[str],  # On a rejected value: the check it failed.
@@ -999,6 +1015,7 @@ class KbExtractResult(TypedDict, total=False):
     rejected: List["KbExtractValue"]
     passages: List["KbExtractCite"]
     error: NotRequired[str]
+    sameAs: NotRequired[str]  # Answered by this field's lookup.
     more: NotRequired[bool]  # Its passages or its time ran out while they were still giving values: there may be more than these.
     trace: Dict[str, Any]  # What was searched, read and spent; `lost` says where a field with no value was lost (search, read, gate).
 
@@ -1006,9 +1023,70 @@ class KbExtractResult(TypedDict, total=False):
 class KbExtractResponse(TypedDict, total=False):
     """KbExtractResponse"""
     fields: List["KbExtractResult"]
-    report: Dict[str, Any]  # Counts only, no content: fields by state, values refused by reason, calls and time.
+    report: Dict[str, Any]  # Counts only, no content: fields by state, values refused by reason, calls and time. With `filters.asOf`, `undated` names the documents relied on whose first day nobody stated.
     next: List[str]  # The fields not reached, for the next call's `only`.
     model: NotRequired[str]
+
+
+class KbPicturesRequest(TypedDict, total=False):
+    """KbPicturesRequest"""
+    model: str  # A model that can look at a picture (from `GET /v1/models`).
+    docs: NotRequired[List[str]]  # Only these documents.
+    limit: NotRequired[int]  # At most this many pictures in this call.
+    parallel: NotRequired[int]
+    again: NotRequired[bool]  # Look at every picture afresh.
+    cloud: NotRequired[bool]  # The pictures may leave this machine.
+
+
+class KbPicturesResponse(TypedDict, total=False):
+    """KbPicturesResponse"""
+    described: NotRequired[int]
+    calls: NotRequired[int]
+    left: int  # Pictures not looked at yet.
+
+
+class KbVersions(TypedDict, total=False):
+    """KbVersions"""
+    works: List[Dict[str, Any]]
+
+
+class KbRun(TypedDict, total=False):
+    """A run of `extract`: the schema it asked and the `fields` it returned."""
+    schema: NotRequired[Dict[str, Any]]
+    fields: NotRequired[List["KbExtractField"]]
+    answers: NotRequired[List["KbExtractResult"]]
+
+
+class KbChangesRequest(TypedDict, total=False):
+    """KbChangesRequest"""
+    since: NotRequired[Union[str, int]]  # A date, or a time in ms. Without it, everything.
+    docs: NotRequired[List[str]]  # Only these documents, whenever they were added.
+    limit: NotRequired[int]  # Statements listed per document and kind; `more` counts the rest.
+    schema: NotRequired[Dict[str, Any]]  # The schema as it is now.
+    fields: NotRequired[List["KbExtractField"]]
+    before: NotRequired["KbRun"]
+    answers: NotRequired[List["KbExtractResult"]]  # A new run, to compare with `before.answers`.
+
+
+class KbStatement(TypedDict, total=False):
+    """KbStatement"""
+    text: NotRequired[str]
+    before: NotRequired[str]
+    after: NotRequired[str]
+    page: NotRequired[int]
+    pageBefore: NotRequired[int]
+    section: NotRequired[str]
+    chunk: NotRequired[str]
+    numbers: NotRequired[Dict[str, Any]]  # A figure moved.
+
+
+class KbChanges(TypedDict, total=False):
+    """KbChanges"""
+    documents: List[Dict[str, Any]]
+    gone: List[str]  # Documents that do not hold now, or were taken out of the base.
+    plan: NotRequired[Dict[str, Any]]
+    schema: NotRequired[Dict[str, Any]]
+    answers: NotRequired[Dict[str, Any]]
 
 
 class KbResearchRequest(TypedDict, total=False):
