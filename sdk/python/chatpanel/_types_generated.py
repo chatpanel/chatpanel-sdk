@@ -787,11 +787,12 @@ class KbDocuments(TypedDict, total=False):
 
 
 class KbAddRequest(TypedDict, total=False):
-    """One source: `name` + `data`, or `path`, or `url`, or `text`."""
+    """One source: `name` + `data`, or `path`, or `files`, or `url`, or `text`."""
     name: NotRequired[str]  # The file name (with `data`); the title for `text` when none is given.
     type: NotRequired[str]  # A type hint (`pdf`, `docx`); the bytes decide.
     data: NotRequired[str]  # The whole file, base64, at most 64 MB decoded.
     path: NotRequired[str]  # A file or folder on this machine (token-gated).
+    files: NotRequired[List["KbAddFile"]]  # Many files on this machine in one call (token-gated, gateway 0.200.0+): the base is indexed and written once for all of them. One that cannot be read, or that says the same as a document already there, is in `skipped` with why.
     recursive: NotRequired[bool]  # With a folder: walk subfolders.
     include: NotRequired[List[str]]  # With a folder: only these extensions (`*.pdf`, `.md`).
     url: NotRequired[str]  # A public http(s) page, read as Markdown; a link to a video, as its transcript.
@@ -800,6 +801,13 @@ class KbAddRequest(TypedDict, total=False):
     waitMs: NotRequired[int]  # With a recording: how long the answer may be held before it is 202 (gateway 0.184.0+). Default 5000.
     title: NotRequired[str]
     reach: NotRequired[str]  # Provenance to record on the document (`internal` narrows a turn that uses it).
+
+
+class KbAddFile(TypedDict, total=False):
+    """KbAddFile"""
+    path: str
+    title: NotRequired[str]
+    url: NotRequired[str]  # The http(s) address it came from, kept with the document.
 
 
 class KbAddRunning(TypedDict, total=False):
@@ -949,7 +957,8 @@ class KbExtractRequest(TypedDict, total=False):
     checkModel: NotRequired[str]  # Another model for the second look — a very small one calls all its own values right.
     docs: NotRequired[List[str]]  # Only these documents.
     filters: NotRequired[Dict[str, Any]]  # As in a search.
-    passages: NotRequired[int]  # Read at a time; the next as many when those state nothing.
+    passages: NotRequired[int]  # Read at a time; the next as many when those state nothing, or while a field of many values still gains some.
+    seek: NotRequired[int]  # When a field is still not answered: how many times the model may say where else to look — other words, a section a passage points to, the text around one — and have it searched and read (gateway 0.200.0+).
     parallel: NotRequired[int]
 
 
@@ -990,6 +999,7 @@ class KbExtractResult(TypedDict, total=False):
     rejected: List["KbExtractValue"]
     passages: List["KbExtractCite"]
     error: NotRequired[str]
+    more: NotRequired[bool]  # Its passages or its time ran out while they were still giving values: there may be more than these.
     trace: Dict[str, Any]  # What was searched, read and spent; `lost` says where a field with no value was lost (search, read, gate).
 
 

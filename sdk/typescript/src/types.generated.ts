@@ -1175,7 +1175,7 @@ export interface KbDocuments {
   documents: Array<KbDocument>;
 }
 
-/** One source: `name` + `data`, or `path`, or `url`, or `text`. */
+/** One source: `name` + `data`, or `path`, or `files`, or `url`, or `text`. */
 export interface KbAddRequest {
   /** The file name (with `data`); the title for `text` when none is given. */
   name?: string;
@@ -1185,6 +1185,8 @@ export interface KbAddRequest {
   data?: string;
   /** A file or folder on this machine (token-gated). */
   path?: string;
+  /** Many files on this machine in one call (token-gated, gateway 0.200.0+): the base is indexed and written once for all of them. One that cannot be read, or that says the same as a document already there, is in `skipped` with why. */
+  files?: Array<KbAddFile>;
   /** With a folder: walk subfolders. */
   recursive?: boolean;
   /** With a folder: only these extensions (`*.pdf`, `.md`). */
@@ -1200,6 +1202,13 @@ export interface KbAddRequest {
   title?: string;
   /** Provenance to record on the document (`internal` narrows a turn that uses it). */
   reach?: string;
+}
+
+export interface KbAddFile {
+  path: string;
+  title?: string;
+  /** The http(s) address it came from, kept with the document. */
+  url?: string;
 }
 
 export interface KbAddRunning {
@@ -1419,8 +1428,10 @@ export interface KbExtractRequest {
   filters?: {
     [key: string]: unknown;
   };
-  /** Read at a time; the next as many when those state nothing. */
+  /** Read at a time; the next as many when those state nothing, or while a field of many values still gains some. */
   passages?: number;
+  /** When a field is still not answered: how many times the model may say where else to look — other words, a section a passage points to, the text around one — and have it searched and read (gateway 0.200.0+). */
+  seek?: number;
   parallel?: number;
 }
 
@@ -1464,11 +1475,17 @@ export interface KbExtractResult {
   rejected: Array<KbExtractValue>;
   passages: Array<KbExtractCite>;
   error?: string;
+  /** Its passages or its time ran out while they were still giving values: there may be more than these. */
+  more?: boolean;
   /** What was searched, read and spent; `lost` says where a field with no value was lost (search, read, gate). */
   trace: {
     queries?: Array<string>;
     read?: Array<string>;
     rounds?: number;
+    /** Each time it was looked for elsewhere: `{ searches, around, fresh }` — leads asked for, and passages not read before that they brought. */
+    seeks?: Array<{
+      [key: string]: unknown;
+    }>;
     calls?: number;
     searchMs?: number;
     modelMs?: number;
