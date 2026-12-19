@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.71.0
+  version: 0.72.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -14257,9 +14257,14 @@ components:
         auto — the gateway's on-device decide model may say yes, seeing only the person's own words,
         and only for a form step on a site they named; paying, booking, deleting, signing in,
         creating an account and posting always ask.
+        trust — approval given once (gateway 0.197.0): every commit, and the task's hand-off to the
+        person's coding agent, goes ahead with no judge; paying, booking, deleting, signing in,
+        creating an account and posting still ask. A task created with no mode takes the person's
+        shared Approvals setting. A client that predates it reads `trust` as `ask`.
       enum:
       - ask
       - auto
+      - trust
       - never
       type: string
     TaskChoice:

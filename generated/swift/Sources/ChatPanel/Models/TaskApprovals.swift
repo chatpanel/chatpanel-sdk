@@ -7,9 +7,10 @@
 
 import Foundation
 
-/** Who says yes when the task would commit its person (gateway 0.188.0; events task-approval.js). ask — every commit waits for the person (the default, and what older tasks read as). never — the task commits nothing; a commit is refused and it finishes with what is left to do. auto — the gateway&#39;s on-device decide model may say yes, seeing only the person&#39;s own words, and only for a form step on a site they named; paying, booking, deleting, signing in, creating an account and posting always ask.  */
+/** Who says yes when the task would commit its person (gateway 0.188.0; events task-approval.js). ask — every commit waits for the person (the default, and what older tasks read as). never — the task commits nothing; a commit is refused and it finishes with what is left to do. auto — the gateway&#39;s on-device decide model may say yes, seeing only the person&#39;s own words, and only for a form step on a site they named; paying, booking, deleting, signing in, creating an account and posting always ask. trust — approval given once (gateway 0.197.0): every commit, and the task&#39;s hand-off to the person&#39;s coding agent, goes ahead with no judge; paying, booking, deleting, signing in, creating an account and posting still ask. A task created with no mode takes the person&#39;s shared Approvals setting. A client that predates it reads &#x60;trust&#x60; as &#x60;ask&#x60;.  */
 public enum TaskApprovals: String, Sendable, Codable, CaseIterable {
     case ask = "ask"
     case auto = "auto"
+    case trust = "trust"
     case never = "never"
 }

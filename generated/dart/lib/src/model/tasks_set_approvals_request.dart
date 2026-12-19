@@ -17,7 +17,7 @@ part 'tasks_set_approvals_request.g.dart';
 abstract class TasksSetApprovalsRequest implements Built<TasksSetApprovalsRequest, TasksSetApprovalsRequestBuilder> {
   @BuiltValueField(wireName: r'mode')
   TaskApprovals get mode;
-  // enum modeEnum {  ask,  auto,  never,  };
+  // enum modeEnum {  ask,  auto,  trust,  never,  };
 
   TasksSetApprovalsRequest._();
 

@@ -8,6 +8,8 @@
 
     * `auto` (value: `"auto"`)
 
+    * `trust` (value: `"trust"`)
+
     * `never` (value: `"never"`)
 
 

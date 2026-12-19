@@ -6,6 +6,7 @@
 |---- | -----|
 | Ask | ask |
 | Auto | auto |
+| Trust | trust |
 | Never | never |
 
 

@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.71.0
+  version: 0.72.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -6995,7 +6995,7 @@ components:
         when the panel is closed; `separate` is the gateway's own Chrome profile (gateway 0.192.0+).
     TaskApprovals:
       type: string
-      enum: [ask, auto, never]
+      enum: [ask, auto, trust, never]
       default: ask
       description: |
         Who says yes when the task would commit its person (gateway 0.188.0; events task-approval.js).
@@ -7004,6 +7004,10 @@ components:
         auto — the gateway's on-device decide model may say yes, seeing only the person's own words,
         and only for a form step on a site they named; paying, booking, deleting, signing in,
         creating an account and posting always ask.
+        trust — approval given once (gateway 0.197.0): every commit, and the task's hand-off to the
+        person's coding agent, goes ahead with no judge; paying, booking, deleting, signing in,
+        creating an account and posting still ask. A task created with no mode takes the person's
+        shared Approvals setting. A client that predates it reads `trust` as `ask`.
     TaskChoice:
       type: object
       required: [choice, label]

@@ -59,7 +59,7 @@ abstract class Routine implements Built<Routine, RoutineBuilder> {
 
   @BuiltValueField(wireName: r'approvals')
   TaskApprovals get approvals;
-  // enum approvalsEnum {  ask,  auto,  never,  };
+  // enum approvalsEnum {  ask,  auto,  trust,  never,  };
 
   @BuiltValueField(wireName: r'model')
   String? get model;

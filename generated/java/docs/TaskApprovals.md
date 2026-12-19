@@ -9,6 +9,8 @@
 
 * `AUTO` (value: `"auto"`)
 
+* `TRUST` (value: `"trust"`)
+
 * `NEVER` (value: `"never"`)
 
 

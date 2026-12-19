@@ -32,7 +32,7 @@ abstract class RoutineCreate implements Built<RoutineCreate, RoutineCreateBuilde
 
   @BuiltValueField(wireName: r'approvals')
   TaskApprovals? get approvals;
-  // enum approvalsEnum {  ask,  auto,  never,  };
+  // enum approvalsEnum {  ask,  auto,  trust,  never,  };
 
   /// The model each run uses; absent means the gateway's tasks.model.
   @BuiltValueField(wireName: r'model')

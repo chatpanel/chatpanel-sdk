@@ -49,7 +49,7 @@ abstract class TaskSummary implements Built<TaskSummary, TaskSummaryBuilder> {
 
   @BuiltValueField(wireName: r'approvals')
   TaskApprovals? get approvals;
-  // enum approvalsEnum {  ask,  auto,  never,  };
+  // enum approvalsEnum {  ask,  auto,  trust,  never,  };
 
   @BuiltValueField(wireName: r'browser')
   TaskBrowser? get browser;
