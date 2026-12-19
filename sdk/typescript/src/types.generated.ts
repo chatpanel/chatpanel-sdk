@@ -1125,6 +1125,8 @@ export interface KbDocument {
   pages: number;
   /** Pages past the reader's limit: in the file, not in the index (gateway 0.199.0+). */
   unread?: number;
+  /** The pages that were read, when only some were asked for. */
+  only?: string;
   /** Passages. */
   chunks: number;
   type?: string;
@@ -1224,6 +1226,8 @@ export interface KbAddFile {
   title?: string;
   /** The http(s) address it came from, kept with the document. Added again from the same address, unchanged content adds nothing and changed content is the next version of it (gateway 0.203.0+). */
   url?: string;
+  /** Read only these pages of it — `1-386`, `2, 10-14`; they keep their numbers. For a file that reprints another document, or one no longer in force (gateway 0.205.0+). */
+  pages?: string;
   /** What it is a version of, when its address does not say: editions published at addresses of their own. */
   work?: string;
   /** The day it took effect. Without one, the day it was first added stands in. */

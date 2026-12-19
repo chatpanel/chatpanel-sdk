@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.75.1
+  version: 0.76.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -6091,6 +6091,7 @@ components:
         title: { type: string }
         pages: { type: integer }
         unread: { type: integer, description: "Pages past the reader's limit: in the file, not in the index (gateway 0.199.0+)." }
+        only: { type: string, description: "The pages that were read, when only some were asked for." }
         chunks: { type: integer, description: "Passages." }
         type: { type: string }
         source:
@@ -6175,6 +6176,7 @@ components:
         path: { type: string }
         title: { type: string, maxLength: 200 }
         url: { type: string, maxLength: 2000, description: "The http(s) address it came from, kept with the document. Added again from the same address, unchanged content adds nothing and changed content is the next version of it (gateway 0.203.0+)." }
+        pages: { type: string, description: "Read only these pages of it — `1-386`, `2, 10-14`; they keep their numbers. For a file that reprints another document, or one no longer in force (gateway 0.205.0+)." }
         work: { type: string, maxLength: 2000, description: "What it is a version of, when its address does not say: editions published at addresses of their own." }
         validFrom: { type: string, format: date, description: "The day it took effect. Without one, the day it was first added stands in." }
         validTo: { type: string, format: date, description: "The first day it no longer holds." }

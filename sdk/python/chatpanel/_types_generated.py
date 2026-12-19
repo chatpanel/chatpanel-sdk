@@ -743,6 +743,7 @@ class KbDocument(TypedDict, total=False):
     title: str
     pages: int
     unread: NotRequired[int]  # Pages past the reader's limit: in the file, not in the index (gateway 0.199.0+).
+    only: NotRequired[str]  # The pages that were read, when only some were asked for.
     chunks: int  # Passages.
     type: NotRequired[str]
     source: NotRequired[Dict[str, Any]]
@@ -816,6 +817,7 @@ class KbAddFile(TypedDict, total=False):
     path: str
     title: NotRequired[str]
     url: NotRequired[str]  # The http(s) address it came from, kept with the document. Added again from the same address, unchanged content adds nothing and changed content is the next version of it (gateway 0.203.0+).
+    pages: NotRequired[str]  # Read only these pages of it — `1-386`, `2, 10-14`; they keep their numbers. For a file that reprints another document, or one no longer in force (gateway 0.205.0+).
     work: NotRequired[str]  # What it is a version of, when its address does not say: editions published at addresses of their own.
     validFrom: NotRequired[str]  # The day it took effect. Without one, the day it was first added stands in.
     validTo: NotRequired[str]  # The first day it no longer holds.
