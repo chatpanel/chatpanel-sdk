@@ -9,6 +9,7 @@
 | **from** | **String** |  | [optional] |
 | **status** | [**TaskStatus**](TaskStatus.md) |  |  |
 | **reason** | **String** |  | [optional] |
+| **approvals** | [**TaskApprovals**](TaskApprovals.md) |  | [optional][default to &#39;ask&#39;] |
 | **need** | [**TaskNeed**](TaskNeed.md) |  | [optional] |
 | **steps** | **Integer** |  |  |
 | **budget** | [**TaskSummaryBudget**](TaskSummaryBudget.md) |  | [optional] |
@@ -27,6 +28,7 @@ instance = ChatPanel::TaskSummary.new(
   from: null,
   status: null,
   reason: null,
+  approvals: null,
   need: null,
   steps: null,
   budget: null,

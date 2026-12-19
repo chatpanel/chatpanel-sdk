@@ -17,6 +17,7 @@ Method | HTTP request | Description
 [**tasksList**](TasksApi.md#taskslist) | **GET** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log.
 [**tasksResume**](TasksApi.md#tasksresume) | **POST** /v1/tasks/{taskId}/resume | Let a paused task go on, optionally with more budget.
 [**tasksScreen**](TasksApi.md#tasksscreen) | **GET** /v1/tasks/{taskId}/screen | Watch — a picture of the task&#39;s browser tab now.
+[**tasksSetApprovals**](TasksApi.md#taskssetapprovals) | **POST** /v1/tasks/{taskId}/approvals | Change who says yes to the task&#39;s commits — ask, auto or never — read at its next commit.
 [**tasksShow**](TasksApi.md#tasksshow) | **POST** /v1/tasks/show | Show a task&#39;s browser window on this computer — never from another device.
 [**tasksSteer**](TasksApi.md#taskssteer) | **POST** /v1/tasks/{taskId}/steer | Tell a task something while it runs; it reads it at its next step.
 [**tasksStop**](TasksApi.md#tasksstop) | **POST** /v1/tasks/{taskId}/stop | Stop a task, in any state that is not already final.
@@ -388,6 +389,53 @@ Name | Type | Description  | Notes
 
  - **Content-Type**: Not defined
  - **Accept**: image/jpeg, application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **tasksSetApprovals**
+> InlineObject1 tasksSetApprovals(taskId, tasksSetApprovalsRequest)
+
+Change who says yes to the task's commits — ask, auto or never — read at its next commit.
+
+### Example
+```dart
+import 'package:chatpanel/api.dart';
+// TODO Configure API key authorization: tokenHeader
+//defaultApiClient.getAuthentication<ApiKeyAuth>('tokenHeader').apiKey = 'YOUR_API_KEY';
+// uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+//defaultApiClient.getAuthentication<ApiKeyAuth>('tokenHeader').apiKeyPrefix = 'Bearer';
+
+final api = Chatpanel().getTasksApi();
+final String taskId = taskId_example; // String | 
+final TasksSetApprovalsRequest tasksSetApprovalsRequest = ; // TasksSetApprovalsRequest | 
+
+try {
+    final response = api.tasksSetApprovals(taskId, tasksSetApprovalsRequest);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling TasksApi->tasksSetApprovals: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **taskId** | **String**|  | 
+ **tasksSetApprovalsRequest** | [**TasksSetApprovalsRequest**](TasksSetApprovalsRequest.md)|  | 
+
+### Return type
+
+[**InlineObject1**](InlineObject1.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

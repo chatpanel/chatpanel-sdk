@@ -12,6 +12,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**tasks_list**](TasksApi.md#tasks_list) | **GET** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log. |
 | [**tasks_resume**](TasksApi.md#tasks_resume) | **POST** /v1/tasks/{taskId}/resume | Let a paused task go on, optionally with more budget. |
 | [**tasks_screen**](TasksApi.md#tasks_screen) | **GET** /v1/tasks/{taskId}/screen | Watch — a picture of the task&#39;s browser tab now. |
+| [**tasks_set_approvals**](TasksApi.md#tasks_set_approvals) | **POST** /v1/tasks/{taskId}/approvals | Change who says yes to the task&#39;s commits — ask, auto or never — read at its next commit. |
 | [**tasks_show**](TasksApi.md#tasks_show) | **POST** /v1/tasks/show | Show a task&#39;s browser window on this computer — never from another device. |
 | [**tasks_steer**](TasksApi.md#tasks_steer) | **POST** /v1/tasks/{taskId}/steer | Tell a task something while it runs; it reads it at its next step. |
 | [**tasks_stop**](TasksApi.md#tasks_stop) | **POST** /v1/tasks/{taskId}/stop | Stop a task, in any state that is not already final. |
@@ -602,6 +603,80 @@ end
 
 - **Content-Type**: Not defined
 - **Accept**: image/jpeg, application/json
+
+
+## tasks_set_approvals
+
+> <InlineObject1> tasks_set_approvals(task_id, tasks_set_approvals_request)
+
+Change who says yes to the task's commits — ask, auto or never — read at its next commit.
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::TasksApi.new
+task_id = 'task_id_example' # String | 
+tasks_set_approvals_request = ChatPanel::TasksSetApprovalsRequest.new({mode: ChatPanel::TaskApprovals::ASK}) # TasksSetApprovalsRequest | 
+
+begin
+  # Change who says yes to the task's commits — ask, auto or never — read at its next commit.
+  result = api_instance.tasks_set_approvals(task_id, tasks_set_approvals_request)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling TasksApi->tasks_set_approvals: #{e}"
+end
+```
+
+#### Using the tasks_set_approvals_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<InlineObject1>, Integer, Hash)> tasks_set_approvals_with_http_info(task_id, tasks_set_approvals_request)
+
+```ruby
+begin
+  # Change who says yes to the task's commits — ask, auto or never — read at its next commit.
+  data, status_code, headers = api_instance.tasks_set_approvals_with_http_info(task_id, tasks_set_approvals_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <InlineObject1>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling TasksApi->tasks_set_approvals_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **task_id** | **String** |  |  |
+| **tasks_set_approvals_request** | [**TasksSetApprovalsRequest**](TasksSetApprovalsRequest.md) |  |  |
+
+### Return type
+
+[**InlineObject1**](InlineObject1.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
 
 
 ## tasks_show

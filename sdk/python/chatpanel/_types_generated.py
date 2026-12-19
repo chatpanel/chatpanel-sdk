@@ -1406,10 +1406,14 @@ TaskCreate = TypedDict("TaskCreate", {
     "goal": str,  # The person's own words.
     "model": NotRequired[str],  # The model to run it with; absent means the gateway's tasks.model.
     "from": NotRequired[Literal["panel", "desktop", "cli", "channel", "schedule", "mcp"]],
+    "approvals": NotRequired["TaskApprovals"],
     "budget": NotRequired[Dict[str, Any]],
 }, total=False)
 """TaskCreate"""
 
+
+TaskApprovals = Literal["ask", "auto", "never"]
+"""Who says yes when the task would commit its person (gateway 0.188.0; events task-approval.js). ask — every commit waits for the person (the default, and what older tasks read as). never — the task commits nothing; a commit is refused and it finishes with what is left to do. auto — the gateway's on-device decide model may say yes, seeing only the person's own words, and only for a form step on a site they named; paying, booking, deleting, signing in, creating an account and posting always ask."""
 
 class TaskChoice(TypedDict, total=False):
     """TaskChoice"""
@@ -1433,6 +1437,7 @@ TaskSummary = TypedDict("TaskSummary", {
     "from": NotRequired[str],
     "status": "TaskStatus",
     "reason": NotRequired[str],
+    "approvals": NotRequired["TaskApprovals"],
     "need": NotRequired[Dict[str, Any]],
     "steps": int,
     "budget": NotRequired[Dict[str, Any]],
@@ -1459,6 +1464,7 @@ class Task(TypedDict, total=False):
     status: "TaskStatus"
     result: NotRequired[str]
     reason: NotRequired[str]
+    approvals: NotRequired["TaskApprovals"]
     log: List["TaskLogLine"]
     summary: NotRequired["TaskSummary"]
 

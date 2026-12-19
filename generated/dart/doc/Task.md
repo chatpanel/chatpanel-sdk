@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **status** | [**TaskStatus**](TaskStatus.md) |  | 
 **result** | **String** |  | [optional] 
 **reason** | **String** |  | [optional] 
+**approvals** | [**TaskApprovals**](TaskApprovals.md) |  | [optional] 
 **log** | [**BuiltList&lt;TaskLogLine&gt;**](TaskLogLine.md) |  | 
 **summary** | [**TaskSummary**](TaskSummary.md) |  | [optional] 
 

@@ -50,6 +50,7 @@ OPERATIONS: Dict[str, Operation] = {
     "tasks.steer": Operation(id="tasks.steer", method="POST", path="/v1/tasks/{taskId}/steer", auth="token", since="0.187.0", stream=None, path_params=("taskId",), query_params=()),
     "tasks.answer": Operation(id="tasks.answer", method="POST", path="/v1/tasks/{taskId}/answer", auth="token", since="0.187.0", stream=None, path_params=("taskId",), query_params=()),
     "tasks.stop": Operation(id="tasks.stop", method="POST", path="/v1/tasks/{taskId}/stop", auth="token", since="0.187.0", stream=None, path_params=("taskId",), query_params=()),
+    "tasks.setApprovals": Operation(id="tasks.setApprovals", method="POST", path="/v1/tasks/{taskId}/approvals", auth="token", since="0.188.0", stream=None, path_params=("taskId",), query_params=()),
     "tasks.resume": Operation(id="tasks.resume", method="POST", path="/v1/tasks/{taskId}/resume", auth="token", since="0.187.0", stream=None, path_params=("taskId",), query_params=()),
     "teams.listRuns": Operation(id="teams.listRuns", method="GET", path="/v1/teams/runs", auth="open", since="0.6.78", stream=None, path_params=(), query_params=("limit", "team",)),
     "teams.createRun": Operation(id="teams.createRun", method="POST", path="/v1/teams/runs", auth="open", since="0.6.78", stream=None, path_params=(), query_params=()),
@@ -439,6 +440,10 @@ class TasksApi:
     def stop(self, task_id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
         """Stop a task, in any state that is not already final. — Requires the gateway token. Gateway 0.187.0+."""
         return self._rt.request(OPERATIONS["tasks.stop"], path={"taskId": task_id}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def set_approvals(self, task_id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Change who says yes to the task's commits — ask, auto or never — read at its next commit. — Requires the gateway token. Gateway 0.188.0+."""
+        return self._rt.request(OPERATIONS["tasks.setApprovals"], path={"taskId": task_id}, query=query, headers=headers, body=body, timeout=timeout)
 
     def resume(self, task_id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
         """Let a paused task go on, optionally with more budget. — Requires the gateway token. Gateway 0.187.0+."""

@@ -10,6 +10,7 @@
 | **steps** | **kotlin.Int** |  |  |
 | **from** | **kotlin.String** |  |  [optional] |
 | **reason** | **kotlin.String** |  |  [optional] |
+| **approvals** | [**TaskApprovals**](TaskApprovals.md) |  |  [optional] |
 | **need** | [**TaskNeed**](TaskNeed.md) |  |  [optional] |
 | **budget** | [**TaskSummaryBudget**](TaskSummaryBudget.md) |  |  [optional] |
 | **activeMs** | **kotlin.Long** |  |  [optional] |

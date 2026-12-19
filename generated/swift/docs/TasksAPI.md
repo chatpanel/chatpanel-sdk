@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**tasksList**](TasksAPI.md#taskslist) | **GET** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log.
 [**tasksResume**](TasksAPI.md#tasksresume) | **POST** /v1/tasks/{taskId}/resume | Let a paused task go on, optionally with more budget.
 [**tasksScreen**](TasksAPI.md#tasksscreen) | **GET** /v1/tasks/{taskId}/screen | Watch — a picture of the task&#39;s browser tab now.
+[**tasksSetApprovals**](TasksAPI.md#taskssetapprovals) | **POST** /v1/tasks/{taskId}/approvals | Change who says yes to the task&#39;s commits — ask, auto or never — read at its next commit.
 [**tasksShow**](TasksAPI.md#tasksshow) | **POST** /v1/tasks/show | Show a task&#39;s browser window on this computer — never from another device.
 [**tasksSteer**](TasksAPI.md#taskssteer) | **POST** /v1/tasks/{taskId}/steer | Tell a task something while it runs; it reads it at its next step.
 [**tasksStop**](TasksAPI.md#tasksstop) | **POST** /v1/tasks/{taskId}/stop | Stop a task, in any state that is not already final.
@@ -84,7 +85,7 @@ Queued at once and picked up by the gateway's task host, which runs it with ever
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import ChatPanel
 
-let taskCreate = TaskCreate(goal: "goal_example", model: "model_example", from: "from_example", budget: TaskCreate_budget(steps: 123, minutes: 123)) // TaskCreate | 
+let taskCreate = TaskCreate(goal: "goal_example", model: "model_example", from: "from_example", approvals: TaskApprovals(), budget: TaskCreate_budget(steps: 123, minutes: 123)) // TaskCreate | 
 
 // Start a task — a goal the agent carries out on its own, in a browser of its own.
 TasksAPI.tasksCreate(taskCreate: taskCreate) { (response, error) in
@@ -407,6 +408,56 @@ Name | Type | Description  | Notes
 
  - **Content-Type**: Not defined
  - **Accept**: image/jpeg, application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **tasksSetApprovals**
+```swift
+    open class func tasksSetApprovals(taskId: String, tasksSetApprovalsRequest: TasksSetApprovalsRequest, completion: @escaping (_ data: InlineObject1?, _ error: Error?) -> Void)
+```
+
+Change who says yes to the task's commits — ask, auto or never — read at its next commit.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ChatPanel
+
+let taskId = "taskId_example" // String | 
+let tasksSetApprovalsRequest = tasks_setApprovals_request(mode: TaskApprovals()) // TasksSetApprovalsRequest | 
+
+// Change who says yes to the task's commits — ask, auto or never — read at its next commit.
+TasksAPI.tasksSetApprovals(taskId: taskId, tasksSetApprovalsRequest: tasksSetApprovalsRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **taskId** | **String** |  | 
+ **tasksSetApprovalsRequest** | [**TasksSetApprovalsRequest**](TasksSetApprovalsRequest.md) |  | 
+
+### Return type
+
+[**InlineObject1**](InlineObject1.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

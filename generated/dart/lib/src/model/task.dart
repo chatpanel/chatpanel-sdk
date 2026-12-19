@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:chatpanel/src/model/task_approvals.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:chatpanel/src/model/task_log_line.dart';
 import 'package:chatpanel/src/model/task_summary.dart';
@@ -22,6 +23,7 @@ part 'task.g.dart';
 /// * [status] 
 /// * [result] 
 /// * [reason] 
+/// * [approvals] 
 /// * [log] 
 /// * [summary] 
 @BuiltValue()
@@ -44,6 +46,10 @@ abstract class Task implements Built<Task, TaskBuilder> {
 
   @BuiltValueField(wireName: r'reason')
   String? get reason;
+
+  @BuiltValueField(wireName: r'approvals')
+  TaskApprovals? get approvals;
+  // enum approvalsEnum {  ask,  auto,  never,  };
 
   @BuiltValueField(wireName: r'log')
   BuiltList<TaskLogLine> get log;
@@ -108,6 +114,13 @@ class _$TaskSerializer implements PrimitiveSerializer<Task> {
       yield serializers.serialize(
         object.reason,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.approvals != null) {
+      yield r'approvals';
+      yield serializers.serialize(
+        object.approvals,
+        specifiedType: const FullType(TaskApprovals),
       );
     }
     yield r'log';
@@ -189,6 +202,14 @@ class _$TaskSerializer implements PrimitiveSerializer<Task> {
           ) as String?;
           if (valueDes == null) continue;
           result.reason = valueDes;
+          break;
+        case r'approvals':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(TaskApprovals),
+          ) as TaskApprovals?;
+          if (valueDes == null) continue;
+          result.approvals = valueDes;
           break;
         case r'log':
           final valueDes = serializers.deserialize(

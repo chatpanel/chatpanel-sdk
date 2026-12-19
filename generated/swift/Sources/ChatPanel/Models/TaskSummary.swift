@@ -14,6 +14,7 @@ public struct TaskSummary: Sendable, Codable, Hashable {
     public var from: String?
     public var status: TaskStatus
     public var reason: String?
+    public var approvals: TaskApprovals?
     public var need: TaskNeed?
     public var steps: Int
     public var budget: TaskSummaryBudget?
@@ -21,12 +22,13 @@ public struct TaskSummary: Sendable, Codable, Hashable {
     public var createdAt: Int64?
     public var updatedAt: Int64?
 
-    public init(id: String, title: String, from: String? = nil, status: TaskStatus, reason: String? = nil, need: TaskNeed? = nil, steps: Int, budget: TaskSummaryBudget? = nil, activeMs: Int64? = nil, createdAt: Int64? = nil, updatedAt: Int64? = nil) {
+    public init(id: String, title: String, from: String? = nil, status: TaskStatus, reason: String? = nil, approvals: TaskApprovals? = nil, need: TaskNeed? = nil, steps: Int, budget: TaskSummaryBudget? = nil, activeMs: Int64? = nil, createdAt: Int64? = nil, updatedAt: Int64? = nil) {
         self.id = id
         self.title = title
         self.from = from
         self.status = status
         self.reason = reason
+        self.approvals = approvals
         self.need = need
         self.steps = steps
         self.budget = budget
@@ -41,6 +43,7 @@ public struct TaskSummary: Sendable, Codable, Hashable {
         case from
         case status
         case reason
+        case approvals
         case need
         case steps
         case budget
@@ -58,6 +61,7 @@ public struct TaskSummary: Sendable, Codable, Hashable {
         try container.encodeIfPresent(from, forKey: .from)
         try container.encode(status, forKey: .status)
         try container.encodeIfPresent(reason, forKey: .reason)
+        try container.encodeIfPresent(approvals, forKey: .approvals)
         try container.encodeIfPresent(need, forKey: .need)
         try container.encode(steps, forKey: .steps)
         try container.encodeIfPresent(budget, forKey: .budget)

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **status** | [**\ChatPanelSdk\Model\TaskStatus**](TaskStatus.md) |  |
 **result** | **string** |  | [optional]
 **reason** | **string** |  | [optional]
+**approvals** | [**\ChatPanelSdk\Model\TaskApprovals**](TaskApprovals.md) |  | [optional]
 **log** | [**\ChatPanelSdk\Model\TaskLogLine[]**](TaskLogLine.md) |  |
 **summary** | [**\ChatPanelSdk\Model\TaskSummary**](TaskSummary.md) |  | [optional]
 

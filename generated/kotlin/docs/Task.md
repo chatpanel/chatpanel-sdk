@@ -11,6 +11,7 @@
 | **title** | **kotlin.String** |  |  [optional] |
 | **result** | **kotlin.String** |  |  [optional] |
 | **reason** | **kotlin.String** |  |  [optional] |
+| **approvals** | [**TaskApprovals**](TaskApprovals.md) |  |  [optional] |
 | **summary** | [**TaskSummary**](TaskSummary.md) |  |  [optional] |
 
 

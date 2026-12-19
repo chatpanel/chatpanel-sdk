@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**tasks_list**](TasksApi.md#tasks_list) | **GET** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log.
 [**tasks_resume**](TasksApi.md#tasks_resume) | **POST** /v1/tasks/{taskId}/resume | Let a paused task go on, optionally with more budget.
 [**tasks_screen**](TasksApi.md#tasks_screen) | **GET** /v1/tasks/{taskId}/screen | Watch — a picture of the task's browser tab now.
+[**tasks_set_approvals**](TasksApi.md#tasks_set_approvals) | **POST** /v1/tasks/{taskId}/approvals | Change who says yes to the task's commits — ask, auto or never — read at its next commit.
 [**tasks_show**](TasksApi.md#tasks_show) | **POST** /v1/tasks/show | Show a task's browser window on this computer — never from another device.
 [**tasks_steer**](TasksApi.md#tasks_steer) | **POST** /v1/tasks/{taskId}/steer | Tell a task something while it runs; it reads it at its next step.
 [**tasks_stop**](TasksApi.md#tasks_stop) | **POST** /v1/tasks/{taskId}/stop | Stop a task, in any state that is not already final.
@@ -245,6 +246,35 @@ Name | Type | Description  | Required | Notes
 
 - **Content-Type**: Not defined
 - **Accept**: image/jpeg, application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## tasks_set_approvals
+
+> models::InlineObject1 tasks_set_approvals(task_id, tasks_set_approvals_request)
+Change who says yes to the task's commits — ask, auto or never — read at its next commit.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**task_id** | **String** |  | [required] |
+**tasks_set_approvals_request** | [**TasksSetApprovalsRequest**](TasksSetApprovalsRequest.md) |  | [required] |
+
+### Return type
+
+[**models::InlineObject1**](inline_object_1.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

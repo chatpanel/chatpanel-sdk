@@ -373,6 +373,53 @@ open class TasksAPI {
     }
 
     /**
+     Change who says yes to the task's commits — ask, auto or never — read at its next commit.
+     
+     - parameter taskId: (path)  
+     - parameter tasksSetApprovalsRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: InlineObject1
+     */
+    open class func tasksSetApprovals(taskId: String, tasksSetApprovalsRequest: TasksSetApprovalsRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject1 {
+        return try await tasksSetApprovalsWithRequestBuilder(taskId: taskId, tasksSetApprovalsRequest: tasksSetApprovalsRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Change who says yes to the task's commits — ask, auto or never — read at its next commit.
+     - POST /v1/tasks/{taskId}/approvals
+     - API Key:
+       - type: apiKey X-ChatPanel-Token (HEADER)
+       - name: tokenHeader
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter taskId: (path)  
+     - parameter tasksSetApprovalsRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<InlineObject1> 
+     */
+    open class func tasksSetApprovalsWithRequestBuilder(taskId: String, tasksSetApprovalsRequest: TasksSetApprovalsRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject1> {
+        var localVariablePath = "/v1/tasks/{taskId}/approvals"
+        let taskIdPreEscape = "\(APIHelper.mapValueToPathItem(taskId))"
+        let taskIdPostEscape = taskIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{taskId}", with: taskIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: tasksSetApprovalsRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<InlineObject1>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Show a task's browser window on this computer — never from another device.
      
      - parameter tasksShowRequest: (body)  

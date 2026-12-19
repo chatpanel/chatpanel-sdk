@@ -346,6 +346,7 @@ import 'package:chatpanel/src/model/smart_search_response.dart';
 import 'package:chatpanel/src/model/tailscale_state.dart';
 import 'package:chatpanel/src/model/tailscale_state_row.dart';
 import 'package:chatpanel/src/model/task.dart';
+import 'package:chatpanel/src/model/task_approvals.dart';
 import 'package:chatpanel/src/model/task_choice.dart';
 import 'package:chatpanel/src/model/task_create.dart';
 import 'package:chatpanel/src/model/task_create_budget.dart';
@@ -359,6 +360,7 @@ import 'package:chatpanel/src/model/tasks_answer_request.dart';
 import 'package:chatpanel/src/model/tasks_get200_response.dart';
 import 'package:chatpanel/src/model/tasks_list200_response.dart';
 import 'package:chatpanel/src/model/tasks_resume_request.dart';
+import 'package:chatpanel/src/model/tasks_set_approvals_request.dart';
 import 'package:chatpanel/src/model/tasks_show_request.dart';
 import 'package:chatpanel/src/model/tasks_steer_request.dart';
 import 'package:chatpanel/src/model/tasks_stream_event.dart';
@@ -724,6 +726,7 @@ part 'serializers.g.dart';
   TailscaleState,
   TailscaleStateRow,
   Task,
+  TaskApprovals,
   TaskChoice,
   TaskCreate,
   TaskCreateBudget,
@@ -737,6 +740,7 @@ part 'serializers.g.dart';
   TasksGet200Response,
   TasksList200Response,
   TasksResumeRequest,
+  TasksSetApprovalsRequest,
   TasksShowRequest,
   TasksSteerRequest,
   TasksStreamEvent,

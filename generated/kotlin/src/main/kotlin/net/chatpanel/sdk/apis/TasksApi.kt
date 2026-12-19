@@ -35,6 +35,7 @@ import net.chatpanel.sdk.models.TasksAnswerRequest
 import net.chatpanel.sdk.models.TasksGet200Response
 import net.chatpanel.sdk.models.TasksList200Response
 import net.chatpanel.sdk.models.TasksResumeRequest
+import net.chatpanel.sdk.models.TasksSetApprovalsRequest
 import net.chatpanel.sdk.models.TasksShowRequest
 import net.chatpanel.sdk.models.TasksSteerRequest
 
@@ -653,6 +654,83 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/tasks/{taskId}/screen".replace("{"+"taskId"+"}", encodeURIComponent(taskId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/tasks/{taskId}/approvals
+     * Change who says yes to the task&#39;s commits — ask, auto or never — read at its next commit.
+     * 
+     * @param taskId 
+     * @param tasksSetApprovalsRequest 
+     * @return InlineObject1
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun tasksSetApprovals(taskId: kotlin.String, tasksSetApprovalsRequest: TasksSetApprovalsRequest) : InlineObject1 {
+        val localVarResponse = tasksSetApprovalsWithHttpInfo(taskId = taskId, tasksSetApprovalsRequest = tasksSetApprovalsRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject1
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/tasks/{taskId}/approvals
+     * Change who says yes to the task&#39;s commits — ask, auto or never — read at its next commit.
+     * 
+     * @param taskId 
+     * @param tasksSetApprovalsRequest 
+     * @return ApiResponse<InlineObject1?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun tasksSetApprovalsWithHttpInfo(taskId: kotlin.String, tasksSetApprovalsRequest: TasksSetApprovalsRequest) : ApiResponse<InlineObject1?> {
+        val localVariableConfig = tasksSetApprovalsRequestConfig(taskId = taskId, tasksSetApprovalsRequest = tasksSetApprovalsRequest)
+
+        return request<TasksSetApprovalsRequest, InlineObject1>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation tasksSetApprovals
+     *
+     * @param taskId 
+     * @param tasksSetApprovalsRequest 
+     * @return RequestConfig
+     */
+    fun tasksSetApprovalsRequestConfig(taskId: kotlin.String, tasksSetApprovalsRequest: TasksSetApprovalsRequest) : RequestConfig<TasksSetApprovalsRequest> {
+        val localVariableBody = tasksSetApprovalsRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/tasks/{taskId}/approvals".replace("{"+"taskId"+"}", encodeURIComponent(taskId.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

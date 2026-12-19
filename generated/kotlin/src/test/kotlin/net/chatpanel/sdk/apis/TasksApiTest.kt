@@ -35,6 +35,7 @@ import net.chatpanel.sdk.models.TasksAnswerRequest
 import net.chatpanel.sdk.models.TasksGet200Response
 import net.chatpanel.sdk.models.TasksList200Response
 import net.chatpanel.sdk.models.TasksResumeRequest
+import net.chatpanel.sdk.models.TasksSetApprovalsRequest
 import net.chatpanel.sdk.models.TasksShowRequest
 import net.chatpanel.sdk.models.TasksSteerRequest
 
@@ -106,6 +107,15 @@ class TasksApiTest : ShouldSpec() {
             // uncomment below to test tasksScreen
             //val taskId : kotlin.String = taskId_example // kotlin.String | 
             //val result : java.io.File = apiInstance.tasksScreen(taskId)
+            //result shouldBe ("TODO")
+        }
+
+        // to test tasksSetApprovals
+        should("test tasksSetApprovals") {
+            // uncomment below to test tasksSetApprovals
+            //val taskId : kotlin.String = taskId_example // kotlin.String | 
+            //val tasksSetApprovalsRequest : TasksSetApprovalsRequest =  // TasksSetApprovalsRequest | 
+            //val result : InlineObject1 = apiInstance.tasksSetApprovals(taskId, tasksSetApprovalsRequest)
             //result shouldBe ("TODO")
         }
 

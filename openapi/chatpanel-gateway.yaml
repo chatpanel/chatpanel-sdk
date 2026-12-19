@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.66.0
+  version: 0.67.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -1096,6 +1096,31 @@ paths:
       x-chatpanel-since: '0.187.0'
       responses:
         '200': { $ref: '#/components/responses/TaskResult' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/tasks/{taskId}/approvals:
+    parameters:
+      - $ref: '#/components/parameters/TaskId'
+    post:
+      operationId: tasks.setApprovals
+      tags: [tasks]
+      summary: Change who says yes to the task's commits — ask, auto or never — read at its next commit.
+      x-chatpanel-auth: token
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      x-chatpanel-since: '0.188.0'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mode]
+              properties:
+                mode: { $ref: '#/components/schemas/TaskApprovals' }
+      responses:
+        '200': { $ref: '#/components/responses/TaskResult' }
+        '400': { $ref: '#/components/responses/Error' }
         '404': { $ref: '#/components/responses/Error' }
         '409': { $ref: '#/components/responses/Error' }
         '403': { $ref: '#/components/responses/Forbidden' }
@@ -6756,11 +6781,23 @@ components:
         goal: { type: string, maxLength: 4000, description: The person's own words. }
         model: { type: string, description: The model to run it with; absent means the gateway's tasks.model. }
         from: { type: string, enum: [panel, desktop, cli, channel, schedule, mcp], default: panel }
+        approvals: { $ref: '#/components/schemas/TaskApprovals' }
         budget:
           type: object
           properties:
             steps: { type: integer, minimum: 1, maximum: 500, default: 40 }
             minutes: { type: integer, minimum: 1, maximum: 240, default: 20, description: Active minutes; time spent waiting on the person does not count. }
+    TaskApprovals:
+      type: string
+      enum: [ask, auto, never]
+      default: ask
+      description: |
+        Who says yes when the task would commit its person (gateway 0.188.0; events task-approval.js).
+        ask — every commit waits for the person (the default, and what older tasks read as).
+        never — the task commits nothing; a commit is refused and it finishes with what is left to do.
+        auto — the gateway's on-device decide model may say yes, seeing only the person's own words,
+        and only for a form step on a site they named; paying, booking, deleting, signing in,
+        creating an account and posting always ask.
     TaskChoice:
       type: object
       required: [choice, label]
@@ -6786,6 +6823,7 @@ components:
         from: { type: string }
         status: { $ref: '#/components/schemas/TaskStatus' }
         reason: { type: string, nullable: true }
+        approvals: { $ref: '#/components/schemas/TaskApprovals' }
         need: { allOf: [{ $ref: '#/components/schemas/TaskNeed' }], nullable: true }
         steps: { type: integer }
         budget: { type: object, properties: { steps: { type: integer }, minutes: { type: integer } } }
@@ -6812,6 +6850,7 @@ components:
         status: { $ref: '#/components/schemas/TaskStatus' }
         result: { type: string, nullable: true }
         reason: { type: string, nullable: true }
+        approvals: { $ref: '#/components/schemas/TaskApprovals' }
         log: { type: array, items: { $ref: '#/components/schemas/TaskLogLine' } }
         summary: { $ref: '#/components/schemas/TaskSummary' }
     AgentBrowserStatus:

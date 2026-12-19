@@ -10,6 +10,7 @@
 |**goal** | **String** | The person&#39;s own words. |  |
 |**model** | **String** | The model to run it with; absent means the gateway&#39;s tasks.model. |  [optional] |
 |**from** | [**FromEnum**](#FromEnum) |  |  [optional] |
+|**approvals** | **TaskApprovals** |  |  [optional] |
 |**budget** | [**TaskCreateBudget**](TaskCreateBudget.md) |  |  [optional] |
 
 

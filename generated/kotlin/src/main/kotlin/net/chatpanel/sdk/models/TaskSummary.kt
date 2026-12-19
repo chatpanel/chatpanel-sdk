@@ -23,6 +23,7 @@
 
 package net.chatpanel.sdk.models
 
+import net.chatpanel.sdk.models.TaskApprovals
 import net.chatpanel.sdk.models.TaskNeed
 import net.chatpanel.sdk.models.TaskStatus
 import net.chatpanel.sdk.models.TaskSummaryBudget
@@ -39,6 +40,7 @@ import com.squareup.moshi.JsonClass
  * @param steps 
  * @param from 
  * @param reason 
+ * @param approvals 
  * @param need 
  * @param budget 
  * @param activeMs 
@@ -66,6 +68,9 @@ data class TaskSummary (
 
     @Json(name = "reason")
     val reason: kotlin.String? = null,
+
+    @Json(name = "approvals")
+    val approvals: TaskApprovals? = TaskApprovals.ask,
 
     @Json(name = "need")
     val need: TaskNeed? = null,

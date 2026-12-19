@@ -23,6 +23,7 @@
 
 package net.chatpanel.sdk.models
 
+import net.chatpanel.sdk.models.TaskApprovals
 import net.chatpanel.sdk.models.TaskCreateBudget
 
 import com.squareup.moshi.Json
@@ -34,6 +35,7 @@ import com.squareup.moshi.JsonClass
  * @param goal The person's own words.
  * @param model The model to run it with; absent means the gateway's tasks.model.
  * @param from 
+ * @param approvals 
  * @param budget 
  */
 
@@ -50,6 +52,9 @@ data class TaskCreate (
 
     @Json(name = "from")
     val from: TaskCreate.From? = From.panel,
+
+    @Json(name = "approvals")
+    val approvals: TaskApprovals? = TaskApprovals.ask,
 
     @Json(name = "budget")
     val budget: TaskCreateBudget? = null

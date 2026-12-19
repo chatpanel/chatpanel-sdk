@@ -23,6 +23,7 @@
 
 package net.chatpanel.sdk.models
 
+import net.chatpanel.sdk.models.TaskApprovals
 import net.chatpanel.sdk.models.TaskLogLine
 import net.chatpanel.sdk.models.TaskStatus
 import net.chatpanel.sdk.models.TaskSummary
@@ -40,6 +41,7 @@ import com.squareup.moshi.JsonClass
  * @param title 
  * @param result 
  * @param reason 
+ * @param approvals 
  * @param summary 
  */
 
@@ -66,6 +68,9 @@ data class Task (
 
     @Json(name = "reason")
     val reason: kotlin.String? = null,
+
+    @Json(name = "approvals")
+    val approvals: TaskApprovals? = TaskApprovals.ask,
 
     @Json(name = "summary")
     val summary: TaskSummary? = null

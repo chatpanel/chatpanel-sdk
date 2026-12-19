@@ -24,6 +24,11 @@ void main() {
       // TODO
     });
 
+    // TaskApprovals approvals
+    test('to test the property `approvals`', () async {
+      // TODO
+    });
+
     // TaskCreateBudget budget
     test('to test the property `budget`', () async {
       // TODO

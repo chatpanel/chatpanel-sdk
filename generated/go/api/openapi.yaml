@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.66.0
+  version: 0.67.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -1487,6 +1487,39 @@ paths:
       - tasks
       x-chatpanel-auth: token
       x-chatpanel-since: 0.187.0
+  /v1/tasks/{taskId}/approvals:
+    parameters:
+    - $ref: "#/components/parameters/TaskId"
+    post:
+      operationId: tasks.setApprovals
+      parameters:
+      - $ref: "#/components/parameters/TaskId"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/tasks_setApprovals_request"
+        required: true
+      responses:
+        "200":
+          $ref: "#/components/responses/TaskResult"
+        "400":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: "Change who says yes to the task's commits — ask, auto or never — read\
+        \ at its next commit."
+      tags:
+      - tasks
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.188.0
   /v1/tasks/{taskId}/resume:
     parameters:
     - $ref: "#/components/parameters/TaskId"
@@ -13743,6 +13776,7 @@ components:
         goal: goal
         model: model
         from: panel
+        approvals: ask
         budget:
           steps: 40
           minutes: 145
@@ -13764,10 +13798,26 @@ components:
           - schedule
           - mcp
           type: string
+        approvals:
+          $ref: "#/components/schemas/TaskApprovals"
         budget:
           $ref: "#/components/schemas/TaskCreate_budget"
       required:
       - goal
+    TaskApprovals:
+      default: ask
+      description: |
+        Who says yes when the task would commit its person (gateway 0.188.0; events task-approval.js).
+        ask — every commit waits for the person (the default, and what older tasks read as).
+        never — the task commits nothing; a commit is refused and it finishes with what is left to do.
+        auto — the gateway's on-device decide model may say yes, seeing only the person's own words,
+        and only for a form step on a site they named; paying, booking, deleting, signing in,
+        creating an account and posting always ask.
+      enum:
+      - ask
+      - auto
+      - never
+      type: string
     TaskChoice:
       properties:
         choice:
@@ -13822,6 +13872,7 @@ components:
         from: from
         status: queued
         reason: reason
+        approvals: ask
         need: ""
         steps: 0
         budget:
@@ -13842,6 +13893,8 @@ components:
         reason:
           type: string
           nullable: true
+        approvals:
+          $ref: "#/components/schemas/TaskApprovals"
         need:
           allOf:
           - $ref: "#/components/schemas/TaskNeed"
@@ -13904,6 +13957,7 @@ components:
         status: queued
         result: result
         reason: reason
+        approvals: ask
         log:
         - "n": 0
           at: 6
@@ -13919,6 +13973,7 @@ components:
           from: from
           status: queued
           reason: reason
+          approvals: ask
           need: ""
           steps: 0
           budget:
@@ -13942,6 +13997,8 @@ components:
         reason:
           type: string
           nullable: true
+        approvals:
+          $ref: "#/components/schemas/TaskApprovals"
         log:
           items:
             $ref: "#/components/schemas/TaskLogLine"
@@ -15604,6 +15661,7 @@ components:
           from: from
           status: queued
           reason: reason
+          approvals: ask
           need: ""
           steps: 0
           budget:
@@ -15617,6 +15675,7 @@ components:
           from: from
           status: queued
           reason: reason
+          approvals: ask
           need: ""
           steps: 0
           budget:
@@ -15660,6 +15719,7 @@ components:
           status: queued
           result: result
           reason: reason
+          approvals: ask
           log:
           - "n": 0
             at: 6
@@ -15675,6 +15735,7 @@ components:
             from: from
             status: queued
             reason: reason
+            approvals: ask
             need: ""
             steps: 0
             budget:
@@ -15717,6 +15778,12 @@ components:
       required:
       - choice
       - needId
+    tasks_setApprovals_request:
+      properties:
+        mode:
+          $ref: "#/components/schemas/TaskApprovals"
+      required:
+      - mode
     tasks_resume_request:
       properties:
         addSteps:
@@ -19182,6 +19249,7 @@ components:
           from: from
           status: queued
           reason: reason
+          approvals: ask
           need: ""
           steps: 0
           budget:

@@ -67,6 +67,13 @@ void main() {
       // TODO
     });
 
+    // Change who says yes to the task's commits — ask, auto or never — read at its next commit.
+    //
+    //Future<InlineObject1> tasksSetApprovals(String taskId, TasksSetApprovalsRequest tasksSetApprovalsRequest) async
+    test('test tasksSetApprovals', () async {
+      // TODO
+    });
+
     // Show a task's browser window on this computer — never from another device.
     //
     //Future<InlineObject1> tasksShow(TasksShowRequest tasksShowRequest) async

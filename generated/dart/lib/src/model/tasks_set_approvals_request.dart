@@ -1,0 +1,109 @@
+//
+// AUTO-GENERATED FILE, DO NOT MODIFY!
+//
+
+// ignore_for_file: unused_element
+import 'package:chatpanel/src/model/task_approvals.dart';
+import 'package:built_value/built_value.dart';
+import 'package:built_value/serializer.dart';
+
+part 'tasks_set_approvals_request.g.dart';
+
+/// TasksSetApprovalsRequest
+///
+/// Properties:
+/// * [mode] 
+@BuiltValue()
+abstract class TasksSetApprovalsRequest implements Built<TasksSetApprovalsRequest, TasksSetApprovalsRequestBuilder> {
+  @BuiltValueField(wireName: r'mode')
+  TaskApprovals get mode;
+  // enum modeEnum {  ask,  auto,  never,  };
+
+  TasksSetApprovalsRequest._();
+
+  factory TasksSetApprovalsRequest([void updates(TasksSetApprovalsRequestBuilder b)]) = _$TasksSetApprovalsRequest;
+
+  @BuiltValueHook(initializeBuilder: true)
+  static void _defaults(TasksSetApprovalsRequestBuilder b) => b;
+
+  @BuiltValueSerializer(custom: true)
+  static Serializer<TasksSetApprovalsRequest> get serializer => _$TasksSetApprovalsRequestSerializer();
+}
+
+class _$TasksSetApprovalsRequestSerializer implements PrimitiveSerializer<TasksSetApprovalsRequest> {
+  @override
+  final Iterable<Type> types = const [TasksSetApprovalsRequest, _$TasksSetApprovalsRequest];
+
+  @override
+  final String wireName = r'TasksSetApprovalsRequest';
+
+  Iterable<Object?> _serializeProperties(
+    Serializers serializers,
+    TasksSetApprovalsRequest object, {
+    FullType specifiedType = FullType.unspecified,
+  }) sync* {
+    yield r'mode';
+    yield serializers.serialize(
+      object.mode,
+      specifiedType: const FullType(TaskApprovals),
+    );
+  }
+
+  @override
+  Object serialize(
+    Serializers serializers,
+    TasksSetApprovalsRequest object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    return _serializeProperties(serializers, object, specifiedType: specifiedType).toList();
+  }
+
+  void _deserializeProperties(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+    required List<Object?> serializedList,
+    required TasksSetApprovalsRequestBuilder result,
+    required List<Object?> unhandled,
+  }) {
+    for (var i = 0; i < serializedList.length; i += 2) {
+      final key = serializedList[i] as String;
+      final value = serializedList[i + 1];
+      switch (key) {
+        case r'mode':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(TaskApprovals),
+          ) as TaskApprovals;
+          result.mode = valueDes;
+          break;
+        default:
+          unhandled.add(key);
+          unhandled.add(value);
+          break;
+      }
+    }
+  }
+
+  @override
+  TasksSetApprovalsRequest deserialize(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = TasksSetApprovalsRequestBuilder();
+    final serializedList = (serialized as Iterable<Object?>).toList();
+    final unhandled = <Object?>[];
+    _deserializeProperties(
+      serializers,
+      serialized,
+      specifiedType: specifiedType,
+      serializedList: serializedList,
+      unhandled: unhandled,
+      result: result,
+    );
+    return result.build();
+  }
+}
+
+

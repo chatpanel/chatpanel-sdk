@@ -23,12 +23,14 @@ public struct TaskCreate: Sendable, Codable, Hashable {
     /** The model to run it with; absent means the gateway's tasks.model. */
     public var model: String?
     public var from: From? = .panel
+    public var approvals: TaskApprovals?
     public var budget: TaskCreateBudget?
 
-    public init(goal: String, model: String? = nil, from: From? = .panel, budget: TaskCreateBudget? = nil) {
+    public init(goal: String, model: String? = nil, from: From? = .panel, approvals: TaskApprovals? = nil, budget: TaskCreateBudget? = nil) {
         self.goal = goal
         self.model = model
         self.from = from
+        self.approvals = approvals
         self.budget = budget
     }
 
@@ -36,6 +38,7 @@ public struct TaskCreate: Sendable, Codable, Hashable {
         case goal
         case model
         case from
+        case approvals
         case budget
     }
 
@@ -46,6 +49,7 @@ public struct TaskCreate: Sendable, Codable, Hashable {
         try container.encode(goal, forKey: .goal)
         try container.encodeIfPresent(model, forKey: .model)
         try container.encodeIfPresent(from, forKey: .from)
+        try container.encodeIfPresent(approvals, forKey: .approvals)
         try container.encodeIfPresent(budget, forKey: .budget)
     }
 }

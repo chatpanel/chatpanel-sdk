@@ -37,6 +37,11 @@ void main() {
       // TODO
     });
 
+    // TaskApprovals approvals
+    test('to test the property `approvals`', () async {
+      // TODO
+    });
+
     // BuiltList<TaskLogLine> log
     test('to test the property `log`', () async {
       // TODO

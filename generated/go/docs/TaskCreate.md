@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Goal** | **string** | The person&#39;s own words. | 
 **Model** | Pointer to **string** | The model to run it with; absent means the gateway&#39;s tasks.model. | [optional] 
 **From** | Pointer to **string** |  | [optional] [default to "panel"]
+**Approvals** | Pointer to [**TaskApprovals**](TaskApprovals.md) |  | [optional] [default to ASK]
 **Budget** | Pointer to [**TaskCreateBudget**](TaskCreateBudget.md) |  | [optional] 
 
 ## Methods
@@ -97,6 +98,31 @@ SetFrom sets From field to given value.
 `func (o *TaskCreate) HasFrom() bool`
 
 HasFrom returns a boolean if a field has been set.
+
+### GetApprovals
+
+`func (o *TaskCreate) GetApprovals() TaskApprovals`
+
+GetApprovals returns the Approvals field if non-nil, zero value otherwise.
+
+### GetApprovalsOk
+
+`func (o *TaskCreate) GetApprovalsOk() (*TaskApprovals, bool)`
+
+GetApprovalsOk returns a tuple with the Approvals field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetApprovals
+
+`func (o *TaskCreate) SetApprovals(v TaskApprovals)`
+
+SetApprovals sets Approvals field to given value.
+
+### HasApprovals
+
+`func (o *TaskCreate) HasApprovals() bool`
+
+HasApprovals returns a boolean if a field has been set.
 
 ### GetBudget
 

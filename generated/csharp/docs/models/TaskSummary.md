@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Steps** | **int** |  | 
 **From** | **string** |  | [optional] 
 **Reason** | **string** |  | [optional] 
+**Approvals** | **TaskApprovals** |  | [optional] 
 **Need** | [**TaskNeed**](TaskNeed.md) |  | [optional] 
 **Budget** | [**TaskSummaryBudget**](TaskSummaryBudget.md) |  | [optional] 
 **ActiveMs** | **long** |  | [optional] 

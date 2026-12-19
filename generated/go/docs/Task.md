@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Status** | [**TaskStatus**](TaskStatus.md) |  | 
 **Result** | Pointer to **string** |  | [optional] 
 **Reason** | Pointer to **string** |  | [optional] 
+**Approvals** | Pointer to [**TaskApprovals**](TaskApprovals.md) |  | [optional] [default to ASK]
 **Log** | [**[]TaskLogLine**](TaskLogLine.md) |  | 
 **Summary** | Pointer to [**TaskSummary**](TaskSummary.md) |  | [optional] 
 
@@ -166,6 +167,31 @@ SetReason sets Reason field to given value.
 `func (o *Task) HasReason() bool`
 
 HasReason returns a boolean if a field has been set.
+
+### GetApprovals
+
+`func (o *Task) GetApprovals() TaskApprovals`
+
+GetApprovals returns the Approvals field if non-nil, zero value otherwise.
+
+### GetApprovalsOk
+
+`func (o *Task) GetApprovalsOk() (*TaskApprovals, bool)`
+
+GetApprovalsOk returns a tuple with the Approvals field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetApprovals
+
+`func (o *Task) SetApprovals(v TaskApprovals)`
+
+SetApprovals sets Approvals field to given value.
+
+### HasApprovals
+
+`func (o *Task) HasApprovals() bool`
+
+HasApprovals returns a boolean if a field has been set.
 
 ### GetLog
 

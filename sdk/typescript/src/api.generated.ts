@@ -50,6 +50,7 @@ export const OPERATIONS = {
   "tasks.steer": { id: "tasks.steer", method: "POST", path: "/v1/tasks/{taskId}/steer", auth: "token", since: "0.187.0", stream: null, pathParams: ["taskId"], queryParams: [] },
   "tasks.answer": { id: "tasks.answer", method: "POST", path: "/v1/tasks/{taskId}/answer", auth: "token", since: "0.187.0", stream: null, pathParams: ["taskId"], queryParams: [] },
   "tasks.stop": { id: "tasks.stop", method: "POST", path: "/v1/tasks/{taskId}/stop", auth: "token", since: "0.187.0", stream: null, pathParams: ["taskId"], queryParams: [] },
+  "tasks.setApprovals": { id: "tasks.setApprovals", method: "POST", path: "/v1/tasks/{taskId}/approvals", auth: "token", since: "0.188.0", stream: null, pathParams: ["taskId"], queryParams: [] },
   "tasks.resume": { id: "tasks.resume", method: "POST", path: "/v1/tasks/{taskId}/resume", auth: "token", since: "0.187.0", stream: null, pathParams: ["taskId"], queryParams: [] },
   "teams.listRuns": { id: "teams.listRuns", method: "GET", path: "/v1/teams/runs", auth: "open", since: "0.6.78", stream: null, pathParams: [], queryParams: ["limit","team"] },
   "teams.createRun": { id: "teams.createRun", method: "POST", path: "/v1/teams/runs", auth: "open", since: "0.6.78", stream: null, pathParams: [], queryParams: [] },
@@ -504,6 +505,15 @@ export class TasksApi {
     task: T.TaskSummary;
   }> {
     return this.rt.request(OPERATIONS["tasks.stop"], { path: { taskId }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Change who says yes to the task's commits — ask, auto or never — read at its next commit. — Requires the gateway token. Gateway 0.188.0+. */
+  setApprovals(taskId: string, body: {
+    mode: T.TaskApprovals;
+  }, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    task: T.TaskSummary;
+  }> {
+    return this.rt.request(OPERATIONS["tasks.setApprovals"], { path: { taskId }, query: undefined, headers: opts?.headers, body: body, opts });
   }
   /** Let a paused task go on, optionally with more budget. — Requires the gateway token. Gateway 0.187.0+. */
   resume(taskId: string, body: {

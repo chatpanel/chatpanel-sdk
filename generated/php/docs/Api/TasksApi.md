@@ -14,6 +14,7 @@ All URIs are relative to http://127.0.0.1:4320, except if the operation defines 
 | [**tasksList()**](TasksApi.md#tasksList) | **GET** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log. |
 | [**tasksResume()**](TasksApi.md#tasksResume) | **POST** /v1/tasks/{taskId}/resume | Let a paused task go on, optionally with more budget. |
 | [**tasksScreen()**](TasksApi.md#tasksScreen) | **GET** /v1/tasks/{taskId}/screen | Watch — a picture of the task&#39;s browser tab now. |
+| [**tasksSetApprovals()**](TasksApi.md#tasksSetApprovals) | **POST** /v1/tasks/{taskId}/approvals | Change who says yes to the task&#39;s commits — ask, auto or never — read at its next commit. |
 | [**tasksShow()**](TasksApi.md#tasksShow) | **POST** /v1/tasks/show | Show a task&#39;s browser window on this computer — never from another device. |
 | [**tasksSteer()**](TasksApi.md#tasksSteer) | **POST** /v1/tasks/{taskId}/steer | Tell a task something while it runs; it reads it at its next step. |
 | [**tasksStop()**](TasksApi.md#tasksStop) | **POST** /v1/tasks/{taskId}/stop | Stop a task, in any state that is not already final. |
@@ -527,6 +528,71 @@ try {
 
 - **Content-Type**: Not defined
 - **Accept**: `image/jpeg`, `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `tasksSetApprovals()`
+
+```php
+tasksSetApprovals($task_id, $tasks_set_approvals_request): \ChatPanelSdk\Model\InlineObject1
+```
+
+Change who says yes to the task's commits — ask, auto or never — read at its next commit.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: tokenHeader
+$config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setApiKey('X-ChatPanel-Token', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-ChatPanel-Token', 'Bearer');
+
+// Configure Bearer authorization: gatewayToken
+$config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new ChatPanelSdk\Api\TasksApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$task_id = 'task_id_example'; // string
+$tasks_set_approvals_request = new \ChatPanelSdk\Model\TasksSetApprovalsRequest(); // \ChatPanelSdk\Model\TasksSetApprovalsRequest
+
+try {
+    $result = $apiInstance->tasksSetApprovals($task_id, $tasks_set_approvals_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling TasksApi->tasksSetApprovals: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **task_id** | **string**|  | |
+| **tasks_set_approvals_request** | [**\ChatPanelSdk\Model\TasksSetApprovalsRequest**](../Model/TasksSetApprovalsRequest.md)|  | |
+
+### Return type
+
+[**\ChatPanelSdk\Model\InlineObject1**](../Model/InlineObject1.md)
+
+### Authorization
+
+[tokenHeader](../../README.md#tokenHeader), [gatewayToken](../../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)

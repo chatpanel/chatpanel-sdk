@@ -12,6 +12,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**tasksList**](TasksApi.md#tasksList) | **GET** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log. |
 | [**tasksResume**](TasksApi.md#tasksResume) | **POST** /v1/tasks/{taskId}/resume | Let a paused task go on, optionally with more budget. |
 | [**tasksScreen**](TasksApi.md#tasksScreen) | **GET** /v1/tasks/{taskId}/screen | Watch — a picture of the task&#39;s browser tab now. |
+| [**tasksSetApprovals**](TasksApi.md#tasksSetApprovals) | **POST** /v1/tasks/{taskId}/approvals | Change who says yes to the task&#39;s commits — ask, auto or never — read at its next commit. |
 | [**tasksShow**](TasksApi.md#tasksShow) | **POST** /v1/tasks/show | Show a task&#39;s browser window on this computer — never from another device. |
 | [**tasksSteer**](TasksApi.md#tasksSteer) | **POST** /v1/tasks/{taskId}/steer | Tell a task something while it runs; it reads it at its next step. |
 | [**tasksStop**](TasksApi.md#tasksStop) | **POST** /v1/tasks/{taskId}/stop | Stop a task, in any state that is not already final. |
@@ -464,6 +465,63 @@ apiInstance.accessTokenProvider = { "" }
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a id="tasksSetApprovals"></a>
+# **tasksSetApprovals**
+> InlineObject1 tasksSetApprovals(taskId, tasksSetApprovalsRequest)
+
+Change who says yes to the task&#39;s commits — ask, auto or never — read at its next commit.
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = TasksApi()
+val taskId : kotlin.String = taskId_example // kotlin.String | 
+val tasksSetApprovalsRequest : TasksSetApprovalsRequest =  // TasksSetApprovalsRequest | 
+try {
+    val result : InlineObject1 = apiInstance.tasksSetApprovals(taskId, tasksSetApprovalsRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling TasksApi#tasksSetApprovals")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling TasksApi#tasksSetApprovals")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **taskId** | **kotlin.String**|  | |
+| **tasksSetApprovalsRequest** | [**TasksSetApprovalsRequest**](TasksSetApprovalsRequest.md)|  | |
+
+### Return type
+
+[**InlineObject1**](InlineObject1.md)
+
+### Authorization
+
+
+Configure tokenHeader:
+    ApiClient.apiKey["X-ChatPanel-Token"] = ""
+    ApiClient.apiKeyPrefix["X-ChatPanel-Token"] = ""
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a id="tasksShow"></a>

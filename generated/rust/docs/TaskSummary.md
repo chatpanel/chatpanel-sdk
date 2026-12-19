@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **from** | Option<**String**> |  | [optional]
 **status** | [**models::TaskStatus**](TaskStatus.md) |  | 
 **reason** | Option<**String**> |  | [optional]
+**approvals** | Option<[**models::TaskApprovals**](TaskApprovals.md)> |  | [optional]
 **need** | Option<[**models::TaskNeed**](TaskNeed.md)> |  | [optional]
 **steps** | **i32** |  | 
 **budget** | Option<[**models::TaskSummaryBudget**](TaskSummaryBudget.md)> |  | [optional]

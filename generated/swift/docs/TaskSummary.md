@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **from** | **String** |  | [optional] 
 **status** | [**TaskStatus**](TaskStatus.md) |  | 
 **reason** | **String** |  | [optional] 
+**approvals** | [**TaskApprovals**](TaskApprovals.md) |  | [optional] 
 **need** | [**TaskNeed**](TaskNeed.md) |  | [optional] 
 **steps** | **Int** |  | 
 **budget** | [**TaskSummaryBudget**](TaskSummaryBudget.md) |  | [optional] 

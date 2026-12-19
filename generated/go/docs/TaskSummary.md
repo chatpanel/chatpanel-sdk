@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **From** | Pointer to **string** |  | [optional] 
 **Status** | [**TaskStatus**](TaskStatus.md) |  | 
 **Reason** | Pointer to **string** |  | [optional] 
+**Approvals** | Pointer to [**TaskApprovals**](TaskApprovals.md) |  | [optional] [default to ASK]
 **Need** | Pointer to [**TaskNeed**](TaskNeed.md) |  | [optional] 
 **Steps** | **int32** |  | 
 **Budget** | Pointer to [**TaskSummaryBudget**](TaskSummaryBudget.md) |  | [optional] 
@@ -144,6 +145,31 @@ SetReason sets Reason field to given value.
 `func (o *TaskSummary) HasReason() bool`
 
 HasReason returns a boolean if a field has been set.
+
+### GetApprovals
+
+`func (o *TaskSummary) GetApprovals() TaskApprovals`
+
+GetApprovals returns the Approvals field if non-nil, zero value otherwise.
+
+### GetApprovalsOk
+
+`func (o *TaskSummary) GetApprovalsOk() (*TaskApprovals, bool)`
+
+GetApprovalsOk returns a tuple with the Approvals field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetApprovals
+
+`func (o *TaskSummary) SetApprovals(v TaskApprovals)`
+
+SetApprovals sets Approvals field to given value.
+
+### HasApprovals
+
+`func (o *TaskSummary) HasApprovals() bool`
+
+HasApprovals returns a boolean if a field has been set.
 
 ### GetNeed
 

@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.66.0
+- API version: 0.67.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.66.0</version>
+  <version>0.67.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.66.0"
+compile "net.chatpanel:chatpanel-sdk:0.67.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.66.0.jar`
+- `target/chatpanel-sdk-0.67.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -458,6 +458,8 @@ Class | Method | HTTP request | Description
 *TasksApi* | [**tasksResumeWithHttpInfo**](docs/TasksApi.md#tasksResumeWithHttpInfo) | **POST** /v1/tasks/{taskId}/resume | Let a paused task go on, optionally with more budget.
 *TasksApi* | [**tasksScreen**](docs/TasksApi.md#tasksScreen) | **GET** /v1/tasks/{taskId}/screen | Watch — a picture of the task&#39;s browser tab now.
 *TasksApi* | [**tasksScreenWithHttpInfo**](docs/TasksApi.md#tasksScreenWithHttpInfo) | **GET** /v1/tasks/{taskId}/screen | Watch — a picture of the task&#39;s browser tab now.
+*TasksApi* | [**tasksSetApprovals**](docs/TasksApi.md#tasksSetApprovals) | **POST** /v1/tasks/{taskId}/approvals | Change who says yes to the task&#39;s commits — ask, auto or never — read at its next commit.
+*TasksApi* | [**tasksSetApprovalsWithHttpInfo**](docs/TasksApi.md#tasksSetApprovalsWithHttpInfo) | **POST** /v1/tasks/{taskId}/approvals | Change who says yes to the task&#39;s commits — ask, auto or never — read at its next commit.
 *TasksApi* | [**tasksShow**](docs/TasksApi.md#tasksShow) | **POST** /v1/tasks/show | Show a task&#39;s browser window on this computer — never from another device.
 *TasksApi* | [**tasksShowWithHttpInfo**](docs/TasksApi.md#tasksShowWithHttpInfo) | **POST** /v1/tasks/show | Show a task&#39;s browser window on this computer — never from another device.
 *TasksApi* | [**tasksSteer**](docs/TasksApi.md#tasksSteer) | **POST** /v1/tasks/{taskId}/steer | Tell a task something while it runs; it reads it at its next step.
@@ -834,6 +836,7 @@ Class | Method | HTTP request | Description
  - [TailscaleState](docs/TailscaleState.md)
  - [TailscaleStateRow](docs/TailscaleStateRow.md)
  - [Task](docs/Task.md)
+ - [TaskApprovals](docs/TaskApprovals.md)
  - [TaskChoice](docs/TaskChoice.md)
  - [TaskCreate](docs/TaskCreate.md)
  - [TaskCreateBudget](docs/TaskCreateBudget.md)
@@ -847,6 +850,7 @@ Class | Method | HTTP request | Description
  - [TasksGet200Response](docs/TasksGet200Response.md)
  - [TasksList200Response](docs/TasksList200Response.md)
  - [TasksResumeRequest](docs/TasksResumeRequest.md)
+ - [TasksSetApprovalsRequest](docs/TasksSetApprovalsRequest.md)
  - [TasksShowRequest](docs/TasksShowRequest.md)
  - [TasksSteerRequest](docs/TasksSteerRequest.md)
  - [TasksStreamEvent](docs/TasksStreamEvent.md)

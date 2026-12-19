@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **from** | **string** |  | [optional]
 **status** | [**\ChatPanelSdk\Model\TaskStatus**](TaskStatus.md) |  |
 **reason** | **string** |  | [optional]
+**approvals** | [**\ChatPanelSdk\Model\TaskApprovals**](TaskApprovals.md) |  | [optional]
 **need** | [**\ChatPanelSdk\Model\TaskNeed**](TaskNeed.md) |  | [optional]
 **steps** | **int** |  |
 **budget** | [**\ChatPanelSdk\Model\TaskSummaryBudget**](TaskSummaryBudget.md) |  | [optional]

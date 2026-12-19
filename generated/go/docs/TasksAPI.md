@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**TasksList**](TasksAPI.md#TasksList) | **Get** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log.
 [**TasksResume**](TasksAPI.md#TasksResume) | **Post** /v1/tasks/{taskId}/resume | Let a paused task go on, optionally with more budget.
 [**TasksScreen**](TasksAPI.md#TasksScreen) | **Get** /v1/tasks/{taskId}/screen | Watch — a picture of the task&#39;s browser tab now.
+[**TasksSetApprovals**](TasksAPI.md#TasksSetApprovals) | **Post** /v1/tasks/{taskId}/approvals | Change who says yes to the task&#39;s commits — ask, auto or never — read at its next commit.
 [**TasksShow**](TasksAPI.md#TasksShow) | **Post** /v1/tasks/show | Show a task&#39;s browser window on this computer — never from another device.
 [**TasksSteer**](TasksAPI.md#TasksSteer) | **Post** /v1/tasks/{taskId}/steer | Tell a task something while it runs; it reads it at its next step.
 [**TasksStop**](TasksAPI.md#TasksStop) | **Post** /v1/tasks/{taskId}/stop | Stop a task, in any state that is not already final.
@@ -557,6 +558,76 @@ Name | Type | Description  | Notes
 
 - **Content-Type**: Not defined
 - **Accept**: image/jpeg, application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## TasksSetApprovals
+
+> InlineObject1 TasksSetApprovals(ctx, taskId).TasksSetApprovalsRequest(tasksSetApprovalsRequest).Execute()
+
+Change who says yes to the task's commits — ask, auto or never — read at its next commit.
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	taskId := "taskId_example" // string | 
+	tasksSetApprovalsRequest := *openapiclient.NewTasksSetApprovalsRequest(openapiclient.TaskApprovals("ask")) // TasksSetApprovalsRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.TasksAPI.TasksSetApprovals(context.Background(), taskId).TasksSetApprovalsRequest(tasksSetApprovalsRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `TasksAPI.TasksSetApprovals``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `TasksSetApprovals`: InlineObject1
+	fmt.Fprintf(os.Stdout, "Response from `TasksAPI.TasksSetApprovals`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**taskId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiTasksSetApprovalsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **tasksSetApprovalsRequest** | [**TasksSetApprovalsRequest**](TasksSetApprovalsRequest.md) |  | 
+
+### Return type
+
+[**InlineObject1**](InlineObject1.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
