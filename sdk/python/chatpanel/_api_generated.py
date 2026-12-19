@@ -123,6 +123,9 @@ OPERATIONS: Dict[str, Operation] = {
     "knowledge.versions": Operation(id="knowledge.versions", method="GET", path="/v1/kb/{id}/versions", auth="open", since="0.203.0", stream=None, path_params=("id",), query_params=("asOf",)),
     "knowledge.changes": Operation(id="knowledge.changes", method="POST", path="/v1/kb/{id}/changes", auth="open", since="0.203.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.score": Operation(id="knowledge.score", method="POST", path="/v1/kb/{id}/score", auth="open", since="0.206.0", stream=None, path_params=("id",), query_params=()),
+    "knowledge.mark": Operation(id="knowledge.mark", method="POST", path="/v1/kb/{id}/marks", auth="token", since="0.207.0", stream=None, path_params=("id",), query_params=()),
+    "knowledge.policy": Operation(id="knowledge.policy", method="GET", path="/v1/kb/{id}/policy", auth="open", since="0.207.0", stream=None, path_params=("id",), query_params=()),
+    "knowledge.setPolicy": Operation(id="knowledge.setPolicy", method="POST", path="/v1/kb/{id}/policy", auth="token", since="0.207.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.wholeGraph": Operation(id="knowledge.wholeGraph", method="GET", path="/v1/kb/{id}/graph", auth="open", since="0.147.0", stream=None, path_params=("id",), query_params=("limit",)),
     "knowledge.graph": Operation(id="knowledge.graph", method="POST", path="/v1/kb/{id}/graph", auth="open", since="0.101.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.notes": Operation(id="knowledge.notes", method="GET", path="/v1/kb/{id}/notes", auth="open", since="0.101.0", stream=None, path_params=("id",), query_params=()),
@@ -827,6 +830,18 @@ class KnowledgeApi:
     def score(self, id: str, body: "T.KbScoreRequest", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbScore":
         """Score an extraction against known answers, and name the stage that lost each one. By code, no model. Each known field is `right`, `partial`, `wrong`, `missed`, `invented`, `error` or `not_run`; a value the documents state and the run did not give is followed to where it was `lost` (`search`, `read`, `propose`, `check`, `confirm`) — exactly, when the run was asked for its `steps`. With `before`, an earlier score, `change` says what was fixed and what was broken. — Gateway 0.206.0+."""
         return self._rt.request(OPERATIONS["knowledge.score"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def mark(self, id: str, body: "T.KbMarksRequest", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbMarksResponse":
+        """Say what documents are - their tags, the days they hold and what that rests on, that one is only proposed, or excluded. Many at once; all are checked before any is written. A key given as `null` is cleared. A document's `standing` says what follows from it: an excluded document is never read, a proposed one holds on no day. — Requires the gateway token. Gateway 0.207.0+."""
+        return self._rt.request(OPERATIONS["knowledge.mark"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def policy(self, id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbPolicyResponse":
+        """Which documents this base is read from, and the order of authority among them. — Gateway 0.207.0+."""
+        return self._rt.request(OPERATIONS["knowledge.policy"], path={"id": id}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def set_policy(self, id: str, body: "T.KbPolicy", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbPolicyResponse":
+        """Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it. — Requires the gateway token. Gateway 0.207.0+."""
+        return self._rt.request(OPERATIONS["knowledge.setPolicy"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
 
     def whole_graph(self, id: str, query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbWholeGraph":
         """The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities. The Library (`chap-library`, gateway 0.184.0) answers with everything it holds: the names its videos and the person's meetings, notes and chats share, and each of those things as an `items` row `near` the names it says. The person's records are there only for a caller who may read `/v1/history`; anyone else gets the videos. — Gateway 0.147.0+."""

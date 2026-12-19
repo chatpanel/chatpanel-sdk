@@ -576,6 +576,63 @@ class KbList(TypedDict, total=False):
     kbs: NotRequired[List[Dict[str, Any]]]
 
 
+KbPreferGroup = Union[str, List[str], Dict[str, Any]]
+"""A step in the order of authority: a tag, several tags of equal standing, or `{ tags, always }`."""
+
+class KbPolicy(TypedDict, total=False):
+    """What a base is read from. `tags`/`docs`: only these. `notTags`/`notDocs`: never these, whatever else allows them. A request's own filters narrow it further; `filters.policy: off` looks past it."""
+    tags: NotRequired[List[str]]
+    notTags: NotRequired[List[str]]
+    docs: NotRequired[List[str]]
+    notDocs: NotRequired[List[str]]
+    prefer: NotRequired[List["KbPreferGroup"]]  # The order of authority, the first step the most authoritative.
+
+
+class KbPolicyResponse(TypedDict, total=False):
+    """KbPolicyResponse"""
+    policy: Union["KbPolicy", None]
+
+
+class KbMark(TypedDict, total=False):
+    """The documents it is for - `docs`, `urls`, `withTag` - and what is known of them. `null` clears a key."""
+    docs: NotRequired[List[str]]
+    urls: NotRequired[List[str]]  # Every version of what is published there.
+    withTag: NotRequired[str]
+    tags: NotRequired[Union[List[str], None]]
+    addTags: NotRequired[List[str]]
+    removeTags: NotRequired[List[str]]
+    validFrom: NotRequired[Union[str, None]]
+    validTo: NotRequired[Union[str, None]]
+    basis: NotRequired[Union[str, None]]  # What the dates rest on.
+    proposed: NotRequired[Union[bool, None]]  # Published, not adopted: it holds on no day.
+    excluded: NotRequired[Union[bool, None]]  # Kept, and never read.
+    why: NotRequired[Union[str, None]]  # Why it is excluded.
+
+
+class KbMarksRequest(TypedDict, total=False):
+    """KbMarksRequest"""
+    marks: List["KbMark"]
+
+
+class KbMarksResponse(TypedDict, total=False):
+    """KbMarksResponse"""
+    changed: List[str]  # Document ids.
+    missing: List[str]  # Ids and addresses that name no document here.
+    kb: NotRequired["KbStatus"]
+
+
+KbStanding = TypedDict("KbStanding", {
+    "state": Literal["in_force", "replaced", "ended", "not_yet", "proposed", "excluded"],  # Only `in_force` is read by a search that asks for nothing else.
+    "from": NotRequired[str],
+    "to": NotRequired[str],  # The first day it no longer holds.
+    "dated": bool,  # False: nobody stated its first day. It is read, and it is not proof.
+    "basis": NotRequired[str],
+    "by": NotRequired[str],  # The document that replaced it.
+    "why": NotRequired[str],
+}, total=False)
+"""Whether a document holds today, since when, and what that rests on."""
+
+
 class KbFilters(TypedDict, total=False):
     """Structure filters (gateway 0.147.0): only passages on pages [from, to], with a printed page label, in a section whose path contains a string, of one form, in documents of these types."""
     pages: NotRequired[List[int]]
@@ -584,6 +641,10 @@ class KbFilters(TypedDict, total=False):
     form: NotRequired[Literal["prose", "list", "table"]]
     types: NotRequired[List[str]]
     docs: NotRequired[List[str]]
+    notDocs: NotRequired[List[str]]  # Never these (gateway 0.207.0+).
+    tags: NotRequired[List[str]]  # Only documents with one of these tags (gateway 0.207.0+).
+    notTags: NotRequired[List[str]]  # Never documents with one of these tags (gateway 0.207.0+).
+    policy: NotRequired[Literal["on", "off"]]  # `off`: look past the base's saved policy (gateway 0.207.0+).
     asOf: NotRequired[str]  # Read each document's version that held on this day (gateway 0.203.0+); without it, the one that holds now.
     versions: NotRequired[Literal["current", "all"]]  # `all`: every version, the past ones marked `past` (gateway 0.203.0+).
 
@@ -752,6 +813,11 @@ class KbDocument(TypedDict, total=False):
     checkedAt: NotRequired[int]  # When the same content was last added again.
     validFrom: NotRequired[str]
     validTo: NotRequired[str]  # The first day it no longer holds.
+    tags: NotRequired[List[str]]  # The caller's own words for what it is — what `filters.tags`, a policy and `prefer` go by (gateway 0.207.0+).
+    proposed: NotRequired[bool]  # Published, not adopted: it holds on no day (gateway 0.207.0+).
+    basis: NotRequired[str]  # What its dates rest on (gateway 0.207.0+).
+    excluded: NotRequired[bool]
+    standing: NotRequired["KbStanding"]
     past: NotRequired[bool]  # Another version holds now, or it has ended: kept, and left out of a search that does not ask for it.
 
 
@@ -775,6 +841,7 @@ class KbStatus(TypedDict, total=False):
     reach: NotRequired[str]  # The tightest provenance of its documents (`internal`, `web`, or empty).
     access: NotRequired["KbAccess"]
     instructions: NotRequired["KbInstructions"]
+    policy: NotRequired["KbPolicy"]
     canInstruct: NotRequired[bool]  # May this caller set the base's instructions (GET /v1/kb/{id} only).
     documents: List["KbDocument"]
     records: NotRequired["KbRecordCounts"]
@@ -821,6 +888,9 @@ class KbAddFile(TypedDict, total=False):
     work: NotRequired[str]  # What it is a version of, when its address does not say: editions published at addresses of their own.
     validFrom: NotRequired[str]  # The day it took effect. Without one, the day it was first added stands in.
     validTo: NotRequired[str]  # The first day it no longer holds.
+    tags: NotRequired[List[str]]  # The caller's own words for what it is — what `filters.tags`, a policy and `prefer` go by (gateway 0.207.0+).
+    proposed: NotRequired[bool]  # Published, not adopted: it holds on no day (gateway 0.207.0+).
+    basis: NotRequired[str]  # What its dates rest on (gateway 0.207.0+).
 
 
 class KbAddRunning(TypedDict, total=False):
@@ -917,6 +987,7 @@ class KbPassage(TypedDict, total=False):
     lanes: NotRequired[List[Literal["text", "vector", "graph", "notes", "rerank"]]]
     via: NotRequired[List[str]]  # For a graph hit: the node(s) it was reached through.
     cite: NotRequired[str]  # As the model is told to write it: `[report.pdf p.12]`.
+    tags: NotRequired[List[str]]  # Its document's.
     type: NotRequired[str]  # What it is from: a document's type, or `meeting`, `note`, `chat` in the Library.
     origin: NotRequired[str]  # Of one of the person's records, as a model is told it: `meeting, 2026-11-03`.
     date: NotRequired[int]  # Of one of the person's records.
@@ -934,6 +1005,7 @@ class KbSearchRequest(TypedDict, total=False):
     rerank: NotRequired[bool]  # `false`: skip the reranker.
     budgetMs: NotRequired[float]
     filters: NotRequired["KbFilters"]
+    prefer: NotRequired[List["KbPreferGroup"]]  # The order of authority, over the base's own: each step down costs a passage a few places.
     exclude: NotRequired[List[str]]  # Record ids never to answer with (`chat:…`) — the conversation that is asking.
 
 
@@ -1003,6 +1075,7 @@ class KbExtractRequest(TypedDict, total=False):
     checkModel: NotRequired[str]  # Another model for the second look — a very small one calls all its own values right.
     docs: NotRequired[List[str]]  # Only these documents.
     filters: NotRequired["KbFilters"]
+    prefer: NotRequired[List["KbPreferGroup"]]  # The order of authority, over the base's own: a field is looked up in one group of documents at a time, in the next only while it has no value, and in an `always` group in any case.
     passages: NotRequired[int]  # Read at a time; the next as many when those state nothing, or while a field of many values still gains some.
     seek: NotRequired[int]  # When a field is still not answered: how many times the model may say where else to look — other words, a section a passage points to, the text around one — and have it searched and read (gateway 0.200.0+).
     parallel: NotRequired[int]
@@ -1030,6 +1103,8 @@ KbExtractValue = TypedDict("KbExtractValue", {
     "unit": NotRequired[str],
     "appliesTo": NotRequired[str],  # The case it is limited to, in the document's words.
     "quote": str,
+    "group": NotRequired[str],  # With an order of authority: the step it came from (gateway 0.207.0+).
+    "differs": NotRequired[bool],  # An earlier step states something else for the same case (gateway 0.207.0+).
     "columns": NotRequired[str],  # When the quote is a row of a table: the headings of its columns (gateway 0.203.2+).
     "cite": NotRequired["KbExtractCite"],
     "confirmed": NotRequired[bool],  # The second look was read and did not refuse it.

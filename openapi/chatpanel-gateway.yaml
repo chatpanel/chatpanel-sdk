@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.77.0
+  version: 0.78.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -2901,6 +2901,70 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/KbScore' }
         '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/kb/{id}/marks:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' }, description: The base id. }
+    post:
+      operationId: knowledge.mark
+      tags: [knowledge]
+      summary: Say what documents are - their tags, the days they hold and what that rests on, that one is only proposed, or excluded.
+      description: |
+        Many at once; all are checked before any is written. A key given as `null` is cleared. A document's `standing`
+        says what follows from it: an excluded document is never read, a proposed one holds on no day.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.207.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/KbMarksRequest' }
+      responses:
+        '200':
+          description: What changed, and what named no document.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KbMarksResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/kb/{id}/policy:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' }, description: The base id. }
+    get:
+      operationId: knowledge.policy
+      tags: [knowledge]
+      summary: Which documents this base is read from, and the order of authority among them.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.207.0'
+      responses:
+        '200':
+          description: The policy; null when none is set.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KbPolicyResponse' }
+        '404': { $ref: '#/components/responses/Error' }
+    post:
+      operationId: knowledge.setPolicy
+      tags: [knowledge]
+      summary: Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.207.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/KbPolicy' }
+      responses:
+        '200':
+          description: The policy as it is now.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KbPolicyResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/Error' }
   /v1/kb/{id}/graph:
     parameters:
@@ -5888,6 +5952,71 @@ components:
               vectors: { type: integer }
               model: { type: string }
               access: { $ref: '#/components/schemas/KbAccess' }
+    KbPreferGroup:
+      description: "A step in the order of authority: a tag, several tags of equal standing, or `{ tags, always }`."
+      oneOf:
+        - { type: string }
+        - { type: array, items: { type: string } }
+        - type: object
+          required: [tags]
+          properties:
+            tags: { type: array, items: { type: string } }
+            always: { type: boolean, description: "An extraction reads this step even when an earlier one answered — for what amends it." }
+    KbPolicy:
+      type: object
+      description: "What a base is read from. `tags`/`docs`: only these. `notTags`/`notDocs`: never these, whatever else allows them. A request's own filters narrow it further; `filters.policy: off` looks past it."
+      properties:
+        tags: { type: array, maxItems: 50, items: { type: string, maxLength: 60 } }
+        notTags: { type: array, maxItems: 50, items: { type: string, maxLength: 60 } }
+        docs: { type: array, maxItems: 5000, items: { type: string } }
+        notDocs: { type: array, maxItems: 5000, items: { type: string } }
+        prefer: { type: array, maxItems: 10, items: { $ref: '#/components/schemas/KbPreferGroup' }, description: "The order of authority, the first step the most authoritative." }
+    KbPolicyResponse:
+      type: object
+      required: [policy]
+      properties:
+        policy:
+          oneOf: [{ $ref: '#/components/schemas/KbPolicy' }, { type: 'null' }]
+    KbMark:
+      type: object
+      description: "The documents it is for - `docs`, `urls`, `withTag` - and what is known of them. `null` clears a key."
+      properties:
+        docs: { type: array, items: { type: string } }
+        urls: { type: array, items: { type: string }, description: "Every version of what is published there." }
+        withTag: { type: string }
+        tags: { type: [array, 'null'], maxItems: 50, items: { type: string, maxLength: 60 } }
+        addTags: { type: array, items: { type: string } }
+        removeTags: { type: array, items: { type: string } }
+        validFrom: { type: [string, 'null'], format: date }
+        validTo: { type: [string, 'null'], format: date }
+        basis: { type: [string, 'null'], maxLength: 300, description: "What the dates rest on." }
+        proposed: { type: [boolean, 'null'], description: "Published, not adopted: it holds on no day." }
+        excluded: { type: [boolean, 'null'], description: "Kept, and never read." }
+        why: { type: [string, 'null'], maxLength: 300, description: "Why it is excluded." }
+    KbMarksRequest:
+      type: object
+      required: [marks]
+      properties:
+        marks: { type: array, minItems: 1, maxItems: 5000, items: { $ref: '#/components/schemas/KbMark' } }
+    KbMarksResponse:
+      type: object
+      required: [changed, missing]
+      properties:
+        changed: { type: array, items: { type: string }, description: "Document ids." }
+        missing: { type: array, items: { type: string }, description: "Ids and addresses that name no document here." }
+        kb: { $ref: '#/components/schemas/KbStatus' }
+    KbStanding:
+      type: object
+      required: [state, dated]
+      description: "Whether a document holds today, since when, and what that rests on."
+      properties:
+        state: { type: string, enum: [in_force, replaced, ended, not_yet, proposed, excluded], description: "Only `in_force` is read by a search that asks for nothing else." }
+        from: { type: string, format: date }
+        to: { type: string, format: date, description: "The first day it no longer holds." }
+        dated: { type: boolean, description: "False: nobody stated its first day. It is read, and it is not proof." }
+        basis: { type: string }
+        by: { type: string, description: "The document that replaced it." }
+        why: { type: string }
     KbFilters:
       type: object
       description: "Structure filters (gateway 0.147.0): only passages on pages [from, to], with a printed page label, in a section whose path contains a string, of one form, in documents of these types."
@@ -5898,6 +6027,10 @@ components:
         form: { type: string, enum: [prose, list, table] }
         types: { type: array, items: { type: string }, maxItems: 20 }
         docs: { type: array, items: { type: string }, maxItems: 100 }
+        notDocs: { type: array, items: { type: string }, maxItems: 1000, description: "Never these (gateway 0.207.0+)." }
+        tags: { type: array, items: { type: string }, maxItems: 50, description: "Only documents with one of these tags (gateway 0.207.0+)." }
+        notTags: { type: array, items: { type: string }, maxItems: 50, description: "Never documents with one of these tags (gateway 0.207.0+)." }
+        policy: { type: string, enum: ['on', 'off'], default: 'on', description: "`off`: look past the base's saved policy (gateway 0.207.0+)." }
         asOf: { type: string, format: date, description: "Read each document's version that held on this day (gateway 0.203.0+); without it, the one that holds now." }
         versions: { type: string, enum: [current, all], default: current, description: "`all`: every version, the past ones marked `past` (gateway 0.203.0+)." }
     KbCard:
@@ -6133,6 +6266,11 @@ components:
         checkedAt: { type: integer, format: int64, description: "When the same content was last added again." }
         validFrom: { type: string, format: date }
         validTo: { type: string, format: date, description: "The first day it no longer holds." }
+        tags: { type: array, maxItems: 50, items: { type: string, maxLength: 60 }, description: "The caller's own words for what it is — what `filters.tags`, a policy and `prefer` go by (gateway 0.207.0+)." }
+        proposed: { type: boolean, description: "Published, not adopted: it holds on no day (gateway 0.207.0+)." }
+        basis: { type: string, maxLength: 300, description: "What its dates rest on (gateway 0.207.0+)." }
+        excluded: { type: boolean }
+        standing: { $ref: '#/components/schemas/KbStanding' }
         past: { type: boolean, description: "Another version holds now, or it has ended: kept, and left out of a search that does not ask for it." }
     KbStatus:
       type: object
@@ -6156,6 +6294,7 @@ components:
         reach: { type: string, description: "The tightest provenance of its documents (`internal`, `web`, or empty)." }
         access: { $ref: '#/components/schemas/KbAccess' }
         instructions: { $ref: '#/components/schemas/KbInstructions' }
+        policy: { $ref: '#/components/schemas/KbPolicy' }
         canInstruct: { type: boolean, description: "May this caller set the base's instructions (GET /v1/kb/{id} only)." }
         documents: { type: array, items: { $ref: '#/components/schemas/KbDocument' } }
         records: { $ref: '#/components/schemas/KbRecordCounts' }
@@ -6207,6 +6346,9 @@ components:
         work: { type: string, maxLength: 2000, description: "What it is a version of, when its address does not say: editions published at addresses of their own." }
         validFrom: { type: string, format: date, description: "The day it took effect. Without one, the day it was first added stands in." }
         validTo: { type: string, format: date, description: "The first day it no longer holds." }
+        tags: { type: array, maxItems: 50, items: { type: string, maxLength: 60 }, description: "The caller's own words for what it is — what `filters.tags`, a policy and `prefer` go by (gateway 0.207.0+)." }
+        proposed: { type: boolean, description: "Published, not adopted: it holds on no day (gateway 0.207.0+)." }
+        basis: { type: string, maxLength: 300, description: "What its dates rest on (gateway 0.207.0+)." }
     KbAddRunning:
       type: object
       required: [running, message, added]
@@ -6345,6 +6487,7 @@ components:
         lanes: { type: array, items: { type: string, enum: [text, vector, graph, notes, rerank] } }
         via: { type: array, items: { type: string }, description: "For a graph hit: the node(s) it was reached through." }
         cite: { type: string, description: "As the model is told to write it: `[report.pdf p.12]`." }
+        tags: { type: array, items: { type: string }, x-chatpanel-since: '0.207.0', description: "Its document's." }
         type: { type: string, x-chatpanel-since: '0.184.0', description: "What it is from: a document's type, or `meeting`, `note`, `chat` in the Library." }
         origin: { type: string, x-chatpanel-since: '0.184.0', description: "Of one of the person's records, as a model is told it: `meeting, 2026-11-03`." }
         date: { type: integer, format: int64, x-chatpanel-since: '0.184.0', description: "Of one of the person's records." }
@@ -6362,6 +6505,7 @@ components:
         rerank: { type: boolean, default: true, description: "`false`: skip the reranker." }
         budgetMs: { type: number, minimum: 0 }
         filters: { $ref: '#/components/schemas/KbFilters' }
+        prefer: { type: array, maxItems: 10, items: { $ref: '#/components/schemas/KbPreferGroup' }, x-chatpanel-since: '0.207.0', description: "The order of authority, over the base's own: each step down costs a passage a few places." }
         exclude: { type: array, items: { type: string }, x-chatpanel-since: '0.184.0', description: "Record ids never to answer with (`chat:…`) — the conversation that is asking." }
     KbSearchResponse:
       type: object
@@ -6464,6 +6608,7 @@ components:
         checkModel: { type: string, description: "Another model for the second look — a very small one calls all its own values right." }
         docs: { type: array, maxItems: 1000, items: { type: string }, description: "Only these documents." }
         filters: { $ref: '#/components/schemas/KbFilters' }
+        prefer: { type: array, maxItems: 10, items: { $ref: '#/components/schemas/KbPreferGroup' }, x-chatpanel-since: '0.207.0', description: "The order of authority, over the base's own: a field is looked up in one group of documents at a time, in the next only while it has no value, and in an `always` group in any case." }
         passages: { type: integer, minimum: 1, maximum: 10, default: 5, description: "Read at a time; the next as many when those state nothing, or while a field of many values still gains some." }
         seek: { type: integer, minimum: 0, maximum: 4, default: 2, description: "When a field is still not answered: how many times the model may say where else to look — other words, a section a passage points to, the text around one — and have it searched and read (gateway 0.200.0+)." }
         parallel: { type: integer, minimum: 1, maximum: 4, default: 1 }
@@ -6492,6 +6637,8 @@ components:
         unit: { type: string }
         appliesTo: { type: string, description: "The case it is limited to, in the document's words." }
         quote: { type: string }
+        group: { type: string, description: "With an order of authority: the step it came from (gateway 0.207.0+)." }
+        differs: { type: boolean, description: "An earlier step states something else for the same case (gateway 0.207.0+)." }
         columns: { type: string, description: "When the quote is a row of a table: the headings of its columns (gateway 0.203.2+)." }
         cite: { $ref: '#/components/schemas/KbExtractCite' }
         confirmed: { type: boolean, description: "The second look was read and did not refuse it." }

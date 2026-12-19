@@ -827,6 +827,75 @@ export interface KbList {
   }>;
 }
 
+/** A step in the order of authority: a tag, several tags of equal standing, or `{ tags, always }`. */
+export type KbPreferGroup = string | Array<string> | {
+  tags: Array<string>;
+  /** An extraction reads this step even when an earlier one answered — for what amends it. */
+  always?: boolean;
+};
+
+/** What a base is read from. `tags`/`docs`: only these. `notTags`/`notDocs`: never these, whatever else allows them. A request's own filters narrow it further; `filters.policy: off` looks past it. */
+export interface KbPolicy {
+  tags?: Array<string>;
+  notTags?: Array<string>;
+  docs?: Array<string>;
+  notDocs?: Array<string>;
+  /** The order of authority, the first step the most authoritative. */
+  prefer?: Array<KbPreferGroup>;
+}
+
+export interface KbPolicyResponse {
+  policy: KbPolicy | null;
+}
+
+/** The documents it is for - `docs`, `urls`, `withTag` - and what is known of them. `null` clears a key. */
+export interface KbMark {
+  docs?: Array<string>;
+  /** Every version of what is published there. */
+  urls?: Array<string>;
+  withTag?: string;
+  tags?: Array<string> | null;
+  addTags?: Array<string>;
+  removeTags?: Array<string>;
+  validFrom?: string | null;
+  validTo?: string | null;
+  /** What the dates rest on. */
+  basis?: string | null;
+  /** Published, not adopted: it holds on no day. */
+  proposed?: boolean | null;
+  /** Kept, and never read. */
+  excluded?: boolean | null;
+  /** Why it is excluded. */
+  why?: string | null;
+}
+
+export interface KbMarksRequest {
+  marks: Array<KbMark>;
+}
+
+export interface KbMarksResponse {
+  /** Document ids. */
+  changed: Array<string>;
+  /** Ids and addresses that name no document here. */
+  missing: Array<string>;
+  kb?: KbStatus;
+}
+
+/** Whether a document holds today, since when, and what that rests on. */
+export interface KbStanding {
+  /** Only `in_force` is read by a search that asks for nothing else. */
+  state: "in_force" | "replaced" | "ended" | "not_yet" | "proposed" | "excluded";
+  from?: string;
+  /** The first day it no longer holds. */
+  to?: string;
+  /** False: nobody stated its first day. It is read, and it is not proof. */
+  dated: boolean;
+  basis?: string;
+  /** The document that replaced it. */
+  by?: string;
+  why?: string;
+}
+
 /** Structure filters (gateway 0.147.0): only passages on pages [from, to], with a printed page label, in a section whose path contains a string, of one form, in documents of these types. */
 export interface KbFilters {
   pages?: Array<number>;
@@ -835,6 +904,14 @@ export interface KbFilters {
   form?: "prose" | "list" | "table";
   types?: Array<string>;
   docs?: Array<string>;
+  /** Never these (gateway 0.207.0+). */
+  notDocs?: Array<string>;
+  /** Only documents with one of these tags (gateway 0.207.0+). */
+  tags?: Array<string>;
+  /** Never documents with one of these tags (gateway 0.207.0+). */
+  notTags?: Array<string>;
+  /** `off`: look past the base's saved policy (gateway 0.207.0+). */
+  policy?: "on" | "off";
   /** Read each document's version that held on this day (gateway 0.203.0+); without it, the one that holds now. */
   asOf?: string;
   /** `all`: every version, the past ones marked `past` (gateway 0.203.0+). */
@@ -1144,6 +1221,14 @@ export interface KbDocument {
   validFrom?: string;
   /** The first day it no longer holds. */
   validTo?: string;
+  /** The caller's own words for what it is — what `filters.tags`, a policy and `prefer` go by (gateway 0.207.0+). */
+  tags?: Array<string>;
+  /** Published, not adopted: it holds on no day (gateway 0.207.0+). */
+  proposed?: boolean;
+  /** What its dates rest on (gateway 0.207.0+). */
+  basis?: string;
+  excluded?: boolean;
+  standing?: KbStanding;
   /** Another version holds now, or it has ended: kept, and left out of a search that does not ask for it. */
   past?: boolean;
 }
@@ -1170,6 +1255,7 @@ export interface KbStatus {
   reach?: string;
   access?: KbAccess;
   instructions?: KbInstructions;
+  policy?: KbPolicy;
   /** May this caller set the base's instructions (GET /v1/kb/{id} only). */
   canInstruct?: boolean;
   documents: Array<KbDocument>;
@@ -1234,6 +1320,12 @@ export interface KbAddFile {
   validFrom?: string;
   /** The first day it no longer holds. */
   validTo?: string;
+  /** The caller's own words for what it is — what `filters.tags`, a policy and `prefer` go by (gateway 0.207.0+). */
+  tags?: Array<string>;
+  /** Published, not adopted: it holds on no day (gateway 0.207.0+). */
+  proposed?: boolean;
+  /** What its dates rest on (gateway 0.207.0+). */
+  basis?: string;
 }
 
 export interface KbAddRunning {
@@ -1377,6 +1469,8 @@ export interface KbPassage {
   via?: Array<string>;
   /** As the model is told to write it: `[report.pdf p.12]`. */
   cite?: string;
+  /** Its document's. */
+  tags?: Array<string>;
   /** What it is from: a document's type, or `meeting`, `note`, `chat` in the Library. */
   type?: string;
   /** Of one of the person's records, as a model is told it: `meeting, 2026-11-03`. */
@@ -1402,6 +1496,8 @@ export interface KbSearchRequest {
   rerank?: boolean;
   budgetMs?: number;
   filters?: KbFilters;
+  /** The order of authority, over the base's own: each step down costs a passage a few places. */
+  prefer?: Array<KbPreferGroup>;
   /** Record ids never to answer with (`chat:…`) — the conversation that is asking. */
   exclude?: Array<string>;
 }
@@ -1515,6 +1611,8 @@ export interface KbExtractRequest {
   /** Only these documents. */
   docs?: Array<string>;
   filters?: KbFilters;
+  /** The order of authority, over the base's own: a field is looked up in one group of documents at a time, in the next only while it has no value, and in an `always` group in any case. */
+  prefer?: Array<KbPreferGroup>;
   /** Read at a time; the next as many when those state nothing, or while a field of many values still gains some. */
   passages?: number;
   /** When a field is still not answered: how many times the model may say where else to look — other words, a section a passage points to, the text around one — and have it searched and read (gateway 0.200.0+). */
@@ -1549,6 +1647,10 @@ export interface KbExtractValue {
   /** The case it is limited to, in the document's words. */
   appliesTo?: string;
   quote: string;
+  /** With an order of authority: the step it came from (gateway 0.207.0+). */
+  group?: string;
+  /** An earlier step states something else for the same case (gateway 0.207.0+). */
+  differs?: boolean;
   /** When the quote is a row of a table: the headings of its columns (gateway 0.203.2+). */
   columns?: string;
   cite?: KbExtractCite;
