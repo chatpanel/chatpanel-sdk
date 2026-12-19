@@ -36,6 +36,7 @@ import com.squareup.moshi.JsonClass
  * @param prompt 
  * @param expiresAt 
  * @param url 
+ * @param commit An approval's kind of commit (null on other asks, and on approvals from before 0.189.0).
  * @param choices 
  */
 
@@ -58,6 +59,10 @@ data class TaskNeed (
     @Json(name = "url")
     val url: kotlin.String? = null,
 
+    /* An approval's kind of commit (null on other asks, and on approvals from before 0.189.0). */
+    @Json(name = "commit")
+    val commit: TaskNeed.Commit? = null,
+
     @Json(name = "choices")
     val choices: kotlin.collections.List<TaskChoice>? = null
 
@@ -73,6 +78,23 @@ data class TaskNeed (
         @Json(name = "takeover") takeover("takeover"),
         @Json(name = "approve") approve("approve"),
         @Json(name = "question") question("question");
+    }
+    /**
+     * An approval's kind of commit (null on other asks, and on approvals from before 0.189.0).
+     *
+     * Values: submit,sendMinusDetails,agree,pay,book,delete,signin,account,publish
+     */
+    @JsonClass(generateAdapter = false)
+    enum class Commit(val value: kotlin.String) {
+        @Json(name = "submit") submit("submit"),
+        @Json(name = "send-details") sendMinusDetails("send-details"),
+        @Json(name = "agree") agree("agree"),
+        @Json(name = "pay") pay("pay"),
+        @Json(name = "book") book("book"),
+        @Json(name = "delete") delete("delete"),
+        @Json(name = "signin") signin("signin"),
+        @Json(name = "account") account("account"),
+        @Json(name = "publish") publish("publish");
     }
 
 }

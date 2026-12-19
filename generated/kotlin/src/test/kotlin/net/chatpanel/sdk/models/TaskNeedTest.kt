@@ -64,6 +64,12 @@ class TaskNeedTest : ShouldSpec() {
             //modelInstance.url shouldBe ("TODO")
         }
 
+        // to test the property `commit` - An approval's kind of commit (null on other asks, and on approvals from before 0.189.0).
+        should("test commit") {
+            // uncomment below to test the property
+            //modelInstance.commit shouldBe ("TODO")
+        }
+
         // to test the property `choices`
         should("test choices") {
             // uncomment below to test the property

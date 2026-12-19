@@ -28,6 +28,12 @@ void main() {
       // TODO
     });
 
+    // An approval's kind of commit (null on other asks, and on approvals from before 0.189.0).
+    // String commit
+    test('to test the property `commit`', () async {
+      // TODO
+    });
+
     // int expiresAt
     test('to test the property `expiresAt`', () async {
       // TODO

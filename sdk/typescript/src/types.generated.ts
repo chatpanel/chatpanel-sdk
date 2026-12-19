@@ -2084,6 +2084,8 @@ export interface TaskNeed {
   kind: "takeover" | "approve" | "question";
   prompt: string;
   url?: string;
+  /** An approval's kind of commit (null on other asks, and on approvals from before 0.189.0). */
+  commit?: "submit" | "send-details" | "agree" | "pay" | "book" | "delete" | "signin" | "account" | "publish" | null;
   expiresAt: number;
   choices?: Array<TaskChoice>;
 }

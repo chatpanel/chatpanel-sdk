@@ -26,7 +26,7 @@ Method | HTTP request | Description
 
 Answer what a task waits on — one of the choices its need lists.
 
-`takeover` takes done, skip or stop; `approve` takes allow, deny or stop; `question` takes reply (with text) or stop. An ask answered elsewhere or expired is a 409. An ask nobody answers within 30 minutes pauses the task — silence approves nothing. 
+`takeover` takes done, skip or stop; `approve` takes allow, deny or stop; `question` takes reply (with text) or stop. An ask answered elsewhere or expired is a 409. An ask nobody answers within 30 minutes pauses the task — silence approves nothing.  `via: channel` marks an answer relayed from a chat app (Telegram), which is not end-to-end encrypted: it may say no to anything, but `allow` on an approval whose `commit` is always asked (pay, book, delete, signin, account, publish) or unknown is a 400 — that yes is given only in ChatPanel itself. Since 0.189.0. 
 
 ### Example
 ```swift
@@ -34,7 +34,7 @@ Answer what a task waits on — one of the choices its need lists.
 import ChatPanel
 
 let taskId = "taskId_example" // String | 
-let tasksAnswerRequest = tasks_answer_request(needId: "needId_example", choice: "choice_example", text: "text_example") // TasksAnswerRequest | 
+let tasksAnswerRequest = tasks_answer_request(needId: "needId_example", choice: "choice_example", text: "text_example", via: "via_example") // TasksAnswerRequest | 
 
 // Answer what a task waits on — one of the choices its need lists.
 TasksAPI.tasksAnswer(taskId: taskId, tasksAnswerRequest: tasksAnswerRequest) { (response, error) in

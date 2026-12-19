@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **NeedId** | **string** |  | 
 **Choice** | **string** |  | 
 **Text** | Pointer to **string** |  | [optional] 
+**Via** | Pointer to **string** | The answer came from a chat app; see above. | [optional] 
 
 ## Methods
 
@@ -91,6 +92,31 @@ SetText sets Text field to given value.
 `func (o *TasksAnswerRequest) HasText() bool`
 
 HasText returns a boolean if a field has been set.
+
+### GetVia
+
+`func (o *TasksAnswerRequest) GetVia() string`
+
+GetVia returns the Via field if non-nil, zero value otherwise.
+
+### GetViaOk
+
+`func (o *TasksAnswerRequest) GetViaOk() (*string, bool)`
+
+GetViaOk returns a tuple with the Via field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVia
+
+`func (o *TasksAnswerRequest) SetVia(v string)`
+
+SetVia sets Via field to given value.
+
+### HasVia
+
+`func (o *TasksAnswerRequest) HasVia() bool`
+
+HasVia returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

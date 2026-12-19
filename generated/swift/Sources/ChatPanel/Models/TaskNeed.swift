@@ -14,19 +14,33 @@ public struct TaskNeed: Sendable, Codable, Hashable {
         case approve = "approve"
         case question = "question"
     }
+    public enum Commit: String, Sendable, Codable, CaseIterable {
+        case submit = "submit"
+        case sendDetails = "send-details"
+        case agree = "agree"
+        case pay = "pay"
+        case book = "book"
+        case delete = "delete"
+        case signin = "signin"
+        case account = "account"
+        case publish = "publish"
+    }
     /** Answer with this as needId. */
     public var id: String
     public var kind: Kind
     public var prompt: String
     public var url: String?
+    /** An approval's kind of commit (null on other asks, and on approvals from before 0.189.0). */
+    public var commit: Commit?
     public var expiresAt: Int64
     public var choices: [TaskChoice]?
 
-    public init(id: String, kind: Kind, prompt: String, url: String? = nil, expiresAt: Int64, choices: [TaskChoice]? = nil) {
+    public init(id: String, kind: Kind, prompt: String, url: String? = nil, commit: Commit? = nil, expiresAt: Int64, choices: [TaskChoice]? = nil) {
         self.id = id
         self.kind = kind
         self.prompt = prompt
         self.url = url
+        self.commit = commit
         self.expiresAt = expiresAt
         self.choices = choices
     }
@@ -36,6 +50,7 @@ public struct TaskNeed: Sendable, Codable, Hashable {
         case kind
         case prompt
         case url
+        case commit
         case expiresAt
         case choices
     }
@@ -48,6 +63,7 @@ public struct TaskNeed: Sendable, Codable, Hashable {
         try container.encode(kind, forKey: .kind)
         try container.encode(prompt, forKey: .prompt)
         try container.encodeIfPresent(url, forKey: .url)
+        try container.encodeIfPresent(commit, forKey: .commit)
         try container.encode(expiresAt, forKey: .expiresAt)
         try container.encodeIfPresent(choices, forKey: .choices)
     }

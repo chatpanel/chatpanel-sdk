@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.67.0
+  version: 0.68.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -1549,6 +1549,11 @@ paths:
         `takeover` takes done, skip or stop; `approve` takes allow, deny or stop; `question` takes
         reply (with text) or stop. An ask answered elsewhere or expired is a 409. An ask nobody
         answers within 30 minutes pauses the task — silence approves nothing.
+
+        `via: channel` marks an answer relayed from a chat app (Telegram), which is not end-to-end
+        encrypted: it may say no to anything, but `allow` on an approval whose `commit` is always
+        asked (pay, book, delete, signin, account, publish) or unknown is a 400 — that yes is given
+        only in ChatPanel itself. Since 0.189.0.
       operationId: tasks.answer
       parameters:
       - $ref: "#/components/parameters/TaskId"
@@ -1561,6 +1566,8 @@ paths:
       responses:
         "200":
           $ref: "#/components/responses/TaskResult"
+        "400":
+          $ref: "#/components/responses/Error"
         "404":
           $ref: "#/components/responses/Error"
         "409":
@@ -14334,6 +14341,22 @@ components:
         url:
           type: string
           nullable: true
+        commit:
+          description: "An approval's kind of commit (null on other asks, and on approvals\
+            \ from before 0.189.0)."
+          enum:
+          - submit
+          - send-details
+          - agree
+          - pay
+          - book
+          - delete
+          - signin
+          - account
+          - publish
+          - null
+          type: string
+          nullable: true
         expiresAt:
           format: int64
           type: integer
@@ -16256,6 +16279,11 @@ components:
           type: string
         text:
           maxLength: 600
+          type: string
+        via:
+          description: The answer came from a chat app; see above.
+          enum:
+          - channel
           type: string
       required:
       - choice

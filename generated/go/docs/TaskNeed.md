@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Kind** | **string** |  | 
 **Prompt** | **string** |  | 
 **Url** | Pointer to **string** |  | [optional] 
+**Commit** | Pointer to **NullableString** | An approval&#39;s kind of commit (null on other asks, and on approvals from before 0.189.0). | [optional] 
 **ExpiresAt** | **int64** |  | 
 **Choices** | Pointer to [**[]TaskChoice**](TaskChoice.md) |  | [optional] 
 
@@ -115,6 +116,41 @@ SetUrl sets Url field to given value.
 
 HasUrl returns a boolean if a field has been set.
 
+### GetCommit
+
+`func (o *TaskNeed) GetCommit() string`
+
+GetCommit returns the Commit field if non-nil, zero value otherwise.
+
+### GetCommitOk
+
+`func (o *TaskNeed) GetCommitOk() (*string, bool)`
+
+GetCommitOk returns a tuple with the Commit field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCommit
+
+`func (o *TaskNeed) SetCommit(v string)`
+
+SetCommit sets Commit field to given value.
+
+### HasCommit
+
+`func (o *TaskNeed) HasCommit() bool`
+
+HasCommit returns a boolean if a field has been set.
+
+### SetCommitNil
+
+`func (o *TaskNeed) SetCommitNil(b bool)`
+
+ SetCommitNil sets the value for Commit to be an explicit nil
+
+### UnsetCommit
+`func (o *TaskNeed) UnsetCommit()`
+
+UnsetCommit ensures that no value is present for Commit, not even an explicit nil
 ### GetExpiresAt
 
 `func (o *TaskNeed) GetExpiresAt() int64`

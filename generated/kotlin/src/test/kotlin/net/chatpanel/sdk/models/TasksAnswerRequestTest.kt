@@ -51,5 +51,11 @@ class TasksAnswerRequestTest : ShouldSpec() {
             //modelInstance.text shouldBe ("TODO")
         }
 
+        // to test the property `via` - The answer came from a chat app; see above.
+        should("test via") {
+            // uncomment below to test the property
+            //modelInstance.via shouldBe ("TODO")
+        }
+
     }
 }

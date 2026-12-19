@@ -17,21 +17,28 @@ public struct TasksAnswerRequest: Sendable, Codable, Hashable {
         case reply = "reply"
         case stop = "stop"
     }
+    public enum Via: String, Sendable, Codable, CaseIterable {
+        case channel = "channel"
+    }
     public static let textRule = StringRule(minLength: nil, maxLength: 600, pattern: nil)
     public var needId: String
     public var choice: Choice
     public var text: String?
+    /** The answer came from a chat app; see above. */
+    public var via: Via?
 
-    public init(needId: String, choice: Choice, text: String? = nil) {
+    public init(needId: String, choice: Choice, text: String? = nil, via: Via? = nil) {
         self.needId = needId
         self.choice = choice
         self.text = text
+        self.via = via
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case needId
         case choice
         case text
+        case via
     }
 
     // Encodable protocol methods
@@ -41,6 +48,7 @@ public struct TasksAnswerRequest: Sendable, Codable, Hashable {
         try container.encode(needId, forKey: .needId)
         try container.encode(choice, forKey: .choice)
         try container.encodeIfPresent(text, forKey: .text)
+        try container.encodeIfPresent(via, forKey: .via)
     }
 }
 

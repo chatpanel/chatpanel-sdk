@@ -15,6 +15,7 @@ part 'tasks_answer_request.g.dart';
 /// * [needId] 
 /// * [choice] 
 /// * [text] 
+/// * [via] - The answer came from a chat app; see above.
 @BuiltValue()
 abstract class TasksAnswerRequest implements Built<TasksAnswerRequest, TasksAnswerRequestBuilder> {
   @BuiltValueField(wireName: r'needId')
@@ -26,6 +27,11 @@ abstract class TasksAnswerRequest implements Built<TasksAnswerRequest, TasksAnsw
 
   @BuiltValueField(wireName: r'text')
   String? get text;
+
+  /// The answer came from a chat app; see above.
+  @BuiltValueField(wireName: r'via')
+  TasksAnswerRequestViaEnum? get via;
+  // enum viaEnum {  channel,  };
 
   TasksAnswerRequest._();
 
@@ -65,6 +71,13 @@ class _$TasksAnswerRequestSerializer implements PrimitiveSerializer<TasksAnswerR
       yield serializers.serialize(
         object.text,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.via != null) {
+      yield r'via';
+      yield serializers.serialize(
+        object.via,
+        specifiedType: const FullType(TasksAnswerRequestViaEnum),
       );
     }
   }
@@ -111,6 +124,14 @@ class _$TasksAnswerRequestSerializer implements PrimitiveSerializer<TasksAnswerR
           ) as String?;
           if (valueDes == null) continue;
           result.text = valueDes;
+          break;
+        case r'via':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(TasksAnswerRequestViaEnum),
+          ) as TasksAnswerRequestViaEnum?;
+          if (valueDes == null) continue;
+          result.via = valueDes;
           break;
         default:
           unhandled.add(key);
@@ -163,5 +184,19 @@ class TasksAnswerRequestChoiceEnum extends EnumClass {
 
   static BuiltSet<TasksAnswerRequestChoiceEnum> get values => _$tasksAnswerRequestChoiceEnumValues;
   static TasksAnswerRequestChoiceEnum valueOf(String name) => _$tasksAnswerRequestChoiceEnumValueOf(name);
+}
+
+/// The answer came from a chat app; see above.
+class TasksAnswerRequestViaEnum extends EnumClass {
+
+  @BuiltValueEnumConst(wireName: r'channel')
+  static const TasksAnswerRequestViaEnum channel = _$tasksAnswerRequestViaEnum_channel;
+
+  static Serializer<TasksAnswerRequestViaEnum> get serializer => _$tasksAnswerRequestViaEnumSerializer;
+
+  const TasksAnswerRequestViaEnum._(String name): super(name);
+
+  static BuiltSet<TasksAnswerRequestViaEnum> get values => _$tasksAnswerRequestViaEnumValues;
+  static TasksAnswerRequestViaEnum valueOf(String name) => _$tasksAnswerRequestViaEnumValueOf(name);
 }
 

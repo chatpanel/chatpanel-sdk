@@ -39,7 +39,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 Answer what a task waits on — one of the choices its need lists.
 
-&#x60;takeover&#x60; takes done, skip or stop; &#x60;approve&#x60; takes allow, deny or stop; &#x60;question&#x60; takes reply (with text) or stop. An ask answered elsewhere or expired is a 409. An ask nobody answers within 30 minutes pauses the task — silence approves nothing. 
+&#x60;takeover&#x60; takes done, skip or stop; &#x60;approve&#x60; takes allow, deny or stop; &#x60;question&#x60; takes reply (with text) or stop. An ask answered elsewhere or expired is a 409. An ask nobody answers within 30 minutes pauses the task — silence approves nothing.  &#x60;via: channel&#x60; marks an answer relayed from a chat app (Telegram), which is not end-to-end encrypted: it may say no to anything, but &#x60;allow&#x60; on an approval whose &#x60;commit&#x60; is always asked (pay, book, delete, signin, account, publish) or unknown is a 400 — that yes is given only in ChatPanel itself. Since 0.189.0. 
 
 ### Example
 
@@ -110,6 +110,7 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The task&#39;s list row after the change. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
 | **404** | An error, in the gateway&#39;s words. |  -  |
 | **409** | An error, in the gateway&#39;s words. |  -  |
 | **403** | The caller lacks the token this route needs. |  -  |
@@ -120,7 +121,7 @@ public class Example {
 
 Answer what a task waits on — one of the choices its need lists.
 
-&#x60;takeover&#x60; takes done, skip or stop; &#x60;approve&#x60; takes allow, deny or stop; &#x60;question&#x60; takes reply (with text) or stop. An ask answered elsewhere or expired is a 409. An ask nobody answers within 30 minutes pauses the task — silence approves nothing. 
+&#x60;takeover&#x60; takes done, skip or stop; &#x60;approve&#x60; takes allow, deny or stop; &#x60;question&#x60; takes reply (with text) or stop. An ask answered elsewhere or expired is a 409. An ask nobody answers within 30 minutes pauses the task — silence approves nothing.  &#x60;via: channel&#x60; marks an answer relayed from a chat app (Telegram), which is not end-to-end encrypted: it may say no to anything, but &#x60;allow&#x60; on an approval whose &#x60;commit&#x60; is always asked (pay, book, delete, signin, account, publish) or unknown is a 400 — that yes is given only in ChatPanel itself. Since 0.189.0. 
 
 ### Example
 
@@ -194,6 +195,7 @@ ApiResponse<[**InlineObject1**](InlineObject1.md)>
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The task&#39;s list row after the change. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
 | **404** | An error, in the gateway&#39;s words. |  -  |
 | **409** | An error, in the gateway&#39;s words. |  -  |
 | **403** | The caller lacks the token this route needs. |  -  |

@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **kind** | **Kind** |  (enum: takeover, approve, question) | 
 **prompt** | **String** |  | 
 **url** | Option<**String**> |  | [optional]
+**commit** | Option<**Commit**> | An approval's kind of commit (null on other asks, and on approvals from before 0.189.0). (enum: submit, send-details, agree, pay, book, delete, signin, account, publish, ) | [optional]
 **expires_at** | **i64** |  | 
 **choices** | Option<[**Vec<models::TaskChoice>**](TaskChoice.md)> |  | [optional]
 

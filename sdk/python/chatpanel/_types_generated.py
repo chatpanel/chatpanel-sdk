@@ -1427,6 +1427,7 @@ class TaskNeed(TypedDict, total=False):
     kind: Literal["takeover", "approve", "question"]
     prompt: str
     url: NotRequired[str]
+    commit: NotRequired[Literal["submit", "send-details", "agree", "pay", "book", "delete", "signin", "account", "publish", None]]  # An approval's kind of commit (null on other asks, and on approvals from before 0.189.0).
     expiresAt: int
     choices: NotRequired[List["TaskChoice"]]
 

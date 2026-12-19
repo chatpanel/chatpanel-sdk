@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **kind** | **String** |  | 
 **prompt** | **String** |  | 
 **url** | **String** |  | [optional] 
+**commit** | **String** | An approval's kind of commit (null on other asks, and on approvals from before 0.189.0). | [optional] 
 **expiresAt** | **int** |  | 
 **choices** | [**BuiltList&lt;TaskChoice&gt;**](TaskChoice.md) |  | [optional] 
 

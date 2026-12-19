@@ -33,6 +33,7 @@ import com.squareup.moshi.JsonClass
  * @param needId 
  * @param choice 
  * @param text 
+ * @param via The answer came from a chat app; see above.
  */
 
 
@@ -45,7 +46,11 @@ data class TasksAnswerRequest (
     val choice: TasksAnswerRequest.Choice,
 
     @Json(name = "text")
-    val text: kotlin.String? = null
+    val text: kotlin.String? = null,
+
+    /* The answer came from a chat app; see above. */
+    @Json(name = "via")
+    val via: TasksAnswerRequest.Via? = null
 
 ) {
 
@@ -62,6 +67,15 @@ data class TasksAnswerRequest (
         @Json(name = "deny") deny("deny"),
         @Json(name = "reply") reply("reply"),
         @Json(name = "stop") stop("stop");
+    }
+    /**
+     * The answer came from a chat app; see above.
+     *
+     * Values: channel
+     */
+    @JsonClass(generateAdapter = false)
+    enum class Via(val value: kotlin.String) {
+        @Json(name = "channel") channel("channel");
     }
 
 }
