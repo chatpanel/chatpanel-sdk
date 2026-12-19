@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Model** | Pointer to **string** | The model to run it with; absent means the gateway&#39;s tasks.model. | [optional] 
 **From** | Pointer to **string** |  | [optional] [default to "panel"]
 **Approvals** | Pointer to [**TaskApprovals**](TaskApprovals.md) |  | [optional] [default to ASK]
+**Browser** | Pointer to [**TaskBrowser**](TaskBrowser.md) |  | [optional] [default to SEPARATE]
 **Budget** | Pointer to [**TaskCreateBudget**](TaskCreateBudget.md) |  | [optional] 
 
 ## Methods
@@ -123,6 +124,31 @@ SetApprovals sets Approvals field to given value.
 `func (o *TaskCreate) HasApprovals() bool`
 
 HasApprovals returns a boolean if a field has been set.
+
+### GetBrowser
+
+`func (o *TaskCreate) GetBrowser() TaskBrowser`
+
+GetBrowser returns the Browser field if non-nil, zero value otherwise.
+
+### GetBrowserOk
+
+`func (o *TaskCreate) GetBrowserOk() (*TaskBrowser, bool)`
+
+GetBrowserOk returns a tuple with the Browser field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBrowser
+
+`func (o *TaskCreate) SetBrowser(v TaskBrowser)`
+
+SetBrowser sets Browser field to given value.
+
+### HasBrowser
+
+`func (o *TaskCreate) HasBrowser() bool`
+
+HasBrowser returns a boolean if a field has been set.
 
 ### GetBudget
 

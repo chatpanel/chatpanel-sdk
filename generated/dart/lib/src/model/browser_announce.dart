@@ -20,6 +20,7 @@ part 'browser_announce.g.dart';
 /// * [spec] 
 /// * [system] 
 /// * [actions] - Optional — the full specs behind the dispatcher.
+/// * [jobs] - The browser also runs an agent task's browsing in a window of its own (gateway 0.192.0+). Those calls come only from the task host — POST /v1/browser/call refuses job_* actions.
 @BuiltValue()
 abstract class BrowserAnnounce implements Built<BrowserAnnounce, BrowserAnnounceBuilder> {
   @BuiltValueField(wireName: r'session')
@@ -41,12 +42,17 @@ abstract class BrowserAnnounce implements Built<BrowserAnnounce, BrowserAnnounce
   @BuiltValueField(wireName: r'actions')
   BuiltList<BuiltMap<String, JsonObject?>>? get actions;
 
+  /// The browser also runs an agent task's browsing in a window of its own (gateway 0.192.0+). Those calls come only from the task host — POST /v1/browser/call refuses job_* actions.
+  @BuiltValueField(wireName: r'jobs')
+  bool? get jobs;
+
   BrowserAnnounce._();
 
   factory BrowserAnnounce([void updates(BrowserAnnounceBuilder b)]) = _$BrowserAnnounce;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(BrowserAnnounceBuilder b) => b;
+  static void _defaults(BrowserAnnounceBuilder b) => b
+      ..jobs = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<BrowserAnnounce> get serializer => _$BrowserAnnounceSerializer();
@@ -100,6 +106,13 @@ class _$BrowserAnnounceSerializer implements PrimitiveSerializer<BrowserAnnounce
       yield serializers.serialize(
         object.actions,
         specifiedType: const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
+      );
+    }
+    if (object.jobs != null) {
+      yield r'jobs';
+      yield serializers.serialize(
+        object.jobs,
+        specifiedType: const FullType(bool),
       );
     }
   }
@@ -170,6 +183,14 @@ class _$BrowserAnnounceSerializer implements PrimitiveSerializer<BrowserAnnounce
           ) as BuiltList<BuiltMap<String, JsonObject?>>?;
           if (valueDes == null) continue;
           result.actions.replace(valueDes);
+          break;
+        case r'jobs':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.jobs = valueDes;
           break;
         default:
           unhandled.add(key);

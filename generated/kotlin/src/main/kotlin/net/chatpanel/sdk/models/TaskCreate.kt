@@ -24,6 +24,7 @@
 package net.chatpanel.sdk.models
 
 import net.chatpanel.sdk.models.TaskApprovals
+import net.chatpanel.sdk.models.TaskBrowser
 import net.chatpanel.sdk.models.TaskCreateBudget
 
 import com.squareup.moshi.Json
@@ -36,6 +37,7 @@ import com.squareup.moshi.JsonClass
  * @param model The model to run it with; absent means the gateway's tasks.model.
  * @param from 
  * @param approvals 
+ * @param browser 
  * @param budget 
  */
 
@@ -55,6 +57,9 @@ data class TaskCreate (
 
     @Json(name = "approvals")
     val approvals: TaskApprovals? = TaskApprovals.ask,
+
+    @Json(name = "browser")
+    val browser: TaskBrowser? = TaskBrowser.separate,
 
     @Json(name = "budget")
     val budget: TaskCreateBudget? = null

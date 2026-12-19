@@ -37,6 +37,7 @@ import com.squareup.moshi.JsonClass
  * @param extension 
  * @param system 
  * @param actions Optional — the full specs behind the dispatcher.
+ * @param jobs The browser also runs an agent task's browsing in a window of its own (gateway 0.192.0+). Those calls come only from the task host — POST /v1/browser/call refuses job_* actions.
  */
 
 
@@ -59,7 +60,11 @@ data class BrowserAnnounce (
 
     /* Optional — the full specs behind the dispatcher. */
     @Json(name = "actions")
-    val actions: kotlin.collections.List<kotlin.collections.Map<kotlin.String, kotlin.Any>>? = null
+    val actions: kotlin.collections.List<kotlin.collections.Map<kotlin.String, kotlin.Any>>? = null,
+
+    /* The browser also runs an agent task's browsing in a window of its own (gateway 0.192.0+). Those calls come only from the task host — POST /v1/browser/call refuses job_* actions. */
+    @Json(name = "jobs")
+    val jobs: kotlin.Boolean? = false
 
 ) {
 

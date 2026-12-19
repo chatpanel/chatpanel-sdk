@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **result** | **String** |  | [optional] 
 **reason** | **String** |  | [optional] 
 **approvals** | [**TaskApprovals**](TaskApprovals.md) |  | [optional] 
+**browser** | [**TaskBrowser**](TaskBrowser.md) |  | [optional] 
 **log** | [TaskLogLine] |  | 
 **summary** | [**TaskSummary**](TaskSummary.md) |  | [optional] 
 

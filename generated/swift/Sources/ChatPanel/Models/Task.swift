@@ -17,10 +17,11 @@ public struct Task: Sendable, Codable, Hashable {
     public var result: String?
     public var reason: String?
     public var approvals: TaskApprovals?
+    public var browser: TaskBrowser?
     public var log: [TaskLogLine]
     public var summary: TaskSummary?
 
-    public init(id: String, goal: String, title: String? = nil, status: TaskStatus, result: String? = nil, reason: String? = nil, approvals: TaskApprovals? = nil, log: [TaskLogLine], summary: TaskSummary? = nil) {
+    public init(id: String, goal: String, title: String? = nil, status: TaskStatus, result: String? = nil, reason: String? = nil, approvals: TaskApprovals? = nil, browser: TaskBrowser? = nil, log: [TaskLogLine], summary: TaskSummary? = nil) {
         self.id = id
         self.goal = goal
         self.title = title
@@ -28,6 +29,7 @@ public struct Task: Sendable, Codable, Hashable {
         self.result = result
         self.reason = reason
         self.approvals = approvals
+        self.browser = browser
         self.log = log
         self.summary = summary
     }
@@ -40,6 +42,7 @@ public struct Task: Sendable, Codable, Hashable {
         case result
         case reason
         case approvals
+        case browser
         case log
         case summary
     }
@@ -70,6 +73,7 @@ public struct Task: Sendable, Codable, Hashable {
         try container.encodeIfPresent(result, forKey: .result)
         try container.encodeIfPresent(reason, forKey: .reason)
         try container.encodeIfPresent(approvals, forKey: .approvals)
+        try container.encodeIfPresent(browser, forKey: .browser)
         try container.encode(log, forKey: .log)
         try container.encodeIfPresent(summary, forKey: .summary)
         var additionalPropertiesContainer = encoder.container(keyedBy: String.self)
@@ -88,6 +92,7 @@ public struct Task: Sendable, Codable, Hashable {
         result = try container.decodeIfPresent(String.self, forKey: .result)
         reason = try container.decodeIfPresent(String.self, forKey: .reason)
         approvals = try container.decodeIfPresent(TaskApprovals.self, forKey: .approvals)
+        browser = try container.decodeIfPresent(TaskBrowser.self, forKey: .browser)
         log = try container.decode([TaskLogLine].self, forKey: .log)
         summary = try container.decodeIfPresent(TaskSummary.self, forKey: .summary)
         var nonAdditionalPropertyKeys = Set<String>()
@@ -98,6 +103,7 @@ public struct Task: Sendable, Codable, Hashable {
         nonAdditionalPropertyKeys.insert("result")
         nonAdditionalPropertyKeys.insert("reason")
         nonAdditionalPropertyKeys.insert("approvals")
+        nonAdditionalPropertyKeys.insert("browser")
         nonAdditionalPropertyKeys.insert("log")
         nonAdditionalPropertyKeys.insert("summary")
         let additionalPropertiesContainer = try decoder.container(keyedBy: String.self)

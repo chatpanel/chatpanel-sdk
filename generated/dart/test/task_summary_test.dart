@@ -37,6 +37,11 @@ void main() {
       // TODO
     });
 
+    // TaskBrowser browser
+    test('to test the property `browser`', () async {
+      // TODO
+    });
+
     // TaskNeed need
     test('to test the property `need`', () async {
       // TODO

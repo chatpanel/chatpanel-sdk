@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **status** | [**TaskStatus**](TaskStatus.md) |  | 
 **reason** | **String** |  | [optional] 
 **approvals** | [**TaskApprovals**](TaskApprovals.md) |  | [optional] 
+**browser** | [**TaskBrowser**](TaskBrowser.md) |  | [optional] 
 **need** | [**TaskNeed**](TaskNeed.md) |  | [optional] 
 **steps** | **Int** |  | 
 **budget** | [**RoutineBudget**](RoutineBudget.md) |  | [optional] 

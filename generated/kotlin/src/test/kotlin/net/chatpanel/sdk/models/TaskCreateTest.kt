@@ -28,6 +28,7 @@ import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.TaskCreate
 import net.chatpanel.sdk.models.TaskApprovals
+import net.chatpanel.sdk.models.TaskBrowser
 import net.chatpanel.sdk.models.TaskCreateBudget
 
 class TaskCreateTest : ShouldSpec() {
@@ -57,6 +58,12 @@ class TaskCreateTest : ShouldSpec() {
         should("test approvals") {
             // uncomment below to test the property
             //modelInstance.approvals shouldBe ("TODO")
+        }
+
+        // to test the property `browser`
+        should("test browser") {
+            // uncomment below to test the property
+            //modelInstance.browser shouldBe ("TODO")
         }
 
         // to test the property `budget`

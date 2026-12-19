@@ -11,6 +11,7 @@
 |**model** | **String** | The model to run it with; absent means the gateway&#39;s tasks.model. |  [optional] |
 |**from** | [**FromEnum**](#FromEnum) |  |  [optional] |
 |**approvals** | **TaskApprovals** |  |  [optional] |
+|**browser** | **TaskBrowser** |  |  [optional] |
 |**budget** | [**TaskCreateBudget**](TaskCreateBudget.md) |  |  [optional] |
 
 

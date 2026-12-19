@@ -13,6 +13,7 @@
 |**status** | **TaskStatus** |  |  |
 |**reason** | **String** |  |  [optional] |
 |**approvals** | **TaskApprovals** |  |  [optional] |
+|**browser** | **TaskBrowser** |  |  [optional] |
 |**need** | [**TaskNeed**](TaskNeed.md) |  |  [optional] |
 |**steps** | **Integer** |  |  |
 |**budget** | [**RoutineBudget**](RoutineBudget.md) |  |  [optional] |

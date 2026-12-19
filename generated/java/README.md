@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.70.0
+- API version: 0.71.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.70.0</version>
+  <version>0.71.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.70.0"
+compile "net.chatpanel:chatpanel-sdk:0.71.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.70.0.jar`
+- `target/chatpanel-sdk-0.71.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -858,6 +858,7 @@ Class | Method | HTTP request | Description
  - [TailscaleStateRow](docs/TailscaleStateRow.md)
  - [Task](docs/Task.md)
  - [TaskApprovals](docs/TaskApprovals.md)
+ - [TaskBrowser](docs/TaskBrowser.md)
  - [TaskChoice](docs/TaskChoice.md)
  - [TaskCreate](docs/TaskCreate.md)
  - [TaskCreateBudget](docs/TaskCreateBudget.md)

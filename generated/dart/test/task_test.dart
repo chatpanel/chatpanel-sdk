@@ -42,6 +42,11 @@ void main() {
       // TODO
     });
 
+    // TaskBrowser browser
+    test('to test the property `browser`', () async {
+      // TODO
+    });
+
     // BuiltList<TaskLogLine> log
     test('to test the property `log`', () async {
       // TODO

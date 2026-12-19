@@ -12,6 +12,7 @@
 | **result** | **kotlin.String** |  |  [optional] |
 | **reason** | **kotlin.String** |  |  [optional] |
 | **approvals** | [**TaskApprovals**](TaskApprovals.md) |  |  [optional] |
+| **browser** | [**TaskBrowser**](TaskBrowser.md) |  |  [optional] |
 | **summary** | [**TaskSummary**](TaskSummary.md) |  |  [optional] |
 
 

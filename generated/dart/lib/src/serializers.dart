@@ -356,6 +356,7 @@ import 'package:chatpanel/src/model/tailscale_state.dart';
 import 'package:chatpanel/src/model/tailscale_state_row.dart';
 import 'package:chatpanel/src/model/task.dart';
 import 'package:chatpanel/src/model/task_approvals.dart';
+import 'package:chatpanel/src/model/task_browser.dart';
 import 'package:chatpanel/src/model/task_choice.dart';
 import 'package:chatpanel/src/model/task_create.dart';
 import 'package:chatpanel/src/model/task_create_budget.dart';
@@ -744,6 +745,7 @@ part 'serializers.g.dart';
   TailscaleStateRow,
   Task,
   TaskApprovals,
+  TaskBrowser,
   TaskChoice,
   TaskCreate,
   TaskCreateBudget,

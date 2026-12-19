@@ -2062,6 +2062,7 @@ export interface TaskCreate {
   model?: string;
   from?: "panel" | "desktop" | "cli" | "channel" | "schedule" | "mcp";
   approvals?: TaskApprovals;
+  browser?: TaskBrowser;
   budget?: {
     steps?: number;
     /** Active minutes; time spent waiting on the person does not count. */
@@ -2134,6 +2135,9 @@ export interface Routine {
   updatedAt?: number;
 }
 
+/** Where the task browses when it must act on a site (it searches and reads without a browser first): `own` is the person's Chrome, signed in, through the ChatPanel side panel, in a minimised window — only for a task that panel started, and the task carries on in `separate` when the panel is closed; `separate` is the gateway's own Chrome profile (gateway 0.192.0+). */
+export type TaskBrowser = "own" | "separate";
+
 /** Who says yes when the task would commit its person (gateway 0.188.0; events task-approval.js). ask — every commit waits for the person (the default, and what older tasks read as). never — the task commits nothing; a commit is refused and it finishes with what is left to do. auto — the gateway's on-device decide model may say yes, seeing only the person's own words, and only for a form step on a site they named; paying, booking, deleting, signing in, creating an account and posting always ask. */
 export type TaskApprovals = "ask" | "auto" | "never";
 
@@ -2162,6 +2166,7 @@ export interface TaskSummary {
   status: TaskStatus;
   reason?: string;
   approvals?: TaskApprovals;
+  browser?: TaskBrowser;
   need?: (TaskNeed);
   steps: number;
   budget?: {
@@ -2189,6 +2194,7 @@ export interface Task {
   result?: string;
   reason?: string;
   approvals?: TaskApprovals;
+  browser?: TaskBrowser;
   log: Array<TaskLogLine>;
   summary?: TaskSummary;
   [key: string]: unknown;
@@ -2705,6 +2711,8 @@ export interface BrowserStatus {
   actions?: Array<{
     [key: string]: unknown;
   }>;
+  /** The browser runs agent tasks' browsing (gateway 0.192.0+). */
+  jobs?: boolean;
 }
 
 export interface BrowserCall {
@@ -2755,6 +2763,8 @@ export interface BrowserAnnounce {
   actions?: Array<{
     [key: string]: unknown;
   }>;
+  /** The browser also runs an agent task's browsing in a window of its own (gateway 0.192.0+). Those calls come only from the task host — POST /v1/browser/call refuses job_* actions. */
+  jobs?: boolean;
 }
 
 export interface BrowserResult {

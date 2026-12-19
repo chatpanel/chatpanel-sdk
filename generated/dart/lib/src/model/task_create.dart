@@ -6,6 +6,7 @@
 import 'package:chatpanel/src/model/task_approvals.dart';
 import 'package:chatpanel/src/model/task_create_budget.dart';
 import 'package:built_collection/built_collection.dart';
+import 'package:chatpanel/src/model/task_browser.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -18,6 +19,7 @@ part 'task_create.g.dart';
 /// * [model] - The model to run it with; absent means the gateway's tasks.model.
 /// * [from] 
 /// * [approvals] 
+/// * [browser] 
 /// * [budget] 
 @BuiltValue()
 abstract class TaskCreate implements Built<TaskCreate, TaskCreateBuilder> {
@@ -36,6 +38,10 @@ abstract class TaskCreate implements Built<TaskCreate, TaskCreateBuilder> {
   @BuiltValueField(wireName: r'approvals')
   TaskApprovals? get approvals;
   // enum approvalsEnum {  ask,  auto,  never,  };
+
+  @BuiltValueField(wireName: r'browser')
+  TaskBrowser? get browser;
+  // enum browserEnum {  own,  separate,  };
 
   @BuiltValueField(wireName: r'budget')
   TaskCreateBudget? get budget;
@@ -88,6 +94,13 @@ class _$TaskCreateSerializer implements PrimitiveSerializer<TaskCreate> {
       yield serializers.serialize(
         object.approvals,
         specifiedType: const FullType(TaskApprovals),
+      );
+    }
+    if (object.browser != null) {
+      yield r'browser';
+      yield serializers.serialize(
+        object.browser,
+        specifiedType: const FullType(TaskBrowser),
       );
     }
     if (object.budget != null) {
@@ -150,6 +163,14 @@ class _$TaskCreateSerializer implements PrimitiveSerializer<TaskCreate> {
           ) as TaskApprovals?;
           if (valueDes == null) continue;
           result.approvals = valueDes;
+          break;
+        case r'browser':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(TaskBrowser),
+          ) as TaskBrowser?;
+          if (valueDes == null) continue;
+          result.browser = valueDes;
           break;
         case r'budget':
           final valueDes = serializers.deserialize(

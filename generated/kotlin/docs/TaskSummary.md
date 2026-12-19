@@ -11,6 +11,7 @@
 | **from** | **kotlin.String** |  |  [optional] |
 | **reason** | **kotlin.String** |  |  [optional] |
 | **approvals** | [**TaskApprovals**](TaskApprovals.md) |  |  [optional] |
+| **browser** | [**TaskBrowser**](TaskBrowser.md) |  |  [optional] |
 | **need** | [**TaskNeed**](TaskNeed.md) |  |  [optional] |
 | **budget** | [**RoutineBudget**](RoutineBudget.md) |  |  [optional] |
 | **activeMs** | **kotlin.Long** |  |  [optional] |

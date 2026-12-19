@@ -39,6 +39,7 @@ import com.squareup.moshi.JsonClass
  * @param spec The page tool: { name, description, parameters } — hand it to a model as it is.
  * @param system The guidance that goes with the tool.
  * @param actions The full specs behind the dispatcher (gateway 0.59.1+) — a hub lists each action with its own arguments.
+ * @param jobs The browser runs agent tasks' browsing (gateway 0.192.0+).
  */
 
 
@@ -72,7 +73,11 @@ data class BrowserStatus (
 
     /* The full specs behind the dispatcher (gateway 0.59.1+) — a hub lists each action with its own arguments. */
     @Json(name = "actions")
-    val actions: kotlin.collections.List<kotlin.collections.Map<kotlin.String, kotlin.Any>>? = null
+    val actions: kotlin.collections.List<kotlin.collections.Map<kotlin.String, kotlin.Any>>? = null,
+
+    /* The browser runs agent tasks' browsing (gateway 0.192.0+). */
+    @Json(name = "jobs")
+    val jobs: kotlin.Boolean? = null
 
 ) {
 

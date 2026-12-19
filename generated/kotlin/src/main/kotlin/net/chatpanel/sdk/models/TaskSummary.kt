@@ -25,6 +25,7 @@ package net.chatpanel.sdk.models
 
 import net.chatpanel.sdk.models.RoutineBudget
 import net.chatpanel.sdk.models.TaskApprovals
+import net.chatpanel.sdk.models.TaskBrowser
 import net.chatpanel.sdk.models.TaskNeed
 import net.chatpanel.sdk.models.TaskStatus
 
@@ -41,6 +42,7 @@ import com.squareup.moshi.JsonClass
  * @param from 
  * @param reason 
  * @param approvals 
+ * @param browser 
  * @param need 
  * @param budget 
  * @param activeMs 
@@ -71,6 +73,9 @@ data class TaskSummary (
 
     @Json(name = "approvals")
     val approvals: TaskApprovals? = TaskApprovals.ask,
+
+    @Json(name = "browser")
+    val browser: TaskBrowser? = TaskBrowser.separate,
 
     @Json(name = "need")
     val need: TaskNeed? = null,

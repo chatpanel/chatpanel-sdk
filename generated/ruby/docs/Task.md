@@ -11,6 +11,7 @@
 | **result** | **String** |  | [optional] |
 | **reason** | **String** |  | [optional] |
 | **approvals** | [**TaskApprovals**](TaskApprovals.md) |  | [optional][default to &#39;ask&#39;] |
+| **browser** | [**TaskBrowser**](TaskBrowser.md) |  | [optional][default to &#39;separate&#39;] |
 | **log** | [**Array&lt;TaskLogLine&gt;**](TaskLogLine.md) |  |  |
 | **summary** | [**TaskSummary**](TaskSummary.md) |  | [optional] |
 
@@ -27,6 +28,7 @@ instance = ChatPanel::Task.new(
   result: null,
   reason: null,
   approvals: null,
+  browser: null,
   log: null,
   summary: null
 )

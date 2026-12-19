@@ -6,6 +6,7 @@
 import 'package:chatpanel/src/model/task_approvals.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:chatpanel/src/model/task_log_line.dart';
+import 'package:chatpanel/src/model/task_browser.dart';
 import 'package:chatpanel/src/model/task_summary.dart';
 import 'package:built_value/json_object.dart';
 import 'package:chatpanel/src/model/task_status.dart';
@@ -24,6 +25,7 @@ part 'task.g.dart';
 /// * [result] 
 /// * [reason] 
 /// * [approvals] 
+/// * [browser] 
 /// * [log] 
 /// * [summary] 
 @BuiltValue()
@@ -50,6 +52,10 @@ abstract class Task implements Built<Task, TaskBuilder> {
   @BuiltValueField(wireName: r'approvals')
   TaskApprovals? get approvals;
   // enum approvalsEnum {  ask,  auto,  never,  };
+
+  @BuiltValueField(wireName: r'browser')
+  TaskBrowser? get browser;
+  // enum browserEnum {  own,  separate,  };
 
   @BuiltValueField(wireName: r'log')
   BuiltList<TaskLogLine> get log;
@@ -121,6 +127,13 @@ class _$TaskSerializer implements PrimitiveSerializer<Task> {
       yield serializers.serialize(
         object.approvals,
         specifiedType: const FullType(TaskApprovals),
+      );
+    }
+    if (object.browser != null) {
+      yield r'browser';
+      yield serializers.serialize(
+        object.browser,
+        specifiedType: const FullType(TaskBrowser),
       );
     }
     yield r'log';
@@ -210,6 +223,14 @@ class _$TaskSerializer implements PrimitiveSerializer<Task> {
           ) as TaskApprovals?;
           if (valueDes == null) continue;
           result.approvals = valueDes;
+          break;
+        case r'browser':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(TaskBrowser),
+          ) as TaskBrowser?;
+          if (valueDes == null) continue;
+          result.browser = valueDes;
           break;
         case r'log':
           final valueDes = serializers.deserialize(

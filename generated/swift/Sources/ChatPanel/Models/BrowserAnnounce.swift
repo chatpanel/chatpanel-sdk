@@ -16,14 +16,17 @@ public struct BrowserAnnounce: Sendable, Codable, Hashable {
     public var system: String?
     /** Optional — the full specs behind the dispatcher. */
     public var actions: [[String: JSONValue]]?
+    /** The browser also runs an agent task's browsing in a window of its own (gateway 0.192.0+). Those calls come only from the task host — POST /v1/browser/call refuses job_* actions. */
+    public var jobs: Bool? = false
 
-    public init(session: String, browser: BrowserInfo? = nil, _extension: String? = nil, spec: [String: JSONValue], system: String? = nil, actions: [[String: JSONValue]]? = nil) {
+    public init(session: String, browser: BrowserInfo? = nil, _extension: String? = nil, spec: [String: JSONValue], system: String? = nil, actions: [[String: JSONValue]]? = nil, jobs: Bool? = false) {
         self.session = session
         self.browser = browser
         self._extension = _extension
         self.spec = spec
         self.system = system
         self.actions = actions
+        self.jobs = jobs
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -33,6 +36,7 @@ public struct BrowserAnnounce: Sendable, Codable, Hashable {
         case spec
         case system
         case actions
+        case jobs
     }
 
     // Encodable protocol methods
@@ -45,6 +49,7 @@ public struct BrowserAnnounce: Sendable, Codable, Hashable {
         try container.encode(spec, forKey: .spec)
         try container.encodeIfPresent(system, forKey: .system)
         try container.encodeIfPresent(actions, forKey: .actions)
+        try container.encodeIfPresent(jobs, forKey: .jobs)
     }
 }
 

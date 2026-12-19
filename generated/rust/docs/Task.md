@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **result** | Option<**String**> |  | [optional]
 **reason** | Option<**String**> |  | [optional]
 **approvals** | Option<[**models::TaskApprovals**](TaskApprovals.md)> |  | [optional]
+**browser** | Option<[**models::TaskBrowser**](TaskBrowser.md)> |  | [optional]
 **log** | [**Vec<models::TaskLogLine>**](TaskLogLine.md) |  | 
 **summary** | Option<[**models::TaskSummary**](TaskSummary.md)> |  | [optional]
 

@@ -82,5 +82,11 @@ class BrowserStatusTest : ShouldSpec() {
             //modelInstance.actions shouldBe ("TODO")
         }
 
+        // to test the property `jobs` - The browser runs agent tasks' browsing (gateway 0.192.0+).
+        should("test jobs") {
+            // uncomment below to test the property
+            //modelInstance.jobs shouldBe ("TODO")
+        }
+
     }
 }

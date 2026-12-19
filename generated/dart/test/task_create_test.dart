@@ -29,6 +29,11 @@ void main() {
       // TODO
     });
 
+    // TaskBrowser browser
+    test('to test the property `browser`', () async {
+      // TODO
+    });
+
     // TaskCreateBudget budget
     test('to test the property `budget`', () async {
       // TODO

@@ -381,6 +381,7 @@ export 'package:chatpanel/src/model/tailscale_state.dart';
 export 'package:chatpanel/src/model/tailscale_state_row.dart';
 export 'package:chatpanel/src/model/task.dart';
 export 'package:chatpanel/src/model/task_approvals.dart';
+export 'package:chatpanel/src/model/task_browser.dart';
 export 'package:chatpanel/src/model/task_choice.dart';
 export 'package:chatpanel/src/model/task_create.dart';
 export 'package:chatpanel/src/model/task_create_budget.dart';

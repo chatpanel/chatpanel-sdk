@@ -22,6 +22,7 @@ part 'browser_status.g.dart';
 /// * [spec] - The page tool: { name, description, parameters } — hand it to a model as it is.
 /// * [system] - The guidance that goes with the tool.
 /// * [actions] - The full specs behind the dispatcher (gateway 0.59.1+) — a hub lists each action with its own arguments.
+/// * [jobs] - The browser runs agent tasks' browsing (gateway 0.192.0+).
 @BuiltValue()
 abstract class BrowserStatus implements Built<BrowserStatus, BrowserStatusBuilder> {
   @BuiltValueField(wireName: r'connected')
@@ -53,6 +54,10 @@ abstract class BrowserStatus implements Built<BrowserStatus, BrowserStatusBuilde
   /// The full specs behind the dispatcher (gateway 0.59.1+) — a hub lists each action with its own arguments.
   @BuiltValueField(wireName: r'actions')
   BuiltList<BuiltMap<String, JsonObject?>>? get actions;
+
+  /// The browser runs agent tasks' browsing (gateway 0.192.0+).
+  @BuiltValueField(wireName: r'jobs')
+  bool? get jobs;
 
   BrowserStatus._();
 
@@ -127,6 +132,13 @@ class _$BrowserStatusSerializer implements PrimitiveSerializer<BrowserStatus> {
       yield serializers.serialize(
         object.actions,
         specifiedType: const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
+      );
+    }
+    if (object.jobs != null) {
+      yield r'jobs';
+      yield serializers.serialize(
+        object.jobs,
+        specifiedType: const FullType(bool),
       );
     }
   }
@@ -213,6 +225,14 @@ class _$BrowserStatusSerializer implements PrimitiveSerializer<BrowserStatus> {
           ) as BuiltList<BuiltMap<String, JsonObject?>>?;
           if (valueDes == null) continue;
           result.actions.replace(valueDes);
+          break;
+        case r'jobs':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.jobs = valueDes;
           break;
         default:
           unhandled.add(key);

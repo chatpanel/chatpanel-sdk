@@ -1407,6 +1407,7 @@ TaskCreate = TypedDict("TaskCreate", {
     "model": NotRequired[str],  # The model to run it with; absent means the gateway's tasks.model.
     "from": NotRequired[Literal["panel", "desktop", "cli", "channel", "schedule", "mcp"]],
     "approvals": NotRequired["TaskApprovals"],
+    "browser": NotRequired["TaskBrowser"],
     "budget": NotRequired[Dict[str, Any]],
 }, total=False)
 """TaskCreate"""
@@ -1466,6 +1467,9 @@ class Routine(TypedDict, total=False):
     updatedAt: NotRequired[int]
 
 
+TaskBrowser = Literal["own", "separate"]
+"""Where the task browses when it must act on a site (it searches and reads without a browser first): `own` is the person's Chrome, signed in, through the ChatPanel side panel, in a minimised window — only for a task that panel started, and the task carries on in `separate` when the panel is closed; `separate` is the gateway's own Chrome profile (gateway 0.192.0+)."""
+
 TaskApprovals = Literal["ask", "auto", "never"]
 """Who says yes when the task would commit its person (gateway 0.188.0; events task-approval.js). ask — every commit waits for the person (the default, and what older tasks read as). never — the task commits nothing; a commit is refused and it finishes with what is left to do. auto — the gateway's on-device decide model may say yes, seeing only the person's own words, and only for a form step on a site they named; paying, booking, deleting, signing in, creating an account and posting always ask."""
 
@@ -1493,6 +1497,7 @@ TaskSummary = TypedDict("TaskSummary", {
     "status": "TaskStatus",
     "reason": NotRequired[str],
     "approvals": NotRequired["TaskApprovals"],
+    "browser": NotRequired["TaskBrowser"],
     "need": NotRequired[Dict[str, Any]],
     "steps": int,
     "budget": NotRequired[Dict[str, Any]],
@@ -1520,6 +1525,7 @@ class Task(TypedDict, total=False):
     result: NotRequired[str]
     reason: NotRequired[str]
     approvals: NotRequired["TaskApprovals"]
+    browser: NotRequired["TaskBrowser"]
     log: List["TaskLogLine"]
     summary: NotRequired["TaskSummary"]
 
@@ -1878,6 +1884,7 @@ class BrowserStatus(TypedDict, total=False):
     spec: NotRequired[Dict[str, Any]]  # The page tool: { name, description, parameters } — hand it to a model as it is.
     system: NotRequired[str]  # The guidance that goes with the tool.
     actions: NotRequired[List[Dict[str, Any]]]  # The full specs behind the dispatcher (gateway 0.59.1+) — a hub lists each action with its own arguments.
+    jobs: NotRequired[bool]  # The browser runs agent tasks' browsing (gateway 0.192.0+).
 
 
 class BrowserCall(TypedDict, total=False):
@@ -1913,6 +1920,7 @@ class BrowserAnnounce(TypedDict, total=False):
     spec: Dict[str, Any]
     system: NotRequired[str]
     actions: NotRequired[List[Dict[str, Any]]]  # Optional — the full specs behind the dispatcher.
+    jobs: NotRequired[bool]  # The browser also runs an agent task's browsing in a window of its own (gateway 0.192.0+). Those calls come only from the task host — POST /v1/browser/call refuses job_* actions.
 
 
 class BrowserResult(TypedDict, total=False):

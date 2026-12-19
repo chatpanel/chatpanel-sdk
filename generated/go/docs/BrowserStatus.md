@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **Spec** | Pointer to **map[string]interface{}** | The page tool: { name, description, parameters } — hand it to a model as it is. | [optional] 
 **System** | Pointer to **string** | The guidance that goes with the tool. | [optional] 
 **Actions** | Pointer to **[]map[string]interface{}** | The full specs behind the dispatcher (gateway 0.59.1+) — a hub lists each action with its own arguments. | [optional] 
+**Jobs** | Pointer to **bool** | The browser runs agent tasks&#39; browsing (gateway 0.192.0+). | [optional] 
 
 ## Methods
 
@@ -221,6 +222,31 @@ SetActions sets Actions field to given value.
 `func (o *BrowserStatus) HasActions() bool`
 
 HasActions returns a boolean if a field has been set.
+
+### GetJobs
+
+`func (o *BrowserStatus) GetJobs() bool`
+
+GetJobs returns the Jobs field if non-nil, zero value otherwise.
+
+### GetJobsOk
+
+`func (o *BrowserStatus) GetJobsOk() (*bool, bool)`
+
+GetJobsOk returns a tuple with the Jobs field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetJobs
+
+`func (o *BrowserStatus) SetJobs(v bool)`
+
+SetJobs sets Jobs field to given value.
+
+### HasJobs
+
+`func (o *BrowserStatus) HasJobs() bool`
+
+HasJobs returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

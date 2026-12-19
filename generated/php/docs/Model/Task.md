@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **result** | **string** |  | [optional]
 **reason** | **string** |  | [optional]
 **approvals** | [**\ChatPanelSdk\Model\TaskApprovals**](TaskApprovals.md) |  | [optional]
+**browser** | [**\ChatPanelSdk\Model\TaskBrowser**](TaskBrowser.md) |  | [optional]
 **log** | [**\ChatPanelSdk\Model\TaskLogLine[]**](TaskLogLine.md) |  |
 **summary** | [**\ChatPanelSdk\Model\TaskSummary**](TaskSummary.md) |  | [optional]
 

@@ -23,8 +23,10 @@ public struct BrowserStatus: Sendable, Codable, Hashable {
     public var system: String?
     /** The full specs behind the dispatcher (gateway 0.59.1+) — a hub lists each action with its own arguments. */
     public var actions: [[String: JSONValue]]?
+    /** The browser runs agent tasks' browsing (gateway 0.192.0+). */
+    public var jobs: Bool?
 
-    public init(connected: Bool, pending: Int, waiting: Bool? = nil, browser: BrowserInfo? = nil, _extension: String? = nil, spec: [String: JSONValue]? = nil, system: String? = nil, actions: [[String: JSONValue]]? = nil) {
+    public init(connected: Bool, pending: Int, waiting: Bool? = nil, browser: BrowserInfo? = nil, _extension: String? = nil, spec: [String: JSONValue]? = nil, system: String? = nil, actions: [[String: JSONValue]]? = nil, jobs: Bool? = nil) {
         self.connected = connected
         self.pending = pending
         self.waiting = waiting
@@ -33,6 +35,7 @@ public struct BrowserStatus: Sendable, Codable, Hashable {
         self.spec = spec
         self.system = system
         self.actions = actions
+        self.jobs = jobs
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -44,6 +47,7 @@ public struct BrowserStatus: Sendable, Codable, Hashable {
         case spec
         case system
         case actions
+        case jobs
     }
 
     // Encodable protocol methods
@@ -58,6 +62,7 @@ public struct BrowserStatus: Sendable, Codable, Hashable {
         try container.encodeIfPresent(spec, forKey: .spec)
         try container.encodeIfPresent(system, forKey: .system)
         try container.encodeIfPresent(actions, forKey: .actions)
+        try container.encodeIfPresent(jobs, forKey: .jobs)
     }
 }
 

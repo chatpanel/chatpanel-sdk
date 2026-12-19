@@ -682,6 +682,8 @@ pub mod task;
 pub use self::task::Task;
 pub mod task_approvals;
 pub use self::task_approvals::TaskApprovals;
+pub mod task_browser;
+pub use self::task_browser::TaskBrowser;
 pub mod task_choice;
 pub use self::task_choice::TaskChoice;
 pub mod task_create;

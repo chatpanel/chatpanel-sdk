@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.70.0
+  version: 0.71.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -6916,6 +6916,7 @@ components:
         model: { type: string, description: The model to run it with; absent means the gateway's tasks.model. }
         from: { type: string, enum: [panel, desktop, cli, channel, schedule, mcp], default: panel }
         approvals: { $ref: '#/components/schemas/TaskApprovals' }
+        browser: { $ref: '#/components/schemas/TaskBrowser' }
         budget:
           type: object
           properties:
@@ -6983,6 +6984,15 @@ components:
         note: { type: string, description: Why the last occurrence did not run; empty when it did. }
         createdAt: { type: integer, format: int64 }
         updatedAt: { type: integer, format: int64 }
+    TaskBrowser:
+      type: string
+      enum: [own, separate]
+      default: separate
+      description: |
+        Where the task browses when it must act on a site (it searches and reads without a browser
+        first): `own` is the person's Chrome, signed in, through the ChatPanel side panel, in a
+        minimised window — only for a task that panel started, and the task carries on in `separate`
+        when the panel is closed; `separate` is the gateway's own Chrome profile (gateway 0.192.0+).
     TaskApprovals:
       type: string
       enum: [ask, auto, never]
@@ -7025,6 +7035,7 @@ components:
         status: { $ref: '#/components/schemas/TaskStatus' }
         reason: { type: string, nullable: true }
         approvals: { $ref: '#/components/schemas/TaskApprovals' }
+        browser: { $ref: '#/components/schemas/TaskBrowser' }
         need: { allOf: [{ $ref: '#/components/schemas/TaskNeed' }], nullable: true }
         steps: { type: integer }
         budget: { type: object, properties: { steps: { type: integer }, minutes: { type: integer } } }
@@ -7052,6 +7063,7 @@ components:
         result: { type: string, nullable: true }
         reason: { type: string, nullable: true }
         approvals: { $ref: '#/components/schemas/TaskApprovals' }
+        browser: { $ref: '#/components/schemas/TaskBrowser' }
         log: { type: array, items: { $ref: '#/components/schemas/TaskLogLine' } }
         summary: { $ref: '#/components/schemas/TaskSummary' }
     AgentBrowserStatus:
@@ -7533,6 +7545,7 @@ components:
           type: array
           description: The full specs behind the dispatcher (gateway 0.59.1+) — a hub lists each action with its own arguments.
           items: { type: object, additionalProperties: true }
+        jobs: { type: boolean, description: The browser runs agent tasks' browsing (gateway 0.192.0+). }
     BrowserCall:
       type: object
       required: [action]
@@ -7576,6 +7589,7 @@ components:
         spec: { type: object, additionalProperties: true }
         system: { type: string }
         actions: { type: array, items: { type: object, additionalProperties: true }, description: Optional — the full specs behind the dispatcher. }
+        jobs: { type: boolean, default: false, description: 'The browser also runs an agent task''s browsing in a window of its own (gateway 0.192.0+). Those calls come only from the task host — POST /v1/browser/call refuses job_* actions.' }
     BrowserResult:
       type: object
       required: [session, id, result]

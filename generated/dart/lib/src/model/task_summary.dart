@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:chatpanel/src/model/task_approvals.dart';
+import 'package:chatpanel/src/model/task_browser.dart';
 import 'package:chatpanel/src/model/routine_budget.dart';
 import 'package:chatpanel/src/model/task_need.dart';
 import 'package:chatpanel/src/model/task_status.dart';
@@ -21,6 +22,7 @@ part 'task_summary.g.dart';
 /// * [status] 
 /// * [reason] 
 /// * [approvals] 
+/// * [browser] 
 /// * [need] 
 /// * [steps] 
 /// * [budget] 
@@ -48,6 +50,10 @@ abstract class TaskSummary implements Built<TaskSummary, TaskSummaryBuilder> {
   @BuiltValueField(wireName: r'approvals')
   TaskApprovals? get approvals;
   // enum approvalsEnum {  ask,  auto,  never,  };
+
+  @BuiltValueField(wireName: r'browser')
+  TaskBrowser? get browser;
+  // enum browserEnum {  own,  separate,  };
 
   @BuiltValueField(wireName: r'need')
   TaskNeed? get need;
@@ -124,6 +130,13 @@ class _$TaskSummarySerializer implements PrimitiveSerializer<TaskSummary> {
       yield serializers.serialize(
         object.approvals,
         specifiedType: const FullType(TaskApprovals),
+      );
+    }
+    if (object.browser != null) {
+      yield r'browser';
+      yield serializers.serialize(
+        object.browser,
+        specifiedType: const FullType(TaskBrowser),
       );
     }
     if (object.need != null) {
@@ -233,6 +246,14 @@ class _$TaskSummarySerializer implements PrimitiveSerializer<TaskSummary> {
           ) as TaskApprovals?;
           if (valueDes == null) continue;
           result.approvals = valueDes;
+          break;
+        case r'browser':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(TaskBrowser),
+          ) as TaskBrowser?;
+          if (valueDes == null) continue;
+          result.browser = valueDes;
           break;
         case r'need':
           final valueDes = serializers.deserialize(

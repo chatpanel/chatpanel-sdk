@@ -70,5 +70,11 @@ class BrowserAnnounceTest : ShouldSpec() {
             //modelInstance.actions shouldBe ("TODO")
         }
 
+        // to test the property `jobs` - The browser also runs an agent task's browsing in a window of its own (gateway 0.192.0+). Those calls come only from the task host — POST /v1/browser/call refuses job_* actions.
+        should("test jobs") {
+            // uncomment below to test the property
+            //modelInstance.jobs shouldBe ("TODO")
+        }
+
     }
 }

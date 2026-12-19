@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **Result** | Pointer to **string** |  | [optional] 
 **Reason** | Pointer to **string** |  | [optional] 
 **Approvals** | Pointer to [**TaskApprovals**](TaskApprovals.md) |  | [optional] [default to ASK]
+**Browser** | Pointer to [**TaskBrowser**](TaskBrowser.md) |  | [optional] [default to SEPARATE]
 **Log** | [**[]TaskLogLine**](TaskLogLine.md) |  | 
 **Summary** | Pointer to [**TaskSummary**](TaskSummary.md) |  | [optional] 
 
@@ -192,6 +193,31 @@ SetApprovals sets Approvals field to given value.
 `func (o *Task) HasApprovals() bool`
 
 HasApprovals returns a boolean if a field has been set.
+
+### GetBrowser
+
+`func (o *Task) GetBrowser() TaskBrowser`
+
+GetBrowser returns the Browser field if non-nil, zero value otherwise.
+
+### GetBrowserOk
+
+`func (o *Task) GetBrowserOk() (*TaskBrowser, bool)`
+
+GetBrowserOk returns a tuple with the Browser field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBrowser
+
+`func (o *Task) SetBrowser(v TaskBrowser)`
+
+SetBrowser sets Browser field to given value.
+
+### HasBrowser
+
+`func (o *Task) HasBrowser() bool`
+
+HasBrowser returns a boolean if a field has been set.
 
 ### GetLog
 

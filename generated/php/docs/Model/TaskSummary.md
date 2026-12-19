@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **status** | [**\ChatPanelSdk\Model\TaskStatus**](TaskStatus.md) |  |
 **reason** | **string** |  | [optional]
 **approvals** | [**\ChatPanelSdk\Model\TaskApprovals**](TaskApprovals.md) |  | [optional]
+**browser** | [**\ChatPanelSdk\Model\TaskBrowser**](TaskBrowser.md) |  | [optional]
 **need** | [**\ChatPanelSdk\Model\TaskNeed**](TaskNeed.md) |  | [optional]
 **steps** | **int** |  |
 **budget** | [**\ChatPanelSdk\Model\RoutineBudget**](RoutineBudget.md) |  | [optional]

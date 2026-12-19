@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **status** | [**models::TaskStatus**](TaskStatus.md) |  | 
 **reason** | Option<**String**> |  | [optional]
 **approvals** | Option<[**models::TaskApprovals**](TaskApprovals.md)> |  | [optional]
+**browser** | Option<[**models::TaskBrowser**](TaskBrowser.md)> |  | [optional]
 **need** | Option<[**models::TaskNeed**](TaskNeed.md)> |  | [optional]
 **steps** | **i32** |  | 
 **budget** | Option<[**models::RoutineBudget**](RoutineBudget.md)> |  | [optional]

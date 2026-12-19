@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.70.0
+  version: 0.71.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -13992,6 +13992,7 @@ components:
         model: model
         from: panel
         approvals: ask
+        browser: separate
         budget:
           steps: 40
           minutes: 145
@@ -14015,6 +14016,8 @@ components:
           type: string
         approvals:
           $ref: "#/components/schemas/TaskApprovals"
+        browser:
+          $ref: "#/components/schemas/TaskBrowser"
         budget:
           $ref: "#/components/schemas/TaskCreate_budget"
       required:
@@ -14234,6 +14237,17 @@ components:
       - schedule
       - title
       - when
+    TaskBrowser:
+      default: separate
+      description: |
+        Where the task browses when it must act on a site (it searches and reads without a browser
+        first): `own` is the person's Chrome, signed in, through the ChatPanel side panel, in a
+        minimised window — only for a task that panel started, and the task carries on in `separate`
+        when the panel is closed; `separate` is the gateway's own Chrome profile (gateway 0.192.0+).
+      enum:
+      - own
+      - separate
+      type: string
     TaskApprovals:
       default: ask
       description: |
@@ -14319,6 +14333,7 @@ components:
         status: queued
         reason: reason
         approvals: ask
+        browser: separate
         need: ""
         steps: 0
         budget:
@@ -14341,6 +14356,8 @@ components:
           nullable: true
         approvals:
           $ref: "#/components/schemas/TaskApprovals"
+        browser:
+          $ref: "#/components/schemas/TaskBrowser"
         need:
           allOf:
           - $ref: "#/components/schemas/TaskNeed"
@@ -14404,6 +14421,7 @@ components:
         result: result
         reason: reason
         approvals: ask
+        browser: separate
         log:
         - "n": 0
           at: 6
@@ -14420,6 +14438,7 @@ components:
           status: queued
           reason: reason
           approvals: ask
+          browser: separate
           need: ""
           steps: 0
           budget:
@@ -14445,6 +14464,8 @@ components:
           nullable: true
         approvals:
           $ref: "#/components/schemas/TaskApprovals"
+        browser:
+          $ref: "#/components/schemas/TaskBrowser"
         log:
           items:
             $ref: "#/components/schemas/TaskLogLine"
@@ -15799,6 +15820,7 @@ components:
         actions:
         - key: ""
         - key: ""
+        jobs: true
       properties:
         connected:
           type: boolean
@@ -15829,6 +15851,9 @@ components:
             type: object
           type: array
           default: null
+        jobs:
+          description: The browser runs agent tasks' browsing (gateway 0.192.0+).
+          type: boolean
       required:
       - connected
       - pending
@@ -15911,6 +15936,7 @@ components:
         actions:
         - key: ""
         - key: ""
+        jobs: false
       properties:
         session:
           type: string
@@ -15930,6 +15956,12 @@ components:
             type: object
           type: array
           default: null
+        jobs:
+          default: false
+          description: The browser also runs an agent task's browsing in a window
+            of its own (gateway 0.192.0+). Those calls come only from the task host
+            — POST /v1/browser/call refuses job_* actions.
+          type: boolean
       required:
       - session
       - spec
@@ -16116,6 +16148,7 @@ components:
           status: queued
           reason: reason
           approvals: ask
+          browser: separate
           need: ""
           steps: 0
           budget:
@@ -16130,6 +16163,7 @@ components:
           status: queued
           reason: reason
           approvals: ask
+          browser: separate
           need: ""
           steps: 0
           budget:
@@ -16264,6 +16298,7 @@ components:
           status: queued
           reason: reason
           approvals: ask
+          browser: separate
           need: ""
           steps: 0
           budget:
@@ -16300,6 +16335,7 @@ components:
           result: result
           reason: reason
           approvals: ask
+          browser: separate
           log:
           - "n": 0
             at: 6
@@ -16316,6 +16352,7 @@ components:
             status: queued
             reason: reason
             approvals: ask
+            browser: separate
             need: ""
             steps: 0
             budget:
@@ -19887,6 +19924,7 @@ components:
           status: queued
           reason: reason
           approvals: ask
+          browser: separate
           need: ""
           steps: 0
           budget:

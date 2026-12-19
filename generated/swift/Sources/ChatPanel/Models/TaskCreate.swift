@@ -24,13 +24,15 @@ public struct TaskCreate: Sendable, Codable, Hashable {
     public var model: String?
     public var from: From? = .panel
     public var approvals: TaskApprovals?
+    public var browser: TaskBrowser?
     public var budget: TaskCreateBudget?
 
-    public init(goal: String, model: String? = nil, from: From? = .panel, approvals: TaskApprovals? = nil, budget: TaskCreateBudget? = nil) {
+    public init(goal: String, model: String? = nil, from: From? = .panel, approvals: TaskApprovals? = nil, browser: TaskBrowser? = nil, budget: TaskCreateBudget? = nil) {
         self.goal = goal
         self.model = model
         self.from = from
         self.approvals = approvals
+        self.browser = browser
         self.budget = budget
     }
 
@@ -39,6 +41,7 @@ public struct TaskCreate: Sendable, Codable, Hashable {
         case model
         case from
         case approvals
+        case browser
         case budget
     }
 
@@ -50,6 +53,7 @@ public struct TaskCreate: Sendable, Codable, Hashable {
         try container.encodeIfPresent(model, forKey: .model)
         try container.encodeIfPresent(from, forKey: .from)
         try container.encodeIfPresent(approvals, forKey: .approvals)
+        try container.encodeIfPresent(browser, forKey: .browser)
         try container.encodeIfPresent(budget, forKey: .budget)
     }
 }

@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **From** | **string** |  | [optional] 
 **Reason** | **string** |  | [optional] 
 **Approvals** | **TaskApprovals** |  | [optional] 
+**Browser** | **TaskBrowser** |  | [optional] 
 **Need** | [**TaskNeed**](TaskNeed.md) |  | [optional] 
 **Budget** | [**RoutineBudget**](RoutineBudget.md) |  | [optional] 
 **ActiveMs** | **long** |  | [optional] 

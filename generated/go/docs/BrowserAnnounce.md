@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Spec** | **map[string]interface{}** |  | 
 **System** | Pointer to **string** |  | [optional] 
 **Actions** | Pointer to **[]map[string]interface{}** | Optional — the full specs behind the dispatcher. | [optional] 
+**Jobs** | Pointer to **bool** | The browser also runs an agent task&#39;s browsing in a window of its own (gateway 0.192.0+). Those calls come only from the task host — POST /v1/browser/call refuses job_* actions. | [optional] [default to false]
 
 ## Methods
 
@@ -169,6 +170,31 @@ SetActions sets Actions field to given value.
 `func (o *BrowserAnnounce) HasActions() bool`
 
 HasActions returns a boolean if a field has been set.
+
+### GetJobs
+
+`func (o *BrowserAnnounce) GetJobs() bool`
+
+GetJobs returns the Jobs field if non-nil, zero value otherwise.
+
+### GetJobsOk
+
+`func (o *BrowserAnnounce) GetJobsOk() (*bool, bool)`
+
+GetJobsOk returns a tuple with the Jobs field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetJobs
+
+`func (o *BrowserAnnounce) SetJobs(v bool)`
+
+SetJobs sets Jobs field to given value.
+
+### HasJobs
+
+`func (o *BrowserAnnounce) HasJobs() bool`
+
+HasJobs returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

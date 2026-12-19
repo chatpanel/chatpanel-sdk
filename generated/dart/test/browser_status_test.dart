@@ -53,5 +53,11 @@ void main() {
       // TODO
     });
 
+    // The browser runs agent tasks' browsing (gateway 0.192.0+).
+    // bool jobs
+    test('to test the property `jobs`', () async {
+      // TODO
+    });
+
   });
 }

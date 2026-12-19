@@ -38,5 +38,11 @@ void main() {
       // TODO
     });
 
+    // The browser also runs an agent task's browsing in a window of its own (gateway 0.192.0+). Those calls come only from the task host — POST /v1/browser/call refuses job_* actions.
+    // bool jobs (default value: false)
+    test('to test the property `jobs`', () async {
+      // TODO
+    });
+
   });
 }
