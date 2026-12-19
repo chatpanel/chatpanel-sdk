@@ -1442,6 +1442,51 @@ export interface KbExtractField {
   sameAs?: string;
 }
 
+export interface KbKnownValue {
+  /** As the documents state it. */
+  value: unknown;
+  appliesTo?: string;
+  /** The address of the document that states it — outlives the index, as a passage id does not. */
+  url?: string;
+  doc?: string;
+  page?: number;
+}
+
+export interface KbScoreRequest {
+  /** The answers a person has checked, one entry a field. */
+  known: Array<{
+    id: string;
+    /** Every value the documents state; `[]` when they state none. */
+    values?: Array<KbKnownValue>;
+    /** Values looked at and found wrong. */
+    not?: Array<KbKnownValue>;
+  }>;
+  /** What `knowledge.extract` returned. */
+  fields: Array<KbExtractResult>;
+  before?: KbScore;
+}
+
+export interface KbScore {
+  rows: Array<{
+    id: string;
+    result: "right" | "partial" | "wrong" | "missed" | "invented" | "error" | "not_run";
+    /** `{ value, lost, why?, rank? }` for each value not given. */
+    missing?: Array<{
+      [key: string]: unknown;
+    }>;
+    /** Values given that are not among the known ones. */
+    wrong?: Array<unknown>;
+  }>;
+  /** `results` by kind, `found` (share of the known values), `right` (share of the fields), `lost` by stage. */
+  report?: {
+    [key: string]: unknown;
+  };
+  /** Against `before`: `fixed`, `broken`, `same`, and `ok` — nothing that was right is lost. */
+  change?: {
+    [key: string]: unknown;
+  };
+}
+
 export interface KbExtractCase {
   id: string;
   /** Other ways the documents write it, besides the id. */
@@ -1463,6 +1508,8 @@ export interface KbExtractRequest {
   scope?: string;
   /** A model (from `GET /v1/models`) that reads; token-gated. None: the map of evidence. */
   model?: string;
+  /** Record in each field's `trace.steps` what every stage was given and passed on: what the search found and by which lanes, which passages the model was shown, what it proposed and why a value was refused (gateway 0.206.0+). */
+  steps?: boolean;
   /** Another model for the second look — a very small one calls all its own values right. */
   checkModel?: string;
   /** Only these documents. */

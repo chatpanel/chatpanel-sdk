@@ -122,6 +122,7 @@ export const OPERATIONS = {
   "knowledge.pictures": { id: "knowledge.pictures", method: "POST", path: "/v1/kb/{id}/pictures", auth: "token", since: "0.201.0", stream: null, pathParams: ["id"], queryParams: [] },
   "knowledge.versions": { id: "knowledge.versions", method: "GET", path: "/v1/kb/{id}/versions", auth: "open", since: "0.203.0", stream: null, pathParams: ["id"], queryParams: ["asOf"] },
   "knowledge.changes": { id: "knowledge.changes", method: "POST", path: "/v1/kb/{id}/changes", auth: "open", since: "0.203.0", stream: null, pathParams: ["id"], queryParams: [] },
+  "knowledge.score": { id: "knowledge.score", method: "POST", path: "/v1/kb/{id}/score", auth: "open", since: "0.206.0", stream: null, pathParams: ["id"], queryParams: [] },
   "knowledge.wholeGraph": { id: "knowledge.wholeGraph", method: "GET", path: "/v1/kb/{id}/graph", auth: "open", since: "0.147.0", stream: null, pathParams: ["id"], queryParams: ["limit"] },
   "knowledge.graph": { id: "knowledge.graph", method: "POST", path: "/v1/kb/{id}/graph", auth: "open", since: "0.101.0", stream: null, pathParams: ["id"], queryParams: [] },
   "knowledge.notes": { id: "knowledge.notes", method: "GET", path: "/v1/kb/{id}/notes", auth: "open", since: "0.101.0", stream: null, pathParams: ["id"], queryParams: [] },
@@ -1079,6 +1080,10 @@ export class KnowledgeApi {
   /** What is new in a base since a day — the statements that changed — and which fields to ask again. Compared by code, no model: each document added `since` against the version before it (reworded statements with the numbers that moved, new ones, gone ones). With the schema as it is now and the last run (`before`), `plan` names the fields to ask again and why — a new field, one asked differently, one whose source no longer holds, one the new text speaks of — and those to keep; `schema` compares the two schemas. With `answers`, a new run, it also says what the two runs disagree on. — Gateway 0.203.0+. */
   changes(id: string, body: T.KbChangesRequest, opts?: RequestOptions): Promise<T.KbChanges> {
     return this.rt.request(OPERATIONS["knowledge.changes"], { path: { id }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Score an extraction against known answers, and name the stage that lost each one. By code, no model. Each known field is `right`, `partial`, `wrong`, `missed`, `invented`, `error` or `not_run`; a value the documents state and the run did not give is followed to where it was `lost` (`search`, `read`, `propose`, `check`, `confirm`) — exactly, when the run was asked for its `steps`. With `before`, an earlier score, `change` says what was fixed and what was broken. — Gateway 0.206.0+. */
+  score(id: string, body: T.KbScoreRequest, opts?: RequestOptions): Promise<T.KbScore> {
+    return this.rt.request(OPERATIONS["knowledge.score"], { path: { id }, query: undefined, headers: opts?.headers, body: body, opts });
   }
   /** The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities. The Library (`chap-library`, gateway 0.184.0) answers with everything it holds: the names its videos and the person's meetings, notes and chats share, and each of those things as an `items` row `near` the names it says. The person's records are there only for a caller who may read `/v1/history`; anyone else gets the videos. — Gateway 0.147.0+. */
   wholeGraph(id: string, query?: { limit?: number }, opts?: RequestOptions): Promise<T.KbWholeGraph> {

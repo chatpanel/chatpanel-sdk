@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.76.0
+  version: 0.77.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -2873,6 +2873,33 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/KbChanges' }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/kb/{id}/score:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' }, description: The base id. }
+    post:
+      operationId: knowledge.score
+      tags: [knowledge]
+      summary: Score an extraction against known answers, and name the stage that lost each one.
+      description: |
+        By code, no model. Each known field is `right`, `partial`, `wrong`, `missed`, `invented`, `error` or
+        `not_run`; a value the documents state and the run did not give is followed to where it was `lost`
+        (`search`, `read`, `propose`, `check`, `confirm`) — exactly, when the run was asked for its `steps`.
+        With `before`, an earlier score, `change` says what was fixed and what was broken.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.206.0'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/KbScoreRequest' }
+      responses:
+        '200':
+          description: The score.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KbScore' }
         '400': { $ref: '#/components/responses/Error' }
         '404': { $ref: '#/components/responses/Error' }
   /v1/kb/{id}/graph:
@@ -6368,6 +6395,48 @@ components:
         unit: { type: string }
         terms: { type: array, maxItems: 12, items: { type: string }, description: "Other words documents use for it." }
         sameAs: { type: string, description: "The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+)." }
+    KbKnownValue:
+      type: object
+      required: [value]
+      properties:
+        value: { description: "As the documents state it." }
+        appliesTo: { type: string }
+        url: { type: string, description: "The address of the document that states it — outlives the index, as a passage id does not." }
+        doc: { type: string }
+        page: { type: integer }
+    KbScoreRequest:
+      type: object
+      required: [known, fields]
+      properties:
+        known:
+          type: array
+          maxItems: 5000
+          description: "The answers a person has checked, one entry a field."
+          items:
+            type: object
+            required: [id]
+            properties:
+              id: { type: string }
+              values: { type: array, items: { $ref: '#/components/schemas/KbKnownValue' }, description: "Every value the documents state; `[]` when they state none." }
+              not: { type: array, items: { $ref: '#/components/schemas/KbKnownValue' }, description: "Values looked at and found wrong." }
+        fields: { type: array, maxItems: 5000, items: { $ref: '#/components/schemas/KbExtractResult' }, description: "What `knowledge.extract` returned." }
+        before: { $ref: '#/components/schemas/KbScore' }
+    KbScore:
+      type: object
+      required: [rows]
+      properties:
+        rows:
+          type: array
+          items:
+            type: object
+            required: [id, result]
+            properties:
+              id: { type: string }
+              result: { type: string, enum: [right, partial, wrong, missed, invented, error, not_run] }
+              missing: { type: array, items: { type: object, additionalProperties: true }, description: "`{ value, lost, why?, rank? }` for each value not given." }
+              wrong: { type: array, items: {}, description: "Values given that are not among the known ones." }
+        report: { type: object, additionalProperties: true, description: "`results` by kind, `found` (share of the known values), `right` (share of the fields), `lost` by stage." }
+        change: { type: object, additionalProperties: true, description: "Against `before`: `fixed`, `broken`, `same`, and `ok` — nothing that was right is lost." }
     KbExtractCase:
       type: object
       required: [id]
@@ -6391,6 +6460,7 @@ components:
               - { $ref: '#/components/schemas/KbExtractCase' }
         scope: { type: string, maxLength: 300, description: "What every field is about, in the documents' words — searched, and told to the model." }
         model: { type: string, description: "A model (from `GET /v1/models`) that reads; token-gated. None: the map of evidence." }
+        steps: { type: boolean, default: false, description: "Record in each field's `trace.steps` what every stage was given and passed on: what the search found and by which lanes, which passages the model was shown, what it proposed and why a value was refused (gateway 0.206.0+)." }
         checkModel: { type: string, description: "Another model for the second look — a very small one calls all its own values right." }
         docs: { type: array, maxItems: 1000, items: { type: string }, description: "Only these documents." }
         filters: { $ref: '#/components/schemas/KbFilters' }

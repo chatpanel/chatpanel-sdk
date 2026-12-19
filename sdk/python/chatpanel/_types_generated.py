@@ -962,6 +962,29 @@ class KbExtractField(TypedDict, total=False):
     sameAs: NotRequired[str]  # The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+).
 
 
+class KbKnownValue(TypedDict, total=False):
+    """KbKnownValue"""
+    value: Any  # As the documents state it.
+    appliesTo: NotRequired[str]
+    url: NotRequired[str]  # The address of the document that states it — outlives the index, as a passage id does not.
+    doc: NotRequired[str]
+    page: NotRequired[int]
+
+
+class KbScoreRequest(TypedDict, total=False):
+    """KbScoreRequest"""
+    known: List[Dict[str, Any]]  # The answers a person has checked, one entry a field.
+    fields: List["KbExtractResult"]  # What `knowledge.extract` returned.
+    before: NotRequired["KbScore"]
+
+
+class KbScore(TypedDict, total=False):
+    """KbScore"""
+    rows: List[Dict[str, Any]]
+    report: NotRequired[Dict[str, Any]]  # `results` by kind, `found` (share of the known values), `right` (share of the fields), `lost` by stage.
+    change: NotRequired[Dict[str, Any]]  # Against `before`: `fixed`, `broken`, `same`, and `ok` — nothing that was right is lost.
+
+
 class KbExtractCase(TypedDict, total=False):
     """KbExtractCase"""
     id: str
@@ -976,6 +999,7 @@ class KbExtractRequest(TypedDict, total=False):
     cases: NotRequired[List[Union[str, "KbExtractCase"]]]  # What every field is wanted for — plans, regions, models: a name, or `{ id, names }` where the documents write one several ways. Each is answered by itself (gateway 0.204.0+).
     scope: NotRequired[str]  # What every field is about, in the documents' words — searched, and told to the model.
     model: NotRequired[str]  # A model (from `GET /v1/models`) that reads; token-gated. None: the map of evidence.
+    steps: NotRequired[bool]  # Record in each field's `trace.steps` what every stage was given and passed on: what the search found and by which lanes, which passages the model was shown, what it proposed and why a value was refused (gateway 0.206.0+).
     checkModel: NotRequired[str]  # Another model for the second look — a very small one calls all its own values right.
     docs: NotRequired[List[str]]  # Only these documents.
     filters: NotRequired["KbFilters"]
