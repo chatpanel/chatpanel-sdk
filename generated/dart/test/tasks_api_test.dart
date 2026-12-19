@@ -95,7 +95,7 @@ void main() {
       // TODO
     });
 
-    // Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed.
+    // Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed, and `text` while a task's model writes.
     //
     //Future<String> tasksStream() async
     test('test tasksStream', () async {

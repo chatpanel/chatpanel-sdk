@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.69.0
+  version: 0.70.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -1561,14 +1561,15 @@ paths:
               x-chatpanel-frame:
                 $ref: "#/components/schemas/TasksStreamEvent"
           description: "`data: { type: hello, at }`, then `data: { type: task, id,\
-            \ removed }` per change; a comment ping every 25 s."
+            \ removed }` per change and `data: { type: text, id, text }` while a task's\
+            \ model writes (0.191.0+); a comment ping every 25 s."
         "403":
           $ref: "#/components/responses/Forbidden"
       security:
       - gatewayToken: []
       - tokenHeader: []
       summary: "Task changes, pushed — `hello` once, then a `task` notice whenever\
-        \ one is created, moves or is removed."
+        \ one is created, moves or is removed, and `text` while a task's model writes."
       tags:
       - tasks
       x-chatpanel-stream: sse
@@ -14974,19 +14975,27 @@ components:
     TasksStreamEvent:
       properties:
         type:
+          description: "`text` (gateway 0.191.0+) is what a running task's model is\
+            \ writing now — live, never stored; skip it if you only need moves."
           enum:
           - hello
           - task
+          - text
           type: string
         at:
           description: On `hello`.
           format: int64
           type: integer
         id:
-          description: The task that changed.
+          description: The task that changed
           type: string
         removed:
           type: boolean
+        text:
+          description: "On `text`: the words so far in the model's current reply —\
+            \ its narration, or the answer it is writing. Each frame replaces the\
+            \ last."
+          type: string
       required:
       - type
     TaskEvent:

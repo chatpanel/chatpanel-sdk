@@ -416,7 +416,7 @@ class TasksApi:
         return self._rt.request(OPERATIONS["tasks.create"], path={}, query=query, headers=headers, body=body, timeout=timeout)
 
     def stream(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Iterator[SseFrame["T.TasksStreamEvent"]]:
-        """Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed. — Requires the gateway token. Gateway 0.187.0+."""
+        """Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed, and `text` while a task's model writes. — Requires the gateway token. Gateway 0.187.0+."""
         return self._rt.stream(OPERATIONS["tasks.stream"], path={}, query=None, headers=headers, timeout=timeout)
 
     def show(self, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:

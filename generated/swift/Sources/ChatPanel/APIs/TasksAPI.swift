@@ -554,7 +554,7 @@ open class TasksAPI {
     }
 
     /**
-     Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed.
+     Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed, and `text` while a task's model writes.
      
      - parameter apiConfiguration: The configuration for the http request.
      - returns: String
@@ -564,7 +564,7 @@ open class TasksAPI {
     }
 
     /**
-     Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed.
+     Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed, and `text` while a task's model writes.
      - GET /v1/tasks/stream
      - API Key:
        - type: apiKey X-ChatPanel-Token (HEADER)

@@ -33,7 +33,7 @@ class TasksStreamEventTest : ShouldSpec() {
         // uncomment below to create an instance of TasksStreamEvent
         //val modelInstance = TasksStreamEvent()
 
-        // to test the property `type`
+        // to test the property `type` - `text` (gateway 0.191.0+) is what a running task's model is writing now — live, never stored; skip it if you only need moves.
         should("test type") {
             // uncomment below to test the property
             //modelInstance.type shouldBe ("TODO")
@@ -45,7 +45,7 @@ class TasksStreamEventTest : ShouldSpec() {
             //modelInstance.at shouldBe ("TODO")
         }
 
-        // to test the property `id` - The task that changed.
+        // to test the property `id` - The task that changed
         should("test id") {
             // uncomment below to test the property
             //modelInstance.id shouldBe ("TODO")
@@ -55,6 +55,12 @@ class TasksStreamEventTest : ShouldSpec() {
         should("test removed") {
             // uncomment below to test the property
             //modelInstance.removed shouldBe ("TODO")
+        }
+
+        // to test the property `text` - On `text`: the words so far in the model's current reply — its narration, or the answer it is writing. Each frame replaces the last.
+        should("test text") {
+            // uncomment below to test the property
+            //modelInstance.text shouldBe ("TODO")
         }
 
     }

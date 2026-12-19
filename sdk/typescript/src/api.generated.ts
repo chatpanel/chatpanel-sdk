@@ -454,7 +454,7 @@ export class TasksApi {
   }> {
     return this.rt.request(OPERATIONS["tasks.create"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
   }
-  /** Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed. — Requires the gateway token. Gateway 0.187.0+. */
+  /** Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed, and `text` while a task's model writes. — Requires the gateway token. Gateway 0.187.0+. */
   stream(opts?: RequestOptions): AsyncIterable<SseFrame<T.TasksStreamEvent>> {
     return this.rt.stream<T.TasksStreamEvent>(OPERATIONS["tasks.stream"], { path: {  }, query: undefined, headers: opts?.headers, opts });
   }

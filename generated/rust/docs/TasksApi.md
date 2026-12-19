@@ -16,7 +16,7 @@ Method | HTTP request | Description
 [**tasks_show**](TasksApi.md#tasks_show) | **POST** /v1/tasks/show | Show a task's browser window on this computer — never from another device.
 [**tasks_steer**](TasksApi.md#tasks_steer) | **POST** /v1/tasks/{taskId}/steer | Tell a task something while it runs; it reads it at its next step.
 [**tasks_stop**](TasksApi.md#tasks_stop) | **POST** /v1/tasks/{taskId}/stop | Stop a task, in any state that is not already final.
-[**tasks_stream**](TasksApi.md#tasks_stream) | **GET** /v1/tasks/stream | Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed.
+[**tasks_stream**](TasksApi.md#tasks_stream) | **GET** /v1/tasks/stream | Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed, and `text` while a task's model writes.
 
 
 
@@ -367,7 +367,7 @@ Name | Type | Description  | Required | Notes
 ## tasks_stream
 
 > String tasks_stream()
-Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed.
+Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed, and `text` while a task's model writes.
 
 ### Parameters
 

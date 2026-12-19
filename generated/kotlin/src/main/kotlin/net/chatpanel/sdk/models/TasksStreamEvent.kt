@@ -30,15 +30,17 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
- * @param type 
+ * @param type `text` (gateway 0.191.0+) is what a running task's model is writing now — live, never stored; skip it if you only need moves.
  * @param at On `hello`.
- * @param id The task that changed.
+ * @param id The task that changed
  * @param removed 
+ * @param text On `text`: the words so far in the model's current reply — its narration, or the answer it is writing. Each frame replaces the last.
  */
 
 
 data class TasksStreamEvent (
 
+    /* `text` (gateway 0.191.0+) is what a running task's model is writing now — live, never stored; skip it if you only need moves. */
     @Json(name = "type")
     val type: TasksStreamEvent.Type,
 
@@ -46,24 +48,29 @@ data class TasksStreamEvent (
     @Json(name = "at")
     val at: kotlin.Long? = null,
 
-    /* The task that changed. */
+    /* The task that changed */
     @Json(name = "id")
     val id: kotlin.String? = null,
 
     @Json(name = "removed")
-    val removed: kotlin.Boolean? = null
+    val removed: kotlin.Boolean? = null,
+
+    /* On `text`: the words so far in the model's current reply — its narration, or the answer it is writing. Each frame replaces the last. */
+    @Json(name = "text")
+    val text: kotlin.String? = null
 
 ) {
 
     /**
-     * 
+     * `text` (gateway 0.191.0+) is what a running task's model is writing now — live, never stored; skip it if you only need moves.
      *
-     * Values: hello,task
+     * Values: hello,task,text
      */
     @JsonClass(generateAdapter = false)
     enum class Type(val value: kotlin.String) {
         @Json(name = "hello") hello("hello"),
-        @Json(name = "task") task("task");
+        @Json(name = "task") task("task"),
+        @Json(name = "text") text("text");
     }
 
 }

@@ -1535,10 +1535,11 @@ class AgentBrowserStatus(TypedDict, total=False):
 
 class TasksStreamEvent(TypedDict, total=False):
     """TasksStreamEvent"""
-    type: Literal["hello", "task"]
+    type: Literal["hello", "task", "text"]  # `text` (gateway 0.191.0+) is what a running task's model is writing now — live, never stored; skip it if you only need moves.
     at: NotRequired[int]  # On `hello`.
-    id: NotRequired[str]  # The task that changed.
+    id: NotRequired[str]  # The task that changed
     removed: NotRequired[bool]
+    text: NotRequired[str]  # On `text`: the words so far in the model's current reply — its narration, or the answer it is writing. Each frame replaces the last.
 
 
 class TaskEvent(TypedDict, total=False):

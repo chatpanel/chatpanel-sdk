@@ -4,10 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**r#type** | **Type** |  (enum: hello, task) | 
+**r#type** | **Type** | `text` (gateway 0.191.0+) is what a running task's model is writing now — live, never stored; skip it if you only need moves. (enum: hello, task, text) | 
 **at** | Option<**i64**> | On `hello`. | [optional]
-**id** | Option<**String**> | The task that changed. | [optional]
+**id** | Option<**String**> | The task that changed | [optional]
 **removed** | Option<**bool**> |  | [optional]
+**text** | Option<**String**> | On `text`: the words so far in the model's current reply — its narration, or the answer it is writing. Each frame replaces the last. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

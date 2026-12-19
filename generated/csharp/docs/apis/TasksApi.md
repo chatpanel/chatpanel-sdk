@@ -16,7 +16,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**TasksShow**](TasksApi.md#tasksshow) | **POST** /v1/tasks/show | Show a task&#39;s browser window on this computer — never from another device. |
 | [**TasksSteer**](TasksApi.md#taskssteer) | **POST** /v1/tasks/{taskId}/steer | Tell a task something while it runs; it reads it at its next step. |
 | [**TasksStop**](TasksApi.md#tasksstop) | **POST** /v1/tasks/{taskId}/stop | Stop a task, in any state that is not already final. |
-| [**TasksStream**](TasksApi.md#tasksstream) | **GET** /v1/tasks/stream | Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed. |
+| [**TasksStream**](TasksApi.md#tasksstream) | **GET** /v1/tasks/stream | Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed, and &#x60;text&#x60; while a task&#39;s model writes. |
 
 <a id="tasksanswer"></a>
 # **TasksAnswer**
@@ -471,7 +471,7 @@ Stop a task, in any state that is not already final.
 # **TasksStream**
 > string TasksStream ()
 
-Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed.
+Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed, and `text` while a task's model writes.
 
 
 ### Parameters
@@ -493,7 +493,7 @@ This endpoint does not need any parameter.
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | &#x60;data: { type: hello, at }&#x60;, then &#x60;data: { type: task, id, removed }&#x60; per change; a comment ping every 25 s. |  -  |
+| **200** | &#x60;data: { type: hello, at }&#x60;, then &#x60;data: { type: task, id, removed }&#x60; per change and &#x60;data: { type: text, id, text }&#x60; while a task&#39;s model writes (0.191.0+); a comment ping every 25 s. |  -  |
 | **403** | The caller lacks the token this route needs. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)

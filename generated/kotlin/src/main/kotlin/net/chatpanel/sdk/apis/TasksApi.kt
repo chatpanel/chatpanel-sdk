@@ -964,7 +964,7 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
 
     /**
      * GET /v1/tasks/stream
-     * Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed.
+     * Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed, and &#x60;text&#x60; while a task&#39;s model writes.
      * 
      * @return kotlin.String
      * @throws IllegalStateException If the request is not correctly configured
@@ -995,7 +995,7 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
 
     /**
      * GET /v1/tasks/stream
-     * Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed.
+     * Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed, and &#x60;text&#x60; while a task&#39;s model writes.
      * 
      * @return ApiResponse<kotlin.String?>
      * @throws IllegalStateException If the request is not correctly configured

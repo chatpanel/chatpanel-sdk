@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.69.0
+- API version: 0.70.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.69.0</version>
+  <version>0.70.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.69.0"
+compile "net.chatpanel:chatpanel-sdk:0.70.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.69.0.jar`
+- `target/chatpanel-sdk-0.70.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -478,8 +478,8 @@ Class | Method | HTTP request | Description
 *TasksApi* | [**tasksSteerWithHttpInfo**](docs/TasksApi.md#tasksSteerWithHttpInfo) | **POST** /v1/tasks/{taskId}/steer | Tell a task something while it runs; it reads it at its next step.
 *TasksApi* | [**tasksStop**](docs/TasksApi.md#tasksStop) | **POST** /v1/tasks/{taskId}/stop | Stop a task, in any state that is not already final.
 *TasksApi* | [**tasksStopWithHttpInfo**](docs/TasksApi.md#tasksStopWithHttpInfo) | **POST** /v1/tasks/{taskId}/stop | Stop a task, in any state that is not already final.
-*TasksApi* | [**tasksStream**](docs/TasksApi.md#tasksStream) | **GET** /v1/tasks/stream | Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed.
-*TasksApi* | [**tasksStreamWithHttpInfo**](docs/TasksApi.md#tasksStreamWithHttpInfo) | **GET** /v1/tasks/stream | Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed.
+*TasksApi* | [**tasksStream**](docs/TasksApi.md#tasksStream) | **GET** /v1/tasks/stream | Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed, and &#x60;text&#x60; while a task&#39;s model writes.
+*TasksApi* | [**tasksStreamWithHttpInfo**](docs/TasksApi.md#tasksStreamWithHttpInfo) | **GET** /v1/tasks/stream | Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed, and &#x60;text&#x60; while a task&#39;s model writes.
 *TeamsApi* | [**teamsAnswer**](docs/TeamsApi.md#teamsAnswer) | **POST** /v1/teams/runs/{runId}/answer | A person answers an ask on the board.
 *TeamsApi* | [**teamsAnswerWithHttpInfo**](docs/TeamsApi.md#teamsAnswerWithHttpInfo) | **POST** /v1/teams/runs/{runId}/answer | A person answers an ask on the board.
 *TeamsApi* | [**teamsAppendRunEvents**](docs/TeamsApi.md#teamsAppendRunEvents) | **POST** /v1/teams/runs/{runId}/events | The running client appends events.

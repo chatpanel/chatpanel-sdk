@@ -12,19 +12,24 @@ public struct TasksStreamEvent: Sendable, Codable, Hashable {
     public enum ModelType: String, Sendable, Codable, CaseIterable {
         case hello = "hello"
         case task = "task"
+        case text = "text"
     }
+    /** `text` (gateway 0.191.0+) is what a running task's model is writing now — live, never stored; skip it if you only need moves. */
     public var type: ModelType
     /** On `hello`. */
     public var at: Int64?
-    /** The task that changed. */
+    /** The task that changed */
     public var id: String?
     public var removed: Bool?
+    /** On `text`: the words so far in the model's current reply — its narration, or the answer it is writing. Each frame replaces the last. */
+    public var text: String?
 
-    public init(type: ModelType, at: Int64? = nil, id: String? = nil, removed: Bool? = nil) {
+    public init(type: ModelType, at: Int64? = nil, id: String? = nil, removed: Bool? = nil, text: String? = nil) {
         self.type = type
         self.at = at
         self.id = id
         self.removed = removed
+        self.text = text
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -32,6 +37,7 @@ public struct TasksStreamEvent: Sendable, Codable, Hashable {
         case at
         case id
         case removed
+        case text
     }
 
     // Encodable protocol methods
@@ -42,6 +48,7 @@ public struct TasksStreamEvent: Sendable, Codable, Hashable {
         try container.encodeIfPresent(at, forKey: .at)
         try container.encodeIfPresent(id, forKey: .id)
         try container.encodeIfPresent(removed, forKey: .removed)
+        try container.encodeIfPresent(text, forKey: .text)
     }
 }
 

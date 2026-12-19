@@ -28,8 +28,8 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**tasksSteerWithHttpInfo**](TasksApi.md#tasksSteerWithHttpInfo) | **POST** /v1/tasks/{taskId}/steer | Tell a task something while it runs; it reads it at its next step. |
 | [**tasksStop**](TasksApi.md#tasksStop) | **POST** /v1/tasks/{taskId}/stop | Stop a task, in any state that is not already final. |
 | [**tasksStopWithHttpInfo**](TasksApi.md#tasksStopWithHttpInfo) | **POST** /v1/tasks/{taskId}/stop | Stop a task, in any state that is not already final. |
-| [**tasksStream**](TasksApi.md#tasksStream) | **GET** /v1/tasks/stream | Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed. |
-| [**tasksStreamWithHttpInfo**](TasksApi.md#tasksStreamWithHttpInfo) | **GET** /v1/tasks/stream | Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed. |
+| [**tasksStream**](TasksApi.md#tasksStream) | **GET** /v1/tasks/stream | Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed, and &#x60;text&#x60; while a task&#39;s model writes. |
+| [**tasksStreamWithHttpInfo**](TasksApi.md#tasksStreamWithHttpInfo) | **GET** /v1/tasks/stream | Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed, and &#x60;text&#x60; while a task&#39;s model writes. |
 
 
 
@@ -1951,7 +1951,7 @@ ApiResponse<[**InlineObject2**](InlineObject2.md)>
 
 > String tasksStream()
 
-Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed.
+Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed, and &#x60;text&#x60; while a task&#39;s model writes.
 
 ### Example
 
@@ -2015,14 +2015,14 @@ This endpoint does not need any parameter.
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | &#x60;data: { type: hello, at }&#x60;, then &#x60;data: { type: task, id, removed }&#x60; per change; a comment ping every 25 s. |  -  |
+| **200** | &#x60;data: { type: hello, at }&#x60;, then &#x60;data: { type: task, id, removed }&#x60; per change and &#x60;data: { type: text, id, text }&#x60; while a task&#39;s model writes (0.191.0+); a comment ping every 25 s. |  -  |
 | **403** | The caller lacks the token this route needs. |  -  |
 
 ## tasksStreamWithHttpInfo
 
 > ApiResponse<String> tasksStreamWithHttpInfo()
 
-Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed.
+Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed, and &#x60;text&#x60; while a task&#39;s model writes.
 
 ### Example
 
@@ -2089,6 +2089,6 @@ ApiResponse<**String**>
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | &#x60;data: { type: hello, at }&#x60;, then &#x60;data: { type: task, id, removed }&#x60; per change; a comment ping every 25 s. |  -  |
+| **200** | &#x60;data: { type: hello, at }&#x60;, then &#x60;data: { type: task, id, removed }&#x60; per change and &#x60;data: { type: text, id, text }&#x60; while a task&#39;s model writes (0.191.0+); a comment ping every 25 s. |  -  |
 | **403** | The caller lacks the token this route needs. |  -  |
 

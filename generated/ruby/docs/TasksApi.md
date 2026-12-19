@@ -16,7 +16,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**tasks_show**](TasksApi.md#tasks_show) | **POST** /v1/tasks/show | Show a task&#39;s browser window on this computer — never from another device. |
 | [**tasks_steer**](TasksApi.md#tasks_steer) | **POST** /v1/tasks/{taskId}/steer | Tell a task something while it runs; it reads it at its next step. |
 | [**tasks_stop**](TasksApi.md#tasks_stop) | **POST** /v1/tasks/{taskId}/stop | Stop a task, in any state that is not already final. |
-| [**tasks_stream**](TasksApi.md#tasks_stream) | **GET** /v1/tasks/stream | Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed. |
+| [**tasks_stream**](TasksApi.md#tasks_stream) | **GET** /v1/tasks/stream | Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed, and &#x60;text&#x60; while a task&#39;s model writes. |
 
 
 ## tasks_answer
@@ -901,7 +901,7 @@ end
 
 > String tasks_stream
 
-Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed.
+Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed, and `text` while a task's model writes.
 
 ### Examples
 
@@ -922,7 +922,7 @@ end
 api_instance = ChatPanel::TasksApi.new
 
 begin
-  # Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed.
+  # Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed, and `text` while a task's model writes.
   result = api_instance.tasks_stream
   p result
 rescue ChatPanel::ApiError => e
@@ -938,7 +938,7 @@ This returns an Array which contains the response data, status code and headers.
 
 ```ruby
 begin
-  # Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed.
+  # Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed, and `text` while a task's model writes.
   data, status_code, headers = api_instance.tasks_stream_with_http_info
   p status_code # => 2xx
   p headers # => { ... }

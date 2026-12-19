@@ -2204,12 +2204,15 @@ export interface AgentBrowserStatus {
 }
 
 export interface TasksStreamEvent {
-  type: "hello" | "task";
+  /** `text` (gateway 0.191.0+) is what a running task's model is writing now — live, never stored; skip it if you only need moves. */
+  type: "hello" | "task" | "text";
   /** On `hello`. */
   at?: number;
-  /** The task that changed. */
+  /** The task that changed */
   id?: string;
   removed?: boolean;
+  /** On `text`: the words so far in the model's current reply — its narration, or the answer it is writing. Each frame replaces the last. */
+  text?: string;
 }
 
 export interface TaskEvent {

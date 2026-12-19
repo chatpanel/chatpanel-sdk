@@ -12,26 +12,32 @@ part 'tasks_stream_event.g.dart';
 /// TasksStreamEvent
 ///
 /// Properties:
-/// * [type] 
+/// * [type] - `text` (gateway 0.191.0+) is what a running task's model is writing now — live, never stored; skip it if you only need moves.
 /// * [at] - On `hello`.
-/// * [id] - The task that changed.
+/// * [id] - The task that changed
 /// * [removed] 
+/// * [text] - On `text`: the words so far in the model's current reply — its narration, or the answer it is writing. Each frame replaces the last.
 @BuiltValue()
 abstract class TasksStreamEvent implements Built<TasksStreamEvent, TasksStreamEventBuilder> {
+  /// `text` (gateway 0.191.0+) is what a running task's model is writing now — live, never stored; skip it if you only need moves.
   @BuiltValueField(wireName: r'type')
   TasksStreamEventTypeEnum get type;
-  // enum typeEnum {  hello,  task,  };
+  // enum typeEnum {  hello,  task,  text,  };
 
   /// On `hello`.
   @BuiltValueField(wireName: r'at')
   int? get at;
 
-  /// The task that changed.
+  /// The task that changed
   @BuiltValueField(wireName: r'id')
   String? get id;
 
   @BuiltValueField(wireName: r'removed')
   bool? get removed;
+
+  /// On `text`: the words so far in the model's current reply — its narration, or the answer it is writing. Each frame replaces the last.
+  @BuiltValueField(wireName: r'text')
+  String? get text;
 
   TasksStreamEvent._();
 
@@ -80,6 +86,13 @@ class _$TasksStreamEventSerializer implements PrimitiveSerializer<TasksStreamEve
       yield serializers.serialize(
         object.removed,
         specifiedType: const FullType(bool),
+      );
+    }
+    if (object.text != null) {
+      yield r'text';
+      yield serializers.serialize(
+        object.text,
+        specifiedType: const FullType(String),
       );
     }
   }
@@ -136,6 +149,14 @@ class _$TasksStreamEventSerializer implements PrimitiveSerializer<TasksStreamEve
           if (valueDes == null) continue;
           result.removed = valueDes;
           break;
+        case r'text':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.text = valueDes;
+          break;
         default:
           unhandled.add(key);
           unhandled.add(value);
@@ -166,12 +187,15 @@ class _$TasksStreamEventSerializer implements PrimitiveSerializer<TasksStreamEve
 }
 
 
+/// `text` (gateway 0.191.0+) is what a running task's model is writing now — live, never stored; skip it if you only need moves.
 class TasksStreamEventTypeEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'hello')
   static const TasksStreamEventTypeEnum hello = _$tasksStreamEventTypeEnum_hello;
   @BuiltValueEnumConst(wireName: r'task')
   static const TasksStreamEventTypeEnum task = _$tasksStreamEventTypeEnum_task;
+  @BuiltValueEnumConst(wireName: r'text')
+  static const TasksStreamEventTypeEnum text = _$tasksStreamEventTypeEnum_text;
 
   static Serializer<TasksStreamEventTypeEnum> get serializer => _$tasksStreamEventTypeEnumSerializer;
 

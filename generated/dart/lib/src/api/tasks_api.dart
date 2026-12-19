@@ -1190,7 +1190,7 @@ class TasksApi {
     );
   }
 
-  /// Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed.
+  /// Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed, and &#x60;text&#x60; while a task&#39;s model writes.
   /// 
   ///
   /// Parameters:

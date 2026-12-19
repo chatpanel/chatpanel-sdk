@@ -4,10 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Type** | **string** |  | 
+**Type** | **string** | &#x60;text&#x60; (gateway 0.191.0+) is what a running task&#39;s model is writing now — live, never stored; skip it if you only need moves. | 
 **At** | Pointer to **int64** | On &#x60;hello&#x60;. | [optional] 
-**Id** | Pointer to **string** | The task that changed. | [optional] 
+**Id** | Pointer to **string** | The task that changed | [optional] 
 **Removed** | Pointer to **bool** |  | [optional] 
+**Text** | Pointer to **string** | On &#x60;text&#x60;: the words so far in the model&#39;s current reply — its narration, or the answer it is writing. Each frame replaces the last. | [optional] 
 
 ## Methods
 
@@ -122,6 +123,31 @@ SetRemoved sets Removed field to given value.
 `func (o *TasksStreamEvent) HasRemoved() bool`
 
 HasRemoved returns a boolean if a field has been set.
+
+### GetText
+
+`func (o *TasksStreamEvent) GetText() string`
+
+GetText returns the Text field if non-nil, zero value otherwise.
+
+### GetTextOk
+
+`func (o *TasksStreamEvent) GetTextOk() (*string, bool)`
+
+GetTextOk returns a tuple with the Text field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetText
+
+`func (o *TasksStreamEvent) SetText(v string)`
+
+SetText sets Text field to given value.
+
+### HasText
+
+`func (o *TasksStreamEvent) HasText() bool`
+
+HasText returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

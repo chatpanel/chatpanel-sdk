@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.69.0
+  version: 0.70.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -1038,14 +1038,14 @@ paths:
     get:
       operationId: tasks.stream
       tags: [tasks]
-      summary: Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed.
+      summary: Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed, and `text` while a task's model writes.
       x-chatpanel-stream: sse
       x-chatpanel-auth: token
       security: [{ gatewayToken: [] }, { tokenHeader: [] }]
       x-chatpanel-since: '0.187.0'
       responses:
         '200':
-          description: '`data: { type: hello, at }`, then `data: { type: task, id, removed }` per change; a comment ping every 25 s.'
+          description: '`data: { type: hello, at }`, then `data: { type: task, id, removed }` per change and `data: { type: text, id, text }` while a task''s model writes (0.191.0+); a comment ping every 25 s.'
           content:
             text/event-stream:
               schema: { type: string }
@@ -7066,10 +7066,11 @@ components:
       type: object
       required: [type]
       properties:
-        type: { type: string, enum: [hello, task] }
+        type: { type: string, enum: [hello, task, text], description: '`text` (gateway 0.191.0+) is what a running task''s model is writing now — live, never stored; skip it if you only need moves.' }
         at: { type: integer, format: int64, description: On `hello`. }
-        id: { type: string, description: The task that changed. }
+        id: { type: string, description: The task that changed, or whose model is writing. }
         removed: { type: boolean }
+        text: { type: string, description: 'On `text`: the words so far in the model''s current reply — its narration, or the answer it is writing. Each frame replaces the last.' }
     TaskEvent:
       type: object
       required: [type, task, summary]

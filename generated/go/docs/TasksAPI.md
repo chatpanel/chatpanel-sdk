@@ -16,7 +16,7 @@ Method | HTTP request | Description
 [**TasksShow**](TasksAPI.md#TasksShow) | **Post** /v1/tasks/show | Show a task&#39;s browser window on this computer — never from another device.
 [**TasksSteer**](TasksAPI.md#TasksSteer) | **Post** /v1/tasks/{taskId}/steer | Tell a task something while it runs; it reads it at its next step.
 [**TasksStop**](TasksAPI.md#TasksStop) | **Post** /v1/tasks/{taskId}/stop | Stop a task, in any state that is not already final.
-[**TasksStream**](TasksAPI.md#TasksStream) | **Get** /v1/tasks/stream | Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed.
+[**TasksStream**](TasksAPI.md#TasksStream) | **Get** /v1/tasks/stream | Task changes, pushed — &#x60;hello&#x60; once, then a &#x60;task&#x60; notice whenever one is created, moves or is removed, and &#x60;text&#x60; while a task&#39;s model writes.
 
 
 
@@ -840,7 +840,7 @@ Name | Type | Description  | Notes
 
 > string TasksStream(ctx).Execute()
 
-Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed.
+Task changes, pushed — `hello` once, then a `task` notice whenever one is created, moves or is removed, and `text` while a task's model writes.
 
 ### Example
 
