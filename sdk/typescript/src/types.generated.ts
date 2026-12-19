@@ -1471,6 +1471,8 @@ export interface KbPassage {
   cite?: string;
   /** Its document's. */
   tags?: Array<string>;
+  /** Words a law removes, printed `((like this))`, followed across the passages they were cut into: `all` — nothing in this one is in force (a search puts it after what is, an extraction does not read it); `start` — it begins inside a removal that ends within it. Absent otherwise. */
+  struck?: "all" | "start";
   /** What it is from: a document's type, or `meeting`, `note`, `chat` in the Library. */
   type?: string;
   /** Of one of the person's records, as a model is told it: `meeting, 2026-11-03`. */

@@ -988,6 +988,7 @@ class KbPassage(TypedDict, total=False):
     via: NotRequired[List[str]]  # For a graph hit: the node(s) it was reached through.
     cite: NotRequired[str]  # As the model is told to write it: `[report.pdf p.12]`.
     tags: NotRequired[List[str]]  # Its document's.
+    struck: NotRequired[Literal["all", "start"]]  # Words a law removes, printed `((like this))`, followed across the passages they were cut into: `all` — nothing in this one is in force (a search puts it after what is, an extraction does not read it); `start` — it begins inside a removal that ends within it. Absent otherwise.
     type: NotRequired[str]  # What it is from: a document's type, or `meeting`, `note`, `chat` in the Library.
     origin: NotRequired[str]  # Of one of the person's records, as a model is told it: `meeting, 2026-11-03`.
     date: NotRequired[int]  # Of one of the person's records.

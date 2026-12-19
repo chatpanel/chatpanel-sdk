@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.78.0
+  version: 0.79.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -6488,6 +6488,11 @@ components:
         via: { type: array, items: { type: string }, description: "For a graph hit: the node(s) it was reached through." }
         cite: { type: string, description: "As the model is told to write it: `[report.pdf p.12]`." }
         tags: { type: array, items: { type: string }, x-chatpanel-since: '0.207.0', description: "Its document's." }
+        struck:
+          type: string
+          enum: [all, start]
+          x-chatpanel-since: '0.208.0'
+          description: "Words a law removes, printed `((like this))`, followed across the passages they were cut into: `all` — nothing in this one is in force (a search puts it after what is, an extraction does not read it); `start` — it begins inside a removal that ends within it. Absent otherwise."
         type: { type: string, x-chatpanel-since: '0.184.0', description: "What it is from: a document's type, or `meeting`, `note`, `chat` in the Library." }
         origin: { type: string, x-chatpanel-since: '0.184.0', description: "Of one of the person's records, as a model is told it: `meeting, 2026-11-03`." }
         date: { type: integer, format: int64, x-chatpanel-since: '0.184.0', description: "Of one of the person's records." }
