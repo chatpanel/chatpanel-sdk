@@ -865,6 +865,8 @@ export interface KbMark {
   proposed?: boolean | null;
   /** Kept, and never read. */
   excluded?: boolean | null;
+  /** Where the document is published: an http(s) address shown beside its citations, opened at the cited page when it is the PDF. A temporary signed download link is refused. */
+  official?: string | null;
   /** Why it is excluded. */
   why?: string | null;
   /** Pages that say where the rest is, beyond those found; or one found that is none (`off`). Replaces what was said before. */
@@ -1246,6 +1248,8 @@ export interface KbDocument {
   proposed?: boolean;
   /** What its dates rest on (gateway 0.207.0+). */
   basis?: string;
+  /** Where it is published. */
+  official?: string;
   excluded?: boolean;
   standing?: KbStanding;
   /** Another version holds now, or it has ended: kept, and left out of a search that does not ask for it. */

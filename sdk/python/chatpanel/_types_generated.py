@@ -606,6 +606,7 @@ class KbMark(TypedDict, total=False):
     basis: NotRequired[Union[str, None]]  # What the dates rest on.
     proposed: NotRequired[Union[bool, None]]  # Published, not adopted: it holds on no day.
     excluded: NotRequired[Union[bool, None]]  # Kept, and never read.
+    official: NotRequired[Union[str, None]]  # Where the document is published: an http(s) address shown beside its citations, opened at the cited page when it is the PDF. A temporary signed download link is refused.
     why: NotRequired[Union[str, None]]  # Why it is excluded.
     guides: NotRequired[Union[List["KbGuideMark"], None]]  # Pages that say where the rest is, beyond those found; or one found that is none (`off`). Replaces what was said before.
 
@@ -831,6 +832,7 @@ class KbDocument(TypedDict, total=False):
     tags: NotRequired[List[str]]  # The caller's own words for what it is — what `filters.tags`, a policy and `prefer` go by (gateway 0.207.0+).
     proposed: NotRequired[bool]  # Published, not adopted: it holds on no day (gateway 0.207.0+).
     basis: NotRequired[str]  # What its dates rest on (gateway 0.207.0+).
+    official: NotRequired[str]  # Where it is published.
     excluded: NotRequired[bool]
     standing: NotRequired["KbStanding"]
     past: NotRequired[bool]  # Another version holds now, or it has ended: kept, and left out of a search that does not ask for it.

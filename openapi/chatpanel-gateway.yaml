@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.81.0
+  version: 0.82.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -6004,6 +6004,7 @@ components:
         basis: { type: [string, 'null'], maxLength: 300, description: "What the dates rest on." }
         proposed: { type: [boolean, 'null'], description: "Published, not adopted: it holds on no day." }
         excluded: { type: [boolean, 'null'], description: "Kept, and never read." }
+        official: { type: [string, 'null'], maxLength: 2000, x-chatpanel-since: '0.218.0', description: "Where the document is published: an http(s) address shown beside its citations, opened at the cited page when it is the PDF. A temporary signed download link is refused." }
         why: { type: [string, 'null'], maxLength: 300, description: "Why it is excluded." }
         guides: { type: [array, 'null'], maxItems: 50, items: { $ref: '#/components/schemas/KbGuideMark' }, x-chatpanel-since: '0.214.0', description: "Pages that say where the rest is, beyond those found; or one found that is none (`off`). Replaces what was said before." }
     KbMarksRequest:
@@ -6297,6 +6298,7 @@ components:
         tags: { type: array, maxItems: 50, items: { type: string, maxLength: 60 }, description: "The caller's own words for what it is — what `filters.tags`, a policy and `prefer` go by (gateway 0.207.0+)." }
         proposed: { type: boolean, description: "Published, not adopted: it holds on no day (gateway 0.207.0+)." }
         basis: { type: string, maxLength: 300, description: "What its dates rest on (gateway 0.207.0+)." }
+        official: { type: string, description: "Where it is published.", x-chatpanel-since: '0.218.0' }
         excluded: { type: boolean }
         standing: { $ref: '#/components/schemas/KbStanding' }
         past: { type: boolean, description: "Another version holds now, or it has ended: kept, and left out of a search that does not ask for it." }
