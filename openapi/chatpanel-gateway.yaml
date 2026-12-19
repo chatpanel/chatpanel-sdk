@@ -6491,7 +6491,7 @@ components:
         struck:
           type: string
           enum: [all, start]
-          x-chatpanel-since: '0.208.0'
+          x-chatpanel-since: '0.209.0'
           description: "Words a law removes, printed `((like this))`, followed across the passages they were cut into: `all` — nothing in this one is in force (a search puts it after what is, an extraction does not read it); `start` — it begins inside a removal that ends within it. Absent otherwise."
         type: { type: string, x-chatpanel-since: '0.184.0', description: "What it is from: a document's type, or `meeting`, `note`, `chat` in the Library." }
         origin: { type: string, x-chatpanel-since: '0.184.0', description: "Of one of the person's records, as a model is told it: `meeting, 2026-11-03`." }
