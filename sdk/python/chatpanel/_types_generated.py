@@ -1193,6 +1193,7 @@ class KbNoteStatusRequest(TypedDict, total=False):
 class KbEmbedResponse(TypedDict, total=False):
     """KbEmbedResponse"""
     embedded: int
+    left: NotRequired[int]  # Passages still without a vector: a call works for about two minutes, the rest goes on in the background; ask again to wait for more (gateway 0.204.1+).
     vectors: int
     model: NotRequired[str]
     dims: NotRequired[int]

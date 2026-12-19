@@ -1864,6 +1864,8 @@ export interface KbNoteStatusRequest {
 
 export interface KbEmbedResponse {
   embedded: number;
+  /** Passages still without a vector: a call works for about two minutes, the rest goes on in the background; ask again to wait for more (gateway 0.204.1+). */
+  left?: number;
   vectors: number;
   model?: string;
   dims?: number;

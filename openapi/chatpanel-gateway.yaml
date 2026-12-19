@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.75.0
+  version: 0.75.1
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -6776,6 +6776,7 @@ components:
       required: [embedded, vectors, state]
       properties:
         embedded: { type: integer }
+        left: { type: integer, description: "Passages still without a vector: a call works for about two minutes, the rest goes on in the background; ask again to wait for more (gateway 0.204.1+)." }
         vectors: { type: integer }
         model: { type: string }
         dims: { type: integer }
