@@ -1606,8 +1606,10 @@ export interface KbExtractRequest {
   scope?: string;
   /** A model (from `GET /v1/models`) that reads; token-gated. None: the map of evidence. */
   model?: string;
-  /** Record in each field's `trace.steps` what every stage was given and passed on: what the search found and by which lanes, which passages the model was shown, what it proposed and why a value was refused (gateway 0.206.0+). */
-  steps?: boolean;
+  /** Record in each field's `trace.steps` what every stage was given and passed on: what the search found and by which lanes, which passages the model was shown, what it proposed and why a value was refused (gateway 0.206.0+). `text` also keeps each call's `prompt` and the model's `answer`, word for word (gateway 0.210.0+). */
+  steps?: boolean | "text";
+  /** Send each step and each field as it happens. */
+  stream?: boolean;
   /** Another model for the second look — a very small one calls all its own values right. */
   checkModel?: string;
   /** Only these documents. */
@@ -1706,6 +1708,32 @@ export interface KbExtractResponse {
   /** The fields not reached, for the next call's `only`. */
   next: Array<string>;
   model?: string;
+}
+
+/** One frame of a streamed extraction. */
+export interface KbExtractFrame {
+  type: "step" | "field" | "done" | "error";
+  /** On a `step`: it begins, or it is over. */
+  at?: "start" | "end";
+  /** On a `step`: the field's name. */
+  title?: string;
+  /** On a `step`, the field's id; on a `field`, the field as `fields` would hold it. */
+  field?: string | KbExtractResult;
+  /** `stage` (search, read, propose, confirm, seek) and what it was given and passed on; with `steps: text`, the `prompt` too. */
+  step?: {
+    [key: string]: unknown;
+  };
+  /** On `done`. */
+  report?: {
+    [key: string]: unknown;
+  };
+  /** On `done`: the fields not reached. */
+  next?: Array<string>;
+  model?: string;
+  /** On `error`: `message`. */
+  error?: {
+    [key: string]: unknown;
+  };
 }
 
 export interface KbPicturesRequest {

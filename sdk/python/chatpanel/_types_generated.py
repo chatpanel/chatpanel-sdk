@@ -1072,7 +1072,8 @@ class KbExtractRequest(TypedDict, total=False):
     cases: NotRequired[List[Union[str, "KbExtractCase"]]]  # What every field is wanted for — plans, regions, models: a name, or `{ id, names }` where the documents write one several ways. Each is answered by itself (gateway 0.204.0+).
     scope: NotRequired[str]  # What every field is about, in the documents' words — searched, and told to the model.
     model: NotRequired[str]  # A model (from `GET /v1/models`) that reads; token-gated. None: the map of evidence.
-    steps: NotRequired[bool]  # Record in each field's `trace.steps` what every stage was given and passed on: what the search found and by which lanes, which passages the model was shown, what it proposed and why a value was refused (gateway 0.206.0+).
+    steps: NotRequired[Union[bool, Literal["text"]]]  # Record in each field's `trace.steps` what every stage was given and passed on: what the search found and by which lanes, which passages the model was shown, what it proposed and why a value was refused (gateway 0.206.0+). `text` also keeps each call's `prompt` and the model's `answer`, word for word (gateway 0.210.0+).
+    stream: NotRequired[bool]  # Send each step and each field as it happens.
     checkModel: NotRequired[str]  # Another model for the second look — a very small one calls all its own values right.
     docs: NotRequired[List[str]]  # Only these documents.
     filters: NotRequired["KbFilters"]
@@ -1136,6 +1137,19 @@ class KbExtractResponse(TypedDict, total=False):
     report: Dict[str, Any]  # Counts only, no content: fields by state, values refused by reason, calls and time. With `filters.asOf`, `undated` names the documents relied on whose first day nobody stated. With `cases`, `casesLeft` names those time ran out on, field by field. `alike` pairs fields defined in the same words that are not declared `sameAs`.
     next: List[str]  # The fields not reached, for the next call's `only`.
     model: NotRequired[str]
+
+
+class KbExtractFrame(TypedDict, total=False):
+    """One frame of a streamed extraction."""
+    type: Literal["step", "field", "done", "error"]
+    at: NotRequired[Literal["start", "end"]]  # On a `step`: it begins, or it is over.
+    title: NotRequired[str]  # On a `step`: the field's name.
+    field: NotRequired[Union[str, "KbExtractResult"]]  # On a `step`, the field's id; on a `field`, the field as `fields` would hold it.
+    step: NotRequired[Dict[str, Any]]  # `stage` (search, read, propose, confirm, seek) and what it was given and passed on; with `steps: text`, the `prompt` too.
+    report: NotRequired[Dict[str, Any]]  # On `done`.
+    next: NotRequired[List[str]]  # On `done`: the fields not reached.
+    model: NotRequired[str]
+    error: NotRequired[Dict[str, Any]]  # On `error`: `message`.
 
 
 class KbPicturesRequest(TypedDict, total=False):

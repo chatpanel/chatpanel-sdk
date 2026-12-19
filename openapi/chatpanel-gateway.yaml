@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.79.0
+  version: 0.80.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -2778,7 +2778,11 @@ paths:
         its passages ran out while they were still giving values.
         With no `model` the answer is the map — the passages where each field is answered, no model
         called. One call takes 60 fields and about four minutes; `next` names the rest, for `only`.
+        With `stream: true` (gateway 0.210.0+) the answer is `text/event-stream`: a `step` frame as each
+        stage of a field begins and ends, a `field` frame when one is done, then `done` with the report.
+        An older gateway ignores `stream` and answers with JSON, so check its version first.
       x-chatpanel-auth: open
+      x-chatpanel-stream: sse-when-stream
       x-chatpanel-since: '0.199.0'
       requestBody:
         required: true
@@ -2791,6 +2795,9 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/KbExtractResponse' }
+            text/event-stream:
+              schema: { type: string, description: '`data: {frame}` frames; `data: [DONE]` ends it.' }
+              x-chatpanel-frame: { $ref: '#/components/schemas/KbExtractFrame' }
         '400': { $ref: '#/components/responses/Error' }
         '403':
           description: '`model` from a caller without the token (`forbidden`).'
@@ -6609,7 +6616,11 @@ components:
               - { $ref: '#/components/schemas/KbExtractCase' }
         scope: { type: string, maxLength: 300, description: "What every field is about, in the documents' words — searched, and told to the model." }
         model: { type: string, description: "A model (from `GET /v1/models`) that reads; token-gated. None: the map of evidence." }
-        steps: { type: boolean, default: false, description: "Record in each field's `trace.steps` what every stage was given and passed on: what the search found and by which lanes, which passages the model was shown, what it proposed and why a value was refused (gateway 0.206.0+)." }
+        steps:
+          oneOf: [{ type: boolean }, { type: string, enum: [text] }]
+          default: false
+          description: "Record in each field's `trace.steps` what every stage was given and passed on: what the search found and by which lanes, which passages the model was shown, what it proposed and why a value was refused (gateway 0.206.0+). `text` also keeps each call's `prompt` and the model's `answer`, word for word (gateway 0.210.0+)."
+        stream: { type: boolean, default: false, x-chatpanel-since: '0.210.0', description: "Send each step and each field as it happens." }
         checkModel: { type: string, description: "Another model for the second look — a very small one calls all its own values right." }
         docs: { type: array, maxItems: 1000, items: { type: string }, description: "Only these documents." }
         filters: { $ref: '#/components/schemas/KbFilters' }
@@ -6694,6 +6705,22 @@ components:
           additionalProperties: true
         next: { type: array, items: { type: string }, description: "The fields not reached, for the next call's `only`." }
         model: { type: string }
+    KbExtractFrame:
+      type: object
+      required: [type]
+      description: "One frame of a streamed extraction."
+      properties:
+        type: { type: string, enum: [step, field, done, error] }
+        at: { type: string, enum: [start, end], description: "On a `step`: it begins, or it is over." }
+        title: { type: string, description: "On a `step`: the field's name." }
+        field:
+          description: "On a `step`, the field's id; on a `field`, the field as `fields` would hold it."
+          oneOf: [{ type: string }, { $ref: '#/components/schemas/KbExtractResult' }]
+        step: { type: object, additionalProperties: true, description: "`stage` (search, read, propose, confirm, seek) and what it was given and passed on; with `steps: text`, the `prompt` too." }
+        report: { type: object, additionalProperties: true, description: "On `done`." }
+        next: { type: array, items: { type: string }, description: "On `done`: the fields not reached." }
+        model: { type: string }
+        error: { type: object, additionalProperties: true, description: "On `error`: `message`." }
     KbPicturesRequest:
       type: object
       required: [model]
