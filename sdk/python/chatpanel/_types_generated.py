@@ -1203,6 +1203,7 @@ class KbExtractCase(TypedDict, total=False):
     """KbExtractCase"""
     id: str
     names: NotRequired[List[str]]  # Other ways the documents write it, besides the id.
+    places: NotRequired[List[str]]  # The parts of the documents that set it out: a chapter's or a section's number (`23.45`), or the words of a heading. It is looked for there, with the other cases of the same place, and a figure for it printed elsewhere does not end the search.
 
 
 class KbExtractRequest(TypedDict, total=False):
@@ -1210,7 +1211,7 @@ class KbExtractRequest(TypedDict, total=False):
     schema: NotRequired[Dict[str, Any]]  # Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use) and `x-same-as` (the path of the field it repeats) are read too.
     fields: NotRequired[List["KbExtractField"]]
     only: NotRequired[List[str]]  # Only these: an id and everything under it, a pattern (`*.amount`), or a section's title (gateway 0.204.0+). A name that is no field is an error, never an empty run.
-    cases: NotRequired[List[Union[str, "KbExtractCase"]]]  # What every field is wanted for — plans, regions, models: a name, or `{ id, names }` where the documents write one several ways. Each is answered by itself (gateway 0.204.0+).
+    cases: NotRequired[List[Union[str, "KbExtractCase"]]]  # What every field is wanted for — plans, regions, models: a name, or `{ id, names, places }` where the documents write one several ways or set it out in a part of its own. Each is answered by itself (gateway 0.204.0+).
     scope: NotRequired[str]  # What every field is about, in the documents' words — searched, and told to the model.
     model: NotRequired[str]  # A model (from `GET /v1/models`) that reads; token-gated. None: the map of evidence.
     steps: NotRequired[Union[bool, Literal["text"]]]  # Record in each field's `trace.steps` what every stage was given and passed on: what the search found and by which lanes, which passages the model was shown, what it proposed and why a value was refused (gateway 0.206.0+). `text` also keeps each call's `prompt` and the model's `answer`, word for word (gateway 0.210.0+).
@@ -1248,12 +1249,14 @@ KbExtractValue = TypedDict("KbExtractValue", {
     "value": Any,  # Typed as the field is; as written, when rejected.
     "unit": NotRequired[str],
     "appliesTo": NotRequired[str],  # The case it is limited to, in the document's words.
+    "cases": NotRequired[List[str]],  # With `cases` asked: which of them it is for, read by code from its words, its table's caption and heading, or its place. Empty: it names none.
+    "casesBy": NotRequired[Literal["place"]],  # Its words name no case: `cases` are those of the place it is printed in.
     "quote": str,
     "group": NotRequired[str],  # With an order of authority: the step it came from (gateway 0.207.0+).
     "differs": NotRequired[bool],  # An earlier step states something else for the same case (gateway 0.207.0+).
     "columns": NotRequired[str],  # When the quote is a row of a table: the headings of its columns (gateway 0.203.2+).
     "cite": NotRequired["KbExtractCite"],
-    "doubt": NotRequired[str],  # Why a person should look at it: the table it was read from did not check out.
+    "doubt": NotRequired[str],  # Why a person should look at it: the table it was read from did not check out, or it was given without the condition it stands under.
     "via": NotRequired[Dict[str, Any]],  # It was reached through another passage (`from`) that sends the reader to `ref`.
     "confirmed": NotRequired[bool],  # The second look was read and did not refuse it.
     "why": NotRequired[str],  # On a rejected value: the check it failed.
