@@ -50,6 +50,7 @@ export const OPERATIONS = {
   "routines.run": { id: "routines.run", method: "POST", path: "/v1/routines/{routineId}/run", auth: "token", since: "0.190.0", stream: null, pathParams: ["routineId"], queryParams: [] },
   "tasks.stream": { id: "tasks.stream", method: "GET", path: "/v1/tasks/stream", auth: "token", since: "0.187.0", stream: "sse", pathParams: [], queryParams: [] },
   "tasks.show": { id: "tasks.show", method: "POST", path: "/v1/tasks/show", auth: "token", since: "0.187.0", stream: null, pathParams: [], queryParams: [] },
+  "tasks.openBrowser": { id: "tasks.openBrowser", method: "POST", path: "/v1/tasks/browser/open", auth: "token", since: "0.229.0", stream: null, pathParams: [], queryParams: [] },
   "tasks.get": { id: "tasks.get", method: "GET", path: "/v1/tasks/{taskId}", auth: "token", since: "0.187.0", stream: null, pathParams: ["taskId"], queryParams: [] },
   "tasks.delete": { id: "tasks.delete", method: "DELETE", path: "/v1/tasks/{taskId}", auth: "token", since: "0.187.0", stream: null, pathParams: ["taskId"], queryParams: [] },
   "tasks.follow": { id: "tasks.follow", method: "GET", path: "/v1/tasks/{taskId}/events", auth: "token", since: "0.187.0", stream: "sse", pathParams: ["taskId"], queryParams: [] },
@@ -475,6 +476,18 @@ export class TasksApi {
     task: T.TaskSummary;
   }> {
     return this.rt.request(OPERATIONS["tasks.show"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Open the tasks' own browser on this screen, to sign in to sites. Starts the gateway's separate Chrome profile SHOWN (not headless) on `url`, or a blank page, so the person signs in to the sites tasks will use; the cookies stay in that profile. No task is needed. A running task's tab is kept and reopened where it was. Local only: it acts on this computer's screen. `url` must be an http(s) address, as a task's own browser_open. — Requires the gateway token. Gateway 0.229.0+. */
+  openBrowser(body: {
+    /** An https:// (or http://) address to open; blank opens an empty page. */
+    url?: string;
+  }, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    shown: boolean;
+    url?: string;
+    browser?: T.AgentBrowserStatus;
+  }> {
+    return this.rt.request(OPERATIONS["tasks.openBrowser"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
   }
   /** One task — the whole record — goal, step log, what it waits on, its result — and its list row. — Requires the gateway token. Gateway 0.187.0+. */
   get(taskId: string, opts?: RequestOptions): Promise<{

@@ -1980,6 +1980,7 @@ class AgentBrowserStatus(TypedDict, total=False):
     headless: NotRequired[bool]
     tabs: NotRequired[int]
     reason: NotRequired[str]
+    signIn: NotRequired[bool]  # Gateway 0.229.0+: the window opened for the person to sign in is still held open.
 
 
 class TasksStreamEvent(TypedDict, total=False):

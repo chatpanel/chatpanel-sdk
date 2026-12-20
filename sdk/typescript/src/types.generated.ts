@@ -2935,6 +2935,8 @@ export interface AgentBrowserStatus {
   headless?: boolean;
   tabs?: number;
   reason?: string;
+  /** Gateway 0.229.0+: the window opened for the person to sign in is still held open. */
+  signIn?: boolean;
 }
 
 export interface TasksStreamEvent {

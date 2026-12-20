@@ -50,6 +50,7 @@ OPERATIONS: Dict[str, Operation] = {
     "routines.run": Operation(id="routines.run", method="POST", path="/v1/routines/{routineId}/run", auth="token", since="0.190.0", stream=None, path_params=("routineId",), query_params=()),
     "tasks.stream": Operation(id="tasks.stream", method="GET", path="/v1/tasks/stream", auth="token", since="0.187.0", stream="sse", path_params=(), query_params=()),
     "tasks.show": Operation(id="tasks.show", method="POST", path="/v1/tasks/show", auth="token", since="0.187.0", stream=None, path_params=(), query_params=()),
+    "tasks.openBrowser": Operation(id="tasks.openBrowser", method="POST", path="/v1/tasks/browser/open", auth="token", since="0.229.0", stream=None, path_params=(), query_params=()),
     "tasks.get": Operation(id="tasks.get", method="GET", path="/v1/tasks/{taskId}", auth="token", since="0.187.0", stream=None, path_params=("taskId",), query_params=()),
     "tasks.delete": Operation(id="tasks.delete", method="DELETE", path="/v1/tasks/{taskId}", auth="token", since="0.187.0", stream=None, path_params=("taskId",), query_params=()),
     "tasks.follow": Operation(id="tasks.follow", method="GET", path="/v1/tasks/{taskId}/events", auth="token", since="0.187.0", stream="sse", path_params=("taskId",), query_params=()),
@@ -431,6 +432,10 @@ class TasksApi:
     def show(self, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
         """Show a task's browser window on this computer — never from another device. — Requires the gateway token. Gateway 0.187.0+."""
         return self._rt.request(OPERATIONS["tasks.show"], path={}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def open_browser(self, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Open the tasks' own browser on this screen, to sign in to sites. Starts the gateway's separate Chrome profile SHOWN (not headless) on `url`, or a blank page, so the person signs in to the sites tasks will use; the cookies stay in that profile. No task is needed. A running task's tab is kept and reopened where it was. Local only: it acts on this computer's screen. `url` must be an http(s) address, as a task's own browser_open. — Requires the gateway token. Gateway 0.229.0+."""
+        return self._rt.request(OPERATIONS["tasks.openBrowser"], path={}, query=query, headers=headers, body=body, timeout=timeout)
 
     def get(self, task_id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
         """One task — the whole record — goal, step log, what it waits on, its result — and its list row. — Requires the gateway token. Gateway 0.187.0+."""
