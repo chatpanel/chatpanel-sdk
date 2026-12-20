@@ -39,6 +39,15 @@ void main() {
       // TODO
     });
 
+    // Follow up an ended task in the same task — it runs again with these words.
+    //
+    // A done, failed or stopped task is reopened (events agent-task.js v6): the exchange it ended on moves to `turns`, `ask` holds the new words, and it runs on its own approvals with a fresh step and time budget, its model reading the earlier turns as the conversation. A task still running, waiting or paused answers 409 — steer, answer or resume it instead. A gateway from before this route answers 404 `no such task route`. 
+    //
+    //Future<InlineObject2> tasksFollowUp(String taskId, TasksFollowUpRequest tasksFollowUpRequest) async
+    test('test tasksFollowUp', () async {
+      // TODO
+    });
+
     // One task — the whole record — goal, step log, what it waits on, its result — and its list row.
     //
     //Future<TasksGet200Response> tasksGet(String taskId) async

@@ -6,14 +6,17 @@ All URIs are relative to *http://127.0.0.1:4320*
 | ------------- | ------------- | ------------- |
 | [**knowledgeAccess**](KnowledgeApi.md#knowledgeAccess) | **GET** /v1/kb/{id}/access | Who may use a base — every agent, or the ones named. |
 | [**knowledgeAdd**](KnowledgeApi.md#knowledgeAdd) | **POST** /v1/kb/{id}/documents | Add a document — bytes, a path on this machine, a URL, or text — and index it. |
+| [**knowledgeChanges**](KnowledgeApi.md#knowledgeChanges) | **POST** /v1/kb/{id}/changes | What is new in a base since a day — the statements that changed — and which fields to ask again. |
 | [**knowledgeCreate**](KnowledgeApi.md#knowledgeCreate) | **POST** /v1/kb | Create a knowledge base (or return the one with that id). |
 | [**knowledgeDelete**](KnowledgeApi.md#knowledgeDelete) | **DELETE** /v1/kb/{id} | Delete a base and its folder. |
 | [**knowledgeDocuments**](KnowledgeApi.md#knowledgeDocuments) | **GET** /v1/kb/{id}/documents | The documents in a base. |
 | [**knowledgeEmbed**](KnowledgeApi.md#knowledgeEmbed) | **POST** /v1/kb/{id}/embed | Embed every passage that has no vector yet, and say where the embedder stands. |
+| [**knowledgeExtract**](KnowledgeApi.md#knowledgeExtract) | **POST** /v1/kb/{id}/extract | A JSON Schema filled from a base — every value with the words that state it and where they are. |
 | [**knowledgeGraph**](KnowledgeApi.md#knowledgeGraph) | **POST** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two. |
 | [**knowledgeInstructions**](KnowledgeApi.md#knowledgeInstructions) | **GET** /v1/kb/{id}/instructions | How a model should answer from a base — its administrator&#39;s instructions, or null. |
 | [**knowledgeItems**](KnowledgeApi.md#knowledgeItems) | **GET** /v1/kb/{id}/items | Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title. |
 | [**knowledgeList**](KnowledgeApi.md#knowledgeList) | **GET** /v1/kb | The knowledge bases on this machine. |
+| [**knowledgeMark**](KnowledgeApi.md#knowledgeMark) | **POST** /v1/kb/{id}/marks | Say what documents are - their tags, the days they hold and what that rests on, that one is only proposed, or excluded. |
 | [**knowledgeNote**](KnowledgeApi.md#knowledgeNote) | **POST** /v1/kb/{id}/notes | File a note — a fact, a summary, a correction — cited to passages; proposed until accepted. |
 | [**knowledgeNoteStatus**](KnowledgeApi.md#knowledgeNoteStatus) | **POST** /v1/kb/{id}/notes/{note} | Accept a proposed note, withdraw it to proposed, or remove it. |
 | [**knowledgeNotes**](KnowledgeApi.md#knowledgeNotes) | **GET** /v1/kb/{id}/notes | The notes filed into a base. |
@@ -21,16 +24,21 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledgePage**](KnowledgeApi.md#knowledgePage) | **GET** /v1/kb/{id}/documents/{doc} | One page of a document, from the index. |
 | [**knowledgePages**](KnowledgeApi.md#knowledgePages) | **GET** /v1/kb/{id}/pages | One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label. |
 | [**knowledgePassage**](KnowledgeApi.md#knowledgePassage) | **GET** /v1/kb/{id}/passages/{passage} | One passage by id, with its citation. |
+| [**knowledgePictures**](KnowledgeApi.md#knowledgePictures) | **POST** /v1/kb/{id}/pictures | The pictures in a base&#39;s PDFs read by a model that sees, checked and added to what a search finds. |
+| [**knowledgePolicy**](KnowledgeApi.md#knowledgePolicy) | **GET** /v1/kb/{id}/policy | Which documents this base is read from, and the order of authority among them. |
 | [**knowledgeRemoveDocument**](KnowledgeApi.md#knowledgeRemoveDocument) | **DELETE** /v1/kb/{id}/documents/{doc} | Remove a document, its passages and vectors (notes keep their text and lose the cite). |
 | [**knowledgeRename**](KnowledgeApi.md#knowledgeRename) | **POST** /v1/kb/{id}/name | Rename a base — the owner&#39;s act (this gateway&#39;s token). |
 | [**knowledgeReport**](KnowledgeApi.md#knowledgeReport) | **GET** /v1/kb/{id}/report | The base written down as Markdown — documents with outlines, the entities that bind them, the communities, the notes. |
 | [**knowledgeResearch**](KnowledgeApi.md#knowledgeResearch) | **POST** /v1/kb/{id}/research | The bounded loop over a base — framed, searched, read, checked once, asked when ambiguous — as one cited block for a model. |
 | [**knowledgeReveal**](KnowledgeApi.md#knowledgeReveal) | **POST** /v1/kb/{id}/reveal | Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on. |
+| [**knowledgeScore**](KnowledgeApi.md#knowledgeScore) | **POST** /v1/kb/{id}/score | Score an extraction against known answers, and name the stage that lost each one. |
 | [**knowledgeSearch**](KnowledgeApi.md#knowledgeSearch) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation. |
 | [**knowledgeSetAccess**](KnowledgeApi.md#knowledgeSetAccess) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act. |
 | [**knowledgeSetInstructions**](KnowledgeApi.md#knowledgeSetInstructions) | **POST** /v1/kb/{id}/instructions | Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token). |
+| [**knowledgeSetPolicy**](KnowledgeApi.md#knowledgeSetPolicy) | **POST** /v1/kb/{id}/policy | Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it. |
 | [**knowledgeStatus**](KnowledgeApi.md#knowledgeStatus) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections. |
 | [**knowledgeSync**](KnowledgeApi.md#knowledgeSync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone. |
+| [**knowledgeVersions**](KnowledgeApi.md#knowledgeVersions) | **GET** /v1/kb/{id}/versions | The documents that are published again and again, each with its versions and which one holds. |
 | [**knowledgeWholeGraph**](KnowledgeApi.md#knowledgeWholeGraph) | **GET** /v1/kb/{id}/graph | The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities. |
 
 
@@ -124,6 +132,62 @@ try {
 ### Return type
 
 [**KbAddResponse**](KbAddResponse.md)
+
+### Authorization
+
+
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a id="knowledgeChanges"></a>
+# **knowledgeChanges**
+> KbChanges knowledgeChanges(id, kbChangesRequest)
+
+What is new in a base since a day — the statements that changed — and which fields to ask again.
+
+Compared by code, no model: each document added &#x60;since&#x60; against the version before it (reworded statements with the numbers that moved, new ones, gone ones). With the schema as it is now and the last run (&#x60;before&#x60;), &#x60;plan&#x60; names the fields to ask again and why — a new field, one asked differently, one whose source no longer holds, one the new text speaks of — and those to keep; &#x60;schema&#x60; compares the two schemas. With &#x60;answers&#x60;, a new run, it also says what the two runs disagree on. 
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = KnowledgeApi()
+val id : kotlin.String = id_example // kotlin.String | The base id.
+val kbChangesRequest : KbChangesRequest =  // KbChangesRequest | 
+try {
+    val result : KbChanges = apiInstance.knowledgeChanges(id, kbChangesRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling KnowledgeApi#knowledgeChanges")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling KnowledgeApi#knowledgeChanges")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **kotlin.String**| The base id. | |
+| **kbChangesRequest** | [**KbChangesRequest**](KbChangesRequest.md)|  | |
+
+### Return type
+
+[**KbChanges**](KbChanges.md)
 
 ### Authorization
 
@@ -339,6 +403,62 @@ try {
 ### Return type
 
 [**KbEmbedResponse**](KbEmbedResponse.md)
+
+### Authorization
+
+
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a id="knowledgeExtract"></a>
+# **knowledgeExtract**
+> KbExtractResponse knowledgeExtract(id, kbExtractRequest)
+
+A JSON Schema filled from a base — every value with the words that state it and where they are.
+
+Each field of the schema is searched, read by &#x60;model&#x60; (TOKEN-GATED: the reading runs on this gateway&#39;s own chat route) and checked in code: the quote is in the passage it cites, the value is in the quote, its type, choices and bounds hold, and the words are not struck or repealed. A second look then asks whether the quote is about the field at all. What fails comes back in &#x60;rejected&#x60; with the reason. Every field ends in one &#x60;state&#x60;; a field the documents do not answer is &#x60;not_stated&#x60;, never a guess, and two values for one case are a &#x60;conflict&#x60;, both returned. A quote that stands is evidence, not proof: check what matters. A field nothing answered is looked for again where the model points (&#x60;seek&#x60;); &#x60;more: true&#x60; says its passages ran out while they were still giving values. With no &#x60;model&#x60; the answer is the map — the passages where each field is answered, no model called. One call takes 60 fields and about four minutes; &#x60;next&#x60; names the rest, for &#x60;only&#x60;. With &#x60;stream: true&#x60; (gateway 0.210.0+) the answer is &#x60;text/event-stream&#x60;: a &#x60;step&#x60; frame as each stage of a field begins and ends, a &#x60;field&#x60; frame when one is done, then &#x60;done&#x60; with the report. An older gateway ignores &#x60;stream&#x60; and answers with JSON, so check its version first. 
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = KnowledgeApi()
+val id : kotlin.String = id_example // kotlin.String | The base id.
+val kbExtractRequest : KbExtractRequest =  // KbExtractRequest | 
+try {
+    val result : KbExtractResponse = apiInstance.knowledgeExtract(id, kbExtractRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling KnowledgeApi#knowledgeExtract")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling KnowledgeApi#knowledgeExtract")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **kotlin.String**| The base id. | |
+| **kbExtractRequest** | [**KbExtractRequest**](KbExtractRequest.md)|  | |
+
+### Return type
+
+[**KbExtractResponse**](KbExtractResponse.md)
 
 ### Authorization
 
@@ -579,6 +699,65 @@ apiInstance.accessTokenProvider = { "" }
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a id="knowledgeMark"></a>
+# **knowledgeMark**
+> KbMarksResponse knowledgeMark(id, kbMarksRequest)
+
+Say what documents are - their tags, the days they hold and what that rests on, that one is only proposed, or excluded.
+
+Many at once; all are checked before any is written. A key given as &#x60;null&#x60; is cleared. A document&#39;s &#x60;standing&#x60; says what follows from it: an excluded document is never read, a proposed one holds on no day. 
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = KnowledgeApi()
+val id : kotlin.String = id_example // kotlin.String | The base id.
+val kbMarksRequest : KbMarksRequest =  // KbMarksRequest | 
+try {
+    val result : KbMarksResponse = apiInstance.knowledgeMark(id, kbMarksRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling KnowledgeApi#knowledgeMark")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling KnowledgeApi#knowledgeMark")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **kotlin.String**| The base id. | |
+| **kbMarksRequest** | [**KbMarksRequest**](KbMarksRequest.md)|  | |
+
+### Return type
+
+[**KbMarksResponse**](KbMarksResponse.md)
+
+### Authorization
+
+
+Configure tokenHeader:
+    ApiClient.apiKey["X-ChatPanel-Token"] = ""
+    ApiClient.apiKeyPrefix["X-ChatPanel-Token"] = ""
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a id="knowledgeNote"></a>
@@ -966,6 +1145,117 @@ apiInstance.accessTokenProvider = { "" }
  - **Content-Type**: Not defined
  - **Accept**: application/json
 
+<a id="knowledgePictures"></a>
+# **knowledgePictures**
+> KbPicturesResponse knowledgePictures(id, kbPicturesRequest)
+
+The pictures in a base&#39;s PDFs read by a model that sees, checked and added to what a search finds.
+
+Scans, figures, drawings and maps hold what the text layer does not. Each page with one is shown to &#x60;model&#x60;: it copies out the writing, then says what a map or a drawing shows; a number that is in neither the copy nor the page&#39;s text is dropped. What is made is indexed as passages of form &#x60;picture&#x60;, and a page crossed out is marked repealed. TOKEN-GATED. A picture cannot be redacted, so a model that is not on this machine or this network is refused unless &#x60;cloud: true&#x60;. A call works for its share of time and says how many are &#x60;left&#x60;; ask again until that is 0. 
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = KnowledgeApi()
+val id : kotlin.String = id_example // kotlin.String | The base id.
+val kbPicturesRequest : KbPicturesRequest =  // KbPicturesRequest | 
+try {
+    val result : KbPicturesResponse = apiInstance.knowledgePictures(id, kbPicturesRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling KnowledgeApi#knowledgePictures")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling KnowledgeApi#knowledgePictures")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **kotlin.String**| The base id. | |
+| **kbPicturesRequest** | [**KbPicturesRequest**](KbPicturesRequest.md)|  | |
+
+### Return type
+
+[**KbPicturesResponse**](KbPicturesResponse.md)
+
+### Authorization
+
+
+Configure tokenHeader:
+    ApiClient.apiKey["X-ChatPanel-Token"] = ""
+    ApiClient.apiKeyPrefix["X-ChatPanel-Token"] = ""
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a id="knowledgePolicy"></a>
+# **knowledgePolicy**
+> KbPolicyResponse knowledgePolicy(id)
+
+Which documents this base is read from, and the order of authority among them.
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = KnowledgeApi()
+val id : kotlin.String = id_example // kotlin.String | The base id.
+try {
+    val result : KbPolicyResponse = apiInstance.knowledgePolicy(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling KnowledgeApi#knowledgePolicy")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling KnowledgeApi#knowledgePolicy")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **kotlin.String**| The base id. | |
+
+### Return type
+
+[**KbPolicyResponse**](KbPolicyResponse.md)
+
+### Authorization
+
+
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
 <a id="knowledgeRemoveDocument"></a>
 # **knowledgeRemoveDocument**
 > KbStatusResponse knowledgeRemoveDocument(id, doc)
@@ -1249,13 +1539,69 @@ apiInstance.accessTokenProvider = { "" }
  - **Content-Type**: application/json
  - **Accept**: application/json
 
+<a id="knowledgeScore"></a>
+# **knowledgeScore**
+> KbScore knowledgeScore(id, kbScoreRequest)
+
+Score an extraction against known answers, and name the stage that lost each one.
+
+By code, no model. Each known field is &#x60;right&#x60;, &#x60;partial&#x60;, &#x60;wrong&#x60;, &#x60;missed&#x60;, &#x60;invented&#x60;, &#x60;error&#x60; or &#x60;not_run&#x60;; a value the documents state and the run did not give is followed to where it was &#x60;lost&#x60; (&#x60;search&#x60;, &#x60;read&#x60;, &#x60;propose&#x60;, &#x60;check&#x60;, &#x60;confirm&#x60;) — exactly, when the run was asked for its &#x60;steps&#x60;. With &#x60;before&#x60;, an earlier score, &#x60;change&#x60; says what was fixed and what was broken. 
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = KnowledgeApi()
+val id : kotlin.String = id_example // kotlin.String | The base id.
+val kbScoreRequest : KbScoreRequest =  // KbScoreRequest | 
+try {
+    val result : KbScore = apiInstance.knowledgeScore(id, kbScoreRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling KnowledgeApi#knowledgeScore")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling KnowledgeApi#knowledgeScore")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **kotlin.String**| The base id. | |
+| **kbScoreRequest** | [**KbScoreRequest**](KbScoreRequest.md)|  | |
+
+### Return type
+
+[**KbScore**](KbScore.md)
+
+### Authorization
+
+
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
 <a id="knowledgeSearch"></a>
 # **knowledgeSearch**
 > KbSearchResponse knowledgeSearch(id, kbSearchRequest)
 
 The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation.
 
-The words in up to four query shapes (BM25), the meaning when the base has vectors (the query embedded by the same model), the graph&#39;s one-hop expansion of the best hits (a passage sharing a name or a section with a hit, and &#x60;via&#x60; says which), and the notes as their own lane — fused by Reciprocal Rank Fusion with the graph at half weight, then the gateway&#39;s reranker fused in (never substituted). Each result carries &#x60;lanes&#x60; (which found it), &#x60;scores&#x60; (each lane&#39;s own, comparable within one query) and &#x60;cite&#x60; as the model is told to write it (&#x60;[report.pdf p.12]&#x60;). &#x60;docs&#x60; scopes to documents; &#x60;queries&#x60; adds the caller&#39;s own phrasings. 
+The words in up to four query shapes (BM25), the meaning when the base has vectors (the query embedded by the same model), the graph&#39;s one-hop expansion of the best hits (a passage sharing a name or a section with a hit, and &#x60;via&#x60; says which), and the notes as their own lane — fused by Reciprocal Rank Fusion with the graph at half weight, then the gateway&#39;s reranker fused in (never substituted). Each result carries &#x60;lanes&#x60; (which found it), &#x60;scores&#x60; (each lane&#39;s own, comparable within one query) and &#x60;cite&#x60; as the model is told to write it (&#x60;[report.pdf p.12]&#x60;). &#x60;docs&#x60; scopes to documents; &#x60;queries&#x60; adds the caller&#39;s own phrasings.  The best passages cannot answer \&quot;how many\&quot; or \&quot;list all\&quot;: &#x60;count&#x60; reads EVERY passage for the words given and says how often each stands, on which pages and in which forms. &#x60;unread&#x60; names the pages that are pictures nobody has read (&#x60;knowledge.pictures&#x60; reads them), so what a search could not see is never taken for what is not there. 
 
 ### Example
 ```kotlin
@@ -1423,6 +1769,63 @@ apiInstance.accessTokenProvider = { "" }
  - **Content-Type**: application/json
  - **Accept**: application/json
 
+<a id="knowledgeSetPolicy"></a>
+# **knowledgeSetPolicy**
+> KbPolicyResponse knowledgeSetPolicy(id, kbPolicy)
+
+Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it.
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = KnowledgeApi()
+val id : kotlin.String = id_example // kotlin.String | The base id.
+val kbPolicy : KbPolicy =  // KbPolicy | 
+try {
+    val result : KbPolicyResponse = apiInstance.knowledgeSetPolicy(id, kbPolicy)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling KnowledgeApi#knowledgeSetPolicy")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling KnowledgeApi#knowledgeSetPolicy")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **kotlin.String**| The base id. | |
+| **kbPolicy** | [**KbPolicy**](KbPolicy.md)|  | |
+
+### Return type
+
+[**KbPolicyResponse**](KbPolicyResponse.md)
+
+### Authorization
+
+
+Configure tokenHeader:
+    ApiClient.apiKey["X-ChatPanel-Token"] = ""
+    ApiClient.apiKeyPrefix["X-ChatPanel-Token"] = ""
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
 <a id="knowledgeStatus"></a>
 # **knowledgeStatus**
 > KbStatusResponse knowledgeStatus(id)
@@ -1532,6 +1935,60 @@ apiInstance.accessTokenProvider = { "" }
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a id="knowledgeVersions"></a>
+# **knowledgeVersions**
+> KbVersions knowledgeVersions(id, asOf)
+
+The documents that are published again and again, each with its versions and which one holds.
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = KnowledgeApi()
+val id : kotlin.String = id_example // kotlin.String | The base id.
+val asOf : java.time.LocalDate = 2013-10-20 // java.time.LocalDate | The day asked about; today without it.
+try {
+    val result : KbVersions = apiInstance.knowledgeVersions(id, asOf)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling KnowledgeApi#knowledgeVersions")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling KnowledgeApi#knowledgeVersions")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **kotlin.String**| The base id. | |
+| **asOf** | **java.time.LocalDate**| The day asked about; today without it. | [optional] |
+
+### Return type
+
+[**KbVersions**](KbVersions.md)
+
+### Authorization
+
+
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 <a id="knowledgeWholeGraph"></a>

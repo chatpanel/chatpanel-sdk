@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**TasksCreate**](TasksAPI.md#TasksCreate) | **Post** /v1/tasks | Start a task — a goal the agent carries out on its own, in a browser of its own.
 [**TasksDelete**](TasksAPI.md#TasksDelete) | **Delete** /v1/tasks/{taskId} | Remove a finished task; a live one is refused — stop it first.
 [**TasksFollow**](TasksAPI.md#TasksFollow) | **Get** /v1/tasks/{taskId}/events | Follow one task live — the whole record now, then again on every move.
+[**TasksFollowUp**](TasksAPI.md#TasksFollowUp) | **Post** /v1/tasks/{taskId}/follow-up | Follow up an ended task in the same task — it runs again with these words.
 [**TasksGet**](TasksAPI.md#TasksGet) | **Get** /v1/tasks/{taskId} | One task — the whole record — goal, step log, what it waits on, its result — and its list row.
 [**TasksList**](TasksAPI.md#TasksList) | **Get** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log.
 [**TasksResume**](TasksAPI.md#TasksResume) | **Post** /v1/tasks/{taskId}/resume | Let a paused task go on, optionally with more budget.
@@ -288,6 +289,78 @@ Name | Type | Description  | Notes
 
 - **Content-Type**: Not defined
 - **Accept**: text/event-stream, application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## TasksFollowUp
+
+> InlineObject2 TasksFollowUp(ctx, taskId).TasksFollowUpRequest(tasksFollowUpRequest).Execute()
+
+Follow up an ended task in the same task — it runs again with these words.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	taskId := "taskId_example" // string | 
+	tasksFollowUpRequest := *openapiclient.NewTasksFollowUpRequest("Text_example") // TasksFollowUpRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.TasksAPI.TasksFollowUp(context.Background(), taskId).TasksFollowUpRequest(tasksFollowUpRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `TasksAPI.TasksFollowUp``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `TasksFollowUp`: InlineObject2
+	fmt.Fprintf(os.Stdout, "Response from `TasksAPI.TasksFollowUp`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**taskId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiTasksFollowUpRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **tasksFollowUpRequest** | [**TasksFollowUpRequest**](TasksFollowUpRequest.md) |  | 
+
+### Return type
+
+[**InlineObject2**](InlineObject2.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)

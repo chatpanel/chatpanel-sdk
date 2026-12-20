@@ -13,7 +13,9 @@ public struct KbSearchRequest: Sendable, Codable, Hashable {
     public static let limitRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 50, exclusiveMaximum: false, multipleOf: nil)
     public static let hopsRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 2, exclusiveMaximum: false, multipleOf: nil)
     public static let queriesRule = ArrayRule(minItems: nil, maxItems: 6, uniqueItems: false)
+    public static let countRule = ArrayRule(minItems: nil, maxItems: 60, uniqueItems: false)
     public static let budgetMsRule = NumericRule<Double>(minimum: 0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
+    public static let preferRule = ArrayRule(minItems: nil, maxItems: 10, uniqueItems: false)
     public var query: String
     public var limit: Int? = 10
     /** Graph expansion of the best hits; 0 = off. */
@@ -24,20 +26,29 @@ public struct KbSearchRequest: Sendable, Codable, Hashable {
     public var queries: [String]?
     /** `false`: skip the reranker. */
     public var rerank: Bool? = true
+    /** Give each table passage its `table`, cell by cell, to draw it. `GET …/passages/{pid}` always has it. */
+    public var tables: Bool? = false
+    /** Words to count in every passage, not only the best. One with a capital or a figure is matched as written, any other in either case. */
+    public var count: [String]?
     public var budgetMs: Double?
     public var filters: KbFilters?
+    /** The order of authority, over the base's own: each step down costs a passage a few places. */
+    public var prefer: [KbPreferGroup]?
     /** Record ids never to answer with (`chat:…`) — the conversation that is asking. */
     public var exclude: [String]?
 
-    public init(query: String, limit: Int? = 10, hops: Int? = 1, docs: [String]? = nil, queries: [String]? = nil, rerank: Bool? = true, budgetMs: Double? = nil, filters: KbFilters? = nil, exclude: [String]? = nil) {
+    public init(query: String, limit: Int? = 10, hops: Int? = 1, docs: [String]? = nil, queries: [String]? = nil, rerank: Bool? = true, tables: Bool? = false, count: [String]? = nil, budgetMs: Double? = nil, filters: KbFilters? = nil, prefer: [KbPreferGroup]? = nil, exclude: [String]? = nil) {
         self.query = query
         self.limit = limit
         self.hops = hops
         self.docs = docs
         self.queries = queries
         self.rerank = rerank
+        self.tables = tables
+        self.count = count
         self.budgetMs = budgetMs
         self.filters = filters
+        self.prefer = prefer
         self.exclude = exclude
     }
 
@@ -48,8 +59,11 @@ public struct KbSearchRequest: Sendable, Codable, Hashable {
         case docs
         case queries
         case rerank
+        case tables
+        case count
         case budgetMs
         case filters
+        case prefer
         case exclude
     }
 
@@ -63,8 +77,11 @@ public struct KbSearchRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(docs, forKey: .docs)
         try container.encodeIfPresent(queries, forKey: .queries)
         try container.encodeIfPresent(rerank, forKey: .rerank)
+        try container.encodeIfPresent(tables, forKey: .tables)
+        try container.encodeIfPresent(count, forKey: .count)
         try container.encodeIfPresent(budgetMs, forKey: .budgetMs)
         try container.encodeIfPresent(filters, forKey: .filters)
+        try container.encodeIfPresent(prefer, forKey: .prefer)
         try container.encodeIfPresent(exclude, forKey: .exclude)
     }
 }

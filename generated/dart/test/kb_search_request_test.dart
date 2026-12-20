@@ -41,6 +41,18 @@ void main() {
       // TODO
     });
 
+    // Give each table passage its `table`, cell by cell, to draw it. `GET …/passages/{pid}` always has it.
+    // bool tables (default value: false)
+    test('to test the property `tables`', () async {
+      // TODO
+    });
+
+    // Words to count in every passage, not only the best. One with a capital or a figure is matched as written, any other in either case.
+    // BuiltList<String> count
+    test('to test the property `count`', () async {
+      // TODO
+    });
+
     // num budgetMs
     test('to test the property `budgetMs`', () async {
       // TODO
@@ -48,6 +60,12 @@ void main() {
 
     // KbFilters filters
     test('to test the property `filters`', () async {
+      // TODO
+    });
+
+    // The order of authority, over the base's own: each step down costs a passage a few places.
+    // BuiltList<KbPreferGroup> prefer
+    test('to test the property `prefer`', () async {
       // TODO
     });
 

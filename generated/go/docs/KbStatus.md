@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **Chunks** | **int32** |  | 
 **Notes** | **int32** |  | 
 **Proposed** | Pointer to **int32** | Notes awaiting acceptance. | [optional] 
+**ReadBefore** | Pointer to **int32** | Documents an older reader read: a sync with &#x60;rebuild&#x60; reads them again. | [optional] 
 **Vectors** | **int32** |  | 
 **Model** | Pointer to **string** | The embedding model the vectors came from. | [optional] 
 **Dims** | Pointer to **int32** |  | [optional] 
@@ -22,6 +23,7 @@ Name | Type | Description | Notes
 **Reach** | Pointer to **string** | The tightest provenance of its documents (&#x60;internal&#x60;, &#x60;web&#x60;, or empty). | [optional] 
 **Access** | Pointer to [**KbAccess**](KbAccess.md) |  | [optional] 
 **Instructions** | Pointer to [**KbInstructions**](KbInstructions.md) |  | [optional] 
+**Policy** | Pointer to [**KbPolicy**](KbPolicy.md) |  | [optional] 
 **CanInstruct** | Pointer to **bool** | May this caller set the base&#39;s instructions (GET /v1/kb/{id} only). | [optional] 
 **Documents** | [**[]KbDocument**](KbDocument.md) |  | 
 **Records** | Pointer to [**KbRecordCounts**](KbRecordCounts.md) |  | [optional] 
@@ -247,6 +249,31 @@ SetProposed sets Proposed field to given value.
 
 HasProposed returns a boolean if a field has been set.
 
+### GetReadBefore
+
+`func (o *KbStatus) GetReadBefore() int32`
+
+GetReadBefore returns the ReadBefore field if non-nil, zero value otherwise.
+
+### GetReadBeforeOk
+
+`func (o *KbStatus) GetReadBeforeOk() (*int32, bool)`
+
+GetReadBeforeOk returns a tuple with the ReadBefore field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReadBefore
+
+`func (o *KbStatus) SetReadBefore(v int32)`
+
+SetReadBefore sets ReadBefore field to given value.
+
+### HasReadBefore
+
+`func (o *KbStatus) HasReadBefore() bool`
+
+HasReadBefore returns a boolean if a field has been set.
+
 ### GetVectors
 
 `func (o *KbStatus) GetVectors() int32`
@@ -456,6 +483,31 @@ SetInstructions sets Instructions field to given value.
 `func (o *KbStatus) HasInstructions() bool`
 
 HasInstructions returns a boolean if a field has been set.
+
+### GetPolicy
+
+`func (o *KbStatus) GetPolicy() KbPolicy`
+
+GetPolicy returns the Policy field if non-nil, zero value otherwise.
+
+### GetPolicyOk
+
+`func (o *KbStatus) GetPolicyOk() (*KbPolicy, bool)`
+
+GetPolicyOk returns a tuple with the Policy field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPolicy
+
+`func (o *KbStatus) SetPolicy(v KbPolicy)`
+
+SetPolicy sets Policy field to given value.
+
+### HasPolicy
+
+`func (o *KbStatus) HasPolicy() bool`
+
+HasPolicy returns a boolean if a field has been set.
 
 ### GetCanInstruct
 

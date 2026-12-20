@@ -4,9 +4,11 @@
 
 // ignore_for_file: unused_element
 import 'package:chatpanel/src/model/task_approvals.dart';
+import 'package:chatpanel/src/model/task_turns_inner.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:chatpanel/src/model/task_log_line.dart';
 import 'package:chatpanel/src/model/task_browser.dart';
+import 'package:chatpanel/src/model/task_ask.dart';
 import 'package:chatpanel/src/model/task_summary.dart';
 import 'package:built_value/json_object.dart';
 import 'package:chatpanel/src/model/task_status.dart';
@@ -27,6 +29,8 @@ part 'task.g.dart';
 /// * [approvals] 
 /// * [browser] 
 /// * [log] 
+/// * [turns] - Gateway 0.228.0+: the exchanges before the one now, oldest first. `goal` stays the first request and `result` the latest answer.
+/// * [ask] 
 /// * [summary] 
 @BuiltValue()
 abstract class Task implements Built<Task, TaskBuilder> {
@@ -59,6 +63,13 @@ abstract class Task implements Built<Task, TaskBuilder> {
 
   @BuiltValueField(wireName: r'log')
   BuiltList<TaskLogLine> get log;
+
+  /// Gateway 0.228.0+: the exchanges before the one now, oldest first. `goal` stays the first request and `result` the latest answer.
+  @BuiltValueField(wireName: r'turns')
+  BuiltList<TaskTurnsInner>? get turns;
+
+  @BuiltValueField(wireName: r'ask')
+  TaskAsk? get ask;
 
   @BuiltValueField(wireName: r'summary')
   TaskSummary? get summary;
@@ -141,6 +152,20 @@ class _$TaskSerializer implements PrimitiveSerializer<Task> {
       object.log,
       specifiedType: const FullType(BuiltList, [FullType(TaskLogLine)]),
     );
+    if (object.turns != null) {
+      yield r'turns';
+      yield serializers.serialize(
+        object.turns,
+        specifiedType: const FullType(BuiltList, [FullType(TaskTurnsInner)]),
+      );
+    }
+    if (object.ask != null) {
+      yield r'ask';
+      yield serializers.serialize(
+        object.ask,
+        specifiedType: const FullType(TaskAsk),
+      );
+    }
     if (object.summary != null) {
       yield r'summary';
       yield serializers.serialize(
@@ -238,6 +263,22 @@ class _$TaskSerializer implements PrimitiveSerializer<Task> {
             specifiedType: const FullType(BuiltList, [FullType(TaskLogLine)]),
           ) as BuiltList<TaskLogLine>;
           result.log.replace(valueDes);
+          break;
+        case r'turns':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(TaskTurnsInner)]),
+          ) as BuiltList<TaskTurnsInner>?;
+          if (valueDes == null) continue;
+          result.turns.replace(valueDes);
+          break;
+        case r'ask':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(TaskAsk),
+          ) as TaskAsk?;
+          if (valueDes == null) continue;
+          result.ask.replace(valueDes);
           break;
         case r'summary':
           final valueDes = serializers.deserialize(

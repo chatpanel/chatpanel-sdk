@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **Approvals** | Pointer to [**TaskApprovals**](TaskApprovals.md) |  | [optional] [default to ASK]
 **Browser** | Pointer to [**TaskBrowser**](TaskBrowser.md) |  | [optional] [default to SEPARATE]
 **Log** | [**[]TaskLogLine**](TaskLogLine.md) |  | 
+**Turns** | Pointer to [**[]TaskTurnsInner**](TaskTurnsInner.md) | Gateway 0.228.0+: the exchanges before the one now, oldest first. &#x60;goal&#x60; stays the first request and &#x60;result&#x60; the latest answer. | [optional] 
+**Ask** | Pointer to [**TaskAsk**](TaskAsk.md) |  | [optional] 
 **Summary** | Pointer to [**TaskSummary**](TaskSummary.md) |  | [optional] 
 
 ## Methods
@@ -238,6 +240,56 @@ and a boolean to check if the value has been set.
 
 SetLog sets Log field to given value.
 
+
+### GetTurns
+
+`func (o *Task) GetTurns() []TaskTurnsInner`
+
+GetTurns returns the Turns field if non-nil, zero value otherwise.
+
+### GetTurnsOk
+
+`func (o *Task) GetTurnsOk() (*[]TaskTurnsInner, bool)`
+
+GetTurnsOk returns a tuple with the Turns field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTurns
+
+`func (o *Task) SetTurns(v []TaskTurnsInner)`
+
+SetTurns sets Turns field to given value.
+
+### HasTurns
+
+`func (o *Task) HasTurns() bool`
+
+HasTurns returns a boolean if a field has been set.
+
+### GetAsk
+
+`func (o *Task) GetAsk() TaskAsk`
+
+GetAsk returns the Ask field if non-nil, zero value otherwise.
+
+### GetAskOk
+
+`func (o *Task) GetAskOk() (*TaskAsk, bool)`
+
+GetAskOk returns a tuple with the Ask field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAsk
+
+`func (o *Task) SetAsk(v TaskAsk)`
+
+SetAsk sets Ask field to given value.
+
+### HasAsk
+
+`func (o *Task) HasAsk() bool`
+
+HasAsk returns a boolean if a field has been set.
 
 ### GetSummary
 

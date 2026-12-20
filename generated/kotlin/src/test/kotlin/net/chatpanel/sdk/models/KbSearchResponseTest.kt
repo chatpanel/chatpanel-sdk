@@ -30,6 +30,8 @@ import net.chatpanel.sdk.models.KbSearchResponse
 import net.chatpanel.sdk.models.KbInstructions
 import net.chatpanel.sdk.models.KbPassage
 import net.chatpanel.sdk.models.KbSearchResponseLanes
+import net.chatpanel.sdk.models.KbUnread
+import net.chatpanel.sdk.models.KbWordCount
 
 class KbSearchResponseTest : ShouldSpec() {
     init {
@@ -64,6 +66,18 @@ class KbSearchResponseTest : ShouldSpec() {
         should("test instructions") {
             // uncomment below to test the property
             //modelInstance.instructions shouldBe ("TODO")
+        }
+
+        // to test the property `unread` - Pages this search could not see. Absent when there are none.
+        should("test unread") {
+            // uncomment below to test the property
+            //modelInstance.unread shouldBe ("TODO")
+        }
+
+        // to test the property `count` - One for each word of the request's `count`, in its order.
+        should("test count") {
+            // uncomment below to test the property
+            //modelInstance.count shouldBe ("TODO")
         }
 
     }

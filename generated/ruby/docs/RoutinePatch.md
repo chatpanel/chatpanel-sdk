@@ -10,7 +10,7 @@
 | **model** | **String** |  | [optional] |
 | **on_missed** | **String** |  | [optional] |
 | **enabled** | **Boolean** |  | [optional] |
-| **budget** | [**RoutineCreateBudget**](RoutineCreateBudget.md) |  | [optional] |
+| **budget** | [**TasksFollowUpRequestBudget**](TasksFollowUpRequestBudget.md) |  | [optional] |
 
 ## Example
 

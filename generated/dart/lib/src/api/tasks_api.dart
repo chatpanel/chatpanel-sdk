@@ -15,6 +15,7 @@ import 'package:chatpanel/src/model/inline_object2.dart';
 import 'package:chatpanel/src/model/prefs_delete200_response.dart';
 import 'package:chatpanel/src/model/task_create.dart';
 import 'package:chatpanel/src/model/tasks_answer_request.dart';
+import 'package:chatpanel/src/model/tasks_follow_up_request.dart';
 import 'package:chatpanel/src/model/tasks_get200_response.dart';
 import 'package:chatpanel/src/model/tasks_list200_response.dart';
 import 'package:chatpanel/src/model/tasks_resume_request.dart';
@@ -402,6 +403,114 @@ class TasksApi {
     }
 
     return Response<String>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Follow up an ended task in the same task — it runs again with these words.
+  /// A done, failed or stopped task is reopened (events agent-task.js v6): the exchange it ended on moves to &#x60;turns&#x60;, &#x60;ask&#x60; holds the new words, and it runs on its own approvals with a fresh step and time budget, its model reading the earlier turns as the conversation. A task still running, waiting or paused answers 409 — steer, answer or resume it instead. A gateway from before this route answers 404 &#x60;no such task route&#x60;. 
+  ///
+  /// Parameters:
+  /// * [taskId] 
+  /// * [tasksFollowUpRequest] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [InlineObject2] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<InlineObject2>> tasksFollowUp({ 
+    required String taskId,
+    required TasksFollowUpRequest tasksFollowUpRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/tasks/{taskId}/follow-up'.replaceAll('{' r'taskId' '}', encodeQueryParameter(_serializers, taskId, const FullType(String)).toString());
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'tokenHeader',
+            'keyName': 'X-ChatPanel-Token',
+            'where': 'header',
+          },{
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'gatewayToken',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(TasksFollowUpRequest);
+      _bodyData = _serializers.serialize(tasksFollowUpRequest, specifiedType: _type);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    InlineObject2? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(InlineObject2),
+      ) as InlineObject2;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<InlineObject2>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

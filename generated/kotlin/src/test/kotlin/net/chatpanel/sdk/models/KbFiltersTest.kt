@@ -69,5 +69,41 @@ class KbFiltersTest : ShouldSpec() {
             //modelInstance.docs shouldBe ("TODO")
         }
 
+        // to test the property `notDocs` - Never these (gateway 0.207.0+).
+        should("test notDocs") {
+            // uncomment below to test the property
+            //modelInstance.notDocs shouldBe ("TODO")
+        }
+
+        // to test the property `tags` - Only documents with one of these tags (gateway 0.207.0+).
+        should("test tags") {
+            // uncomment below to test the property
+            //modelInstance.tags shouldBe ("TODO")
+        }
+
+        // to test the property `notTags` - Never documents with one of these tags (gateway 0.207.0+).
+        should("test notTags") {
+            // uncomment below to test the property
+            //modelInstance.notTags shouldBe ("TODO")
+        }
+
+        // to test the property `policy` - `off`: look past the base's saved policy (gateway 0.207.0+).
+        should("test policy") {
+            // uncomment below to test the property
+            //modelInstance.policy shouldBe ("TODO")
+        }
+
+        // to test the property `asOf` - Read each document's version that held on this day (gateway 0.203.0+); without it, the one that holds now.
+        should("test asOf") {
+            // uncomment below to test the property
+            //modelInstance.asOf shouldBe ("TODO")
+        }
+
+        // to test the property `versions` - `all`: every version, the past ones marked `past` (gateway 0.203.0+).
+        should("test versions") {
+            // uncomment below to test the property
+            //modelInstance.versions shouldBe ("TODO")
+        }
+
     }
 }

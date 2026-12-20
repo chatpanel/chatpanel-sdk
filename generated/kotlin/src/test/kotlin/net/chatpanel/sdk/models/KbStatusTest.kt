@@ -30,6 +30,7 @@ import net.chatpanel.sdk.models.KbStatus
 import net.chatpanel.sdk.models.KbAccess
 import net.chatpanel.sdk.models.KbDocument
 import net.chatpanel.sdk.models.KbInstructions
+import net.chatpanel.sdk.models.KbPolicy
 import net.chatpanel.sdk.models.KbRecordCounts
 
 class KbStatusTest : ShouldSpec() {
@@ -115,6 +116,12 @@ class KbStatusTest : ShouldSpec() {
             //modelInstance.proposed shouldBe ("TODO")
         }
 
+        // to test the property `readBefore` - Documents an older reader read: a sync with `rebuild` reads them again.
+        should("test readBefore") {
+            // uncomment below to test the property
+            //modelInstance.readBefore shouldBe ("TODO")
+        }
+
         // to test the property `model` - The embedding model the vectors came from.
         should("test model") {
             // uncomment below to test the property
@@ -149,6 +156,12 @@ class KbStatusTest : ShouldSpec() {
         should("test instructions") {
             // uncomment below to test the property
             //modelInstance.instructions shouldBe ("TODO")
+        }
+
+        // to test the property `policy`
+        should("test policy") {
+            // uncomment below to test the property
+            //modelInstance.policy shouldBe ("TODO")
         }
 
         // to test the property `canInstruct` - May this caller set the base's instructions (GET /v1/kb/{id} only).

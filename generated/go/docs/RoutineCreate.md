@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **Approvals** | Pointer to [**TaskApprovals**](TaskApprovals.md) |  | [optional] [default to ASK]
 **Model** | Pointer to **string** | The model each run uses; absent means the gateway&#39;s tasks.model. | [optional] 
 **OnMissed** | Pointer to **string** |  | [optional] [default to "runOnce"]
-**Budget** | Pointer to [**RoutineCreateBudget**](RoutineCreateBudget.md) |  | [optional] 
+**Budget** | Pointer to [**TasksFollowUpRequestBudget**](TasksFollowUpRequestBudget.md) |  | [optional] 
 
 ## Methods
 
@@ -147,20 +147,20 @@ HasOnMissed returns a boolean if a field has been set.
 
 ### GetBudget
 
-`func (o *RoutineCreate) GetBudget() RoutineCreateBudget`
+`func (o *RoutineCreate) GetBudget() TasksFollowUpRequestBudget`
 
 GetBudget returns the Budget field if non-nil, zero value otherwise.
 
 ### GetBudgetOk
 
-`func (o *RoutineCreate) GetBudgetOk() (*RoutineCreateBudget, bool)`
+`func (o *RoutineCreate) GetBudgetOk() (*TasksFollowUpRequestBudget, bool)`
 
 GetBudgetOk returns a tuple with the Budget field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBudget
 
-`func (o *RoutineCreate) SetBudget(v RoutineCreateBudget)`
+`func (o *RoutineCreate) SetBudget(v TasksFollowUpRequestBudget)`
 
 SetBudget sets Budget field to given value.
 

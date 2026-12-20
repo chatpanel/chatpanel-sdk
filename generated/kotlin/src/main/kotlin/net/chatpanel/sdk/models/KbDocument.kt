@@ -23,7 +23,11 @@
 
 package net.chatpanel.sdk.models
 
+import net.chatpanel.sdk.models.KbDocumentPictures
 import net.chatpanel.sdk.models.KbDocumentSource
+import net.chatpanel.sdk.models.KbDocumentTables
+import net.chatpanel.sdk.models.KbGuide
+import net.chatpanel.sdk.models.KbStanding
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -35,9 +39,25 @@ import com.squareup.moshi.JsonClass
  * @param title 
  * @param pages 
  * @param chunks Passages.
+ * @param unread Pages past the reader's limit: in the file, not in the index (gateway 0.199.0+).
+ * @param only The pages that were read, when only some were asked for.
+ * @param tables 
+ * @param guides 
+ * @param pictures 
  * @param type 
  * @param source 
  * @param addedAt 
+ * @param work What it is a version of.
+ * @param checkedAt When the same content was last added again.
+ * @param validFrom 
+ * @param validTo The first day it no longer holds.
+ * @param tags The caller's own words for what it is — what `filters.tags`, a policy and `prefer` go by (gateway 0.207.0+).
+ * @param proposed Published, not adopted: it holds on no day (gateway 0.207.0+).
+ * @param basis What its dates rest on (gateway 0.207.0+).
+ * @param official Where it is published.
+ * @param excluded 
+ * @param standing 
+ * @param past Another version holds now, or it has ended: kept, and left out of a search that does not ask for it.
  */
 
 
@@ -56,6 +76,23 @@ data class KbDocument (
     @Json(name = "chunks")
     val chunks: kotlin.Int,
 
+    /* Pages past the reader's limit: in the file, not in the index (gateway 0.199.0+). */
+    @Json(name = "unread")
+    val unread: kotlin.Int? = null,
+
+    /* The pages that were read, when only some were asked for. */
+    @Json(name = "only")
+    val only: kotlin.String? = null,
+
+    @Json(name = "tables")
+    val tables: KbDocumentTables? = null,
+
+    @Json(name = "guides")
+    val guides: kotlin.collections.List<KbGuide>? = null,
+
+    @Json(name = "pictures")
+    val pictures: KbDocumentPictures? = null,
+
     @Json(name = "type")
     val type: kotlin.String? = null,
 
@@ -63,7 +100,48 @@ data class KbDocument (
     val source: KbDocumentSource? = null,
 
     @Json(name = "addedAt")
-    val addedAt: kotlin.Long? = null
+    val addedAt: kotlin.Long? = null,
+
+    /* What it is a version of. */
+    @Json(name = "work")
+    val work: kotlin.String? = null,
+
+    /* When the same content was last added again. */
+    @Json(name = "checkedAt")
+    val checkedAt: kotlin.Long? = null,
+
+    @Json(name = "validFrom")
+    val validFrom: java.time.LocalDate? = null,
+
+    /* The first day it no longer holds. */
+    @Json(name = "validTo")
+    val validTo: java.time.LocalDate? = null,
+
+    /* The caller's own words for what it is — what `filters.tags`, a policy and `prefer` go by (gateway 0.207.0+). */
+    @Json(name = "tags")
+    val tags: kotlin.collections.List<kotlin.String>? = null,
+
+    /* Published, not adopted: it holds on no day (gateway 0.207.0+). */
+    @Json(name = "proposed")
+    val proposed: kotlin.Boolean? = null,
+
+    /* What its dates rest on (gateway 0.207.0+). */
+    @Json(name = "basis")
+    val basis: kotlin.String? = null,
+
+    /* Where it is published. */
+    @Json(name = "official")
+    val official: kotlin.String? = null,
+
+    @Json(name = "excluded")
+    val excluded: kotlin.Boolean? = null,
+
+    @Json(name = "standing")
+    val standing: KbStanding? = null,
+
+    /* Another version holds now, or it has ended: kept, and left out of a search that does not ask for it. */
+    @Json(name = "past")
+    val past: kotlin.Boolean? = null
 
 ) {
 

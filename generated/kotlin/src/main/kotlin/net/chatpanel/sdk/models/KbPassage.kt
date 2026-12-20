@@ -23,6 +23,7 @@
 
 package net.chatpanel.sdk.models
 
+import net.chatpanel.sdk.models.KbTable
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -41,6 +42,7 @@ import com.squareup.moshi.JsonClass
  * @param labelEnd The printed number of `pageEnd`, when the passage crosses a page break.
  * @param section The heading path, ` › `-joined.
  * @param form What the passage is: running prose, mostly list items, or a table (a passage of its own, Markdown rows, cut only between rows with the header row repeated). Absent on a note.
+ * @param table 
  * @param chars 
  * @param score The fused rank score (RRF) — only its order means anything.
  * @param scores Each lane's own score (`text`, `vector`, `rerank`), comparable within one query.
@@ -48,10 +50,13 @@ import com.squareup.moshi.JsonClass
  * @param lanes 
  * @param via For a graph hit: the node(s) it was reached through.
  * @param cite As the model is told to write it: `[report.pdf p.12]`.
+ * @param tags Its document's.
+ * @param struck Words a law removes, printed `((like this))`, followed across the passages they were cut into: `all` — nothing in this one is in force (a search puts it after what is, an extraction does not read it); `start` — it begins inside a removal that ends within it. Absent otherwise.
  * @param type What it is from: a document's type, or `meeting`, `note`, `chat` in the Library.
  * @param origin Of one of the person's records, as a model is told it: `meeting, 2026-11-03`.
  * @param date Of one of the person's records.
  * @param status A note's.
+ * @param same How many more passages of the same section say these very words (a caption on every sheet); only the first is returned.
  * @param cites A note's passage ids.
  */
 
@@ -97,6 +102,9 @@ data class KbPassage (
     @Json(name = "form")
     val form: KbPassage.Form? = null,
 
+    @Json(name = "table")
+    val table: KbTable? = null,
+
     @Json(name = "chars")
     val chars: kotlin.Int? = null,
 
@@ -122,6 +130,14 @@ data class KbPassage (
     @Json(name = "cite")
     val cite: kotlin.String? = null,
 
+    /* Its document's. */
+    @Json(name = "tags")
+    val tags: kotlin.collections.List<kotlin.String>? = null,
+
+    /* Words a law removes, printed `((like this))`, followed across the passages they were cut into: `all` — nothing in this one is in force (a search puts it after what is, an extraction does not read it); `start` — it begins inside a removal that ends within it. Absent otherwise. */
+    @Json(name = "struck")
+    val struck: KbPassage.Struck? = null,
+
     /* What it is from: a document's type, or `meeting`, `note`, `chat` in the Library. */
     @Json(name = "type")
     val type: kotlin.String? = null,
@@ -137,6 +153,10 @@ data class KbPassage (
     /* A note's. */
     @Json(name = "status")
     val status: KbPassage.Status? = null,
+
+    /* How many more passages of the same section say these very words (a caption on every sheet); only the first is returned. */
+    @Json(name = "same")
+    val same: kotlin.Int? = null,
 
     /* A note's passage ids. */
     @Json(name = "cites")
@@ -177,6 +197,16 @@ data class KbPassage (
         @Json(name = "graph") graph("graph"),
         @Json(name = "notes") notes("notes"),
         @Json(name = "rerank") rerank("rerank");
+    }
+    /**
+     * Words a law removes, printed `((like this))`, followed across the passages they were cut into: `all` — nothing in this one is in force (a search puts it after what is, an extraction does not read it); `start` — it begins inside a removal that ends within it. Absent otherwise.
+     *
+     * Values: all,start
+     */
+    @JsonClass(generateAdapter = false)
+    enum class Struck(val value: kotlin.String) {
+        @Json(name = "all") all("all"),
+        @Json(name = "start") start("start");
     }
     /**
      * A note's.

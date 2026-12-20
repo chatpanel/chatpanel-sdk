@@ -15,25 +15,54 @@ public struct KbFilters: Sendable, Codable, Hashable {
         case list = "list"
         case table = "table"
     }
+    public enum Policy: String, Sendable, Codable, CaseIterable {
+        case on = "on"
+        case off = "off"
+    }
+    public enum Versions: String, Sendable, Codable, CaseIterable {
+        case current = "current"
+        case all = "all"
+    }
     public static let pagesRule = ArrayRule(minItems: 1, maxItems: 2, uniqueItems: false)
     public static let labelRule = StringRule(minLength: nil, maxLength: 40, pattern: nil)
     public static let sectionRule = StringRule(minLength: nil, maxLength: 200, pattern: nil)
     public static let typesRule = ArrayRule(minItems: nil, maxItems: 20, uniqueItems: false)
     public static let docsRule = ArrayRule(minItems: nil, maxItems: 100, uniqueItems: false)
+    public static let notDocsRule = ArrayRule(minItems: nil, maxItems: 1000, uniqueItems: false)
+    public static let tagsRule = ArrayRule(minItems: nil, maxItems: 50, uniqueItems: false)
+    public static let notTagsRule = ArrayRule(minItems: nil, maxItems: 50, uniqueItems: false)
     public var pages: [Int]?
     public var label: String?
     public var section: String?
     public var form: Form?
     public var types: [String]?
     public var docs: [String]?
+    /** Never these (gateway 0.207.0+). */
+    public var notDocs: [String]?
+    /** Only documents with one of these tags (gateway 0.207.0+). */
+    public var tags: [String]?
+    /** Never documents with one of these tags (gateway 0.207.0+). */
+    public var notTags: [String]?
+    /** `off`: look past the base's saved policy (gateway 0.207.0+). */
+    public var policy: Policy? = .on
+    /** Read each document's version that held on this day (gateway 0.203.0+); without it, the one that holds now. */
+    public var asOf: Date?
+    /** `all`: every version, the past ones marked `past` (gateway 0.203.0+). */
+    public var versions: Versions? = .current
 
-    public init(pages: [Int]? = nil, label: String? = nil, section: String? = nil, form: Form? = nil, types: [String]? = nil, docs: [String]? = nil) {
+    public init(pages: [Int]? = nil, label: String? = nil, section: String? = nil, form: Form? = nil, types: [String]? = nil, docs: [String]? = nil, notDocs: [String]? = nil, tags: [String]? = nil, notTags: [String]? = nil, policy: Policy? = .on, asOf: Date? = nil, versions: Versions? = .current) {
         self.pages = pages
         self.label = label
         self.section = section
         self.form = form
         self.types = types
         self.docs = docs
+        self.notDocs = notDocs
+        self.tags = tags
+        self.notTags = notTags
+        self.policy = policy
+        self.asOf = asOf
+        self.versions = versions
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -43,6 +72,12 @@ public struct KbFilters: Sendable, Codable, Hashable {
         case form
         case types
         case docs
+        case notDocs
+        case tags
+        case notTags
+        case policy
+        case asOf
+        case versions
     }
 
     // Encodable protocol methods
@@ -55,6 +90,12 @@ public struct KbFilters: Sendable, Codable, Hashable {
         try container.encodeIfPresent(form, forKey: .form)
         try container.encodeIfPresent(types, forKey: .types)
         try container.encodeIfPresent(docs, forKey: .docs)
+        try container.encodeIfPresent(notDocs, forKey: .notDocs)
+        try container.encodeIfPresent(tags, forKey: .tags)
+        try container.encodeIfPresent(notTags, forKey: .notTags)
+        try container.encodeIfPresent(policy, forKey: .policy)
+        try container.encodeIfPresent(asOf, forKey: .asOf)
+        try container.encodeIfPresent(versions, forKey: .versions)
     }
 }
 

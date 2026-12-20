@@ -10,6 +10,8 @@ import Foundation
 public struct KbEmbedResponse: Sendable, Codable, Hashable {
 
     public var embedded: Int
+    /** Passages still without a vector: a call works for about two minutes, the rest goes on in the background; ask again to wait for more (gateway 0.204.1+). */
+    public var _left: Int?
     public var vectors: Int
     public var model: String?
     public var dims: Int?
@@ -17,8 +19,9 @@ public struct KbEmbedResponse: Sendable, Codable, Hashable {
     public var state: String
     public var progress: [String: JSONValue]?
 
-    public init(embedded: Int, vectors: Int, model: String? = nil, dims: Int? = nil, state: String, progress: [String: JSONValue]? = nil) {
+    public init(embedded: Int, _left: Int? = nil, vectors: Int, model: String? = nil, dims: Int? = nil, state: String, progress: [String: JSONValue]? = nil) {
         self.embedded = embedded
+        self._left = _left
         self.vectors = vectors
         self.model = model
         self.dims = dims
@@ -28,6 +31,7 @@ public struct KbEmbedResponse: Sendable, Codable, Hashable {
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case embedded
+        case _left = "left"
         case vectors
         case model
         case dims
@@ -40,6 +44,7 @@ public struct KbEmbedResponse: Sendable, Codable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(embedded, forKey: .embedded)
+        try container.encodeIfPresent(_left, forKey: ._left)
         try container.encode(vectors, forKey: .vectors)
         try container.encodeIfPresent(model, forKey: .model)
         try container.encodeIfPresent(dims, forKey: .dims)

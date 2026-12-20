@@ -21,9 +21,9 @@ public struct RoutinePatch: Sendable, Codable, Hashable {
     public var model: String?
     public var onMissed: OnMissed?
     public var enabled: Bool?
-    public var budget: RoutineCreateBudget?
+    public var budget: TasksFollowUpRequestBudget?
 
-    public init(goal: String? = nil, schedule: Schedule? = nil, approvals: TaskApprovals? = nil, model: String? = nil, onMissed: OnMissed? = nil, enabled: Bool? = nil, budget: RoutineCreateBudget? = nil) {
+    public init(goal: String? = nil, schedule: Schedule? = nil, approvals: TaskApprovals? = nil, model: String? = nil, onMissed: OnMissed? = nil, enabled: Bool? = nil, budget: TasksFollowUpRequestBudget? = nil) {
         self.goal = goal
         self.schedule = schedule
         self.approvals = approvals

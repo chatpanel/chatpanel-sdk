@@ -29,6 +29,7 @@ import io.kotlintest.specs.ShouldSpec
 import net.chatpanel.sdk.models.KbAddResponse
 import net.chatpanel.sdk.models.KbAddResponseAddedInner
 import net.chatpanel.sdk.models.KbAddResponseSkippedInner
+import net.chatpanel.sdk.models.KbAddResponseUnchangedInner
 import net.chatpanel.sdk.models.KbStatus
 
 class KbAddResponseTest : ShouldSpec() {
@@ -52,6 +53,12 @@ class KbAddResponseTest : ShouldSpec() {
         should("test kb") {
             // uncomment below to test the property
             //modelInstance.kb shouldBe ("TODO")
+        }
+
+        // to test the property `unchanged` - With `files`: those whose document is already here as it is (gateway 0.203.0+). `back`: an earlier version published again.
+        should("test unchanged") {
+            // uncomment below to test the property
+            //modelInstance.unchanged shouldBe ("TODO")
         }
 
         // to test the property `embedded` - Passages given a vector in this call.

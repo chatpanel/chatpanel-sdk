@@ -26,6 +26,7 @@ package net.chatpanel.sdk.models
 import net.chatpanel.sdk.models.KbAccess
 import net.chatpanel.sdk.models.KbDocument
 import net.chatpanel.sdk.models.KbInstructions
+import net.chatpanel.sdk.models.KbPolicy
 import net.chatpanel.sdk.models.KbRecordCounts
 
 import com.squareup.moshi.Json
@@ -47,12 +48,14 @@ import com.squareup.moshi.JsonClass
  * @param createdAt 
  * @param updatedAt 
  * @param proposed Notes awaiting acceptance.
+ * @param readBefore Documents an older reader read: a sync with `rebuild` reads them again.
  * @param model The embedding model the vectors came from.
  * @param dims 
  * @param embed 
  * @param reach The tightest provenance of its documents (`internal`, `web`, or empty).
  * @param access 
  * @param instructions 
+ * @param policy 
  * @param canInstruct May this caller set the base's instructions (GET /v1/kb/{id} only).
  * @param records 
  * @param bytes On disk.
@@ -102,6 +105,10 @@ data class KbStatus (
     @Json(name = "proposed")
     val proposed: kotlin.Int? = null,
 
+    /* Documents an older reader read: a sync with `rebuild` reads them again. */
+    @Json(name = "readBefore")
+    val readBefore: kotlin.Int? = null,
+
     /* The embedding model the vectors came from. */
     @Json(name = "model")
     val model: kotlin.String? = null,
@@ -121,6 +128,9 @@ data class KbStatus (
 
     @Json(name = "instructions")
     val instructions: KbInstructions? = null,
+
+    @Json(name = "policy")
+    val policy: KbPolicy? = null,
 
     /* May this caller set the base's instructions (GET /v1/kb/{id} only). */
     @Json(name = "canInstruct")

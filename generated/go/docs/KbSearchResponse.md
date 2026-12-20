@@ -9,6 +9,8 @@ Name | Type | Description | Notes
 **Lanes** | [**KbSearchResponseLanes**](KbSearchResponseLanes.md) |  | 
 **Queries** | **[]string** | The query shapes searched. | 
 **Ms** | **float32** |  | 
+**Unread** | Pointer to [**[]KbUnread**](KbUnread.md) | Pages this search could not see. Absent when there are none. | [optional] 
+**Count** | Pointer to [**[]KbWordCount**](KbWordCount.md) | One for each word of the request&#39;s &#x60;count&#x60;, in its order. | [optional] 
 
 ## Methods
 
@@ -133,6 +135,56 @@ and a boolean to check if the value has been set.
 
 SetMs sets Ms field to given value.
 
+
+### GetUnread
+
+`func (o *KbSearchResponse) GetUnread() []KbUnread`
+
+GetUnread returns the Unread field if non-nil, zero value otherwise.
+
+### GetUnreadOk
+
+`func (o *KbSearchResponse) GetUnreadOk() (*[]KbUnread, bool)`
+
+GetUnreadOk returns a tuple with the Unread field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUnread
+
+`func (o *KbSearchResponse) SetUnread(v []KbUnread)`
+
+SetUnread sets Unread field to given value.
+
+### HasUnread
+
+`func (o *KbSearchResponse) HasUnread() bool`
+
+HasUnread returns a boolean if a field has been set.
+
+### GetCount
+
+`func (o *KbSearchResponse) GetCount() []KbWordCount`
+
+GetCount returns the Count field if non-nil, zero value otherwise.
+
+### GetCountOk
+
+`func (o *KbSearchResponse) GetCountOk() (*[]KbWordCount, bool)`
+
+GetCountOk returns a tuple with the Count field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCount
+
+`func (o *KbSearchResponse) SetCount(v []KbWordCount)`
+
+SetCount sets Count field to given value.
+
+### HasCount
+
+`func (o *KbSearchResponse) HasCount() bool`
+
+HasCount returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

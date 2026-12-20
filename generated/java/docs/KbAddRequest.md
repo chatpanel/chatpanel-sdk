@@ -2,7 +2,7 @@
 
 # KbAddRequest
 
-One source: `name` + `data`, or `path`, or `url`, or `text`.
+One source: `name` + `data`, or `path`, or `files`, or `url`, or `text`.
 
 ## Properties
 
@@ -12,6 +12,8 @@ One source: `name` + `data`, or `path`, or `url`, or `text`.
 |**type** | **String** | A type hint (&#x60;pdf&#x60;, &#x60;docx&#x60;); the bytes decide. |  [optional] |
 |**data** | **byte[]** | The whole file, base64, at most 64 MB decoded. |  [optional] |
 |**path** | **String** | A file or folder on this machine (token-gated). |  [optional] |
+|**files** | [**List&lt;KbAddFile&gt;**](KbAddFile.md) | Many files on this machine in one call (token-gated, gateway 0.200.0+): the base is indexed and written once for all of them. One that cannot be read, or that says the same as a document already there, is in &#x60;skipped&#x60; with why. |  [optional] |
+|**embed** | **Boolean** | With &#x60;files&#x60;: &#x60;false&#x60; answers once the words are indexed; vectors are made in the background (gateway 0.201.0+). |  [optional] |
 |**recursive** | **Boolean** | With a folder: walk subfolders. |  [optional] |
 |**include** | **List&lt;String&gt;** | With a folder: only these extensions (&#x60;*.pdf&#x60;, &#x60;.md&#x60;). |  [optional] |
 |**url** | **String** | A public http(s) page, read as Markdown; a link to a video, as its transcript. |  [optional] |

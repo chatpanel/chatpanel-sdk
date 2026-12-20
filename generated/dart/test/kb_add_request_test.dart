@@ -31,6 +31,18 @@ void main() {
       // TODO
     });
 
+    // Many files on this machine in one call (token-gated, gateway 0.200.0+): the base is indexed and written once for all of them. One that cannot be read, or that says the same as a document already there, is in `skipped` with why.
+    // BuiltList<KbAddFile> files
+    test('to test the property `files`', () async {
+      // TODO
+    });
+
+    // With `files`: `false` answers once the words are indexed; vectors are made in the background (gateway 0.201.0+).
+    // bool embed (default value: true)
+    test('to test the property `embed`', () async {
+      // TODO
+    });
+
     // With a folder: walk subfolders.
     // bool recursive (default value: true)
     test('to test the property `recursive`', () async {

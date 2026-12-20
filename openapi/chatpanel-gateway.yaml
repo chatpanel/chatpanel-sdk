@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.83.0
+  version: 0.84.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -1269,6 +1269,39 @@ paths:
                 addMinutes: { type: integer, minimum: 0, maximum: 240 }
       responses:
         '200': { $ref: '#/components/responses/TaskResult' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/tasks/{taskId}/follow-up:
+    parameters:
+      - $ref: '#/components/parameters/TaskId'
+    post:
+      operationId: tasks.followUp
+      tags: [tasks]
+      summary: Follow up an ended task in the same task — it runs again with these words.
+      description: |
+        A done, failed or stopped task is reopened (events agent-task.js v6): the exchange it ended on
+        moves to `turns`, `ask` holds the new words, and it runs on its own approvals with a fresh step
+        and time budget, its model reading the earlier turns as the conversation. A task still running,
+        waiting or paused answers 409 — steer, answer or resume it instead. A gateway from before this
+        route answers 404 `no such task route`.
+      x-chatpanel-auth: token
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      x-chatpanel-since: '0.228.0'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                text: { type: string, minLength: 1, maxLength: 20000, description: 'The follow-up — "and next week?", "carry on".' }
+                model: { type: string, description: Move the task to another model for this turn and after. }
+                budget: { type: object, properties: { steps: { type: integer, minimum: 1, maximum: 500 }, minutes: { type: integer, minimum: 1, maximum: 240 } } }
+      responses:
+        '200': { $ref: '#/components/responses/TaskResult' }
+        '400': { $ref: '#/components/responses/Error' }
         '404': { $ref: '#/components/responses/Error' }
         '409': { $ref: '#/components/responses/Error' }
         '403': { $ref: '#/components/responses/Forbidden' }
@@ -7875,6 +7908,26 @@ components:
         approvals: { $ref: '#/components/schemas/TaskApprovals' }
         browser: { $ref: '#/components/schemas/TaskBrowser' }
         log: { type: array, items: { $ref: '#/components/schemas/TaskLogLine' } }
+        turns:
+          type: array
+          description: 'Gateway 0.228.0+: the exchanges before the one now, oldest first. `goal` stays the first request and `result` the latest answer.'
+          items:
+            type: object
+            required: [ask, status]
+            properties:
+              ask: { type: string }
+              answer: { type: string, nullable: true }
+              status: { type: string, enum: [done, failed, stopped] }
+              reason: { type: string, nullable: true }
+              at: { type: integer, format: int64 }
+        ask:
+          type: object
+          nullable: true
+          description: 'Gateway 0.228.0+: the follow-up the task is on now; null when it is on its first request (`goal`).'
+          properties:
+            text: { type: string }
+            at: { type: integer, format: int64 }
+            from: { type: integer, description: The log line this turn began at. }
         summary: { $ref: '#/components/schemas/TaskSummary' }
     AgentBrowserStatus:
       type: object

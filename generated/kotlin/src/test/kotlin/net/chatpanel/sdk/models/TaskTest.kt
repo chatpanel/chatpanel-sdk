@@ -28,10 +28,12 @@ import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.Task
 import net.chatpanel.sdk.models.TaskApprovals
+import net.chatpanel.sdk.models.TaskAsk
 import net.chatpanel.sdk.models.TaskBrowser
 import net.chatpanel.sdk.models.TaskLogLine
 import net.chatpanel.sdk.models.TaskStatus
 import net.chatpanel.sdk.models.TaskSummary
+import net.chatpanel.sdk.models.TaskTurnsInner
 
 class TaskTest : ShouldSpec() {
     init {
@@ -90,6 +92,18 @@ class TaskTest : ShouldSpec() {
         should("test browser") {
             // uncomment below to test the property
             //modelInstance.browser shouldBe ("TODO")
+        }
+
+        // to test the property `turns` - Gateway 0.228.0+: the exchanges before the one now, oldest first. `goal` stays the first request and `result` the latest answer.
+        should("test turns") {
+            // uncomment below to test the property
+            //modelInstance.turns shouldBe ("TODO")
+        }
+
+        // to test the property `ask`
+        should("test ask") {
+            // uncomment below to test the property
+            //modelInstance.ask shouldBe ("TODO")
         }
 
         // to test the property `summary`

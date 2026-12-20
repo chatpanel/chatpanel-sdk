@@ -10,6 +10,12 @@ Name | Type | Description | Notes
 **Form** | Pointer to **string** |  | [optional] 
 **Types** | Pointer to **[]string** |  | [optional] 
 **Docs** | Pointer to **[]string** |  | [optional] 
+**NotDocs** | Pointer to **[]string** | Never these (gateway 0.207.0+). | [optional] 
+**Tags** | Pointer to **[]string** | Only documents with one of these tags (gateway 0.207.0+). | [optional] 
+**NotTags** | Pointer to **[]string** | Never documents with one of these tags (gateway 0.207.0+). | [optional] 
+**Policy** | Pointer to **string** | &#x60;off&#x60;: look past the base&#39;s saved policy (gateway 0.207.0+). | [optional] [default to "on"]
+**AsOf** | Pointer to **string** | Read each document&#39;s version that held on this day (gateway 0.203.0+); without it, the one that holds now. | [optional] 
+**Versions** | Pointer to **string** | &#x60;all&#x60;: every version, the past ones marked &#x60;past&#x60; (gateway 0.203.0+). | [optional] [default to "current"]
 
 ## Methods
 
@@ -179,6 +185,156 @@ SetDocs sets Docs field to given value.
 `func (o *KbFilters) HasDocs() bool`
 
 HasDocs returns a boolean if a field has been set.
+
+### GetNotDocs
+
+`func (o *KbFilters) GetNotDocs() []string`
+
+GetNotDocs returns the NotDocs field if non-nil, zero value otherwise.
+
+### GetNotDocsOk
+
+`func (o *KbFilters) GetNotDocsOk() (*[]string, bool)`
+
+GetNotDocsOk returns a tuple with the NotDocs field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNotDocs
+
+`func (o *KbFilters) SetNotDocs(v []string)`
+
+SetNotDocs sets NotDocs field to given value.
+
+### HasNotDocs
+
+`func (o *KbFilters) HasNotDocs() bool`
+
+HasNotDocs returns a boolean if a field has been set.
+
+### GetTags
+
+`func (o *KbFilters) GetTags() []string`
+
+GetTags returns the Tags field if non-nil, zero value otherwise.
+
+### GetTagsOk
+
+`func (o *KbFilters) GetTagsOk() (*[]string, bool)`
+
+GetTagsOk returns a tuple with the Tags field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTags
+
+`func (o *KbFilters) SetTags(v []string)`
+
+SetTags sets Tags field to given value.
+
+### HasTags
+
+`func (o *KbFilters) HasTags() bool`
+
+HasTags returns a boolean if a field has been set.
+
+### GetNotTags
+
+`func (o *KbFilters) GetNotTags() []string`
+
+GetNotTags returns the NotTags field if non-nil, zero value otherwise.
+
+### GetNotTagsOk
+
+`func (o *KbFilters) GetNotTagsOk() (*[]string, bool)`
+
+GetNotTagsOk returns a tuple with the NotTags field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNotTags
+
+`func (o *KbFilters) SetNotTags(v []string)`
+
+SetNotTags sets NotTags field to given value.
+
+### HasNotTags
+
+`func (o *KbFilters) HasNotTags() bool`
+
+HasNotTags returns a boolean if a field has been set.
+
+### GetPolicy
+
+`func (o *KbFilters) GetPolicy() string`
+
+GetPolicy returns the Policy field if non-nil, zero value otherwise.
+
+### GetPolicyOk
+
+`func (o *KbFilters) GetPolicyOk() (*string, bool)`
+
+GetPolicyOk returns a tuple with the Policy field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPolicy
+
+`func (o *KbFilters) SetPolicy(v string)`
+
+SetPolicy sets Policy field to given value.
+
+### HasPolicy
+
+`func (o *KbFilters) HasPolicy() bool`
+
+HasPolicy returns a boolean if a field has been set.
+
+### GetAsOf
+
+`func (o *KbFilters) GetAsOf() string`
+
+GetAsOf returns the AsOf field if non-nil, zero value otherwise.
+
+### GetAsOfOk
+
+`func (o *KbFilters) GetAsOfOk() (*string, bool)`
+
+GetAsOfOk returns a tuple with the AsOf field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAsOf
+
+`func (o *KbFilters) SetAsOf(v string)`
+
+SetAsOf sets AsOf field to given value.
+
+### HasAsOf
+
+`func (o *KbFilters) HasAsOf() bool`
+
+HasAsOf returns a boolean if a field has been set.
+
+### GetVersions
+
+`func (o *KbFilters) GetVersions() string`
+
+GetVersions returns the Versions field if non-nil, zero value otherwise.
+
+### GetVersionsOk
+
+`func (o *KbFilters) GetVersionsOk() (*string, bool)`
+
+GetVersionsOk returns a tuple with the Versions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVersions
+
+`func (o *KbFilters) SetVersions(v string)`
+
+SetVersions sets Versions field to given value.
+
+### HasVersions
+
+`func (o *KbFilters) HasVersions() bool`
+
+HasVersions returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

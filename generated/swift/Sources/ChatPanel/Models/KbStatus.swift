@@ -23,6 +23,8 @@ public struct KbStatus: Sendable, Codable, Hashable {
     public var notes: Int
     /** Notes awaiting acceptance. */
     public var proposed: Int?
+    /** Documents an older reader read: a sync with `rebuild` reads them again. */
+    public var readBefore: Int?
     public var vectors: Int
     /** The embedding model the vectors came from. */
     public var model: String?
@@ -34,6 +36,7 @@ public struct KbStatus: Sendable, Codable, Hashable {
     public var reach: String?
     public var access: KbAccess?
     public var instructions: KbInstructions?
+    public var policy: KbPolicy?
     /** May this caller set the base's instructions (GET /v1/kb/{id} only). */
     public var canInstruct: Bool?
     public var documents: [KbDocument]
@@ -43,7 +46,7 @@ public struct KbStatus: Sendable, Codable, Hashable {
     /** The folder on disk — to a caller with the token only. */
     public var dir: String?
 
-    public init(id: String, name: String, v: Int? = nil, createdAt: Int64? = nil, updatedAt: Int64? = nil, docs: Int, chunks: Int, notes: Int, proposed: Int? = nil, vectors: Int, model: String? = nil, dims: Int? = nil, embed: Embed? = nil, entities: Int, edges: Int, reach: String? = nil, access: KbAccess? = nil, instructions: KbInstructions? = nil, canInstruct: Bool? = nil, documents: [KbDocument], records: KbRecordCounts? = nil, bytes: Int64? = nil, dir: String? = nil) {
+    public init(id: String, name: String, v: Int? = nil, createdAt: Int64? = nil, updatedAt: Int64? = nil, docs: Int, chunks: Int, notes: Int, proposed: Int? = nil, readBefore: Int? = nil, vectors: Int, model: String? = nil, dims: Int? = nil, embed: Embed? = nil, entities: Int, edges: Int, reach: String? = nil, access: KbAccess? = nil, instructions: KbInstructions? = nil, policy: KbPolicy? = nil, canInstruct: Bool? = nil, documents: [KbDocument], records: KbRecordCounts? = nil, bytes: Int64? = nil, dir: String? = nil) {
         self.id = id
         self.name = name
         self.v = v
@@ -53,6 +56,7 @@ public struct KbStatus: Sendable, Codable, Hashable {
         self.chunks = chunks
         self.notes = notes
         self.proposed = proposed
+        self.readBefore = readBefore
         self.vectors = vectors
         self.model = model
         self.dims = dims
@@ -62,6 +66,7 @@ public struct KbStatus: Sendable, Codable, Hashable {
         self.reach = reach
         self.access = access
         self.instructions = instructions
+        self.policy = policy
         self.canInstruct = canInstruct
         self.documents = documents
         self.records = records
@@ -79,6 +84,7 @@ public struct KbStatus: Sendable, Codable, Hashable {
         case chunks
         case notes
         case proposed
+        case readBefore
         case vectors
         case model
         case dims
@@ -88,6 +94,7 @@ public struct KbStatus: Sendable, Codable, Hashable {
         case reach
         case access
         case instructions
+        case policy
         case canInstruct
         case documents
         case records
@@ -108,6 +115,7 @@ public struct KbStatus: Sendable, Codable, Hashable {
         try container.encode(chunks, forKey: .chunks)
         try container.encode(notes, forKey: .notes)
         try container.encodeIfPresent(proposed, forKey: .proposed)
+        try container.encodeIfPresent(readBefore, forKey: .readBefore)
         try container.encode(vectors, forKey: .vectors)
         try container.encodeIfPresent(model, forKey: .model)
         try container.encodeIfPresent(dims, forKey: .dims)
@@ -117,6 +125,7 @@ public struct KbStatus: Sendable, Codable, Hashable {
         try container.encodeIfPresent(reach, forKey: .reach)
         try container.encodeIfPresent(access, forKey: .access)
         try container.encodeIfPresent(instructions, forKey: .instructions)
+        try container.encodeIfPresent(policy, forKey: .policy)
         try container.encodeIfPresent(canInstruct, forKey: .canInstruct)
         try container.encode(documents, forKey: .documents)
         try container.encodeIfPresent(records, forKey: .records)

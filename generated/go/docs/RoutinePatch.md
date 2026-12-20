@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **Model** | Pointer to **string** |  | [optional] 
 **OnMissed** | Pointer to **string** |  | [optional] 
 **Enabled** | Pointer to **bool** |  | [optional] 
-**Budget** | Pointer to [**RoutineCreateBudget**](RoutineCreateBudget.md) |  | [optional] 
+**Budget** | Pointer to [**TasksFollowUpRequestBudget**](TasksFollowUpRequestBudget.md) |  | [optional] 
 
 ## Methods
 
@@ -183,20 +183,20 @@ HasEnabled returns a boolean if a field has been set.
 
 ### GetBudget
 
-`func (o *RoutinePatch) GetBudget() RoutineCreateBudget`
+`func (o *RoutinePatch) GetBudget() TasksFollowUpRequestBudget`
 
 GetBudget returns the Budget field if non-nil, zero value otherwise.
 
 ### GetBudgetOk
 
-`func (o *RoutinePatch) GetBudgetOk() (*RoutineCreateBudget, bool)`
+`func (o *RoutinePatch) GetBudgetOk() (*TasksFollowUpRequestBudget, bool)`
 
 GetBudgetOk returns a tuple with the Budget field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBudget
 
-`func (o *RoutinePatch) SetBudget(v RoutineCreateBudget)`
+`func (o *RoutinePatch) SetBudget(v TasksFollowUpRequestBudget)`
 
 SetBudget sets Budget field to given value.
 

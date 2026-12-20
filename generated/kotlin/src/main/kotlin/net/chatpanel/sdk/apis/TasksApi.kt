@@ -32,6 +32,7 @@ import net.chatpanel.sdk.models.InlineObject2
 import net.chatpanel.sdk.models.PrefsDelete200Response
 import net.chatpanel.sdk.models.TaskCreate
 import net.chatpanel.sdk.models.TasksAnswerRequest
+import net.chatpanel.sdk.models.TasksFollowUpRequest
 import net.chatpanel.sdk.models.TasksGet200Response
 import net.chatpanel.sdk.models.TasksList200Response
 import net.chatpanel.sdk.models.TasksResumeRequest
@@ -353,6 +354,83 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/tasks/{taskId}/events".replace("{"+"taskId"+"}", encodeURIComponent(taskId.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/tasks/{taskId}/follow-up
+     * Follow up an ended task in the same task — it runs again with these words.
+     * A done, failed or stopped task is reopened (events agent-task.js v6): the exchange it ended on moves to &#x60;turns&#x60;, &#x60;ask&#x60; holds the new words, and it runs on its own approvals with a fresh step and time budget, its model reading the earlier turns as the conversation. A task still running, waiting or paused answers 409 — steer, answer or resume it instead. A gateway from before this route answers 404 &#x60;no such task route&#x60;. 
+     * @param taskId 
+     * @param tasksFollowUpRequest 
+     * @return InlineObject2
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun tasksFollowUp(taskId: kotlin.String, tasksFollowUpRequest: TasksFollowUpRequest) : InlineObject2 {
+        val localVarResponse = tasksFollowUpWithHttpInfo(taskId = taskId, tasksFollowUpRequest = tasksFollowUpRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as InlineObject2
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/tasks/{taskId}/follow-up
+     * Follow up an ended task in the same task — it runs again with these words.
+     * A done, failed or stopped task is reopened (events agent-task.js v6): the exchange it ended on moves to &#x60;turns&#x60;, &#x60;ask&#x60; holds the new words, and it runs on its own approvals with a fresh step and time budget, its model reading the earlier turns as the conversation. A task still running, waiting or paused answers 409 — steer, answer or resume it instead. A gateway from before this route answers 404 &#x60;no such task route&#x60;. 
+     * @param taskId 
+     * @param tasksFollowUpRequest 
+     * @return ApiResponse<InlineObject2?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun tasksFollowUpWithHttpInfo(taskId: kotlin.String, tasksFollowUpRequest: TasksFollowUpRequest) : ApiResponse<InlineObject2?> {
+        val localVariableConfig = tasksFollowUpRequestConfig(taskId = taskId, tasksFollowUpRequest = tasksFollowUpRequest)
+
+        return request<TasksFollowUpRequest, InlineObject2>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation tasksFollowUp
+     *
+     * @param taskId 
+     * @param tasksFollowUpRequest 
+     * @return RequestConfig
+     */
+    fun tasksFollowUpRequestConfig(taskId: kotlin.String, tasksFollowUpRequest: TasksFollowUpRequest) : RequestConfig<TasksFollowUpRequest> {
+        val localVariableBody = tasksFollowUpRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/tasks/{taskId}/follow-up".replace("{"+"taskId"+"}", encodeURIComponent(taskId.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

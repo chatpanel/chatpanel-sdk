@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
+import 'package:chatpanel/src/model/kb_policy.dart';
 import 'package:chatpanel/src/model/kb_access.dart';
 import 'package:chatpanel/src/model/kb_document.dart';
 import 'package:chatpanel/src/model/kb_instructions.dart';
@@ -25,6 +26,7 @@ part 'kb_status.g.dart';
 /// * [chunks] 
 /// * [notes] 
 /// * [proposed] - Notes awaiting acceptance.
+/// * [readBefore] - Documents an older reader read: a sync with `rebuild` reads them again.
 /// * [vectors] 
 /// * [model] - The embedding model the vectors came from.
 /// * [dims] 
@@ -34,6 +36,7 @@ part 'kb_status.g.dart';
 /// * [reach] - The tightest provenance of its documents (`internal`, `web`, or empty).
 /// * [access] 
 /// * [instructions] 
+/// * [policy] 
 /// * [canInstruct] - May this caller set the base's instructions (GET /v1/kb/{id} only).
 /// * [documents] 
 /// * [records] 
@@ -69,6 +72,10 @@ abstract class KbStatus implements Built<KbStatus, KbStatusBuilder> {
   @BuiltValueField(wireName: r'proposed')
   int? get proposed;
 
+  /// Documents an older reader read: a sync with `rebuild` reads them again.
+  @BuiltValueField(wireName: r'readBefore')
+  int? get readBefore;
+
   @BuiltValueField(wireName: r'vectors')
   int get vectors;
 
@@ -98,6 +105,9 @@ abstract class KbStatus implements Built<KbStatus, KbStatusBuilder> {
 
   @BuiltValueField(wireName: r'instructions')
   KbInstructions? get instructions;
+
+  @BuiltValueField(wireName: r'policy')
+  KbPolicy? get policy;
 
   /// May this caller set the base's instructions (GET /v1/kb/{id} only).
   @BuiltValueField(wireName: r'canInstruct')
@@ -193,6 +203,13 @@ class _$KbStatusSerializer implements PrimitiveSerializer<KbStatus> {
         specifiedType: const FullType(int),
       );
     }
+    if (object.readBefore != null) {
+      yield r'readBefore';
+      yield serializers.serialize(
+        object.readBefore,
+        specifiedType: const FullType(int),
+      );
+    }
     yield r'vectors';
     yield serializers.serialize(
       object.vectors,
@@ -248,6 +265,13 @@ class _$KbStatusSerializer implements PrimitiveSerializer<KbStatus> {
       yield serializers.serialize(
         object.instructions,
         specifiedType: const FullType(KbInstructions),
+      );
+    }
+    if (object.policy != null) {
+      yield r'policy';
+      yield serializers.serialize(
+        object.policy,
+        specifiedType: const FullType(KbPolicy),
       );
     }
     if (object.canInstruct != null) {
@@ -373,6 +397,14 @@ class _$KbStatusSerializer implements PrimitiveSerializer<KbStatus> {
           if (valueDes == null) continue;
           result.proposed = valueDes;
           break;
+        case r'readBefore':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.readBefore = valueDes;
+          break;
         case r'vectors':
           final valueDes = serializers.deserialize(
             value,
@@ -441,6 +473,14 @@ class _$KbStatusSerializer implements PrimitiveSerializer<KbStatus> {
           ) as KbInstructions?;
           if (valueDes == null) continue;
           result.instructions.replace(valueDes);
+          break;
+        case r'policy':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(KbPolicy),
+          ) as KbPolicy?;
+          if (valueDes == null) continue;
+          result.policy.replace(valueDes);
           break;
         case r'canInstruct':
           final valueDes = serializers.deserialize(

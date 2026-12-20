@@ -18,8 +18,10 @@ public struct KbAddResponseAddedInner: Sendable, Codable, Hashable {
     public var scanned: Bool?
     /** Relative to the folder given. */
     public var path: String?
+    /** It is a version: the one before it, empty when it is the oldest. */
+    public var follows: String?
 
-    public init(id: String, title: String, pages: Int, chunks: Int, replaced: Bool? = nil, scanned: Bool? = nil, path: String? = nil) {
+    public init(id: String, title: String, pages: Int, chunks: Int, replaced: Bool? = nil, scanned: Bool? = nil, path: String? = nil, follows: String? = nil) {
         self.id = id
         self.title = title
         self.pages = pages
@@ -27,6 +29,7 @@ public struct KbAddResponseAddedInner: Sendable, Codable, Hashable {
         self.replaced = replaced
         self.scanned = scanned
         self.path = path
+        self.follows = follows
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -37,6 +40,7 @@ public struct KbAddResponseAddedInner: Sendable, Codable, Hashable {
         case replaced
         case scanned
         case path
+        case follows
     }
 
     // Encodable protocol methods
@@ -50,6 +54,7 @@ public struct KbAddResponseAddedInner: Sendable, Codable, Hashable {
         try container.encodeIfPresent(replaced, forKey: .replaced)
         try container.encodeIfPresent(scanned, forKey: .scanned)
         try container.encodeIfPresent(path, forKey: .path)
+        try container.encodeIfPresent(follows, forKey: .follows)
     }
 }
 

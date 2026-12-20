@@ -9,6 +9,7 @@ import 'package:chatpanel/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **embedded** | **int** |  | 
+**left** | **int** | Passages still without a vector: a call works for about two minutes, the rest goes on in the background; ask again to wait for more (gateway 0.204.1+). | [optional] 
 **vectors** | **int** |  | 
 **model** | **String** |  | [optional] 
 **dims** | **int** |  | [optional] 

@@ -8,6 +8,8 @@ Name | Type | Description | Notes
 **type** | **string** | A type hint (&#x60;pdf&#x60;, &#x60;docx&#x60;); the bytes decide. | [optional]
 **data** | **string** | The whole file, base64, at most 64 MB decoded. | [optional]
 **path** | **string** | A file or folder on this machine (token-gated). | [optional]
+**files** | [**\ChatPanelSdk\Model\KbAddFile[]**](KbAddFile.md) | Many files on this machine in one call (token-gated, gateway 0.200.0+): the base is indexed and written once for all of them. One that cannot be read, or that says the same as a document already there, is in &#x60;skipped&#x60; with why. | [optional]
+**embed** | **bool** | With &#x60;files&#x60;: &#x60;false&#x60; answers once the words are indexed; vectors are made in the background (gateway 0.201.0+). | [optional] [default to true]
 **recursive** | **bool** | With a folder: walk subfolders. | [optional] [default to true]
 **include** | **string[]** | With a folder: only these extensions (&#x60;*.pdf&#x60;, &#x60;.md&#x60;). | [optional]
 **url** | **string** | A public http(s) page, read as Markdown; a link to a video, as its transcript. | [optional]

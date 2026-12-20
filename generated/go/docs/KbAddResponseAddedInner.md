@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **Replaced** | Pointer to **bool** |  | [optional] 
 **Scanned** | Pointer to **bool** | A PDF with no text layer: indexed empty. | [optional] 
 **Path** | Pointer to **string** | Relative to the folder given. | [optional] 
+**Follows** | Pointer to **string** | It is a version: the one before it, empty when it is the oldest. | [optional] 
 
 ## Methods
 
@@ -185,6 +186,31 @@ SetPath sets Path field to given value.
 `func (o *KbAddResponseAddedInner) HasPath() bool`
 
 HasPath returns a boolean if a field has been set.
+
+### GetFollows
+
+`func (o *KbAddResponseAddedInner) GetFollows() string`
+
+GetFollows returns the Follows field if non-nil, zero value otherwise.
+
+### GetFollowsOk
+
+`func (o *KbAddResponseAddedInner) GetFollowsOk() (*string, bool)`
+
+GetFollowsOk returns a tuple with the Follows field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFollows
+
+`func (o *KbAddResponseAddedInner) SetFollows(v string)`
+
+SetFollows sets Follows field to given value.
+
+### HasFollows
+
+`func (o *KbAddResponseAddedInner) HasFollows() bool`
+
+HasFollows returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

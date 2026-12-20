@@ -33,6 +33,7 @@ import com.squareup.moshi.JsonClass
  * @param embedded 
  * @param vectors 
  * @param state `ready`, `idle`, `loading`, `downloading`, `down`, `off`.
+ * @param left Passages still without a vector: a call works for about two minutes, the rest goes on in the background; ask again to wait for more (gateway 0.204.1+).
  * @param model 
  * @param dims 
  * @param progress 
@@ -50,6 +51,10 @@ data class KbEmbedResponse (
     /* `ready`, `idle`, `loading`, `downloading`, `down`, `off`. */
     @Json(name = "state")
     val state: kotlin.String,
+
+    /* Passages still without a vector: a call works for about two minutes, the rest goes on in the background; ask again to wait for more (gateway 0.204.1+). */
+    @Json(name = "left")
+    val left: kotlin.Int? = null,
 
     @Json(name = "model")
     val model: kotlin.String? = null,

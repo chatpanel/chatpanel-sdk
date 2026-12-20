@@ -28,6 +28,7 @@ import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.KbSearchRequest
 import net.chatpanel.sdk.models.KbFilters
+import net.chatpanel.sdk.models.KbPreferGroup
 
 class KbSearchRequestTest : ShouldSpec() {
     init {
@@ -70,6 +71,18 @@ class KbSearchRequestTest : ShouldSpec() {
             //modelInstance.rerank shouldBe ("TODO")
         }
 
+        // to test the property `tables` - Give each table passage its `table`, cell by cell, to draw it. `GET …/passages/{pid}` always has it.
+        should("test tables") {
+            // uncomment below to test the property
+            //modelInstance.tables shouldBe ("TODO")
+        }
+
+        // to test the property `count` - Words to count in every passage, not only the best. One with a capital or a figure is matched as written, any other in either case.
+        should("test count") {
+            // uncomment below to test the property
+            //modelInstance.count shouldBe ("TODO")
+        }
+
         // to test the property `budgetMs`
         should("test budgetMs") {
             // uncomment below to test the property
@@ -80,6 +93,12 @@ class KbSearchRequestTest : ShouldSpec() {
         should("test filters") {
             // uncomment below to test the property
             //modelInstance.filters shouldBe ("TODO")
+        }
+
+        // to test the property `prefer` - The order of authority, over the base's own: each step down costs a passage a few places.
+        should("test prefer") {
+            // uncomment below to test the property
+            //modelInstance.prefer shouldBe ("TODO")
         }
 
         // to test the property `exclude` - Record ids never to answer with (`chat:…`) — the conversation that is asking.

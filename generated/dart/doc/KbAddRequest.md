@@ -12,6 +12,8 @@ Name | Type | Description | Notes
 **type** | **String** | A type hint (`pdf`, `docx`); the bytes decide. | [optional] 
 **data** | **String** | The whole file, base64, at most 64 MB decoded. | [optional] 
 **path** | **String** | A file or folder on this machine (token-gated). | [optional] 
+**files** | [**BuiltList&lt;KbAddFile&gt;**](KbAddFile.md) | Many files on this machine in one call (token-gated, gateway 0.200.0+): the base is indexed and written once for all of them. One that cannot be read, or that says the same as a document already there, is in `skipped` with why. | [optional] 
+**embed** | **bool** | With `files`: `false` answers once the words are indexed; vectors are made in the background (gateway 0.201.0+). | [optional] [default to true]
 **recursive** | **bool** | With a folder: walk subfolders. | [optional] [default to true]
 **include** | **BuiltList&lt;String&gt;** | With a folder: only these extensions (`*.pdf`, `.md`). | [optional] 
 **url** | **String** | A public http(s) page, read as Markdown; a link to a video, as its transcript. | [optional] 

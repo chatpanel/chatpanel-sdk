@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **Section** | Pointer to **string** | The heading path, &#x60; › &#x60;-joined. | [optional] 
 **Form** | Pointer to **string** | What the passage is: running prose, mostly list items, or a table (a passage of its own, Markdown rows, cut only between rows with the header row repeated). Absent on a note. | [optional] 
 **Text** | **string** |  | 
+**Table** | Pointer to [**KbTable**](KbTable.md) |  | [optional] 
 **Chars** | Pointer to **int32** |  | [optional] 
 **Score** | Pointer to **float32** | The fused rank score (RRF) — only its order means anything. | [optional] 
 **Scores** | Pointer to **map[string]float32** | Each lane&#39;s own score (&#x60;text&#x60;, &#x60;vector&#x60;, &#x60;rerank&#x60;), comparable within one query. | [optional] 
@@ -22,10 +23,13 @@ Name | Type | Description | Notes
 **Lanes** | Pointer to **[]string** |  | [optional] 
 **Via** | Pointer to **[]string** | For a graph hit: the node(s) it was reached through. | [optional] 
 **Cite** | Pointer to **string** | As the model is told to write it: &#x60;[report.pdf p.12]&#x60;. | [optional] 
+**Tags** | Pointer to **[]string** | Its document&#39;s. | [optional] 
+**Struck** | Pointer to **string** | Words a law removes, printed &#x60;((like this))&#x60;, followed across the passages they were cut into: &#x60;all&#x60; — nothing in this one is in force (a search puts it after what is, an extraction does not read it); &#x60;start&#x60; — it begins inside a removal that ends within it. Absent otherwise. | [optional] 
 **Type** | Pointer to **string** | What it is from: a document&#39;s type, or &#x60;meeting&#x60;, &#x60;note&#x60;, &#x60;chat&#x60; in the Library. | [optional] 
 **Origin** | Pointer to **string** | Of one of the person&#39;s records, as a model is told it: &#x60;meeting, 2026-11-03&#x60;. | [optional] 
 **Date** | Pointer to **int64** | Of one of the person&#39;s records. | [optional] 
 **Status** | Pointer to **string** | A note&#39;s. | [optional] 
+**Same** | Pointer to **int32** | How many more passages of the same section say these very words (a caption on every sheet); only the first is returned. | [optional] 
 **Cites** | Pointer to **[]string** | A note&#39;s passage ids. | [optional] 
 
 ## Methods
@@ -312,6 +316,31 @@ and a boolean to check if the value has been set.
 SetText sets Text field to given value.
 
 
+### GetTable
+
+`func (o *KbPassage) GetTable() KbTable`
+
+GetTable returns the Table field if non-nil, zero value otherwise.
+
+### GetTableOk
+
+`func (o *KbPassage) GetTableOk() (*KbTable, bool)`
+
+GetTableOk returns a tuple with the Table field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTable
+
+`func (o *KbPassage) SetTable(v KbTable)`
+
+SetTable sets Table field to given value.
+
+### HasTable
+
+`func (o *KbPassage) HasTable() bool`
+
+HasTable returns a boolean if a field has been set.
+
 ### GetChars
 
 `func (o *KbPassage) GetChars() int32`
@@ -487,6 +516,56 @@ SetCite sets Cite field to given value.
 
 HasCite returns a boolean if a field has been set.
 
+### GetTags
+
+`func (o *KbPassage) GetTags() []string`
+
+GetTags returns the Tags field if non-nil, zero value otherwise.
+
+### GetTagsOk
+
+`func (o *KbPassage) GetTagsOk() (*[]string, bool)`
+
+GetTagsOk returns a tuple with the Tags field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTags
+
+`func (o *KbPassage) SetTags(v []string)`
+
+SetTags sets Tags field to given value.
+
+### HasTags
+
+`func (o *KbPassage) HasTags() bool`
+
+HasTags returns a boolean if a field has been set.
+
+### GetStruck
+
+`func (o *KbPassage) GetStruck() string`
+
+GetStruck returns the Struck field if non-nil, zero value otherwise.
+
+### GetStruckOk
+
+`func (o *KbPassage) GetStruckOk() (*string, bool)`
+
+GetStruckOk returns a tuple with the Struck field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStruck
+
+`func (o *KbPassage) SetStruck(v string)`
+
+SetStruck sets Struck field to given value.
+
+### HasStruck
+
+`func (o *KbPassage) HasStruck() bool`
+
+HasStruck returns a boolean if a field has been set.
+
 ### GetType
 
 `func (o *KbPassage) GetType() string`
@@ -586,6 +665,31 @@ SetStatus sets Status field to given value.
 `func (o *KbPassage) HasStatus() bool`
 
 HasStatus returns a boolean if a field has been set.
+
+### GetSame
+
+`func (o *KbPassage) GetSame() int32`
+
+GetSame returns the Same field if non-nil, zero value otherwise.
+
+### GetSameOk
+
+`func (o *KbPassage) GetSameOk() (*int32, bool)`
+
+GetSameOk returns a tuple with the Same field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSame
+
+`func (o *KbPassage) SetSame(v int32)`
+
+SetSame sets Same field to given value.
+
+### HasSame
+
+`func (o *KbPassage) HasSame() bool`
+
+HasSame returns a boolean if a field has been set.
 
 ### GetCites
 

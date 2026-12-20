@@ -8,6 +8,8 @@
 | **type** | **kotlin.String** | A type hint (&#x60;pdf&#x60;, &#x60;docx&#x60;); the bytes decide. |  [optional] |
 | **&#x60;data&#x60;** | **kotlin.ByteArray** | The whole file, base64, at most 64 MB decoded. |  [optional] |
 | **path** | **kotlin.String** | A file or folder on this machine (token-gated). |  [optional] |
+| **files** | [**kotlin.collections.List&lt;KbAddFile&gt;**](KbAddFile.md) | Many files on this machine in one call (token-gated, gateway 0.200.0+): the base is indexed and written once for all of them. One that cannot be read, or that says the same as a document already there, is in &#x60;skipped&#x60; with why. |  [optional] |
+| **embed** | **kotlin.Boolean** | With &#x60;files&#x60;: &#x60;false&#x60; answers once the words are indexed; vectors are made in the background (gateway 0.201.0+). |  [optional] |
 | **recursive** | **kotlin.Boolean** | With a folder: walk subfolders. |  [optional] |
 | **include** | **kotlin.collections.List&lt;kotlin.String&gt;** | With a folder: only these extensions (&#x60;*.pdf&#x60;, &#x60;.md&#x60;). |  [optional] |
 | **url** | **kotlin.String** | A public http(s) page, read as Markdown; a link to a video, as its transcript. |  [optional] |

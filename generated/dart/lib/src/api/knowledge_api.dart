@@ -10,21 +10,28 @@ import 'package:dio/dio.dart';
 
 import 'package:built_value/json_object.dart';
 import 'package:chatpanel/src/api_util.dart';
+import 'package:chatpanel/src/model/date.dart';
 import 'package:chatpanel/src/model/error_response.dart';
 import 'package:chatpanel/src/model/kb_access_request.dart';
 import 'package:chatpanel/src/model/kb_access_response.dart';
 import 'package:chatpanel/src/model/kb_add_request.dart';
 import 'package:chatpanel/src/model/kb_add_response.dart';
 import 'package:chatpanel/src/model/kb_add_running.dart';
+import 'package:chatpanel/src/model/kb_changes.dart';
+import 'package:chatpanel/src/model/kb_changes_request.dart';
 import 'package:chatpanel/src/model/kb_create_request.dart';
 import 'package:chatpanel/src/model/kb_documents.dart';
 import 'package:chatpanel/src/model/kb_embed_response.dart';
+import 'package:chatpanel/src/model/kb_extract_request.dart';
+import 'package:chatpanel/src/model/kb_extract_response.dart';
 import 'package:chatpanel/src/model/kb_graph_request.dart';
 import 'package:chatpanel/src/model/kb_graph_response.dart';
 import 'package:chatpanel/src/model/kb_instructions_request.dart';
 import 'package:chatpanel/src/model/kb_instructions_response.dart';
 import 'package:chatpanel/src/model/kb_items.dart';
 import 'package:chatpanel/src/model/kb_list.dart';
+import 'package:chatpanel/src/model/kb_marks_request.dart';
+import 'package:chatpanel/src/model/kb_marks_response.dart';
 import 'package:chatpanel/src/model/kb_note_request.dart';
 import 'package:chatpanel/src/model/kb_note_response.dart';
 import 'package:chatpanel/src/model/kb_note_status_request.dart';
@@ -34,13 +41,20 @@ import 'package:chatpanel/src/model/kb_outline.dart';
 import 'package:chatpanel/src/model/kb_page.dart';
 import 'package:chatpanel/src/model/kb_page_strip.dart';
 import 'package:chatpanel/src/model/kb_passage.dart';
+import 'package:chatpanel/src/model/kb_pictures_request.dart';
+import 'package:chatpanel/src/model/kb_pictures_response.dart';
+import 'package:chatpanel/src/model/kb_policy.dart';
+import 'package:chatpanel/src/model/kb_policy_response.dart';
 import 'package:chatpanel/src/model/kb_research_request.dart';
 import 'package:chatpanel/src/model/kb_research_response.dart';
 import 'package:chatpanel/src/model/kb_reveal_request.dart';
 import 'package:chatpanel/src/model/kb_reveal_response.dart';
+import 'package:chatpanel/src/model/kb_score.dart';
+import 'package:chatpanel/src/model/kb_score_request.dart';
 import 'package:chatpanel/src/model/kb_search_request.dart';
 import 'package:chatpanel/src/model/kb_search_response.dart';
 import 'package:chatpanel/src/model/kb_status_response.dart';
+import 'package:chatpanel/src/model/kb_versions.dart';
 import 'package:chatpanel/src/model/kb_whole_graph.dart';
 import 'package:chatpanel/src/model/knowledge_rename_request.dart';
 import 'package:chatpanel/src/model/knowledge_sync200_response.dart';
@@ -227,6 +241,109 @@ class KnowledgeApi {
     }
 
     return Response<KbAddResponse>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// What is new in a base since a day — the statements that changed — and which fields to ask again.
+  /// Compared by code, no model: each document added &#x60;since&#x60; against the version before it (reworded statements with the numbers that moved, new ones, gone ones). With the schema as it is now and the last run (&#x60;before&#x60;), &#x60;plan&#x60; names the fields to ask again and why — a new field, one asked differently, one whose source no longer holds, one the new text speaks of — and those to keep; &#x60;schema&#x60; compares the two schemas. With &#x60;answers&#x60;, a new run, it also says what the two runs disagree on. 
+  ///
+  /// Parameters:
+  /// * [id] - The base id.
+  /// * [kbChangesRequest] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [KbChanges] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<KbChanges>> knowledgeChanges({ 
+    required String id,
+    required KbChangesRequest kbChangesRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/kb/{id}/changes'.replaceAll('{' r'id' '}', encodeQueryParameter(_serializers, id, const FullType(String)).toString());
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'gatewayToken',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(KbChangesRequest);
+      _bodyData = _serializers.serialize(kbChangesRequest, specifiedType: _type);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    KbChanges? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(KbChanges),
+      ) as KbChanges;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<KbChanges>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -608,6 +725,109 @@ class KnowledgeApi {
     );
   }
 
+  /// A JSON Schema filled from a base — every value with the words that state it and where they are.
+  /// Each field of the schema is searched, read by &#x60;model&#x60; (TOKEN-GATED: the reading runs on this gateway&#39;s own chat route) and checked in code: the quote is in the passage it cites, the value is in the quote, its type, choices and bounds hold, and the words are not struck or repealed. A second look then asks whether the quote is about the field at all. What fails comes back in &#x60;rejected&#x60; with the reason. Every field ends in one &#x60;state&#x60;; a field the documents do not answer is &#x60;not_stated&#x60;, never a guess, and two values for one case are a &#x60;conflict&#x60;, both returned. A quote that stands is evidence, not proof: check what matters. A field nothing answered is looked for again where the model points (&#x60;seek&#x60;); &#x60;more: true&#x60; says its passages ran out while they were still giving values. With no &#x60;model&#x60; the answer is the map — the passages where each field is answered, no model called. One call takes 60 fields and about four minutes; &#x60;next&#x60; names the rest, for &#x60;only&#x60;. With &#x60;stream: true&#x60; (gateway 0.210.0+) the answer is &#x60;text/event-stream&#x60;: a &#x60;step&#x60; frame as each stage of a field begins and ends, a &#x60;field&#x60; frame when one is done, then &#x60;done&#x60; with the report. An older gateway ignores &#x60;stream&#x60; and answers with JSON, so check its version first. 
+  ///
+  /// Parameters:
+  /// * [id] - The base id.
+  /// * [kbExtractRequest] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [KbExtractResponse] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<KbExtractResponse>> knowledgeExtract({ 
+    required String id,
+    required KbExtractRequest kbExtractRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/kb/{id}/extract'.replaceAll('{' r'id' '}', encodeQueryParameter(_serializers, id, const FullType(String)).toString());
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'gatewayToken',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(KbExtractRequest);
+      _bodyData = _serializers.serialize(kbExtractRequest, specifiedType: _type);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    KbExtractResponse? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(KbExtractResponse),
+      ) as KbExtractResponse;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<KbExtractResponse>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two.
   /// 
   ///
@@ -964,6 +1184,114 @@ class KnowledgeApi {
     }
 
     return Response<KbList>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Say what documents are - their tags, the days they hold and what that rests on, that one is only proposed, or excluded.
+  /// Many at once; all are checked before any is written. A key given as &#x60;null&#x60; is cleared. A document&#39;s &#x60;standing&#x60; says what follows from it: an excluded document is never read, a proposed one holds on no day. 
+  ///
+  /// Parameters:
+  /// * [id] - The base id.
+  /// * [kbMarksRequest] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [KbMarksResponse] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<KbMarksResponse>> knowledgeMark({ 
+    required String id,
+    required KbMarksRequest kbMarksRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/kb/{id}/marks'.replaceAll('{' r'id' '}', encodeQueryParameter(_serializers, id, const FullType(String)).toString());
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'tokenHeader',
+            'keyName': 'X-ChatPanel-Token',
+            'where': 'header',
+          },{
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'gatewayToken',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(KbMarksRequest);
+      _bodyData = _serializers.serialize(kbMarksRequest, specifiedType: _type);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    KbMarksResponse? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(KbMarksResponse),
+      ) as KbMarksResponse;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<KbMarksResponse>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,
@@ -1618,6 +1946,195 @@ class KnowledgeApi {
     );
   }
 
+  /// The pictures in a base&#39;s PDFs read by a model that sees, checked and added to what a search finds.
+  /// Scans, figures, drawings and maps hold what the text layer does not. Each page with one is shown to &#x60;model&#x60;: it copies out the writing, then says what a map or a drawing shows; a number that is in neither the copy nor the page&#39;s text is dropped. What is made is indexed as passages of form &#x60;picture&#x60;, and a page crossed out is marked repealed. TOKEN-GATED. A picture cannot be redacted, so a model that is not on this machine or this network is refused unless &#x60;cloud: true&#x60;. A call works for its share of time and says how many are &#x60;left&#x60;; ask again until that is 0. 
+  ///
+  /// Parameters:
+  /// * [id] - The base id.
+  /// * [kbPicturesRequest] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [KbPicturesResponse] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<KbPicturesResponse>> knowledgePictures({ 
+    required String id,
+    required KbPicturesRequest kbPicturesRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/kb/{id}/pictures'.replaceAll('{' r'id' '}', encodeQueryParameter(_serializers, id, const FullType(String)).toString());
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'tokenHeader',
+            'keyName': 'X-ChatPanel-Token',
+            'where': 'header',
+          },{
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'gatewayToken',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(KbPicturesRequest);
+      _bodyData = _serializers.serialize(kbPicturesRequest, specifiedType: _type);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    KbPicturesResponse? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(KbPicturesResponse),
+      ) as KbPicturesResponse;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<KbPicturesResponse>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Which documents this base is read from, and the order of authority among them.
+  /// 
+  ///
+  /// Parameters:
+  /// * [id] - The base id.
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [KbPolicyResponse] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<KbPolicyResponse>> knowledgePolicy({ 
+    required String id,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/kb/{id}/policy'.replaceAll('{' r'id' '}', encodeQueryParameter(_serializers, id, const FullType(String)).toString());
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'gatewayToken',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    KbPolicyResponse? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(KbPolicyResponse),
+      ) as KbPolicyResponse;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<KbPolicyResponse>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// Remove a document, its passages and vectors (notes keep their text and lose the cite).
   /// 
   ///
@@ -2103,8 +2620,111 @@ class KnowledgeApi {
     );
   }
 
+  /// Score an extraction against known answers, and name the stage that lost each one.
+  /// By code, no model. Each known field is &#x60;right&#x60;, &#x60;partial&#x60;, &#x60;wrong&#x60;, &#x60;missed&#x60;, &#x60;invented&#x60;, &#x60;error&#x60; or &#x60;not_run&#x60;; a value the documents state and the run did not give is followed to where it was &#x60;lost&#x60; (&#x60;search&#x60;, &#x60;read&#x60;, &#x60;propose&#x60;, &#x60;check&#x60;, &#x60;confirm&#x60;) — exactly, when the run was asked for its &#x60;steps&#x60;. With &#x60;before&#x60;, an earlier score, &#x60;change&#x60; says what was fixed and what was broken. 
+  ///
+  /// Parameters:
+  /// * [id] - The base id.
+  /// * [kbScoreRequest] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [KbScore] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<KbScore>> knowledgeScore({ 
+    required String id,
+    required KbScoreRequest kbScoreRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/kb/{id}/score'.replaceAll('{' r'id' '}', encodeQueryParameter(_serializers, id, const FullType(String)).toString());
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'gatewayToken',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(KbScoreRequest);
+      _bodyData = _serializers.serialize(kbScoreRequest, specifiedType: _type);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    KbScore? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(KbScore),
+      ) as KbScore;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<KbScore>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation.
-  /// The words in up to four query shapes (BM25), the meaning when the base has vectors (the query embedded by the same model), the graph&#39;s one-hop expansion of the best hits (a passage sharing a name or a section with a hit, and &#x60;via&#x60; says which), and the notes as their own lane — fused by Reciprocal Rank Fusion with the graph at half weight, then the gateway&#39;s reranker fused in (never substituted). Each result carries &#x60;lanes&#x60; (which found it), &#x60;scores&#x60; (each lane&#39;s own, comparable within one query) and &#x60;cite&#x60; as the model is told to write it (&#x60;[report.pdf p.12]&#x60;). &#x60;docs&#x60; scopes to documents; &#x60;queries&#x60; adds the caller&#39;s own phrasings. 
+  /// The words in up to four query shapes (BM25), the meaning when the base has vectors (the query embedded by the same model), the graph&#39;s one-hop expansion of the best hits (a passage sharing a name or a section with a hit, and &#x60;via&#x60; says which), and the notes as their own lane — fused by Reciprocal Rank Fusion with the graph at half weight, then the gateway&#39;s reranker fused in (never substituted). Each result carries &#x60;lanes&#x60; (which found it), &#x60;scores&#x60; (each lane&#39;s own, comparable within one query) and &#x60;cite&#x60; as the model is told to write it (&#x60;[report.pdf p.12]&#x60;). &#x60;docs&#x60; scopes to documents; &#x60;queries&#x60; adds the caller&#39;s own phrasings.  The best passages cannot answer \&quot;how many\&quot; or \&quot;list all\&quot;: &#x60;count&#x60; reads EVERY passage for the words given and says how often each stands, on which pages and in which forms. &#x60;unread&#x60; names the pages that are pictures nobody has read (&#x60;knowledge.pictures&#x60; reads them), so what a search could not see is never taken for what is not there. 
   ///
   /// Parameters:
   /// * [id] - The base id.
@@ -2422,6 +3042,114 @@ class KnowledgeApi {
     );
   }
 
+  /// Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it.
+  /// 
+  ///
+  /// Parameters:
+  /// * [id] - The base id.
+  /// * [kbPolicy] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [KbPolicyResponse] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<KbPolicyResponse>> knowledgeSetPolicy({ 
+    required String id,
+    required KbPolicy kbPolicy,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/kb/{id}/policy'.replaceAll('{' r'id' '}', encodeQueryParameter(_serializers, id, const FullType(String)).toString());
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'tokenHeader',
+            'keyName': 'X-ChatPanel-Token',
+            'where': 'header',
+          },{
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'gatewayToken',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(KbPolicy);
+      _bodyData = _serializers.serialize(kbPolicy, specifiedType: _type);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    KbPolicyResponse? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(KbPolicyResponse),
+      ) as KbPolicyResponse;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<KbPolicyResponse>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// What a base holds — its documents, passages, notes, vectors, entities and connections.
   /// 
   ///
@@ -2600,6 +3328,94 @@ class KnowledgeApi {
     }
 
     return Response<KnowledgeSync200Response>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// The documents that are published again and again, each with its versions and which one holds.
+  /// 
+  ///
+  /// Parameters:
+  /// * [id] - The base id.
+  /// * [asOf] - The day asked about; today without it.
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [KbVersions] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<KbVersions>> knowledgeVersions({ 
+    required String id,
+    Date? asOf,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/kb/{id}/versions'.replaceAll('{' r'id' '}', encodeQueryParameter(_serializers, id, const FullType(String)).toString());
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'gatewayToken',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (asOf != null) r'asOf': encodeQueryParameter(_serializers, asOf, const FullType(Date)),
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    KbVersions? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(KbVersions),
+      ) as KbVersions;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<KbVersions>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

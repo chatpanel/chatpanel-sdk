@@ -167,7 +167,7 @@ One search across every knowledge provider — ranked across sources, packed to 
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import ChatPanel
 
-let contextRequest = ContextRequest(query: "query_example", sources: ["sources_example"], filters: KbFilters(pages: [123], label: "label_example", section: "section_example", form: "form_example", types: ["types_example"], docs: ["docs_example"]), maxTokens: 123, limit: 123, deadlineMs: 123, rerank: false) // ContextRequest | 
+let contextRequest = ContextRequest(query: "query_example", sources: ["sources_example"], filters: KbFilters(pages: [123], label: "label_example", section: "section_example", form: "form_example", types: ["types_example"], docs: ["docs_example"], notDocs: ["notDocs_example"], tags: ["tags_example"], notTags: ["notTags_example"], policy: "policy_example", asOf: Date(), versions: "versions_example"), maxTokens: 123, limit: 123, deadlineMs: 123, rerank: false) // ContextRequest | 
 
 // One search across every knowledge provider — ranked across sources, packed to max_tokens, each passage saying where it came from.
 ContextAPI.contextSearch(contextRequest: contextRequest) { (response, error) in

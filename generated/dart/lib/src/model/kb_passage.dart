@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
+import 'package:chatpanel/src/model/kb_table.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -23,6 +24,7 @@ part 'kb_passage.g.dart';
 /// * [section] - The heading path, ` › `-joined.
 /// * [form] - What the passage is: running prose, mostly list items, or a table (a passage of its own, Markdown rows, cut only between rows with the header row repeated). Absent on a note.
 /// * [text] 
+/// * [table] 
 /// * [chars] 
 /// * [score] - The fused rank score (RRF) — only its order means anything.
 /// * [scores] - Each lane's own score (`text`, `vector`, `rerank`), comparable within one query.
@@ -30,10 +32,13 @@ part 'kb_passage.g.dart';
 /// * [lanes] 
 /// * [via] - For a graph hit: the node(s) it was reached through.
 /// * [cite] - As the model is told to write it: `[report.pdf p.12]`.
+/// * [tags] - Its document's.
+/// * [struck] - Words a law removes, printed `((like this))`, followed across the passages they were cut into: `all` — nothing in this one is in force (a search puts it after what is, an extraction does not read it); `start` — it begins inside a removal that ends within it. Absent otherwise.
 /// * [type] - What it is from: a document's type, or `meeting`, `note`, `chat` in the Library.
 /// * [origin] - Of one of the person's records, as a model is told it: `meeting, 2026-11-03`.
 /// * [date] - Of one of the person's records.
 /// * [status] - A note's.
+/// * [same] - How many more passages of the same section say these very words (a caption on every sheet); only the first is returned.
 /// * [cites] - A note's passage ids.
 @BuiltValue()
 abstract class KbPassage implements Built<KbPassage, KbPassageBuilder> {
@@ -78,6 +83,9 @@ abstract class KbPassage implements Built<KbPassage, KbPassageBuilder> {
   @BuiltValueField(wireName: r'text')
   String get text;
 
+  @BuiltValueField(wireName: r'table')
+  KbTable? get table;
+
   @BuiltValueField(wireName: r'chars')
   int? get chars;
 
@@ -104,6 +112,15 @@ abstract class KbPassage implements Built<KbPassage, KbPassageBuilder> {
   @BuiltValueField(wireName: r'cite')
   String? get cite;
 
+  /// Its document's.
+  @BuiltValueField(wireName: r'tags')
+  BuiltList<String>? get tags;
+
+  /// Words a law removes, printed `((like this))`, followed across the passages they were cut into: `all` — nothing in this one is in force (a search puts it after what is, an extraction does not read it); `start` — it begins inside a removal that ends within it. Absent otherwise.
+  @BuiltValueField(wireName: r'struck')
+  KbPassageStruckEnum? get struck;
+  // enum struckEnum {  all,  start,  };
+
   /// What it is from: a document's type, or `meeting`, `note`, `chat` in the Library.
   @BuiltValueField(wireName: r'type')
   String? get type;
@@ -120,6 +137,10 @@ abstract class KbPassage implements Built<KbPassage, KbPassageBuilder> {
   @BuiltValueField(wireName: r'status')
   KbPassageStatusEnum? get status;
   // enum statusEnum {  proposed,  accepted,  };
+
+  /// How many more passages of the same section say these very words (a caption on every sheet); only the first is returned.
+  @BuiltValueField(wireName: r'same')
+  int? get same;
 
   /// A note's passage ids.
   @BuiltValueField(wireName: r'cites')
@@ -221,6 +242,13 @@ class _$KbPassageSerializer implements PrimitiveSerializer<KbPassage> {
       object.text,
       specifiedType: const FullType(String),
     );
+    if (object.table != null) {
+      yield r'table';
+      yield serializers.serialize(
+        object.table,
+        specifiedType: const FullType(KbTable),
+      );
+    }
     if (object.chars != null) {
       yield r'chars';
       yield serializers.serialize(
@@ -270,6 +298,20 @@ class _$KbPassageSerializer implements PrimitiveSerializer<KbPassage> {
         specifiedType: const FullType(String),
       );
     }
+    if (object.tags != null) {
+      yield r'tags';
+      yield serializers.serialize(
+        object.tags,
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
+      );
+    }
+    if (object.struck != null) {
+      yield r'struck';
+      yield serializers.serialize(
+        object.struck,
+        specifiedType: const FullType(KbPassageStruckEnum),
+      );
+    }
     if (object.type != null) {
       yield r'type';
       yield serializers.serialize(
@@ -296,6 +338,13 @@ class _$KbPassageSerializer implements PrimitiveSerializer<KbPassage> {
       yield serializers.serialize(
         object.status,
         specifiedType: const FullType(KbPassageStatusEnum),
+      );
+    }
+    if (object.same != null) {
+      yield r'same';
+      yield serializers.serialize(
+        object.same,
+        specifiedType: const FullType(int),
       );
     }
     if (object.cites != null) {
@@ -414,6 +463,14 @@ class _$KbPassageSerializer implements PrimitiveSerializer<KbPassage> {
           ) as String;
           result.text = valueDes;
           break;
+        case r'table':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(KbTable),
+          ) as KbTable?;
+          if (valueDes == null) continue;
+          result.table.replace(valueDes);
+          break;
         case r'chars':
           final valueDes = serializers.deserialize(
             value,
@@ -470,6 +527,22 @@ class _$KbPassageSerializer implements PrimitiveSerializer<KbPassage> {
           if (valueDes == null) continue;
           result.cite = valueDes;
           break;
+        case r'tags':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
+          result.tags.replace(valueDes);
+          break;
+        case r'struck':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(KbPassageStruckEnum),
+          ) as KbPassageStruckEnum?;
+          if (valueDes == null) continue;
+          result.struck = valueDes;
+          break;
         case r'type':
           final valueDes = serializers.deserialize(
             value,
@@ -501,6 +574,14 @@ class _$KbPassageSerializer implements PrimitiveSerializer<KbPassage> {
           ) as KbPassageStatusEnum?;
           if (valueDes == null) continue;
           result.status = valueDes;
+          break;
+        case r'same':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.same = valueDes;
           break;
         case r'cites':
           final valueDes = serializers.deserialize(
@@ -592,6 +673,22 @@ class KbPassageLanesEnum extends EnumClass {
 
   static BuiltSet<KbPassageLanesEnum> get values => _$kbPassageLanesEnumValues;
   static KbPassageLanesEnum valueOf(String name) => _$kbPassageLanesEnumValueOf(name);
+}
+
+/// Words a law removes, printed `((like this))`, followed across the passages they were cut into: `all` — nothing in this one is in force (a search puts it after what is, an extraction does not read it); `start` — it begins inside a removal that ends within it. Absent otherwise.
+class KbPassageStruckEnum extends EnumClass {
+
+  @BuiltValueEnumConst(wireName: r'all')
+  static const KbPassageStruckEnum all = _$kbPassageStruckEnum_all;
+  @BuiltValueEnumConst(wireName: r'start')
+  static const KbPassageStruckEnum start = _$kbPassageStruckEnum_start;
+
+  static Serializer<KbPassageStruckEnum> get serializer => _$kbPassageStruckEnumSerializer;
+
+  const KbPassageStruckEnum._(String name): super(name);
+
+  static BuiltSet<KbPassageStruckEnum> get values => _$kbPassageStruckEnumValues;
+  static KbPassageStruckEnum valueOf(String name) => _$kbPassageStruckEnumValueOf(name);
 }
 
 /// A note's.

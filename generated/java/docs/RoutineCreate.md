@@ -12,7 +12,7 @@
 |**approvals** | **TaskApprovals** |  |  [optional] |
 |**model** | **String** | The model each run uses; absent means the gateway&#39;s tasks.model. |  [optional] |
 |**onMissed** | [**OnMissedEnum**](#OnMissedEnum) |  |  [optional] |
-|**budget** | [**RoutineCreateBudget**](RoutineCreateBudget.md) |  |  [optional] |
+|**budget** | [**TasksFollowUpRequestBudget**](TasksFollowUpRequestBudget.md) |  |  [optional] |
 
 
 

@@ -37,6 +37,7 @@ import com.squareup.moshi.JsonClass
  * @param replaced 
  * @param scanned A PDF with no text layer: indexed empty.
  * @param path Relative to the folder given.
+ * @param follows It is a version: the one before it, empty when it is the oldest.
  */
 
 
@@ -63,7 +64,11 @@ data class KbAddResponseAddedInner (
 
     /* Relative to the folder given. */
     @Json(name = "path")
-    val path: kotlin.String? = null
+    val path: kotlin.String? = null,
+
+    /* It is a version: the one before it, empty when it is the oldest. */
+    @Json(name = "follows")
+    val follows: kotlin.String? = null
 
 ) {
 

@@ -10,14 +10,17 @@ import Foundation
 public struct KbAddResponse: Sendable, Codable, Hashable {
 
     public var added: [KbAddResponseAddedInner]
+    /** With `files`: those whose document is already here as it is (gateway 0.203.0+). `back`: an earlier version published again. */
+    public var unchanged: [KbAddResponseUnchangedInner]?
     public var skipped: [KbAddResponseSkippedInner]
     /** Passages given a vector in this call. */
     public var embedded: Int?
     public var kb: KbStatus
     public var ms: Double?
 
-    public init(added: [KbAddResponseAddedInner], skipped: [KbAddResponseSkippedInner], embedded: Int? = nil, kb: KbStatus, ms: Double? = nil) {
+    public init(added: [KbAddResponseAddedInner], unchanged: [KbAddResponseUnchangedInner]? = nil, skipped: [KbAddResponseSkippedInner], embedded: Int? = nil, kb: KbStatus, ms: Double? = nil) {
         self.added = added
+        self.unchanged = unchanged
         self.skipped = skipped
         self.embedded = embedded
         self.kb = kb
@@ -26,6 +29,7 @@ public struct KbAddResponse: Sendable, Codable, Hashable {
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case added
+        case unchanged
         case skipped
         case embedded
         case kb
@@ -37,6 +41,7 @@ public struct KbAddResponse: Sendable, Codable, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(added, forKey: .added)
+        try container.encodeIfPresent(unchanged, forKey: .unchanged)
         try container.encode(skipped, forKey: .skipped)
         try container.encodeIfPresent(embedded, forKey: .embedded)
         try container.encode(kb, forKey: .kb)

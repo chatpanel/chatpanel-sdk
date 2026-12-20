@@ -10,8 +10,11 @@ Name | Type | Description | Notes
 **Docs** | Pointer to **[]string** | Only these documents. | [optional] 
 **Queries** | Pointer to **[]string** | The caller&#39;s own phrasings, searched too. | [optional] 
 **Rerank** | Pointer to **bool** | &#x60;false&#x60;: skip the reranker. | [optional] [default to true]
+**Tables** | Pointer to **bool** | Give each table passage its &#x60;table&#x60;, cell by cell, to draw it. &#x60;GET …/passages/{pid}&#x60; always has it. | [optional] [default to false]
+**Count** | Pointer to **[]string** | Words to count in every passage, not only the best. One with a capital or a figure is matched as written, any other in either case. | [optional] 
 **BudgetMs** | Pointer to **float32** |  | [optional] 
 **Filters** | Pointer to [**KbFilters**](KbFilters.md) |  | [optional] 
+**Prefer** | Pointer to [**[]KbPreferGroup**](KbPreferGroup.md) | The order of authority, over the base&#39;s own: each step down costs a passage a few places. | [optional] 
 **Exclude** | Pointer to **[]string** | Record ids never to answer with (&#x60;chat:…&#x60;) — the conversation that is asking. | [optional] 
 
 ## Methods
@@ -178,6 +181,56 @@ SetRerank sets Rerank field to given value.
 
 HasRerank returns a boolean if a field has been set.
 
+### GetTables
+
+`func (o *KbSearchRequest) GetTables() bool`
+
+GetTables returns the Tables field if non-nil, zero value otherwise.
+
+### GetTablesOk
+
+`func (o *KbSearchRequest) GetTablesOk() (*bool, bool)`
+
+GetTablesOk returns a tuple with the Tables field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTables
+
+`func (o *KbSearchRequest) SetTables(v bool)`
+
+SetTables sets Tables field to given value.
+
+### HasTables
+
+`func (o *KbSearchRequest) HasTables() bool`
+
+HasTables returns a boolean if a field has been set.
+
+### GetCount
+
+`func (o *KbSearchRequest) GetCount() []string`
+
+GetCount returns the Count field if non-nil, zero value otherwise.
+
+### GetCountOk
+
+`func (o *KbSearchRequest) GetCountOk() (*[]string, bool)`
+
+GetCountOk returns a tuple with the Count field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCount
+
+`func (o *KbSearchRequest) SetCount(v []string)`
+
+SetCount sets Count field to given value.
+
+### HasCount
+
+`func (o *KbSearchRequest) HasCount() bool`
+
+HasCount returns a boolean if a field has been set.
+
 ### GetBudgetMs
 
 `func (o *KbSearchRequest) GetBudgetMs() float32`
@@ -227,6 +280,31 @@ SetFilters sets Filters field to given value.
 `func (o *KbSearchRequest) HasFilters() bool`
 
 HasFilters returns a boolean if a field has been set.
+
+### GetPrefer
+
+`func (o *KbSearchRequest) GetPrefer() []KbPreferGroup`
+
+GetPrefer returns the Prefer field if non-nil, zero value otherwise.
+
+### GetPreferOk
+
+`func (o *KbSearchRequest) GetPreferOk() (*[]KbPreferGroup, bool)`
+
+GetPreferOk returns a tuple with the Prefer field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrefer
+
+`func (o *KbSearchRequest) SetPrefer(v []KbPreferGroup)`
+
+SetPrefer sets Prefer field to given value.
+
+### HasPrefer
+
+`func (o *KbSearchRequest) HasPrefer() bool`
+
+HasPrefer returns a boolean if a field has been set.
 
 ### GetExclude
 

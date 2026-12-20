@@ -8,6 +8,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**TasksCreate**](TasksApi.md#taskscreate) | **POST** /v1/tasks | Start a task — a goal the agent carries out on its own, in a browser of its own. |
 | [**TasksDelete**](TasksApi.md#tasksdelete) | **DELETE** /v1/tasks/{taskId} | Remove a finished task; a live one is refused — stop it first. |
 | [**TasksFollow**](TasksApi.md#tasksfollow) | **GET** /v1/tasks/{taskId}/events | Follow one task live — the whole record now, then again on every move. |
+| [**TasksFollowUp**](TasksApi.md#tasksfollowup) | **POST** /v1/tasks/{taskId}/follow-up | Follow up an ended task in the same task — it runs again with these words. |
 | [**TasksGet**](TasksApi.md#tasksget) | **GET** /v1/tasks/{taskId} | One task — the whole record — goal, step log, what it waits on, its result — and its list row. |
 | [**TasksList**](TasksApi.md#taskslist) | **GET** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log. |
 | [**TasksResume**](TasksApi.md#tasksresume) | **POST** /v1/tasks/{taskId}/resume | Let a paused task go on, optionally with more budget. |
@@ -167,6 +168,47 @@ Follow one task live — the whole record now, then again on every move.
 |-------------|-------------|------------------|
 | **200** | &#x60;data: { type: task, task, summary }&#x60; per move; a comment ping every 25 s. |  -  |
 | **404** | An error, in the gateway&#39;s words. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="tasksfollowup"></a>
+# **TasksFollowUp**
+> InlineObject2 TasksFollowUp (string taskId, TasksFollowUpRequest tasksFollowUpRequest)
+
+Follow up an ended task in the same task — it runs again with these words.
+
+A done, failed or stopped task is reopened (events agent-task.js v6): the exchange it ended on moves to `turns`, `ask` holds the new words, and it runs on its own approvals with a fresh step and time budget, its model reading the earlier turns as the conversation. A task still running, waiting or paused answers 409 — steer, answer or resume it instead. A gateway from before this route answers 404 `no such task route`. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **taskId** | **string** |  |  |
+| **tasksFollowUpRequest** | [**TasksFollowUpRequest**](TasksFollowUpRequest.md) |  |  |
+
+### Return type
+
+[**InlineObject2**](InlineObject2.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The task&#39;s list row after the change. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+| **409** | An error, in the gateway&#39;s words. |  -  |
 | **403** | The caller lacks the token this route needs. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)

@@ -26,6 +26,8 @@ package net.chatpanel.sdk.models
 import net.chatpanel.sdk.models.KbInstructions
 import net.chatpanel.sdk.models.KbPassage
 import net.chatpanel.sdk.models.KbSearchResponseLanes
+import net.chatpanel.sdk.models.KbUnread
+import net.chatpanel.sdk.models.KbWordCount
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -38,6 +40,8 @@ import com.squareup.moshi.JsonClass
  * @param queries The query shapes searched.
  * @param ms 
  * @param instructions 
+ * @param unread Pages this search could not see. Absent when there are none.
+ * @param count One for each word of the request's `count`, in its order.
  */
 
 
@@ -57,7 +61,15 @@ data class KbSearchResponse (
     val ms: java.math.BigDecimal,
 
     @Json(name = "instructions")
-    val instructions: KbInstructions? = null
+    val instructions: KbInstructions? = null,
+
+    /* Pages this search could not see. Absent when there are none. */
+    @Json(name = "unread")
+    val unread: kotlin.collections.List<KbUnread>? = null,
+
+    /* One for each word of the request's `count`, in its order. */
+    @Json(name = "count")
+    val count: kotlin.collections.List<KbWordCount>? = null
 
 ) {
 

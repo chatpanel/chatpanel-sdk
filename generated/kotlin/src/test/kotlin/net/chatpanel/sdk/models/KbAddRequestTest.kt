@@ -27,6 +27,7 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.KbAddRequest
+import net.chatpanel.sdk.models.KbAddFile
 
 class KbAddRequestTest : ShouldSpec() {
     init {
@@ -55,6 +56,18 @@ class KbAddRequestTest : ShouldSpec() {
         should("test path") {
             // uncomment below to test the property
             //modelInstance.path shouldBe ("TODO")
+        }
+
+        // to test the property `files` - Many files on this machine in one call (token-gated, gateway 0.200.0+): the base is indexed and written once for all of them. One that cannot be read, or that says the same as a document already there, is in `skipped` with why.
+        should("test files") {
+            // uncomment below to test the property
+            //modelInstance.files shouldBe ("TODO")
+        }
+
+        // to test the property `embed` - With `files`: `false` answers once the words are indexed; vectors are made in the background (gateway 0.201.0+).
+        should("test embed") {
+            // uncomment below to test the property
+            //modelInstance.embed shouldBe ("TODO")
         }
 
         // to test the property `recursive` - With a folder: walk subfolders.

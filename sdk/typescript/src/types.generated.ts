@@ -2909,6 +2909,21 @@ export interface Task {
   approvals?: TaskApprovals;
   browser?: TaskBrowser;
   log: Array<TaskLogLine>;
+  /** Gateway 0.228.0+: the exchanges before the one now, oldest first. `goal` stays the first request and `result` the latest answer. */
+  turns?: Array<{
+    ask: string;
+    answer?: string;
+    status: "done" | "failed" | "stopped";
+    reason?: string;
+    at?: number;
+  }>;
+  /** Gateway 0.228.0+: the follow-up the task is on now; null when it is on its first request (`goal`). */
+  ask?: {
+    text?: string;
+    at?: number;
+    /** The log line this turn began at. */
+    from?: number;
+  };
   summary?: TaskSummary;
   [key: string]: unknown;
 }

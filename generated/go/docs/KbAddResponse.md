@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Added** | [**[]KbAddResponseAddedInner**](KbAddResponseAddedInner.md) |  | 
+**Unchanged** | Pointer to [**[]KbAddResponseUnchangedInner**](KbAddResponseUnchangedInner.md) | With &#x60;files&#x60;: those whose document is already here as it is (gateway 0.203.0+). &#x60;back&#x60;: an earlier version published again. | [optional] 
 **Skipped** | [**[]KbAddResponseSkippedInner**](KbAddResponseSkippedInner.md) |  | 
 **Embedded** | Pointer to **int32** | Passages given a vector in this call. | [optional] 
 **Kb** | [**KbStatus**](KbStatus.md) |  | 
@@ -48,6 +49,31 @@ and a boolean to check if the value has been set.
 
 SetAdded sets Added field to given value.
 
+
+### GetUnchanged
+
+`func (o *KbAddResponse) GetUnchanged() []KbAddResponseUnchangedInner`
+
+GetUnchanged returns the Unchanged field if non-nil, zero value otherwise.
+
+### GetUnchangedOk
+
+`func (o *KbAddResponse) GetUnchangedOk() (*[]KbAddResponseUnchangedInner, bool)`
+
+GetUnchangedOk returns a tuple with the Unchanged field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUnchanged
+
+`func (o *KbAddResponse) SetUnchanged(v []KbAddResponseUnchangedInner)`
+
+SetUnchanged sets Unchanged field to given value.
+
+### HasUnchanged
+
+`func (o *KbAddResponse) HasUnchanged() bool`
+
+HasUnchanged returns a boolean if a field has been set.
 
 ### GetSkipped
 

@@ -19,9 +19,12 @@ public struct Task: Sendable, Codable, Hashable {
     public var approvals: TaskApprovals?
     public var browser: TaskBrowser?
     public var log: [TaskLogLine]
+    /** Gateway 0.228.0+: the exchanges before the one now, oldest first. `goal` stays the first request and `result` the latest answer. */
+    public var turns: [TaskTurnsInner]?
+    public var ask: TaskAsk?
     public var summary: TaskSummary?
 
-    public init(id: String, goal: String, title: String? = nil, status: TaskStatus, result: String? = nil, reason: String? = nil, approvals: TaskApprovals? = nil, browser: TaskBrowser? = nil, log: [TaskLogLine], summary: TaskSummary? = nil) {
+    public init(id: String, goal: String, title: String? = nil, status: TaskStatus, result: String? = nil, reason: String? = nil, approvals: TaskApprovals? = nil, browser: TaskBrowser? = nil, log: [TaskLogLine], turns: [TaskTurnsInner]? = nil, ask: TaskAsk? = nil, summary: TaskSummary? = nil) {
         self.id = id
         self.goal = goal
         self.title = title
@@ -31,6 +34,8 @@ public struct Task: Sendable, Codable, Hashable {
         self.approvals = approvals
         self.browser = browser
         self.log = log
+        self.turns = turns
+        self.ask = ask
         self.summary = summary
     }
 
@@ -44,6 +49,8 @@ public struct Task: Sendable, Codable, Hashable {
         case approvals
         case browser
         case log
+        case turns
+        case ask
         case summary
     }
 
@@ -75,6 +82,8 @@ public struct Task: Sendable, Codable, Hashable {
         try container.encodeIfPresent(approvals, forKey: .approvals)
         try container.encodeIfPresent(browser, forKey: .browser)
         try container.encode(log, forKey: .log)
+        try container.encodeIfPresent(turns, forKey: .turns)
+        try container.encodeIfPresent(ask, forKey: .ask)
         try container.encodeIfPresent(summary, forKey: .summary)
         var additionalPropertiesContainer = encoder.container(keyedBy: String.self)
         try additionalPropertiesContainer.encodeMap(additionalProperties)
@@ -94,6 +103,8 @@ public struct Task: Sendable, Codable, Hashable {
         approvals = try container.decodeIfPresent(TaskApprovals.self, forKey: .approvals)
         browser = try container.decodeIfPresent(TaskBrowser.self, forKey: .browser)
         log = try container.decode([TaskLogLine].self, forKey: .log)
+        turns = try container.decodeIfPresent([TaskTurnsInner].self, forKey: .turns)
+        ask = try container.decodeIfPresent(TaskAsk.self, forKey: .ask)
         summary = try container.decodeIfPresent(TaskSummary.self, forKey: .summary)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("id")
@@ -105,6 +116,8 @@ public struct Task: Sendable, Codable, Hashable {
         nonAdditionalPropertyKeys.insert("approvals")
         nonAdditionalPropertyKeys.insert("browser")
         nonAdditionalPropertyKeys.insert("log")
+        nonAdditionalPropertyKeys.insert("turns")
+        nonAdditionalPropertyKeys.insert("ask")
         nonAdditionalPropertyKeys.insert("summary")
         let additionalPropertiesContainer = try decoder.container(keyedBy: String.self)
         additionalProperties = try additionalPropertiesContainer.decodeMap(JSONValue.self, excludedKeys: nonAdditionalPropertyKeys)

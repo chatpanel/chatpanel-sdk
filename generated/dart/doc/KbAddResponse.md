@@ -9,6 +9,7 @@ import 'package:chatpanel/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **added** | [**BuiltList&lt;KbAddResponseAddedInner&gt;**](KbAddResponseAddedInner.md) |  | 
+**unchanged** | [**BuiltList&lt;KbAddResponseUnchangedInner&gt;**](KbAddResponseUnchangedInner.md) | With `files`: those whose document is already here as it is (gateway 0.203.0+). `back`: an earlier version published again. | [optional] 
 **skipped** | [**BuiltList&lt;KbAddResponseSkippedInner&gt;**](KbAddResponseSkippedInner.md) |  | 
 **embedded** | **int** | Passages given a vector in this call. | [optional] 
 **kb** | [**KbStatus**](KbStatus.md) |  | 

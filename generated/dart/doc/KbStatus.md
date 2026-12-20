@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **chunks** | **int** |  | 
 **notes** | **int** |  | 
 **proposed** | **int** | Notes awaiting acceptance. | [optional] 
+**readBefore** | **int** | Documents an older reader read: a sync with `rebuild` reads them again. | [optional] 
 **vectors** | **int** |  | 
 **model** | **String** | The embedding model the vectors came from. | [optional] 
 **dims** | **int** |  | [optional] 
@@ -26,6 +27,7 @@ Name | Type | Description | Notes
 **reach** | **String** | The tightest provenance of its documents (`internal`, `web`, or empty). | [optional] 
 **access** | [**KbAccess**](KbAccess.md) |  | [optional] 
 **instructions** | [**KbInstructions**](KbInstructions.md) |  | [optional] 
+**policy** | [**KbPolicy**](KbPolicy.md) |  | [optional] 
 **canInstruct** | **bool** | May this caller set the base's instructions (GET /v1/kb/{id} only). | [optional] 
 **documents** | [**BuiltList&lt;KbDocument&gt;**](KbDocument.md) |  | 
 **records** | [**KbRecordCounts**](KbRecordCounts.md) |  | [optional] 

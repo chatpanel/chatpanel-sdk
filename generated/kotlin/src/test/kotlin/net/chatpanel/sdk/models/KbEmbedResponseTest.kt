@@ -51,6 +51,12 @@ class KbEmbedResponseTest : ShouldSpec() {
             //modelInstance.state shouldBe ("TODO")
         }
 
+        // to test the property `left` - Passages still without a vector: a call works for about two minutes, the rest goes on in the background; ask again to wait for more (gateway 0.204.1+).
+        should("test left") {
+            // uncomment below to test the property
+            //modelInstance.left shouldBe ("TODO")
+        }
+
         // to test the property `model`
         should("test model") {
             // uncomment below to test the property

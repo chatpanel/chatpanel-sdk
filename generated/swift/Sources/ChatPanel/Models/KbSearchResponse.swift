@@ -15,13 +15,19 @@ public struct KbSearchResponse: Sendable, Codable, Hashable {
     /** The query shapes searched. */
     public var queries: [String]
     public var ms: Double
+    /** Pages this search could not see. Absent when there are none. */
+    public var unread: [KbUnread]?
+    /** One for each word of the request's `count`, in its order. */
+    public var count: [KbWordCount]?
 
-    public init(results: [KbPassage], instructions: KbInstructions? = nil, lanes: KbSearchResponseLanes, queries: [String], ms: Double) {
+    public init(results: [KbPassage], instructions: KbInstructions? = nil, lanes: KbSearchResponseLanes, queries: [String], ms: Double, unread: [KbUnread]? = nil, count: [KbWordCount]? = nil) {
         self.results = results
         self.instructions = instructions
         self.lanes = lanes
         self.queries = queries
         self.ms = ms
+        self.unread = unread
+        self.count = count
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -30,6 +36,8 @@ public struct KbSearchResponse: Sendable, Codable, Hashable {
         case lanes
         case queries
         case ms
+        case unread
+        case count
     }
 
     // Encodable protocol methods
@@ -41,6 +49,8 @@ public struct KbSearchResponse: Sendable, Codable, Hashable {
         try container.encode(lanes, forKey: .lanes)
         try container.encode(queries, forKey: .queries)
         try container.encode(ms, forKey: .ms)
+        try container.encodeIfPresent(unread, forKey: .unread)
+        try container.encodeIfPresent(count, forKey: .count)
     }
 }
 

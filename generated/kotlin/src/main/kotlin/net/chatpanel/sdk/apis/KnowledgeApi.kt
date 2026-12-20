@@ -33,15 +33,21 @@ import net.chatpanel.sdk.models.KbAccessResponse
 import net.chatpanel.sdk.models.KbAddRequest
 import net.chatpanel.sdk.models.KbAddResponse
 import net.chatpanel.sdk.models.KbAddRunning
+import net.chatpanel.sdk.models.KbChanges
+import net.chatpanel.sdk.models.KbChangesRequest
 import net.chatpanel.sdk.models.KbCreateRequest
 import net.chatpanel.sdk.models.KbDocuments
 import net.chatpanel.sdk.models.KbEmbedResponse
+import net.chatpanel.sdk.models.KbExtractRequest
+import net.chatpanel.sdk.models.KbExtractResponse
 import net.chatpanel.sdk.models.KbGraphRequest
 import net.chatpanel.sdk.models.KbGraphResponse
 import net.chatpanel.sdk.models.KbInstructionsRequest
 import net.chatpanel.sdk.models.KbInstructionsResponse
 import net.chatpanel.sdk.models.KbItems
 import net.chatpanel.sdk.models.KbList
+import net.chatpanel.sdk.models.KbMarksRequest
+import net.chatpanel.sdk.models.KbMarksResponse
 import net.chatpanel.sdk.models.KbNoteRequest
 import net.chatpanel.sdk.models.KbNoteResponse
 import net.chatpanel.sdk.models.KbNoteStatusRequest
@@ -51,13 +57,20 @@ import net.chatpanel.sdk.models.KbOutline
 import net.chatpanel.sdk.models.KbPage
 import net.chatpanel.sdk.models.KbPageStrip
 import net.chatpanel.sdk.models.KbPassage
+import net.chatpanel.sdk.models.KbPicturesRequest
+import net.chatpanel.sdk.models.KbPicturesResponse
+import net.chatpanel.sdk.models.KbPolicy
+import net.chatpanel.sdk.models.KbPolicyResponse
 import net.chatpanel.sdk.models.KbResearchRequest
 import net.chatpanel.sdk.models.KbResearchResponse
 import net.chatpanel.sdk.models.KbRevealRequest
 import net.chatpanel.sdk.models.KbRevealResponse
+import net.chatpanel.sdk.models.KbScore
+import net.chatpanel.sdk.models.KbScoreRequest
 import net.chatpanel.sdk.models.KbSearchRequest
 import net.chatpanel.sdk.models.KbSearchResponse
 import net.chatpanel.sdk.models.KbStatusResponse
+import net.chatpanel.sdk.models.KbVersions
 import net.chatpanel.sdk.models.KbWholeGraph
 import net.chatpanel.sdk.models.KnowledgeRenameRequest
 import net.chatpanel.sdk.models.KnowledgeSync200Response
@@ -230,6 +243,83 @@ open class KnowledgeApi(basePath: kotlin.String = defaultBasePath, client: Call.
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/kb/{id}/documents".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/kb/{id}/changes
+     * What is new in a base since a day — the statements that changed — and which fields to ask again.
+     * Compared by code, no model: each document added &#x60;since&#x60; against the version before it (reworded statements with the numbers that moved, new ones, gone ones). With the schema as it is now and the last run (&#x60;before&#x60;), &#x60;plan&#x60; names the fields to ask again and why — a new field, one asked differently, one whose source no longer holds, one the new text speaks of — and those to keep; &#x60;schema&#x60; compares the two schemas. With &#x60;answers&#x60;, a new run, it also says what the two runs disagree on. 
+     * @param id The base id.
+     * @param kbChangesRequest 
+     * @return KbChanges
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun knowledgeChanges(id: kotlin.String, kbChangesRequest: KbChangesRequest) : KbChanges {
+        val localVarResponse = knowledgeChangesWithHttpInfo(id = id, kbChangesRequest = kbChangesRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as KbChanges
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/kb/{id}/changes
+     * What is new in a base since a day — the statements that changed — and which fields to ask again.
+     * Compared by code, no model: each document added &#x60;since&#x60; against the version before it (reworded statements with the numbers that moved, new ones, gone ones). With the schema as it is now and the last run (&#x60;before&#x60;), &#x60;plan&#x60; names the fields to ask again and why — a new field, one asked differently, one whose source no longer holds, one the new text speaks of — and those to keep; &#x60;schema&#x60; compares the two schemas. With &#x60;answers&#x60;, a new run, it also says what the two runs disagree on. 
+     * @param id The base id.
+     * @param kbChangesRequest 
+     * @return ApiResponse<KbChanges?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun knowledgeChangesWithHttpInfo(id: kotlin.String, kbChangesRequest: KbChangesRequest) : ApiResponse<KbChanges?> {
+        val localVariableConfig = knowledgeChangesRequestConfig(id = id, kbChangesRequest = kbChangesRequest)
+
+        return request<KbChangesRequest, KbChanges>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation knowledgeChanges
+     *
+     * @param id The base id.
+     * @param kbChangesRequest 
+     * @return RequestConfig
+     */
+    fun knowledgeChangesRequestConfig(id: kotlin.String, kbChangesRequest: KbChangesRequest) : RequestConfig<KbChangesRequest> {
+        val localVariableBody = kbChangesRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/kb/{id}/changes".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,
@@ -527,6 +617,83 @@ open class KnowledgeApi(basePath: kotlin.String = defaultBasePath, client: Call.
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/kb/{id}/embed".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/kb/{id}/extract
+     * A JSON Schema filled from a base — every value with the words that state it and where they are.
+     * Each field of the schema is searched, read by &#x60;model&#x60; (TOKEN-GATED: the reading runs on this gateway&#39;s own chat route) and checked in code: the quote is in the passage it cites, the value is in the quote, its type, choices and bounds hold, and the words are not struck or repealed. A second look then asks whether the quote is about the field at all. What fails comes back in &#x60;rejected&#x60; with the reason. Every field ends in one &#x60;state&#x60;; a field the documents do not answer is &#x60;not_stated&#x60;, never a guess, and two values for one case are a &#x60;conflict&#x60;, both returned. A quote that stands is evidence, not proof: check what matters. A field nothing answered is looked for again where the model points (&#x60;seek&#x60;); &#x60;more: true&#x60; says its passages ran out while they were still giving values. With no &#x60;model&#x60; the answer is the map — the passages where each field is answered, no model called. One call takes 60 fields and about four minutes; &#x60;next&#x60; names the rest, for &#x60;only&#x60;. With &#x60;stream: true&#x60; (gateway 0.210.0+) the answer is &#x60;text/event-stream&#x60;: a &#x60;step&#x60; frame as each stage of a field begins and ends, a &#x60;field&#x60; frame when one is done, then &#x60;done&#x60; with the report. An older gateway ignores &#x60;stream&#x60; and answers with JSON, so check its version first. 
+     * @param id The base id.
+     * @param kbExtractRequest 
+     * @return KbExtractResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun knowledgeExtract(id: kotlin.String, kbExtractRequest: KbExtractRequest) : KbExtractResponse {
+        val localVarResponse = knowledgeExtractWithHttpInfo(id = id, kbExtractRequest = kbExtractRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as KbExtractResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/kb/{id}/extract
+     * A JSON Schema filled from a base — every value with the words that state it and where they are.
+     * Each field of the schema is searched, read by &#x60;model&#x60; (TOKEN-GATED: the reading runs on this gateway&#39;s own chat route) and checked in code: the quote is in the passage it cites, the value is in the quote, its type, choices and bounds hold, and the words are not struck or repealed. A second look then asks whether the quote is about the field at all. What fails comes back in &#x60;rejected&#x60; with the reason. Every field ends in one &#x60;state&#x60;; a field the documents do not answer is &#x60;not_stated&#x60;, never a guess, and two values for one case are a &#x60;conflict&#x60;, both returned. A quote that stands is evidence, not proof: check what matters. A field nothing answered is looked for again where the model points (&#x60;seek&#x60;); &#x60;more: true&#x60; says its passages ran out while they were still giving values. With no &#x60;model&#x60; the answer is the map — the passages where each field is answered, no model called. One call takes 60 fields and about four minutes; &#x60;next&#x60; names the rest, for &#x60;only&#x60;. With &#x60;stream: true&#x60; (gateway 0.210.0+) the answer is &#x60;text/event-stream&#x60;: a &#x60;step&#x60; frame as each stage of a field begins and ends, a &#x60;field&#x60; frame when one is done, then &#x60;done&#x60; with the report. An older gateway ignores &#x60;stream&#x60; and answers with JSON, so check its version first. 
+     * @param id The base id.
+     * @param kbExtractRequest 
+     * @return ApiResponse<KbExtractResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun knowledgeExtractWithHttpInfo(id: kotlin.String, kbExtractRequest: KbExtractRequest) : ApiResponse<KbExtractResponse?> {
+        val localVariableConfig = knowledgeExtractRequestConfig(id = id, kbExtractRequest = kbExtractRequest)
+
+        return request<KbExtractRequest, KbExtractResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation knowledgeExtract
+     *
+     * @param id The base id.
+     * @param kbExtractRequest 
+     * @return RequestConfig
+     */
+    fun knowledgeExtractRequestConfig(id: kotlin.String, kbExtractRequest: KbExtractRequest) : RequestConfig<KbExtractRequest> {
+        val localVariableBody = kbExtractRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/kb/{id}/extract".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,
@@ -889,6 +1056,83 @@ open class KnowledgeApi(basePath: kotlin.String = defaultBasePath, client: Call.
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/kb",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/kb/{id}/marks
+     * Say what documents are - their tags, the days they hold and what that rests on, that one is only proposed, or excluded.
+     * Many at once; all are checked before any is written. A key given as &#x60;null&#x60; is cleared. A document&#39;s &#x60;standing&#x60; says what follows from it: an excluded document is never read, a proposed one holds on no day. 
+     * @param id The base id.
+     * @param kbMarksRequest 
+     * @return KbMarksResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun knowledgeMark(id: kotlin.String, kbMarksRequest: KbMarksRequest) : KbMarksResponse {
+        val localVarResponse = knowledgeMarkWithHttpInfo(id = id, kbMarksRequest = kbMarksRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as KbMarksResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/kb/{id}/marks
+     * Say what documents are - their tags, the days they hold and what that rests on, that one is only proposed, or excluded.
+     * Many at once; all are checked before any is written. A key given as &#x60;null&#x60; is cleared. A document&#39;s &#x60;standing&#x60; says what follows from it: an excluded document is never read, a proposed one holds on no day. 
+     * @param id The base id.
+     * @param kbMarksRequest 
+     * @return ApiResponse<KbMarksResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun knowledgeMarkWithHttpInfo(id: kotlin.String, kbMarksRequest: KbMarksRequest) : ApiResponse<KbMarksResponse?> {
+        val localVariableConfig = knowledgeMarkRequestConfig(id = id, kbMarksRequest = kbMarksRequest)
+
+        return request<KbMarksRequest, KbMarksResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation knowledgeMark
+     *
+     * @param id The base id.
+     * @param kbMarksRequest 
+     * @return RequestConfig
+     */
+    fun knowledgeMarkRequestConfig(id: kotlin.String, kbMarksRequest: KbMarksRequest) : RequestConfig<KbMarksRequest> {
+        val localVariableBody = kbMarksRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/kb/{id}/marks".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,
@@ -1449,6 +1693,156 @@ open class KnowledgeApi(basePath: kotlin.String = defaultBasePath, client: Call.
     }
 
     /**
+     * POST /v1/kb/{id}/pictures
+     * The pictures in a base&#39;s PDFs read by a model that sees, checked and added to what a search finds.
+     * Scans, figures, drawings and maps hold what the text layer does not. Each page with one is shown to &#x60;model&#x60;: it copies out the writing, then says what a map or a drawing shows; a number that is in neither the copy nor the page&#39;s text is dropped. What is made is indexed as passages of form &#x60;picture&#x60;, and a page crossed out is marked repealed. TOKEN-GATED. A picture cannot be redacted, so a model that is not on this machine or this network is refused unless &#x60;cloud: true&#x60;. A call works for its share of time and says how many are &#x60;left&#x60;; ask again until that is 0. 
+     * @param id The base id.
+     * @param kbPicturesRequest 
+     * @return KbPicturesResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun knowledgePictures(id: kotlin.String, kbPicturesRequest: KbPicturesRequest) : KbPicturesResponse {
+        val localVarResponse = knowledgePicturesWithHttpInfo(id = id, kbPicturesRequest = kbPicturesRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as KbPicturesResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/kb/{id}/pictures
+     * The pictures in a base&#39;s PDFs read by a model that sees, checked and added to what a search finds.
+     * Scans, figures, drawings and maps hold what the text layer does not. Each page with one is shown to &#x60;model&#x60;: it copies out the writing, then says what a map or a drawing shows; a number that is in neither the copy nor the page&#39;s text is dropped. What is made is indexed as passages of form &#x60;picture&#x60;, and a page crossed out is marked repealed. TOKEN-GATED. A picture cannot be redacted, so a model that is not on this machine or this network is refused unless &#x60;cloud: true&#x60;. A call works for its share of time and says how many are &#x60;left&#x60;; ask again until that is 0. 
+     * @param id The base id.
+     * @param kbPicturesRequest 
+     * @return ApiResponse<KbPicturesResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun knowledgePicturesWithHttpInfo(id: kotlin.String, kbPicturesRequest: KbPicturesRequest) : ApiResponse<KbPicturesResponse?> {
+        val localVariableConfig = knowledgePicturesRequestConfig(id = id, kbPicturesRequest = kbPicturesRequest)
+
+        return request<KbPicturesRequest, KbPicturesResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation knowledgePictures
+     *
+     * @param id The base id.
+     * @param kbPicturesRequest 
+     * @return RequestConfig
+     */
+    fun knowledgePicturesRequestConfig(id: kotlin.String, kbPicturesRequest: KbPicturesRequest) : RequestConfig<KbPicturesRequest> {
+        val localVariableBody = kbPicturesRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/kb/{id}/pictures".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v1/kb/{id}/policy
+     * Which documents this base is read from, and the order of authority among them.
+     * 
+     * @param id The base id.
+     * @return KbPolicyResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun knowledgePolicy(id: kotlin.String) : KbPolicyResponse {
+        val localVarResponse = knowledgePolicyWithHttpInfo(id = id)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as KbPolicyResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/kb/{id}/policy
+     * Which documents this base is read from, and the order of authority among them.
+     * 
+     * @param id The base id.
+     * @return ApiResponse<KbPolicyResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun knowledgePolicyWithHttpInfo(id: kotlin.String) : ApiResponse<KbPolicyResponse?> {
+        val localVariableConfig = knowledgePolicyRequestConfig(id = id)
+
+        return request<Unit, KbPolicyResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation knowledgePolicy
+     *
+     * @param id The base id.
+     * @return RequestConfig
+     */
+    fun knowledgePolicyRequestConfig(id: kotlin.String) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/kb/{id}/policy".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
      * DELETE /v1/kb/{id}/documents/{doc}
      * Remove a document, its passages and vectors (notes keep their text and lose the cite).
      * 
@@ -1829,9 +2223,86 @@ open class KnowledgeApi(basePath: kotlin.String = defaultBasePath, client: Call.
     }
 
     /**
+     * POST /v1/kb/{id}/score
+     * Score an extraction against known answers, and name the stage that lost each one.
+     * By code, no model. Each known field is &#x60;right&#x60;, &#x60;partial&#x60;, &#x60;wrong&#x60;, &#x60;missed&#x60;, &#x60;invented&#x60;, &#x60;error&#x60; or &#x60;not_run&#x60;; a value the documents state and the run did not give is followed to where it was &#x60;lost&#x60; (&#x60;search&#x60;, &#x60;read&#x60;, &#x60;propose&#x60;, &#x60;check&#x60;, &#x60;confirm&#x60;) — exactly, when the run was asked for its &#x60;steps&#x60;. With &#x60;before&#x60;, an earlier score, &#x60;change&#x60; says what was fixed and what was broken. 
+     * @param id The base id.
+     * @param kbScoreRequest 
+     * @return KbScore
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun knowledgeScore(id: kotlin.String, kbScoreRequest: KbScoreRequest) : KbScore {
+        val localVarResponse = knowledgeScoreWithHttpInfo(id = id, kbScoreRequest = kbScoreRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as KbScore
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/kb/{id}/score
+     * Score an extraction against known answers, and name the stage that lost each one.
+     * By code, no model. Each known field is &#x60;right&#x60;, &#x60;partial&#x60;, &#x60;wrong&#x60;, &#x60;missed&#x60;, &#x60;invented&#x60;, &#x60;error&#x60; or &#x60;not_run&#x60;; a value the documents state and the run did not give is followed to where it was &#x60;lost&#x60; (&#x60;search&#x60;, &#x60;read&#x60;, &#x60;propose&#x60;, &#x60;check&#x60;, &#x60;confirm&#x60;) — exactly, when the run was asked for its &#x60;steps&#x60;. With &#x60;before&#x60;, an earlier score, &#x60;change&#x60; says what was fixed and what was broken. 
+     * @param id The base id.
+     * @param kbScoreRequest 
+     * @return ApiResponse<KbScore?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun knowledgeScoreWithHttpInfo(id: kotlin.String, kbScoreRequest: KbScoreRequest) : ApiResponse<KbScore?> {
+        val localVariableConfig = knowledgeScoreRequestConfig(id = id, kbScoreRequest = kbScoreRequest)
+
+        return request<KbScoreRequest, KbScore>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation knowledgeScore
+     *
+     * @param id The base id.
+     * @param kbScoreRequest 
+     * @return RequestConfig
+     */
+    fun knowledgeScoreRequestConfig(id: kotlin.String, kbScoreRequest: KbScoreRequest) : RequestConfig<KbScoreRequest> {
+        val localVariableBody = kbScoreRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/kb/{id}/score".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
      * POST /v1/kb/{id}/search
      * The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation.
-     * The words in up to four query shapes (BM25), the meaning when the base has vectors (the query embedded by the same model), the graph&#39;s one-hop expansion of the best hits (a passage sharing a name or a section with a hit, and &#x60;via&#x60; says which), and the notes as their own lane — fused by Reciprocal Rank Fusion with the graph at half weight, then the gateway&#39;s reranker fused in (never substituted). Each result carries &#x60;lanes&#x60; (which found it), &#x60;scores&#x60; (each lane&#39;s own, comparable within one query) and &#x60;cite&#x60; as the model is told to write it (&#x60;[report.pdf p.12]&#x60;). &#x60;docs&#x60; scopes to documents; &#x60;queries&#x60; adds the caller&#39;s own phrasings. 
+     * The words in up to four query shapes (BM25), the meaning when the base has vectors (the query embedded by the same model), the graph&#39;s one-hop expansion of the best hits (a passage sharing a name or a section with a hit, and &#x60;via&#x60; says which), and the notes as their own lane — fused by Reciprocal Rank Fusion with the graph at half weight, then the gateway&#39;s reranker fused in (never substituted). Each result carries &#x60;lanes&#x60; (which found it), &#x60;scores&#x60; (each lane&#39;s own, comparable within one query) and &#x60;cite&#x60; as the model is told to write it (&#x60;[report.pdf p.12]&#x60;). &#x60;docs&#x60; scopes to documents; &#x60;queries&#x60; adds the caller&#39;s own phrasings.  The best passages cannot answer \&quot;how many\&quot; or \&quot;list all\&quot;: &#x60;count&#x60; reads EVERY passage for the words given and says how often each stands, on which pages and in which forms. &#x60;unread&#x60; names the pages that are pictures nobody has read (&#x60;knowledge.pictures&#x60; reads them), so what a search could not see is never taken for what is not there. 
      * @param id The base id.
      * @param kbSearchRequest 
      * @return KbSearchResponse
@@ -1864,7 +2335,7 @@ open class KnowledgeApi(basePath: kotlin.String = defaultBasePath, client: Call.
     /**
      * POST /v1/kb/{id}/search
      * The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation.
-     * The words in up to four query shapes (BM25), the meaning when the base has vectors (the query embedded by the same model), the graph&#39;s one-hop expansion of the best hits (a passage sharing a name or a section with a hit, and &#x60;via&#x60; says which), and the notes as their own lane — fused by Reciprocal Rank Fusion with the graph at half weight, then the gateway&#39;s reranker fused in (never substituted). Each result carries &#x60;lanes&#x60; (which found it), &#x60;scores&#x60; (each lane&#39;s own, comparable within one query) and &#x60;cite&#x60; as the model is told to write it (&#x60;[report.pdf p.12]&#x60;). &#x60;docs&#x60; scopes to documents; &#x60;queries&#x60; adds the caller&#39;s own phrasings. 
+     * The words in up to four query shapes (BM25), the meaning when the base has vectors (the query embedded by the same model), the graph&#39;s one-hop expansion of the best hits (a passage sharing a name or a section with a hit, and &#x60;via&#x60; says which), and the notes as their own lane — fused by Reciprocal Rank Fusion with the graph at half weight, then the gateway&#39;s reranker fused in (never substituted). Each result carries &#x60;lanes&#x60; (which found it), &#x60;scores&#x60; (each lane&#39;s own, comparable within one query) and &#x60;cite&#x60; as the model is told to write it (&#x60;[report.pdf p.12]&#x60;). &#x60;docs&#x60; scopes to documents; &#x60;queries&#x60; adds the caller&#39;s own phrasings.  The best passages cannot answer \&quot;how many\&quot; or \&quot;list all\&quot;: &#x60;count&#x60; reads EVERY passage for the words given and says how often each stands, on which pages and in which forms. &#x60;unread&#x60; names the pages that are pictures nobody has read (&#x60;knowledge.pictures&#x60; reads them), so what a search could not see is never taken for what is not there. 
      * @param id The base id.
      * @param kbSearchRequest 
      * @return ApiResponse<KbSearchResponse?>
@@ -2060,6 +2531,83 @@ open class KnowledgeApi(basePath: kotlin.String = defaultBasePath, client: Call.
     }
 
     /**
+     * POST /v1/kb/{id}/policy
+     * Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it.
+     * 
+     * @param id The base id.
+     * @param kbPolicy 
+     * @return KbPolicyResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun knowledgeSetPolicy(id: kotlin.String, kbPolicy: KbPolicy) : KbPolicyResponse {
+        val localVarResponse = knowledgeSetPolicyWithHttpInfo(id = id, kbPolicy = kbPolicy)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as KbPolicyResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/kb/{id}/policy
+     * Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it.
+     * 
+     * @param id The base id.
+     * @param kbPolicy 
+     * @return ApiResponse<KbPolicyResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun knowledgeSetPolicyWithHttpInfo(id: kotlin.String, kbPolicy: KbPolicy) : ApiResponse<KbPolicyResponse?> {
+        val localVariableConfig = knowledgeSetPolicyRequestConfig(id = id, kbPolicy = kbPolicy)
+
+        return request<KbPolicy, KbPolicyResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation knowledgeSetPolicy
+     *
+     * @param id The base id.
+     * @param kbPolicy 
+     * @return RequestConfig
+     */
+    fun knowledgeSetPolicyRequestConfig(id: kotlin.String, kbPolicy: KbPolicy) : RequestConfig<KbPolicy> {
+        val localVariableBody = kbPolicy
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/kb/{id}/policy".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
      * GET /v1/kb/{id}
      * What a base holds — its documents, passages, notes, vectors, entities and connections.
      * 
@@ -2202,6 +2750,87 @@ open class KnowledgeApi(basePath: kotlin.String = defaultBasePath, client: Call.
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/kb/{id}/sync".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v1/kb/{id}/versions
+     * The documents that are published again and again, each with its versions and which one holds.
+     * 
+     * @param id The base id.
+     * @param asOf The day asked about; today without it. (optional)
+     * @return KbVersions
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun knowledgeVersions(id: kotlin.String, asOf: java.time.LocalDate? = null) : KbVersions {
+        val localVarResponse = knowledgeVersionsWithHttpInfo(id = id, asOf = asOf)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as KbVersions
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/kb/{id}/versions
+     * The documents that are published again and again, each with its versions and which one holds.
+     * 
+     * @param id The base id.
+     * @param asOf The day asked about; today without it. (optional)
+     * @return ApiResponse<KbVersions?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun knowledgeVersionsWithHttpInfo(id: kotlin.String, asOf: java.time.LocalDate?) : ApiResponse<KbVersions?> {
+        val localVariableConfig = knowledgeVersionsRequestConfig(id = id, asOf = asOf)
+
+        return request<Unit, KbVersions>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation knowledgeVersions
+     *
+     * @param id The base id.
+     * @param asOf The day asked about; today without it. (optional)
+     * @return RequestConfig
+     */
+    fun knowledgeVersionsRequestConfig(id: kotlin.String, asOf: java.time.LocalDate?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (asOf != null) {
+                    put("asOf", listOf(parseDateToQueryString<java.time.LocalDate>(asOf)))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/kb/{id}/versions".replace("{"+"id"+"}", encodeURIComponent(id.toString())),
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

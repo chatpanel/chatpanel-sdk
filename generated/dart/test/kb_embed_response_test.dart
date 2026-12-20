@@ -12,6 +12,12 @@ void main() {
       // TODO
     });
 
+    // Passages still without a vector: a call works for about two minutes, the rest goes on in the background; ask again to wait for more (gateway 0.204.1+).
+    // int left
+    test('to test the property `left`', () async {
+      // TODO
+    });
+
     // int vectors
     test('to test the property `vectors`', () async {
       // TODO

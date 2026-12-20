@@ -23,17 +23,20 @@
 
 package net.chatpanel.sdk.models
 
+import net.chatpanel.sdk.models.KbAddFile
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * One source: `name` + `data`, or `path`, or `url`, or `text`.
+ * One source: `name` + `data`, or `path`, or `files`, or `url`, or `text`.
  *
  * @param name The file name (with `data`); the title for `text` when none is given.
  * @param type A type hint (`pdf`, `docx`); the bytes decide.
  * @param `data` The whole file, base64, at most 64 MB decoded.
  * @param path A file or folder on this machine (token-gated).
+ * @param files Many files on this machine in one call (token-gated, gateway 0.200.0+): the base is indexed and written once for all of them. One that cannot be read, or that says the same as a document already there, is in `skipped` with why.
+ * @param embed With `files`: `false` answers once the words are indexed; vectors are made in the background (gateway 0.201.0+).
  * @param recursive With a folder: walk subfolders.
  * @param include With a folder: only these extensions (`*.pdf`, `.md`).
  * @param url A public http(s) page, read as Markdown; a link to a video, as its transcript.
@@ -62,6 +65,14 @@ data class KbAddRequest (
     /* A file or folder on this machine (token-gated). */
     @Json(name = "path")
     val path: kotlin.String? = null,
+
+    /* Many files on this machine in one call (token-gated, gateway 0.200.0+): the base is indexed and written once for all of them. One that cannot be read, or that says the same as a document already there, is in `skipped` with why. */
+    @Json(name = "files")
+    val files: kotlin.collections.List<KbAddFile>? = null,
+
+    /* With `files`: `false` answers once the words are indexed; vectors are made in the background (gateway 0.201.0+). */
+    @Json(name = "embed")
+    val embed: kotlin.Boolean? = true,
 
     /* With a folder: walk subfolders. */
     @Json(name = "recursive")

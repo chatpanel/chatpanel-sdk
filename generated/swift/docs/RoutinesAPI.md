@@ -26,7 +26,7 @@ Each run is a new task (`from: schedule`) in the routine's approval mode, so its
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import ChatPanel
 
-let routineCreate = RoutineCreate(goal: "goal_example", schedule: Schedule(kind: "kind_example", at: 123, everyMs: 123, hour: 123, minute: 123, weekday: 123, weekdaysOnly: false, expr: "expr_example"), approvals: TaskApprovals(), model: "model_example", onMissed: "onMissed_example", budget: RoutineCreate_budget(steps: 123, minutes: 123)) // RoutineCreate | 
+let routineCreate = RoutineCreate(goal: "goal_example", schedule: Schedule(kind: "kind_example", at: 123, everyMs: 123, hour: 123, minute: 123, weekday: 123, weekdaysOnly: false, expr: "expr_example"), approvals: TaskApprovals(), model: "model_example", onMissed: "onMissed_example", budget: tasks_followUp_request_budget(steps: 123, minutes: 123)) // RoutineCreate | 
 
 // Make a routine — a goal the task host starts as a fresh task on a schedule.
 RoutinesAPI.routinesCreate(routineCreate: routineCreate) { (response, error) in
@@ -265,7 +265,7 @@ Switching one back on, or moving its schedule, starts it from now; the runs it m
 import ChatPanel
 
 let routineId = "routineId_example" // String | 
-let routinePatch = RoutinePatch(goal: "goal_example", schedule: Schedule(kind: "kind_example", at: 123, everyMs: 123, hour: 123, minute: 123, weekday: 123, weekdaysOnly: false, expr: "expr_example"), approvals: TaskApprovals(), model: "model_example", onMissed: "onMissed_example", enabled: false, budget: RoutineCreate_budget(steps: 123, minutes: 123)) // RoutinePatch | 
+let routinePatch = RoutinePatch(goal: "goal_example", schedule: Schedule(kind: "kind_example", at: 123, everyMs: 123, hour: 123, minute: 123, weekday: 123, weekdaysOnly: false, expr: "expr_example"), approvals: TaskApprovals(), model: "model_example", onMissed: "onMissed_example", enabled: false, budget: tasks_followUp_request_budget(steps: 123, minutes: 123)) // RoutinePatch | 
 
 // Change a routine — its goal, schedule, mode, model, budget, missed-run policy, or switch it off and on.
 RoutinesAPI.routinesUpdate(routineId: routineId, routinePatch: routinePatch) { (response, error) in

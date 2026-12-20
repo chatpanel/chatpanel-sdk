@@ -33,5 +33,17 @@ void main() {
       // TODO
     });
 
+    // Pages this search could not see. Absent when there are none.
+    // BuiltList<KbUnread> unread
+    test('to test the property `unread`', () async {
+      // TODO
+    });
+
+    // One for each word of the request's `count`, in its order.
+    // BuiltList<KbWordCount> count
+    test('to test the property `count`', () async {
+      // TODO
+    });
+
   });
 }

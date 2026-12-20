@@ -58,6 +58,7 @@ OPERATIONS: Dict[str, Operation] = {
     "tasks.stop": Operation(id="tasks.stop", method="POST", path="/v1/tasks/{taskId}/stop", auth="token", since="0.187.0", stream=None, path_params=("taskId",), query_params=()),
     "tasks.setApprovals": Operation(id="tasks.setApprovals", method="POST", path="/v1/tasks/{taskId}/approvals", auth="token", since="0.188.0", stream=None, path_params=("taskId",), query_params=()),
     "tasks.resume": Operation(id="tasks.resume", method="POST", path="/v1/tasks/{taskId}/resume", auth="token", since="0.187.0", stream=None, path_params=("taskId",), query_params=()),
+    "tasks.followUp": Operation(id="tasks.followUp", method="POST", path="/v1/tasks/{taskId}/follow-up", auth="token", since="0.228.0", stream=None, path_params=("taskId",), query_params=()),
     "teams.listRuns": Operation(id="teams.listRuns", method="GET", path="/v1/teams/runs", auth="open", since="0.6.78", stream=None, path_params=(), query_params=("limit", "team",)),
     "teams.createRun": Operation(id="teams.createRun", method="POST", path="/v1/teams/runs", auth="open", since="0.6.78", stream=None, path_params=(), query_params=()),
     "teams.stream": Operation(id="teams.stream", method="GET", path="/v1/teams/stream", auth="token", since="0.55.0", stream="sse", path_params=(), query_params=()),
@@ -462,6 +463,10 @@ class TasksApi:
     def resume(self, task_id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
         """Let a paused task go on, optionally with more budget. — Requires the gateway token. Gateway 0.187.0+."""
         return self._rt.request(OPERATIONS["tasks.resume"], path={"taskId": task_id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def follow_up(self, task_id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Follow up an ended task in the same task — it runs again with these words. A done, failed or stopped task is reopened (events agent-task.js v6): the exchange it ended on moves to `turns`, `ask` holds the new words, and it runs on its own approvals with a fresh step and time budget, its model reading the earlier turns as the conversation. A task still running, waiting or paused answers 409 — steer, answer or resume it instead. A gateway from before this route answers 404 `no such task route`. — Requires the gateway token. Gateway 0.228.0+."""
+        return self._rt.request(OPERATIONS["tasks.followUp"], path={"taskId": task_id}, query=query, headers=headers, body=body, timeout=timeout)
 
 
 class RoutinesApi:

@@ -25,6 +25,10 @@ public struct KbPassage: Sendable, Codable, Hashable {
         case notes = "notes"
         case rerank = "rerank"
     }
+    public enum Struck: String, Sendable, Codable, CaseIterable {
+        case all = "all"
+        case start = "start"
+    }
     public enum Status: String, Sendable, Codable, CaseIterable {
         case proposed = "proposed"
         case accepted = "accepted"
@@ -46,6 +50,7 @@ public struct KbPassage: Sendable, Codable, Hashable {
     /** What the passage is: running prose, mostly list items, or a table (a passage of its own, Markdown rows, cut only between rows with the header row repeated). Absent on a note. */
     public var form: Form?
     public var text: String
+    public var table: KbTable?
     public var chars: Int?
     /** The fused rank score (RRF) — only its order means anything. */
     public var score: Double?
@@ -57,6 +62,10 @@ public struct KbPassage: Sendable, Codable, Hashable {
     public var via: [String]?
     /** As the model is told to write it: `[report.pdf p.12]`. */
     public var cite: String?
+    /** Its document's. */
+    public var tags: [String]?
+    /** Words a law removes, printed `((like this))`, followed across the passages they were cut into: `all` — nothing in this one is in force (a search puts it after what is, an extraction does not read it); `start` — it begins inside a removal that ends within it. Absent otherwise. */
+    public var struck: Struck?
     /** What it is from: a document's type, or `meeting`, `note`, `chat` in the Library. */
     public var type: String?
     /** Of one of the person's records, as a model is told it: `meeting, 2026-11-03`. */
@@ -65,10 +74,12 @@ public struct KbPassage: Sendable, Codable, Hashable {
     public var date: Int64?
     /** A note's. */
     public var status: Status?
+    /** How many more passages of the same section say these very words (a caption on every sheet); only the first is returned. */
+    public var same: Int?
     /** A note's passage ids. */
     public var cites: [String]?
 
-    public init(id: String, doc: String? = nil, title: String? = nil, kind: Kind? = nil, page: Int? = nil, pageEnd: Int? = nil, label: String? = nil, labelEnd: String? = nil, section: String? = nil, form: Form? = nil, text: String, chars: Int? = nil, score: Double? = nil, scores: [String: Double]? = nil, rerank: Double? = nil, lanes: [Lanes]? = nil, via: [String]? = nil, cite: String? = nil, type: String? = nil, origin: String? = nil, date: Int64? = nil, status: Status? = nil, cites: [String]? = nil) {
+    public init(id: String, doc: String? = nil, title: String? = nil, kind: Kind? = nil, page: Int? = nil, pageEnd: Int? = nil, label: String? = nil, labelEnd: String? = nil, section: String? = nil, form: Form? = nil, text: String, table: KbTable? = nil, chars: Int? = nil, score: Double? = nil, scores: [String: Double]? = nil, rerank: Double? = nil, lanes: [Lanes]? = nil, via: [String]? = nil, cite: String? = nil, tags: [String]? = nil, struck: Struck? = nil, type: String? = nil, origin: String? = nil, date: Int64? = nil, status: Status? = nil, same: Int? = nil, cites: [String]? = nil) {
         self.id = id
         self.doc = doc
         self.title = title
@@ -80,6 +91,7 @@ public struct KbPassage: Sendable, Codable, Hashable {
         self.section = section
         self.form = form
         self.text = text
+        self.table = table
         self.chars = chars
         self.score = score
         self.scores = scores
@@ -87,10 +99,13 @@ public struct KbPassage: Sendable, Codable, Hashable {
         self.lanes = lanes
         self.via = via
         self.cite = cite
+        self.tags = tags
+        self.struck = struck
         self.type = type
         self.origin = origin
         self.date = date
         self.status = status
+        self.same = same
         self.cites = cites
     }
 
@@ -106,6 +121,7 @@ public struct KbPassage: Sendable, Codable, Hashable {
         case section
         case form
         case text
+        case table
         case chars
         case score
         case scores
@@ -113,10 +129,13 @@ public struct KbPassage: Sendable, Codable, Hashable {
         case lanes
         case via
         case cite
+        case tags
+        case struck
         case type
         case origin
         case date
         case status
+        case same
         case cites
     }
 
@@ -135,6 +154,7 @@ public struct KbPassage: Sendable, Codable, Hashable {
         try container.encodeIfPresent(section, forKey: .section)
         try container.encodeIfPresent(form, forKey: .form)
         try container.encode(text, forKey: .text)
+        try container.encodeIfPresent(table, forKey: .table)
         try container.encodeIfPresent(chars, forKey: .chars)
         try container.encodeIfPresent(score, forKey: .score)
         try container.encodeIfPresent(scores, forKey: .scores)
@@ -142,10 +162,13 @@ public struct KbPassage: Sendable, Codable, Hashable {
         try container.encodeIfPresent(lanes, forKey: .lanes)
         try container.encodeIfPresent(via, forKey: .via)
         try container.encodeIfPresent(cite, forKey: .cite)
+        try container.encodeIfPresent(tags, forKey: .tags)
+        try container.encodeIfPresent(struck, forKey: .struck)
         try container.encodeIfPresent(type, forKey: .type)
         try container.encodeIfPresent(origin, forKey: .origin)
         try container.encodeIfPresent(date, forKey: .date)
         try container.encodeIfPresent(status, forKey: .status)
+        try container.encodeIfPresent(same, forKey: .same)
         try container.encodeIfPresent(cites, forKey: .cites)
     }
 }

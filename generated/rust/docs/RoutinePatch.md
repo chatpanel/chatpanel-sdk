@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **model** | Option<**String**> |  | [optional]
 **on_missed** | Option<**OnMissed**> |  (enum: skip, runOnce, runAll) | [optional]
 **enabled** | Option<**bool**> |  | [optional]
-**budget** | Option<[**models::RoutineCreateBudget**](RoutineCreateBudget.md)> |  | [optional]
+**budget** | Option<[**models::TasksFollowUpRequestBudget**](TasksFollowUpRequestBudget.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

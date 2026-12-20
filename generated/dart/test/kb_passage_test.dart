@@ -68,6 +68,11 @@ void main() {
       // TODO
     });
 
+    // KbTable table
+    test('to test the property `table`', () async {
+      // TODO
+    });
+
     // int chars
     test('to test the property `chars`', () async {
       // TODO
@@ -107,6 +112,18 @@ void main() {
       // TODO
     });
 
+    // Its document's.
+    // BuiltList<String> tags
+    test('to test the property `tags`', () async {
+      // TODO
+    });
+
+    // Words a law removes, printed `((like this))`, followed across the passages they were cut into: `all` — nothing in this one is in force (a search puts it after what is, an extraction does not read it); `start` — it begins inside a removal that ends within it. Absent otherwise.
+    // String struck
+    test('to test the property `struck`', () async {
+      // TODO
+    });
+
     // What it is from: a document's type, or `meeting`, `note`, `chat` in the Library.
     // String type
     test('to test the property `type`', () async {
@@ -128,6 +145,12 @@ void main() {
     // A note's.
     // String status
     test('to test the property `status`', () async {
+      // TODO
+    });
+
+    // How many more passages of the same section say these very words (a caption on every sheet); only the first is returned.
+    // int same
+    test('to test the property `same`', () async {
       // TODO
     });
 

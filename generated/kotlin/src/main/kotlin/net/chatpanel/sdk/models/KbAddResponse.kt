@@ -25,6 +25,7 @@ package net.chatpanel.sdk.models
 
 import net.chatpanel.sdk.models.KbAddResponseAddedInner
 import net.chatpanel.sdk.models.KbAddResponseSkippedInner
+import net.chatpanel.sdk.models.KbAddResponseUnchangedInner
 import net.chatpanel.sdk.models.KbStatus
 
 import com.squareup.moshi.Json
@@ -36,6 +37,7 @@ import com.squareup.moshi.JsonClass
  * @param added 
  * @param skipped 
  * @param kb 
+ * @param unchanged With `files`: those whose document is already here as it is (gateway 0.203.0+). `back`: an earlier version published again.
  * @param embedded Passages given a vector in this call.
  * @param ms 
  */
@@ -51,6 +53,10 @@ data class KbAddResponse (
 
     @Json(name = "kb")
     val kb: KbStatus,
+
+    /* With `files`: those whose document is already here as it is (gateway 0.203.0+). `back`: an earlier version published again. */
+    @Json(name = "unchanged")
+    val unchanged: kotlin.collections.List<KbAddResponseUnchangedInner>? = null,
 
     /* Passages given a vector in this call. */
     @Json(name = "embedded")

@@ -10,8 +10,11 @@
 | **docs** | **Array&lt;String&gt;** | Only these documents. | [optional] |
 | **queries** | **Array&lt;String&gt;** | The caller&#39;s own phrasings, searched too. | [optional] |
 | **rerank** | **Boolean** | &#x60;false&#x60;: skip the reranker. | [optional][default to true] |
+| **tables** | **Boolean** | Give each table passage its &#x60;table&#x60;, cell by cell, to draw it. &#x60;GET …/passages/{pid}&#x60; always has it. | [optional][default to false] |
+| **count** | **Array&lt;String&gt;** | Words to count in every passage, not only the best. One with a capital or a figure is matched as written, any other in either case. | [optional] |
 | **budget_ms** | **Float** |  | [optional] |
 | **filters** | [**KbFilters**](KbFilters.md) |  | [optional] |
+| **prefer** | [**Array&lt;KbPreferGroup&gt;**](KbPreferGroup.md) | The order of authority, over the base&#39;s own: each step down costs a passage a few places. | [optional] |
 | **exclude** | **Array&lt;String&gt;** | Record ids never to answer with (&#x60;chat:…&#x60;) — the conversation that is asking. | [optional] |
 
 ## Example
@@ -26,8 +29,11 @@ instance = ChatPanel::KbSearchRequest.new(
   docs: null,
   queries: null,
   rerank: null,
+  tables: null,
+  count: null,
   budget_ms: null,
   filters: null,
+  prefer: null,
   exclude: null
 )
 ```

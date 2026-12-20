@@ -9,6 +9,8 @@
 | **lanes** | [**KbSearchResponseLanes**](KbSearchResponseLanes.md) |  |  |
 | **queries** | **Array&lt;String&gt;** | The query shapes searched. |  |
 | **ms** | **Float** |  |  |
+| **unread** | [**Array&lt;KbUnread&gt;**](KbUnread.md) | Pages this search could not see. Absent when there are none. | [optional] |
+| **count** | [**Array&lt;KbWordCount&gt;**](KbWordCount.md) | One for each word of the request&#39;s &#x60;count&#x60;, in its order. | [optional] |
 
 ## Example
 
@@ -20,7 +22,9 @@ instance = ChatPanel::KbSearchResponse.new(
   instructions: null,
   lanes: null,
   queries: null,
-  ms: null
+  ms: null,
+  unread: null,
+  count: null
 )
 ```
 

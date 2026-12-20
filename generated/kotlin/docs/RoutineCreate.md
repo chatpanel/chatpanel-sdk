@@ -9,7 +9,7 @@
 | **approvals** | [**TaskApprovals**](TaskApprovals.md) |  |  [optional] |
 | **model** | **kotlin.String** | The model each run uses; absent means the gateway&#39;s tasks.model. |  [optional] |
 | **onMissed** | [**inline**](#OnMissed) |  |  [optional] |
-| **budget** | [**RoutineCreateBudget**](RoutineCreateBudget.md) |  |  [optional] |
+| **budget** | [**TasksFollowUpRequestBudget**](TasksFollowUpRequestBudget.md) |  |  [optional] |
 
 
 <a id="OnMissed"></a>

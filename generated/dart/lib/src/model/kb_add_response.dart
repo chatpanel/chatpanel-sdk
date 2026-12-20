@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:chatpanel/src/model/kb_add_response_unchanged_inner.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:chatpanel/src/model/kb_status.dart';
 import 'package:chatpanel/src/model/kb_add_response_skipped_inner.dart';
@@ -16,6 +17,7 @@ part 'kb_add_response.g.dart';
 ///
 /// Properties:
 /// * [added] 
+/// * [unchanged] - With `files`: those whose document is already here as it is (gateway 0.203.0+). `back`: an earlier version published again.
 /// * [skipped] 
 /// * [embedded] - Passages given a vector in this call.
 /// * [kb] 
@@ -24,6 +26,10 @@ part 'kb_add_response.g.dart';
 abstract class KbAddResponse implements Built<KbAddResponse, KbAddResponseBuilder> {
   @BuiltValueField(wireName: r'added')
   BuiltList<KbAddResponseAddedInner> get added;
+
+  /// With `files`: those whose document is already here as it is (gateway 0.203.0+). `back`: an earlier version published again.
+  @BuiltValueField(wireName: r'unchanged')
+  BuiltList<KbAddResponseUnchangedInner>? get unchanged;
 
   @BuiltValueField(wireName: r'skipped')
   BuiltList<KbAddResponseSkippedInner> get skipped;
@@ -66,6 +72,13 @@ class _$KbAddResponseSerializer implements PrimitiveSerializer<KbAddResponse> {
       object.added,
       specifiedType: const FullType(BuiltList, [FullType(KbAddResponseAddedInner)]),
     );
+    if (object.unchanged != null) {
+      yield r'unchanged';
+      yield serializers.serialize(
+        object.unchanged,
+        specifiedType: const FullType(BuiltList, [FullType(KbAddResponseUnchangedInner)]),
+      );
+    }
     yield r'skipped';
     yield serializers.serialize(
       object.skipped,
@@ -119,6 +132,14 @@ class _$KbAddResponseSerializer implements PrimitiveSerializer<KbAddResponse> {
             specifiedType: const FullType(BuiltList, [FullType(KbAddResponseAddedInner)]),
           ) as BuiltList<KbAddResponseAddedInner>;
           result.added.replace(valueDes);
+          break;
+        case r'unchanged':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(KbAddResponseUnchangedInner)]),
+          ) as BuiltList<KbAddResponseUnchangedInner>?;
+          if (valueDes == null) continue;
+          result.unchanged.replace(valueDes);
           break;
         case r'skipped':
           final valueDes = serializers.deserialize(

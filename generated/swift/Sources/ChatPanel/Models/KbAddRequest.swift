@@ -7,9 +7,10 @@
 
 import Foundation
 
-/** One source: &#x60;name&#x60; + &#x60;data&#x60;, or &#x60;path&#x60;, or &#x60;url&#x60;, or &#x60;text&#x60;. */
+/** One source: &#x60;name&#x60; + &#x60;data&#x60;, or &#x60;path&#x60;, or &#x60;files&#x60;, or &#x60;url&#x60;, or &#x60;text&#x60;. */
 public struct KbAddRequest: Sendable, Codable, Hashable {
 
+    public static let filesRule = ArrayRule(minItems: 1, maxItems: 500, uniqueItems: false)
     public static let sourceUrlRule = StringRule(minLength: nil, maxLength: 2000, pattern: nil)
     public static let waitMsRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 25000, exclusiveMaximum: false, multipleOf: nil)
     public static let titleRule = StringRule(minLength: nil, maxLength: 200, pattern: nil)
@@ -21,6 +22,10 @@ public struct KbAddRequest: Sendable, Codable, Hashable {
     public var data: Data?
     /** A file or folder on this machine (token-gated). */
     public var path: String?
+    /** Many files on this machine in one call (token-gated, gateway 0.200.0+): the base is indexed and written once for all of them. One that cannot be read, or that says the same as a document already there, is in `skipped` with why. */
+    public var files: [KbAddFile]?
+    /** With `files`: `false` answers once the words are indexed; vectors are made in the background (gateway 0.201.0+). */
+    public var embed: Bool? = true
     /** With a folder: walk subfolders. */
     public var recursive: Bool? = true
     /** With a folder: only these extensions (`*.pdf`, `.md`). */
@@ -37,11 +42,13 @@ public struct KbAddRequest: Sendable, Codable, Hashable {
     /** Provenance to record on the document (`internal` narrows a turn that uses it). */
     public var reach: String?
 
-    public init(name: String? = nil, type: String? = nil, data: Data? = nil, path: String? = nil, recursive: Bool? = true, include: [String]? = nil, url: String? = nil, text: String? = nil, sourceUrl: String? = nil, waitMs: Int? = nil, title: String? = nil, reach: String? = nil) {
+    public init(name: String? = nil, type: String? = nil, data: Data? = nil, path: String? = nil, files: [KbAddFile]? = nil, embed: Bool? = true, recursive: Bool? = true, include: [String]? = nil, url: String? = nil, text: String? = nil, sourceUrl: String? = nil, waitMs: Int? = nil, title: String? = nil, reach: String? = nil) {
         self.name = name
         self.type = type
         self.data = data
         self.path = path
+        self.files = files
+        self.embed = embed
         self.recursive = recursive
         self.include = include
         self.url = url
@@ -57,6 +64,8 @@ public struct KbAddRequest: Sendable, Codable, Hashable {
         case type
         case data
         case path
+        case files
+        case embed
         case recursive
         case include
         case url
@@ -75,6 +84,8 @@ public struct KbAddRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(type, forKey: .type)
         try container.encodeIfPresent(data, forKey: .data)
         try container.encodeIfPresent(path, forKey: .path)
+        try container.encodeIfPresent(files, forKey: .files)
+        try container.encodeIfPresent(embed, forKey: .embed)
         try container.encodeIfPresent(recursive, forKey: .recursive)
         try container.encodeIfPresent(include, forKey: .include)
         try container.encodeIfPresent(url, forKey: .url)

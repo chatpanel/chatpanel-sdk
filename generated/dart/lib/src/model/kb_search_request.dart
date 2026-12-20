@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:chatpanel/src/model/kb_prefer_group.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:chatpanel/src/model/kb_filters.dart';
 import 'package:built_value/built_value.dart';
@@ -19,8 +20,11 @@ part 'kb_search_request.g.dart';
 /// * [docs] - Only these documents.
 /// * [queries] - The caller's own phrasings, searched too.
 /// * [rerank] - `false`: skip the reranker.
+/// * [tables] - Give each table passage its `table`, cell by cell, to draw it. `GET …/passages/{pid}` always has it.
+/// * [count] - Words to count in every passage, not only the best. One with a capital or a figure is matched as written, any other in either case.
 /// * [budgetMs] 
 /// * [filters] 
+/// * [prefer] - The order of authority, over the base's own: each step down costs a passage a few places.
 /// * [exclude] - Record ids never to answer with (`chat:…`) — the conversation that is asking.
 @BuiltValue()
 abstract class KbSearchRequest implements Built<KbSearchRequest, KbSearchRequestBuilder> {
@@ -46,11 +50,23 @@ abstract class KbSearchRequest implements Built<KbSearchRequest, KbSearchRequest
   @BuiltValueField(wireName: r'rerank')
   bool? get rerank;
 
+  /// Give each table passage its `table`, cell by cell, to draw it. `GET …/passages/{pid}` always has it.
+  @BuiltValueField(wireName: r'tables')
+  bool? get tables;
+
+  /// Words to count in every passage, not only the best. One with a capital or a figure is matched as written, any other in either case.
+  @BuiltValueField(wireName: r'count')
+  BuiltList<String>? get count;
+
   @BuiltValueField(wireName: r'budgetMs')
   num? get budgetMs;
 
   @BuiltValueField(wireName: r'filters')
   KbFilters? get filters;
+
+  /// The order of authority, over the base's own: each step down costs a passage a few places.
+  @BuiltValueField(wireName: r'prefer')
+  BuiltList<KbPreferGroup>? get prefer;
 
   /// Record ids never to answer with (`chat:…`) — the conversation that is asking.
   @BuiltValueField(wireName: r'exclude')
@@ -64,7 +80,8 @@ abstract class KbSearchRequest implements Built<KbSearchRequest, KbSearchRequest
   static void _defaults(KbSearchRequestBuilder b) => b
       ..limit = 10
       ..hops = 1
-      ..rerank = true;
+      ..rerank = true
+      ..tables = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<KbSearchRequest> get serializer => _$KbSearchRequestSerializer();
@@ -122,6 +139,20 @@ class _$KbSearchRequestSerializer implements PrimitiveSerializer<KbSearchRequest
         specifiedType: const FullType(bool),
       );
     }
+    if (object.tables != null) {
+      yield r'tables';
+      yield serializers.serialize(
+        object.tables,
+        specifiedType: const FullType(bool),
+      );
+    }
+    if (object.count != null) {
+      yield r'count';
+      yield serializers.serialize(
+        object.count,
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
+      );
+    }
     if (object.budgetMs != null) {
       yield r'budgetMs';
       yield serializers.serialize(
@@ -134,6 +165,13 @@ class _$KbSearchRequestSerializer implements PrimitiveSerializer<KbSearchRequest
       yield serializers.serialize(
         object.filters,
         specifiedType: const FullType(KbFilters),
+      );
+    }
+    if (object.prefer != null) {
+      yield r'prefer';
+      yield serializers.serialize(
+        object.prefer,
+        specifiedType: const FullType(BuiltList, [FullType(KbPreferGroup)]),
       );
     }
     if (object.exclude != null) {
@@ -213,6 +251,22 @@ class _$KbSearchRequestSerializer implements PrimitiveSerializer<KbSearchRequest
           if (valueDes == null) continue;
           result.rerank = valueDes;
           break;
+        case r'tables':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.tables = valueDes;
+          break;
+        case r'count':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
+          result.count.replace(valueDes);
+          break;
         case r'budgetMs':
           final valueDes = serializers.deserialize(
             value,
@@ -228,6 +282,14 @@ class _$KbSearchRequestSerializer implements PrimitiveSerializer<KbSearchRequest
           ) as KbFilters?;
           if (valueDes == null) continue;
           result.filters.replace(valueDes);
+          break;
+        case r'prefer':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(KbPreferGroup)]),
+          ) as BuiltList<KbPreferGroup>?;
+          if (valueDes == null) continue;
+          result.prefer.replace(valueDes);
           break;
         case r'exclude':
           final valueDes = serializers.deserialize(

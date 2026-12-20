@@ -10,6 +10,6 @@ Name | Type | Description | Notes
 **model** | **string** |  | [optional]
 **on_missed** | **string** |  | [optional]
 **enabled** | **bool** |  | [optional]
-**budget** | [**\ChatPanelSdk\Model\RoutineCreateBudget**](RoutineCreateBudget.md) |  | [optional]
+**budget** | [**\ChatPanelSdk\Model\TasksFollowUpRequestBudget**](TasksFollowUpRequestBudget.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

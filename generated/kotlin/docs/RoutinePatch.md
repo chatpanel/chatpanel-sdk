@@ -10,7 +10,7 @@
 | **model** | **kotlin.String** |  |  [optional] |
 | **onMissed** | [**inline**](#OnMissed) |  |  [optional] |
 | **enabled** | **kotlin.Boolean** |  |  [optional] |
-| **budget** | [**RoutineCreateBudget**](RoutineCreateBudget.md) |  |  [optional] |
+| **budget** | [**TasksFollowUpRequestBudget**](TasksFollowUpRequestBudget.md) |  |  [optional] |
 
 
 <a id="OnMissed"></a>

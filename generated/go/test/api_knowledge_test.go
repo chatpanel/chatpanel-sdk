@@ -50,6 +50,20 @@ func Test_chatpanel_KnowledgeAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test KnowledgeAPIService KnowledgeChanges", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.KnowledgeAPI.KnowledgeChanges(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test KnowledgeAPIService KnowledgeCreate", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -104,6 +118,20 @@ func Test_chatpanel_KnowledgeAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test KnowledgeAPIService KnowledgeExtract", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.KnowledgeAPI.KnowledgeExtract(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test KnowledgeAPIService KnowledgeGraph", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -151,6 +179,20 @@ func Test_chatpanel_KnowledgeAPIService(t *testing.T) {
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.KnowledgeAPI.KnowledgeList(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test KnowledgeAPIService KnowledgeMark", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.KnowledgeAPI.KnowledgeMark(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -259,6 +301,34 @@ func Test_chatpanel_KnowledgeAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test KnowledgeAPIService KnowledgePictures", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.KnowledgeAPI.KnowledgePictures(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test KnowledgeAPIService KnowledgePolicy", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.KnowledgeAPI.KnowledgePolicy(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test KnowledgeAPIService KnowledgeRemoveDocument", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -330,6 +400,20 @@ func Test_chatpanel_KnowledgeAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test KnowledgeAPIService KnowledgeScore", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.KnowledgeAPI.KnowledgeScore(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test KnowledgeAPIService KnowledgeSearch", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -372,6 +456,20 @@ func Test_chatpanel_KnowledgeAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test KnowledgeAPIService KnowledgeSetPolicy", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.KnowledgeAPI.KnowledgeSetPolicy(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test KnowledgeAPIService KnowledgeStatus", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -393,6 +491,20 @@ func Test_chatpanel_KnowledgeAPIService(t *testing.T) {
 		var id string
 
 		resp, httpRes, err := apiClient.KnowledgeAPI.KnowledgeSync(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test KnowledgeAPIService KnowledgeVersions", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.KnowledgeAPI.KnowledgeVersions(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

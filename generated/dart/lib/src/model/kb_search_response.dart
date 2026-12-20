@@ -3,9 +3,11 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:chatpanel/src/model/kb_word_count.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:chatpanel/src/model/kb_passage.dart';
 import 'package:chatpanel/src/model/kb_search_response_lanes.dart';
+import 'package:chatpanel/src/model/kb_unread.dart';
 import 'package:chatpanel/src/model/kb_instructions.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -20,6 +22,8 @@ part 'kb_search_response.g.dart';
 /// * [lanes] 
 /// * [queries] - The query shapes searched.
 /// * [ms] 
+/// * [unread] - Pages this search could not see. Absent when there are none.
+/// * [count] - One for each word of the request's `count`, in its order.
 @BuiltValue()
 abstract class KbSearchResponse implements Built<KbSearchResponse, KbSearchResponseBuilder> {
   @BuiltValueField(wireName: r'results')
@@ -37,6 +41,14 @@ abstract class KbSearchResponse implements Built<KbSearchResponse, KbSearchRespo
 
   @BuiltValueField(wireName: r'ms')
   num get ms;
+
+  /// Pages this search could not see. Absent when there are none.
+  @BuiltValueField(wireName: r'unread')
+  BuiltList<KbUnread>? get unread;
+
+  /// One for each word of the request's `count`, in its order.
+  @BuiltValueField(wireName: r'count')
+  BuiltList<KbWordCount>? get count;
 
   KbSearchResponse._();
 
@@ -88,6 +100,20 @@ class _$KbSearchResponseSerializer implements PrimitiveSerializer<KbSearchRespon
       object.ms,
       specifiedType: const FullType(num),
     );
+    if (object.unread != null) {
+      yield r'unread';
+      yield serializers.serialize(
+        object.unread,
+        specifiedType: const FullType(BuiltList, [FullType(KbUnread)]),
+      );
+    }
+    if (object.count != null) {
+      yield r'count';
+      yield serializers.serialize(
+        object.count,
+        specifiedType: const FullType(BuiltList, [FullType(KbWordCount)]),
+      );
+    }
   }
 
   @override
@@ -146,6 +172,22 @@ class _$KbSearchResponseSerializer implements PrimitiveSerializer<KbSearchRespon
             specifiedType: const FullType(num),
           ) as num;
           result.ms = valueDes;
+          break;
+        case r'unread':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(KbUnread)]),
+          ) as BuiltList<KbUnread>?;
+          if (valueDes == null) continue;
+          result.unread.replace(valueDes);
+          break;
+        case r'count':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(KbWordCount)]),
+          ) as BuiltList<KbWordCount>?;
+          if (valueDes == null) continue;
+          result.count.replace(valueDes);
           break;
         default:
           unhandled.add(key);

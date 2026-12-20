@@ -24,6 +24,7 @@
 package net.chatpanel.sdk.models
 
 import net.chatpanel.sdk.models.KbFilters
+import net.chatpanel.sdk.models.KbPreferGroup
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -37,8 +38,11 @@ import com.squareup.moshi.JsonClass
  * @param docs Only these documents.
  * @param queries The caller's own phrasings, searched too.
  * @param rerank `false`: skip the reranker.
+ * @param tables Give each table passage its `table`, cell by cell, to draw it. `GET …/passages/{pid}` always has it.
+ * @param count Words to count in every passage, not only the best. One with a capital or a figure is matched as written, any other in either case.
  * @param budgetMs 
  * @param filters 
+ * @param prefer The order of authority, over the base's own: each step down costs a passage a few places.
  * @param exclude Record ids never to answer with (`chat:…`) — the conversation that is asking.
  */
 
@@ -67,11 +71,23 @@ data class KbSearchRequest (
     @Json(name = "rerank")
     val rerank: kotlin.Boolean? = true,
 
+    /* Give each table passage its `table`, cell by cell, to draw it. `GET …/passages/{pid}` always has it. */
+    @Json(name = "tables")
+    val tables: kotlin.Boolean? = false,
+
+    /* Words to count in every passage, not only the best. One with a capital or a figure is matched as written, any other in either case. */
+    @Json(name = "count")
+    val count: kotlin.collections.List<kotlin.String>? = null,
+
     @Json(name = "budgetMs")
     val budgetMs: java.math.BigDecimal? = null,
 
     @Json(name = "filters")
     val filters: KbFilters? = null,
+
+    /* The order of authority, over the base's own: each step down costs a passage a few places. */
+    @Json(name = "prefer")
+    val prefer: kotlin.collections.List<KbPreferGroup>? = null,
 
     /* Record ids never to answer with (`chat:…`) — the conversation that is asking. */
     @Json(name = "exclude")

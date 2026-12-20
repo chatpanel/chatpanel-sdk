@@ -7,6 +7,8 @@ Name | Type | Description | Notes
 **type** | **String** | A type hint (&#x60;pdf&#x60;, &#x60;docx&#x60;); the bytes decide. | [optional] 
 **data** | **Data** | The whole file, base64, at most 64 MB decoded. | [optional] 
 **path** | **String** | A file or folder on this machine (token-gated). | [optional] 
+**files** | [KbAddFile] | Many files on this machine in one call (token-gated, gateway 0.200.0+): the base is indexed and written once for all of them. One that cannot be read, or that says the same as a document already there, is in &#x60;skipped&#x60; with why. | [optional] 
+**embed** | **Bool** | With &#x60;files&#x60;: &#x60;false&#x60; answers once the words are indexed; vectors are made in the background (gateway 0.201.0+). | [optional] [default to true]
 **recursive** | **Bool** | With a folder: walk subfolders. | [optional] [default to true]
 **include** | **[String]** | With a folder: only these extensions (&#x60;*.pdf&#x60;, &#x60;.md&#x60;). | [optional] 
 **url** | **String** | A public http(s) page, read as Markdown; a link to a video, as its transcript. | [optional] 

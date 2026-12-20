@@ -37,7 +37,7 @@ void main() {
       // TODO
     });
 
-    // RoutineCreateBudget budget
+    // TasksFollowUpRequestBudget budget
     test('to test the property `budget`', () async {
       // TODO
     });

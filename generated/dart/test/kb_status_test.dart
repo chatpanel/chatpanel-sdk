@@ -53,6 +53,12 @@ void main() {
       // TODO
     });
 
+    // Documents an older reader read: a sync with `rebuild` reads them again.
+    // int readBefore
+    test('to test the property `readBefore`', () async {
+      // TODO
+    });
+
     // int vectors
     test('to test the property `vectors`', () async {
       // TODO
@@ -97,6 +103,11 @@ void main() {
 
     // KbInstructions instructions
     test('to test the property `instructions`', () async {
+      // TODO
+    });
+
+    // KbPolicy policy
+    test('to test the property `policy`', () async {
       // TODO
     });
 

@@ -75,5 +75,11 @@ class KbAddResponseAddedInnerTest : ShouldSpec() {
             //modelInstance.path shouldBe ("TODO")
         }
 
+        // to test the property `follows` - It is a version: the one before it, empty when it is the oldest.
+        should("test follows") {
+            // uncomment below to test the property
+            //modelInstance.follows shouldBe ("TODO")
+        }
+
     }
 }

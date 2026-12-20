@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.72.0
+- API version: 0.84.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.72.0</version>
+  <version>0.84.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.72.0"
+compile "net.chatpanel:chatpanel-sdk:0.84.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.72.0.jar`
+- `target/chatpanel-sdk-0.84.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -282,6 +282,8 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgeAccessWithHttpInfo**](docs/KnowledgeApi.md#knowledgeAccessWithHttpInfo) | **GET** /v1/kb/{id}/access | Who may use a base — every agent, or the ones named.
 *KnowledgeApi* | [**knowledgeAdd**](docs/KnowledgeApi.md#knowledgeAdd) | **POST** /v1/kb/{id}/documents | Add a document — bytes, a path on this machine, a URL, or text — and index it.
 *KnowledgeApi* | [**knowledgeAddWithHttpInfo**](docs/KnowledgeApi.md#knowledgeAddWithHttpInfo) | **POST** /v1/kb/{id}/documents | Add a document — bytes, a path on this machine, a URL, or text — and index it.
+*KnowledgeApi* | [**knowledgeChanges**](docs/KnowledgeApi.md#knowledgeChanges) | **POST** /v1/kb/{id}/changes | What is new in a base since a day — the statements that changed — and which fields to ask again.
+*KnowledgeApi* | [**knowledgeChangesWithHttpInfo**](docs/KnowledgeApi.md#knowledgeChangesWithHttpInfo) | **POST** /v1/kb/{id}/changes | What is new in a base since a day — the statements that changed — and which fields to ask again.
 *KnowledgeApi* | [**knowledgeCreate**](docs/KnowledgeApi.md#knowledgeCreate) | **POST** /v1/kb | Create a knowledge base (or return the one with that id).
 *KnowledgeApi* | [**knowledgeCreateWithHttpInfo**](docs/KnowledgeApi.md#knowledgeCreateWithHttpInfo) | **POST** /v1/kb | Create a knowledge base (or return the one with that id).
 *KnowledgeApi* | [**knowledgeDelete**](docs/KnowledgeApi.md#knowledgeDelete) | **DELETE** /v1/kb/{id} | Delete a base and its folder.
@@ -290,6 +292,8 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgeDocumentsWithHttpInfo**](docs/KnowledgeApi.md#knowledgeDocumentsWithHttpInfo) | **GET** /v1/kb/{id}/documents | The documents in a base.
 *KnowledgeApi* | [**knowledgeEmbed**](docs/KnowledgeApi.md#knowledgeEmbed) | **POST** /v1/kb/{id}/embed | Embed every passage that has no vector yet, and say where the embedder stands.
 *KnowledgeApi* | [**knowledgeEmbedWithHttpInfo**](docs/KnowledgeApi.md#knowledgeEmbedWithHttpInfo) | **POST** /v1/kb/{id}/embed | Embed every passage that has no vector yet, and say where the embedder stands.
+*KnowledgeApi* | [**knowledgeExtract**](docs/KnowledgeApi.md#knowledgeExtract) | **POST** /v1/kb/{id}/extract | A JSON Schema filled from a base — every value with the words that state it and where they are.
+*KnowledgeApi* | [**knowledgeExtractWithHttpInfo**](docs/KnowledgeApi.md#knowledgeExtractWithHttpInfo) | **POST** /v1/kb/{id}/extract | A JSON Schema filled from a base — every value with the words that state it and where they are.
 *KnowledgeApi* | [**knowledgeGraph**](docs/KnowledgeApi.md#knowledgeGraph) | **POST** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two.
 *KnowledgeApi* | [**knowledgeGraphWithHttpInfo**](docs/KnowledgeApi.md#knowledgeGraphWithHttpInfo) | **POST** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two.
 *KnowledgeApi* | [**knowledgeInstructions**](docs/KnowledgeApi.md#knowledgeInstructions) | **GET** /v1/kb/{id}/instructions | How a model should answer from a base — its administrator&#39;s instructions, or null.
@@ -298,6 +302,8 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgeItemsWithHttpInfo**](docs/KnowledgeApi.md#knowledgeItemsWithHttpInfo) | **GET** /v1/kb/{id}/items | Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title.
 *KnowledgeApi* | [**knowledgeList**](docs/KnowledgeApi.md#knowledgeList) | **GET** /v1/kb | The knowledge bases on this machine.
 *KnowledgeApi* | [**knowledgeListWithHttpInfo**](docs/KnowledgeApi.md#knowledgeListWithHttpInfo) | **GET** /v1/kb | The knowledge bases on this machine.
+*KnowledgeApi* | [**knowledgeMark**](docs/KnowledgeApi.md#knowledgeMark) | **POST** /v1/kb/{id}/marks | Say what documents are - their tags, the days they hold and what that rests on, that one is only proposed, or excluded.
+*KnowledgeApi* | [**knowledgeMarkWithHttpInfo**](docs/KnowledgeApi.md#knowledgeMarkWithHttpInfo) | **POST** /v1/kb/{id}/marks | Say what documents are - their tags, the days they hold and what that rests on, that one is only proposed, or excluded.
 *KnowledgeApi* | [**knowledgeNote**](docs/KnowledgeApi.md#knowledgeNote) | **POST** /v1/kb/{id}/notes | File a note — a fact, a summary, a correction — cited to passages; proposed until accepted.
 *KnowledgeApi* | [**knowledgeNoteWithHttpInfo**](docs/KnowledgeApi.md#knowledgeNoteWithHttpInfo) | **POST** /v1/kb/{id}/notes | File a note — a fact, a summary, a correction — cited to passages; proposed until accepted.
 *KnowledgeApi* | [**knowledgeNoteStatus**](docs/KnowledgeApi.md#knowledgeNoteStatus) | **POST** /v1/kb/{id}/notes/{note} | Accept a proposed note, withdraw it to proposed, or remove it.
@@ -312,6 +318,10 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgePagesWithHttpInfo**](docs/KnowledgeApi.md#knowledgePagesWithHttpInfo) | **GET** /v1/kb/{id}/pages | One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label.
 *KnowledgeApi* | [**knowledgePassage**](docs/KnowledgeApi.md#knowledgePassage) | **GET** /v1/kb/{id}/passages/{passage} | One passage by id, with its citation.
 *KnowledgeApi* | [**knowledgePassageWithHttpInfo**](docs/KnowledgeApi.md#knowledgePassageWithHttpInfo) | **GET** /v1/kb/{id}/passages/{passage} | One passage by id, with its citation.
+*KnowledgeApi* | [**knowledgePictures**](docs/KnowledgeApi.md#knowledgePictures) | **POST** /v1/kb/{id}/pictures | The pictures in a base&#39;s PDFs read by a model that sees, checked and added to what a search finds.
+*KnowledgeApi* | [**knowledgePicturesWithHttpInfo**](docs/KnowledgeApi.md#knowledgePicturesWithHttpInfo) | **POST** /v1/kb/{id}/pictures | The pictures in a base&#39;s PDFs read by a model that sees, checked and added to what a search finds.
+*KnowledgeApi* | [**knowledgePolicy**](docs/KnowledgeApi.md#knowledgePolicy) | **GET** /v1/kb/{id}/policy | Which documents this base is read from, and the order of authority among them.
+*KnowledgeApi* | [**knowledgePolicyWithHttpInfo**](docs/KnowledgeApi.md#knowledgePolicyWithHttpInfo) | **GET** /v1/kb/{id}/policy | Which documents this base is read from, and the order of authority among them.
 *KnowledgeApi* | [**knowledgeRemoveDocument**](docs/KnowledgeApi.md#knowledgeRemoveDocument) | **DELETE** /v1/kb/{id}/documents/{doc} | Remove a document, its passages and vectors (notes keep their text and lose the cite).
 *KnowledgeApi* | [**knowledgeRemoveDocumentWithHttpInfo**](docs/KnowledgeApi.md#knowledgeRemoveDocumentWithHttpInfo) | **DELETE** /v1/kb/{id}/documents/{doc} | Remove a document, its passages and vectors (notes keep their text and lose the cite).
 *KnowledgeApi* | [**knowledgeRename**](docs/KnowledgeApi.md#knowledgeRename) | **POST** /v1/kb/{id}/name | Rename a base — the owner&#39;s act (this gateway&#39;s token).
@@ -322,16 +332,22 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgeResearchWithHttpInfo**](docs/KnowledgeApi.md#knowledgeResearchWithHttpInfo) | **POST** /v1/kb/{id}/research | The bounded loop over a base — framed, searched, read, checked once, asked when ambiguous — as one cited block for a model.
 *KnowledgeApi* | [**knowledgeReveal**](docs/KnowledgeApi.md#knowledgeReveal) | **POST** /v1/kb/{id}/reveal | Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on.
 *KnowledgeApi* | [**knowledgeRevealWithHttpInfo**](docs/KnowledgeApi.md#knowledgeRevealWithHttpInfo) | **POST** /v1/kb/{id}/reveal | Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on.
+*KnowledgeApi* | [**knowledgeScore**](docs/KnowledgeApi.md#knowledgeScore) | **POST** /v1/kb/{id}/score | Score an extraction against known answers, and name the stage that lost each one.
+*KnowledgeApi* | [**knowledgeScoreWithHttpInfo**](docs/KnowledgeApi.md#knowledgeScoreWithHttpInfo) | **POST** /v1/kb/{id}/score | Score an extraction against known answers, and name the stage that lost each one.
 *KnowledgeApi* | [**knowledgeSearch**](docs/KnowledgeApi.md#knowledgeSearch) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation.
 *KnowledgeApi* | [**knowledgeSearchWithHttpInfo**](docs/KnowledgeApi.md#knowledgeSearchWithHttpInfo) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation.
 *KnowledgeApi* | [**knowledgeSetAccess**](docs/KnowledgeApi.md#knowledgeSetAccess) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act.
 *KnowledgeApi* | [**knowledgeSetAccessWithHttpInfo**](docs/KnowledgeApi.md#knowledgeSetAccessWithHttpInfo) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act.
 *KnowledgeApi* | [**knowledgeSetInstructions**](docs/KnowledgeApi.md#knowledgeSetInstructions) | **POST** /v1/kb/{id}/instructions | Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token).
 *KnowledgeApi* | [**knowledgeSetInstructionsWithHttpInfo**](docs/KnowledgeApi.md#knowledgeSetInstructionsWithHttpInfo) | **POST** /v1/kb/{id}/instructions | Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token).
+*KnowledgeApi* | [**knowledgeSetPolicy**](docs/KnowledgeApi.md#knowledgeSetPolicy) | **POST** /v1/kb/{id}/policy | Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it.
+*KnowledgeApi* | [**knowledgeSetPolicyWithHttpInfo**](docs/KnowledgeApi.md#knowledgeSetPolicyWithHttpInfo) | **POST** /v1/kb/{id}/policy | Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it.
 *KnowledgeApi* | [**knowledgeStatus**](docs/KnowledgeApi.md#knowledgeStatus) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections.
 *KnowledgeApi* | [**knowledgeStatusWithHttpInfo**](docs/KnowledgeApi.md#knowledgeStatusWithHttpInfo) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections.
 *KnowledgeApi* | [**knowledgeSync**](docs/KnowledgeApi.md#knowledgeSync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone.
 *KnowledgeApi* | [**knowledgeSyncWithHttpInfo**](docs/KnowledgeApi.md#knowledgeSyncWithHttpInfo) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone.
+*KnowledgeApi* | [**knowledgeVersions**](docs/KnowledgeApi.md#knowledgeVersions) | **GET** /v1/kb/{id}/versions | The documents that are published again and again, each with its versions and which one holds.
+*KnowledgeApi* | [**knowledgeVersionsWithHttpInfo**](docs/KnowledgeApi.md#knowledgeVersionsWithHttpInfo) | **GET** /v1/kb/{id}/versions | The documents that are published again and again, each with its versions and which one holds.
 *KnowledgeApi* | [**knowledgeWholeGraph**](docs/KnowledgeApi.md#knowledgeWholeGraph) | **GET** /v1/kb/{id}/graph | The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
 *KnowledgeApi* | [**knowledgeWholeGraphWithHttpInfo**](docs/KnowledgeApi.md#knowledgeWholeGraphWithHttpInfo) | **GET** /v1/kb/{id}/graph | The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities.
 *LinkApi* | [**linkAnswerApproval**](docs/LinkApi.md#linkAnswerApproval) | **POST** /v1/link/approvals/{approvalId} | The owner&#39;s answer — once, this action for the rest of the conversation, everything in it, or no.
@@ -462,6 +478,8 @@ Class | Method | HTTP request | Description
 *TasksApi* | [**tasksDeleteWithHttpInfo**](docs/TasksApi.md#tasksDeleteWithHttpInfo) | **DELETE** /v1/tasks/{taskId} | Remove a finished task; a live one is refused — stop it first.
 *TasksApi* | [**tasksFollow**](docs/TasksApi.md#tasksFollow) | **GET** /v1/tasks/{taskId}/events | Follow one task live — the whole record now, then again on every move.
 *TasksApi* | [**tasksFollowWithHttpInfo**](docs/TasksApi.md#tasksFollowWithHttpInfo) | **GET** /v1/tasks/{taskId}/events | Follow one task live — the whole record now, then again on every move.
+*TasksApi* | [**tasksFollowUp**](docs/TasksApi.md#tasksFollowUp) | **POST** /v1/tasks/{taskId}/follow-up | Follow up an ended task in the same task — it runs again with these words.
+*TasksApi* | [**tasksFollowUpWithHttpInfo**](docs/TasksApi.md#tasksFollowUpWithHttpInfo) | **POST** /v1/tasks/{taskId}/follow-up | Follow up an ended task in the same task — it runs again with these words.
 *TasksApi* | [**tasksGet**](docs/TasksApi.md#tasksGet) | **GET** /v1/tasks/{taskId} | One task — the whole record — goal, step log, what it waits on, its result — and its list row.
 *TasksApi* | [**tasksGetWithHttpInfo**](docs/TasksApi.md#tasksGetWithHttpInfo) | **GET** /v1/tasks/{taskId} | One task — the whole record — goal, step log, what it waits on, its result — and its list row.
 *TasksApi* | [**tasksList**](docs/TasksApi.md#tasksList) | **GET** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log.
@@ -673,10 +691,12 @@ Class | Method | HTTP request | Description
  - [KbAccessRequest](docs/KbAccessRequest.md)
  - [KbAccessRequestAgents](docs/KbAccessRequestAgents.md)
  - [KbAccessResponse](docs/KbAccessResponse.md)
+ - [KbAddFile](docs/KbAddFile.md)
  - [KbAddRequest](docs/KbAddRequest.md)
  - [KbAddResponse](docs/KbAddResponse.md)
  - [KbAddResponseAddedInner](docs/KbAddResponseAddedInner.md)
  - [KbAddResponseSkippedInner](docs/KbAddResponseSkippedInner.md)
+ - [KbAddResponseUnchangedInner](docs/KbAddResponseUnchangedInner.md)
  - [KbAddRunning](docs/KbAddRunning.md)
  - [KbCard](docs/KbCard.md)
  - [KbCardHealthInner](docs/KbCardHealthInner.md)
@@ -685,11 +705,38 @@ Class | Method | HTTP request | Description
  - [KbCardTeam](docs/KbCardTeam.md)
  - [KbCardTeamFreshness](docs/KbCardTeamFreshness.md)
  - [KbCardTypesInner](docs/KbCardTypesInner.md)
+ - [KbCellCite](docs/KbCellCite.md)
+ - [KbChanges](docs/KbChanges.md)
+ - [KbChangesAnswers](docs/KbChangesAnswers.md)
+ - [KbChangesAnswersChangedInner](docs/KbChangesAnswersChangedInner.md)
+ - [KbChangesDocumentsInner](docs/KbChangesDocumentsInner.md)
+ - [KbChangesPlan](docs/KbChangesPlan.md)
+ - [KbChangesPlanAskInner](docs/KbChangesPlanAskInner.md)
+ - [KbChangesRequest](docs/KbChangesRequest.md)
+ - [KbChangesRequestSince](docs/KbChangesRequestSince.md)
+ - [KbChangesSchema](docs/KbChangesSchema.md)
+ - [KbChangesSchemaChangedInner](docs/KbChangesSchemaChangedInner.md)
  - [KbCreateRequest](docs/KbCreateRequest.md)
  - [KbDocument](docs/KbDocument.md)
+ - [KbDocumentPictures](docs/KbDocumentPictures.md)
  - [KbDocumentSource](docs/KbDocumentSource.md)
+ - [KbDocumentTables](docs/KbDocumentTables.md)
  - [KbDocuments](docs/KbDocuments.md)
  - [KbEmbedResponse](docs/KbEmbedResponse.md)
+ - [KbExtractCase](docs/KbExtractCase.md)
+ - [KbExtractCite](docs/KbExtractCite.md)
+ - [KbExtractField](docs/KbExtractField.md)
+ - [KbExtractFrame](docs/KbExtractFrame.md)
+ - [KbExtractFrameField](docs/KbExtractFrameField.md)
+ - [KbExtractRequest](docs/KbExtractRequest.md)
+ - [KbExtractRequestCasesInner](docs/KbExtractRequestCasesInner.md)
+ - [KbExtractRequestSteps](docs/KbExtractRequestSteps.md)
+ - [KbExtractResponse](docs/KbExtractResponse.md)
+ - [KbExtractResult](docs/KbExtractResult.md)
+ - [KbExtractResultCasesInner](docs/KbExtractResultCasesInner.md)
+ - [KbExtractResultTrace](docs/KbExtractResultTrace.md)
+ - [KbExtractValue](docs/KbExtractValue.md)
+ - [KbExtractValueVia](docs/KbExtractValueVia.md)
  - [KbFilters](docs/KbFilters.md)
  - [KbGraphRequest](docs/KbGraphRequest.md)
  - [KbGraphResponse](docs/KbGraphResponse.md)
@@ -698,14 +745,21 @@ Class | Method | HTTP request | Description
  - [KbGraphResponseNode](docs/KbGraphResponseNode.md)
  - [KbGraphResponsePassagesInner](docs/KbGraphResponsePassagesInner.md)
  - [KbGraphResponsePathInner](docs/KbGraphResponsePathInner.md)
+ - [KbGuide](docs/KbGuide.md)
+ - [KbGuideMark](docs/KbGuideMark.md)
  - [KbInstructions](docs/KbInstructions.md)
  - [KbInstructionsRequest](docs/KbInstructionsRequest.md)
  - [KbInstructionsResponse](docs/KbInstructionsResponse.md)
  - [KbItems](docs/KbItems.md)
  - [KbItemsItemsInner](docs/KbItemsItemsInner.md)
+ - [KbKnownValue](docs/KbKnownValue.md)
  - [KbList](docs/KbList.md)
  - [KbListKbsInner](docs/KbListKbsInner.md)
  - [KbListRemoteInner](docs/KbListRemoteInner.md)
+ - [KbMark](docs/KbMark.md)
+ - [KbMarksRequest](docs/KbMarksRequest.md)
+ - [KbMarksResponse](docs/KbMarksResponse.md)
+ - [KbNeed](docs/KbNeed.md)
  - [KbNote](docs/KbNote.md)
  - [KbNoteRequest](docs/KbNoteRequest.md)
  - [KbNoteResponse](docs/KbNoteResponse.md)
@@ -719,6 +773,12 @@ Class | Method | HTTP request | Description
  - [KbPageStripPagesInner](docs/KbPageStripPagesInner.md)
  - [KbPageStripPagesInnerForms](docs/KbPageStripPagesInnerForms.md)
  - [KbPassage](docs/KbPassage.md)
+ - [KbPicturesRequest](docs/KbPicturesRequest.md)
+ - [KbPicturesResponse](docs/KbPicturesResponse.md)
+ - [KbPolicy](docs/KbPolicy.md)
+ - [KbPolicyResponse](docs/KbPolicyResponse.md)
+ - [KbPreferGroup](docs/KbPreferGroup.md)
+ - [KbPreferGroupOneOf](docs/KbPreferGroupOneOf.md)
  - [KbRecordCounts](docs/KbRecordCounts.md)
  - [KbResearchRequest](docs/KbResearchRequest.md)
  - [KbResearchResponse](docs/KbResearchResponse.md)
@@ -728,17 +788,34 @@ Class | Method | HTTP request | Description
  - [KbResearchResponseHitsInner](docs/KbResearchResponseHitsInner.md)
  - [KbRevealRequest](docs/KbRevealRequest.md)
  - [KbRevealResponse](docs/KbRevealResponse.md)
+ - [KbRun](docs/KbRun.md)
+ - [KbScore](docs/KbScore.md)
+ - [KbScoreRequest](docs/KbScoreRequest.md)
+ - [KbScoreRequestKnownInner](docs/KbScoreRequestKnownInner.md)
+ - [KbScoreRowsInner](docs/KbScoreRowsInner.md)
  - [KbSearchRequest](docs/KbSearchRequest.md)
  - [KbSearchResponse](docs/KbSearchResponse.md)
  - [KbSearchResponseLanes](docs/KbSearchResponseLanes.md)
+ - [KbStanding](docs/KbStanding.md)
+ - [KbStatement](docs/KbStatement.md)
+ - [KbStatementNumbers](docs/KbStatementNumbers.md)
  - [KbStatus](docs/KbStatus.md)
  - [KbStatusResponse](docs/KbStatusResponse.md)
+ - [KbTable](docs/KbTable.md)
+ - [KbTableCell](docs/KbTableCell.md)
+ - [KbTableNote](docs/KbTableNote.md)
+ - [KbUnread](docs/KbUnread.md)
+ - [KbVersions](docs/KbVersions.md)
+ - [KbVersionsWorksInner](docs/KbVersionsWorksInner.md)
+ - [KbVersionsWorksInnerVersionsInner](docs/KbVersionsWorksInnerVersionsInner.md)
  - [KbWholeGraph](docs/KbWholeGraph.md)
  - [KbWholeGraphCommunitiesInner](docs/KbWholeGraphCommunitiesInner.md)
  - [KbWholeGraphEdgesInner](docs/KbWholeGraphEdgesInner.md)
  - [KbWholeGraphItemsInner](docs/KbWholeGraphItemsInner.md)
  - [KbWholeGraphNodesInner](docs/KbWholeGraphNodesInner.md)
  - [KbWholeGraphTotal](docs/KbWholeGraphTotal.md)
+ - [KbWordCount](docs/KbWordCount.md)
+ - [KbWordCountFormsInner](docs/KbWordCountFormsInner.md)
  - [KnowledgeRenameRequest](docs/KnowledgeRenameRequest.md)
  - [KnowledgeSync200Response](docs/KnowledgeSync200Response.md)
  - [KnowledgeSyncRequest](docs/KnowledgeSyncRequest.md)
@@ -818,7 +895,6 @@ Class | Method | HTTP request | Description
  - [Routine](docs/Routine.md)
  - [RoutineBudget](docs/RoutineBudget.md)
  - [RoutineCreate](docs/RoutineCreate.md)
- - [RoutineCreateBudget](docs/RoutineCreateBudget.md)
  - [RoutinePatch](docs/RoutinePatch.md)
  - [RoutinesList200Response](docs/RoutinesList200Response.md)
  - [RoutinesRun200Response](docs/RoutinesRun200Response.md)
@@ -858,6 +934,7 @@ Class | Method | HTTP request | Description
  - [TailscaleStateRow](docs/TailscaleStateRow.md)
  - [Task](docs/Task.md)
  - [TaskApprovals](docs/TaskApprovals.md)
+ - [TaskAsk](docs/TaskAsk.md)
  - [TaskBrowser](docs/TaskBrowser.md)
  - [TaskChoice](docs/TaskChoice.md)
  - [TaskCreate](docs/TaskCreate.md)
@@ -867,7 +944,10 @@ Class | Method | HTTP request | Description
  - [TaskNeed](docs/TaskNeed.md)
  - [TaskStatus](docs/TaskStatus.md)
  - [TaskSummary](docs/TaskSummary.md)
+ - [TaskTurnsInner](docs/TaskTurnsInner.md)
  - [TasksAnswerRequest](docs/TasksAnswerRequest.md)
+ - [TasksFollowUpRequest](docs/TasksFollowUpRequest.md)
+ - [TasksFollowUpRequestBudget](docs/TasksFollowUpRequestBudget.md)
  - [TasksGet200Response](docs/TasksGet200Response.md)
  - [TasksList200Response](docs/TasksList200Response.md)
  - [TasksResumeRequest](docs/TasksResumeRequest.md)

@@ -52,6 +52,17 @@ void main() {
       // TODO
     });
 
+    // Gateway 0.228.0+: the exchanges before the one now, oldest first. `goal` stays the first request and `result` the latest answer.
+    // BuiltList<TaskTurnsInner> turns
+    test('to test the property `turns`', () async {
+      // TODO
+    });
+
+    // TaskAsk ask
+    test('to test the property `ask`', () async {
+      // TODO
+    });
+
     // TaskSummary summary
     test('to test the property `summary`', () async {
       // TODO

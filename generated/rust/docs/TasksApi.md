@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**tasks_create**](TasksApi.md#tasks_create) | **POST** /v1/tasks | Start a task — a goal the agent carries out on its own, in a browser of its own.
 [**tasks_delete**](TasksApi.md#tasks_delete) | **DELETE** /v1/tasks/{taskId} | Remove a finished task; a live one is refused — stop it first.
 [**tasks_follow**](TasksApi.md#tasks_follow) | **GET** /v1/tasks/{taskId}/events | Follow one task live — the whole record now, then again on every move.
+[**tasks_follow_up**](TasksApi.md#tasks_follow_up) | **POST** /v1/tasks/{taskId}/follow-up | Follow up an ended task in the same task — it runs again with these words.
 [**tasks_get**](TasksApi.md#tasks_get) | **GET** /v1/tasks/{taskId} | One task — the whole record — goal, step log, what it waits on, its result — and its list row.
 [**tasks_list**](TasksApi.md#tasks_list) | **GET** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log.
 [**tasks_resume**](TasksApi.md#tasks_resume) | **POST** /v1/tasks/{taskId}/resume | Let a paused task go on, optionally with more budget.
@@ -133,6 +134,37 @@ Name | Type | Description  | Required | Notes
 
 - **Content-Type**: Not defined
 - **Accept**: text/event-stream, application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## tasks_follow_up
+
+> models::InlineObject2 tasks_follow_up(task_id, tasks_follow_up_request)
+Follow up an ended task in the same task — it runs again with these words.
+
+A done, failed or stopped task is reopened (events agent-task.js v6): the exchange it ended on moves to `turns`, `ask` holds the new words, and it runs on its own approvals with a fresh step and time budget, its model reading the earlier turns as the conversation. A task still running, waiting or paused answers 409 — steer, answer or resume it instead. A gateway from before this route answers 404 `no such task route`. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**task_id** | **String** |  | [required] |
+**tasks_follow_up_request** | [**TasksFollowUpRequest**](TasksFollowUpRequest.md) |  | [required] |
+
+### Return type
+
+[**models::InlineObject2**](inline_object_2.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

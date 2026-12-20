@@ -14,6 +14,8 @@ Name | Type | Description | Notes
 **Reason** | **string** |  | [optional] 
 **Approvals** | **TaskApprovals** |  | [optional] 
 **Browser** | **TaskBrowser** |  | [optional] 
+**Turns** | [**List&lt;TaskTurnsInner&gt;**](TaskTurnsInner.md) | Gateway 0.228.0+: the exchanges before the one now, oldest first. &#x60;goal&#x60; stays the first request and &#x60;result&#x60; the latest answer. | [optional] 
+**Ask** | [**TaskAsk**](TaskAsk.md) |  | [optional] 
 **Summary** | [**TaskSummary**](TaskSummary.md) |  | [optional] 
 
 [[Back to Model list]](../../README.md#documentation-for-models) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to README]](../../README.md)

@@ -24,10 +24,12 @@
 package net.chatpanel.sdk.models
 
 import net.chatpanel.sdk.models.TaskApprovals
+import net.chatpanel.sdk.models.TaskAsk
 import net.chatpanel.sdk.models.TaskBrowser
 import net.chatpanel.sdk.models.TaskLogLine
 import net.chatpanel.sdk.models.TaskStatus
 import net.chatpanel.sdk.models.TaskSummary
+import net.chatpanel.sdk.models.TaskTurnsInner
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -44,6 +46,8 @@ import com.squareup.moshi.JsonClass
  * @param reason 
  * @param approvals 
  * @param browser 
+ * @param turns Gateway 0.228.0+: the exchanges before the one now, oldest first. `goal` stays the first request and `result` the latest answer.
+ * @param ask 
  * @param summary 
  */
 
@@ -76,6 +80,13 @@ data class Task (
 
     @Json(name = "browser")
     val browser: TaskBrowser? = TaskBrowser.separate,
+
+    /* Gateway 0.228.0+: the exchanges before the one now, oldest first. `goal` stays the first request and `result` the latest answer. */
+    @Json(name = "turns")
+    val turns: kotlin.collections.List<TaskTurnsInner>? = null,
+
+    @Json(name = "ask")
+    val ask: TaskAsk? = null,
 
     @Json(name = "summary")
     val summary: TaskSummary? = null

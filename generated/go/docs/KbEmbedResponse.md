@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Embedded** | **int32** |  | 
+**Left** | Pointer to **int32** | Passages still without a vector: a call works for about two minutes, the rest goes on in the background; ask again to wait for more (gateway 0.204.1+). | [optional] 
 **Vectors** | **int32** |  | 
 **Model** | Pointer to **string** |  | [optional] 
 **Dims** | Pointer to **int32** |  | [optional] 
@@ -49,6 +50,31 @@ and a boolean to check if the value has been set.
 
 SetEmbedded sets Embedded field to given value.
 
+
+### GetLeft
+
+`func (o *KbEmbedResponse) GetLeft() int32`
+
+GetLeft returns the Left field if non-nil, zero value otherwise.
+
+### GetLeftOk
+
+`func (o *KbEmbedResponse) GetLeftOk() (*int32, bool)`
+
+GetLeftOk returns a tuple with the Left field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLeft
+
+`func (o *KbEmbedResponse) SetLeft(v int32)`
+
+SetLeft sets Left field to given value.
+
+### HasLeft
+
+`func (o *KbEmbedResponse) HasLeft() bool`
+
+HasLeft returns a boolean if a field has been set.
 
 ### GetVectors
 

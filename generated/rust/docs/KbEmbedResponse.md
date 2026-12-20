@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **embedded** | **i32** |  | 
+**left** | Option<**i32**> | Passages still without a vector: a call works for about two minutes, the rest goes on in the background; ask again to wait for more (gateway 0.204.1+). | [optional]
 **vectors** | **i32** |  | 
 **model** | Option<**String**> |  | [optional]
 **dims** | Option<**i32**> |  | [optional]

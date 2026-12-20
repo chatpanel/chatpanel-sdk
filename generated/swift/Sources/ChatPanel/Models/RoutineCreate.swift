@@ -22,9 +22,9 @@ public struct RoutineCreate: Sendable, Codable, Hashable {
     /** The model each run uses; absent means the gateway's tasks.model. */
     public var model: String?
     public var onMissed: OnMissed? = .runonce
-    public var budget: RoutineCreateBudget?
+    public var budget: TasksFollowUpRequestBudget?
 
-    public init(goal: String, schedule: Schedule, approvals: TaskApprovals? = nil, model: String? = nil, onMissed: OnMissed? = .runonce, budget: RoutineCreateBudget? = nil) {
+    public init(goal: String, schedule: Schedule, approvals: TaskApprovals? = nil, model: String? = nil, onMissed: OnMissed? = .runonce, budget: TasksFollowUpRequestBudget? = nil) {
         self.goal = goal
         self.schedule = schedule
         self.approvals = approvals

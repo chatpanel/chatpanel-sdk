@@ -23,9 +23,9 @@
 
 package net.chatpanel.sdk.models
 
-import net.chatpanel.sdk.models.RoutineCreateBudget
 import net.chatpanel.sdk.models.Schedule
 import net.chatpanel.sdk.models.TaskApprovals
+import net.chatpanel.sdk.models.TasksFollowUpRequestBudget
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -62,7 +62,7 @@ data class RoutineCreate (
     val onMissed: RoutineCreate.OnMissed? = OnMissed.runOnce,
 
     @Json(name = "budget")
-    val budget: RoutineCreateBudget? = null
+    val budget: TasksFollowUpRequestBudget? = null
 
 ) {
 

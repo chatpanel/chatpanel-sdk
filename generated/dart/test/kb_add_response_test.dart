@@ -12,6 +12,12 @@ void main() {
       // TODO
     });
 
+    // With `files`: those whose document is already here as it is (gateway 0.203.0+). `back`: an earlier version published again.
+    // BuiltList<KbAddResponseUnchangedInner> unchanged
+    test('to test the property `unchanged`', () async {
+      // TODO
+    });
+
     // BuiltList<KbAddResponseSkippedInner> skipped
     test('to test the property `skipped`', () async {
       // TODO

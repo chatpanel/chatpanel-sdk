@@ -27,7 +27,11 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.KbDocument
+import net.chatpanel.sdk.models.KbDocumentPictures
 import net.chatpanel.sdk.models.KbDocumentSource
+import net.chatpanel.sdk.models.KbDocumentTables
+import net.chatpanel.sdk.models.KbGuide
+import net.chatpanel.sdk.models.KbStanding
 
 class KbDocumentTest : ShouldSpec() {
     init {
@@ -58,6 +62,36 @@ class KbDocumentTest : ShouldSpec() {
             //modelInstance.chunks shouldBe ("TODO")
         }
 
+        // to test the property `unread` - Pages past the reader's limit: in the file, not in the index (gateway 0.199.0+).
+        should("test unread") {
+            // uncomment below to test the property
+            //modelInstance.unread shouldBe ("TODO")
+        }
+
+        // to test the property `only` - The pages that were read, when only some were asked for.
+        should("test only") {
+            // uncomment below to test the property
+            //modelInstance.only shouldBe ("TODO")
+        }
+
+        // to test the property `tables`
+        should("test tables") {
+            // uncomment below to test the property
+            //modelInstance.tables shouldBe ("TODO")
+        }
+
+        // to test the property `guides`
+        should("test guides") {
+            // uncomment below to test the property
+            //modelInstance.guides shouldBe ("TODO")
+        }
+
+        // to test the property `pictures`
+        should("test pictures") {
+            // uncomment below to test the property
+            //modelInstance.pictures shouldBe ("TODO")
+        }
+
         // to test the property `type`
         should("test type") {
             // uncomment below to test the property
@@ -74,6 +108,72 @@ class KbDocumentTest : ShouldSpec() {
         should("test addedAt") {
             // uncomment below to test the property
             //modelInstance.addedAt shouldBe ("TODO")
+        }
+
+        // to test the property `work` - What it is a version of.
+        should("test work") {
+            // uncomment below to test the property
+            //modelInstance.work shouldBe ("TODO")
+        }
+
+        // to test the property `checkedAt` - When the same content was last added again.
+        should("test checkedAt") {
+            // uncomment below to test the property
+            //modelInstance.checkedAt shouldBe ("TODO")
+        }
+
+        // to test the property `validFrom`
+        should("test validFrom") {
+            // uncomment below to test the property
+            //modelInstance.validFrom shouldBe ("TODO")
+        }
+
+        // to test the property `validTo` - The first day it no longer holds.
+        should("test validTo") {
+            // uncomment below to test the property
+            //modelInstance.validTo shouldBe ("TODO")
+        }
+
+        // to test the property `tags` - The caller's own words for what it is — what `filters.tags`, a policy and `prefer` go by (gateway 0.207.0+).
+        should("test tags") {
+            // uncomment below to test the property
+            //modelInstance.tags shouldBe ("TODO")
+        }
+
+        // to test the property `proposed` - Published, not adopted: it holds on no day (gateway 0.207.0+).
+        should("test proposed") {
+            // uncomment below to test the property
+            //modelInstance.proposed shouldBe ("TODO")
+        }
+
+        // to test the property `basis` - What its dates rest on (gateway 0.207.0+).
+        should("test basis") {
+            // uncomment below to test the property
+            //modelInstance.basis shouldBe ("TODO")
+        }
+
+        // to test the property `official` - Where it is published.
+        should("test official") {
+            // uncomment below to test the property
+            //modelInstance.official shouldBe ("TODO")
+        }
+
+        // to test the property `excluded`
+        should("test excluded") {
+            // uncomment below to test the property
+            //modelInstance.excluded shouldBe ("TODO")
+        }
+
+        // to test the property `standing`
+        should("test standing") {
+            // uncomment below to test the property
+            //modelInstance.standing shouldBe ("TODO")
+        }
+
+        // to test the property `past` - Another version holds now, or it has ended: kept, and left out of a search that does not ask for it.
+        should("test past") {
+            // uncomment below to test the property
+            //modelInstance.past shouldBe ("TODO")
         }
 
     }

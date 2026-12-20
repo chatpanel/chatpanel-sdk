@@ -27,6 +27,7 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.KbPassage
+import net.chatpanel.sdk.models.KbTable
 
 class KbPassageTest : ShouldSpec() {
     init {
@@ -99,6 +100,12 @@ class KbPassageTest : ShouldSpec() {
             //modelInstance.form shouldBe ("TODO")
         }
 
+        // to test the property `table`
+        should("test table") {
+            // uncomment below to test the property
+            //modelInstance.table shouldBe ("TODO")
+        }
+
         // to test the property `chars`
         should("test chars") {
             // uncomment below to test the property
@@ -141,6 +148,18 @@ class KbPassageTest : ShouldSpec() {
             //modelInstance.cite shouldBe ("TODO")
         }
 
+        // to test the property `tags` - Its document's.
+        should("test tags") {
+            // uncomment below to test the property
+            //modelInstance.tags shouldBe ("TODO")
+        }
+
+        // to test the property `struck` - Words a law removes, printed `((like this))`, followed across the passages they were cut into: `all` — nothing in this one is in force (a search puts it after what is, an extraction does not read it); `start` — it begins inside a removal that ends within it. Absent otherwise.
+        should("test struck") {
+            // uncomment below to test the property
+            //modelInstance.struck shouldBe ("TODO")
+        }
+
         // to test the property `type` - What it is from: a document's type, or `meeting`, `note`, `chat` in the Library.
         should("test type") {
             // uncomment below to test the property
@@ -163,6 +182,12 @@ class KbPassageTest : ShouldSpec() {
         should("test status") {
             // uncomment below to test the property
             //modelInstance.status shouldBe ("TODO")
+        }
+
+        // to test the property `same` - How many more passages of the same section say these very words (a caption on every sheet); only the first is returned.
+        should("test same") {
+            // uncomment below to test the property
+            //modelInstance.same shouldBe ("TODO")
         }
 
         // to test the property `cites` - A note's passage ids.

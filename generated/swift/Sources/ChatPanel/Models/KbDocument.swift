@@ -9,33 +9,93 @@ import Foundation
 
 public struct KbDocument: Sendable, Codable, Hashable {
 
+    public static let tagsRule = ArrayRule(minItems: nil, maxItems: 50, uniqueItems: false)
+    public static let basisRule = StringRule(minLength: nil, maxLength: 300, pattern: nil)
     public var id: String
     public var title: String
     public var pages: Int
+    /** Pages past the reader's limit: in the file, not in the index (gateway 0.199.0+). */
+    public var unread: Int?
+    /** The pages that were read, when only some were asked for. */
+    public var only: String?
+    public var tables: KbDocumentTables?
+    public var guides: [KbGuide]?
+    public var pictures: KbDocumentPictures?
     /** Passages. */
     public var chunks: Int
     public var type: String?
     public var source: KbDocumentSource?
     public var addedAt: Int64?
+    /** What it is a version of. */
+    public var work: String?
+    /** When the same content was last added again. */
+    public var checkedAt: Int64?
+    public var validFrom: Date?
+    /** The first day it no longer holds. */
+    public var validTo: Date?
+    /** The caller's own words for what it is — what `filters.tags`, a policy and `prefer` go by (gateway 0.207.0+). */
+    public var tags: [String]?
+    /** Published, not adopted: it holds on no day (gateway 0.207.0+). */
+    public var proposed: Bool?
+    /** What its dates rest on (gateway 0.207.0+). */
+    public var basis: String?
+    /** Where it is published. */
+    public var official: String?
+    public var excluded: Bool?
+    public var standing: KbStanding?
+    /** Another version holds now, or it has ended: kept, and left out of a search that does not ask for it. */
+    public var past: Bool?
 
-    public init(id: String, title: String, pages: Int, chunks: Int, type: String? = nil, source: KbDocumentSource? = nil, addedAt: Int64? = nil) {
+    public init(id: String, title: String, pages: Int, unread: Int? = nil, only: String? = nil, tables: KbDocumentTables? = nil, guides: [KbGuide]? = nil, pictures: KbDocumentPictures? = nil, chunks: Int, type: String? = nil, source: KbDocumentSource? = nil, addedAt: Int64? = nil, work: String? = nil, checkedAt: Int64? = nil, validFrom: Date? = nil, validTo: Date? = nil, tags: [String]? = nil, proposed: Bool? = nil, basis: String? = nil, official: String? = nil, excluded: Bool? = nil, standing: KbStanding? = nil, past: Bool? = nil) {
         self.id = id
         self.title = title
         self.pages = pages
+        self.unread = unread
+        self.only = only
+        self.tables = tables
+        self.guides = guides
+        self.pictures = pictures
         self.chunks = chunks
         self.type = type
         self.source = source
         self.addedAt = addedAt
+        self.work = work
+        self.checkedAt = checkedAt
+        self.validFrom = validFrom
+        self.validTo = validTo
+        self.tags = tags
+        self.proposed = proposed
+        self.basis = basis
+        self.official = official
+        self.excluded = excluded
+        self.standing = standing
+        self.past = past
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case id
         case title
         case pages
+        case unread
+        case only
+        case tables
+        case guides
+        case pictures
         case chunks
         case type
         case source
         case addedAt
+        case work
+        case checkedAt
+        case validFrom
+        case validTo
+        case tags
+        case proposed
+        case basis
+        case official
+        case excluded
+        case standing
+        case past
     }
 
     // Encodable protocol methods
@@ -45,10 +105,26 @@ public struct KbDocument: Sendable, Codable, Hashable {
         try container.encode(id, forKey: .id)
         try container.encode(title, forKey: .title)
         try container.encode(pages, forKey: .pages)
+        try container.encodeIfPresent(unread, forKey: .unread)
+        try container.encodeIfPresent(only, forKey: .only)
+        try container.encodeIfPresent(tables, forKey: .tables)
+        try container.encodeIfPresent(guides, forKey: .guides)
+        try container.encodeIfPresent(pictures, forKey: .pictures)
         try container.encode(chunks, forKey: .chunks)
         try container.encodeIfPresent(type, forKey: .type)
         try container.encodeIfPresent(source, forKey: .source)
         try container.encodeIfPresent(addedAt, forKey: .addedAt)
+        try container.encodeIfPresent(work, forKey: .work)
+        try container.encodeIfPresent(checkedAt, forKey: .checkedAt)
+        try container.encodeIfPresent(validFrom, forKey: .validFrom)
+        try container.encodeIfPresent(validTo, forKey: .validTo)
+        try container.encodeIfPresent(tags, forKey: .tags)
+        try container.encodeIfPresent(proposed, forKey: .proposed)
+        try container.encodeIfPresent(basis, forKey: .basis)
+        try container.encodeIfPresent(official, forKey: .official)
+        try container.encodeIfPresent(excluded, forKey: .excluded)
+        try container.encodeIfPresent(standing, forKey: .standing)
+        try container.encodeIfPresent(past, forKey: .past)
     }
 }
 

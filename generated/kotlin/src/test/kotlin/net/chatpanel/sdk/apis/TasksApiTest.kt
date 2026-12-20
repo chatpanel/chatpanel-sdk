@@ -32,6 +32,7 @@ import net.chatpanel.sdk.models.InlineObject2
 import net.chatpanel.sdk.models.PrefsDelete200Response
 import net.chatpanel.sdk.models.TaskCreate
 import net.chatpanel.sdk.models.TasksAnswerRequest
+import net.chatpanel.sdk.models.TasksFollowUpRequest
 import net.chatpanel.sdk.models.TasksGet200Response
 import net.chatpanel.sdk.models.TasksList200Response
 import net.chatpanel.sdk.models.TasksResumeRequest
@@ -74,6 +75,15 @@ class TasksApiTest : ShouldSpec() {
             // uncomment below to test tasksFollow
             //val taskId : kotlin.String = taskId_example // kotlin.String | 
             //val result : kotlin.String = apiInstance.tasksFollow(taskId)
+            //result shouldBe ("TODO")
+        }
+
+        // to test tasksFollowUp
+        should("test tasksFollowUp") {
+            // uncomment below to test tasksFollowUp
+            //val taskId : kotlin.String = taskId_example // kotlin.String | 
+            //val tasksFollowUpRequest : TasksFollowUpRequest =  // TasksFollowUpRequest | 
+            //val result : InlineObject2 = apiInstance.tasksFollowUp(taskId, tasksFollowUpRequest)
             //result shouldBe ("TODO")
         }
 

@@ -1968,6 +1968,8 @@ class Task(TypedDict, total=False):
     approvals: NotRequired["TaskApprovals"]
     browser: NotRequired["TaskBrowser"]
     log: List["TaskLogLine"]
+    turns: NotRequired[List[Dict[str, Any]]]  # Gateway 0.228.0+: the exchanges before the one now, oldest first. `goal` stays the first request and `result` the latest answer.
+    ask: NotRequired[Dict[str, Any]]  # Gateway 0.228.0+: the follow-up the task is on now; null when it is on its first request (`goal`).
     summary: NotRequired["TaskSummary"]
 
 

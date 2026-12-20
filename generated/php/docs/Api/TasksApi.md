@@ -10,6 +10,7 @@ All URIs are relative to http://127.0.0.1:4320, except if the operation defines 
 | [**tasksCreate()**](TasksApi.md#tasksCreate) | **POST** /v1/tasks | Start a task — a goal the agent carries out on its own, in a browser of its own. |
 | [**tasksDelete()**](TasksApi.md#tasksDelete) | **DELETE** /v1/tasks/{taskId} | Remove a finished task; a live one is refused — stop it first. |
 | [**tasksFollow()**](TasksApi.md#tasksFollow) | **GET** /v1/tasks/{taskId}/events | Follow one task live — the whole record now, then again on every move. |
+| [**tasksFollowUp()**](TasksApi.md#tasksFollowUp) | **POST** /v1/tasks/{taskId}/follow-up | Follow up an ended task in the same task — it runs again with these words. |
 | [**tasksGet()**](TasksApi.md#tasksGet) | **GET** /v1/tasks/{taskId} | One task — the whole record — goal, step log, what it waits on, its result — and its list row. |
 | [**tasksList()**](TasksApi.md#tasksList) | **GET** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log. |
 | [**tasksResume()**](TasksApi.md#tasksResume) | **POST** /v1/tasks/{taskId}/resume | Let a paused task go on, optionally with more budget. |
@@ -274,6 +275,73 @@ try {
 
 - **Content-Type**: Not defined
 - **Accept**: `text/event-stream`, `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `tasksFollowUp()`
+
+```php
+tasksFollowUp($task_id, $tasks_follow_up_request): \ChatPanelSdk\Model\InlineObject2
+```
+
+Follow up an ended task in the same task — it runs again with these words.
+
+A done, failed or stopped task is reopened (events agent-task.js v6): the exchange it ended on moves to `turns`, `ask` holds the new words, and it runs on its own approvals with a fresh step and time budget, its model reading the earlier turns as the conversation. A task still running, waiting or paused answers 409 — steer, answer or resume it instead. A gateway from before this route answers 404 `no such task route`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: tokenHeader
+$config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setApiKey('X-ChatPanel-Token', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-ChatPanel-Token', 'Bearer');
+
+// Configure Bearer authorization: gatewayToken
+$config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new ChatPanelSdk\Api\TasksApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$task_id = 'task_id_example'; // string
+$tasks_follow_up_request = new \ChatPanelSdk\Model\TasksFollowUpRequest(); // \ChatPanelSdk\Model\TasksFollowUpRequest
+
+try {
+    $result = $apiInstance->tasksFollowUp($task_id, $tasks_follow_up_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling TasksApi->tasksFollowUp: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **task_id** | **string**|  | |
+| **tasks_follow_up_request** | [**\ChatPanelSdk\Model\TasksFollowUpRequest**](../Model/TasksFollowUpRequest.md)|  | |
+
+### Return type
+
+[**\ChatPanelSdk\Model\InlineObject2**](../Model/InlineObject2.md)
+
+### Authorization
+
+[tokenHeader](../../README.md#tokenHeader), [gatewayToken](../../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)

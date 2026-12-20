@@ -6,14 +6,17 @@ All URIs are relative to *http://127.0.0.1:4320*
 | ------ | ------------ | ----------- |
 | [**knowledge_access**](KnowledgeApi.md#knowledge_access) | **GET** /v1/kb/{id}/access | Who may use a base — every agent, or the ones named. |
 | [**knowledge_add**](KnowledgeApi.md#knowledge_add) | **POST** /v1/kb/{id}/documents | Add a document — bytes, a path on this machine, a URL, or text — and index it. |
+| [**knowledge_changes**](KnowledgeApi.md#knowledge_changes) | **POST** /v1/kb/{id}/changes | What is new in a base since a day — the statements that changed — and which fields to ask again. |
 | [**knowledge_create**](KnowledgeApi.md#knowledge_create) | **POST** /v1/kb | Create a knowledge base (or return the one with that id). |
 | [**knowledge_delete**](KnowledgeApi.md#knowledge_delete) | **DELETE** /v1/kb/{id} | Delete a base and its folder. |
 | [**knowledge_documents**](KnowledgeApi.md#knowledge_documents) | **GET** /v1/kb/{id}/documents | The documents in a base. |
 | [**knowledge_embed**](KnowledgeApi.md#knowledge_embed) | **POST** /v1/kb/{id}/embed | Embed every passage that has no vector yet, and say where the embedder stands. |
+| [**knowledge_extract**](KnowledgeApi.md#knowledge_extract) | **POST** /v1/kb/{id}/extract | A JSON Schema filled from a base — every value with the words that state it and where they are. |
 | [**knowledge_graph**](KnowledgeApi.md#knowledge_graph) | **POST** /v1/kb/{id}/graph | Walk the graph one step from a node — the passages it reaches and why, the names to step to (toward &#x60;query&#x60;), its neighbours up to &#x60;hops&#x60; away — or the path between two. |
 | [**knowledge_instructions**](KnowledgeApi.md#knowledge_instructions) | **GET** /v1/kb/{id}/instructions | How a model should answer from a base — its administrator&#39;s instructions, or null. |
 | [**knowledge_items**](KnowledgeApi.md#knowledge_items) | **GET** /v1/kb/{id}/items | Everything in the Library as a list by kind — videos, meetings, notes, chats — newest first, found by words of the title. |
 | [**knowledge_list**](KnowledgeApi.md#knowledge_list) | **GET** /v1/kb | The knowledge bases on this machine. |
+| [**knowledge_mark**](KnowledgeApi.md#knowledge_mark) | **POST** /v1/kb/{id}/marks | Say what documents are - their tags, the days they hold and what that rests on, that one is only proposed, or excluded. |
 | [**knowledge_note**](KnowledgeApi.md#knowledge_note) | **POST** /v1/kb/{id}/notes | File a note — a fact, a summary, a correction — cited to passages; proposed until accepted. |
 | [**knowledge_note_status**](KnowledgeApi.md#knowledge_note_status) | **POST** /v1/kb/{id}/notes/{note} | Accept a proposed note, withdraw it to proposed, or remove it. |
 | [**knowledge_notes**](KnowledgeApi.md#knowledge_notes) | **GET** /v1/kb/{id}/notes | The notes filed into a base. |
@@ -21,16 +24,21 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledge_page**](KnowledgeApi.md#knowledge_page) | **GET** /v1/kb/{id}/documents/{doc} | One page of a document, from the index. |
 | [**knowledge_pages**](KnowledgeApi.md#knowledge_pages) | **GET** /v1/kb/{id}/pages | One bar per page of a document — passages, characters, forms (prose, list, table) and the printed page label. |
 | [**knowledge_passage**](KnowledgeApi.md#knowledge_passage) | **GET** /v1/kb/{id}/passages/{passage} | One passage by id, with its citation. |
+| [**knowledge_pictures**](KnowledgeApi.md#knowledge_pictures) | **POST** /v1/kb/{id}/pictures | The pictures in a base&#39;s PDFs read by a model that sees, checked and added to what a search finds. |
+| [**knowledge_policy**](KnowledgeApi.md#knowledge_policy) | **GET** /v1/kb/{id}/policy | Which documents this base is read from, and the order of authority among them. |
 | [**knowledge_remove_document**](KnowledgeApi.md#knowledge_remove_document) | **DELETE** /v1/kb/{id}/documents/{doc} | Remove a document, its passages and vectors (notes keep their text and lose the cite). |
 | [**knowledge_rename**](KnowledgeApi.md#knowledge_rename) | **POST** /v1/kb/{id}/name | Rename a base — the owner&#39;s act (this gateway&#39;s token). |
 | [**knowledge_report**](KnowledgeApi.md#knowledge_report) | **GET** /v1/kb/{id}/report | The base written down as Markdown — documents with outlines, the entities that bind them, the communities, the notes. |
 | [**knowledge_research**](KnowledgeApi.md#knowledge_research) | **POST** /v1/kb/{id}/research | The bounded loop over a base — framed, searched, read, checked once, asked when ambiguous — as one cited block for a model. |
 | [**knowledge_reveal**](KnowledgeApi.md#knowledge_reveal) | **POST** /v1/kb/{id}/reveal | Show a document, a kept folder or the base&#39;s own folder in the file manager of the computer the gateway runs on. |
+| [**knowledge_score**](KnowledgeApi.md#knowledge_score) | **POST** /v1/kb/{id}/score | Score an extraction against known answers, and name the stage that lost each one. |
 | [**knowledge_search**](KnowledgeApi.md#knowledge_search) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation. |
 | [**knowledge_set_access**](KnowledgeApi.md#knowledge_set_access) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act. |
 | [**knowledge_set_instructions**](KnowledgeApi.md#knowledge_set_instructions) | **POST** /v1/kb/{id}/instructions | Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token). |
+| [**knowledge_set_policy**](KnowledgeApi.md#knowledge_set_policy) | **POST** /v1/kb/{id}/policy | Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it. |
 | [**knowledge_status**](KnowledgeApi.md#knowledge_status) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections. |
 | [**knowledge_sync**](KnowledgeApi.md#knowledge_sync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone. |
+| [**knowledge_versions**](KnowledgeApi.md#knowledge_versions) | **GET** /v1/kb/{id}/versions | The documents that are published again and again, each with its versions and which one holds. |
 | [**knowledge_whole_graph**](KnowledgeApi.md#knowledge_whole_graph) | **GET** /v1/kb/{id}/graph | The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities. |
 
 
@@ -161,6 +169,77 @@ end
 ### Return type
 
 [**KbAddResponse**](KbAddResponse.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## knowledge_changes
+
+> <KbChanges> knowledge_changes(id, kb_changes_request)
+
+What is new in a base since a day — the statements that changed — and which fields to ask again.
+
+Compared by code, no model: each document added `since` against the version before it (reworded statements with the numbers that moved, new ones, gone ones). With the schema as it is now and the last run (`before`), `plan` names the fields to ask again and why — a new field, one asked differently, one whose source no longer holds, one the new text speaks of — and those to keep; `schema` compares the two schemas. With `answers`, a new run, it also says what the two runs disagree on. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::KnowledgeApi.new
+id = 'id_example' # String | The base id.
+kb_changes_request = ChatPanel::KbChangesRequest.new # KbChangesRequest | 
+
+begin
+  # What is new in a base since a day — the statements that changed — and which fields to ask again.
+  result = api_instance.knowledge_changes(id, kb_changes_request)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_changes: #{e}"
+end
+```
+
+#### Using the knowledge_changes_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<KbChanges>, Integer, Hash)> knowledge_changes_with_http_info(id, kb_changes_request)
+
+```ruby
+begin
+  # What is new in a base since a day — the statements that changed — and which fields to ask again.
+  data, status_code, headers = api_instance.knowledge_changes_with_http_info(id, kb_changes_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <KbChanges>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_changes_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** | The base id. |  |
+| **kb_changes_request** | [**KbChangesRequest**](KbChangesRequest.md) |  |  |
+
+### Return type
+
+[**KbChanges**](KbChanges.md)
 
 ### Authorization
 
@@ -451,6 +530,77 @@ end
 - **Accept**: application/json
 
 
+## knowledge_extract
+
+> <KbExtractResponse> knowledge_extract(id, kb_extract_request)
+
+A JSON Schema filled from a base — every value with the words that state it and where they are.
+
+Each field of the schema is searched, read by `model` (TOKEN-GATED: the reading runs on this gateway's own chat route) and checked in code: the quote is in the passage it cites, the value is in the quote, its type, choices and bounds hold, and the words are not struck or repealed. A second look then asks whether the quote is about the field at all. What fails comes back in `rejected` with the reason. Every field ends in one `state`; a field the documents do not answer is `not_stated`, never a guess, and two values for one case are a `conflict`, both returned. A quote that stands is evidence, not proof: check what matters. A field nothing answered is looked for again where the model points (`seek`); `more: true` says its passages ran out while they were still giving values. With no `model` the answer is the map — the passages where each field is answered, no model called. One call takes 60 fields and about four minutes; `next` names the rest, for `only`. With `stream: true` (gateway 0.210.0+) the answer is `text/event-stream`: a `step` frame as each stage of a field begins and ends, a `field` frame when one is done, then `done` with the report. An older gateway ignores `stream` and answers with JSON, so check its version first. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::KnowledgeApi.new
+id = 'id_example' # String | The base id.
+kb_extract_request = ChatPanel::KbExtractRequest.new # KbExtractRequest | 
+
+begin
+  # A JSON Schema filled from a base — every value with the words that state it and where they are.
+  result = api_instance.knowledge_extract(id, kb_extract_request)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_extract: #{e}"
+end
+```
+
+#### Using the knowledge_extract_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<KbExtractResponse>, Integer, Hash)> knowledge_extract_with_http_info(id, kb_extract_request)
+
+```ruby
+begin
+  # A JSON Schema filled from a base — every value with the words that state it and where they are.
+  data, status_code, headers = api_instance.knowledge_extract_with_http_info(id, kb_extract_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <KbExtractResponse>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_extract_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** | The base id. |  |
+| **kb_extract_request** | [**KbExtractRequest**](KbExtractRequest.md) |  |  |
+
+### Return type
+
+[**KbExtractResponse**](KbExtractResponse.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json, text/event-stream
+
+
 ## knowledge_graph
 
 > <KbGraphResponse> knowledge_graph(id, kb_graph_request)
@@ -736,6 +886,82 @@ end
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## knowledge_mark
+
+> <KbMarksResponse> knowledge_mark(id, kb_marks_request)
+
+Say what documents are - their tags, the days they hold and what that rests on, that one is only proposed, or excluded.
+
+Many at once; all are checked before any is written. A key given as `null` is cleared. A document's `standing` says what follows from it: an excluded document is never read, a proposed one holds on no day. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::KnowledgeApi.new
+id = 'id_example' # String | The base id.
+kb_marks_request = ChatPanel::KbMarksRequest.new({marks: [ChatPanel::KbMark.new]}) # KbMarksRequest | 
+
+begin
+  # Say what documents are - their tags, the days they hold and what that rests on, that one is only proposed, or excluded.
+  result = api_instance.knowledge_mark(id, kb_marks_request)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_mark: #{e}"
+end
+```
+
+#### Using the knowledge_mark_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<KbMarksResponse>, Integer, Hash)> knowledge_mark_with_http_info(id, kb_marks_request)
+
+```ruby
+begin
+  # Say what documents are - their tags, the days they hold and what that rests on, that one is only proposed, or excluded.
+  data, status_code, headers = api_instance.knowledge_mark_with_http_info(id, kb_marks_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <KbMarksResponse>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_mark_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** | The base id. |  |
+| **kb_marks_request** | [**KbMarksRequest**](KbMarksRequest.md) |  |  |
+
+### Return type
+
+[**KbMarksResponse**](KbMarksResponse.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 
@@ -1237,6 +1463,149 @@ end
 - **Accept**: application/json
 
 
+## knowledge_pictures
+
+> <KbPicturesResponse> knowledge_pictures(id, kb_pictures_request)
+
+The pictures in a base's PDFs read by a model that sees, checked and added to what a search finds.
+
+Scans, figures, drawings and maps hold what the text layer does not. Each page with one is shown to `model`: it copies out the writing, then says what a map or a drawing shows; a number that is in neither the copy nor the page's text is dropped. What is made is indexed as passages of form `picture`, and a page crossed out is marked repealed. TOKEN-GATED. A picture cannot be redacted, so a model that is not on this machine or this network is refused unless `cloud: true`. A call works for its share of time and says how many are `left`; ask again until that is 0. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::KnowledgeApi.new
+id = 'id_example' # String | The base id.
+kb_pictures_request = ChatPanel::KbPicturesRequest.new({model: 'model_example'}) # KbPicturesRequest | 
+
+begin
+  # The pictures in a base's PDFs read by a model that sees, checked and added to what a search finds.
+  result = api_instance.knowledge_pictures(id, kb_pictures_request)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_pictures: #{e}"
+end
+```
+
+#### Using the knowledge_pictures_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<KbPicturesResponse>, Integer, Hash)> knowledge_pictures_with_http_info(id, kb_pictures_request)
+
+```ruby
+begin
+  # The pictures in a base's PDFs read by a model that sees, checked and added to what a search finds.
+  data, status_code, headers = api_instance.knowledge_pictures_with_http_info(id, kb_pictures_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <KbPicturesResponse>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_pictures_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** | The base id. |  |
+| **kb_pictures_request** | [**KbPicturesRequest**](KbPicturesRequest.md) |  |  |
+
+### Return type
+
+[**KbPicturesResponse**](KbPicturesResponse.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## knowledge_policy
+
+> <KbPolicyResponse> knowledge_policy(id)
+
+Which documents this base is read from, and the order of authority among them.
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::KnowledgeApi.new
+id = 'id_example' # String | The base id.
+
+begin
+  # Which documents this base is read from, and the order of authority among them.
+  result = api_instance.knowledge_policy(id)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_policy: #{e}"
+end
+```
+
+#### Using the knowledge_policy_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<KbPolicyResponse>, Integer, Hash)> knowledge_policy_with_http_info(id)
+
+```ruby
+begin
+  # Which documents this base is read from, and the order of authority among them.
+  data, status_code, headers = api_instance.knowledge_policy_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <KbPolicyResponse>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_policy_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** | The base id. |  |
+
+### Return type
+
+[**KbPolicyResponse**](KbPolicyResponse.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## knowledge_remove_document
 
 > <KbStatusResponse> knowledge_remove_document(id, doc)
@@ -1603,13 +1972,84 @@ end
 - **Accept**: application/json
 
 
+## knowledge_score
+
+> <KbScore> knowledge_score(id, kb_score_request)
+
+Score an extraction against known answers, and name the stage that lost each one.
+
+By code, no model. Each known field is `right`, `partial`, `wrong`, `missed`, `invented`, `error` or `not_run`; a value the documents state and the run did not give is followed to where it was `lost` (`search`, `read`, `propose`, `check`, `confirm`) — exactly, when the run was asked for its `steps`. With `before`, an earlier score, `change` says what was fixed and what was broken. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::KnowledgeApi.new
+id = 'id_example' # String | The base id.
+kb_score_request = ChatPanel::KbScoreRequest.new({known: [ChatPanel::KbScoreRequestKnownInner.new({id: 'id_example'})], fields: [ChatPanel::KbExtractResult.new({id: 'id_example', title: 'title_example', state: 'found', values: [ChatPanel::KbExtractValue.new({value: 3.56, quote: 'quote_example'})], rejected: [ChatPanel::KbExtractValue.new({value: 3.56, quote: 'quote_example'})], passages: [ChatPanel::KbExtractCite.new({passage: 'passage_example', doc: 'doc_example', page: 37})], trace: ChatPanel::KbExtractResultTrace.new})]}) # KbScoreRequest | 
+
+begin
+  # Score an extraction against known answers, and name the stage that lost each one.
+  result = api_instance.knowledge_score(id, kb_score_request)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_score: #{e}"
+end
+```
+
+#### Using the knowledge_score_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<KbScore>, Integer, Hash)> knowledge_score_with_http_info(id, kb_score_request)
+
+```ruby
+begin
+  # Score an extraction against known answers, and name the stage that lost each one.
+  data, status_code, headers = api_instance.knowledge_score_with_http_info(id, kb_score_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <KbScore>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_score_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** | The base id. |  |
+| **kb_score_request** | [**KbScoreRequest**](KbScoreRequest.md) |  |  |
+
+### Return type
+
+[**KbScore**](KbScore.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## knowledge_search
 
 > <KbSearchResponse> knowledge_search(id, kb_search_request)
 
 The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation.
 
-The words in up to four query shapes (BM25), the meaning when the base has vectors (the query embedded by the same model), the graph's one-hop expansion of the best hits (a passage sharing a name or a section with a hit, and `via` says which), and the notes as their own lane — fused by Reciprocal Rank Fusion with the graph at half weight, then the gateway's reranker fused in (never substituted). Each result carries `lanes` (which found it), `scores` (each lane's own, comparable within one query) and `cite` as the model is told to write it (`[report.pdf p.12]`). `docs` scopes to documents; `queries` adds the caller's own phrasings. 
+The words in up to four query shapes (BM25), the meaning when the base has vectors (the query embedded by the same model), the graph's one-hop expansion of the best hits (a passage sharing a name or a section with a hit, and `via` says which), and the notes as their own lane — fused by Reciprocal Rank Fusion with the graph at half weight, then the gateway's reranker fused in (never substituted). Each result carries `lanes` (which found it), `scores` (each lane's own, comparable within one query) and `cite` as the model is told to write it (`[report.pdf p.12]`). `docs` scopes to documents; `queries` adds the caller's own phrasings.  The best passages cannot answer \"how many\" or \"list all\": `count` reads EVERY passage for the words given and says how often each stands, on which pages and in which forms. `unread` names the pages that are pictures nobody has read (`knowledge.pictures` reads them), so what a search could not see is never taken for what is not there. 
 
 ### Examples
 
@@ -1826,6 +2266,80 @@ end
 - **Accept**: application/json
 
 
+## knowledge_set_policy
+
+> <KbPolicyResponse> knowledge_set_policy(id, kb_policy)
+
+Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it.
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::KnowledgeApi.new
+id = 'id_example' # String | The base id.
+kb_policy = ChatPanel::KbPolicy.new # KbPolicy | 
+
+begin
+  # Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it.
+  result = api_instance.knowledge_set_policy(id, kb_policy)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_set_policy: #{e}"
+end
+```
+
+#### Using the knowledge_set_policy_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<KbPolicyResponse>, Integer, Hash)> knowledge_set_policy_with_http_info(id, kb_policy)
+
+```ruby
+begin
+  # Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it.
+  data, status_code, headers = api_instance.knowledge_set_policy_with_http_info(id, kb_policy)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <KbPolicyResponse>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_set_policy_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** | The base id. |  |
+| **kb_policy** | [**KbPolicy**](KbPolicy.md) |  |  |
+
+### Return type
+
+[**KbPolicyResponse**](KbPolicyResponse.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## knowledge_status
 
 > <KbStatusResponse> knowledge_status(id)
@@ -1966,6 +2480,77 @@ end
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## knowledge_versions
+
+> <KbVersions> knowledge_versions(id, opts)
+
+The documents that are published again and again, each with its versions and which one holds.
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::KnowledgeApi.new
+id = 'id_example' # String | The base id.
+opts = {
+  as_of: Date.parse('2013-10-20') # Date | The day asked about; today without it.
+}
+
+begin
+  # The documents that are published again and again, each with its versions and which one holds.
+  result = api_instance.knowledge_versions(id, opts)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_versions: #{e}"
+end
+```
+
+#### Using the knowledge_versions_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<KbVersions>, Integer, Hash)> knowledge_versions_with_http_info(id, opts)
+
+```ruby
+begin
+  # The documents that are published again and again, each with its versions and which one holds.
+  data, status_code, headers = api_instance.knowledge_versions_with_http_info(id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <KbVersions>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_versions_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** | The base id. |  |
+| **as_of** | **Date** | The day asked about; today without it. | [optional] |
+
+### Return type
+
+[**KbVersions**](KbVersions.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 

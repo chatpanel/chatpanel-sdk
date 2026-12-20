@@ -8,6 +8,8 @@ Name | Type | Description | Notes
 **Type** | Pointer to **string** | A type hint (&#x60;pdf&#x60;, &#x60;docx&#x60;); the bytes decide. | [optional] 
 **Data** | Pointer to **string** | The whole file, base64, at most 64 MB decoded. | [optional] 
 **Path** | Pointer to **string** | A file or folder on this machine (token-gated). | [optional] 
+**Files** | Pointer to [**[]KbAddFile**](KbAddFile.md) | Many files on this machine in one call (token-gated, gateway 0.200.0+): the base is indexed and written once for all of them. One that cannot be read, or that says the same as a document already there, is in &#x60;skipped&#x60; with why. | [optional] 
+**Embed** | Pointer to **bool** | With &#x60;files&#x60;: &#x60;false&#x60; answers once the words are indexed; vectors are made in the background (gateway 0.201.0+). | [optional] [default to true]
 **Recursive** | Pointer to **bool** | With a folder: walk subfolders. | [optional] [default to true]
 **Include** | Pointer to **[]string** | With a folder: only these extensions (&#x60;*.pdf&#x60;, &#x60;.md&#x60;). | [optional] 
 **Url** | Pointer to **string** | A public http(s) page, read as Markdown; a link to a video, as its transcript. | [optional] 
@@ -135,6 +137,56 @@ SetPath sets Path field to given value.
 `func (o *KbAddRequest) HasPath() bool`
 
 HasPath returns a boolean if a field has been set.
+
+### GetFiles
+
+`func (o *KbAddRequest) GetFiles() []KbAddFile`
+
+GetFiles returns the Files field if non-nil, zero value otherwise.
+
+### GetFilesOk
+
+`func (o *KbAddRequest) GetFilesOk() (*[]KbAddFile, bool)`
+
+GetFilesOk returns a tuple with the Files field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFiles
+
+`func (o *KbAddRequest) SetFiles(v []KbAddFile)`
+
+SetFiles sets Files field to given value.
+
+### HasFiles
+
+`func (o *KbAddRequest) HasFiles() bool`
+
+HasFiles returns a boolean if a field has been set.
+
+### GetEmbed
+
+`func (o *KbAddRequest) GetEmbed() bool`
+
+GetEmbed returns the Embed field if non-nil, zero value otherwise.
+
+### GetEmbedOk
+
+`func (o *KbAddRequest) GetEmbedOk() (*bool, bool)`
+
+GetEmbedOk returns a tuple with the Embed field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEmbed
+
+`func (o *KbAddRequest) SetEmbed(v bool)`
+
+SetEmbed sets Embed field to given value.
+
+### HasEmbed
+
+`func (o *KbAddRequest) HasEmbed() bool`
+
+HasEmbed returns a boolean if a field has been set.
 
 ### GetRecursive
 

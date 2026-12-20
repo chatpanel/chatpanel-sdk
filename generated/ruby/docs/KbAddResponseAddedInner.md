@@ -11,6 +11,7 @@
 | **replaced** | **Boolean** |  | [optional] |
 | **scanned** | **Boolean** | A PDF with no text layer: indexed empty. | [optional] |
 | **path** | **String** | Relative to the folder given. | [optional] |
+| **follows** | **String** | It is a version: the one before it, empty when it is the oldest. | [optional] |
 
 ## Example
 
@@ -24,7 +25,8 @@ instance = ChatPanel::KbAddResponseAddedInner.new(
   chunks: null,
   replaced: null,
   scanned: null,
-  path: null
+  path: null,
+  follows: null
 )
 ```
 

@@ -9,7 +9,7 @@
 | **approvals** | [**TaskApprovals**](TaskApprovals.md) |  | [optional][default to &#39;ask&#39;] |
 | **model** | **String** | The model each run uses; absent means the gateway&#39;s tasks.model. | [optional] |
 | **on_missed** | **String** |  | [optional][default to &#39;runOnce&#39;] |
-| **budget** | [**RoutineCreateBudget**](RoutineCreateBudget.md) |  | [optional] |
+| **budget** | [**TasksFollowUpRequestBudget**](TasksFollowUpRequestBudget.md) |  | [optional] |
 
 ## Example
 

@@ -10,10 +10,26 @@
 |**id** | **String** |  |  |
 |**title** | **String** |  |  |
 |**pages** | **Integer** |  |  |
+|**unread** | **Integer** | Pages past the reader&#39;s limit: in the file, not in the index (gateway 0.199.0+). |  [optional] |
+|**only** | **String** | The pages that were read, when only some were asked for. |  [optional] |
+|**tables** | [**KbDocumentTables**](KbDocumentTables.md) |  |  [optional] |
+|**guides** | [**List&lt;KbGuide&gt;**](KbGuide.md) |  |  [optional] |
+|**pictures** | [**KbDocumentPictures**](KbDocumentPictures.md) |  |  [optional] |
 |**chunks** | **Integer** | Passages. |  |
 |**type** | **String** |  |  [optional] |
 |**source** | [**KbDocumentSource**](KbDocumentSource.md) |  |  [optional] |
 |**addedAt** | **Long** |  |  [optional] |
+|**work** | **String** | What it is a version of. |  [optional] |
+|**checkedAt** | **Long** | When the same content was last added again. |  [optional] |
+|**validFrom** | **LocalDate** |  |  [optional] |
+|**validTo** | **LocalDate** | The first day it no longer holds. |  [optional] |
+|**tags** | **List&lt;String&gt;** | The caller&#39;s own words for what it is — what &#x60;filters.tags&#x60;, a policy and &#x60;prefer&#x60; go by (gateway 0.207.0+). |  [optional] |
+|**proposed** | **Boolean** | Published, not adopted: it holds on no day (gateway 0.207.0+). |  [optional] |
+|**basis** | **String** | What its dates rest on (gateway 0.207.0+). |  [optional] |
+|**official** | **String** | Where it is published. |  [optional] |
+|**excluded** | **Boolean** |  |  [optional] |
+|**standing** | [**KbStanding**](KbStanding.md) |  |  [optional] |
+|**past** | **Boolean** | Another version holds now, or it has ended: kept, and left out of a search that does not ask for it. |  [optional] |
 
 
 

@@ -18,6 +18,7 @@ part 'kb_add_response_added_inner.g.dart';
 /// * [replaced] 
 /// * [scanned] - A PDF with no text layer: indexed empty.
 /// * [path] - Relative to the folder given.
+/// * [follows] - It is a version: the one before it, empty when it is the oldest.
 @BuiltValue()
 abstract class KbAddResponseAddedInner implements Built<KbAddResponseAddedInner, KbAddResponseAddedInnerBuilder> {
   @BuiltValueField(wireName: r'id')
@@ -42,6 +43,10 @@ abstract class KbAddResponseAddedInner implements Built<KbAddResponseAddedInner,
   /// Relative to the folder given.
   @BuiltValueField(wireName: r'path')
   String? get path;
+
+  /// It is a version: the one before it, empty when it is the oldest.
+  @BuiltValueField(wireName: r'follows')
+  String? get follows;
 
   KbAddResponseAddedInner._();
 
@@ -104,6 +109,13 @@ class _$KbAddResponseAddedInnerSerializer implements PrimitiveSerializer<KbAddRe
       yield r'path';
       yield serializers.serialize(
         object.path,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.follows != null) {
+      yield r'follows';
+      yield serializers.serialize(
+        object.follows,
         specifiedType: const FullType(String),
       );
     }
@@ -181,6 +193,14 @@ class _$KbAddResponseAddedInnerSerializer implements PrimitiveSerializer<KbAddRe
           ) as String?;
           if (valueDes == null) continue;
           result.path = valueDes;
+          break;
+        case r'follows':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.follows = valueDes;
           break;
         default:
           unhandled.add(key);

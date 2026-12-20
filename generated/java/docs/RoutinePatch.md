@@ -13,7 +13,7 @@
 |**model** | **String** |  |  [optional] |
 |**onMissed** | [**OnMissedEnum**](#OnMissedEnum) |  |  [optional] |
 |**enabled** | **Boolean** |  |  [optional] |
-|**budget** | [**RoutineCreateBudget**](RoutineCreateBudget.md) |  |  [optional] |
+|**budget** | [**TasksFollowUpRequestBudget**](TasksFollowUpRequestBudget.md) |  |  [optional] |
 
 
 

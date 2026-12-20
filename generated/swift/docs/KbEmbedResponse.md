@@ -4,6 +4,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **embedded** | **Int** |  | 
+**_left** | **Int** | Passages still without a vector: a call works for about two minutes, the rest goes on in the background; ask again to wait for more (gateway 0.204.1+). | [optional] 
 **vectors** | **Int** |  | 
 **model** | **String** |  | [optional] 
 **dims** | **Int** |  | [optional] 

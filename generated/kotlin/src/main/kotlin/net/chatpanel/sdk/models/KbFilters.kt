@@ -36,6 +36,12 @@ import com.squareup.moshi.JsonClass
  * @param form 
  * @param types 
  * @param docs 
+ * @param notDocs Never these (gateway 0.207.0+).
+ * @param tags Only documents with one of these tags (gateway 0.207.0+).
+ * @param notTags Never documents with one of these tags (gateway 0.207.0+).
+ * @param policy `off`: look past the base's saved policy (gateway 0.207.0+).
+ * @param asOf Read each document's version that held on this day (gateway 0.203.0+); without it, the one that holds now.
+ * @param versions `all`: every version, the past ones marked `past` (gateway 0.203.0+).
  */
 
 
@@ -57,7 +63,31 @@ data class KbFilters (
     val types: kotlin.collections.List<kotlin.String>? = null,
 
     @Json(name = "docs")
-    val docs: kotlin.collections.List<kotlin.String>? = null
+    val docs: kotlin.collections.List<kotlin.String>? = null,
+
+    /* Never these (gateway 0.207.0+). */
+    @Json(name = "notDocs")
+    val notDocs: kotlin.collections.List<kotlin.String>? = null,
+
+    /* Only documents with one of these tags (gateway 0.207.0+). */
+    @Json(name = "tags")
+    val tags: kotlin.collections.List<kotlin.String>? = null,
+
+    /* Never documents with one of these tags (gateway 0.207.0+). */
+    @Json(name = "notTags")
+    val notTags: kotlin.collections.List<kotlin.String>? = null,
+
+    /* `off`: look past the base's saved policy (gateway 0.207.0+). */
+    @Json(name = "policy")
+    val policy: KbFilters.Policy? = Policy.on,
+
+    /* Read each document's version that held on this day (gateway 0.203.0+); without it, the one that holds now. */
+    @Json(name = "asOf")
+    val asOf: java.time.LocalDate? = null,
+
+    /* `all`: every version, the past ones marked `past` (gateway 0.203.0+). */
+    @Json(name = "versions")
+    val versions: KbFilters.Versions? = Versions.current
 
 ) {
 
@@ -71,6 +101,26 @@ data class KbFilters (
         @Json(name = "prose") prose("prose"),
         @Json(name = "list") list("list"),
         @Json(name = "table") table("table");
+    }
+    /**
+     * `off`: look past the base's saved policy (gateway 0.207.0+).
+     *
+     * Values: on,off
+     */
+    @JsonClass(generateAdapter = false)
+    enum class Policy(val value: kotlin.String) {
+        @Json(name = "on") on("on"),
+        @Json(name = "off") off("off");
+    }
+    /**
+     * `all`: every version, the past ones marked `past` (gateway 0.203.0+).
+     *
+     * Values: current,all
+     */
+    @JsonClass(generateAdapter = false)
+    enum class Versions(val value: kotlin.String) {
+        @Json(name = "current") current("current"),
+        @Json(name = "all") all("all");
     }
 
 }

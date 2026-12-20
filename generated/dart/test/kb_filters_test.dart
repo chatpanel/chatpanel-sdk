@@ -37,5 +37,41 @@ void main() {
       // TODO
     });
 
+    // Never these (gateway 0.207.0+).
+    // BuiltList<String> notDocs
+    test('to test the property `notDocs`', () async {
+      // TODO
+    });
+
+    // Only documents with one of these tags (gateway 0.207.0+).
+    // BuiltList<String> tags
+    test('to test the property `tags`', () async {
+      // TODO
+    });
+
+    // Never documents with one of these tags (gateway 0.207.0+).
+    // BuiltList<String> notTags
+    test('to test the property `notTags`', () async {
+      // TODO
+    });
+
+    // `off`: look past the base's saved policy (gateway 0.207.0+).
+    // String policy (default value: 'on')
+    test('to test the property `policy`', () async {
+      // TODO
+    });
+
+    // Read each document's version that held on this day (gateway 0.203.0+); without it, the one that holds now.
+    // Date asOf
+    test('to test the property `asOf`', () async {
+      // TODO
+    });
+
+    // `all`: every version, the past ones marked `past` (gateway 0.203.0+).
+    // String versions (default value: 'current')
+    test('to test the property `versions`', () async {
+      // TODO
+    });
+
   });
 }

@@ -191,6 +191,54 @@ open class TasksAPI {
     }
 
     /**
+     Follow up an ended task in the same task — it runs again with these words.
+     
+     - parameter taskId: (path)  
+     - parameter tasksFollowUpRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: InlineObject2
+     */
+    open class func tasksFollowUp(taskId: String, tasksFollowUpRequest: TasksFollowUpRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> InlineObject2 {
+        return try await tasksFollowUpWithRequestBuilder(taskId: taskId, tasksFollowUpRequest: tasksFollowUpRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Follow up an ended task in the same task — it runs again with these words.
+     - POST /v1/tasks/{taskId}/follow-up
+     - A done, failed or stopped task is reopened (events agent-task.js v6): the exchange it ended on moves to `turns`, `ask` holds the new words, and it runs on its own approvals with a fresh step and time budget, its model reading the earlier turns as the conversation. A task still running, waiting or paused answers 409 — steer, answer or resume it instead. A gateway from before this route answers 404 `no such task route`. 
+     - API Key:
+       - type: apiKey X-ChatPanel-Token (HEADER)
+       - name: tokenHeader
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter taskId: (path)  
+     - parameter tasksFollowUpRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<InlineObject2> 
+     */
+    open class func tasksFollowUpWithRequestBuilder(taskId: String, tasksFollowUpRequest: TasksFollowUpRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<InlineObject2> {
+        var localVariablePath = "/v1/tasks/{taskId}/follow-up"
+        let taskIdPreEscape = "\(APIHelper.mapValueToPathItem(taskId))"
+        let taskIdPostEscape = taskIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{taskId}", with: taskIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: tasksFollowUpRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<InlineObject2>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      One task — the whole record — goal, step log, what it waits on, its result — and its list row.
      
      - parameter taskId: (path)  

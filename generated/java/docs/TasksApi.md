@@ -12,6 +12,8 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**tasksDeleteWithHttpInfo**](TasksApi.md#tasksDeleteWithHttpInfo) | **DELETE** /v1/tasks/{taskId} | Remove a finished task; a live one is refused — stop it first. |
 | [**tasksFollow**](TasksApi.md#tasksFollow) | **GET** /v1/tasks/{taskId}/events | Follow one task live — the whole record now, then again on every move. |
 | [**tasksFollowWithHttpInfo**](TasksApi.md#tasksFollowWithHttpInfo) | **GET** /v1/tasks/{taskId}/events | Follow one task live — the whole record now, then again on every move. |
+| [**tasksFollowUp**](TasksApi.md#tasksFollowUp) | **POST** /v1/tasks/{taskId}/follow-up | Follow up an ended task in the same task — it runs again with these words. |
+| [**tasksFollowUpWithHttpInfo**](TasksApi.md#tasksFollowUpWithHttpInfo) | **POST** /v1/tasks/{taskId}/follow-up | Follow up an ended task in the same task — it runs again with these words. |
 | [**tasksGet**](TasksApi.md#tasksGet) | **GET** /v1/tasks/{taskId} | One task — the whole record — goal, step log, what it waits on, its result — and its list row. |
 | [**tasksGetWithHttpInfo**](TasksApi.md#tasksGetWithHttpInfo) | **GET** /v1/tasks/{taskId} | One task — the whole record — goal, step log, what it waits on, its result — and its list row. |
 | [**tasksList**](TasksApi.md#tasksList) | **GET** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log. |
@@ -674,6 +676,174 @@ ApiResponse<**String**>
 |-------------|-------------|------------------|
 | **200** | &#x60;data: { type: task, task, summary }&#x60; per move; a comment ping every 25 s. |  -  |
 | **404** | An error, in the gateway&#39;s words. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+
+
+## tasksFollowUp
+
+> InlineObject2 tasksFollowUp(taskId, tasksFollowUpRequest)
+
+Follow up an ended task in the same task — it runs again with these words.
+
+A done, failed or stopped task is reopened (events agent-task.js v6): the exchange it ended on moves to &#x60;turns&#x60;, &#x60;ask&#x60; holds the new words, and it runs on its own approvals with a fresh step and time budget, its model reading the earlier turns as the conversation. A task still running, waiting or paused answers 409 — steer, answer or resume it instead. A gateway from before this route answers 404 &#x60;no such task route&#x60;. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.TasksApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        TasksApi apiInstance = new TasksApi(defaultClient);
+        String taskId = "taskId_example"; // String | 
+        TasksFollowUpRequest tasksFollowUpRequest = new TasksFollowUpRequest(); // TasksFollowUpRequest | 
+        try {
+            InlineObject2 result = apiInstance.tasksFollowUp(taskId, tasksFollowUpRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling TasksApi#tasksFollowUp");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **taskId** | **String**|  | |
+| **tasksFollowUpRequest** | [**TasksFollowUpRequest**](TasksFollowUpRequest.md)|  | |
+
+### Return type
+
+[**InlineObject2**](InlineObject2.md)
+
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The task&#39;s list row after the change. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+| **409** | An error, in the gateway&#39;s words. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+
+## tasksFollowUpWithHttpInfo
+
+> ApiResponse<InlineObject2> tasksFollowUpWithHttpInfo(taskId, tasksFollowUpRequest)
+
+Follow up an ended task in the same task — it runs again with these words.
+
+A done, failed or stopped task is reopened (events agent-task.js v6): the exchange it ended on moves to &#x60;turns&#x60;, &#x60;ask&#x60; holds the new words, and it runs on its own approvals with a fresh step and time budget, its model reading the earlier turns as the conversation. A task still running, waiting or paused answers 409 — steer, answer or resume it instead. A gateway from before this route answers 404 &#x60;no such task route&#x60;. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.TasksApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        TasksApi apiInstance = new TasksApi(defaultClient);
+        String taskId = "taskId_example"; // String | 
+        TasksFollowUpRequest tasksFollowUpRequest = new TasksFollowUpRequest(); // TasksFollowUpRequest | 
+        try {
+            ApiResponse<InlineObject2> response = apiInstance.tasksFollowUpWithHttpInfo(taskId, tasksFollowUpRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling TasksApi#tasksFollowUp");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **taskId** | **String**|  | |
+| **tasksFollowUpRequest** | [**TasksFollowUpRequest**](TasksFollowUpRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**InlineObject2**](InlineObject2.md)>
+
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The task&#39;s list row after the change. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+| **409** | An error, in the gateway&#39;s words. |  -  |
 | **403** | The caller lacks the token this route needs. |  -  |
 
 

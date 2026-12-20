@@ -3,19 +3,22 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:chatpanel/src/model/kb_add_file.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
 part 'kb_add_request.g.dart';
 
-/// One source: `name` + `data`, or `path`, or `url`, or `text`.
+/// One source: `name` + `data`, or `path`, or `files`, or `url`, or `text`.
 ///
 /// Properties:
 /// * [name] - The file name (with `data`); the title for `text` when none is given.
 /// * [type] - A type hint (`pdf`, `docx`); the bytes decide.
 /// * [data] - The whole file, base64, at most 64 MB decoded.
 /// * [path] - A file or folder on this machine (token-gated).
+/// * [files] - Many files on this machine in one call (token-gated, gateway 0.200.0+): the base is indexed and written once for all of them. One that cannot be read, or that says the same as a document already there, is in `skipped` with why.
+/// * [embed] - With `files`: `false` answers once the words are indexed; vectors are made in the background (gateway 0.201.0+).
 /// * [recursive] - With a folder: walk subfolders.
 /// * [include] - With a folder: only these extensions (`*.pdf`, `.md`).
 /// * [url] - A public http(s) page, read as Markdown; a link to a video, as its transcript.
@@ -41,6 +44,14 @@ abstract class KbAddRequest implements Built<KbAddRequest, KbAddRequestBuilder> 
   /// A file or folder on this machine (token-gated).
   @BuiltValueField(wireName: r'path')
   String? get path;
+
+  /// Many files on this machine in one call (token-gated, gateway 0.200.0+): the base is indexed and written once for all of them. One that cannot be read, or that says the same as a document already there, is in `skipped` with why.
+  @BuiltValueField(wireName: r'files')
+  BuiltList<KbAddFile>? get files;
+
+  /// With `files`: `false` answers once the words are indexed; vectors are made in the background (gateway 0.201.0+).
+  @BuiltValueField(wireName: r'embed')
+  bool? get embed;
 
   /// With a folder: walk subfolders.
   @BuiltValueField(wireName: r'recursive')
@@ -79,6 +90,7 @@ abstract class KbAddRequest implements Built<KbAddRequest, KbAddRequestBuilder> 
 
   @BuiltValueHook(initializeBuilder: true)
   static void _defaults(KbAddRequestBuilder b) => b
+      ..embed = true
       ..recursive = true;
 
   @BuiltValueSerializer(custom: true)
@@ -123,6 +135,20 @@ class _$KbAddRequestSerializer implements PrimitiveSerializer<KbAddRequest> {
       yield serializers.serialize(
         object.path,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.files != null) {
+      yield r'files';
+      yield serializers.serialize(
+        object.files,
+        specifiedType: const FullType(BuiltList, [FullType(KbAddFile)]),
+      );
+    }
+    if (object.embed != null) {
+      yield r'embed';
+      yield serializers.serialize(
+        object.embed,
+        specifiedType: const FullType(bool),
       );
     }
     if (object.recursive != null) {
@@ -235,6 +261,22 @@ class _$KbAddRequestSerializer implements PrimitiveSerializer<KbAddRequest> {
           ) as String?;
           if (valueDes == null) continue;
           result.path = valueDes;
+          break;
+        case r'files':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(KbAddFile)]),
+          ) as BuiltList<KbAddFile>?;
+          if (valueDes == null) continue;
+          result.files.replace(valueDes);
+          break;
+        case r'embed':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.embed = valueDes;
           break;
         case r'recursive':
           final valueDes = serializers.deserialize(

@@ -27,9 +27,9 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.RoutinePatch
-import net.chatpanel.sdk.models.RoutineCreateBudget
 import net.chatpanel.sdk.models.Schedule
 import net.chatpanel.sdk.models.TaskApprovals
+import net.chatpanel.sdk.models.TasksFollowUpRequestBudget
 
 class RoutinePatchTest : ShouldSpec() {
     init {

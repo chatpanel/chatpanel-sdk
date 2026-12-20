@@ -14,6 +14,7 @@ part 'kb_embed_response.g.dart';
 ///
 /// Properties:
 /// * [embedded] 
+/// * [left] - Passages still without a vector: a call works for about two minutes, the rest goes on in the background; ask again to wait for more (gateway 0.204.1+).
 /// * [vectors] 
 /// * [model] 
 /// * [dims] 
@@ -23,6 +24,10 @@ part 'kb_embed_response.g.dart';
 abstract class KbEmbedResponse implements Built<KbEmbedResponse, KbEmbedResponseBuilder> {
   @BuiltValueField(wireName: r'embedded')
   int get embedded;
+
+  /// Passages still without a vector: a call works for about two minutes, the rest goes on in the background; ask again to wait for more (gateway 0.204.1+).
+  @BuiltValueField(wireName: r'left')
+  int? get left;
 
   @BuiltValueField(wireName: r'vectors')
   int get vectors;
@@ -68,6 +73,13 @@ class _$KbEmbedResponseSerializer implements PrimitiveSerializer<KbEmbedResponse
       object.embedded,
       specifiedType: const FullType(int),
     );
+    if (object.left != null) {
+      yield r'left';
+      yield serializers.serialize(
+        object.left,
+        specifiedType: const FullType(int),
+      );
+    }
     yield r'vectors';
     yield serializers.serialize(
       object.vectors,
@@ -128,6 +140,14 @@ class _$KbEmbedResponseSerializer implements PrimitiveSerializer<KbEmbedResponse
             specifiedType: const FullType(int),
           ) as int;
           result.embedded = valueDes;
+          break;
+        case r'left':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.left = valueDes;
           break;
         case r'vectors':
           final valueDes = serializers.deserialize(

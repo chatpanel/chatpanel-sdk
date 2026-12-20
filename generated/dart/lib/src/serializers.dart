@@ -171,10 +171,12 @@ import 'package:chatpanel/src/model/kb_access_agents.dart';
 import 'package:chatpanel/src/model/kb_access_request.dart';
 import 'package:chatpanel/src/model/kb_access_request_agents.dart';
 import 'package:chatpanel/src/model/kb_access_response.dart';
+import 'package:chatpanel/src/model/kb_add_file.dart';
 import 'package:chatpanel/src/model/kb_add_request.dart';
 import 'package:chatpanel/src/model/kb_add_response.dart';
 import 'package:chatpanel/src/model/kb_add_response_added_inner.dart';
 import 'package:chatpanel/src/model/kb_add_response_skipped_inner.dart';
+import 'package:chatpanel/src/model/kb_add_response_unchanged_inner.dart';
 import 'package:chatpanel/src/model/kb_add_running.dart';
 import 'package:chatpanel/src/model/kb_card.dart';
 import 'package:chatpanel/src/model/kb_card_health_inner.dart';
@@ -183,11 +185,38 @@ import 'package:chatpanel/src/model/kb_card_strip_inner.dart';
 import 'package:chatpanel/src/model/kb_card_team.dart';
 import 'package:chatpanel/src/model/kb_card_team_freshness.dart';
 import 'package:chatpanel/src/model/kb_card_types_inner.dart';
+import 'package:chatpanel/src/model/kb_cell_cite.dart';
+import 'package:chatpanel/src/model/kb_changes.dart';
+import 'package:chatpanel/src/model/kb_changes_answers.dart';
+import 'package:chatpanel/src/model/kb_changes_answers_changed_inner.dart';
+import 'package:chatpanel/src/model/kb_changes_documents_inner.dart';
+import 'package:chatpanel/src/model/kb_changes_plan.dart';
+import 'package:chatpanel/src/model/kb_changes_plan_ask_inner.dart';
+import 'package:chatpanel/src/model/kb_changes_request.dart';
+import 'package:chatpanel/src/model/kb_changes_request_since.dart';
+import 'package:chatpanel/src/model/kb_changes_schema.dart';
+import 'package:chatpanel/src/model/kb_changes_schema_changed_inner.dart';
 import 'package:chatpanel/src/model/kb_create_request.dart';
 import 'package:chatpanel/src/model/kb_document.dart';
+import 'package:chatpanel/src/model/kb_document_pictures.dart';
 import 'package:chatpanel/src/model/kb_document_source.dart';
+import 'package:chatpanel/src/model/kb_document_tables.dart';
 import 'package:chatpanel/src/model/kb_documents.dart';
 import 'package:chatpanel/src/model/kb_embed_response.dart';
+import 'package:chatpanel/src/model/kb_extract_case.dart';
+import 'package:chatpanel/src/model/kb_extract_cite.dart';
+import 'package:chatpanel/src/model/kb_extract_field.dart';
+import 'package:chatpanel/src/model/kb_extract_frame.dart';
+import 'package:chatpanel/src/model/kb_extract_frame_field.dart';
+import 'package:chatpanel/src/model/kb_extract_request.dart';
+import 'package:chatpanel/src/model/kb_extract_request_cases_inner.dart';
+import 'package:chatpanel/src/model/kb_extract_request_steps.dart';
+import 'package:chatpanel/src/model/kb_extract_response.dart';
+import 'package:chatpanel/src/model/kb_extract_result.dart';
+import 'package:chatpanel/src/model/kb_extract_result_cases_inner.dart';
+import 'package:chatpanel/src/model/kb_extract_result_trace.dart';
+import 'package:chatpanel/src/model/kb_extract_value.dart';
+import 'package:chatpanel/src/model/kb_extract_value_via.dart';
 import 'package:chatpanel/src/model/kb_filters.dart';
 import 'package:chatpanel/src/model/kb_graph_request.dart';
 import 'package:chatpanel/src/model/kb_graph_response.dart';
@@ -196,14 +225,21 @@ import 'package:chatpanel/src/model/kb_graph_response_next_inner.dart';
 import 'package:chatpanel/src/model/kb_graph_response_node.dart';
 import 'package:chatpanel/src/model/kb_graph_response_passages_inner.dart';
 import 'package:chatpanel/src/model/kb_graph_response_path_inner.dart';
+import 'package:chatpanel/src/model/kb_guide.dart';
+import 'package:chatpanel/src/model/kb_guide_mark.dart';
 import 'package:chatpanel/src/model/kb_instructions.dart';
 import 'package:chatpanel/src/model/kb_instructions_request.dart';
 import 'package:chatpanel/src/model/kb_instructions_response.dart';
 import 'package:chatpanel/src/model/kb_items.dart';
 import 'package:chatpanel/src/model/kb_items_items_inner.dart';
+import 'package:chatpanel/src/model/kb_known_value.dart';
 import 'package:chatpanel/src/model/kb_list.dart';
 import 'package:chatpanel/src/model/kb_list_kbs_inner.dart';
 import 'package:chatpanel/src/model/kb_list_remote_inner.dart';
+import 'package:chatpanel/src/model/kb_mark.dart';
+import 'package:chatpanel/src/model/kb_marks_request.dart';
+import 'package:chatpanel/src/model/kb_marks_response.dart';
+import 'package:chatpanel/src/model/kb_need.dart';
 import 'package:chatpanel/src/model/kb_note.dart';
 import 'package:chatpanel/src/model/kb_note_request.dart';
 import 'package:chatpanel/src/model/kb_note_response.dart';
@@ -217,6 +253,12 @@ import 'package:chatpanel/src/model/kb_page_strip.dart';
 import 'package:chatpanel/src/model/kb_page_strip_pages_inner.dart';
 import 'package:chatpanel/src/model/kb_page_strip_pages_inner_forms.dart';
 import 'package:chatpanel/src/model/kb_passage.dart';
+import 'package:chatpanel/src/model/kb_pictures_request.dart';
+import 'package:chatpanel/src/model/kb_pictures_response.dart';
+import 'package:chatpanel/src/model/kb_policy.dart';
+import 'package:chatpanel/src/model/kb_policy_response.dart';
+import 'package:chatpanel/src/model/kb_prefer_group.dart';
+import 'package:chatpanel/src/model/kb_prefer_group_one_of.dart';
 import 'package:chatpanel/src/model/kb_record_counts.dart';
 import 'package:chatpanel/src/model/kb_research_request.dart';
 import 'package:chatpanel/src/model/kb_research_response.dart';
@@ -226,17 +268,34 @@ import 'package:chatpanel/src/model/kb_research_response_frame.dart';
 import 'package:chatpanel/src/model/kb_research_response_hits_inner.dart';
 import 'package:chatpanel/src/model/kb_reveal_request.dart';
 import 'package:chatpanel/src/model/kb_reveal_response.dart';
+import 'package:chatpanel/src/model/kb_run.dart';
+import 'package:chatpanel/src/model/kb_score.dart';
+import 'package:chatpanel/src/model/kb_score_request.dart';
+import 'package:chatpanel/src/model/kb_score_request_known_inner.dart';
+import 'package:chatpanel/src/model/kb_score_rows_inner.dart';
 import 'package:chatpanel/src/model/kb_search_request.dart';
 import 'package:chatpanel/src/model/kb_search_response.dart';
 import 'package:chatpanel/src/model/kb_search_response_lanes.dart';
+import 'package:chatpanel/src/model/kb_standing.dart';
+import 'package:chatpanel/src/model/kb_statement.dart';
+import 'package:chatpanel/src/model/kb_statement_numbers.dart';
 import 'package:chatpanel/src/model/kb_status.dart';
 import 'package:chatpanel/src/model/kb_status_response.dart';
+import 'package:chatpanel/src/model/kb_table.dart';
+import 'package:chatpanel/src/model/kb_table_cell.dart';
+import 'package:chatpanel/src/model/kb_table_note.dart';
+import 'package:chatpanel/src/model/kb_unread.dart';
+import 'package:chatpanel/src/model/kb_versions.dart';
+import 'package:chatpanel/src/model/kb_versions_works_inner.dart';
+import 'package:chatpanel/src/model/kb_versions_works_inner_versions_inner.dart';
 import 'package:chatpanel/src/model/kb_whole_graph.dart';
 import 'package:chatpanel/src/model/kb_whole_graph_communities_inner.dart';
 import 'package:chatpanel/src/model/kb_whole_graph_edges_inner.dart';
 import 'package:chatpanel/src/model/kb_whole_graph_items_inner.dart';
 import 'package:chatpanel/src/model/kb_whole_graph_nodes_inner.dart';
 import 'package:chatpanel/src/model/kb_whole_graph_total.dart';
+import 'package:chatpanel/src/model/kb_word_count.dart';
+import 'package:chatpanel/src/model/kb_word_count_forms_inner.dart';
 import 'package:chatpanel/src/model/knowledge_rename_request.dart';
 import 'package:chatpanel/src/model/knowledge_sync200_response.dart';
 import 'package:chatpanel/src/model/knowledge_sync_request.dart';
@@ -316,7 +375,6 @@ import 'package:chatpanel/src/model/retrieval_search_alias200_response_data_inne
 import 'package:chatpanel/src/model/routine.dart';
 import 'package:chatpanel/src/model/routine_budget.dart';
 import 'package:chatpanel/src/model/routine_create.dart';
-import 'package:chatpanel/src/model/routine_create_budget.dart';
 import 'package:chatpanel/src/model/routine_patch.dart';
 import 'package:chatpanel/src/model/routines_list200_response.dart';
 import 'package:chatpanel/src/model/routines_run200_response.dart';
@@ -356,6 +414,7 @@ import 'package:chatpanel/src/model/tailscale_state.dart';
 import 'package:chatpanel/src/model/tailscale_state_row.dart';
 import 'package:chatpanel/src/model/task.dart';
 import 'package:chatpanel/src/model/task_approvals.dart';
+import 'package:chatpanel/src/model/task_ask.dart';
 import 'package:chatpanel/src/model/task_browser.dart';
 import 'package:chatpanel/src/model/task_choice.dart';
 import 'package:chatpanel/src/model/task_create.dart';
@@ -365,7 +424,10 @@ import 'package:chatpanel/src/model/task_log_line.dart';
 import 'package:chatpanel/src/model/task_need.dart';
 import 'package:chatpanel/src/model/task_status.dart';
 import 'package:chatpanel/src/model/task_summary.dart';
+import 'package:chatpanel/src/model/task_turns_inner.dart';
 import 'package:chatpanel/src/model/tasks_answer_request.dart';
+import 'package:chatpanel/src/model/tasks_follow_up_request.dart';
+import 'package:chatpanel/src/model/tasks_follow_up_request_budget.dart';
 import 'package:chatpanel/src/model/tasks_get200_response.dart';
 import 'package:chatpanel/src/model/tasks_list200_response.dart';
 import 'package:chatpanel/src/model/tasks_resume_request.dart';
@@ -560,10 +622,12 @@ part 'serializers.g.dart';
   KbAccessRequest,
   KbAccessRequestAgents,
   KbAccessResponse,
+  KbAddFile,
   KbAddRequest,
   KbAddResponse,
   KbAddResponseAddedInner,
   KbAddResponseSkippedInner,
+  KbAddResponseUnchangedInner,
   KbAddRunning,
   KbCard,
   KbCardHealthInner,
@@ -572,11 +636,38 @@ part 'serializers.g.dart';
   KbCardTeam,
   KbCardTeamFreshness,
   KbCardTypesInner,
+  KbCellCite,
+  KbChanges,
+  KbChangesAnswers,
+  KbChangesAnswersChangedInner,
+  KbChangesDocumentsInner,
+  KbChangesPlan,
+  KbChangesPlanAskInner,
+  KbChangesRequest,
+  KbChangesRequestSince,
+  KbChangesSchema,
+  KbChangesSchemaChangedInner,
   KbCreateRequest,
   KbDocument,
+  KbDocumentPictures,
   KbDocumentSource,
+  KbDocumentTables,
   KbDocuments,
   KbEmbedResponse,
+  KbExtractCase,
+  KbExtractCite,
+  KbExtractField,
+  KbExtractFrame,
+  KbExtractFrameField,
+  KbExtractRequest,
+  KbExtractRequestCasesInner,
+  KbExtractRequestSteps,
+  KbExtractResponse,
+  KbExtractResult,
+  KbExtractResultCasesInner,
+  KbExtractResultTrace,
+  KbExtractValue,
+  KbExtractValueVia,
   KbFilters,
   KbGraphRequest,
   KbGraphResponse,
@@ -585,14 +676,21 @@ part 'serializers.g.dart';
   KbGraphResponseNode,
   KbGraphResponsePassagesInner,
   KbGraphResponsePathInner,
+  KbGuide,
+  KbGuideMark,
   KbInstructions,
   KbInstructionsRequest,
   KbInstructionsResponse,
   KbItems,
   KbItemsItemsInner,
+  KbKnownValue,
   KbList,
   KbListKbsInner,
   KbListRemoteInner,
+  KbMark,
+  KbMarksRequest,
+  KbMarksResponse,
+  KbNeed,
   KbNote,
   KbNoteRequest,
   KbNoteResponse,
@@ -606,6 +704,12 @@ part 'serializers.g.dart';
   KbPageStripPagesInner,
   KbPageStripPagesInnerForms,
   KbPassage,
+  KbPicturesRequest,
+  KbPicturesResponse,
+  KbPolicy,
+  KbPolicyResponse,
+  KbPreferGroup,
+  KbPreferGroupOneOf,
   KbRecordCounts,
   KbResearchRequest,
   KbResearchResponse,
@@ -615,17 +719,34 @@ part 'serializers.g.dart';
   KbResearchResponseHitsInner,
   KbRevealRequest,
   KbRevealResponse,
+  KbRun,
+  KbScore,
+  KbScoreRequest,
+  KbScoreRequestKnownInner,
+  KbScoreRowsInner,
   KbSearchRequest,
   KbSearchResponse,
   KbSearchResponseLanes,
+  KbStanding,
+  KbStatement,
+  KbStatementNumbers,
   KbStatus,
   KbStatusResponse,
+  KbTable,
+  KbTableCell,
+  KbTableNote,
+  KbUnread,
+  KbVersions,
+  KbVersionsWorksInner,
+  KbVersionsWorksInnerVersionsInner,
   KbWholeGraph,
   KbWholeGraphCommunitiesInner,
   KbWholeGraphEdgesInner,
   KbWholeGraphItemsInner,
   KbWholeGraphNodesInner,
   KbWholeGraphTotal,
+  KbWordCount,
+  KbWordCountFormsInner,
   KnowledgeRenameRequest,
   KnowledgeSync200Response,
   KnowledgeSyncRequest,
@@ -705,7 +826,6 @@ part 'serializers.g.dart';
   Routine,
   RoutineBudget,
   RoutineCreate,
-  RoutineCreateBudget,
   RoutinePatch,
   RoutinesList200Response,
   RoutinesRun200Response,
@@ -745,6 +865,7 @@ part 'serializers.g.dart';
   TailscaleStateRow,
   Task,
   TaskApprovals,
+  TaskAsk,
   TaskBrowser,
   TaskChoice,
   TaskCreate,
@@ -754,7 +875,10 @@ part 'serializers.g.dart';
   TaskNeed,
   TaskStatus,
   TaskSummary,
+  TaskTurnsInner,
   TasksAnswerRequest,
+  TasksFollowUpRequest,
+  TasksFollowUpRequestBudget,
   TasksGet200Response,
   TasksList200Response,
   TasksResumeRequest,
@@ -803,6 +927,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<ResearchResponseReadInnerSpeakersInner>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbWordCount)]),
+        () => ListBuilder<KbWordCount>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(RetrievalSearchAlias200ResponseDataInner)]),
         () => ListBuilder<RetrievalSearchAlias200ResponseDataInner>(),
       )
@@ -811,8 +939,16 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<Skill>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbExtractValue)]),
+        () => ListBuilder<KbExtractValue>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(TeamRun)]),
         () => ListBuilder<TeamRun>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbGuideMark)]),
+        () => ListBuilder<KbGuideMark>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(QuarantinedSkill)]),
@@ -827,6 +963,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<KbListKbsInner>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbStatement)]),
+        () => ListBuilder<KbStatement>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(BuiltMap, [FullType(String), FullType(JsonObject)])]),
         () => ListBuilder<BuiltMap<String, JsonObject>>(),
       )
@@ -837,6 +977,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ExtractContextResponseReadInner)]),
         () => ListBuilder<ExtractContextResponseReadInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbScoreRequestKnownInner)]),
+        () => ListBuilder<KbScoreRequestKnownInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType.nullable(String)]),
@@ -871,6 +1015,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<String>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbAddFile)]),
+        () => ListBuilder<KbAddFile>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(AgentCardSupportedInterfacesInner)]),
         () => ListBuilder<AgentCardSupportedInterfacesInner>(),
       )
@@ -885,6 +1033,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbWholeGraphEdgesInner)]),
         () => ListBuilder<KbWholeGraphEdgesInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbPreferGroup)]),
+        () => ListBuilder<KbPreferGroup>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbResearchResponseHitsInner)]),
@@ -903,8 +1055,20 @@ Serializers serializers = (_$serializers.toBuilder()
         () => MapBuilder<String, String>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbTableNote)]),
+        () => ListBuilder<KbTableNote>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbVersionsWorksInner)]),
+        () => ListBuilder<KbVersionsWorksInner>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbAddResponseSkippedInner)]),
         () => ListBuilder<KbAddResponseSkippedInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbNeed)]),
+        () => ListBuilder<KbNeed>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(Context)]),
@@ -915,12 +1079,24 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<TaskLogLine>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbVersionsWorksInnerVersionsInner)]),
+        () => ListBuilder<KbVersionsWorksInnerVersionsInner>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(Capability)]),
         () => ListBuilder<Capability>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbTableCell)]),
+        () => ListBuilder<KbTableCell>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType(num)]),
         () => MapBuilder<String, num>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbExtractRequestCasesInner)]),
+        () => ListBuilder<KbExtractRequestCasesInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(SearchTrailAsk)]),
@@ -971,6 +1147,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => MapBuilder<String, PrefSection>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbExtractField)]),
+        () => ListBuilder<KbExtractField>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbPageStripPagesInner)]),
         () => ListBuilder<KbPageStripPagesInner>(),
       )
@@ -987,6 +1167,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<Routine>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbUnread)]),
+        () => ListBuilder<KbUnread>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ContextProviderEdit)]),
         () => ListBuilder<ContextProviderEdit>(),
       )
@@ -999,8 +1183,16 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<RerankResult>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbMark)]),
+        () => ListBuilder<KbMark>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(String)]),
         () => ListBuilder<String>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbExtractResultCasesInner)]),
+        () => ListBuilder<KbExtractResultCasesInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(RunEvent)]),
@@ -1031,6 +1223,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<ChatCompletionChoicesInner>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbGuide)]),
+        () => ListBuilder<KbGuide>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(DecideQuestionOptionsInner)]),
         () => ListBuilder<DecideQuestionOptionsInner>(),
       )
@@ -1041,6 +1237,14 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(TaskChoice)]),
         () => ListBuilder<TaskChoice>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbKnownValue)]),
+        () => ListBuilder<KbKnownValue>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbAddResponseUnchangedInner)]),
+        () => ListBuilder<KbAddResponseUnchangedInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(Memory)]),
@@ -1073,6 +1277,14 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(Destination)]),
         () => ListBuilder<Destination>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(TaskTurnsInner)]),
+        () => ListBuilder<TaskTurnsInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType.nullable(JsonObject)]),
+        () => ListBuilder<JsonObject>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ResearchResponseReadInner)]),
@@ -1115,6 +1327,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<ExtractContextResponseSkippedInner>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbChangesPlanAskInner)]),
+        () => ListBuilder<KbChangesPlanAskInner>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ExtractOutlineEntry)]),
         () => ListBuilder<ExtractOutlineEntry>(),
       )
@@ -1137,6 +1353,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(CloudProfileListProfilesInner)]),
         () => ListBuilder<CloudProfileListProfilesInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbScoreRowsInner)]),
+        () => ListBuilder<KbScoreRowsInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(Project)]),
@@ -1167,16 +1387,32 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<KbCardTypesInner>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbChangesDocumentsInner)]),
+        () => ListBuilder<KbChangesDocumentsInner>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType(FusionListKindsValue)]),
         () => MapBuilder<String, FusionListKindsValue>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbExtractCite)]),
+        () => ListBuilder<KbExtractCite>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(WebSearchResult)]),
         () => ListBuilder<WebSearchResult>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbWordCountFormsInner)]),
+        () => ListBuilder<KbWordCountFormsInner>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ResearchResponseGroupsInner)]),
         () => ListBuilder<ResearchResponseGroupsInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbChangesAnswersChangedInner)]),
+        () => ListBuilder<KbChangesAnswersChangedInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(int)]),
@@ -1197,6 +1433,14 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ChatCompletionChunkChoicesInner)]),
         () => ListBuilder<ChatCompletionChunkChoicesInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbChangesSchemaChangedInner)]),
+        () => ListBuilder<KbChangesSchemaChangedInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbExtractResult)]),
+        () => ListBuilder<KbExtractResult>(),
       )
       ..add(LinkStatus.serializer)
       ..add(SearchFilters.serializer)

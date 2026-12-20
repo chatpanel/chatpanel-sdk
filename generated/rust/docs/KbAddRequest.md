@@ -8,6 +8,8 @@ Name | Type | Description | Notes
 **r#type** | Option<**String**> | A type hint (`pdf`, `docx`); the bytes decide. | [optional]
 **data** | Option<**String**> | The whole file, base64, at most 64 MB decoded. | [optional]
 **path** | Option<**String**> | A file or folder on this machine (token-gated). | [optional]
+**files** | Option<[**Vec<models::KbAddFile>**](KbAddFile.md)> | Many files on this machine in one call (token-gated, gateway 0.200.0+): the base is indexed and written once for all of them. One that cannot be read, or that says the same as a document already there, is in `skipped` with why. | [optional]
+**embed** | Option<**bool**> | With `files`: `false` answers once the words are indexed; vectors are made in the background (gateway 0.201.0+). | [optional][default to true]
 **recursive** | Option<**bool**> | With a folder: walk subfolders. | [optional][default to true]
 **include** | Option<**Vec<String>**> | With a folder: only these extensions (`*.pdf`, `.md`). | [optional]
 **url** | Option<**String**> | A public http(s) page, read as Markdown; a link to a video, as its transcript. | [optional]

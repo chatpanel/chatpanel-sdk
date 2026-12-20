@@ -9,6 +9,6 @@ Name | Type | Description | Notes
 **approvals** | [**\ChatPanelSdk\Model\TaskApprovals**](TaskApprovals.md) |  | [optional]
 **model** | **string** | The model each run uses; absent means the gateway&#39;s tasks.model. | [optional]
 **on_missed** | **string** |  | [optional] [default to 'runOnce']
-**budget** | [**\ChatPanelSdk\Model\RoutineCreateBudget**](RoutineCreateBudget.md) |  | [optional]
+**budget** | [**\ChatPanelSdk\Model\TasksFollowUpRequestBudget**](TasksFollowUpRequestBudget.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

@@ -5,7 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:chatpanel/src/model/task_approvals.dart';
 import 'package:built_collection/built_collection.dart';
-import 'package:chatpanel/src/model/routine_create_budget.dart';
+import 'package:chatpanel/src/model/tasks_follow_up_request_budget.dart';
 import 'package:chatpanel/src/model/schedule.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -45,7 +45,7 @@ abstract class RoutinePatch implements Built<RoutinePatch, RoutinePatchBuilder> 
   bool? get enabled;
 
   @BuiltValueField(wireName: r'budget')
-  RoutineCreateBudget? get budget;
+  TasksFollowUpRequestBudget? get budget;
 
   RoutinePatch._();
 
@@ -116,7 +116,7 @@ class _$RoutinePatchSerializer implements PrimitiveSerializer<RoutinePatch> {
       yield r'budget';
       yield serializers.serialize(
         object.budget,
-        specifiedType: const FullType(RoutineCreateBudget),
+        specifiedType: const FullType(TasksFollowUpRequestBudget),
       );
     }
   }
@@ -193,8 +193,8 @@ class _$RoutinePatchSerializer implements PrimitiveSerializer<RoutinePatch> {
         case r'budget':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType.nullable(RoutineCreateBudget),
-          ) as RoutineCreateBudget?;
+            specifiedType: const FullType.nullable(TasksFollowUpRequestBudget),
+          ) as TasksFollowUpRequestBudget?;
           if (valueDes == null) continue;
           result.budget.replace(valueDes);
           break;
