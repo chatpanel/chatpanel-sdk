@@ -265,10 +265,21 @@ class CapabilityStats(TypedDict, total=False):
     charsPerSec: NotRequired[Union[float, None]]
 
 
+class KeptAudio(TypedDict, total=False):
+    """KeptAudio"""
+    count: int  # Sessions kept.
+    bytes: int  # Their size on disk.
+    folder: str  # Where they are, on this computer.
+    open: int  # Kept sessions still being recorded.
+    sessions: List[Dict[str, Any]]  # Newest first (at most 200).
+
+
 class DictationEditRequest(TypedDict, total=False):
     """DictationEditRequest"""
     utterance: str  # One finished utterance from speech-to-text, as heard (up to 2,000 characters).
     text: NotRequired[str]  # What this dictation wrote so far; only its last 4,000 characters are read.
+    session: NotRequired[str]  # The speech session the utterance was heard on. When that session is kept (opened with `keep: true`), the decision — the line heard, the command, what the shared rules type — is written beside its audio; nothing is written for one that is not kept.
+    capture: NotRequired[Literal["dictation", "room", "meeting"]]  # Where the utterance was said, for the kept record's typed text (events dictation-edit.js). Absent: dictation.
 
 
 class DictationEditDecision(TypedDict, total=False):

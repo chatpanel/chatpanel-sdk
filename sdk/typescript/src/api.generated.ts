@@ -101,6 +101,8 @@ export const OPERATIONS = {
   "capabilities.detect": { id: "capabilities.detect", method: "POST", path: "/v1/detect", auth: "open", since: "0.13.0", stream: null, pathParams: [], queryParams: [] },
   "capabilities.dictationEditStatus": { id: "capabilities.dictationEditStatus", method: "GET", path: "/v1/dictation/edit", auth: "open", since: "0.173.5", stream: null, pathParams: [], queryParams: [] },
   "capabilities.dictationEdit": { id: "capabilities.dictationEdit", method: "POST", path: "/v1/dictation/edit", auth: "open", since: "0.173.0", stream: null, pathParams: [], queryParams: [] },
+  "capabilities.keptAudio": { id: "capabilities.keptAudio", method: "GET", path: "/v1/stt/kept", auth: "token", since: "0.230.0", stream: null, pathParams: [], queryParams: [] },
+  "capabilities.deleteKeptAudio": { id: "capabilities.deleteKeptAudio", method: "DELETE", path: "/v1/stt/kept", auth: "token", since: "0.230.0", stream: null, pathParams: [], queryParams: [] },
   "capabilities.rerank": { id: "capabilities.rerank", method: "POST", path: "/v1/rerank", auth: "open", since: "0.20.0", stream: null, pathParams: [], queryParams: [] },
   "capabilities.decide": { id: "capabilities.decide", method: "POST", path: "/v1/decide", auth: "open", since: "0.20.0", stream: null, pathParams: [], queryParams: [] },
   "retrieval.search": { id: "retrieval.search", method: "POST", path: "/v1/search", auth: "open", since: "0.15.0", stream: null, pathParams: [], queryParams: [] },
@@ -929,6 +931,18 @@ export class CapabilitiesApi {
   /** What a finished dictation utterance does — words to write, or an edit — decided in milliseconds. ChatPanel's narrow model (ChatPanel/dictation-edit-mmbert-small on Hugging Face, MIT) reads one finished utterance with the end of what was written and classifies it: `text` (the usual case), `scratch`, `replace`, `change`, `rename_speaker`, `language`, `transform` (a rewrite request) or `transform_stop`. It never generates text: the words of an edit are the utterance's own. The CLIENT applies the decision with `@chatpanel/events` `dictation-edit.js`, whose rules keep what was heard (nothing removed by voice in a room or a meeting, a large removal asks first, the original kept for Undo). The first request starts the engine (a one-time download); until it is ready, when `dictationEdit.enabled` is false, and on any failure the answer is `text` — the words written as heard. The npm gateway runs the model; the standalone binary answers `text` with `state: error`. — Gateway 0.173.0+. */
   dictationEdit(body: T.DictationEditRequest, opts?: RequestOptions): Promise<T.DictationEditResponse> {
     return this.rt.request(OPERATIONS["capabilities.dictationEdit"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** The audio the person chose to keep — how much, and where. With Settings › Speech "Keep the audio of recordings and dictations" on (off unless turned on), a client opens each speech session with `keep: true` and the gateway keeps that session on this computer: `audio.wav` (16 kHz mono), `events.jsonl` (its lines and the voice edits decided on it) and `session.json`, one folder per session under `folder` (0700, files 0600; never in a backup or a sync, never sent anywhere). Counts, sizes and paths — never the audio or the words. Local only: it describes files on this computer. — Requires the gateway token. Gateway 0.230.0+. */
+  keptAudio(opts?: RequestOptions): Promise<T.KeptAudio> {
+    return this.rt.request(OPERATIONS["capabilities.keptAudio"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Delete all the kept audio. Removes every kept session's folder. A session still being recorded is not cut: it is counted in `skipped` and kept until it ends. Local only. — Requires the gateway token. Gateway 0.230.0+. */
+  deleteKeptAudio(opts?: RequestOptions): Promise<{
+    ok: boolean;
+    deleted: number;
+    skipped: number;
+  }> {
+    return this.rt.request(OPERATIONS["capabilities.deleteKeptAudio"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
   }
   /** Order documents by relevance to a query — a cross-encoder, no language model. The Cohere / Jina rerank shape, served BY PROXY: the gateway forwards to the reranker it is pointed at — the `reranker` container started under Settings › Runtime (Text Embeddings Inference with `BAAI/bge-reranker-v2-m3`, loopback-only), or the server `capabilities.rerank` names — through the adapter that speaks its wire, and validates the answer against the contract before it leaves (a wrong shape is 502 `bad_shape`, never a bad order). `budgetMs` is refused (503 `over_budget`) from the gateway's own latency record before dialling. 404 `no_provider` until a provider is configured; 503 `provider_unavailable` when it does not answer. `GET /v1/capabilities` lists it only while configured. — Gateway 0.20.0+. */
   rerank(body: T.RerankRequest, opts?: RequestOptions): Promise<T.RerankResponse> {
