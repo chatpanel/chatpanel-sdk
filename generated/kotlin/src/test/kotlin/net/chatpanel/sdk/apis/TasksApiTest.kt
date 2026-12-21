@@ -35,6 +35,8 @@ import net.chatpanel.sdk.models.TasksAnswerRequest
 import net.chatpanel.sdk.models.TasksFollowUpRequest
 import net.chatpanel.sdk.models.TasksGet200Response
 import net.chatpanel.sdk.models.TasksList200Response
+import net.chatpanel.sdk.models.TasksOpenBrowser200Response
+import net.chatpanel.sdk.models.TasksOpenBrowserRequest
 import net.chatpanel.sdk.models.TasksResumeRequest
 import net.chatpanel.sdk.models.TasksSetApprovalsRequest
 import net.chatpanel.sdk.models.TasksShowRequest
@@ -100,6 +102,14 @@ class TasksApiTest : ShouldSpec() {
             // uncomment below to test tasksList
             //val limit : kotlin.Int = 56 // kotlin.Int | 
             //val result : TasksList200Response = apiInstance.tasksList(limit)
+            //result shouldBe ("TODO")
+        }
+
+        // to test tasksOpenBrowser
+        should("test tasksOpenBrowser") {
+            // uncomment below to test tasksOpenBrowser
+            //val tasksOpenBrowserRequest : TasksOpenBrowserRequest =  // TasksOpenBrowserRequest | 
+            //val result : TasksOpenBrowser200Response = apiInstance.tasksOpenBrowser(tasksOpenBrowserRequest)
             //result shouldBe ("TODO")
         }
 

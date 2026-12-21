@@ -35,6 +35,7 @@ import com.squareup.moshi.JsonClass
  * @param headless 
  * @param tabs 
  * @param reason 
+ * @param signIn Gateway 0.229.0+: the window opened for the person to sign in is still held open.
  */
 
 
@@ -54,7 +55,11 @@ data class AgentBrowserStatus (
     val tabs: kotlin.Int? = null,
 
     @Json(name = "reason")
-    val reason: kotlin.String? = null
+    val reason: kotlin.String? = null,
+
+    /* Gateway 0.229.0+: the window opened for the person to sign in is still held open. */
+    @Json(name = "signIn")
+    val signIn: kotlin.Boolean? = null
 
 ) {
 

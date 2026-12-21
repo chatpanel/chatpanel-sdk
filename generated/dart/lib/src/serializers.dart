@@ -430,6 +430,8 @@ import 'package:chatpanel/src/model/tasks_follow_up_request.dart';
 import 'package:chatpanel/src/model/tasks_follow_up_request_budget.dart';
 import 'package:chatpanel/src/model/tasks_get200_response.dart';
 import 'package:chatpanel/src/model/tasks_list200_response.dart';
+import 'package:chatpanel/src/model/tasks_open_browser200_response.dart';
+import 'package:chatpanel/src/model/tasks_open_browser_request.dart';
 import 'package:chatpanel/src/model/tasks_resume_request.dart';
 import 'package:chatpanel/src/model/tasks_set_approvals_request.dart';
 import 'package:chatpanel/src/model/tasks_show_request.dart';
@@ -881,6 +883,8 @@ part 'serializers.g.dart';
   TasksFollowUpRequestBudget,
   TasksGet200Response,
   TasksList200Response,
+  TasksOpenBrowser200Response,
+  TasksOpenBrowserRequest,
   TasksResumeRequest,
   TasksSetApprovalsRequest,
   TasksShowRequest,

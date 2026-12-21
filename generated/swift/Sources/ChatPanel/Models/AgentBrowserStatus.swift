@@ -15,13 +15,16 @@ public struct AgentBrowserStatus: Sendable, Codable, Hashable {
     public var headless: Bool?
     public var tabs: Int?
     public var reason: String?
+    /** Gateway 0.229.0+: the window opened for the person to sign in is still held open. */
+    public var signIn: Bool?
 
-    public init(available: Bool? = nil, running: Bool? = nil, headless: Bool? = nil, tabs: Int? = nil, reason: String? = nil) {
+    public init(available: Bool? = nil, running: Bool? = nil, headless: Bool? = nil, tabs: Int? = nil, reason: String? = nil, signIn: Bool? = nil) {
         self.available = available
         self.running = running
         self.headless = headless
         self.tabs = tabs
         self.reason = reason
+        self.signIn = signIn
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -30,6 +33,7 @@ public struct AgentBrowserStatus: Sendable, Codable, Hashable {
         case headless
         case tabs
         case reason
+        case signIn
     }
 
     // Encodable protocol methods
@@ -41,6 +45,7 @@ public struct AgentBrowserStatus: Sendable, Codable, Hashable {
         try container.encodeIfPresent(headless, forKey: .headless)
         try container.encodeIfPresent(tabs, forKey: .tabs)
         try container.encodeIfPresent(reason, forKey: .reason)
+        try container.encodeIfPresent(signIn, forKey: .signIn)
     }
 }
 

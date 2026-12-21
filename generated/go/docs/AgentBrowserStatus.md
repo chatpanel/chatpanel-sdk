@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **Headless** | Pointer to **bool** |  | [optional] 
 **Tabs** | Pointer to **int32** |  | [optional] 
 **Reason** | Pointer to **string** |  | [optional] 
+**SignIn** | Pointer to **bool** | Gateway 0.229.0+: the window opened for the person to sign in is still held open. | [optional] 
 
 ## Methods
 
@@ -153,6 +154,31 @@ SetReason sets Reason field to given value.
 `func (o *AgentBrowserStatus) HasReason() bool`
 
 HasReason returns a boolean if a field has been set.
+
+### GetSignIn
+
+`func (o *AgentBrowserStatus) GetSignIn() bool`
+
+GetSignIn returns the SignIn field if non-nil, zero value otherwise.
+
+### GetSignInOk
+
+`func (o *AgentBrowserStatus) GetSignInOk() (*bool, bool)`
+
+GetSignInOk returns a tuple with the SignIn field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSignIn
+
+`func (o *AgentBrowserStatus) SetSignIn(v bool)`
+
+SetSignIn sets SignIn field to given value.
+
+### HasSignIn
+
+`func (o *AgentBrowserStatus) HasSignIn() bool`
+
+HasSignIn returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

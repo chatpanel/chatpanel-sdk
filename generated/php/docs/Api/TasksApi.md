@@ -13,6 +13,7 @@ All URIs are relative to http://127.0.0.1:4320, except if the operation defines 
 | [**tasksFollowUp()**](TasksApi.md#tasksFollowUp) | **POST** /v1/tasks/{taskId}/follow-up | Follow up an ended task in the same task — it runs again with these words. |
 | [**tasksGet()**](TasksApi.md#tasksGet) | **GET** /v1/tasks/{taskId} | One task — the whole record — goal, step log, what it waits on, its result — and its list row. |
 | [**tasksList()**](TasksApi.md#tasksList) | **GET** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log. |
+| [**tasksOpenBrowser()**](TasksApi.md#tasksOpenBrowser) | **POST** /v1/tasks/browser/open | Open the tasks&#39; own browser on this screen, to sign in to sites. |
 | [**tasksResume()**](TasksApi.md#tasksResume) | **POST** /v1/tasks/{taskId}/resume | Let a paused task go on, optionally with more budget. |
 | [**tasksScreen()**](TasksApi.md#tasksScreen) | **GET** /v1/tasks/{taskId}/screen | Watch — a picture of the task&#39;s browser tab now. |
 | [**tasksSetApprovals()**](TasksApi.md#tasksSetApprovals) | **POST** /v1/tasks/{taskId}/approvals | Change who says yes to the task&#39;s commits — ask, auto or never — read at its next commit. |
@@ -467,6 +468,71 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `tasksOpenBrowser()`
+
+```php
+tasksOpenBrowser($tasks_open_browser_request): \ChatPanelSdk\Model\TasksOpenBrowser200Response
+```
+
+Open the tasks' own browser on this screen, to sign in to sites.
+
+Starts the gateway's separate Chrome profile SHOWN (not headless) on `url`, or a blank page, so the person signs in to the sites tasks will use; the cookies stay in that profile. No task is needed. A running task's tab is kept and reopened where it was. Local only: it acts on this computer's screen. `url` must be an http(s) address, as a task's own browser_open.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure API key authorization: tokenHeader
+$config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setApiKey('X-ChatPanel-Token', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setApiKeyPrefix('X-ChatPanel-Token', 'Bearer');
+
+// Configure Bearer authorization: gatewayToken
+$config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new ChatPanelSdk\Api\TasksApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$tasks_open_browser_request = new \ChatPanelSdk\Model\TasksOpenBrowserRequest(); // \ChatPanelSdk\Model\TasksOpenBrowserRequest
+
+try {
+    $result = $apiInstance->tasksOpenBrowser($tasks_open_browser_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling TasksApi->tasksOpenBrowser: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tasks_open_browser_request** | [**\ChatPanelSdk\Model\TasksOpenBrowserRequest**](../Model/TasksOpenBrowserRequest.md)|  | [optional] |
+
+### Return type
+
+[**\ChatPanelSdk\Model\TasksOpenBrowser200Response**](../Model/TasksOpenBrowser200Response.md)
+
+### Authorization
+
+[tokenHeader](../../README.md#tokenHeader), [gatewayToken](../../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

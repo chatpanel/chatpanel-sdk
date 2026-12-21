@@ -329,6 +329,49 @@ open class TasksAPI {
     }
 
     /**
+     Open the tasks' own browser on this screen, to sign in to sites.
+     
+     - parameter tasksOpenBrowserRequest: (body)  (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: TasksOpenBrowser200Response
+     */
+    open class func tasksOpenBrowser(tasksOpenBrowserRequest: TasksOpenBrowserRequest? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> TasksOpenBrowser200Response {
+        return try await tasksOpenBrowserWithRequestBuilder(tasksOpenBrowserRequest: tasksOpenBrowserRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Open the tasks' own browser on this screen, to sign in to sites.
+     - POST /v1/tasks/browser/open
+     - Starts the gateway's separate Chrome profile SHOWN (not headless) on `url`, or a blank page, so the person signs in to the sites tasks will use; the cookies stay in that profile. No task is needed. A running task's tab is kept and reopened where it was. Local only: it acts on this computer's screen. `url` must be an http(s) address, as a task's own browser_open. 
+     - API Key:
+       - type: apiKey X-ChatPanel-Token (HEADER)
+       - name: tokenHeader
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter tasksOpenBrowserRequest: (body)  (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<TasksOpenBrowser200Response> 
+     */
+    open class func tasksOpenBrowserWithRequestBuilder(tasksOpenBrowserRequest: TasksOpenBrowserRequest? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<TasksOpenBrowser200Response> {
+        let localVariablePath = "/v1/tasks/browser/open"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: tasksOpenBrowserRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<TasksOpenBrowser200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Let a paused task go on, optionally with more budget.
      
      - parameter taskId: (path)  

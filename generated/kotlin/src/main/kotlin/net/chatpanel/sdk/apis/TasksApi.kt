@@ -35,6 +35,8 @@ import net.chatpanel.sdk.models.TasksAnswerRequest
 import net.chatpanel.sdk.models.TasksFollowUpRequest
 import net.chatpanel.sdk.models.TasksGet200Response
 import net.chatpanel.sdk.models.TasksList200Response
+import net.chatpanel.sdk.models.TasksOpenBrowser200Response
+import net.chatpanel.sdk.models.TasksOpenBrowserRequest
 import net.chatpanel.sdk.models.TasksResumeRequest
 import net.chatpanel.sdk.models.TasksSetApprovalsRequest
 import net.chatpanel.sdk.models.TasksShowRequest
@@ -582,6 +584,80 @@ open class TasksApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/tasks",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/tasks/browser/open
+     * Open the tasks&#39; own browser on this screen, to sign in to sites.
+     * Starts the gateway&#39;s separate Chrome profile SHOWN (not headless) on &#x60;url&#x60;, or a blank page, so the person signs in to the sites tasks will use; the cookies stay in that profile. No task is needed. A running task&#39;s tab is kept and reopened where it was. Local only: it acts on this computer&#39;s screen. &#x60;url&#x60; must be an http(s) address, as a task&#39;s own browser_open. 
+     * @param tasksOpenBrowserRequest  (optional)
+     * @return TasksOpenBrowser200Response
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun tasksOpenBrowser(tasksOpenBrowserRequest: TasksOpenBrowserRequest? = null) : TasksOpenBrowser200Response {
+        val localVarResponse = tasksOpenBrowserWithHttpInfo(tasksOpenBrowserRequest = tasksOpenBrowserRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as TasksOpenBrowser200Response
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/tasks/browser/open
+     * Open the tasks&#39; own browser on this screen, to sign in to sites.
+     * Starts the gateway&#39;s separate Chrome profile SHOWN (not headless) on &#x60;url&#x60;, or a blank page, so the person signs in to the sites tasks will use; the cookies stay in that profile. No task is needed. A running task&#39;s tab is kept and reopened where it was. Local only: it acts on this computer&#39;s screen. &#x60;url&#x60; must be an http(s) address, as a task&#39;s own browser_open. 
+     * @param tasksOpenBrowserRequest  (optional)
+     * @return ApiResponse<TasksOpenBrowser200Response?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun tasksOpenBrowserWithHttpInfo(tasksOpenBrowserRequest: TasksOpenBrowserRequest?) : ApiResponse<TasksOpenBrowser200Response?> {
+        val localVariableConfig = tasksOpenBrowserRequestConfig(tasksOpenBrowserRequest = tasksOpenBrowserRequest)
+
+        return request<TasksOpenBrowserRequest, TasksOpenBrowser200Response>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation tasksOpenBrowser
+     *
+     * @param tasksOpenBrowserRequest  (optional)
+     * @return RequestConfig
+     */
+    fun tasksOpenBrowserRequestConfig(tasksOpenBrowserRequest: TasksOpenBrowserRequest?) : RequestConfig<TasksOpenBrowserRequest> {
+        val localVariableBody = tasksOpenBrowserRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/tasks/browser/open",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

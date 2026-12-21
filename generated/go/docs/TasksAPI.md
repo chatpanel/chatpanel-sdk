@@ -11,6 +11,7 @@ Method | HTTP request | Description
 [**TasksFollowUp**](TasksAPI.md#TasksFollowUp) | **Post** /v1/tasks/{taskId}/follow-up | Follow up an ended task in the same task — it runs again with these words.
 [**TasksGet**](TasksAPI.md#TasksGet) | **Get** /v1/tasks/{taskId} | One task — the whole record — goal, step log, what it waits on, its result — and its list row.
 [**TasksList**](TasksAPI.md#TasksList) | **Get** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log.
+[**TasksOpenBrowser**](TasksAPI.md#TasksOpenBrowser) | **Post** /v1/tasks/browser/open | Open the tasks&#39; own browser on this screen, to sign in to sites.
 [**TasksResume**](TasksAPI.md#TasksResume) | **Post** /v1/tasks/{taskId}/resume | Let a paused task go on, optionally with more budget.
 [**TasksScreen**](TasksAPI.md#TasksScreen) | **Get** /v1/tasks/{taskId}/screen | Watch — a picture of the task&#39;s browser tab now.
 [**TasksSetApprovals**](TasksAPI.md#TasksSetApprovals) | **Post** /v1/tasks/{taskId}/approvals | Change who says yes to the task&#39;s commits — ask, auto or never — read at its next commit.
@@ -492,6 +493,72 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## TasksOpenBrowser
+
+> TasksOpenBrowser200Response TasksOpenBrowser(ctx).TasksOpenBrowserRequest(tasksOpenBrowserRequest).Execute()
+
+Open the tasks' own browser on this screen, to sign in to sites.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	tasksOpenBrowserRequest := *openapiclient.NewTasksOpenBrowserRequest() // TasksOpenBrowserRequest |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.TasksAPI.TasksOpenBrowser(context.Background()).TasksOpenBrowserRequest(tasksOpenBrowserRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `TasksAPI.TasksOpenBrowser``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `TasksOpenBrowser`: TasksOpenBrowser200Response
+	fmt.Fprintf(os.Stdout, "Response from `TasksAPI.TasksOpenBrowser`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiTasksOpenBrowserRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tasksOpenBrowserRequest** | [**TasksOpenBrowserRequest**](TasksOpenBrowserRequest.md) |  | 
+
+### Return type
+
+[**TasksOpenBrowser200Response**](TasksOpenBrowser200Response.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

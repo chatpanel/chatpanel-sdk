@@ -11,6 +11,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**tasksFollowUp**](TasksApi.md#tasksFollowUp) | **POST** /v1/tasks/{taskId}/follow-up | Follow up an ended task in the same task — it runs again with these words. |
 | [**tasksGet**](TasksApi.md#tasksGet) | **GET** /v1/tasks/{taskId} | One task — the whole record — goal, step log, what it waits on, its result — and its list row. |
 | [**tasksList**](TasksApi.md#tasksList) | **GET** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log. |
+| [**tasksOpenBrowser**](TasksApi.md#tasksOpenBrowser) | **POST** /v1/tasks/browser/open | Open the tasks&#39; own browser on this screen, to sign in to sites. |
 | [**tasksResume**](TasksApi.md#tasksResume) | **POST** /v1/tasks/{taskId}/resume | Let a paused task go on, optionally with more budget. |
 | [**tasksScreen**](TasksApi.md#tasksScreen) | **GET** /v1/tasks/{taskId}/screen | Watch — a picture of the task&#39;s browser tab now. |
 | [**tasksSetApprovals**](TasksApi.md#tasksSetApprovals) | **POST** /v1/tasks/{taskId}/approvals | Change who says yes to the task&#39;s commits — ask, auto or never — read at its next commit. |
@@ -413,6 +414,63 @@ apiInstance.accessTokenProvider = { "" }
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a id="tasksOpenBrowser"></a>
+# **tasksOpenBrowser**
+> TasksOpenBrowser200Response tasksOpenBrowser(tasksOpenBrowserRequest)
+
+Open the tasks&#39; own browser on this screen, to sign in to sites.
+
+Starts the gateway&#39;s separate Chrome profile SHOWN (not headless) on &#x60;url&#x60;, or a blank page, so the person signs in to the sites tasks will use; the cookies stay in that profile. No task is needed. A running task&#39;s tab is kept and reopened where it was. Local only: it acts on this computer&#39;s screen. &#x60;url&#x60; must be an http(s) address, as a task&#39;s own browser_open. 
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = TasksApi()
+val tasksOpenBrowserRequest : TasksOpenBrowserRequest =  // TasksOpenBrowserRequest | 
+try {
+    val result : TasksOpenBrowser200Response = apiInstance.tasksOpenBrowser(tasksOpenBrowserRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling TasksApi#tasksOpenBrowser")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling TasksApi#tasksOpenBrowser")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **tasksOpenBrowserRequest** | [**TasksOpenBrowserRequest**](TasksOpenBrowserRequest.md)|  | [optional] |
+
+### Return type
+
+[**TasksOpenBrowser200Response**](TasksOpenBrowser200Response.md)
+
+### Authorization
+
+
+Configure tokenHeader:
+    ApiClient.apiKey["X-ChatPanel-Token"] = ""
+    ApiClient.apiKeyPrefix["X-ChatPanel-Token"] = ""
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a id="tasksResume"></a>

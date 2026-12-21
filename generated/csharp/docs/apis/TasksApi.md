@@ -11,6 +11,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**TasksFollowUp**](TasksApi.md#tasksfollowup) | **POST** /v1/tasks/{taskId}/follow-up | Follow up an ended task in the same task — it runs again with these words. |
 | [**TasksGet**](TasksApi.md#tasksget) | **GET** /v1/tasks/{taskId} | One task — the whole record — goal, step log, what it waits on, its result — and its list row. |
 | [**TasksList**](TasksApi.md#taskslist) | **GET** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log. |
+| [**TasksOpenBrowser**](TasksApi.md#tasksopenbrowser) | **POST** /v1/tasks/browser/open | Open the tasks&#39; own browser on this screen, to sign in to sites. |
 | [**TasksResume**](TasksApi.md#tasksresume) | **POST** /v1/tasks/{taskId}/resume | Let a paused task go on, optionally with more budget. |
 | [**TasksScreen**](TasksApi.md#tasksscreen) | **GET** /v1/tasks/{taskId}/screen | Watch — a picture of the task&#39;s browser tab now. |
 | [**TasksSetApprovals**](TasksApi.md#taskssetapprovals) | **POST** /v1/tasks/{taskId}/approvals | Change who says yes to the task&#39;s commits — ask, auto or never — read at its next commit. |
@@ -280,6 +281,45 @@ Agent tasks, newest first, as list rows — no goal, no log.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Tasks, and whether the agent browser is there to run them. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="tasksopenbrowser"></a>
+# **TasksOpenBrowser**
+> TasksOpenBrowser200Response TasksOpenBrowser (TasksOpenBrowserRequest tasksOpenBrowserRequest = null)
+
+Open the tasks' own browser on this screen, to sign in to sites.
+
+Starts the gateway's separate Chrome profile SHOWN (not headless) on `url`, or a blank page, so the person signs in to the sites tasks will use; the cookies stay in that profile. No task is needed. A running task's tab is kept and reopened where it was. Local only: it acts on this computer's screen. `url` must be an http(s) address, as a task's own browser_open. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **tasksOpenBrowserRequest** | [**TasksOpenBrowserRequest**](TasksOpenBrowserRequest.md) |  | [optional]  |
+
+### Return type
+
+[**TasksOpenBrowser200Response**](TasksOpenBrowser200Response.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The window is open. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
 | **403** | The caller lacks the token this route needs. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)

@@ -63,5 +63,11 @@ class AgentBrowserStatusTest : ShouldSpec() {
             //modelInstance.reason shouldBe ("TODO")
         }
 
+        // to test the property `signIn` - Gateway 0.229.0+: the window opened for the person to sign in is still held open.
+        should("test signIn") {
+            // uncomment below to test the property
+            //modelInstance.signIn shouldBe ("TODO")
+        }
+
     }
 }

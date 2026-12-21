@@ -9,6 +9,7 @@
 | **headless** | **kotlin.Boolean** |  |  [optional] |
 | **tabs** | **kotlin.Int** |  |  [optional] |
 | **reason** | **kotlin.String** |  |  [optional] |
+| **signIn** | **kotlin.Boolean** | Gateway 0.229.0+: the window opened for the person to sign in is still held open. |  [optional] |
 
 
 

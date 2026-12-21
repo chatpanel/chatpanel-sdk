@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.84.0
+- API version: 0.85.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.84.0</version>
+  <version>0.85.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.84.0"
+compile "net.chatpanel:chatpanel-sdk:0.85.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.84.0.jar`
+- `target/chatpanel-sdk-0.85.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -484,6 +484,8 @@ Class | Method | HTTP request | Description
 *TasksApi* | [**tasksGetWithHttpInfo**](docs/TasksApi.md#tasksGetWithHttpInfo) | **GET** /v1/tasks/{taskId} | One task — the whole record — goal, step log, what it waits on, its result — and its list row.
 *TasksApi* | [**tasksList**](docs/TasksApi.md#tasksList) | **GET** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log.
 *TasksApi* | [**tasksListWithHttpInfo**](docs/TasksApi.md#tasksListWithHttpInfo) | **GET** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log.
+*TasksApi* | [**tasksOpenBrowser**](docs/TasksApi.md#tasksOpenBrowser) | **POST** /v1/tasks/browser/open | Open the tasks&#39; own browser on this screen, to sign in to sites.
+*TasksApi* | [**tasksOpenBrowserWithHttpInfo**](docs/TasksApi.md#tasksOpenBrowserWithHttpInfo) | **POST** /v1/tasks/browser/open | Open the tasks&#39; own browser on this screen, to sign in to sites.
 *TasksApi* | [**tasksResume**](docs/TasksApi.md#tasksResume) | **POST** /v1/tasks/{taskId}/resume | Let a paused task go on, optionally with more budget.
 *TasksApi* | [**tasksResumeWithHttpInfo**](docs/TasksApi.md#tasksResumeWithHttpInfo) | **POST** /v1/tasks/{taskId}/resume | Let a paused task go on, optionally with more budget.
 *TasksApi* | [**tasksScreen**](docs/TasksApi.md#tasksScreen) | **GET** /v1/tasks/{taskId}/screen | Watch — a picture of the task&#39;s browser tab now.
@@ -950,6 +952,8 @@ Class | Method | HTTP request | Description
  - [TasksFollowUpRequestBudget](docs/TasksFollowUpRequestBudget.md)
  - [TasksGet200Response](docs/TasksGet200Response.md)
  - [TasksList200Response](docs/TasksList200Response.md)
+ - [TasksOpenBrowser200Response](docs/TasksOpenBrowser200Response.md)
+ - [TasksOpenBrowserRequest](docs/TasksOpenBrowserRequest.md)
  - [TasksResumeRequest](docs/TasksResumeRequest.md)
  - [TasksSetApprovalsRequest](docs/TasksSetApprovalsRequest.md)
  - [TasksShowRequest](docs/TasksShowRequest.md)

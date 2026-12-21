@@ -18,6 +18,8 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**tasksGetWithHttpInfo**](TasksApi.md#tasksGetWithHttpInfo) | **GET** /v1/tasks/{taskId} | One task — the whole record — goal, step log, what it waits on, its result — and its list row. |
 | [**tasksList**](TasksApi.md#tasksList) | **GET** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log. |
 | [**tasksListWithHttpInfo**](TasksApi.md#tasksListWithHttpInfo) | **GET** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log. |
+| [**tasksOpenBrowser**](TasksApi.md#tasksOpenBrowser) | **POST** /v1/tasks/browser/open | Open the tasks&#39; own browser on this screen, to sign in to sites. |
+| [**tasksOpenBrowserWithHttpInfo**](TasksApi.md#tasksOpenBrowserWithHttpInfo) | **POST** /v1/tasks/browser/open | Open the tasks&#39; own browser on this screen, to sign in to sites. |
 | [**tasksResume**](TasksApi.md#tasksResume) | **POST** /v1/tasks/{taskId}/resume | Let a paused task go on, optionally with more budget. |
 | [**tasksResumeWithHttpInfo**](TasksApi.md#tasksResumeWithHttpInfo) | **POST** /v1/tasks/{taskId}/resume | Let a paused task go on, optionally with more budget. |
 | [**tasksScreen**](TasksApi.md#tasksScreen) | **GET** /v1/tasks/{taskId}/screen | Watch — a picture of the task&#39;s browser tab now. |
@@ -1154,6 +1156,168 @@ ApiResponse<[**TasksList200Response**](TasksList200Response.md)>
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Tasks, and whether the agent browser is there to run them. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+
+
+## tasksOpenBrowser
+
+> TasksOpenBrowser200Response tasksOpenBrowser(tasksOpenBrowserRequest)
+
+Open the tasks&#39; own browser on this screen, to sign in to sites.
+
+Starts the gateway&#39;s separate Chrome profile SHOWN (not headless) on &#x60;url&#x60;, or a blank page, so the person signs in to the sites tasks will use; the cookies stay in that profile. No task is needed. A running task&#39;s tab is kept and reopened where it was. Local only: it acts on this computer&#39;s screen. &#x60;url&#x60; must be an http(s) address, as a task&#39;s own browser_open. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.TasksApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        TasksApi apiInstance = new TasksApi(defaultClient);
+        TasksOpenBrowserRequest tasksOpenBrowserRequest = new TasksOpenBrowserRequest(); // TasksOpenBrowserRequest | 
+        try {
+            TasksOpenBrowser200Response result = apiInstance.tasksOpenBrowser(tasksOpenBrowserRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling TasksApi#tasksOpenBrowser");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **tasksOpenBrowserRequest** | [**TasksOpenBrowserRequest**](TasksOpenBrowserRequest.md)|  | [optional] |
+
+### Return type
+
+[**TasksOpenBrowser200Response**](TasksOpenBrowser200Response.md)
+
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The window is open. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+
+## tasksOpenBrowserWithHttpInfo
+
+> ApiResponse<TasksOpenBrowser200Response> tasksOpenBrowserWithHttpInfo(tasksOpenBrowserRequest)
+
+Open the tasks&#39; own browser on this screen, to sign in to sites.
+
+Starts the gateway&#39;s separate Chrome profile SHOWN (not headless) on &#x60;url&#x60;, or a blank page, so the person signs in to the sites tasks will use; the cookies stay in that profile. No task is needed. A running task&#39;s tab is kept and reopened where it was. Local only: it acts on this computer&#39;s screen. &#x60;url&#x60; must be an http(s) address, as a task&#39;s own browser_open. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.TasksApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        TasksApi apiInstance = new TasksApi(defaultClient);
+        TasksOpenBrowserRequest tasksOpenBrowserRequest = new TasksOpenBrowserRequest(); // TasksOpenBrowserRequest | 
+        try {
+            ApiResponse<TasksOpenBrowser200Response> response = apiInstance.tasksOpenBrowserWithHttpInfo(tasksOpenBrowserRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling TasksApi#tasksOpenBrowser");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **tasksOpenBrowserRequest** | [**TasksOpenBrowserRequest**](TasksOpenBrowserRequest.md)|  | [optional] |
+
+### Return type
+
+ApiResponse<[**TasksOpenBrowser200Response**](TasksOpenBrowser200Response.md)>
+
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The window is open. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
 | **403** | The caller lacks the token this route needs. |  -  |
 
 

@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.84.0
+  version: 0.85.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -1495,6 +1495,41 @@ paths:
       - tasks
       x-chatpanel-auth: token
       x-chatpanel-since: 0.187.0
+  /v1/tasks/browser/open:
+    post:
+      description: |
+        Starts the gateway's separate Chrome profile SHOWN (not headless) on `url`, or a blank page,
+        so the person signs in to the sites tasks will use; the cookies stay in that profile. No task
+        is needed. A running task's tab is kept and reopened where it was. Local only: it acts on this
+        computer's screen. `url` must be an http(s) address, as a task's own browser_open.
+      operationId: tasks.openBrowser
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/tasks_openBrowser_request"
+        required: false
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/tasks_openBrowser_200_response"
+          description: The window is open.
+        "400":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: "Open the tasks' own browser on this screen, to sign in to sites."
+      tags:
+      - tasks
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.229.0
   /v1/tasks/{taskId}:
     delete:
       operationId: tasks.delete
@@ -22289,6 +22324,7 @@ components:
         headless: true
         tabs: 7
         reason: reason
+        signIn: true
       properties:
         available:
           description: A Chromium-family browser is installed for tasks to use.
@@ -22301,6 +22337,10 @@ components:
           type: integer
         reason:
           type: string
+        signIn:
+          description: "Gateway 0.229.0+: the window opened for the person to sign\
+            \ in is still held open."
+          type: boolean
     TasksStreamEvent:
       properties:
         type:
@@ -23982,6 +24022,7 @@ components:
           headless: true
           tabs: 7
           reason: reason
+          signIn: true
       properties:
         ok:
           type: boolean
@@ -24128,6 +24169,36 @@ components:
           type: string
       required:
       - id
+    tasks_openBrowser_request:
+      properties:
+        url:
+          description: An https:// (or http://) address to open; blank opens an empty
+            page.
+          type: string
+    tasks_openBrowser_200_response:
+      example:
+        ok: true
+        shown: true
+        url: url
+        browser:
+          available: true
+          running: true
+          headless: true
+          tabs: 7
+          reason: reason
+          signIn: true
+      properties:
+        ok:
+          type: boolean
+        shown:
+          type: boolean
+        url:
+          type: string
+        browser:
+          $ref: "#/components/schemas/AgentBrowserStatus"
+      required:
+      - ok
+      - shown
     tasks_get_200_response:
       example:
         ok: true

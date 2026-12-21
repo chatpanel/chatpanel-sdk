@@ -16,6 +16,7 @@ part 'agent_browser_status.g.dart';
 /// * [headless] 
 /// * [tabs] 
 /// * [reason] 
+/// * [signIn] - Gateway 0.229.0+: the window opened for the person to sign in is still held open.
 @BuiltValue()
 abstract class AgentBrowserStatus implements Built<AgentBrowserStatus, AgentBrowserStatusBuilder> {
   /// A Chromium-family browser is installed for tasks to use.
@@ -33,6 +34,10 @@ abstract class AgentBrowserStatus implements Built<AgentBrowserStatus, AgentBrow
 
   @BuiltValueField(wireName: r'reason')
   String? get reason;
+
+  /// Gateway 0.229.0+: the window opened for the person to sign in is still held open.
+  @BuiltValueField(wireName: r'signIn')
+  bool? get signIn;
 
   AgentBrowserStatus._();
 
@@ -90,6 +95,13 @@ class _$AgentBrowserStatusSerializer implements PrimitiveSerializer<AgentBrowser
       yield serializers.serialize(
         object.reason,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.signIn != null) {
+      yield r'signIn';
+      yield serializers.serialize(
+        object.signIn,
+        specifiedType: const FullType(bool),
       );
     }
   }
@@ -154,6 +166,14 @@ class _$AgentBrowserStatusSerializer implements PrimitiveSerializer<AgentBrowser
           ) as String?;
           if (valueDes == null) continue;
           result.reason = valueDes;
+          break;
+        case r'signIn':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.signIn = valueDes;
           break;
         default:
           unhandled.add(key);

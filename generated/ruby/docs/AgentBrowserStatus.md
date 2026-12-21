@@ -9,6 +9,7 @@
 | **headless** | **Boolean** |  | [optional] |
 | **tabs** | **Integer** |  | [optional] |
 | **reason** | **String** |  | [optional] |
+| **sign_in** | **Boolean** | Gateway 0.229.0+: the window opened for the person to sign in is still held open. | [optional] |
 
 ## Example
 
@@ -20,7 +21,8 @@ instance = ChatPanel::AgentBrowserStatus.new(
   running: null,
   headless: null,
   tabs: null,
-  reason: null
+  reason: null,
+  sign_in: null
 )
 ```
 

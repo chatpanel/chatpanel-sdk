@@ -62,6 +62,15 @@ void main() {
       // TODO
     });
 
+    // Open the tasks' own browser on this screen, to sign in to sites.
+    //
+    // Starts the gateway's separate Chrome profile SHOWN (not headless) on `url`, or a blank page, so the person signs in to the sites tasks will use; the cookies stay in that profile. No task is needed. A running task's tab is kept and reopened where it was. Local only: it acts on this computer's screen. `url` must be an http(s) address, as a task's own browser_open. 
+    //
+    //Future<TasksOpenBrowser200Response> tasksOpenBrowser({ TasksOpenBrowserRequest tasksOpenBrowserRequest }) async
+    test('test tasksOpenBrowser', () async {
+      // TODO
+    });
+
     // Let a paused task go on, optionally with more budget.
     //
     //Future<InlineObject2> tasksResume(String taskId, TasksResumeRequest tasksResumeRequest) async

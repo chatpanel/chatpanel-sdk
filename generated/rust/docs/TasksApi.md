@@ -11,6 +11,7 @@ Method | HTTP request | Description
 [**tasks_follow_up**](TasksApi.md#tasks_follow_up) | **POST** /v1/tasks/{taskId}/follow-up | Follow up an ended task in the same task — it runs again with these words.
 [**tasks_get**](TasksApi.md#tasks_get) | **GET** /v1/tasks/{taskId} | One task — the whole record — goal, step log, what it waits on, its result — and its list row.
 [**tasks_list**](TasksApi.md#tasks_list) | **GET** /v1/tasks | Agent tasks, newest first, as list rows — no goal, no log.
+[**tasks_open_browser**](TasksApi.md#tasks_open_browser) | **POST** /v1/tasks/browser/open | Open the tasks' own browser on this screen, to sign in to sites.
 [**tasks_resume**](TasksApi.md#tasks_resume) | **POST** /v1/tasks/{taskId}/resume | Let a paused task go on, optionally with more budget.
 [**tasks_screen**](TasksApi.md#tasks_screen) | **GET** /v1/tasks/{taskId}/screen | Watch — a picture of the task's browser tab now.
 [**tasks_set_approvals**](TasksApi.md#tasks_set_approvals) | **POST** /v1/tasks/{taskId}/approvals | Change who says yes to the task's commits — ask, auto or never — read at its next commit.
@@ -220,6 +221,36 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## tasks_open_browser
+
+> models::TasksOpenBrowser200Response tasks_open_browser(tasks_open_browser_request)
+Open the tasks' own browser on this screen, to sign in to sites.
+
+Starts the gateway's separate Chrome profile SHOWN (not headless) on `url`, or a blank page, so the person signs in to the sites tasks will use; the cookies stay in that profile. No task is needed. A running task's tab is kept and reopened where it was. Local only: it acts on this computer's screen. `url` must be an http(s) address, as a task's own browser_open. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**tasks_open_browser_request** | Option<[**TasksOpenBrowserRequest**](TasksOpenBrowserRequest.md)> |  |  |
+
+### Return type
+
+[**models::TasksOpenBrowser200Response**](tasks_openBrowser_200_response.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

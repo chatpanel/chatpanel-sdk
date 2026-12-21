@@ -33,5 +33,11 @@ void main() {
       // TODO
     });
 
+    // Gateway 0.229.0+: the window opened for the person to sign in is still held open.
+    // bool signIn
+    test('to test the property `signIn`', () async {
+      // TODO
+    });
+
   });
 }

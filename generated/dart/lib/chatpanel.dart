@@ -455,6 +455,8 @@ export 'package:chatpanel/src/model/tasks_follow_up_request.dart';
 export 'package:chatpanel/src/model/tasks_follow_up_request_budget.dart';
 export 'package:chatpanel/src/model/tasks_get200_response.dart';
 export 'package:chatpanel/src/model/tasks_list200_response.dart';
+export 'package:chatpanel/src/model/tasks_open_browser200_response.dart';
+export 'package:chatpanel/src/model/tasks_open_browser_request.dart';
 export 'package:chatpanel/src/model/tasks_resume_request.dart';
 export 'package:chatpanel/src/model/tasks_set_approvals_request.dart';
 export 'package:chatpanel/src/model/tasks_show_request.dart';
