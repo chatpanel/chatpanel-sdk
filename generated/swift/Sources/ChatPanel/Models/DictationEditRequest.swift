@@ -9,19 +9,32 @@ import Foundation
 
 public struct DictationEditRequest: Sendable, Codable, Hashable {
 
+    public enum Capture: String, Sendable, Codable, CaseIterable {
+        case dictation = "dictation"
+        case room = "room"
+        case meeting = "meeting"
+    }
     /** One finished utterance from speech-to-text, as heard (up to 2,000 characters). */
     public var utterance: String
     /** What this dictation wrote so far; only its last 4,000 characters are read. */
     public var text: String?
+    /** The speech session the utterance was heard on. When that session is kept (opened with `keep: true`), the decision — the line heard, the command, what the shared rules type — is written beside its audio; nothing is written for one that is not kept. */
+    public var session: String?
+    /** Where the utterance was said, for the kept record's typed text (events dictation-edit.js). Absent: dictation. */
+    public var capture: Capture?
 
-    public init(utterance: String, text: String? = nil) {
+    public init(utterance: String, text: String? = nil, session: String? = nil, capture: Capture? = nil) {
         self.utterance = utterance
         self.text = text
+        self.session = session
+        self.capture = capture
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case utterance
         case text
+        case session
+        case capture
     }
 
     // Encodable protocol methods
@@ -30,6 +43,8 @@ public struct DictationEditRequest: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(utterance, forKey: .utterance)
         try container.encodeIfPresent(text, forKey: .text)
+        try container.encodeIfPresent(session, forKey: .session)
+        try container.encodeIfPresent(capture, forKey: .capture)
     }
 }
 

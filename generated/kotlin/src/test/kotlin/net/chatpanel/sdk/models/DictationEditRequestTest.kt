@@ -45,5 +45,17 @@ class DictationEditRequestTest : ShouldSpec() {
             //modelInstance.text shouldBe ("TODO")
         }
 
+        // to test the property `session` - The speech session the utterance was heard on. When that session is kept (opened with `keep: true`), the decision — the line heard, the command, what the shared rules type — is written beside its audio; nothing is written for one that is not kept.
+        should("test session") {
+            // uncomment below to test the property
+            //modelInstance.session shouldBe ("TODO")
+        }
+
+        // to test the property `capture` - Where the utterance was said, for the kept record's typed text (events dictation-edit.js). Absent: dictation.
+        should("test capture") {
+            // uncomment below to test the property
+            //modelInstance.capture shouldBe ("TODO")
+        }
+
     }
 }

@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.85.1
+- API version: 0.86.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.85.1</version>
+  <version>0.86.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.85.1"
+compile "net.chatpanel:chatpanel-sdk:0.86.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.85.1.jar`
+- `target/chatpanel-sdk-0.86.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -166,6 +166,8 @@ Class | Method | HTTP request | Description
 *BrowserApi* | [**browserStreamWithHttpInfo**](docs/BrowserApi.md#browserStreamWithHttpInfo) | **GET** /v1/browser/stream | The browser&#39;s end — &#x60;hello&#x60; with its session, then a &#x60;call&#x60; frame per action to run.
 *CapabilitiesApi* | [**capabilitiesDecide**](docs/CapabilitiesApi.md#capabilitiesDecide) | **POST** /v1/decide | Typed decisions over a text — a choice, a score or a yes/no, each with a probability.
 *CapabilitiesApi* | [**capabilitiesDecideWithHttpInfo**](docs/CapabilitiesApi.md#capabilitiesDecideWithHttpInfo) | **POST** /v1/decide | Typed decisions over a text — a choice, a score or a yes/no, each with a probability.
+*CapabilitiesApi* | [**capabilitiesDeleteKeptAudio**](docs/CapabilitiesApi.md#capabilitiesDeleteKeptAudio) | **DELETE** /v1/stt/kept | Delete all the kept audio.
+*CapabilitiesApi* | [**capabilitiesDeleteKeptAudioWithHttpInfo**](docs/CapabilitiesApi.md#capabilitiesDeleteKeptAudioWithHttpInfo) | **DELETE** /v1/stt/kept | Delete all the kept audio.
 *CapabilitiesApi* | [**capabilitiesDetect**](docs/CapabilitiesApi.md#capabilitiesDetect) | **POST** /v1/detect | Find entities in text — the model&#39;s own labels, with offsets and scores.
 *CapabilitiesApi* | [**capabilitiesDetectWithHttpInfo**](docs/CapabilitiesApi.md#capabilitiesDetectWithHttpInfo) | **POST** /v1/detect | Find entities in text — the model&#39;s own labels, with offsets and scores.
 *CapabilitiesApi* | [**capabilitiesDictationEdit**](docs/CapabilitiesApi.md#capabilitiesDictationEdit) | **POST** /v1/dictation/edit | What a finished dictation utterance does — words to write, or an edit — decided in milliseconds.
@@ -174,6 +176,8 @@ Class | Method | HTTP request | Description
 *CapabilitiesApi* | [**capabilitiesDictationEditStatusWithHttpInfo**](docs/CapabilitiesApi.md#capabilitiesDictationEditStatusWithHttpInfo) | **GET** /v1/dictation/edit | Whether spoken edits work right now — for a settings page to say plainly.
 *CapabilitiesApi* | [**capabilitiesEmbed**](docs/CapabilitiesApi.md#capabilitiesEmbed) | **POST** /v1/embeddings | One unit vector per input — OpenAI-shaped embeddings, in the gateway&#39;s own process by default.
 *CapabilitiesApi* | [**capabilitiesEmbedWithHttpInfo**](docs/CapabilitiesApi.md#capabilitiesEmbedWithHttpInfo) | **POST** /v1/embeddings | One unit vector per input — OpenAI-shaped embeddings, in the gateway&#39;s own process by default.
+*CapabilitiesApi* | [**capabilitiesKeptAudio**](docs/CapabilitiesApi.md#capabilitiesKeptAudio) | **GET** /v1/stt/kept | The audio the person chose to keep — how much, and where.
+*CapabilitiesApi* | [**capabilitiesKeptAudioWithHttpInfo**](docs/CapabilitiesApi.md#capabilitiesKeptAudioWithHttpInfo) | **GET** /v1/stt/kept | The audio the person chose to keep — how much, and where.
 *CapabilitiesApi* | [**capabilitiesList**](docs/CapabilitiesApi.md#capabilitiesList) | **GET** /v1/capabilities | What this provider can do — which capabilities, models, measured cost and runtime state.
 *CapabilitiesApi* | [**capabilitiesListWithHttpInfo**](docs/CapabilitiesApi.md#capabilitiesListWithHttpInfo) | **GET** /v1/capabilities | What this provider can do — which capabilities, models, measured cost and runtime state.
 *CapabilitiesApi* | [**capabilitiesRerank**](docs/CapabilitiesApi.md#capabilitiesRerank) | **POST** /v1/rerank | Order documents by relevance to a query — a cross-encoder, no language model.
@@ -570,6 +574,7 @@ Class | Method | HTTP request | Description
  - [BrowserResultResultOneOf](docs/BrowserResultResultOneOf.md)
  - [BrowserStatus](docs/BrowserStatus.md)
  - [BrowserStreamEvent](docs/BrowserStreamEvent.md)
+ - [CapabilitiesDeleteKeptAudio200Response](docs/CapabilitiesDeleteKeptAudio200Response.md)
  - [CapabilitiesDocument](docs/CapabilitiesDocument.md)
  - [CapabilitiesDocumentServer](docs/CapabilitiesDocumentServer.md)
  - [Capability](docs/Capability.md)
@@ -818,6 +823,8 @@ Class | Method | HTTP request | Description
  - [KbWholeGraphTotal](docs/KbWholeGraphTotal.md)
  - [KbWordCount](docs/KbWordCount.md)
  - [KbWordCountFormsInner](docs/KbWordCountFormsInner.md)
+ - [KeptAudio](docs/KeptAudio.md)
+ - [KeptAudioSessionsInner](docs/KeptAudioSessionsInner.md)
  - [KnowledgeRenameRequest](docs/KnowledgeRenameRequest.md)
  - [KnowledgeSync200Response](docs/KnowledgeSync200Response.md)
  - [KnowledgeSyncRequest](docs/KnowledgeSyncRequest.md)

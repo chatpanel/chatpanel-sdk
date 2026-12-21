@@ -19,5 +19,17 @@ void main() {
       // TODO
     });
 
+    // The speech session the utterance was heard on. When that session is kept (opened with `keep: true`), the decision — the line heard, the command, what the shared rules type — is written beside its audio; nothing is written for one that is not kept.
+    // String session
+    test('to test the property `session`', () async {
+      // TODO
+    });
+
+    // Where the utterance was said, for the kept record's typed text (events dictation-edit.js). Absent: dictation.
+    // String capture
+    test('to test the property `capture`', () async {
+      // TODO
+    });
+
   });
 }

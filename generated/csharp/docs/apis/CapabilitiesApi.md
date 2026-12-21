@@ -5,10 +5,12 @@ All URIs are relative to *http://127.0.0.1:4320*
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
 | [**CapabilitiesDecide**](CapabilitiesApi.md#capabilitiesdecide) | **POST** /v1/decide | Typed decisions over a text — a choice, a score or a yes/no, each with a probability. |
+| [**CapabilitiesDeleteKeptAudio**](CapabilitiesApi.md#capabilitiesdeletekeptaudio) | **DELETE** /v1/stt/kept | Delete all the kept audio. |
 | [**CapabilitiesDetect**](CapabilitiesApi.md#capabilitiesdetect) | **POST** /v1/detect | Find entities in text — the model&#39;s own labels, with offsets and scores. |
 | [**CapabilitiesDictationEdit**](CapabilitiesApi.md#capabilitiesdictationedit) | **POST** /v1/dictation/edit | What a finished dictation utterance does — words to write, or an edit — decided in milliseconds. |
 | [**CapabilitiesDictationEditStatus**](CapabilitiesApi.md#capabilitiesdictationeditstatus) | **GET** /v1/dictation/edit | Whether spoken edits work right now — for a settings page to say plainly. |
 | [**CapabilitiesEmbed**](CapabilitiesApi.md#capabilitiesembed) | **POST** /v1/embeddings | One unit vector per input — OpenAI-shaped embeddings, in the gateway&#39;s own process by default. |
+| [**CapabilitiesKeptAudio**](CapabilitiesApi.md#capabilitieskeptaudio) | **GET** /v1/stt/kept | The audio the person chose to keep — how much, and where. |
 | [**CapabilitiesList**](CapabilitiesApi.md#capabilitieslist) | **GET** /v1/capabilities | What this provider can do — which capabilities, models, measured cost and runtime state. |
 | [**CapabilitiesRerank**](CapabilitiesApi.md#capabilitiesrerank) | **POST** /v1/rerank | Order documents by relevance to a query — a cross-encoder, no language model. |
 
@@ -49,6 +51,39 @@ ChatPanel's `decide` signature (docs/capability-endpoints.md §4.2): `state` is 
 | **404** | No decision model is configured (&#x60;no_provider&#x60;), or the model asked for is not the one served (&#x60;model_not_found&#x60;). |  -  |
 | **502** | The provider answered but not in the contract&#39;s shape (&#x60;bad_shape&#x60;) or with an error (&#x60;provider_error&#x60;). |  -  |
 | **503** | The provider did not answer (&#x60;provider_unavailable&#x60;) or the budget cannot be met (&#x60;over_budget&#x60;). |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="capabilitiesdeletekeptaudio"></a>
+# **CapabilitiesDeleteKeptAudio**
+> CapabilitiesDeleteKeptAudio200Response CapabilitiesDeleteKeptAudio ()
+
+Delete all the kept audio.
+
+Removes every kept session's folder. A session still being recorded is not cut: it is counted in `skipped` and kept until it ends. Local only. 
+
+
+### Parameters
+This endpoint does not need any parameter.
+### Return type
+
+[**CapabilitiesDeleteKeptAudio200Response**](CapabilitiesDeleteKeptAudio200Response.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | How many were deleted, and how many were still recording. |  -  |
+| **403** | An error, in the gateway&#39;s words. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
@@ -196,6 +231,39 @@ The `embed` capability (docs/capability-endpoints.md C4), served since 0.101.0 b
 | **400** | An error, in the gateway&#39;s words. |  -  |
 | **404** | Turned off (&#x60;no_provider&#x60;), or a &#x60;model&#x60; this gateway does not serve (&#x60;model_not_found&#x60;). |  -  |
 | **503** | The model is downloading (&#x60;provider_warming&#x60;, with &#x60;progress&#x60;), the budget cannot be met (&#x60;over_budget&#x60;), or the provider did not answer (&#x60;provider_unavailable&#x60;). |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="capabilitieskeptaudio"></a>
+# **CapabilitiesKeptAudio**
+> KeptAudio CapabilitiesKeptAudio ()
+
+The audio the person chose to keep — how much, and where.
+
+With Settings › Speech \"Keep the audio of recordings and dictations\" on (off unless turned on), a client opens each speech session with `keep: true` and the gateway keeps that session on this computer: `audio.wav` (16 kHz mono), `events.jsonl` (its lines and the voice edits decided on it) and `session.json`, one folder per session under `folder` (0700, files 0600; never in a backup or a sync, never sent anywhere). Counts, sizes and paths — never the audio or the words. Local only: it describes files on this computer. 
+
+
+### Parameters
+This endpoint does not need any parameter.
+### Return type
+
+[**KeptAudio**](KeptAudio.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | What is kept. |  -  |
+| **403** | An error, in the gateway&#39;s words. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 

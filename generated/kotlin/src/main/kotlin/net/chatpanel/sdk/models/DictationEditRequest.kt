@@ -32,6 +32,8 @@ import com.squareup.moshi.JsonClass
  *
  * @param utterance One finished utterance from speech-to-text, as heard (up to 2,000 characters).
  * @param text What this dictation wrote so far; only its last 4,000 characters are read.
+ * @param session The speech session the utterance was heard on. When that session is kept (opened with `keep: true`), the decision — the line heard, the command, what the shared rules type — is written beside its audio; nothing is written for one that is not kept.
+ * @param capture Where the utterance was said, for the kept record's typed text (events dictation-edit.js). Absent: dictation.
  */
 
 
@@ -43,10 +45,29 @@ data class DictationEditRequest (
 
     /* What this dictation wrote so far; only its last 4,000 characters are read. */
     @Json(name = "text")
-    val text: kotlin.String? = null
+    val text: kotlin.String? = null,
+
+    /* The speech session the utterance was heard on. When that session is kept (opened with `keep: true`), the decision — the line heard, the command, what the shared rules type — is written beside its audio; nothing is written for one that is not kept. */
+    @Json(name = "session")
+    val session: kotlin.String? = null,
+
+    /* Where the utterance was said, for the kept record's typed text (events dictation-edit.js). Absent: dictation. */
+    @Json(name = "capture")
+    val capture: DictationEditRequest.Capture? = null
 
 ) {
 
+    /**
+     * Where the utterance was said, for the kept record's typed text (events dictation-edit.js). Absent: dictation.
+     *
+     * Values: dictation,room,meeting
+     */
+    @JsonClass(generateAdapter = false)
+    enum class Capture(val value: kotlin.String) {
+        @Json(name = "dictation") dictation("dictation"),
+        @Json(name = "room") room("room"),
+        @Json(name = "meeting") meeting("meeting");
+    }
 
 }
 

@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.85.1
+  version: 0.86.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -3004,6 +3004,54 @@ paths:
       x-chatpanel-auth: open
       x-chatpanel-since: 0.173.0
       x-chatpanel-scope: "the utterance and the end of the written text, in this process"
+  /v1/stt/kept:
+    delete:
+      description: |
+        Removes every kept session's folder. A session still being recorded is not cut: it is counted in `skipped` and
+        kept until it ends. Local only.
+      operationId: capabilities.deleteKeptAudio
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/capabilities_deleteKeptAudio_200_response"
+          description: "How many were deleted, and how many were still recording."
+        "403":
+          $ref: "#/components/responses/Error"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: Delete all the kept audio.
+      tags:
+      - capabilities
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.230.0
+    get:
+      description: |
+        With Settings › Speech "Keep the audio of recordings and dictations" on (off unless turned on), a client opens
+        each speech session with `keep: true` and the gateway keeps that session on this computer: `audio.wav` (16 kHz
+        mono), `events.jsonl` (its lines and the voice edits decided on it) and `session.json`, one folder per session
+        under `folder` (0700, files 0600; never in a backup or a sync, never sent anywhere). Counts, sizes and paths —
+        never the audio or the words. Local only: it describes files on this computer.
+      operationId: capabilities.keptAudio
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KeptAudio"
+          description: What is kept.
+        "403":
+          $ref: "#/components/responses/Error"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: "The audio the person chose to keep — how much, and where."
+      tags:
+      - capabilities
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.230.0
   /v1/rerank:
     post:
       description: |
@@ -8919,10 +8967,55 @@ components:
           type: number
       required:
       - calls
+    KeptAudio:
+      example:
+        count: 0
+        bytes: 6
+        folder: folder
+        open: 1
+        sessions:
+        - id: id
+          dir: dir
+          startedAt: 5.962133916683182
+          endedAt: 5.637376656633329
+          seconds: 2.3021358869347655
+        - id: id
+          dir: dir
+          startedAt: 5.962133916683182
+          endedAt: 5.637376656633329
+          seconds: 2.3021358869347655
+      properties:
+        count:
+          description: Sessions kept.
+          type: integer
+        bytes:
+          description: Their size on disk.
+          format: int64
+          type: integer
+        folder:
+          description: "Where they are, on this computer."
+          type: string
+        open:
+          description: Kept sessions still being recorded.
+          type: integer
+        sessions:
+          description: Newest first (at most 200).
+          items:
+            $ref: "#/components/schemas/KeptAudio_sessions_inner"
+          type: array
+          default: null
+      required:
+      - bytes
+      - count
+      - folder
+      - open
+      - sessions
     DictationEditRequest:
       example:
         utterance: utterance
         text: text
+        session: session
+        capture: dictation
       properties:
         utterance:
           description: "One finished utterance from speech-to-text, as heard (up to\
@@ -8932,6 +9025,22 @@ components:
           description: "What this dictation wrote so far; only its last 4,000 characters\
             \ are read."
           type: string
+        session:
+          description: "The speech session the utterance was heard on. When that session\
+            \ is kept (opened with `keep: true`), the decision — the line heard, the\
+            \ command, what the shared rules type — is written beside its audio; nothing\
+            \ is written for one that is not kept."
+          type: string
+          x-chatpanel-since: 0.230.0
+        capture:
+          description: "Where the utterance was said, for the kept record's typed\
+            \ text (events dictation-edit.js). Absent: dictation."
+          enum:
+          - dictation
+          - room
+          - meeting
+          type: string
+          x-chatpanel-since: 0.230.0
       required:
       - utterance
     DictationEditDecision:
@@ -24641,6 +24750,22 @@ components:
           description: "With `action: start` (gateway 0.74+) — start a native model\
             \ past the live-memory check (`GET /v1/runtime/plan`)."
           type: boolean
+    capabilities_deleteKeptAudio_200_response:
+      example:
+        ok: true
+        deleted: 0
+        skipped: 6
+      properties:
+        ok:
+          type: boolean
+        deleted:
+          type: integer
+        skipped:
+          type: integer
+      required:
+      - deleted
+      - ok
+      - skipped
     retrieval_searchAlias_200_response_data_inner:
       example:
         url: url
@@ -26083,6 +26208,30 @@ components:
       required:
       - name
       - version
+    KeptAudio_sessions_inner:
+      example:
+        id: id
+        dir: dir
+        startedAt: 5.962133916683182
+        endedAt: 5.637376656633329
+        seconds: 2.3021358869347655
+      properties:
+        id:
+          nullable: true
+          type: string
+        dir:
+          type: string
+        startedAt:
+          nullable: true
+          type: number
+        endedAt:
+          nullable: true
+          type: number
+        seconds:
+          nullable: true
+          type: number
+      required:
+      - dir
     DecideQuestion_options_inner:
       oneOf:
       - type: string

@@ -48,6 +48,7 @@ import 'package:chatpanel/src/model/browser_result_result.dart';
 import 'package:chatpanel/src/model/browser_result_result_one_of.dart';
 import 'package:chatpanel/src/model/browser_status.dart';
 import 'package:chatpanel/src/model/browser_stream_event.dart';
+import 'package:chatpanel/src/model/capabilities_delete_kept_audio200_response.dart';
 import 'package:chatpanel/src/model/capabilities_document.dart';
 import 'package:chatpanel/src/model/capabilities_document_server.dart';
 import 'package:chatpanel/src/model/capability.dart';
@@ -296,6 +297,8 @@ import 'package:chatpanel/src/model/kb_whole_graph_nodes_inner.dart';
 import 'package:chatpanel/src/model/kb_whole_graph_total.dart';
 import 'package:chatpanel/src/model/kb_word_count.dart';
 import 'package:chatpanel/src/model/kb_word_count_forms_inner.dart';
+import 'package:chatpanel/src/model/kept_audio.dart';
+import 'package:chatpanel/src/model/kept_audio_sessions_inner.dart';
 import 'package:chatpanel/src/model/knowledge_rename_request.dart';
 import 'package:chatpanel/src/model/knowledge_sync200_response.dart';
 import 'package:chatpanel/src/model/knowledge_sync_request.dart';
@@ -501,6 +504,7 @@ part 'serializers.g.dart';
   BrowserResultResultOneOf,
   BrowserStatus,
   BrowserStreamEvent,
+  CapabilitiesDeleteKeptAudio200Response,
   CapabilitiesDocument,
   CapabilitiesDocumentServer,
   Capability,
@@ -749,6 +753,8 @@ part 'serializers.g.dart';
   KbWholeGraphTotal,
   KbWordCount,
   KbWordCountFormsInner,
+  KeptAudio,
+  KeptAudioSessionsInner,
   KnowledgeRenameRequest,
   KnowledgeSync200Response,
   KnowledgeSyncRequest,
@@ -921,6 +927,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(LinkDevice)]),
         () => ListBuilder<LinkDevice>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KeptAudioSessionsInner)]),
+        () => ListBuilder<KeptAudioSessionsInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(RuntimeRecipeQuantsInner)]),

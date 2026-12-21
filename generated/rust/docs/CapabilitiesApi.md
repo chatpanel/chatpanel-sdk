@@ -5,10 +5,12 @@ All URIs are relative to *http://127.0.0.1:4320*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**capabilities_decide**](CapabilitiesApi.md#capabilities_decide) | **POST** /v1/decide | Typed decisions over a text — a choice, a score or a yes/no, each with a probability.
+[**capabilities_delete_kept_audio**](CapabilitiesApi.md#capabilities_delete_kept_audio) | **DELETE** /v1/stt/kept | Delete all the kept audio.
 [**capabilities_detect**](CapabilitiesApi.md#capabilities_detect) | **POST** /v1/detect | Find entities in text — the model's own labels, with offsets and scores.
 [**capabilities_dictation_edit**](CapabilitiesApi.md#capabilities_dictation_edit) | **POST** /v1/dictation/edit | What a finished dictation utterance does — words to write, or an edit — decided in milliseconds.
 [**capabilities_dictation_edit_status**](CapabilitiesApi.md#capabilities_dictation_edit_status) | **GET** /v1/dictation/edit | Whether spoken edits work right now — for a settings page to say plainly.
 [**capabilities_embed**](CapabilitiesApi.md#capabilities_embed) | **POST** /v1/embeddings | One unit vector per input — OpenAI-shaped embeddings, in the gateway's own process by default.
+[**capabilities_kept_audio**](CapabilitiesApi.md#capabilities_kept_audio) | **GET** /v1/stt/kept | The audio the person chose to keep — how much, and where.
 [**capabilities_list**](CapabilitiesApi.md#capabilities_list) | **GET** /v1/capabilities | What this provider can do — which capabilities, models, measured cost and runtime state.
 [**capabilities_rerank**](CapabilitiesApi.md#capabilities_rerank) | **POST** /v1/rerank | Order documents by relevance to a query — a cross-encoder, no language model.
 
@@ -39,6 +41,33 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## capabilities_delete_kept_audio
+
+> models::CapabilitiesDeleteKeptAudio200Response capabilities_delete_kept_audio()
+Delete all the kept audio.
+
+Removes every kept session's folder. A session still being recorded is not cut: it is counted in `skipped` and kept until it ends. Local only. 
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**models::CapabilitiesDeleteKeptAudio200Response**](capabilities_deleteKeptAudio_200_response.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -156,6 +185,33 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## capabilities_kept_audio
+
+> models::KeptAudio capabilities_kept_audio()
+The audio the person chose to keep — how much, and where.
+
+With Settings › Speech \"Keep the audio of recordings and dictations\" on (off unless turned on), a client opens each speech session with `keep: true` and the gateway keeps that session on this computer: `audio.wav` (16 kHz mono), `events.jsonl` (its lines and the voice edits decided on it) and `session.json`, one folder per session under `folder` (0700, files 0600; never in a backup or a sync, never sent anywhere). Counts, sizes and paths — never the audio or the words. Local only: it describes files on this computer. 
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**models::KeptAudio**](KeptAudio.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

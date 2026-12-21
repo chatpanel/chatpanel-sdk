@@ -27,6 +27,7 @@ import java.io.IOException
 import okhttp3.Call
 import okhttp3.HttpUrl
 
+import net.chatpanel.sdk.models.CapabilitiesDeleteKeptAudio200Response
 import net.chatpanel.sdk.models.CapabilitiesDocument
 import net.chatpanel.sdk.models.DecideRequest
 import net.chatpanel.sdk.models.DecideResponse
@@ -38,6 +39,7 @@ import net.chatpanel.sdk.models.DictationEditStatus
 import net.chatpanel.sdk.models.EmbedRequest
 import net.chatpanel.sdk.models.EmbedResponse
 import net.chatpanel.sdk.models.ErrorResponse
+import net.chatpanel.sdk.models.KeptAudio
 import net.chatpanel.sdk.models.RerankRequest
 import net.chatpanel.sdk.models.RerankResponse
 
@@ -132,6 +134,76 @@ open class CapabilitiesApi(basePath: kotlin.String = defaultBasePath, client: Ca
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/decide",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * DELETE /v1/stt/kept
+     * Delete all the kept audio.
+     * Removes every kept session&#39;s folder. A session still being recorded is not cut: it is counted in &#x60;skipped&#x60; and kept until it ends. Local only. 
+     * @return CapabilitiesDeleteKeptAudio200Response
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun capabilitiesDeleteKeptAudio() : CapabilitiesDeleteKeptAudio200Response {
+        val localVarResponse = capabilitiesDeleteKeptAudioWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as CapabilitiesDeleteKeptAudio200Response
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * DELETE /v1/stt/kept
+     * Delete all the kept audio.
+     * Removes every kept session&#39;s folder. A session still being recorded is not cut: it is counted in &#x60;skipped&#x60; and kept until it ends. Local only. 
+     * @return ApiResponse<CapabilitiesDeleteKeptAudio200Response?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun capabilitiesDeleteKeptAudioWithHttpInfo() : ApiResponse<CapabilitiesDeleteKeptAudio200Response?> {
+        val localVariableConfig = capabilitiesDeleteKeptAudioRequestConfig()
+
+        return request<Unit, CapabilitiesDeleteKeptAudio200Response>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation capabilitiesDeleteKeptAudio
+     *
+     * @return RequestConfig
+     */
+    fun capabilitiesDeleteKeptAudioRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.DELETE,
+            path = "/v1/stt/kept",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,
@@ -424,6 +496,76 @@ open class CapabilitiesApi(basePath: kotlin.String = defaultBasePath, client: Ca
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/embeddings",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v1/stt/kept
+     * The audio the person chose to keep — how much, and where.
+     * With Settings › Speech \&quot;Keep the audio of recordings and dictations\&quot; on (off unless turned on), a client opens each speech session with &#x60;keep: true&#x60; and the gateway keeps that session on this computer: &#x60;audio.wav&#x60; (16 kHz mono), &#x60;events.jsonl&#x60; (its lines and the voice edits decided on it) and &#x60;session.json&#x60;, one folder per session under &#x60;folder&#x60; (0700, files 0600; never in a backup or a sync, never sent anywhere). Counts, sizes and paths — never the audio or the words. Local only: it describes files on this computer. 
+     * @return KeptAudio
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun capabilitiesKeptAudio() : KeptAudio {
+        val localVarResponse = capabilitiesKeptAudioWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as KeptAudio
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/stt/kept
+     * The audio the person chose to keep — how much, and where.
+     * With Settings › Speech \&quot;Keep the audio of recordings and dictations\&quot; on (off unless turned on), a client opens each speech session with &#x60;keep: true&#x60; and the gateway keeps that session on this computer: &#x60;audio.wav&#x60; (16 kHz mono), &#x60;events.jsonl&#x60; (its lines and the voice edits decided on it) and &#x60;session.json&#x60;, one folder per session under &#x60;folder&#x60; (0700, files 0600; never in a backup or a sync, never sent anywhere). Counts, sizes and paths — never the audio or the words. Local only: it describes files on this computer. 
+     * @return ApiResponse<KeptAudio?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun capabilitiesKeptAudioWithHttpInfo() : ApiResponse<KeptAudio?> {
+        val localVariableConfig = capabilitiesKeptAudioRequestConfig()
+
+        return request<Unit, KeptAudio>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation capabilitiesKeptAudio
+     *
+     * @return RequestConfig
+     */
+    fun capabilitiesKeptAudioRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/stt/kept",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

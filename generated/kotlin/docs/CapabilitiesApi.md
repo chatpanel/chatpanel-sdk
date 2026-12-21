@@ -5,10 +5,12 @@ All URIs are relative to *http://127.0.0.1:4320*
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
 | [**capabilitiesDecide**](CapabilitiesApi.md#capabilitiesDecide) | **POST** /v1/decide | Typed decisions over a text — a choice, a score or a yes/no, each with a probability. |
+| [**capabilitiesDeleteKeptAudio**](CapabilitiesApi.md#capabilitiesDeleteKeptAudio) | **DELETE** /v1/stt/kept | Delete all the kept audio. |
 | [**capabilitiesDetect**](CapabilitiesApi.md#capabilitiesDetect) | **POST** /v1/detect | Find entities in text — the model&#39;s own labels, with offsets and scores. |
 | [**capabilitiesDictationEdit**](CapabilitiesApi.md#capabilitiesDictationEdit) | **POST** /v1/dictation/edit | What a finished dictation utterance does — words to write, or an edit — decided in milliseconds. |
 | [**capabilitiesDictationEditStatus**](CapabilitiesApi.md#capabilitiesDictationEditStatus) | **GET** /v1/dictation/edit | Whether spoken edits work right now — for a settings page to say plainly. |
 | [**capabilitiesEmbed**](CapabilitiesApi.md#capabilitiesEmbed) | **POST** /v1/embeddings | One unit vector per input — OpenAI-shaped embeddings, in the gateway&#39;s own process by default. |
+| [**capabilitiesKeptAudio**](CapabilitiesApi.md#capabilitiesKeptAudio) | **GET** /v1/stt/kept | The audio the person chose to keep — how much, and where. |
 | [**capabilitiesList**](CapabilitiesApi.md#capabilitiesList) | **GET** /v1/capabilities | What this provider can do — which capabilities, models, measured cost and runtime state. |
 | [**capabilitiesRerank**](CapabilitiesApi.md#capabilitiesRerank) | **POST** /v1/rerank | Order documents by relevance to a query — a cross-encoder, no language model. |
 
@@ -65,6 +67,60 @@ apiInstance.accessTokenProvider = { "" }
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a id="capabilitiesDeleteKeptAudio"></a>
+# **capabilitiesDeleteKeptAudio**
+> CapabilitiesDeleteKeptAudio200Response capabilitiesDeleteKeptAudio()
+
+Delete all the kept audio.
+
+Removes every kept session&#39;s folder. A session still being recorded is not cut: it is counted in &#x60;skipped&#x60; and kept until it ends. Local only. 
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = CapabilitiesApi()
+try {
+    val result : CapabilitiesDeleteKeptAudio200Response = apiInstance.capabilitiesDeleteKeptAudio()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling CapabilitiesApi#capabilitiesDeleteKeptAudio")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling CapabilitiesApi#capabilitiesDeleteKeptAudio")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**CapabilitiesDeleteKeptAudio200Response**](CapabilitiesDeleteKeptAudio200Response.md)
+
+### Authorization
+
+
+Configure tokenHeader:
+    ApiClient.apiKey["X-ChatPanel-Token"] = ""
+    ApiClient.apiKeyPrefix["X-ChatPanel-Token"] = ""
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 <a id="capabilitiesDetect"></a>
@@ -278,6 +334,60 @@ apiInstance.accessTokenProvider = { "" }
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a id="capabilitiesKeptAudio"></a>
+# **capabilitiesKeptAudio**
+> KeptAudio capabilitiesKeptAudio()
+
+The audio the person chose to keep — how much, and where.
+
+With Settings › Speech \&quot;Keep the audio of recordings and dictations\&quot; on (off unless turned on), a client opens each speech session with &#x60;keep: true&#x60; and the gateway keeps that session on this computer: &#x60;audio.wav&#x60; (16 kHz mono), &#x60;events.jsonl&#x60; (its lines and the voice edits decided on it) and &#x60;session.json&#x60;, one folder per session under &#x60;folder&#x60; (0700, files 0600; never in a backup or a sync, never sent anywhere). Counts, sizes and paths — never the audio or the words. Local only: it describes files on this computer. 
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = CapabilitiesApi()
+try {
+    val result : KeptAudio = apiInstance.capabilitiesKeptAudio()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling CapabilitiesApi#capabilitiesKeptAudio")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling CapabilitiesApi#capabilitiesKeptAudio")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**KeptAudio**](KeptAudio.md)
+
+### Authorization
+
+
+Configure tokenHeader:
+    ApiClient.apiKey["X-ChatPanel-Token"] = ""
+    ApiClient.apiKeyPrefix["X-ChatPanel-Token"] = ""
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 <a id="capabilitiesList"></a>

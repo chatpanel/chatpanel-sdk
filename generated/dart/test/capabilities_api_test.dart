@@ -16,6 +16,15 @@ void main() {
       // TODO
     });
 
+    // Delete all the kept audio.
+    //
+    // Removes every kept session's folder. A session still being recorded is not cut: it is counted in `skipped` and kept until it ends. Local only. 
+    //
+    //Future<CapabilitiesDeleteKeptAudio200Response> capabilitiesDeleteKeptAudio() async
+    test('test capabilitiesDeleteKeptAudio', () async {
+      // TODO
+    });
+
     // Find entities in text — the model's own labels, with offsets and scores.
     //
     // The standard `detect` signature over the in-process entity detector. Labels are the model's own (`private_person`, `PER`, `GIVENNAME`…) — the client maps them; the vocabulary is listed by `GET /v1/capabilities`. `budgetMs` is refused (503 `over_budget`) from the provider's own latency record before the model runs, never missed. An engine that is still loading answers 503 `detector_unready`; an empty `entities` on 200 means the model found nothing. Raw text reaches the model here and nowhere else — this route is loopback-only like the rest of the gateway. 
@@ -49,6 +58,15 @@ void main() {
     //
     //Future<EmbedResponse> capabilitiesEmbed(EmbedRequest embedRequest) async
     test('test capabilitiesEmbed', () async {
+      // TODO
+    });
+
+    // The audio the person chose to keep — how much, and where.
+    //
+    // With Settings › Speech \"Keep the audio of recordings and dictations\" on (off unless turned on), a client opens each speech session with `keep: true` and the gateway keeps that session on this computer: `audio.wav` (16 kHz mono), `events.jsonl` (its lines and the voice edits decided on it) and `session.json`, one folder per session under `folder` (0700, files 0600; never in a backup or a sync, never sent anywhere). Counts, sizes and paths — never the audio or the words. Local only: it describes files on this computer. 
+    //
+    //Future<KeptAudio> capabilitiesKeptAudio() async
+    test('test capabilitiesKeptAudio', () async {
       // TODO
     });
 
