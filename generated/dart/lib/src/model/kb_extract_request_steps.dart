@@ -10,7 +10,7 @@ import 'package:one_of/one_of.dart';
 
 part 'kb_extract_request_steps.g.dart';
 
-/// Record in each field's `trace.steps` what every stage was given and passed on: what the search found and by which lanes, which passages the model was shown, what it proposed and why a value was refused (gateway 0.206.0+). `text` also keeps each call's `prompt` and the model's `answer`, word for word (gateway 0.210.0+).
+/// Absent or `false`: no record. Record in each field's `trace.steps` what every stage was given and passed on: what the search found and by which lanes, which passages the model was shown, what it proposed and why a value was refused (gateway 0.206.0+). `text` also keeps each call's `prompt` and the model's `answer`, word for word (gateway 0.210.0+).
 @BuiltValue()
 abstract class KbExtractRequestSteps implements Built<KbExtractRequestSteps, KbExtractRequestStepsBuilder> {
   /// One Of [String], [bool]

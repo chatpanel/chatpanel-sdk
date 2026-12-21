@@ -1214,7 +1214,7 @@ class KbExtractRequest(TypedDict, total=False):
     cases: NotRequired[List[Union[str, "KbExtractCase"]]]  # What every field is wanted for — plans, regions, models: a name, or `{ id, names, places }` where the documents write one several ways or set it out in a part of its own. Each is answered by itself (gateway 0.204.0+).
     scope: NotRequired[str]  # What every field is about, in the documents' words — searched, and told to the model.
     model: NotRequired[str]  # A model (from `GET /v1/models`) that reads; token-gated. None: the map of evidence.
-    steps: NotRequired[Union[bool, Literal["text"]]]  # Record in each field's `trace.steps` what every stage was given and passed on: what the search found and by which lanes, which passages the model was shown, what it proposed and why a value was refused (gateway 0.206.0+). `text` also keeps each call's `prompt` and the model's `answer`, word for word (gateway 0.210.0+).
+    steps: NotRequired[Union[bool, Literal["text"]]]  # Absent or `false`: no record. Record in each field's `trace.steps` what every stage was given and passed on: what the search found and by which lanes, which passages the model was shown, what it proposed and why a value was refused (gateway 0.206.0+). `text` also keeps each call's `prompt` and the model's `answer`, word for word (gateway 0.210.0+).
     stream: NotRequired[bool]  # Send each step and each field as it happens.
     checkModel: NotRequired[str]  # Another model for the second look — a very small one calls all its own values right.
     docs: NotRequired[List[str]]  # Only these documents.

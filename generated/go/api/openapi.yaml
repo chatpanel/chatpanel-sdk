@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.85.0
+  version: 0.85.1
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -27099,12 +27099,11 @@ components:
       - type: string
       - $ref: "#/components/schemas/KbExtractCase"
     KbExtractRequest_steps:
-      default: false
-      description: "Record in each field's `trace.steps` what every stage was given\
-        \ and passed on: what the search found and by which lanes, which passages\
-        \ the model was shown, what it proposed and why a value was refused (gateway\
-        \ 0.206.0+). `text` also keeps each call's `prompt` and the model's `answer`,\
-        \ word for word (gateway 0.210.0+)."
+      description: "Absent or `false`: no record. Record in each field's `trace.steps`\
+        \ what every stage was given and passed on: what the search found and by which\
+        \ lanes, which passages the model was shown, what it proposed and why a value\
+        \ was refused (gateway 0.206.0+). `text` also keeps each call's `prompt` and\
+        \ the model's `answer`, word for word (gateway 0.210.0+)."
       oneOf:
       - type: boolean
       - enum:

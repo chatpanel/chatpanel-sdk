@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **Cases** | Pointer to [**[]KbExtractRequestCasesInner**](KbExtractRequestCasesInner.md) | What every field is wanted for — plans, regions, models: a name, or &#x60;{ id, names, places }&#x60; where the documents write one several ways or set it out in a part of its own. Each is answered by itself (gateway 0.204.0+). | [optional] 
 **Scope** | Pointer to **string** | What every field is about, in the documents&#39; words — searched, and told to the model. | [optional] 
 **Model** | Pointer to **string** | A model (from &#x60;GET /v1/models&#x60;) that reads; token-gated. None: the map of evidence. | [optional] 
-**Steps** | Pointer to [**KbExtractRequestSteps**](KbExtractRequestSteps.md) |  | [optional] [default to false]
+**Steps** | Pointer to [**KbExtractRequestSteps**](KbExtractRequestSteps.md) |  | [optional] 
 **Stream** | Pointer to **bool** | Send each step and each field as it happens. | [optional] [default to false]
 **CheckModel** | Pointer to **string** | Another model for the second look — a very small one calls all its own values right. | [optional] 
 **Docs** | Pointer to **[]string** | Only these documents. | [optional] 
