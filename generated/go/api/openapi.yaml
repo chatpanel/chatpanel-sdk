@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.91.0
+  version: 0.91.1
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -27681,7 +27681,9 @@ components:
       - $ref: "#/components/schemas/DecideOption"
     WebSearchResponse_fanout:
       description: "Present when several engines were asked at once (since gateway\
-        \ 0.233.0): why (`fresh` · `slow` · `weak` · `always`) and which."
+        \ 0.233.0): why (`fresh` · `slow` · `weak` · `always` · `learning` — Auto\
+        \ had not yet compared its leading engine with another, since gateway 0.236.0)\
+        \ and which."
       example:
         why: why
         engines:

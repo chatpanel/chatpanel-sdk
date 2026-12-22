@@ -7,7 +7,7 @@
 
 import Foundation
 
-/** Present when several engines were asked at once (since gateway 0.233.0): why (&#x60;fresh&#x60; · &#x60;slow&#x60; · &#x60;weak&#x60; · &#x60;always&#x60;) and which. */
+/** Present when several engines were asked at once (since gateway 0.233.0): why (&#x60;fresh&#x60; · &#x60;slow&#x60; · &#x60;weak&#x60; · &#x60;always&#x60; · &#x60;learning&#x60; — Auto had not yet compared its leading engine with another, since gateway 0.236.0) and which. */
 public struct WebSearchResponseFanout: Sendable, Codable, Hashable {
 
     public var why: String?
