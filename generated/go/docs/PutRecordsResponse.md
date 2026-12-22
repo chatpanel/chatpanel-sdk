@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **Conflicts** | Pointer to **[]map[string]interface{}** | The current record for each one sent with a &#x60;baseRev&#x60; that is no longer current — merge and send again. | [optional] 
 **Merged** | Pointer to **[]map[string]interface{}** | Gateway 0.64.0+, with &#x60;merge: true&#x60;: each note merged from an outdated copy, as stored (with its new &#x60;rev&#x60;) — replace yours with it. | [optional] 
 **Rev** | Pointer to **int64** | The newest revision after this write. | [optional] 
+**KeptAudio** | Pointer to [**KeptAudioRemoved**](KeptAudioRemoved.md) |  | [optional] 
 
 ## Methods
 
@@ -247,6 +248,31 @@ SetRev sets Rev field to given value.
 `func (o *PutRecordsResponse) HasRev() bool`
 
 HasRev returns a boolean if a field has been set.
+
+### GetKeptAudio
+
+`func (o *PutRecordsResponse) GetKeptAudio() KeptAudioRemoved`
+
+GetKeptAudio returns the KeptAudio field if non-nil, zero value otherwise.
+
+### GetKeptAudioOk
+
+`func (o *PutRecordsResponse) GetKeptAudioOk() (*KeptAudioRemoved, bool)`
+
+GetKeptAudioOk returns a tuple with the KeptAudio field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetKeptAudio
+
+`func (o *PutRecordsResponse) SetKeptAudio(v KeptAudioRemoved)`
+
+SetKeptAudio sets KeptAudio field to given value.
+
+### HasKeptAudio
+
+`func (o *PutRecordsResponse) HasKeptAudio() bool`
+
+HasKeptAudio returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

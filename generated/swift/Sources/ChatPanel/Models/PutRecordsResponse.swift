@@ -22,8 +22,9 @@ public struct PutRecordsResponse: Sendable, Codable, Hashable {
     public var merged: [Dictionary]?
     /** The newest revision after this write. */
     public var rev: Int64?
+    public var keptAudio: KeptAudioRemoved?
 
-    public init(ok: Bool, written: Int, ids: [String]? = nil, sealed: Int? = nil, size: Int? = nil, revs: [String: Int64]? = nil, conflicts: [Dictionary]? = nil, merged: [Dictionary]? = nil, rev: Int64? = nil) {
+    public init(ok: Bool, written: Int, ids: [String]? = nil, sealed: Int? = nil, size: Int? = nil, revs: [String: Int64]? = nil, conflicts: [Dictionary]? = nil, merged: [Dictionary]? = nil, rev: Int64? = nil, keptAudio: KeptAudioRemoved? = nil) {
         self.ok = ok
         self.written = written
         self.ids = ids
@@ -33,6 +34,7 @@ public struct PutRecordsResponse: Sendable, Codable, Hashable {
         self.conflicts = conflicts
         self.merged = merged
         self.rev = rev
+        self.keptAudio = keptAudio
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -45,6 +47,7 @@ public struct PutRecordsResponse: Sendable, Codable, Hashable {
         case conflicts
         case merged
         case rev
+        case keptAudio
     }
 
     // Encodable protocol methods
@@ -60,6 +63,7 @@ public struct PutRecordsResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(conflicts, forKey: .conflicts)
         try container.encodeIfPresent(merged, forKey: .merged)
         try container.encodeIfPresent(rev, forKey: .rev)
+        try container.encodeIfPresent(keptAudio, forKey: .keptAudio)
     }
 }
 

@@ -46,10 +46,16 @@ class ErrorResponseErrorTest : ShouldSpec() {
             //modelInstance.type shouldBe ("TODO")
         }
 
-        // to test the property `code` - A finer word when there is one — `agent_lane_token_required`, `org_policy`.
+        // to test the property `code` - A finer word when there is one — `agent_lane_token_required`, `org_policy`, `name_detection_failed`.
         should("test code") {
             // uncomment below to test the property
             //modelInstance.code shouldBe ("TODO")
+        }
+
+        // to test the property `reason` - With `name_detection_failed`: why — `error`, `timeout`, `starting`, `not-running`.
+        should("test reason") {
+            // uncomment below to test the property
+            //modelInstance.reason shouldBe ("TODO")
         }
 
     }

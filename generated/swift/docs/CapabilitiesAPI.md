@@ -10,6 +10,7 @@ Method | HTTP request | Description
 [**capabilitiesDictationEdit**](CapabilitiesAPI.md#capabilitiesdictationedit) | **POST** /v1/dictation/edit | What a finished dictation utterance does — words to write, or an edit — decided in milliseconds.
 [**capabilitiesDictationEditStatus**](CapabilitiesAPI.md#capabilitiesdictationeditstatus) | **GET** /v1/dictation/edit | Whether spoken edits work right now — for a settings page to say plainly.
 [**capabilitiesEmbed**](CapabilitiesAPI.md#capabilitiesembed) | **POST** /v1/embeddings | One unit vector per input — OpenAI-shaped embeddings, in the gateway&#39;s own process by default.
+[**capabilitiesForgetKeptAudio**](CapabilitiesAPI.md#capabilitiesforgetkeptaudio) | **POST** /v1/stt/kept/forget | Delete the audio kept of these meetings.
 [**capabilitiesKeptAudio**](CapabilitiesAPI.md#capabilitieskeptaudio) | **GET** /v1/stt/kept | The audio the person chose to keep — how much, and where.
 [**capabilitiesList**](CapabilitiesAPI.md#capabilitieslist) | **GET** /v1/capabilities | What this provider can do — which capabilities, models, measured cost and runtime state.
 [**capabilitiesRerank**](CapabilitiesAPI.md#capabilitiesrerank) | **POST** /v1/rerank | Order documents by relevance to a query — a cross-encoder, no language model.
@@ -299,6 +300,56 @@ Name | Type | Description  | Notes
 ### Authorization
 
 [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **capabilitiesForgetKeptAudio**
+```swift
+    open class func capabilitiesForgetKeptAudio(capabilitiesForgetKeptAudioRequest: CapabilitiesForgetKeptAudioRequest, completion: @escaping (_ data: KeptAudioRemoved?, _ error: Error?) -> Void)
+```
+
+Delete the audio kept of these meetings.
+
+Deleting a meeting deletes the audio kept of it: a tombstone sent to `PUT /v1/history/records` does it by itself. This is for a client whose records are not synced here. Only sessions kept for the meetings named go; one still recording goes when it ends (`recording`), and one that could not be removed is counted in `failed` and tried again at the next deletion or sweep. Ask only a gateway whose `GET /v1/stt/kept` says `forgets`. Local only. 
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ChatPanel
+
+let capabilitiesForgetKeptAudioRequest = capabilities_forgetKeptAudio_request(records: ["records_example"]) // CapabilitiesForgetKeptAudioRequest | 
+
+// Delete the audio kept of these meetings.
+CapabilitiesAPI.capabilitiesForgetKeptAudio(capabilitiesForgetKeptAudioRequest: capabilitiesForgetKeptAudioRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **capabilitiesForgetKeptAudioRequest** | [**CapabilitiesForgetKeptAudioRequest**](CapabilitiesForgetKeptAudioRequest.md) |  | 
+
+### Return type
+
+[**KeptAudioRemoved**](KeptAudioRemoved.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 

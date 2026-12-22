@@ -249,6 +249,49 @@ open class CapabilitiesAPI {
     }
 
     /**
+     Delete the audio kept of these meetings.
+     
+     - parameter capabilitiesForgetKeptAudioRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: KeptAudioRemoved
+     */
+    open class func capabilitiesForgetKeptAudio(capabilitiesForgetKeptAudioRequest: CapabilitiesForgetKeptAudioRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> KeptAudioRemoved {
+        return try await capabilitiesForgetKeptAudioWithRequestBuilder(capabilitiesForgetKeptAudioRequest: capabilitiesForgetKeptAudioRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Delete the audio kept of these meetings.
+     - POST /v1/stt/kept/forget
+     - Deleting a meeting deletes the audio kept of it: a tombstone sent to `PUT /v1/history/records` does it by itself. This is for a client whose records are not synced here. Only sessions kept for the meetings named go; one still recording goes when it ends (`recording`), and one that could not be removed is counted in `failed` and tried again at the next deletion or sweep. Ask only a gateway whose `GET /v1/stt/kept` says `forgets`. Local only. 
+     - API Key:
+       - type: apiKey X-ChatPanel-Token (HEADER)
+       - name: tokenHeader
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter capabilitiesForgetKeptAudioRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<KeptAudioRemoved> 
+     */
+    open class func capabilitiesForgetKeptAudioWithRequestBuilder(capabilitiesForgetKeptAudioRequest: CapabilitiesForgetKeptAudioRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<KeptAudioRemoved> {
+        let localVariablePath = "/v1/stt/kept/forget"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: capabilitiesForgetKeptAudioRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<KeptAudioRemoved>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      The audio the person chose to keep — how much, and where.
      
      - parameter apiConfiguration: The configuration for the http request.

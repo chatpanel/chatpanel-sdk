@@ -29,6 +29,7 @@ import okhttp3.HttpUrl
 
 import net.chatpanel.sdk.models.CapabilitiesDeleteKeptAudio200Response
 import net.chatpanel.sdk.models.CapabilitiesDocument
+import net.chatpanel.sdk.models.CapabilitiesForgetKeptAudioRequest
 import net.chatpanel.sdk.models.DecideRequest
 import net.chatpanel.sdk.models.DecideResponse
 import net.chatpanel.sdk.models.DetectRequest
@@ -40,6 +41,7 @@ import net.chatpanel.sdk.models.EmbedRequest
 import net.chatpanel.sdk.models.EmbedResponse
 import net.chatpanel.sdk.models.ErrorResponse
 import net.chatpanel.sdk.models.KeptAudio
+import net.chatpanel.sdk.models.KeptAudioRemoved
 import net.chatpanel.sdk.models.RerankRequest
 import net.chatpanel.sdk.models.RerankResponse
 
@@ -496,6 +498,80 @@ open class CapabilitiesApi(basePath: kotlin.String = defaultBasePath, client: Ca
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/embeddings",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/stt/kept/forget
+     * Delete the audio kept of these meetings.
+     * Deleting a meeting deletes the audio kept of it: a tombstone sent to &#x60;PUT /v1/history/records&#x60; does it by itself. This is for a client whose records are not synced here. Only sessions kept for the meetings named go; one still recording goes when it ends (&#x60;recording&#x60;), and one that could not be removed is counted in &#x60;failed&#x60; and tried again at the next deletion or sweep. Ask only a gateway whose &#x60;GET /v1/stt/kept&#x60; says &#x60;forgets&#x60;. Local only. 
+     * @param capabilitiesForgetKeptAudioRequest 
+     * @return KeptAudioRemoved
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun capabilitiesForgetKeptAudio(capabilitiesForgetKeptAudioRequest: CapabilitiesForgetKeptAudioRequest) : KeptAudioRemoved {
+        val localVarResponse = capabilitiesForgetKeptAudioWithHttpInfo(capabilitiesForgetKeptAudioRequest = capabilitiesForgetKeptAudioRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as KeptAudioRemoved
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/stt/kept/forget
+     * Delete the audio kept of these meetings.
+     * Deleting a meeting deletes the audio kept of it: a tombstone sent to &#x60;PUT /v1/history/records&#x60; does it by itself. This is for a client whose records are not synced here. Only sessions kept for the meetings named go; one still recording goes when it ends (&#x60;recording&#x60;), and one that could not be removed is counted in &#x60;failed&#x60; and tried again at the next deletion or sweep. Ask only a gateway whose &#x60;GET /v1/stt/kept&#x60; says &#x60;forgets&#x60;. Local only. 
+     * @param capabilitiesForgetKeptAudioRequest 
+     * @return ApiResponse<KeptAudioRemoved?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun capabilitiesForgetKeptAudioWithHttpInfo(capabilitiesForgetKeptAudioRequest: CapabilitiesForgetKeptAudioRequest) : ApiResponse<KeptAudioRemoved?> {
+        val localVariableConfig = capabilitiesForgetKeptAudioRequestConfig(capabilitiesForgetKeptAudioRequest = capabilitiesForgetKeptAudioRequest)
+
+        return request<CapabilitiesForgetKeptAudioRequest, KeptAudioRemoved>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation capabilitiesForgetKeptAudio
+     *
+     * @param capabilitiesForgetKeptAudioRequest 
+     * @return RequestConfig
+     */
+    fun capabilitiesForgetKeptAudioRequestConfig(capabilitiesForgetKeptAudioRequest: CapabilitiesForgetKeptAudioRequest) : RequestConfig<CapabilitiesForgetKeptAudioRequest> {
+        val localVariableBody = capabilitiesForgetKeptAudioRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/stt/kept/forget",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

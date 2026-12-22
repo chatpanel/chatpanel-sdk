@@ -13,7 +13,8 @@ part 'error_response_error_one_of.g.dart';
 /// Properties:
 /// * [message] 
 /// * [type] - A stable machine word — `not_found`, `invalid_request`, `unavailable`, `auth`, `policy`, …
-/// * [code] - A finer word when there is one — `agent_lane_token_required`, `org_policy`.
+/// * [code] - A finer word when there is one — `agent_lane_token_required`, `org_policy`, `name_detection_failed`.
+/// * [reason] - With `name_detection_failed`: why — `error`, `timeout`, `starting`, `not-running`.
 @BuiltValue()
 abstract class ErrorResponseErrorOneOf implements Built<ErrorResponseErrorOneOf, ErrorResponseErrorOneOfBuilder> {
   @BuiltValueField(wireName: r'message')
@@ -23,9 +24,13 @@ abstract class ErrorResponseErrorOneOf implements Built<ErrorResponseErrorOneOf,
   @BuiltValueField(wireName: r'type')
   String? get type;
 
-  /// A finer word when there is one — `agent_lane_token_required`, `org_policy`.
+  /// A finer word when there is one — `agent_lane_token_required`, `org_policy`, `name_detection_failed`.
   @BuiltValueField(wireName: r'code')
   String? get code;
+
+  /// With `name_detection_failed`: why — `error`, `timeout`, `starting`, `not-running`.
+  @BuiltValueField(wireName: r'reason')
+  String? get reason;
 
   ErrorResponseErrorOneOf._();
 
@@ -66,6 +71,13 @@ class _$ErrorResponseErrorOneOfSerializer implements PrimitiveSerializer<ErrorRe
       yield r'code';
       yield serializers.serialize(
         object.code,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.reason != null) {
+      yield r'reason';
+      yield serializers.serialize(
+        object.reason,
         specifiedType: const FullType(String),
       );
     }
@@ -114,6 +126,14 @@ class _$ErrorResponseErrorOneOfSerializer implements PrimitiveSerializer<ErrorRe
           ) as String?;
           if (valueDes == null) continue;
           result.code = valueDes;
+          break;
+        case r'reason':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.reason = valueDes;
           break;
         default:
           unhandled.add(key);

@@ -8,6 +8,7 @@
 | **bytes** | **Integer** | Their size on disk. |  |
 | **folder** | **String** | Where they are, on this computer. |  |
 | **open** | **Integer** | Kept sessions still being recorded. |  |
+| **forgets** | **Boolean** | This gateway can delete one meeting&#39;s audio (0.238.0+). | [optional] |
 | **sessions** | [**Array&lt;KeptAudioSessionsInner&gt;**](KeptAudioSessionsInner.md) | Newest first (at most 200). |  |
 
 ## Example
@@ -20,6 +21,7 @@ instance = ChatPanel::KeptAudio.new(
   bytes: null,
   folder: null,
   open: null,
+  forgets: null,
   sessions: null
 )
 ```

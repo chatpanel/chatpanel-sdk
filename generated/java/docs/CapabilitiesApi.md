@@ -16,6 +16,8 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**capabilitiesDictationEditStatusWithHttpInfo**](CapabilitiesApi.md#capabilitiesDictationEditStatusWithHttpInfo) | **GET** /v1/dictation/edit | Whether spoken edits work right now — for a settings page to say plainly. |
 | [**capabilitiesEmbed**](CapabilitiesApi.md#capabilitiesEmbed) | **POST** /v1/embeddings | One unit vector per input — OpenAI-shaped embeddings, in the gateway&#39;s own process by default. |
 | [**capabilitiesEmbedWithHttpInfo**](CapabilitiesApi.md#capabilitiesEmbedWithHttpInfo) | **POST** /v1/embeddings | One unit vector per input — OpenAI-shaped embeddings, in the gateway&#39;s own process by default. |
+| [**capabilitiesForgetKeptAudio**](CapabilitiesApi.md#capabilitiesForgetKeptAudio) | **POST** /v1/stt/kept/forget | Delete the audio kept of these meetings. |
+| [**capabilitiesForgetKeptAudioWithHttpInfo**](CapabilitiesApi.md#capabilitiesForgetKeptAudioWithHttpInfo) | **POST** /v1/stt/kept/forget | Delete the audio kept of these meetings. |
 | [**capabilitiesKeptAudio**](CapabilitiesApi.md#capabilitiesKeptAudio) | **GET** /v1/stt/kept | The audio the person chose to keep — how much, and where. |
 | [**capabilitiesKeptAudioWithHttpInfo**](CapabilitiesApi.md#capabilitiesKeptAudioWithHttpInfo) | **GET** /v1/stt/kept | The audio the person chose to keep — how much, and where. |
 | [**capabilitiesList**](CapabilitiesApi.md#capabilitiesList) | **GET** /v1/capabilities | What this provider can do — which capabilities, models, measured cost and runtime state. |
@@ -907,6 +909,166 @@ ApiResponse<[**EmbedResponse**](EmbedResponse.md)>
 | **400** | An error, in the gateway&#39;s words. |  -  |
 | **404** | Turned off (&#x60;no_provider&#x60;), or a &#x60;model&#x60; this gateway does not serve (&#x60;model_not_found&#x60;). |  -  |
 | **503** | The model is downloading (&#x60;provider_warming&#x60;, with &#x60;progress&#x60;), the budget cannot be met (&#x60;over_budget&#x60;), or the provider did not answer (&#x60;provider_unavailable&#x60;). |  -  |
+
+
+## capabilitiesForgetKeptAudio
+
+> KeptAudioRemoved capabilitiesForgetKeptAudio(capabilitiesForgetKeptAudioRequest)
+
+Delete the audio kept of these meetings.
+
+Deleting a meeting deletes the audio kept of it: a tombstone sent to &#x60;PUT /v1/history/records&#x60; does it by itself. This is for a client whose records are not synced here. Only sessions kept for the meetings named go; one still recording goes when it ends (&#x60;recording&#x60;), and one that could not be removed is counted in &#x60;failed&#x60; and tried again at the next deletion or sweep. Ask only a gateway whose &#x60;GET /v1/stt/kept&#x60; says &#x60;forgets&#x60;. Local only. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.CapabilitiesApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        CapabilitiesApi apiInstance = new CapabilitiesApi(defaultClient);
+        CapabilitiesForgetKeptAudioRequest capabilitiesForgetKeptAudioRequest = new CapabilitiesForgetKeptAudioRequest(); // CapabilitiesForgetKeptAudioRequest | 
+        try {
+            KeptAudioRemoved result = apiInstance.capabilitiesForgetKeptAudio(capabilitiesForgetKeptAudioRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling CapabilitiesApi#capabilitiesForgetKeptAudio");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **capabilitiesForgetKeptAudioRequest** | [**CapabilitiesForgetKeptAudioRequest**](CapabilitiesForgetKeptAudioRequest.md)|  | |
+
+### Return type
+
+[**KeptAudioRemoved**](KeptAudioRemoved.md)
+
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | What was removed. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **403** | An error, in the gateway&#39;s words. |  -  |
+
+## capabilitiesForgetKeptAudioWithHttpInfo
+
+> ApiResponse<KeptAudioRemoved> capabilitiesForgetKeptAudioWithHttpInfo(capabilitiesForgetKeptAudioRequest)
+
+Delete the audio kept of these meetings.
+
+Deleting a meeting deletes the audio kept of it: a tombstone sent to &#x60;PUT /v1/history/records&#x60; does it by itself. This is for a client whose records are not synced here. Only sessions kept for the meetings named go; one still recording goes when it ends (&#x60;recording&#x60;), and one that could not be removed is counted in &#x60;failed&#x60; and tried again at the next deletion or sweep. Ask only a gateway whose &#x60;GET /v1/stt/kept&#x60; says &#x60;forgets&#x60;. Local only. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.CapabilitiesApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        CapabilitiesApi apiInstance = new CapabilitiesApi(defaultClient);
+        CapabilitiesForgetKeptAudioRequest capabilitiesForgetKeptAudioRequest = new CapabilitiesForgetKeptAudioRequest(); // CapabilitiesForgetKeptAudioRequest | 
+        try {
+            ApiResponse<KeptAudioRemoved> response = apiInstance.capabilitiesForgetKeptAudioWithHttpInfo(capabilitiesForgetKeptAudioRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling CapabilitiesApi#capabilitiesForgetKeptAudio");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **capabilitiesForgetKeptAudioRequest** | [**CapabilitiesForgetKeptAudioRequest**](CapabilitiesForgetKeptAudioRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**KeptAudioRemoved**](KeptAudioRemoved.md)>
+
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | What was removed. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **403** | An error, in the gateway&#39;s words. |  -  |
 
 
 ## capabilitiesKeptAudio

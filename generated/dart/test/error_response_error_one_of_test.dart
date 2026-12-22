@@ -18,9 +18,15 @@ void main() {
       // TODO
     });
 
-    // A finer word when there is one — `agent_lane_token_required`, `org_policy`.
+    // A finer word when there is one — `agent_lane_token_required`, `org_policy`, `name_detection_failed`.
     // String code
     test('to test the property `code`', () async {
+      // TODO
+    });
+
+    // With `name_detection_failed`: why — `error`, `timeout`, `starting`, `not-running`.
+    // String reason
+    test('to test the property `reason`', () async {
       // TODO
     });
 

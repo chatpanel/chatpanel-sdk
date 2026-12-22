@@ -56,5 +56,10 @@ void main() {
       // TODO
     });
 
+    // KeptAudioRemoved keptAudio
+    test('to test the property `keptAudio`', () async {
+      // TODO
+    });
+
   });
 }

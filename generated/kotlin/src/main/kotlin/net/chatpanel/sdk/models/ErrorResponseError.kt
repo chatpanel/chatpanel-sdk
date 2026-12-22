@@ -33,7 +33,8 @@ import com.squareup.moshi.JsonClass
  *
  * @param message 
  * @param type A stable machine word — `not_found`, `invalid_request`, `unavailable`, `auth`, `policy`, …
- * @param code A finer word when there is one — `agent_lane_token_required`, `org_policy`.
+ * @param code A finer word when there is one — `agent_lane_token_required`, `org_policy`, `name_detection_failed`.
+ * @param reason With `name_detection_failed`: why — `error`, `timeout`, `starting`, `not-running`.
  */
 
 
@@ -46,9 +47,13 @@ data class ErrorResponseError (
     @Json(name = "type")
     val type: kotlin.String? = null,
 
-    /* A finer word when there is one — `agent_lane_token_required`, `org_policy`. */
+    /* A finer word when there is one — `agent_lane_token_required`, `org_policy`, `name_detection_failed`. */
     @Json(name = "code")
-    val code: kotlin.String? = null
+    val code: kotlin.String? = null,
+
+    /* With `name_detection_failed`: why — `error`, `timeout`, `starting`, `not-running`. */
+    @Json(name = "reason")
+    val reason: kotlin.String? = null
 
 ) {
 

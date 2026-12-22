@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Bytes** | **int64** | Their size on disk. | 
 **Folder** | **string** | Where they are, on this computer. | 
 **Open** | **int32** | Kept sessions still being recorded. | 
+**Forgets** | Pointer to **bool** | This gateway can delete one meeting&#39;s audio (0.238.0+). | [optional] 
 **Sessions** | [**[]KeptAudioSessionsInner**](KeptAudioSessionsInner.md) | Newest first (at most 200). | 
 
 ## Methods
@@ -108,6 +109,31 @@ and a boolean to check if the value has been set.
 
 SetOpen sets Open field to given value.
 
+
+### GetForgets
+
+`func (o *KeptAudio) GetForgets() bool`
+
+GetForgets returns the Forgets field if non-nil, zero value otherwise.
+
+### GetForgetsOk
+
+`func (o *KeptAudio) GetForgetsOk() (*bool, bool)`
+
+GetForgetsOk returns a tuple with the Forgets field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetForgets
+
+`func (o *KeptAudio) SetForgets(v bool)`
+
+SetForgets sets Forgets field to given value.
+
+### HasForgets
+
+`func (o *KeptAudio) HasForgets() bool`
+
+HasForgets returns a boolean if a field has been set.
 
 ### GetSessions
 

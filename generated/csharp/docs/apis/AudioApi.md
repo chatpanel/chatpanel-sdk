@@ -42,6 +42,7 @@ Text to speech (OpenAI-compatible) — a WAV back.
 |-------------|-------------|------------------|
 | **200** | The audio. |  -  |
 | **400** | An error, in the gateway&#39;s words. |  -  |
+| **424** | An error, in the gateway&#39;s words. |  -  |
 | **503** | An error, in the gateway&#39;s words. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)

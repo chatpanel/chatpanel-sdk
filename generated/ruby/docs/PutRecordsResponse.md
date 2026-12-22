@@ -13,6 +13,7 @@
 | **conflicts** | **Array&lt;Hash&gt;** | The current record for each one sent with a &#x60;baseRev&#x60; that is no longer current — merge and send again. | [optional] |
 | **merged** | **Array&lt;Hash&gt;** | Gateway 0.64.0+, with &#x60;merge: true&#x60;: each note merged from an outdated copy, as stored (with its new &#x60;rev&#x60;) — replace yours with it. | [optional] |
 | **rev** | **Integer** | The newest revision after this write. | [optional] |
+| **kept_audio** | [**KeptAudioRemoved**](KeptAudioRemoved.md) |  | [optional] |
 
 ## Example
 
@@ -28,7 +29,8 @@ instance = ChatPanel::PutRecordsResponse.new(
   revs: null,
   conflicts: null,
   merged: null,
-  rev: null
+  rev: null,
+  kept_audio: null
 )
 ```
 

@@ -83,6 +83,7 @@ public class Example {
 |-------------|-------------|------------------|
 | **200** | The audio. |  -  |
 | **400** | An error, in the gateway&#39;s words. |  -  |
+| **424** | An error, in the gateway&#39;s words. |  -  |
 | **503** | An error, in the gateway&#39;s words. |  -  |
 
 ## audioSpeechWithHttpInfo
@@ -158,6 +159,7 @@ ApiResponse<[**File**](File.md)>
 |-------------|-------------|------------------|
 | **200** | The audio. |  -  |
 | **400** | An error, in the gateway&#39;s words. |  -  |
+| **424** | An error, in the gateway&#39;s words. |  -  |
 | **503** | An error, in the gateway&#39;s words. |  -  |
 
 

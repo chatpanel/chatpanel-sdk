@@ -10,6 +10,7 @@ Method | HTTP request | Description
 [**CapabilitiesDictationEdit**](CapabilitiesAPI.md#CapabilitiesDictationEdit) | **Post** /v1/dictation/edit | What a finished dictation utterance does — words to write, or an edit — decided in milliseconds.
 [**CapabilitiesDictationEditStatus**](CapabilitiesAPI.md#CapabilitiesDictationEditStatus) | **Get** /v1/dictation/edit | Whether spoken edits work right now — for a settings page to say plainly.
 [**CapabilitiesEmbed**](CapabilitiesAPI.md#CapabilitiesEmbed) | **Post** /v1/embeddings | One unit vector per input — OpenAI-shaped embeddings, in the gateway&#39;s own process by default.
+[**CapabilitiesForgetKeptAudio**](CapabilitiesAPI.md#CapabilitiesForgetKeptAudio) | **Post** /v1/stt/kept/forget | Delete the audio kept of these meetings.
 [**CapabilitiesKeptAudio**](CapabilitiesAPI.md#CapabilitiesKeptAudio) | **Get** /v1/stt/kept | The audio the person chose to keep — how much, and where.
 [**CapabilitiesList**](CapabilitiesAPI.md#CapabilitiesList) | **Get** /v1/capabilities | What this provider can do — which capabilities, models, measured cost and runtime state.
 [**CapabilitiesRerank**](CapabilitiesAPI.md#CapabilitiesRerank) | **Post** /v1/rerank | Order documents by relevance to a query — a cross-encoder, no language model.
@@ -391,6 +392,72 @@ Name | Type | Description  | Notes
 ### Authorization
 
 [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CapabilitiesForgetKeptAudio
+
+> KeptAudioRemoved CapabilitiesForgetKeptAudio(ctx).CapabilitiesForgetKeptAudioRequest(capabilitiesForgetKeptAudioRequest).Execute()
+
+Delete the audio kept of these meetings.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	capabilitiesForgetKeptAudioRequest := *openapiclient.NewCapabilitiesForgetKeptAudioRequest([]string{"Records_example"}) // CapabilitiesForgetKeptAudioRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.CapabilitiesAPI.CapabilitiesForgetKeptAudio(context.Background()).CapabilitiesForgetKeptAudioRequest(capabilitiesForgetKeptAudioRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `CapabilitiesAPI.CapabilitiesForgetKeptAudio``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CapabilitiesForgetKeptAudio`: KeptAudioRemoved
+	fmt.Fprintf(os.Stdout, "Response from `CapabilitiesAPI.CapabilitiesForgetKeptAudio`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCapabilitiesForgetKeptAudioRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **capabilitiesForgetKeptAudioRequest** | [**CapabilitiesForgetKeptAudioRequest**](CapabilitiesForgetKeptAudioRequest.md) |  | 
+
+### Return type
+
+[**KeptAudioRemoved**](KeptAudioRemoved.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 

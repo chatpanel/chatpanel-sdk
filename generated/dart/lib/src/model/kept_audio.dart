@@ -17,6 +17,7 @@ part 'kept_audio.g.dart';
 /// * [bytes] - Their size on disk.
 /// * [folder] - Where they are, on this computer.
 /// * [open] - Kept sessions still being recorded.
+/// * [forgets] - This gateway can delete one meeting's audio (0.238.0+).
 /// * [sessions] - Newest first (at most 200).
 @BuiltValue()
 abstract class KeptAudio implements Built<KeptAudio, KeptAudioBuilder> {
@@ -35,6 +36,10 @@ abstract class KeptAudio implements Built<KeptAudio, KeptAudioBuilder> {
   /// Kept sessions still being recorded.
   @BuiltValueField(wireName: r'open')
   int get open;
+
+  /// This gateway can delete one meeting's audio (0.238.0+).
+  @BuiltValueField(wireName: r'forgets')
+  bool? get forgets;
 
   /// Newest first (at most 200).
   @BuiltValueField(wireName: r'sessions')
@@ -83,6 +88,13 @@ class _$KeptAudioSerializer implements PrimitiveSerializer<KeptAudio> {
       object.open,
       specifiedType: const FullType(int),
     );
+    if (object.forgets != null) {
+      yield r'forgets';
+      yield serializers.serialize(
+        object.forgets,
+        specifiedType: const FullType(bool),
+      );
+    }
     yield r'sessions';
     yield serializers.serialize(
       object.sessions,
@@ -138,6 +150,14 @@ class _$KeptAudioSerializer implements PrimitiveSerializer<KeptAudio> {
             specifiedType: const FullType(int),
           ) as int;
           result.open = valueDes;
+          break;
+        case r'forgets':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.forgets = valueDes;
           break;
         case r'sessions':
           final valueDes = serializers.deserialize(

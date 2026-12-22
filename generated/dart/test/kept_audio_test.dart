@@ -31,6 +31,12 @@ void main() {
       // TODO
     });
 
+    // This gateway can delete one meeting's audio (0.238.0+).
+    // bool forgets
+    test('to test the property `forgets`', () async {
+      // TODO
+    });
+
     // Newest first (at most 200).
     // BuiltList<KeptAudioSessionsInner> sessions
     test('to test the property `sessions`', () async {

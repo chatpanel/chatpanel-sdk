@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
+import 'package:chatpanel/src/model/kept_audio_removed.dart';
 import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -22,6 +23,7 @@ part 'put_records_response.g.dart';
 /// * [conflicts] - The current record for each one sent with a `baseRev` that is no longer current — merge and send again.
 /// * [merged] - Gateway 0.64.0+, with `merge: true`: each note merged from an outdated copy, as stored (with its new `rev`) — replace yours with it.
 /// * [rev] - The newest revision after this write.
+/// * [keptAudio] 
 @BuiltValue()
 abstract class PutRecordsResponse implements Built<PutRecordsResponse, PutRecordsResponseBuilder> {
   @BuiltValueField(wireName: r'ok')
@@ -54,6 +56,9 @@ abstract class PutRecordsResponse implements Built<PutRecordsResponse, PutRecord
   /// The newest revision after this write.
   @BuiltValueField(wireName: r'rev')
   int? get rev;
+
+  @BuiltValueField(wireName: r'keptAudio')
+  KeptAudioRemoved? get keptAudio;
 
   PutRecordsResponse._();
 
@@ -135,6 +140,13 @@ class _$PutRecordsResponseSerializer implements PrimitiveSerializer<PutRecordsRe
       yield serializers.serialize(
         object.rev,
         specifiedType: const FullType(int),
+      );
+    }
+    if (object.keptAudio != null) {
+      yield r'keptAudio';
+      yield serializers.serialize(
+        object.keptAudio,
+        specifiedType: const FullType(KeptAudioRemoved),
       );
     }
   }
@@ -229,6 +241,14 @@ class _$PutRecordsResponseSerializer implements PrimitiveSerializer<PutRecordsRe
           ) as int?;
           if (valueDes == null) continue;
           result.rev = valueDes;
+          break;
+        case r'keptAudio':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(KeptAudioRemoved),
+          ) as KeptAudioRemoved?;
+          if (valueDes == null) continue;
+          result.keptAudio.replace(valueDes);
           break;
         default:
           unhandled.add(key);

@@ -61,6 +61,15 @@ void main() {
       // TODO
     });
 
+    // Delete the audio kept of these meetings.
+    //
+    // Deleting a meeting deletes the audio kept of it: a tombstone sent to `PUT /v1/history/records` does it by itself. This is for a client whose records are not synced here. Only sessions kept for the meetings named go; one still recording goes when it ends (`recording`), and one that could not be removed is counted in `failed` and tried again at the next deletion or sweep. Ask only a gateway whose `GET /v1/stt/kept` says `forgets`. Local only. 
+    //
+    //Future<KeptAudioRemoved> capabilitiesForgetKeptAudio(CapabilitiesForgetKeptAudioRequest capabilitiesForgetKeptAudioRequest) async
+    test('test capabilitiesForgetKeptAudio', () async {
+      // TODO
+    });
+
     // The audio the person chose to keep — how much, and where.
     //
     // With Settings › Speech \"Keep the audio of recordings and dictations\" on (off unless turned on), a client opens each speech session with `keep: true` and the gateway keeps that session on this computer: `audio.wav` (16 kHz mono), `events.jsonl` (its lines and the voice edits decided on it) and `session.json`, one folder per session under `folder` (0700, files 0600; never in a backup or a sync, never sent anywhere). Counts, sizes and paths — never the audio or the words. Local only: it describes files on this computer. 

@@ -23,6 +23,7 @@
 
 package net.chatpanel.sdk.models
 
+import net.chatpanel.sdk.models.KeptAudioRemoved
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -39,6 +40,7 @@ import com.squareup.moshi.JsonClass
  * @param conflicts The current record for each one sent with a `baseRev` that is no longer current — merge and send again.
  * @param merged Gateway 0.64.0+, with `merge: true`: each note merged from an outdated copy, as stored (with its new `rev`) — replace yours with it.
  * @param rev The newest revision after this write.
+ * @param keptAudio 
  */
 
 
@@ -73,7 +75,10 @@ data class PutRecordsResponse (
 
     /* The newest revision after this write. */
     @Json(name = "rev")
-    val rev: kotlin.Long? = null
+    val rev: kotlin.Long? = null,
+
+    @Json(name = "keptAudio")
+    val keptAudio: KeptAudioRemoved? = null
 
 ) {
 

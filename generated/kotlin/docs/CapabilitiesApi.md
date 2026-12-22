@@ -10,6 +10,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**capabilitiesDictationEdit**](CapabilitiesApi.md#capabilitiesDictationEdit) | **POST** /v1/dictation/edit | What a finished dictation utterance does — words to write, or an edit — decided in milliseconds. |
 | [**capabilitiesDictationEditStatus**](CapabilitiesApi.md#capabilitiesDictationEditStatus) | **GET** /v1/dictation/edit | Whether spoken edits work right now — for a settings page to say plainly. |
 | [**capabilitiesEmbed**](CapabilitiesApi.md#capabilitiesEmbed) | **POST** /v1/embeddings | One unit vector per input — OpenAI-shaped embeddings, in the gateway&#39;s own process by default. |
+| [**capabilitiesForgetKeptAudio**](CapabilitiesApi.md#capabilitiesForgetKeptAudio) | **POST** /v1/stt/kept/forget | Delete the audio kept of these meetings. |
 | [**capabilitiesKeptAudio**](CapabilitiesApi.md#capabilitiesKeptAudio) | **GET** /v1/stt/kept | The audio the person chose to keep — how much, and where. |
 | [**capabilitiesList**](CapabilitiesApi.md#capabilitiesList) | **GET** /v1/capabilities | What this provider can do — which capabilities, models, measured cost and runtime state. |
 | [**capabilitiesRerank**](CapabilitiesApi.md#capabilitiesRerank) | **POST** /v1/rerank | Order documents by relevance to a query — a cross-encoder, no language model. |
@@ -322,6 +323,63 @@ try {
 ### Authorization
 
 
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a id="capabilitiesForgetKeptAudio"></a>
+# **capabilitiesForgetKeptAudio**
+> KeptAudioRemoved capabilitiesForgetKeptAudio(capabilitiesForgetKeptAudioRequest)
+
+Delete the audio kept of these meetings.
+
+Deleting a meeting deletes the audio kept of it: a tombstone sent to &#x60;PUT /v1/history/records&#x60; does it by itself. This is for a client whose records are not synced here. Only sessions kept for the meetings named go; one still recording goes when it ends (&#x60;recording&#x60;), and one that could not be removed is counted in &#x60;failed&#x60; and tried again at the next deletion or sweep. Ask only a gateway whose &#x60;GET /v1/stt/kept&#x60; says &#x60;forgets&#x60;. Local only. 
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = CapabilitiesApi()
+val capabilitiesForgetKeptAudioRequest : CapabilitiesForgetKeptAudioRequest =  // CapabilitiesForgetKeptAudioRequest | 
+try {
+    val result : KeptAudioRemoved = apiInstance.capabilitiesForgetKeptAudio(capabilitiesForgetKeptAudioRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling CapabilitiesApi#capabilitiesForgetKeptAudio")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling CapabilitiesApi#capabilitiesForgetKeptAudio")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **capabilitiesForgetKeptAudioRequest** | [**CapabilitiesForgetKeptAudioRequest**](CapabilitiesForgetKeptAudioRequest.md)|  | |
+
+### Return type
+
+[**KeptAudioRemoved**](KeptAudioRemoved.md)
+
+### Authorization
+
+
+Configure tokenHeader:
+    ApiClient.apiKey["X-ChatPanel-Token"] = ""
+    ApiClient.apiKeyPrefix["X-ChatPanel-Token"] = ""
 Configure gatewayToken statically:
 ```kotlin
 ApiClient.accessToken = ""

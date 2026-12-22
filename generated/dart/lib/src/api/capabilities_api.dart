@@ -10,6 +10,7 @@ import 'package:dio/dio.dart';
 
 import 'package:chatpanel/src/model/capabilities_delete_kept_audio200_response.dart';
 import 'package:chatpanel/src/model/capabilities_document.dart';
+import 'package:chatpanel/src/model/capabilities_forget_kept_audio_request.dart';
 import 'package:chatpanel/src/model/decide_request.dart';
 import 'package:chatpanel/src/model/decide_response.dart';
 import 'package:chatpanel/src/model/detect_request.dart';
@@ -21,6 +22,7 @@ import 'package:chatpanel/src/model/embed_request.dart';
 import 'package:chatpanel/src/model/embed_response.dart';
 import 'package:chatpanel/src/model/error_response.dart';
 import 'package:chatpanel/src/model/kept_audio.dart';
+import 'package:chatpanel/src/model/kept_audio_removed.dart';
 import 'package:chatpanel/src/model/rerank_request.dart';
 import 'package:chatpanel/src/model/rerank_response.dart';
 
@@ -588,6 +590,112 @@ class CapabilitiesApi {
     }
 
     return Response<EmbedResponse>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Delete the audio kept of these meetings.
+  /// Deleting a meeting deletes the audio kept of it: a tombstone sent to &#x60;PUT /v1/history/records&#x60; does it by itself. This is for a client whose records are not synced here. Only sessions kept for the meetings named go; one still recording goes when it ends (&#x60;recording&#x60;), and one that could not be removed is counted in &#x60;failed&#x60; and tried again at the next deletion or sweep. Ask only a gateway whose &#x60;GET /v1/stt/kept&#x60; says &#x60;forgets&#x60;. Local only. 
+  ///
+  /// Parameters:
+  /// * [capabilitiesForgetKeptAudioRequest] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [KeptAudioRemoved] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<KeptAudioRemoved>> capabilitiesForgetKeptAudio({ 
+    required CapabilitiesForgetKeptAudioRequest capabilitiesForgetKeptAudioRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/stt/kept/forget';
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'tokenHeader',
+            'keyName': 'X-ChatPanel-Token',
+            'where': 'header',
+          },{
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'gatewayToken',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(CapabilitiesForgetKeptAudioRequest);
+      _bodyData = _serializers.serialize(capabilitiesForgetKeptAudioRequest, specifiedType: _type);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    KeptAudioRemoved? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(KeptAudioRemoved),
+      ) as KeptAudioRemoved;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<KeptAudioRemoved>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

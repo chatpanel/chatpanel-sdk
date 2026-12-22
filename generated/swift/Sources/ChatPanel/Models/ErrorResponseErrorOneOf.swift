@@ -12,19 +12,23 @@ public struct ErrorResponseErrorOneOf: Sendable, Codable, Hashable {
     public var message: String
     /** A stable machine word — `not_found`, `invalid_request`, `unavailable`, `auth`, `policy`, … */
     public var type: String?
-    /** A finer word when there is one — `agent_lane_token_required`, `org_policy`. */
+    /** A finer word when there is one — `agent_lane_token_required`, `org_policy`, `name_detection_failed`. */
     public var code: String?
+    /** With `name_detection_failed`: why — `error`, `timeout`, `starting`, `not-running`. */
+    public var reason: String?
 
-    public init(message: String, type: String? = nil, code: String? = nil) {
+    public init(message: String, type: String? = nil, code: String? = nil, reason: String? = nil) {
         self.message = message
         self.type = type
         self.code = code
+        self.reason = reason
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case message
         case type
         case code
+        case reason
     }
 
     // Encodable protocol methods
@@ -34,6 +38,7 @@ public struct ErrorResponseErrorOneOf: Sendable, Codable, Hashable {
         try container.encode(message, forKey: .message)
         try container.encodeIfPresent(type, forKey: .type)
         try container.encodeIfPresent(code, forKey: .code)
+        try container.encodeIfPresent(reason, forKey: .reason)
     }
 }
 

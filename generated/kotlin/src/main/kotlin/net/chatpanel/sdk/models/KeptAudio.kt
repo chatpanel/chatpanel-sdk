@@ -36,6 +36,7 @@ import com.squareup.moshi.JsonClass
  * @param folder Where they are, on this computer.
  * @param `open` Kept sessions still being recorded.
  * @param sessions Newest first (at most 200).
+ * @param forgets This gateway can delete one meeting's audio (0.238.0+).
  */
 
 
@@ -59,7 +60,11 @@ data class KeptAudio (
 
     /* Newest first (at most 200). */
     @Json(name = "sessions")
-    val sessions: kotlin.collections.List<KeptAudioSessionsInner>
+    val sessions: kotlin.collections.List<KeptAudioSessionsInner>,
+
+    /* This gateway can delete one meeting's audio (0.238.0+). */
+    @Json(name = "forgets")
+    val forgets: kotlin.Boolean? = null
 
 ) {
 

@@ -27,6 +27,7 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.PutRecordsResponse
+import net.chatpanel.sdk.models.KeptAudioRemoved
 
 class PutRecordsResponseTest : ShouldSpec() {
     init {
@@ -85,6 +86,12 @@ class PutRecordsResponseTest : ShouldSpec() {
         should("test rev") {
             // uncomment below to test the property
             //modelInstance.rev shouldBe ("TODO")
+        }
+
+        // to test the property `keptAudio`
+        should("test keptAudio") {
+            // uncomment below to test the property
+            //modelInstance.keptAudio shouldBe ("TODO")
         }
 
     }

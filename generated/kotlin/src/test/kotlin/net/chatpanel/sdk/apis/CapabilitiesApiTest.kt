@@ -29,6 +29,7 @@ import io.kotlintest.specs.ShouldSpec
 import net.chatpanel.sdk.apis.CapabilitiesApi
 import net.chatpanel.sdk.models.CapabilitiesDeleteKeptAudio200Response
 import net.chatpanel.sdk.models.CapabilitiesDocument
+import net.chatpanel.sdk.models.CapabilitiesForgetKeptAudioRequest
 import net.chatpanel.sdk.models.DecideRequest
 import net.chatpanel.sdk.models.DecideResponse
 import net.chatpanel.sdk.models.DetectRequest
@@ -40,6 +41,7 @@ import net.chatpanel.sdk.models.EmbedRequest
 import net.chatpanel.sdk.models.EmbedResponse
 import net.chatpanel.sdk.models.ErrorResponse
 import net.chatpanel.sdk.models.KeptAudio
+import net.chatpanel.sdk.models.KeptAudioRemoved
 import net.chatpanel.sdk.models.RerankRequest
 import net.chatpanel.sdk.models.RerankResponse
 
@@ -91,6 +93,14 @@ class CapabilitiesApiTest : ShouldSpec() {
             // uncomment below to test capabilitiesEmbed
             //val embedRequest : EmbedRequest =  // EmbedRequest | 
             //val result : EmbedResponse = apiInstance.capabilitiesEmbed(embedRequest)
+            //result shouldBe ("TODO")
+        }
+
+        // to test capabilitiesForgetKeptAudio
+        should("test capabilitiesForgetKeptAudio") {
+            // uncomment below to test capabilitiesForgetKeptAudio
+            //val capabilitiesForgetKeptAudioRequest : CapabilitiesForgetKeptAudioRequest =  // CapabilitiesForgetKeptAudioRequest | 
+            //val result : KeptAudioRemoved = apiInstance.capabilitiesForgetKeptAudio(capabilitiesForgetKeptAudioRequest)
             //result shouldBe ("TODO")
         }
 

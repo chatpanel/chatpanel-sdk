@@ -3,7 +3,7 @@ apply plugin: 'eclipse'
 apply plugin: 'com.diffplug.spotless'
 
 group = 'net.chatpanel'
-version = '0.91.1'
+version = '0.92.0'
 
 buildscript {
     repositories {

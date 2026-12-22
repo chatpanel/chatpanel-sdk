@@ -17,14 +17,17 @@ public struct KeptAudio: Sendable, Codable, Hashable {
     public var folder: String
     /** Kept sessions still being recorded. */
     public var _open: Int
+    /** This gateway can delete one meeting's audio (0.238.0+). */
+    public var forgets: Bool?
     /** Newest first (at most 200). */
     public var sessions: [KeptAudioSessionsInner]
 
-    public init(count: Int, bytes: Int64, folder: String, _open: Int, sessions: [KeptAudioSessionsInner]) {
+    public init(count: Int, bytes: Int64, folder: String, _open: Int, forgets: Bool? = nil, sessions: [KeptAudioSessionsInner]) {
         self.count = count
         self.bytes = bytes
         self.folder = folder
         self._open = _open
+        self.forgets = forgets
         self.sessions = sessions
     }
 
@@ -33,6 +36,7 @@ public struct KeptAudio: Sendable, Codable, Hashable {
         case bytes
         case folder
         case _open = "open"
+        case forgets
         case sessions
     }
 
@@ -44,6 +48,7 @@ public struct KeptAudio: Sendable, Codable, Hashable {
         try container.encode(bytes, forKey: .bytes)
         try container.encode(folder, forKey: .folder)
         try container.encode(_open, forKey: ._open)
+        try container.encodeIfPresent(forgets, forKey: .forgets)
         try container.encode(sessions, forKey: .sessions)
     }
 }

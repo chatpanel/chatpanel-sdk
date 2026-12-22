@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.91.1
+- API version: 0.92.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.91.1</version>
+  <version>0.92.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.91.1"
+compile "net.chatpanel:chatpanel-sdk:0.92.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.91.1.jar`
+- `target/chatpanel-sdk-0.92.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -176,6 +176,8 @@ Class | Method | HTTP request | Description
 *CapabilitiesApi* | [**capabilitiesDictationEditStatusWithHttpInfo**](docs/CapabilitiesApi.md#capabilitiesDictationEditStatusWithHttpInfo) | **GET** /v1/dictation/edit | Whether spoken edits work right now — for a settings page to say plainly.
 *CapabilitiesApi* | [**capabilitiesEmbed**](docs/CapabilitiesApi.md#capabilitiesEmbed) | **POST** /v1/embeddings | One unit vector per input — OpenAI-shaped embeddings, in the gateway&#39;s own process by default.
 *CapabilitiesApi* | [**capabilitiesEmbedWithHttpInfo**](docs/CapabilitiesApi.md#capabilitiesEmbedWithHttpInfo) | **POST** /v1/embeddings | One unit vector per input — OpenAI-shaped embeddings, in the gateway&#39;s own process by default.
+*CapabilitiesApi* | [**capabilitiesForgetKeptAudio**](docs/CapabilitiesApi.md#capabilitiesForgetKeptAudio) | **POST** /v1/stt/kept/forget | Delete the audio kept of these meetings.
+*CapabilitiesApi* | [**capabilitiesForgetKeptAudioWithHttpInfo**](docs/CapabilitiesApi.md#capabilitiesForgetKeptAudioWithHttpInfo) | **POST** /v1/stt/kept/forget | Delete the audio kept of these meetings.
 *CapabilitiesApi* | [**capabilitiesKeptAudio**](docs/CapabilitiesApi.md#capabilitiesKeptAudio) | **GET** /v1/stt/kept | The audio the person chose to keep — how much, and where.
 *CapabilitiesApi* | [**capabilitiesKeptAudioWithHttpInfo**](docs/CapabilitiesApi.md#capabilitiesKeptAudioWithHttpInfo) | **GET** /v1/stt/kept | The audio the person chose to keep — how much, and where.
 *CapabilitiesApi* | [**capabilitiesList**](docs/CapabilitiesApi.md#capabilitiesList) | **GET** /v1/capabilities | What this provider can do — which capabilities, models, measured cost and runtime state.
@@ -591,6 +593,7 @@ Class | Method | HTTP request | Description
  - [CapabilitiesDeleteKeptAudio200Response](docs/CapabilitiesDeleteKeptAudio200Response.md)
  - [CapabilitiesDocument](docs/CapabilitiesDocument.md)
  - [CapabilitiesDocumentServer](docs/CapabilitiesDocumentServer.md)
+ - [CapabilitiesForgetKeptAudioRequest](docs/CapabilitiesForgetKeptAudioRequest.md)
  - [Capability](docs/Capability.md)
  - [CapabilityStats](docs/CapabilityStats.md)
  - [ChatCompletion](docs/ChatCompletion.md)
@@ -850,6 +853,7 @@ Class | Method | HTTP request | Description
  - [KbWordCount](docs/KbWordCount.md)
  - [KbWordCountFormsInner](docs/KbWordCountFormsInner.md)
  - [KeptAudio](docs/KeptAudio.md)
+ - [KeptAudioRemoved](docs/KeptAudioRemoved.md)
  - [KeptAudioSessionsInner](docs/KeptAudioSessionsInner.md)
  - [KnowledgeRenameRequest](docs/KnowledgeRenameRequest.md)
  - [KnowledgeSync200Response](docs/KnowledgeSync200Response.md)

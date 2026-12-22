@@ -41,8 +41,9 @@ class ChatApiTest : ShouldSpec() {
             // uncomment below to test chatCompletions
             //val chatCompletionRequest : ChatCompletionRequest =  // ChatCompletionRequest | 
             //val xChatPanelRedaction : kotlin.String = xChatPanelRedaction_example // kotlin.String | Turn redaction off for this turn — honoured only from a token-bearing caller (0.6.69+), recorded in the trace.
+            //val xChatPanelNames : kotlin.String = xChatPanelNames_example // kotlin.String | What this turn needs of the gateway's name detection (0.239.0+). `required`: answer 424 rather than send it with names unchecked. `send-anyway`: send this one all the same — honoured only from a token-bearing caller.
             //val xChatPanelRun : kotlin.String = xChatPanelRun_example // kotlin.String | A team role's run context (URL-encoded JSON) for the bridge (0.6.89+). Never a token.
-            //val result : ChatCompletion = apiInstance.chatCompletions(chatCompletionRequest, xChatPanelRedaction, xChatPanelRun)
+            //val result : ChatCompletion = apiInstance.chatCompletions(chatCompletionRequest, xChatPanelRedaction, xChatPanelNames, xChatPanelRun)
             //result shouldBe ("TODO")
         }
 

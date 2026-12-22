@@ -64,5 +64,11 @@ class KeptAudioTest : ShouldSpec() {
             //modelInstance.sessions shouldBe ("TODO")
         }
 
+        // to test the property `forgets` - This gateway can delete one meeting's audio (0.238.0+).
+        should("test forgets") {
+            // uncomment below to test the property
+            //modelInstance.forgets shouldBe ("TODO")
+        }
+
     }
 }

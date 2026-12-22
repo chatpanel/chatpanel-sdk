@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.91.1
+  version: 0.92.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -239,6 +239,13 @@ paths:
         real arguments and redacts the result. `X-ChatPanel-Redaction: off` is honoured only from
         a token-bearing caller (0.6.69+) and is recorded in the trace.
 
+        **Held when names could not be checked (gateway 0.239.0+).** With the person's setting "Hold the message if name
+        detection fails" on (off by default), or `X-ChatPanel-Names: required` on the request, a turn bound for a model
+        that is not on this computer is not sent when the name detector failed, timed out or is not running. The answer is
+        **424** `{ error: { type: 'name_detection_failed', code: 'name_detection_failed', reason, message } }`, JSON also for a
+        streaming request, and nothing went upstream. `reason` is `error`, `timeout`, `starting` or `not-running`. Try again, or
+        have the person say to send it: `X-ChatPanel-Names: send-anyway`, honoured from the owner's own client, for that request.
+
         **Permission prompts (gateway 0.25.0+).** List a function tool named `permission_prompt`
         to say your client can answer an agent's "may I run this?" — the gateway strips it from
         what the agent sees and lets the agent ask instead of denying headlessly. The question
@@ -256,6 +263,7 @@ paths:
       operationId: chat.completions
       parameters:
       - $ref: "#/components/parameters/RedactionHeader"
+      - $ref: "#/components/parameters/NamesHeader"
       - $ref: "#/components/parameters/RunHeader"
       requestBody:
         content:
@@ -975,7 +983,8 @@ paths:
         built from it goes with it. This sweep finds what an older build left behind, by the shared rule (events
         source-purge.js): a search entry, an earlier note version or a title kept for a record the library holds as a
         tombstone; a binder member that is a tombstone; a base's passages, vectors and proposed notes of a document it no
-        longer holds; a base folder that is only the sync state of a bucket source no longer configured. Entries whose
+        longer holds; a base folder that is only the sync state of a bucket source no longer configured; the audio kept of a
+        meeting that is a tombstone (0.238.0+, `kept-audio`). Entries whose
         source is merely not here (not synced yet, pushed to the flat index only) are counted under `ambiguous` and never
         removed. A dry run unless `apply` is true. Never removes a source and never reads a backup. Counts only — no id,
         title or text. The owner on this computer only.
@@ -992,7 +1001,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/history_indexSweep_200_response"
-          description: "Counts per index, and the stores that could not be read."
+          description: "Counts per index, and the stores that could not be read or\
+            \ cleared."
         "400":
           $ref: "#/components/responses/Error"
         "403":
@@ -3184,6 +3194,39 @@ paths:
       - capabilities
       x-chatpanel-auth: token
       x-chatpanel-since: 0.230.0
+  /v1/stt/kept/forget:
+    post:
+      description: |
+        Deleting a meeting deletes the audio kept of it: a tombstone sent to `PUT /v1/history/records` does it by itself.
+        This is for a client whose records are not synced here. Only sessions kept for the meetings named go; one still
+        recording goes when it ends (`recording`), and one that could not be removed is counted in `failed` and tried again
+        at the next deletion or sweep. Ask only a gateway whose `GET /v1/stt/kept` says `forgets`. Local only.
+      operationId: capabilities.forgetKeptAudio
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/capabilities_forgetKeptAudio_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KeptAudioRemoved"
+          description: What was removed.
+        "400":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Error"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: Delete the audio kept of these meetings.
+      tags:
+      - capabilities
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.238.0
   /v1/rerank:
     post:
       description: |
@@ -6847,6 +6890,8 @@ paths:
           description: The audio.
         "400":
           $ref: "#/components/responses/Error"
+        "424":
+          $ref: "#/components/responses/Error"
         "503":
           $ref: "#/components/responses/Error"
       summary: Text to speech (OpenAI-compatible) — a WAV back.
@@ -7922,6 +7967,20 @@ components:
       schema:
         enum:
         - false
+        type: string
+      style: simple
+    NamesHeader:
+      description: "What this turn needs of the gateway's name detection (0.239.0+).\
+        \ `required`: answer 424 rather than send it with names unchecked. `send-anyway`:\
+        \ send this one all the same — honoured only from a token-bearing caller."
+      explode: false
+      in: header
+      name: X-ChatPanel-Names
+      required: false
+      schema:
+        enum:
+        - required
+        - send-anyway
         type: string
       style: simple
     RunHeader:
@@ -9274,6 +9333,7 @@ components:
         bytes: 6
         folder: folder
         open: 1
+        forgets: true
         sessions:
         - id: id
           dir: dir
@@ -9299,6 +9359,9 @@ components:
         open:
           description: Kept sessions still being recorded.
           type: integer
+        forgets:
+          description: This gateway can delete one meeting's audio (0.238.0+).
+          type: boolean
         sessions:
           description: Newest first (at most 200).
           items:
@@ -9311,6 +9374,29 @@ components:
       - folder
       - open
       - sessions
+    KeptAudioRemoved:
+      example:
+        ok: true
+        removed: 2
+        failed: 7
+        recording: 9
+      properties:
+        ok:
+          type: boolean
+        removed:
+          description: Sessions deleted.
+          type: integer
+        failed:
+          description: Sessions that could not be deleted; tried again at the next
+            deletion or sweep.
+          type: integer
+        recording:
+          description: Sessions still recording; deleted when they end.
+          type: integer
+      required:
+      - failed
+      - recording
+      - removed
     DictationEditRequest:
       example:
         utterance: utterance
@@ -22387,6 +22473,11 @@ components:
         - null
         - null
         rev: 5
+        keptAudio:
+          ok: true
+          removed: 2
+          failed: 7
+          recording: 9
       properties:
         ok:
           type: boolean
@@ -22426,6 +22517,8 @@ components:
           description: The newest revision after this write.
           format: int64
           type: integer
+        keptAudio:
+          $ref: "#/components/schemas/KeptAudioRemoved"
       required:
       - ok
       - written
@@ -25918,6 +26011,16 @@ components:
       - deleted
       - ok
       - skipped
+    capabilities_forgetKeptAudio_request:
+      properties:
+        records:
+          description: "Meeting record ids, `meeting:<id>`."
+          items:
+            type: string
+          type: array
+          default: null
+      required:
+      - records
     retrieval_searchSearxng_200_response_results_inner:
       example:
         url: url
@@ -27462,7 +27565,11 @@ components:
           type: string
         code:
           description: "A finer word when there is one — `agent_lane_token_required`,\
-            \ `org_policy`."
+            \ `org_policy`, `name_detection_failed`."
+          type: string
+        reason:
+          description: "With `name_detection_failed`: why — `error`, `timeout`, `starting`,\
+            \ `not-running`."
           type: string
       required:
       - message

@@ -51,6 +51,7 @@ import 'package:chatpanel/src/model/browser_stream_event.dart';
 import 'package:chatpanel/src/model/capabilities_delete_kept_audio200_response.dart';
 import 'package:chatpanel/src/model/capabilities_document.dart';
 import 'package:chatpanel/src/model/capabilities_document_server.dart';
+import 'package:chatpanel/src/model/capabilities_forget_kept_audio_request.dart';
 import 'package:chatpanel/src/model/capability.dart';
 import 'package:chatpanel/src/model/capability_stats.dart';
 import 'package:chatpanel/src/model/chat_completion.dart';
@@ -310,6 +311,7 @@ import 'package:chatpanel/src/model/kb_whole_graph_total.dart';
 import 'package:chatpanel/src/model/kb_word_count.dart';
 import 'package:chatpanel/src/model/kb_word_count_forms_inner.dart';
 import 'package:chatpanel/src/model/kept_audio.dart';
+import 'package:chatpanel/src/model/kept_audio_removed.dart';
 import 'package:chatpanel/src/model/kept_audio_sessions_inner.dart';
 import 'package:chatpanel/src/model/knowledge_rename_request.dart';
 import 'package:chatpanel/src/model/knowledge_sync200_response.dart';
@@ -540,6 +542,7 @@ part 'serializers.g.dart';
   CapabilitiesDeleteKeptAudio200Response,
   CapabilitiesDocument,
   CapabilitiesDocumentServer,
+  CapabilitiesForgetKeptAudioRequest,
   Capability,
   CapabilityStats,
   ChatCompletion,
@@ -799,6 +802,7 @@ part 'serializers.g.dart';
   KbWordCount,
   KbWordCountFormsInner,
   KeptAudio,
+  KeptAudioRemoved,
   KeptAudioSessionsInner,
   KnowledgeRenameRequest,
   KnowledgeSync200Response,

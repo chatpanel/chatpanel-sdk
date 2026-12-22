@@ -10,6 +10,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**capabilities_dictation_edit**](CapabilitiesApi.md#capabilities_dictation_edit) | **POST** /v1/dictation/edit | What a finished dictation utterance does — words to write, or an edit — decided in milliseconds. |
 | [**capabilities_dictation_edit_status**](CapabilitiesApi.md#capabilities_dictation_edit_status) | **GET** /v1/dictation/edit | Whether spoken edits work right now — for a settings page to say plainly. |
 | [**capabilities_embed**](CapabilitiesApi.md#capabilities_embed) | **POST** /v1/embeddings | One unit vector per input — OpenAI-shaped embeddings, in the gateway&#39;s own process by default. |
+| [**capabilities_forget_kept_audio**](CapabilitiesApi.md#capabilities_forget_kept_audio) | **POST** /v1/stt/kept/forget | Delete the audio kept of these meetings. |
 | [**capabilities_kept_audio**](CapabilitiesApi.md#capabilities_kept_audio) | **GET** /v1/stt/kept | The audio the person chose to keep — how much, and where. |
 | [**capabilities_list**](CapabilitiesApi.md#capabilities_list) | **GET** /v1/capabilities | What this provider can do — which capabilities, models, measured cost and runtime state. |
 | [**capabilities_rerank**](CapabilitiesApi.md#capabilities_rerank) | **POST** /v1/rerank | Order documents by relevance to a query — a cross-encoder, no language model. |
@@ -421,6 +422,80 @@ end
 ### Authorization
 
 [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## capabilities_forget_kept_audio
+
+> <KeptAudioRemoved> capabilities_forget_kept_audio(capabilities_forget_kept_audio_request)
+
+Delete the audio kept of these meetings.
+
+Deleting a meeting deletes the audio kept of it: a tombstone sent to `PUT /v1/history/records` does it by itself. This is for a client whose records are not synced here. Only sessions kept for the meetings named go; one still recording goes when it ends (`recording`), and one that could not be removed is counted in `failed` and tried again at the next deletion or sweep. Ask only a gateway whose `GET /v1/stt/kept` says `forgets`. Local only. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::CapabilitiesApi.new
+capabilities_forget_kept_audio_request = ChatPanel::CapabilitiesForgetKeptAudioRequest.new({records: ['records_example']}) # CapabilitiesForgetKeptAudioRequest | 
+
+begin
+  # Delete the audio kept of these meetings.
+  result = api_instance.capabilities_forget_kept_audio(capabilities_forget_kept_audio_request)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling CapabilitiesApi->capabilities_forget_kept_audio: #{e}"
+end
+```
+
+#### Using the capabilities_forget_kept_audio_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<KeptAudioRemoved>, Integer, Hash)> capabilities_forget_kept_audio_with_http_info(capabilities_forget_kept_audio_request)
+
+```ruby
+begin
+  # Delete the audio kept of these meetings.
+  data, status_code, headers = api_instance.capabilities_forget_kept_audio_with_http_info(capabilities_forget_kept_audio_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <KeptAudioRemoved>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling CapabilitiesApi->capabilities_forget_kept_audio_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **capabilities_forget_kept_audio_request** | [**CapabilitiesForgetKeptAudioRequest**](CapabilitiesForgetKeptAudioRequest.md) |  |  |
+
+### Return type
+
+[**KeptAudioRemoved**](KeptAudioRemoved.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
 
 ### HTTP request headers
 
