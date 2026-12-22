@@ -39,6 +39,24 @@ export type ContextTurn = {
     title?: string;
     folder?: boolean;
   }>;
+  /** Folders on the caller's computer its refs point at — browsed by the turn's read-only file tools, never indexed. */
+  folders?: Array<{
+    key?: string;
+    name?: string;
+    path?: string;
+  }>;
+  /** What it points at that this turn cannot reach (0.230.6): a knowledge base no longer on this gateway, a folder the caller named in `closed`. */
+  closed?: {
+    bases?: Array<{
+      id?: string;
+      title?: string;
+    }>;
+    folders?: Array<{
+      key?: string;
+      name?: string;
+      path?: string;
+    }>;
+  };
   tools?: {
     mcp_servers?: Array<string> | null;
     skills?: Array<string> | null;

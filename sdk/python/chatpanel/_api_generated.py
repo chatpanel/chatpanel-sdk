@@ -183,7 +183,7 @@ OPERATIONS: Dict[str, Operation] = {
     "contexts.remove": Operation(id="contexts.remove", method="DELETE", path="/v1/contexts/{contextId}", auth="token", since="0.141.0", stream=None, path_params=("contextId",), query_params=()),
     "contexts.edit": Operation(id="contexts.edit", method="PATCH", path="/v1/contexts/{contextId}", auth="token", since="0.141.0", stream=None, path_params=("contextId",), query_params=()),
     "contexts.items": Operation(id="contexts.items", method="POST", path="/v1/contexts/{contextId}/items", auth="token", since="0.141.0", stream=None, path_params=("contextId",), query_params=()),
-    "contexts.turn": Operation(id="contexts.turn", method="GET", path="/v1/contexts/turn", auth="token", since="0.162.0", stream=None, path_params=(), query_params=("chat", "named",)),
+    "contexts.turn": Operation(id="contexts.turn", method="GET", path="/v1/contexts/turn", auth="token", since="0.162.0", stream=None, path_params=(), query_params=("chat", "named", "closed",)),
     "contexts.resources": Operation(id="contexts.resources", method="POST", path="/v1/contexts/{contextId}/resources", auth="token", since="0.156.0", stream=None, path_params=("contextId",), query_params=()),
     "contexts.people": Operation(id="contexts.people", method="POST", path="/v1/contexts/{contextId}/people", auth="token", since="0.156.0", stream=None, path_params=("contextId",), query_params=()),
     "contexts.scope": Operation(id="contexts.scope", method="GET", path="/v1/contexts/{contextId}/scope", auth="token", since="0.141.0", stream=None, path_params=("contextId",), query_params=()),

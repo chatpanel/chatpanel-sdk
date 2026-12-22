@@ -183,7 +183,7 @@ export const OPERATIONS = {
   "contexts.remove": { id: "contexts.remove", method: "DELETE", path: "/v1/contexts/{contextId}", auth: "token", since: "0.141.0", stream: null, pathParams: ["contextId"], queryParams: [] },
   "contexts.edit": { id: "contexts.edit", method: "PATCH", path: "/v1/contexts/{contextId}", auth: "token", since: "0.141.0", stream: null, pathParams: ["contextId"], queryParams: [] },
   "contexts.items": { id: "contexts.items", method: "POST", path: "/v1/contexts/{contextId}/items", auth: "token", since: "0.141.0", stream: null, pathParams: ["contextId"], queryParams: [] },
-  "contexts.turn": { id: "contexts.turn", method: "GET", path: "/v1/contexts/turn", auth: "token", since: "0.162.0", stream: null, pathParams: [], queryParams: ["chat","named"] },
+  "contexts.turn": { id: "contexts.turn", method: "GET", path: "/v1/contexts/turn", auth: "token", since: "0.162.0", stream: null, pathParams: [], queryParams: ["chat","named","closed"] },
   "contexts.resources": { id: "contexts.resources", method: "POST", path: "/v1/contexts/{contextId}/resources", auth: "token", since: "0.156.0", stream: null, pathParams: ["contextId"], queryParams: [] },
   "contexts.people": { id: "contexts.people", method: "POST", path: "/v1/contexts/{contextId}/people", auth: "token", since: "0.156.0", stream: null, pathParams: ["contextId"], queryParams: [] },
   "contexts.scope": { id: "contexts.scope", method: "GET", path: "/v1/contexts/{contextId}/scope", auth: "token", since: "0.141.0", stream: null, pathParams: ["contextId"], queryParams: [] },
@@ -1505,7 +1505,7 @@ export class ContextsApi {
     return this.rt.request(OPERATIONS["contexts.items"], { path: { contextId }, query: undefined, headers: opts?.headers, body: body, opts });
   }
   /** What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders' instructions, the knowledge bases its refs bring, the tools it narrows to. For a client that holds no records of its own (a CLI, a phone, an eval): the binders `chat` is filed in and those `named`, only the ones the caller may use. `turn` is null when the chat is in none. — Requires the gateway token. Gateway 0.162.0+. */
-  turn(query: { chat: string; named?: string }, opts?: RequestOptions): Promise<{
+  turn(query: { chat: string; named?: string; closed?: string }, opts?: RequestOptions): Promise<{
     ok: boolean;
     turn: T.ContextTurn;
   }> {
