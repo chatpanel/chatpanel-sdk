@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.86.0
+- API version: 0.86.1
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.86.0</version>
+  <version>0.86.1</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.86.0"
+compile "net.chatpanel:chatpanel-sdk:0.86.1"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.86.0.jar`
+- `target/chatpanel-sdk-0.86.1.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -606,6 +606,9 @@ Class | Method | HTTP request | Description
  - [ContextTestProvider200Response](docs/ContextTestProvider200Response.md)
  - [ContextTurn](docs/ContextTurn.md)
  - [ContextTurnBasesInner](docs/ContextTurnBasesInner.md)
+ - [ContextTurnClosed](docs/ContextTurnClosed.md)
+ - [ContextTurnClosedBasesInner](docs/ContextTurnClosedBasesInner.md)
+ - [ContextTurnFoldersInner](docs/ContextTurnFoldersInner.md)
  - [ContextTurnTools](docs/ContextTurnTools.md)
  - [ContextUploadToBucket200Response](docs/ContextUploadToBucket200Response.md)
  - [ContextUploadToBucketRequest](docs/ContextUploadToBucketRequest.md)

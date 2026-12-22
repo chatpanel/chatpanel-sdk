@@ -1615,7 +1615,7 @@ ApiResponse<[**ContextsSuggest200Response**](ContextsSuggest200Response.md)>
 
 ## contextsTurn
 
-> ContextsTurn200Response contextsTurn(chat, named)
+> ContextsTurn200Response contextsTurn(chat, named, closed)
 
 What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders&#39; instructions, the knowledge bases its refs bring, the tools it narrows to.
 
@@ -1650,8 +1650,9 @@ public class Example {
         ContextsApi apiInstance = new ContextsApi(defaultClient);
         String chat = "chat_example"; // String | The chat's id (`chat:<id>` or the bare id).
         String named = "named_example"; // String | Binder (context) ids put on this turn, comma-separated.
+        String closed = "closed_example"; // String | Folder refs (`folder:<id>`, comma-separated) the caller cannot open on its machine — left out of `folders` and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking.
         try {
-            ContextsTurn200Response result = apiInstance.contextsTurn(chat, named);
+            ContextsTurn200Response result = apiInstance.contextsTurn(chat, named, closed);
             System.out.println(result);
         } catch (ApiException e) {
             System.err.println("Exception when calling ContextsApi#contextsTurn");
@@ -1671,6 +1672,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **chat** | **String**| The chat&#39;s id (&#x60;chat:&lt;id&gt;&#x60; or the bare id). | |
 | **named** | **String**| Binder (context) ids put on this turn, comma-separated. | [optional] |
+| **closed** | **String**| Folder refs (&#x60;folder:&lt;id&gt;&#x60;, comma-separated) the caller cannot open on its machine — left out of &#x60;folders&#x60; and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking. | [optional] |
 
 ### Return type
 
@@ -1694,7 +1696,7 @@ public class Example {
 
 ## contextsTurnWithHttpInfo
 
-> ApiResponse<ContextsTurn200Response> contextsTurnWithHttpInfo(chat, named)
+> ApiResponse<ContextsTurn200Response> contextsTurnWithHttpInfo(chat, named, closed)
 
 What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders&#39; instructions, the knowledge bases its refs bring, the tools it narrows to.
 
@@ -1730,8 +1732,9 @@ public class Example {
         ContextsApi apiInstance = new ContextsApi(defaultClient);
         String chat = "chat_example"; // String | The chat's id (`chat:<id>` or the bare id).
         String named = "named_example"; // String | Binder (context) ids put on this turn, comma-separated.
+        String closed = "closed_example"; // String | Folder refs (`folder:<id>`, comma-separated) the caller cannot open on its machine — left out of `folders` and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking.
         try {
-            ApiResponse<ContextsTurn200Response> response = apiInstance.contextsTurnWithHttpInfo(chat, named);
+            ApiResponse<ContextsTurn200Response> response = apiInstance.contextsTurnWithHttpInfo(chat, named, closed);
             System.out.println("Status code: " + response.getStatusCode());
             System.out.println("Response headers: " + response.getHeaders());
             System.out.println("Response body: " + response.getData());
@@ -1753,6 +1756,7 @@ public class Example {
 |------------- | ------------- | ------------- | -------------|
 | **chat** | **String**| The chat&#39;s id (&#x60;chat:&lt;id&gt;&#x60; or the bare id). | |
 | **named** | **String**| Binder (context) ids put on this turn, comma-separated. | [optional] |
+| **closed** | **String**| Folder refs (&#x60;folder:&lt;id&gt;&#x60;, comma-separated) the caller cannot open on its machine — left out of &#x60;folders&#x60; and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking. | [optional] |
 
 ### Return type
 

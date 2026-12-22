@@ -30,6 +30,17 @@ void main() {
       // TODO
     });
 
+    // Folders on the caller's computer its refs point at — browsed by the turn's read-only file tools, never indexed.
+    // BuiltList<ContextTurnFoldersInner> folders
+    test('to test the property `folders`', () async {
+      // TODO
+    });
+
+    // ContextTurnClosed closed
+    test('to test the property `closed`', () async {
+      // TODO
+    });
+
     // ContextTurnTools tools
     test('to test the property `tools`', () async {
       // TODO

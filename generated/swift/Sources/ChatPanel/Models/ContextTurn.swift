@@ -16,15 +16,20 @@ public struct ContextTurn: Sendable, Codable, Hashable {
     /** The binders' instructions */
     public var instructions: String?
     public var bases: [ContextTurnBasesInner]?
+    /** Folders on the caller's computer its refs point at — browsed by the turn's read-only file tools, never indexed. */
+    public var folders: [ContextTurnFoldersInner]?
+    public var closed: ContextTurnClosed?
     public var tools: ContextTurnTools?
     public var names: [String]?
     public var contextIds: [String]?
 
-    public init(ids: [String]? = nil, line: String? = nil, instructions: String? = nil, bases: [ContextTurnBasesInner]? = nil, tools: ContextTurnTools? = nil, names: [String]? = nil, contextIds: [String]? = nil) {
+    public init(ids: [String]? = nil, line: String? = nil, instructions: String? = nil, bases: [ContextTurnBasesInner]? = nil, folders: [ContextTurnFoldersInner]? = nil, closed: ContextTurnClosed? = nil, tools: ContextTurnTools? = nil, names: [String]? = nil, contextIds: [String]? = nil) {
         self.ids = ids
         self.line = line
         self.instructions = instructions
         self.bases = bases
+        self.folders = folders
+        self.closed = closed
         self.tools = tools
         self.names = names
         self.contextIds = contextIds
@@ -35,6 +40,8 @@ public struct ContextTurn: Sendable, Codable, Hashable {
         case line
         case instructions
         case bases
+        case folders
+        case closed
         case tools
         case names
         case contextIds
@@ -48,6 +55,8 @@ public struct ContextTurn: Sendable, Codable, Hashable {
         try container.encodeIfPresent(line, forKey: .line)
         try container.encodeIfPresent(instructions, forKey: .instructions)
         try container.encodeIfPresent(bases, forKey: .bases)
+        try container.encodeIfPresent(folders, forKey: .folders)
+        try container.encodeIfPresent(closed, forKey: .closed)
         try container.encodeIfPresent(tools, forKey: .tools)
         try container.encodeIfPresent(names, forKey: .names)
         try container.encodeIfPresent(contextIds, forKey: .contextIds)

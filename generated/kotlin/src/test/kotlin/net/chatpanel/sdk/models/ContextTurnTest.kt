@@ -28,6 +28,8 @@ import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.ContextTurn
 import net.chatpanel.sdk.models.ContextTurnBasesInner
+import net.chatpanel.sdk.models.ContextTurnClosed
+import net.chatpanel.sdk.models.ContextTurnFoldersInner
 import net.chatpanel.sdk.models.ContextTurnTools
 
 class ContextTurnTest : ShouldSpec() {
@@ -57,6 +59,18 @@ class ContextTurnTest : ShouldSpec() {
         should("test bases") {
             // uncomment below to test the property
             //modelInstance.bases shouldBe ("TODO")
+        }
+
+        // to test the property `folders` - Folders on the caller's computer its refs point at — browsed by the turn's read-only file tools, never indexed.
+        should("test folders") {
+            // uncomment below to test the property
+            //modelInstance.folders shouldBe ("TODO")
+        }
+
+        // to test the property `closed`
+        should("test closed") {
+            // uncomment below to test the property
+            //modelInstance.closed shouldBe ("TODO")
         }
 
         // to test the property `tools`

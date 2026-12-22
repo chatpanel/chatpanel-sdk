@@ -24,6 +24,8 @@
 package net.chatpanel.sdk.models
 
 import net.chatpanel.sdk.models.ContextTurnBasesInner
+import net.chatpanel.sdk.models.ContextTurnClosed
+import net.chatpanel.sdk.models.ContextTurnFoldersInner
 import net.chatpanel.sdk.models.ContextTurnTools
 
 import com.squareup.moshi.Json
@@ -36,6 +38,8 @@ import com.squareup.moshi.JsonClass
  * @param line One line for the hint on the last user message.
  * @param instructions The binders' instructions
  * @param bases 
+ * @param folders Folders on the caller's computer its refs point at — browsed by the turn's read-only file tools, never indexed.
+ * @param closed 
  * @param tools 
  * @param names 
  * @param contextIds 
@@ -58,6 +62,13 @@ data class ContextTurn (
 
     @Json(name = "bases")
     val bases: kotlin.collections.List<ContextTurnBasesInner>? = null,
+
+    /* Folders on the caller's computer its refs point at — browsed by the turn's read-only file tools, never indexed. */
+    @Json(name = "folders")
+    val folders: kotlin.collections.List<ContextTurnFoldersInner>? = null,
+
+    @Json(name = "closed")
+    val closed: ContextTurnClosed? = null,
 
     @Json(name = "tools")
     val tools: ContextTurnTools? = null,

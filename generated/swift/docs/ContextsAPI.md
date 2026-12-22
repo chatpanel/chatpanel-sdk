@@ -511,7 +511,7 @@ Name | Type | Description  | Notes
 
 # **contextsTurn**
 ```swift
-    open class func contextsTurn(chat: String, named: String? = nil, completion: @escaping (_ data: ContextsTurn200Response?, _ error: Error?) -> Void)
+    open class func contextsTurn(chat: String, named: String? = nil, closed: String? = nil, completion: @escaping (_ data: ContextsTurn200Response?, _ error: Error?) -> Void)
 ```
 
 What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders' instructions, the knowledge bases its refs bring, the tools it narrows to.
@@ -525,9 +525,10 @@ import ChatPanel
 
 let chat = "chat_example" // String | The chat's id (`chat:<id>` or the bare id).
 let named = "named_example" // String | Binder (context) ids put on this turn, comma-separated. (optional)
+let closed = "closed_example" // String | Folder refs (`folder:<id>`, comma-separated) the caller cannot open on its machine — left out of `folders` and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking. (optional)
 
 // What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders' instructions, the knowledge bases its refs bring, the tools it narrows to.
-ContextsAPI.contextsTurn(chat: chat, named: named) { (response, error) in
+ContextsAPI.contextsTurn(chat: chat, named: named, closed: closed) { (response, error) in
     guard error == nil else {
         print(error)
         return
@@ -545,6 +546,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **chat** | **String** | The chat&#39;s id (&#x60;chat:&lt;id&gt;&#x60; or the bare id). | 
  **named** | **String** | Binder (context) ids put on this turn, comma-separated. | [optional] 
+ **closed** | **String** | Folder refs (&#x60;folder:&lt;id&gt;&#x60;, comma-separated) the caller cannot open on its machine — left out of &#x60;folders&#x60; and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking. | [optional] 
 
 ### Return type
 

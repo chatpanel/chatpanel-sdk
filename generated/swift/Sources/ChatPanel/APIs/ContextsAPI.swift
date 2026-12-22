@@ -465,11 +465,12 @@ open class ContextsAPI {
      
      - parameter chat: (query) The chat&#39;s id (&#x60;chat:&lt;id&gt;&#x60; or the bare id). 
      - parameter named: (query) Binder (context) ids put on this turn, comma-separated. (optional)
+     - parameter closed: (query) Folder refs (&#x60;folder:&lt;id&gt;&#x60;, comma-separated) the caller cannot open on its machine — left out of &#x60;folders&#x60; and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: ContextsTurn200Response
      */
-    open class func contextsTurn(chat: String, named: String? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> ContextsTurn200Response {
-        return try await contextsTurnWithRequestBuilder(chat: chat, named: named, apiConfiguration: apiConfiguration).execute().body
+    open class func contextsTurn(chat: String, named: String? = nil, closed: String? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> ContextsTurn200Response {
+        return try await contextsTurnWithRequestBuilder(chat: chat, named: named, closed: closed, apiConfiguration: apiConfiguration).execute().body
     }
 
     /**
@@ -484,10 +485,11 @@ open class ContextsAPI {
        - name: gatewayToken
      - parameter chat: (query) The chat&#39;s id (&#x60;chat:&lt;id&gt;&#x60; or the bare id). 
      - parameter named: (query) Binder (context) ids put on this turn, comma-separated. (optional)
+     - parameter closed: (query) Folder refs (&#x60;folder:&lt;id&gt;&#x60;, comma-separated) the caller cannot open on its machine — left out of &#x60;folders&#x60; and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking. (optional)
      - parameter apiConfiguration: The configuration for the http request.
      - returns: RequestBuilder<ContextsTurn200Response> 
      */
-    open class func contextsTurnWithRequestBuilder(chat: String, named: String? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<ContextsTurn200Response> {
+    open class func contextsTurnWithRequestBuilder(chat: String, named: String? = nil, closed: String? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<ContextsTurn200Response> {
         let localVariablePath = "/v1/contexts/turn"
         let localVariableURLString = apiConfiguration.basePath + localVariablePath
         let localVariableParameters: [String: any Sendable]? = nil
@@ -496,6 +498,7 @@ open class ContextsAPI {
         localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
             "chat": (wrappedValue: chat.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
             "named": (wrappedValue: named?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "closed": (wrappedValue: closed?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
         ])
 
         let localVariableNillableHeaders: [String: (any Sendable)?] = [

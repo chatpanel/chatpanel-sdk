@@ -309,7 +309,7 @@ Name | Type | Description  | Required | Notes
 
 ## contexts_turn
 
-> models::ContextsTurn200Response contexts_turn(chat, named)
+> models::ContextsTurn200Response contexts_turn(chat, named, closed)
 What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders' instructions, the knowledge bases its refs bring, the tools it narrows to.
 
 For a client that holds no records of its own (a CLI, a phone, an eval): the binders `chat` is filed in and those `named`, only the ones the caller may use. `turn` is null when the chat is in none. 
@@ -321,6 +321,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **chat** | **String** | The chat's id (`chat:<id>` or the bare id). | [required] |
 **named** | Option<**String**> | Binder (context) ids put on this turn, comma-separated. |  |
+**closed** | Option<**String**> | Folder refs (`folder:<id>`, comma-separated) the caller cannot open on its machine — left out of `folders` and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking. |  |
 
 ### Return type
 

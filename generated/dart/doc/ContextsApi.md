@@ -485,7 +485,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **contextsTurn**
-> ContextsTurn200Response contextsTurn(chat, named)
+> ContextsTurn200Response contextsTurn(chat, named, closed)
 
 What a chat turn inside its binders is given — the members to search first and only, a hint line, the binders' instructions, the knowledge bases its refs bring, the tools it narrows to.
 
@@ -502,9 +502,10 @@ import 'package:chatpanel/api.dart';
 final api = Chatpanel().getContextsApi();
 final String chat = chat_example; // String | The chat's id (`chat:<id>` or the bare id).
 final String named = named_example; // String | Binder (context) ids put on this turn, comma-separated.
+final String closed = closed_example; // String | Folder refs (`folder:<id>`, comma-separated) the caller cannot open on its machine — left out of `folders` and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking.
 
 try {
-    final response = api.contextsTurn(chat, named);
+    final response = api.contextsTurn(chat, named, closed);
     print(response);
 } on DioException catch (e) {
     print('Exception when calling ContextsApi->contextsTurn: $e\n');
@@ -517,6 +518,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **chat** | **String**| The chat's id (`chat:<id>` or the bare id). | 
  **named** | **String**| Binder (context) ids put on this turn, comma-separated. | [optional] 
+ **closed** | **String**| Folder refs (`folder:<id>`, comma-separated) the caller cannot open on its machine — left out of `folders` and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking. | [optional] 
 
 ### Return type
 

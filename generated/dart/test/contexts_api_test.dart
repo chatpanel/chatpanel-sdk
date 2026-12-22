@@ -89,7 +89,7 @@ void main() {
     //
     // For a client that holds no records of its own (a CLI, a phone, an eval): the binders `chat` is filed in and those `named`, only the ones the caller may use. `turn` is null when the chat is in none. 
     //
-    //Future<ContextsTurn200Response> contextsTurn(String chat, { String named }) async
+    //Future<ContextsTurn200Response> contextsTurn(String chat, { String named, String closed }) async
     test('test contextsTurn', () async {
       // TODO
     });

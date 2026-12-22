@@ -12,6 +12,8 @@ Name | Type | Description | Notes
 **line** | **String** | One line for the hint on the last user message. | [optional] 
 **instructions** | **String** | The binders' instructions | [optional] 
 **bases** | [**BuiltList&lt;ContextTurnBasesInner&gt;**](ContextTurnBasesInner.md) |  | [optional] 
+**folders** | [**BuiltList&lt;ContextTurnFoldersInner&gt;**](ContextTurnFoldersInner.md) | Folders on the caller's computer its refs point at — browsed by the turn's read-only file tools, never indexed. | [optional] 
+**closed** | [**ContextTurnClosed**](ContextTurnClosed.md) |  | [optional] 
 **tools** | [**ContextTurnTools**](ContextTurnTools.md) |  | [optional] 
 **names** | **BuiltList&lt;String&gt;** |  | [optional] 
 **contextIds** | **BuiltList&lt;String&gt;** |  | [optional] 

@@ -6,6 +6,8 @@
 import 'package:chatpanel/src/model/context_turn_tools.dart';
 import 'package:chatpanel/src/model/context_turn_bases_inner.dart';
 import 'package:built_collection/built_collection.dart';
+import 'package:chatpanel/src/model/context_turn_folders_inner.dart';
+import 'package:chatpanel/src/model/context_turn_closed.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -18,6 +20,8 @@ part 'context_turn.g.dart';
 /// * [line] - One line for the hint on the last user message.
 /// * [instructions] - The binders' instructions
 /// * [bases] 
+/// * [folders] - Folders on the caller's computer its refs point at — browsed by the turn's read-only file tools, never indexed.
+/// * [closed] 
 /// * [tools] 
 /// * [names] 
 /// * [contextIds] 
@@ -37,6 +41,13 @@ abstract class ContextTurn implements Built<ContextTurn, ContextTurnBuilder> {
 
   @BuiltValueField(wireName: r'bases')
   BuiltList<ContextTurnBasesInner>? get bases;
+
+  /// Folders on the caller's computer its refs point at — browsed by the turn's read-only file tools, never indexed.
+  @BuiltValueField(wireName: r'folders')
+  BuiltList<ContextTurnFoldersInner>? get folders;
+
+  @BuiltValueField(wireName: r'closed')
+  ContextTurnClosed? get closed;
 
   @BuiltValueField(wireName: r'tools')
   ContextTurnTools? get tools;
@@ -96,6 +107,20 @@ class _$ContextTurnSerializer implements PrimitiveSerializer<ContextTurn> {
       yield serializers.serialize(
         object.bases,
         specifiedType: const FullType(BuiltList, [FullType(ContextTurnBasesInner)]),
+      );
+    }
+    if (object.folders != null) {
+      yield r'folders';
+      yield serializers.serialize(
+        object.folders,
+        specifiedType: const FullType(BuiltList, [FullType(ContextTurnFoldersInner)]),
+      );
+    }
+    if (object.closed != null) {
+      yield r'closed';
+      yield serializers.serialize(
+        object.closed,
+        specifiedType: const FullType(ContextTurnClosed),
       );
     }
     if (object.tools != null) {
@@ -173,6 +198,22 @@ class _$ContextTurnSerializer implements PrimitiveSerializer<ContextTurn> {
           ) as BuiltList<ContextTurnBasesInner>?;
           if (valueDes == null) continue;
           result.bases.replace(valueDes);
+          break;
+        case r'folders':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(ContextTurnFoldersInner)]),
+          ) as BuiltList<ContextTurnFoldersInner>?;
+          if (valueDes == null) continue;
+          result.folders.replace(valueDes);
+          break;
+        case r'closed':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(ContextTurnClosed),
+          ) as ContextTurnClosed?;
+          if (valueDes == null) continue;
+          result.closed.replace(valueDes);
           break;
         case r'tools':
           final valueDes = serializers.deserialize(

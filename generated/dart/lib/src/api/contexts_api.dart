@@ -1023,6 +1023,7 @@ class ContextsApi {
   /// Parameters:
   /// * [chat] - The chat's id (`chat:<id>` or the bare id).
   /// * [named] - Binder (context) ids put on this turn, comma-separated.
+  /// * [closed] - Folder refs (`folder:<id>`, comma-separated) the caller cannot open on its machine — left out of `folders` and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -1035,6 +1036,7 @@ class ContextsApi {
   Future<Response<ContextsTurn200Response>> contextsTurn({ 
     required String chat,
     String? named,
+    String? closed,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -1069,6 +1071,7 @@ class ContextsApi {
     final _queryParameters = <String, dynamic>{
       r'chat': encodeQueryParameter(_serializers, chat, const FullType(String)),
       if (named != null) r'named': encodeQueryParameter(_serializers, named, const FullType(String)),
+      if (closed != null) r'closed': encodeQueryParameter(_serializers, closed, const FullType(String)),
     };
 
     final _response = await _dio.request<Object>(

@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.86.0
+  version: 0.86.1
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -7280,6 +7280,18 @@ paths:
         schema:
           type: string
         style: form
+      - description: "Folder refs (`folder:<id>`, comma-separated) the caller cannot\
+          \ open on its machine — left out of `folders` and named on the line as out\
+          \ of reach. A knowledge base no longer on this gateway is out of reach without\
+          \ asking."
+        explode: true
+        in: query
+        name: closed
+        required: false
+        schema:
+          type: string
+        style: form
+        x-chatpanel-since: 0.230.6
       responses:
         "200":
           content:
@@ -8378,6 +8390,26 @@ components:
         - id: id
           title: title
           folder: true
+        folders:
+        - key: key
+          name: name
+          path: path
+        - key: key
+          name: name
+          path: path
+        closed:
+          bases:
+          - id: id
+            title: title
+          - id: id
+            title: title
+          folders:
+          - key: key
+            name: name
+            path: path
+          - key: key
+            name: name
+            path: path
         tools:
           mcp_servers:
           - mcp_servers
@@ -8410,6 +8442,15 @@ components:
             $ref: "#/components/schemas/ContextTurn_bases_inner"
           type: array
           default: null
+        folders:
+          description: "Folders on the caller's computer its refs point at — browsed\
+            \ by the turn's read-only file tools, never indexed."
+          items:
+            $ref: "#/components/schemas/ContextTurn_folders_inner"
+          type: array
+          default: null
+        closed:
+          $ref: "#/components/schemas/ContextTurn_closed"
         tools:
           $ref: "#/components/schemas/ContextTurn_tools"
         names:
@@ -26263,6 +26304,26 @@ components:
           - id: id
             title: title
             folder: true
+          folders:
+          - key: key
+            name: name
+            path: path
+          - key: key
+            name: name
+            path: path
+          closed:
+            bases:
+            - id: id
+              title: title
+            - id: id
+              title: title
+            folders:
+            - key: key
+              name: name
+              path: path
+            - key: key
+              name: name
+              path: path
           tools:
             mcp_servers:
             - mcp_servers
@@ -26517,6 +26578,54 @@ components:
           type: string
         folder:
           type: boolean
+    ContextTurn_folders_inner:
+      example:
+        key: key
+        name: name
+        path: path
+      properties:
+        key:
+          type: string
+        name:
+          type: string
+        path:
+          type: string
+    ContextTurn_closed_bases_inner:
+      example:
+        id: id
+        title: title
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+    ContextTurn_closed:
+      description: "What it points at that this turn cannot reach (0.230.6): a knowledge\
+        \ base no longer on this gateway, a folder the caller named in `closed`."
+      example:
+        bases:
+        - id: id
+          title: title
+        - id: id
+          title: title
+        folders:
+        - key: key
+          name: name
+          path: path
+        - key: key
+          name: name
+          path: path
+      properties:
+        bases:
+          items:
+            $ref: "#/components/schemas/ContextTurn_closed_bases_inner"
+          type: array
+          default: null
+        folders:
+          items:
+            $ref: "#/components/schemas/ContextTurn_folders_inner"
+          type: array
+          default: null
     ContextTurn_tools:
       example:
         mcp_servers:

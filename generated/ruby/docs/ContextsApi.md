@@ -777,7 +777,8 @@ end
 api_instance = ChatPanel::ContextsApi.new
 chat = 'chat_example' # String | The chat's id (`chat:<id>` or the bare id).
 opts = {
-  named: 'named_example' # String | Binder (context) ids put on this turn, comma-separated.
+  named: 'named_example', # String | Binder (context) ids put on this turn, comma-separated.
+  closed: 'closed_example' # String | Folder refs (`folder:<id>`, comma-separated) the caller cannot open on its machine — left out of `folders` and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking.
 }
 
 begin
@@ -813,6 +814,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **chat** | **String** | The chat&#39;s id (&#x60;chat:&lt;id&gt;&#x60; or the bare id). |  |
 | **named** | **String** | Binder (context) ids put on this turn, comma-separated. | [optional] |
+| **closed** | **String** | Folder refs (&#x60;folder:&lt;id&gt;&#x60;, comma-separated) the caller cannot open on its machine — left out of &#x60;folders&#x60; and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking. | [optional] |
 
 ### Return type
 

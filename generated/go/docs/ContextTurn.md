@@ -8,6 +8,8 @@ Name | Type | Description | Notes
 **Line** | Pointer to **string** | One line for the hint on the last user message. | [optional] 
 **Instructions** | Pointer to **string** | The binders&#39; instructions | [optional] 
 **Bases** | Pointer to [**[]ContextTurnBasesInner**](ContextTurnBasesInner.md) |  | [optional] 
+**Folders** | Pointer to [**[]ContextTurnFoldersInner**](ContextTurnFoldersInner.md) | Folders on the caller&#39;s computer its refs point at — browsed by the turn&#39;s read-only file tools, never indexed. | [optional] 
+**Closed** | Pointer to [**ContextTurnClosed**](ContextTurnClosed.md) |  | [optional] 
 **Tools** | Pointer to [**ContextTurnTools**](ContextTurnTools.md) |  | [optional] 
 **Names** | Pointer to **[]string** |  | [optional] 
 **ContextIds** | Pointer to **[]string** |  | [optional] 
@@ -130,6 +132,56 @@ SetBases sets Bases field to given value.
 `func (o *ContextTurn) HasBases() bool`
 
 HasBases returns a boolean if a field has been set.
+
+### GetFolders
+
+`func (o *ContextTurn) GetFolders() []ContextTurnFoldersInner`
+
+GetFolders returns the Folders field if non-nil, zero value otherwise.
+
+### GetFoldersOk
+
+`func (o *ContextTurn) GetFoldersOk() (*[]ContextTurnFoldersInner, bool)`
+
+GetFoldersOk returns a tuple with the Folders field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFolders
+
+`func (o *ContextTurn) SetFolders(v []ContextTurnFoldersInner)`
+
+SetFolders sets Folders field to given value.
+
+### HasFolders
+
+`func (o *ContextTurn) HasFolders() bool`
+
+HasFolders returns a boolean if a field has been set.
+
+### GetClosed
+
+`func (o *ContextTurn) GetClosed() ContextTurnClosed`
+
+GetClosed returns the Closed field if non-nil, zero value otherwise.
+
+### GetClosedOk
+
+`func (o *ContextTurn) GetClosedOk() (*ContextTurnClosed, bool)`
+
+GetClosedOk returns a tuple with the Closed field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClosed
+
+`func (o *ContextTurn) SetClosed(v ContextTurnClosed)`
+
+SetClosed sets Closed field to given value.
+
+### HasClosed
+
+`func (o *ContextTurn) HasClosed() bool`
+
+HasClosed returns a boolean if a field has been set.
 
 ### GetTools
 

@@ -1,0 +1,15 @@
+
+
+# ContextTurnClosed
+
+What it points at that this turn cannot reach (0.230.6): a knowledge base no longer on this gateway, a folder the caller named in `closed`.
+
+## Properties
+
+| Name | Type | Description | Notes |
+|------------ | ------------- | ------------- | -------------|
+|**bases** | [**List&lt;ContextTurnClosedBasesInner&gt;**](ContextTurnClosedBasesInner.md) |  |  [optional] |
+|**folders** | [**List&lt;ContextTurnFoldersInner&gt;**](ContextTurnFoldersInner.md) |  |  [optional] |
+
+
+

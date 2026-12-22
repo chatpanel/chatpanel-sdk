@@ -80,6 +80,9 @@ import 'package:chatpanel/src/model/context_response_providers_value.dart';
 import 'package:chatpanel/src/model/context_test_provider200_response.dart';
 import 'package:chatpanel/src/model/context_turn.dart';
 import 'package:chatpanel/src/model/context_turn_bases_inner.dart';
+import 'package:chatpanel/src/model/context_turn_closed.dart';
+import 'package:chatpanel/src/model/context_turn_closed_bases_inner.dart';
+import 'package:chatpanel/src/model/context_turn_folders_inner.dart';
 import 'package:chatpanel/src/model/context_turn_tools.dart';
 import 'package:chatpanel/src/model/context_upload_to_bucket200_response.dart';
 import 'package:chatpanel/src/model/context_upload_to_bucket_request.dart';
@@ -536,6 +539,9 @@ part 'serializers.g.dart';
   ContextTestProvider200Response,
   ContextTurn,
   ContextTurnBasesInner,
+  ContextTurnClosed,
+  ContextTurnClosedBasesInner,
+  ContextTurnFoldersInner,
   ContextTurnTools,
   ContextUploadToBucket200Response,
   ContextUploadToBucketRequest,
@@ -1161,6 +1167,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => MapBuilder<String, PrefSection>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ContextTurnFoldersInner)]),
+        () => ListBuilder<ContextTurnFoldersInner>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbExtractField)]),
         () => ListBuilder<KbExtractField>(),
       )
@@ -1343,6 +1353,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbChangesPlanAskInner)]),
         () => ListBuilder<KbChangesPlanAskInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ContextTurnClosedBasesInner)]),
+        () => ListBuilder<ContextTurnClosedBasesInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ExtractOutlineEntry)]),

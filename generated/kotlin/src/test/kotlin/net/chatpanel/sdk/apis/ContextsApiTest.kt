@@ -133,7 +133,8 @@ class ContextsApiTest : ShouldSpec() {
             // uncomment below to test contextsTurn
             //val chat : kotlin.String = chat_example // kotlin.String | The chat's id (`chat:<id>` or the bare id).
             //val named : kotlin.String = named_example // kotlin.String | Binder (context) ids put on this turn, comma-separated.
-            //val result : ContextsTurn200Response = apiInstance.contextsTurn(chat, named)
+            //val closed : kotlin.String = closed_example // kotlin.String | Folder refs (`folder:<id>`, comma-separated) the caller cannot open on its machine — left out of `folders` and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking.
+            //val result : ContextsTurn200Response = apiInstance.contextsTurn(chat, named, closed)
             //result shouldBe ("TODO")
         }
 
