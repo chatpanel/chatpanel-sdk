@@ -58,6 +58,49 @@ open class HistoryAPI {
     }
 
     /**
+     Find (and with `apply`, remove) index entries whose source is gone.
+     
+     - parameter historyIndexSweepRequest: (body)  (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: HistoryIndexSweep200Response
+     */
+    open class func historyIndexSweep(historyIndexSweepRequest: HistoryIndexSweepRequest? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> HistoryIndexSweep200Response {
+        return try await historyIndexSweepWithRequestBuilder(historyIndexSweepRequest: historyIndexSweepRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Find (and with `apply`, remove) index entries whose source is gone.
+     - POST /v1/index/sweep
+     - When a source is deleted (a chat, note, meeting or brief; a knowledge base or one of its documents), every index built from it goes with it. This sweep finds what an older build left behind, by the shared rule (events source-purge.js): a search entry, an earlier note version or a title kept for a record the library holds as a tombstone; a binder member that is a tombstone; a base's passages, vectors and proposed notes of a document it no longer holds; a base folder that is only the sync state of a bucket source no longer configured. Entries whose source is merely not here (not synced yet, pushed to the flat index only) are counted under `ambiguous` and never removed. A dry run unless `apply` is true. Never removes a source and never reads a backup. Counts only — no id, title or text. The owner on this computer only. 
+     - API Key:
+       - type: apiKey X-ChatPanel-Token (HEADER)
+       - name: tokenHeader
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter historyIndexSweepRequest: (body)  (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<HistoryIndexSweep200Response> 
+     */
+    open class func historyIndexSweepWithRequestBuilder(historyIndexSweepRequest: HistoryIndexSweepRequest? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<HistoryIndexSweep200Response> {
+        let localVariablePath = "/v1/index/sweep"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: historyIndexSweepRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<HistoryIndexSweep200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Push flattened (lossy) records into the warm index.
      
      - parameter ingestRequest: (body)  

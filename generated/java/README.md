@@ -262,6 +262,8 @@ Class | Method | HTTP request | Description
 *GatewayApi* | [**gatewayWhoamiWithHttpInfo**](docs/GatewayApi.md#gatewayWhoamiWithHttpInfo) | **POST** /whoami | What the gateway makes of this caller.
 *HistoryApi* | [**historyGet**](docs/HistoryApi.md#historyGet) | **GET** /v1/history/get | One full warm record, optionally paged by characters.
 *HistoryApi* | [**historyGetWithHttpInfo**](docs/HistoryApi.md#historyGetWithHttpInfo) | **GET** /v1/history/get | One full warm record, optionally paged by characters.
+*HistoryApi* | [**historyIndexSweep**](docs/HistoryApi.md#historyIndexSweep) | **POST** /v1/index/sweep | Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone.
+*HistoryApi* | [**historyIndexSweepWithHttpInfo**](docs/HistoryApi.md#historyIndexSweepWithHttpInfo) | **POST** /v1/index/sweep | Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone.
 *HistoryApi* | [**historyIngest**](docs/HistoryApi.md#historyIngest) | **POST** /v1/history/ingest | Push flattened (lossy) records into the warm index.
 *HistoryApi* | [**historyIngestWithHttpInfo**](docs/HistoryApi.md#historyIngestWithHttpInfo) | **POST** /v1/history/ingest | Push flattened (lossy) records into the warm index.
 *HistoryApi* | [**historyList**](docs/HistoryApi.md#historyList) | **GET** /v1/history/list | A page of the warm index — metadata only, no bodies.
@@ -692,6 +694,8 @@ Class | Method | HTTP request | Description
  - [GatewaySettings](docs/GatewaySettings.md)
  - [Health](docs/Health.md)
  - [HistoryGet200Response](docs/HistoryGet200Response.md)
+ - [HistoryIndexSweep200Response](docs/HistoryIndexSweep200Response.md)
+ - [HistoryIndexSweepRequest](docs/HistoryIndexSweepRequest.md)
  - [HistoryIngest200Response](docs/HistoryIngest200Response.md)
  - [HistoryItem](docs/HistoryItem.md)
  - [HistoryPage](docs/HistoryPage.md)

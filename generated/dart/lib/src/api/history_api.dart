@@ -11,6 +11,8 @@ import 'package:dio/dio.dart';
 import 'package:chatpanel/src/api_util.dart';
 import 'package:chatpanel/src/model/error_response.dart';
 import 'package:chatpanel/src/model/history_get200_response.dart';
+import 'package:chatpanel/src/model/history_index_sweep200_response.dart';
+import 'package:chatpanel/src/model/history_index_sweep_request.dart';
 import 'package:chatpanel/src/model/history_ingest200_response.dart';
 import 'package:chatpanel/src/model/history_page.dart';
 import 'package:chatpanel/src/model/history_related200_response.dart';
@@ -116,6 +118,112 @@ class HistoryApi {
     }
 
     return Response<HistoryGet200Response>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
+  /// Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone.
+  /// When a source is deleted (a chat, note, meeting or brief; a knowledge base or one of its documents), every index built from it goes with it. This sweep finds what an older build left behind, by the shared rule (events source-purge.js): a search entry, an earlier note version or a title kept for a record the library holds as a tombstone; a binder member that is a tombstone; a base&#39;s passages, vectors and proposed notes of a document it no longer holds; a base folder that is only the sync state of a bucket source no longer configured. Entries whose source is merely not here (not synced yet, pushed to the flat index only) are counted under &#x60;ambiguous&#x60; and never removed. A dry run unless &#x60;apply&#x60; is true. Never removes a source and never reads a backup. Counts only — no id, title or text. The owner on this computer only. 
+  ///
+  /// Parameters:
+  /// * [historyIndexSweepRequest] 
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [HistoryIndexSweep200Response] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<HistoryIndexSweep200Response>> historyIndexSweep({ 
+    HistoryIndexSweepRequest? historyIndexSweepRequest,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/index/sweep';
+    final _options = Options(
+      method: r'POST',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'apiKey',
+            'name': 'tokenHeader',
+            'keyName': 'X-ChatPanel-Token',
+            'where': 'header',
+          },{
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'gatewayToken',
+          },
+        ],
+        ...?extra,
+      },
+      contentType: 'application/json',
+      validateStatus: validateStatus,
+    );
+
+    dynamic _bodyData;
+
+    try {
+      const _type = FullType(HistoryIndexSweepRequest);
+      _bodyData = historyIndexSweepRequest == null ? null : _serializers.serialize(historyIndexSweepRequest, specifiedType: _type);
+
+    } catch(error, stackTrace) {
+      throw DioException(
+         requestOptions: _options.compose(
+          _dio.options,
+          _path,
+        ),
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    final _response = await _dio.request<Object>(
+      _path,
+      data: _bodyData,
+      options: _options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    HistoryIndexSweep200Response? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(HistoryIndexSweep200Response),
+      ) as HistoryIndexSweep200Response;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<HistoryIndexSweep200Response>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

@@ -175,6 +175,7 @@ Class | Method | HTTP request | Description
 *ChatPanel::GatewayApi* | [**gateway_pair_code**](docs/GatewayApi.md#gateway_pair_code) | **POST** /pair/code | Mint a one-time pairing code (5 minutes, one use, 5 attempts).
 *ChatPanel::GatewayApi* | [**gateway_whoami**](docs/GatewayApi.md#gateway_whoami) | **POST** /whoami | What the gateway makes of this caller.
 *ChatPanel::HistoryApi* | [**history_get**](docs/HistoryApi.md#history_get) | **GET** /v1/history/get | One full warm record, optionally paged by characters.
+*ChatPanel::HistoryApi* | [**history_index_sweep**](docs/HistoryApi.md#history_index_sweep) | **POST** /v1/index/sweep | Find (and with `apply`, remove) index entries whose source is gone.
 *ChatPanel::HistoryApi* | [**history_ingest**](docs/HistoryApi.md#history_ingest) | **POST** /v1/history/ingest | Push flattened (lossy) records into the warm index.
 *ChatPanel::HistoryApi* | [**history_list**](docs/HistoryApi.md#history_list) | **GET** /v1/history/list | A page of the warm index — metadata only, no bodies.
 *ChatPanel::HistoryApi* | [**history_put_records**](docs/HistoryApi.md#history_put_records) | **PUT** /v1/history/records | Push whole records; the gateway derives the searchable text itself.
@@ -463,6 +464,8 @@ Class | Method | HTTP request | Description
  - [ChatPanel::GatewaySettings](docs/GatewaySettings.md)
  - [ChatPanel::Health](docs/Health.md)
  - [ChatPanel::HistoryGet200Response](docs/HistoryGet200Response.md)
+ - [ChatPanel::HistoryIndexSweep200Response](docs/HistoryIndexSweep200Response.md)
+ - [ChatPanel::HistoryIndexSweepRequest](docs/HistoryIndexSweepRequest.md)
  - [ChatPanel::HistoryIngest200Response](docs/HistoryIngest200Response.md)
  - [ChatPanel::HistoryItem](docs/HistoryItem.md)
  - [ChatPanel::HistoryPage](docs/HistoryPage.md)

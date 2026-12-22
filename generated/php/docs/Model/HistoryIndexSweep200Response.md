@@ -1,0 +1,13 @@
+# HistoryIndexSweep200Response
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**ok** | **bool** |  |
+**applied** | **bool** |  |
+**orphans** | **array<string,int>** |  |
+**ambiguous** | **array<string,int>** |  |
+**skipped** | **string[]** |  |
+
+[[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

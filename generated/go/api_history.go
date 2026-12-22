@@ -34,6 +34,28 @@ type HistoryAPI interface {
 	HistoryGetExecute(r ApiHistoryGetRequest) (*HistoryGet200Response, *http.Response, error)
 
 	/*
+	HistoryIndexSweep Find (and with `apply`, remove) index entries whose source is gone.
+
+	When a source is deleted (a chat, note, meeting or brief; a knowledge base or one of its documents), every index
+built from it goes with it. This sweep finds what an older build left behind, by the shared rule (events
+source-purge.js): a search entry, an earlier note version or a title kept for a record the library holds as a
+tombstone; a binder member that is a tombstone; a base's passages, vectors and proposed notes of a document it no
+longer holds; a base folder that is only the sync state of a bucket source no longer configured. Entries whose
+source is merely not here (not synced yet, pushed to the flat index only) are counted under `ambiguous` and never
+removed. A dry run unless `apply` is true. Never removes a source and never reads a backup. Counts only — no id,
+title or text. The owner on this computer only.
+
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiHistoryIndexSweepRequest
+	*/
+	HistoryIndexSweep(ctx context.Context) ApiHistoryIndexSweepRequest
+
+	// HistoryIndexSweepExecute executes the request
+	//  @return HistoryIndexSweep200Response
+	HistoryIndexSweepExecute(r ApiHistoryIndexSweepRequest) (*HistoryIndexSweep200Response, *http.Response, error)
+
+	/*
 	HistoryIngest Push flattened (lossy) records into the warm index.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -286,6 +308,167 @@ func (a *HistoryAPIService) HistoryGetExecute(r ApiHistoryGetRequest) (*HistoryG
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiHistoryIndexSweepRequest struct {
+	ctx context.Context
+	ApiService HistoryAPI
+	historyIndexSweepRequest *HistoryIndexSweepRequest
+}
+
+func (r ApiHistoryIndexSweepRequest) HistoryIndexSweepRequest(historyIndexSweepRequest HistoryIndexSweepRequest) ApiHistoryIndexSweepRequest {
+	r.historyIndexSweepRequest = &historyIndexSweepRequest
+	return r
+}
+
+func (r ApiHistoryIndexSweepRequest) Execute() (*HistoryIndexSweep200Response, *http.Response, error) {
+	return r.ApiService.HistoryIndexSweepExecute(r)
+}
+
+/*
+HistoryIndexSweep Find (and with `apply`, remove) index entries whose source is gone.
+
+When a source is deleted (a chat, note, meeting or brief; a knowledge base or one of its documents), every index
+built from it goes with it. This sweep finds what an older build left behind, by the shared rule (events
+source-purge.js): a search entry, an earlier note version or a title kept for a record the library holds as a
+tombstone; a binder member that is a tombstone; a base's passages, vectors and proposed notes of a document it no
+longer holds; a base folder that is only the sync state of a bucket source no longer configured. Entries whose
+source is merely not here (not synced yet, pushed to the flat index only) are counted under `ambiguous` and never
+removed. A dry run unless `apply` is true. Never removes a source and never reads a backup. Counts only — no id,
+title or text. The owner on this computer only.
+
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiHistoryIndexSweepRequest
+*/
+func (a *HistoryAPIService) HistoryIndexSweep(ctx context.Context) ApiHistoryIndexSweepRequest {
+	return ApiHistoryIndexSweepRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return HistoryIndexSweep200Response
+func (a *HistoryAPIService) HistoryIndexSweepExecute(r ApiHistoryIndexSweepRequest) (*HistoryIndexSweep200Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *HistoryIndexSweep200Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "HistoryAPIService.HistoryIndexSweep")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/index/sweep"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.historyIndexSweepRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["tokenHeader"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-ChatPanel-Token"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
 			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {

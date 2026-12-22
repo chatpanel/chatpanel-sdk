@@ -66,6 +66,29 @@ namespace ChatPanel.Sdk.Api
         Task<IHistoryGetApiResponse?> HistoryGetOrDefaultAsync(string id, Option<int> maxChars = default, Option<int> offset = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
+        /// Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone.
+        /// </summary>
+        /// <remarks>
+        /// When a source is deleted (a chat, note, meeting or brief; a knowledge base or one of its documents), every index built from it goes with it. This sweep finds what an older build left behind, by the shared rule (events source-purge.js): a search entry, an earlier note version or a title kept for a record the library holds as a tombstone; a binder member that is a tombstone; a base&#39;s passages, vectors and proposed notes of a document it no longer holds; a base folder that is only the sync state of a bucket source no longer configured. Entries whose source is merely not here (not synced yet, pushed to the flat index only) are counted under &#x60;ambiguous&#x60; and never removed. A dry run unless &#x60;apply&#x60; is true. Never removes a source and never reads a backup. Counts only — no id, title or text. The owner on this computer only. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="historyIndexSweepRequest"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IHistoryIndexSweepApiResponse"/>&gt;</returns>
+        Task<IHistoryIndexSweepApiResponse> HistoryIndexSweepAsync(Option<HistoryIndexSweepRequest> historyIndexSweepRequest = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone.
+        /// </summary>
+        /// <remarks>
+        /// When a source is deleted (a chat, note, meeting or brief; a knowledge base or one of its documents), every index built from it goes with it. This sweep finds what an older build left behind, by the shared rule (events source-purge.js): a search entry, an earlier note version or a title kept for a record the library holds as a tombstone; a binder member that is a tombstone; a base&#39;s passages, vectors and proposed notes of a document it no longer holds; a base folder that is only the sync state of a bucket source no longer configured. Entries whose source is merely not here (not synced yet, pushed to the flat index only) are counted under &#x60;ambiguous&#x60; and never removed. A dry run unless &#x60;apply&#x60; is true. Never removes a source and never reads a backup. Counts only — no id, title or text. The owner on this computer only. 
+        /// </remarks>
+        /// <param name="historyIndexSweepRequest"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IHistoryIndexSweepApiResponse"/>?&gt;</returns>
+        Task<IHistoryIndexSweepApiResponse?> HistoryIndexSweepOrDefaultAsync(Option<HistoryIndexSweepRequest> historyIndexSweepRequest = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// Push flattened (lossy) records into the warm index.
         /// </summary>
         /// <remarks>
@@ -327,6 +350,36 @@ namespace ChatPanel.Sdk.Api
     }
 
     /// <summary>
+    /// The <see cref="IHistoryIndexSweepApiResponse"/>
+    /// </summary>
+    public interface IHistoryIndexSweepApiResponse : ChatPanel.Sdk.Client.IApiResponse, IOk<ChatPanel.Sdk.Model.HistoryIndexSweep200Response?>, IBadRequest<ChatPanel.Sdk.Model.ErrorResponse?>, IForbidden<ChatPanel.Sdk.Model.ErrorResponse?>, IInternalServerError<ChatPanel.Sdk.Model.ErrorResponse?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 400 BadRequest
+        /// </summary>
+        /// <returns></returns>
+        bool IsBadRequest { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 500 InternalServerError
+        /// </summary>
+        /// <returns></returns>
+        bool IsInternalServerError { get; }
+    }
+
+    /// <summary>
     /// The <see cref="IHistoryIngestApiResponse"/>
     /// </summary>
     public interface IHistoryIngestApiResponse : ChatPanel.Sdk.Client.IApiResponse, IOk<ChatPanel.Sdk.Model.HistoryIngest200Response?>, IBadRequest<ChatPanel.Sdk.Model.ErrorResponse?>, IForbidden<ChatPanel.Sdk.Model.ErrorResponse?>
@@ -535,6 +588,26 @@ namespace ChatPanel.Sdk.Api
         internal void ExecuteOnErrorHistoryGet(Exception exception)
         {
             OnErrorHistoryGet?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnHistoryIndexSweep;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorHistoryIndexSweep;
+
+        internal void ExecuteOnHistoryIndexSweep(HistoryApi.HistoryIndexSweepApiResponse apiResponse)
+        {
+            OnHistoryIndexSweep?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorHistoryIndexSweep(Exception exception)
+        {
+            OnErrorHistoryIndexSweep?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -1107,6 +1180,439 @@ namespace ChatPanel.Sdk.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)404);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatHistoryIndexSweep(Option<HistoryIndexSweepRequest> historyIndexSweepRequest);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="historyIndexSweepRequest"></param>
+        /// <returns></returns>
+        private void ValidateHistoryIndexSweep(Option<HistoryIndexSweepRequest> historyIndexSweepRequest)
+        {
+            if (historyIndexSweepRequest.IsSet && historyIndexSweepRequest.Value == null)
+                throw new ArgumentNullException(nameof(historyIndexSweepRequest));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="historyIndexSweepRequest"></param>
+        private void AfterHistoryIndexSweepDefaultImplementation(IHistoryIndexSweepApiResponse apiResponseLocalVar, Option<HistoryIndexSweepRequest> historyIndexSweepRequest)
+        {
+            bool suppressDefaultLog = false;
+            AfterHistoryIndexSweep(ref suppressDefaultLog, apiResponseLocalVar, historyIndexSweepRequest);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="historyIndexSweepRequest"></param>
+        partial void AfterHistoryIndexSweep(ref bool suppressDefaultLog, IHistoryIndexSweepApiResponse apiResponseLocalVar, Option<HistoryIndexSweepRequest> historyIndexSweepRequest);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="historyIndexSweepRequest"></param>
+        private void OnErrorHistoryIndexSweepDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<HistoryIndexSweepRequest> historyIndexSweepRequest)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorHistoryIndexSweep(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, historyIndexSweepRequest);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="historyIndexSweepRequest"></param>
+        partial void OnErrorHistoryIndexSweep(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<HistoryIndexSweepRequest> historyIndexSweepRequest);
+
+        /// <summary>
+        /// Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone. When a source is deleted (a chat, note, meeting or brief; a knowledge base or one of its documents), every index built from it goes with it. This sweep finds what an older build left behind, by the shared rule (events source-purge.js): a search entry, an earlier note version or a title kept for a record the library holds as a tombstone; a binder member that is a tombstone; a base&#39;s passages, vectors and proposed notes of a document it no longer holds; a base folder that is only the sync state of a bucket source no longer configured. Entries whose source is merely not here (not synced yet, pushed to the flat index only) are counted under &#x60;ambiguous&#x60; and never removed. A dry run unless &#x60;apply&#x60; is true. Never removes a source and never reads a backup. Counts only — no id, title or text. The owner on this computer only. 
+        /// </summary>
+        /// <param name="historyIndexSweepRequest"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IHistoryIndexSweepApiResponse"/>&gt;</returns>
+        public async Task<IHistoryIndexSweepApiResponse?> HistoryIndexSweepOrDefaultAsync(Option<HistoryIndexSweepRequest> historyIndexSweepRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await HistoryIndexSweepAsync(historyIndexSweepRequest, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone. When a source is deleted (a chat, note, meeting or brief; a knowledge base or one of its documents), every index built from it goes with it. This sweep finds what an older build left behind, by the shared rule (events source-purge.js): a search entry, an earlier note version or a title kept for a record the library holds as a tombstone; a binder member that is a tombstone; a base&#39;s passages, vectors and proposed notes of a document it no longer holds; a base folder that is only the sync state of a bucket source no longer configured. Entries whose source is merely not here (not synced yet, pushed to the flat index only) are counted under &#x60;ambiguous&#x60; and never removed. A dry run unless &#x60;apply&#x60; is true. Never removes a source and never reads a backup. Counts only — no id, title or text. The owner on this computer only. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="historyIndexSweepRequest"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IHistoryIndexSweepApiResponse"/>&gt;</returns>
+        public async Task<IHistoryIndexSweepApiResponse> HistoryIndexSweepAsync(Option<HistoryIndexSweepRequest> historyIndexSweepRequest = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateHistoryIndexSweep(historyIndexSweepRequest);
+
+                FormatHistoryIndexSweep(historyIndexSweepRequest);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/v1/index/sweep"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/v1/index/sweep");
+
+                    if (historyIndexSweepRequest.IsSet)
+                    {
+                      httpRequestMessageLocalVar.Content = (historyIndexSweepRequest.Value as object) is ChatPanel.Sdk.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(historyIndexSweepRequest.Value, _jsonSerializerOptions));
+                    }
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("X-ChatPanel-Token", cancellationToken).ConfigureAwait(false);
+                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar1);
+                    apiKeyTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar);
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BearerToken bearerTokenLocalVar2 = (BearerToken) await BearerTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(bearerTokenLocalVar2);
+
+                    bearerTokenLocalVar2.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string? contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+
+                    httpRequestMessageLocalVar.Method = HttpMethod.Post;
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        HistoryIndexSweepApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                                apiResponseLocalVar = new(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/v1/index/sweep", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterHistoryIndexSweepDefaultImplementation(apiResponseLocalVar, historyIndexSweepRequest);
+
+                        Events.ExecuteOnHistoryIndexSweep(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorHistoryIndexSweepDefaultImplementation(e, "/v1/index/sweep", uriBuilderLocalVar.Path, historyIndexSweepRequest);
+                Events.ExecuteOnErrorHistoryIndexSweep(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="HistoryIndexSweepApiResponse"/>
+        /// </summary>
+        public partial class HistoryIndexSweepApiResponse : ChatPanel.Sdk.Client.ApiResponse, IHistoryIndexSweepApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<HistoryApi> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="HistoryIndexSweepApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public HistoryIndexSweepApiResponse(ILogger<HistoryApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="HistoryIndexSweepApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public HistoryIndexSweepApiResponse(ILogger<HistoryApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public ChatPanel.Sdk.Model.HistoryIndexSweep200Response? Ok()
+            {
+                bool suppressDefault = false;
+                ChatPanel.Sdk.Model.HistoryIndexSweep200Response? result = null;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private ChatPanel.Sdk.Model.HistoryIndexSweep200Response? DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<ChatPanel.Sdk.Model.HistoryIndexSweep200Response>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref ChatPanel.Sdk.Model.HistoryIndexSweep200Response? result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out ChatPanel.Sdk.Model.HistoryIndexSweep200Response? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public bool IsBadRequest => 400 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public ChatPanel.Sdk.Model.ErrorResponse? BadRequest()
+            {
+                bool suppressDefault = false;
+                ChatPanel.Sdk.Model.ErrorResponse? result = null;
+                OnBadRequest(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultBadRequest();
+                return result;
+            }
+
+            private ChatPanel.Sdk.Model.ErrorResponse? DefaultBadRequest()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsBadRequest
+                    ? System.Text.Json.JsonSerializer.Deserialize<ChatPanel.Sdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnBadRequest(ref bool suppressDefault, ref ChatPanel.Sdk.Model.ErrorResponse? result);
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryBadRequest([NotNullWhen(true)]out ChatPanel.Sdk.Model.ErrorResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = BadRequest();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)400);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public ChatPanel.Sdk.Model.ErrorResponse? Forbidden()
+            {
+                bool suppressDefault = false;
+                ChatPanel.Sdk.Model.ErrorResponse? result = null;
+                OnForbidden(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultForbidden();
+                return result;
+            }
+
+            private ChatPanel.Sdk.Model.ErrorResponse? DefaultForbidden()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsForbidden
+                    ? System.Text.Json.JsonSerializer.Deserialize<ChatPanel.Sdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnForbidden(ref bool suppressDefault, ref ChatPanel.Sdk.Model.ErrorResponse? result);
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryForbidden([NotNullWhen(true)]out ChatPanel.Sdk.Model.ErrorResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Forbidden();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)403);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 500 InternalServerError
+            /// </summary>
+            /// <returns></returns>
+            public bool IsInternalServerError => 500 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 500 InternalServerError
+            /// </summary>
+            /// <returns></returns>
+            public ChatPanel.Sdk.Model.ErrorResponse? InternalServerError()
+            {
+                bool suppressDefault = false;
+                ChatPanel.Sdk.Model.ErrorResponse? result = null;
+                OnInternalServerError(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultInternalServerError();
+                return result;
+            }
+
+            private ChatPanel.Sdk.Model.ErrorResponse? DefaultInternalServerError()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsInternalServerError
+                    ? System.Text.Json.JsonSerializer.Deserialize<ChatPanel.Sdk.Model.ErrorResponse>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            partial void OnInternalServerError(ref bool suppressDefault, ref ChatPanel.Sdk.Model.ErrorResponse? result);
+
+            /// <summary>
+            /// Returns true if the response is 500 InternalServerError and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryInternalServerError([NotNullWhen(true)]out ChatPanel.Sdk.Model.ErrorResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = InternalServerError();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)500);
                 }
 
                 return result != null;

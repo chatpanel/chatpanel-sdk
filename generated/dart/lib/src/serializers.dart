@@ -156,6 +156,8 @@ import 'package:chatpanel/src/model/gateway_pair_request.dart';
 import 'package:chatpanel/src/model/gateway_settings.dart';
 import 'package:chatpanel/src/model/health.dart';
 import 'package:chatpanel/src/model/history_get200_response.dart';
+import 'package:chatpanel/src/model/history_index_sweep200_response.dart';
+import 'package:chatpanel/src/model/history_index_sweep_request.dart';
 import 'package:chatpanel/src/model/history_ingest200_response.dart';
 import 'package:chatpanel/src/model/history_item.dart';
 import 'package:chatpanel/src/model/history_page.dart';
@@ -634,6 +636,8 @@ part 'serializers.g.dart';
   GatewaySettings,
   Health,
   HistoryGet200Response,
+  HistoryIndexSweep200Response,
+  HistoryIndexSweepRequest,
   HistoryIngest200Response,
   HistoryItem,
   HistoryPage,

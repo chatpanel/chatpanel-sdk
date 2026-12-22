@@ -29,6 +29,8 @@ import okhttp3.HttpUrl
 
 import net.chatpanel.sdk.models.ErrorResponse
 import net.chatpanel.sdk.models.HistoryGet200Response
+import net.chatpanel.sdk.models.HistoryIndexSweep200Response
+import net.chatpanel.sdk.models.HistoryIndexSweepRequest
 import net.chatpanel.sdk.models.HistoryIngest200Response
 import net.chatpanel.sdk.models.HistoryPage
 import net.chatpanel.sdk.models.HistoryRelated200Response
@@ -150,6 +152,80 @@ open class HistoryApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/history/get",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/index/sweep
+     * Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone.
+     * When a source is deleted (a chat, note, meeting or brief; a knowledge base or one of its documents), every index built from it goes with it. This sweep finds what an older build left behind, by the shared rule (events source-purge.js): a search entry, an earlier note version or a title kept for a record the library holds as a tombstone; a binder member that is a tombstone; a base&#39;s passages, vectors and proposed notes of a document it no longer holds; a base folder that is only the sync state of a bucket source no longer configured. Entries whose source is merely not here (not synced yet, pushed to the flat index only) are counted under &#x60;ambiguous&#x60; and never removed. A dry run unless &#x60;apply&#x60; is true. Never removes a source and never reads a backup. Counts only — no id, title or text. The owner on this computer only. 
+     * @param historyIndexSweepRequest  (optional)
+     * @return HistoryIndexSweep200Response
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun historyIndexSweep(historyIndexSweepRequest: HistoryIndexSweepRequest? = null) : HistoryIndexSweep200Response {
+        val localVarResponse = historyIndexSweepWithHttpInfo(historyIndexSweepRequest = historyIndexSweepRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as HistoryIndexSweep200Response
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/index/sweep
+     * Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone.
+     * When a source is deleted (a chat, note, meeting or brief; a knowledge base or one of its documents), every index built from it goes with it. This sweep finds what an older build left behind, by the shared rule (events source-purge.js): a search entry, an earlier note version or a title kept for a record the library holds as a tombstone; a binder member that is a tombstone; a base&#39;s passages, vectors and proposed notes of a document it no longer holds; a base folder that is only the sync state of a bucket source no longer configured. Entries whose source is merely not here (not synced yet, pushed to the flat index only) are counted under &#x60;ambiguous&#x60; and never removed. A dry run unless &#x60;apply&#x60; is true. Never removes a source and never reads a backup. Counts only — no id, title or text. The owner on this computer only. 
+     * @param historyIndexSweepRequest  (optional)
+     * @return ApiResponse<HistoryIndexSweep200Response?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun historyIndexSweepWithHttpInfo(historyIndexSweepRequest: HistoryIndexSweepRequest?) : ApiResponse<HistoryIndexSweep200Response?> {
+        val localVariableConfig = historyIndexSweepRequestConfig(historyIndexSweepRequest = historyIndexSweepRequest)
+
+        return request<HistoryIndexSweepRequest, HistoryIndexSweep200Response>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation historyIndexSweep
+     *
+     * @param historyIndexSweepRequest  (optional)
+     * @return RequestConfig
+     */
+    fun historyIndexSweepRequestConfig(historyIndexSweepRequest: HistoryIndexSweepRequest?) : RequestConfig<HistoryIndexSweepRequest> {
+        val localVariableBody = historyIndexSweepRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/index/sweep",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

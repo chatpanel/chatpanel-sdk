@@ -45,6 +45,18 @@ describe 'HistoryApi' do
     end
   end
 
+  # unit tests for history_index_sweep
+  # Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone.
+  # When a source is deleted (a chat, note, meeting or brief; a knowledge base or one of its documents), every index built from it goes with it. This sweep finds what an older build left behind, by the shared rule (events source-purge.js): a search entry, an earlier note version or a title kept for a record the library holds as a tombstone; a binder member that is a tombstone; a base&#39;s passages, vectors and proposed notes of a document it no longer holds; a base folder that is only the sync state of a bucket source no longer configured. Entries whose source is merely not here (not synced yet, pushed to the flat index only) are counted under &#x60;ambiguous&#x60; and never removed. A dry run unless &#x60;apply&#x60; is true. Never removes a source and never reads a backup. Counts only — no id, title or text. The owner on this computer only. 
+  # @param [Hash] opts the optional parameters
+  # @option opts [HistoryIndexSweepRequest] :history_index_sweep_request 
+  # @return [HistoryIndexSweep200Response]
+  describe 'history_index_sweep test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   # unit tests for history_ingest
   # Push flattened (lossy) records into the warm index.
   # @param ingest_request 

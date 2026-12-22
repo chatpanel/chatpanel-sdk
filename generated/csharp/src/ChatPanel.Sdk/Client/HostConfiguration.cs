@@ -185,6 +185,8 @@ namespace ChatPanel.Sdk.Client
             _jsonOptions.Converters.Add(new GatewaySettingsJsonConverter());
             _jsonOptions.Converters.Add(new HealthJsonConverter());
             _jsonOptions.Converters.Add(new HistoryGet200ResponseJsonConverter());
+            _jsonOptions.Converters.Add(new HistoryIndexSweep200ResponseJsonConverter());
+            _jsonOptions.Converters.Add(new HistoryIndexSweepRequestJsonConverter());
             _jsonOptions.Converters.Add(new HistoryIngest200ResponseJsonConverter());
             _jsonOptions.Converters.Add(new HistoryItemJsonConverter());
             _jsonOptions.Converters.Add(new HistoryPageJsonConverter());

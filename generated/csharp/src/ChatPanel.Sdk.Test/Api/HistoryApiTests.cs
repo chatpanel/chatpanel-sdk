@@ -65,6 +65,18 @@ namespace ChatPanel.Sdk.Test.Api
         }
 
         /// <summary>
+        /// Test HistoryIndexSweep
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task HistoryIndexSweepAsyncTest()
+        {
+            Client.Option<HistoryIndexSweepRequest> historyIndexSweepRequest = default!;
+            var response = await _instance.HistoryIndexSweepAsync(historyIndexSweepRequest);
+            var model = response.Ok();
+            Assert.IsType<ChatPanel.Sdk.Model.HistoryIndexSweep200Response>(model);
+        }
+
+        /// <summary>
         /// Test HistoryIngest
         /// </summary>
         [Fact (Skip = "not implemented")]

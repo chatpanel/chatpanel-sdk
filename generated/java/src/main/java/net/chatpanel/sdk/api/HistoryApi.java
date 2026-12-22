@@ -20,6 +20,8 @@ import net.chatpanel.sdk.Pair;
 
 import net.chatpanel.sdk.model.ErrorResponse;
 import net.chatpanel.sdk.model.HistoryGet200Response;
+import net.chatpanel.sdk.model.HistoryIndexSweep200Response;
+import net.chatpanel.sdk.model.HistoryIndexSweepRequest;
 import net.chatpanel.sdk.model.HistoryIngest200Response;
 import net.chatpanel.sdk.model.HistoryPage;
 import net.chatpanel.sdk.model.HistoryRelated200Response;
@@ -317,6 +319,125 @@ public class HistoryApi {
     localVarRequestBuilder.header("Accept", "application/json");
 
     localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone.
+   * When a source is deleted (a chat, note, meeting or brief; a knowledge base or one of its documents), every index built from it goes with it. This sweep finds what an older build left behind, by the shared rule (events source-purge.js): a search entry, an earlier note version or a title kept for a record the library holds as a tombstone; a binder member that is a tombstone; a base&#39;s passages, vectors and proposed notes of a document it no longer holds; a base folder that is only the sync state of a bucket source no longer configured. Entries whose source is merely not here (not synced yet, pushed to the flat index only) are counted under &#x60;ambiguous&#x60; and never removed. A dry run unless &#x60;apply&#x60; is true. Never removes a source and never reads a backup. Counts only — no id, title or text. The owner on this computer only. 
+   * @param historyIndexSweepRequest  (optional)
+   * @return HistoryIndexSweep200Response
+   * @throws ApiException if fails to make API call
+   */
+  public HistoryIndexSweep200Response historyIndexSweep(@jakarta.annotation.Nullable HistoryIndexSweepRequest historyIndexSweepRequest) throws ApiException {
+    return historyIndexSweep(historyIndexSweepRequest, null);
+  }
+
+  /**
+   * Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone.
+   * When a source is deleted (a chat, note, meeting or brief; a knowledge base or one of its documents), every index built from it goes with it. This sweep finds what an older build left behind, by the shared rule (events source-purge.js): a search entry, an earlier note version or a title kept for a record the library holds as a tombstone; a binder member that is a tombstone; a base&#39;s passages, vectors and proposed notes of a document it no longer holds; a base folder that is only the sync state of a bucket source no longer configured. Entries whose source is merely not here (not synced yet, pushed to the flat index only) are counted under &#x60;ambiguous&#x60; and never removed. A dry run unless &#x60;apply&#x60; is true. Never removes a source and never reads a backup. Counts only — no id, title or text. The owner on this computer only. 
+   * @param historyIndexSweepRequest  (optional)
+   * @param headers Optional headers to include in the request
+   * @return HistoryIndexSweep200Response
+   * @throws ApiException if fails to make API call
+   */
+  public HistoryIndexSweep200Response historyIndexSweep(@jakarta.annotation.Nullable HistoryIndexSweepRequest historyIndexSweepRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<HistoryIndexSweep200Response> localVarResponse = historyIndexSweepWithHttpInfo(historyIndexSweepRequest, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone.
+   * When a source is deleted (a chat, note, meeting or brief; a knowledge base or one of its documents), every index built from it goes with it. This sweep finds what an older build left behind, by the shared rule (events source-purge.js): a search entry, an earlier note version or a title kept for a record the library holds as a tombstone; a binder member that is a tombstone; a base&#39;s passages, vectors and proposed notes of a document it no longer holds; a base folder that is only the sync state of a bucket source no longer configured. Entries whose source is merely not here (not synced yet, pushed to the flat index only) are counted under &#x60;ambiguous&#x60; and never removed. A dry run unless &#x60;apply&#x60; is true. Never removes a source and never reads a backup. Counts only — no id, title or text. The owner on this computer only. 
+   * @param historyIndexSweepRequest  (optional)
+   * @return ApiResponse&lt;HistoryIndexSweep200Response&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<HistoryIndexSweep200Response> historyIndexSweepWithHttpInfo(@jakarta.annotation.Nullable HistoryIndexSweepRequest historyIndexSweepRequest) throws ApiException {
+    return historyIndexSweepWithHttpInfo(historyIndexSweepRequest, null);
+  }
+
+  /**
+   * Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone.
+   * When a source is deleted (a chat, note, meeting or brief; a knowledge base or one of its documents), every index built from it goes with it. This sweep finds what an older build left behind, by the shared rule (events source-purge.js): a search entry, an earlier note version or a title kept for a record the library holds as a tombstone; a binder member that is a tombstone; a base&#39;s passages, vectors and proposed notes of a document it no longer holds; a base folder that is only the sync state of a bucket source no longer configured. Entries whose source is merely not here (not synced yet, pushed to the flat index only) are counted under &#x60;ambiguous&#x60; and never removed. A dry run unless &#x60;apply&#x60; is true. Never removes a source and never reads a backup. Counts only — no id, title or text. The owner on this computer only. 
+   * @param historyIndexSweepRequest  (optional)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;HistoryIndexSweep200Response&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<HistoryIndexSweep200Response> historyIndexSweepWithHttpInfo(@jakarta.annotation.Nullable HistoryIndexSweepRequest historyIndexSweepRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = historyIndexSweepRequestBuilder(historyIndexSweepRequest, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("historyIndexSweep", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<HistoryIndexSweep200Response>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        HistoryIndexSweep200Response responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<HistoryIndexSweep200Response>() {});
+        
+
+        return new ApiResponse<HistoryIndexSweep200Response>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder historyIndexSweepRequestBuilder(@jakarta.annotation.Nullable HistoryIndexSweepRequest historyIndexSweepRequest, Map<String, String> headers) throws ApiException {
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/v1/index/sweep";
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(historyIndexSweepRequest);
+      localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }

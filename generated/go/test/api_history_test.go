@@ -34,6 +34,18 @@ func Test_chatpanel_HistoryAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test HistoryAPIService HistoryIndexSweep", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.HistoryAPI.HistoryIndexSweep(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test HistoryAPIService HistoryIngest", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

@@ -5,6 +5,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**HistoryGet**](HistoryAPI.md#HistoryGet) | **Get** /v1/history/get | One full warm record, optionally paged by characters.
+[**HistoryIndexSweep**](HistoryAPI.md#HistoryIndexSweep) | **Post** /v1/index/sweep | Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone.
 [**HistoryIngest**](HistoryAPI.md#HistoryIngest) | **Post** /v1/history/ingest | Push flattened (lossy) records into the warm index.
 [**HistoryList**](HistoryAPI.md#HistoryList) | **Get** /v1/history/list | A page of the warm index — metadata only, no bodies.
 [**HistoryPutRecords**](HistoryAPI.md#HistoryPutRecords) | **Put** /v1/history/records | Push whole records; the gateway derives the searchable text itself.
@@ -79,6 +80,72 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## HistoryIndexSweep
+
+> HistoryIndexSweep200Response HistoryIndexSweep(ctx).HistoryIndexSweepRequest(historyIndexSweepRequest).Execute()
+
+Find (and with `apply`, remove) index entries whose source is gone.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	historyIndexSweepRequest := *openapiclient.NewHistoryIndexSweepRequest() // HistoryIndexSweepRequest |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.HistoryAPI.HistoryIndexSweep(context.Background()).HistoryIndexSweepRequest(historyIndexSweepRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `HistoryAPI.HistoryIndexSweep``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `HistoryIndexSweep`: HistoryIndexSweep200Response
+	fmt.Fprintf(os.Stdout, "Response from `HistoryAPI.HistoryIndexSweep`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiHistoryIndexSweepRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **historyIndexSweepRequest** | [**HistoryIndexSweepRequest**](HistoryIndexSweepRequest.md) |  | 
+
+### Return type
+
+[**HistoryIndexSweep200Response**](HistoryIndexSweep200Response.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

@@ -151,6 +151,7 @@ Class | Method | HTTP request | Description
 [*GatewayApi*](doc/GatewayApi.md) | [**gatewayPairCode**](doc/GatewayApi.md#gatewaypaircode) | **POST** /pair/code | Mint a one-time pairing code (5 minutes, one use, 5 attempts).
 [*GatewayApi*](doc/GatewayApi.md) | [**gatewayWhoami**](doc/GatewayApi.md#gatewaywhoami) | **POST** /whoami | What the gateway makes of this caller.
 [*HistoryApi*](doc/HistoryApi.md) | [**historyGet**](doc/HistoryApi.md#historyget) | **GET** /v1/history/get | One full warm record, optionally paged by characters.
+[*HistoryApi*](doc/HistoryApi.md) | [**historyIndexSweep**](doc/HistoryApi.md#historyindexsweep) | **POST** /v1/index/sweep | Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone.
 [*HistoryApi*](doc/HistoryApi.md) | [**historyIngest**](doc/HistoryApi.md#historyingest) | **POST** /v1/history/ingest | Push flattened (lossy) records into the warm index.
 [*HistoryApi*](doc/HistoryApi.md) | [**historyList**](doc/HistoryApi.md#historylist) | **GET** /v1/history/list | A page of the warm index — metadata only, no bodies.
 [*HistoryApi*](doc/HistoryApi.md) | [**historyPutRecords**](doc/HistoryApi.md#historyputrecords) | **PUT** /v1/history/records | Push whole records; the gateway derives the searchable text itself.
@@ -439,6 +440,8 @@ Class | Method | HTTP request | Description
  - [GatewaySettings](doc/GatewaySettings.md)
  - [Health](doc/Health.md)
  - [HistoryGet200Response](doc/HistoryGet200Response.md)
+ - [HistoryIndexSweep200Response](doc/HistoryIndexSweep200Response.md)
+ - [HistoryIndexSweepRequest](doc/HistoryIndexSweepRequest.md)
  - [HistoryIngest200Response](doc/HistoryIngest200Response.md)
  - [HistoryItem](doc/HistoryItem.md)
  - [HistoryPage](doc/HistoryPage.md)

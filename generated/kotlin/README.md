@@ -132,6 +132,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | *GatewayApi* | [**gatewayPairCode**](docs/GatewayApi.md#gatewaypaircode) | **POST** /pair/code | Mint a one-time pairing code (5 minutes, one use, 5 attempts). |
 | *GatewayApi* | [**gatewayWhoami**](docs/GatewayApi.md#gatewaywhoami) | **POST** /whoami | What the gateway makes of this caller. |
 | *HistoryApi* | [**historyGet**](docs/HistoryApi.md#historyget) | **GET** /v1/history/get | One full warm record, optionally paged by characters. |
+| *HistoryApi* | [**historyIndexSweep**](docs/HistoryApi.md#historyindexsweep) | **POST** /v1/index/sweep | Find (and with `apply`, remove) index entries whose source is gone. |
 | *HistoryApi* | [**historyIngest**](docs/HistoryApi.md#historyingest) | **POST** /v1/history/ingest | Push flattened (lossy) records into the warm index. |
 | *HistoryApi* | [**historyList**](docs/HistoryApi.md#historylist) | **GET** /v1/history/list | A page of the warm index — metadata only, no bodies. |
 | *HistoryApi* | [**historyPutRecords**](docs/HistoryApi.md#historyputrecords) | **PUT** /v1/history/records | Push whole records; the gateway derives the searchable text itself. |
@@ -421,6 +422,8 @@ All URIs are relative to *http://127.0.0.1:4320*
  - [net.chatpanel.sdk.models.GatewaySettings](docs/GatewaySettings.md)
  - [net.chatpanel.sdk.models.Health](docs/Health.md)
  - [net.chatpanel.sdk.models.HistoryGet200Response](docs/HistoryGet200Response.md)
+ - [net.chatpanel.sdk.models.HistoryIndexSweep200Response](docs/HistoryIndexSweep200Response.md)
+ - [net.chatpanel.sdk.models.HistoryIndexSweepRequest](docs/HistoryIndexSweepRequest.md)
  - [net.chatpanel.sdk.models.HistoryIngest200Response](docs/HistoryIngest200Response.md)
  - [net.chatpanel.sdk.models.HistoryItem](docs/HistoryItem.md)
  - [net.chatpanel.sdk.models.HistoryPage](docs/HistoryPage.md)

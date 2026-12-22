@@ -84,6 +84,18 @@ class HistoryApiTest extends TestCase
     }
 
     /**
+     * Test case for historyIndexSweep
+     *
+     * Find (and with `apply`, remove) index entries whose source is gone..
+     *
+     */
+    public function testHistoryIndexSweep()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for historyIngest
      *
      * Push flattened (lossy) records into the warm index..

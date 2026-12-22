@@ -95,6 +95,70 @@ module ChatPanel
       return data, status_code, headers
     end
 
+    # Find (and with `apply`, remove) index entries whose source is gone.
+    # When a source is deleted (a chat, note, meeting or brief; a knowledge base or one of its documents), every index built from it goes with it. This sweep finds what an older build left behind, by the shared rule (events source-purge.js): a search entry, an earlier note version or a title kept for a record the library holds as a tombstone; a binder member that is a tombstone; a base's passages, vectors and proposed notes of a document it no longer holds; a base folder that is only the sync state of a bucket source no longer configured. Entries whose source is merely not here (not synced yet, pushed to the flat index only) are counted under `ambiguous` and never removed. A dry run unless `apply` is true. Never removes a source and never reads a backup. Counts only — no id, title or text. The owner on this computer only. 
+    # @param [Hash] opts the optional parameters
+    # @option opts [HistoryIndexSweepRequest] :history_index_sweep_request 
+    # @return [HistoryIndexSweep200Response]
+    def history_index_sweep(opts = {})
+      data, _status_code, _headers = history_index_sweep_with_http_info(opts)
+      data
+    end
+
+    # Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone.
+    # When a source is deleted (a chat, note, meeting or brief; a knowledge base or one of its documents), every index built from it goes with it. This sweep finds what an older build left behind, by the shared rule (events source-purge.js): a search entry, an earlier note version or a title kept for a record the library holds as a tombstone; a binder member that is a tombstone; a base&#39;s passages, vectors and proposed notes of a document it no longer holds; a base folder that is only the sync state of a bucket source no longer configured. Entries whose source is merely not here (not synced yet, pushed to the flat index only) are counted under &#x60;ambiguous&#x60; and never removed. A dry run unless &#x60;apply&#x60; is true. Never removes a source and never reads a backup. Counts only — no id, title or text. The owner on this computer only. 
+    # @param [Hash] opts the optional parameters
+    # @option opts [HistoryIndexSweepRequest] :history_index_sweep_request 
+    # @return [Array<(HistoryIndexSweep200Response, Integer, Hash)>] HistoryIndexSweep200Response data, response status code and response headers
+    def history_index_sweep_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: HistoryApi.history_index_sweep ...'
+      end
+      # resource path
+      local_var_path = '/v1/index/sweep'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(opts[:'history_index_sweep_request'])
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'HistoryIndexSweep200Response'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['tokenHeader', 'gatewayToken']
+
+      new_options = opts.merge(
+        :operation => :"HistoryApi.history_index_sweep",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: HistoryApi#history_index_sweep\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Push flattened (lossy) records into the warm index.
     # @param ingest_request [IngestRequest] 
     # @param [Hash] opts the optional parameters

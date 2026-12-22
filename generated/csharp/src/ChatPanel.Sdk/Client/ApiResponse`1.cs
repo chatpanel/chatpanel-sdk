@@ -321,26 +321,6 @@ namespace ChatPanel.Sdk.Client
     /// An interface for responses of type 
     /// </summary>
     /// <typeparam name="TType"></typeparam>
-    public interface IAccepted<TType> : IApiResponse
-    {
-        /// <summary>
-        /// Deserializes the response if the response is Accepted
-        /// </summary>
-        /// <returns></returns>
-        TType Accepted();
-
-        /// <summary>
-        /// Returns true if the response is Accepted and the deserialized response is not null
-        /// </summary>
-        /// <param name="result"></param>
-        /// <returns></returns>
-        bool TryAccepted([NotNullWhen(true)]out TType? result);
-    }
-
-    /// <summary>
-    /// An interface for responses of type 
-    /// </summary>
-    /// <typeparam name="TType"></typeparam>
     public interface IInternalServerError<TType> : IApiResponse
     {
         /// <summary>
@@ -355,6 +335,26 @@ namespace ChatPanel.Sdk.Client
         /// <param name="result"></param>
         /// <returns></returns>
         bool TryInternalServerError([NotNullWhen(true)]out TType? result);
+    }
+
+    /// <summary>
+    /// An interface for responses of type 
+    /// </summary>
+    /// <typeparam name="TType"></typeparam>
+    public interface IAccepted<TType> : IApiResponse
+    {
+        /// <summary>
+        /// Deserializes the response if the response is Accepted
+        /// </summary>
+        /// <returns></returns>
+        TType Accepted();
+
+        /// <summary>
+        /// Returns true if the response is Accepted and the deserialized response is not null
+        /// </summary>
+        /// <param name="result"></param>
+        /// <returns></returns>
+        bool TryAccepted([NotNullWhen(true)]out TType? result);
     }
 
     /// <summary>

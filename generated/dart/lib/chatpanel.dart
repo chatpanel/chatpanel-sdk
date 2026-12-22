@@ -181,6 +181,8 @@ export 'package:chatpanel/src/model/gateway_pair_request.dart';
 export 'package:chatpanel/src/model/gateway_settings.dart';
 export 'package:chatpanel/src/model/health.dart';
 export 'package:chatpanel/src/model/history_get200_response.dart';
+export 'package:chatpanel/src/model/history_index_sweep200_response.dart';
+export 'package:chatpanel/src/model/history_index_sweep_request.dart';
 export 'package:chatpanel/src/model/history_ingest200_response.dart';
 export 'package:chatpanel/src/model/history_item.dart';
 export 'package:chatpanel/src/model/history_page.dart';

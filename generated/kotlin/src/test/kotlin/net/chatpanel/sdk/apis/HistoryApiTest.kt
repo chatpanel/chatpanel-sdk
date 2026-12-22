@@ -29,6 +29,8 @@ import io.kotlintest.specs.ShouldSpec
 import net.chatpanel.sdk.apis.HistoryApi
 import net.chatpanel.sdk.models.ErrorResponse
 import net.chatpanel.sdk.models.HistoryGet200Response
+import net.chatpanel.sdk.models.HistoryIndexSweep200Response
+import net.chatpanel.sdk.models.HistoryIndexSweepRequest
 import net.chatpanel.sdk.models.HistoryIngest200Response
 import net.chatpanel.sdk.models.HistoryPage
 import net.chatpanel.sdk.models.HistoryRelated200Response
@@ -57,6 +59,14 @@ class HistoryApiTest : ShouldSpec() {
             //val maxChars : kotlin.Int = 56 // kotlin.Int | Page a long transcript instead of pulling it all.
             //val offset : kotlin.Int = 56 // kotlin.Int | 
             //val result : HistoryGet200Response = apiInstance.historyGet(id, maxChars, offset)
+            //result shouldBe ("TODO")
+        }
+
+        // to test historyIndexSweep
+        should("test historyIndexSweep") {
+            // uncomment below to test historyIndexSweep
+            //val historyIndexSweepRequest : HistoryIndexSweepRequest =  // HistoryIndexSweepRequest | 
+            //val result : HistoryIndexSweep200Response = apiInstance.historyIndexSweep(historyIndexSweepRequest)
             //result shouldBe ("TODO")
         }
 
