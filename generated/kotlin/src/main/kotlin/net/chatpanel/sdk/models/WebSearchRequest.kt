@@ -38,6 +38,7 @@ import com.squareup.moshi.JsonClass
  * @param read Read the top N results in this request.
  * @param provider One of the providers `GET /v1/capabilities` lists for `search`; 404 otherwise.
  * @param budgetMs 
+ * @param fanout Ask several engines at once for this search: `auto` (when it pays — a question about today, a slow engine, a weak answer), `always`, `never`. Default: the person's setting (Auto). Since gateway 0.233.0.
  */
 
 
@@ -70,7 +71,11 @@ data class WebSearchRequest (
     val provider: kotlin.String? = null,
 
     @Json(name = "budgetMs")
-    val budgetMs: java.math.BigDecimal? = null
+    val budgetMs: java.math.BigDecimal? = null,
+
+    /* Ask several engines at once for this search: `auto` (when it pays — a question about today, a slow engine, a weak answer), `always`, `never`. Default: the person's setting (Auto). Since gateway 0.233.0. */
+    @Json(name = "fanout")
+    val fanout: WebSearchRequest.Fanout? = null
 
 ) {
 
@@ -85,6 +90,17 @@ data class WebSearchRequest (
         @Json(name = "week") week("week"),
         @Json(name = "month") month("month"),
         @Json(name = "year") year("year");
+    }
+    /**
+     * Ask several engines at once for this search: `auto` (when it pays — a question about today, a slow engine, a weak answer), `always`, `never`. Default: the person's setting (Auto). Since gateway 0.233.0.
+     *
+     * Values: auto,always,never
+     */
+    @JsonClass(generateAdapter = false)
+    enum class Fanout(val value: kotlin.String) {
+        @Json(name = "auto") auto("auto"),
+        @Json(name = "always") always("always"),
+        @Json(name = "never") never("never");
     }
 
 }

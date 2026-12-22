@@ -13,9 +13,26 @@ void main() {
       // TODO
     });
 
-    // `answered` · `empty` (answered, found nothing) · `refused` (a refusing status, a timeout or no answer at all).
+    // `answered` · `empty` (answered, found nothing) · `refused` (a refusing status, a timeout or no answer at all) · `cancelled` (a fan-out had its answer first; since gateway 0.233.0).
     // String outcome
     test('to test the property `outcome`', () async {
+      // TODO
+    });
+
+    // Why it refused: `rate-limit` · `quota` · `key` · `challenge` (a bot check) · `js-only` · `blocked` · `timeout` · `network` · `server` · `paced` (held back at its own cap). Since gateway 0.233.0.
+    // String reason
+    test('to test the property `reason`', () async {
+      // TODO
+    });
+
+    // `browser` when the results page was read in a browser.
+    // String via
+    test('to test the property `via`', () async {
+      // TODO
+    });
+
+    // num ms
+    test('to test the property `ms`', () async {
       // TODO
     });
 

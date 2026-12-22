@@ -5,7 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** | The engine or provider asked — &#x60;searxng&#x60;, &#x60;serp&#x60;, &#x60;duckduckgo&#x60;, &#x60;startpage&#x60;, &#x60;bing&#x60;, &#x60;api:&lt;id&gt;&#x60;. | 
-**Outcome** | **string** | &#x60;answered&#x60; · &#x60;empty&#x60; (answered, found nothing) · &#x60;refused&#x60; (a refusing status, a timeout or no answer at all). | 
+**Outcome** | **string** | &#x60;answered&#x60; · &#x60;empty&#x60; (answered, found nothing) · &#x60;refused&#x60; (a refusing status, a timeout or no answer at all) · &#x60;cancelled&#x60; (a fan-out had its answer first; since gateway 0.233.0). | 
+**Reason** | Pointer to **string** | Why it refused: &#x60;rate-limit&#x60; · &#x60;quota&#x60; · &#x60;key&#x60; · &#x60;challenge&#x60; (a bot check) · &#x60;js-only&#x60; · &#x60;blocked&#x60; · &#x60;timeout&#x60; · &#x60;network&#x60; · &#x60;server&#x60; · &#x60;paced&#x60; (held back at its own cap). Since gateway 0.233.0. | [optional] 
+**Via** | Pointer to **string** | &#x60;browser&#x60; when the results page was read in a browser. | [optional] 
+**Ms** | Pointer to **float32** |  | [optional] 
 **Found** | Pointer to **int32** | How many results it returned. | [optional] 
 **Status** | Pointer to **int32** | The HTTP status of a refusal (429, 403, …), when there was one. | [optional] 
 **TimedOut** | Pointer to **bool** | It did not answer within its share of the budget. | [optional] 
@@ -69,6 +72,81 @@ and a boolean to check if the value has been set.
 
 SetOutcome sets Outcome field to given value.
 
+
+### GetReason
+
+`func (o *SearchTrailAsk) GetReason() string`
+
+GetReason returns the Reason field if non-nil, zero value otherwise.
+
+### GetReasonOk
+
+`func (o *SearchTrailAsk) GetReasonOk() (*string, bool)`
+
+GetReasonOk returns a tuple with the Reason field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReason
+
+`func (o *SearchTrailAsk) SetReason(v string)`
+
+SetReason sets Reason field to given value.
+
+### HasReason
+
+`func (o *SearchTrailAsk) HasReason() bool`
+
+HasReason returns a boolean if a field has been set.
+
+### GetVia
+
+`func (o *SearchTrailAsk) GetVia() string`
+
+GetVia returns the Via field if non-nil, zero value otherwise.
+
+### GetViaOk
+
+`func (o *SearchTrailAsk) GetViaOk() (*string, bool)`
+
+GetViaOk returns a tuple with the Via field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVia
+
+`func (o *SearchTrailAsk) SetVia(v string)`
+
+SetVia sets Via field to given value.
+
+### HasVia
+
+`func (o *SearchTrailAsk) HasVia() bool`
+
+HasVia returns a boolean if a field has been set.
+
+### GetMs
+
+`func (o *SearchTrailAsk) GetMs() float32`
+
+GetMs returns the Ms field if non-nil, zero value otherwise.
+
+### GetMsOk
+
+`func (o *SearchTrailAsk) GetMsOk() (*float32, bool)`
+
+GetMsOk returns a tuple with the Ms field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMs
+
+`func (o *SearchTrailAsk) SetMs(v float32)`
+
+SetMs sets Ms field to given value.
+
+### HasMs
+
+`func (o *SearchTrailAsk) HasMs() bool`
+
+HasMs returns a boolean if a field has been set.
 
 ### GetFound
 

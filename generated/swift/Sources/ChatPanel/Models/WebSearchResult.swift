@@ -18,7 +18,7 @@ public struct WebSearchResult: Sendable, Codable, Hashable {
     public var engine: String?
     /** The kind of door it came through: `gateway` · `searxng` · `api` (a search API) · `page` (a results page read) · `browser` (the person's own browser). A client meeting a value it does not know shows it as it is. Since gateway 0.79.0. */
     public var via: String?
-    /** SearXNG: every engine that returned it. */
+    /** Every engine that returned it — SearXNG's own, or (since gateway 0.233.0) the engines a fan-out asked. */
     public var engines: [String]?
     /** SearXNG's fused score. */
     public var score: Double?

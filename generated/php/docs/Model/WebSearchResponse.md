@@ -14,5 +14,6 @@ Name | Type | Description | Notes
 **provider** | **string** |  |
 **ms** | **float** |  |
 **trail** | [**\ChatPanelSdk\Model\SearchTrail**](SearchTrail.md) |  | [optional]
+**fanout** | [**\ChatPanelSdk\Model\WebSearchResponseFanout**](WebSearchResponseFanout.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

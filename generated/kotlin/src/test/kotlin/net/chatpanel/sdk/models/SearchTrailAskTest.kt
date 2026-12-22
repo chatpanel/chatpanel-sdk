@@ -39,10 +39,28 @@ class SearchTrailAskTest : ShouldSpec() {
             //modelInstance.id shouldBe ("TODO")
         }
 
-        // to test the property `outcome` - `answered` · `empty` (answered, found nothing) · `refused` (a refusing status, a timeout or no answer at all).
+        // to test the property `outcome` - `answered` · `empty` (answered, found nothing) · `refused` (a refusing status, a timeout or no answer at all) · `cancelled` (a fan-out had its answer first; since gateway 0.233.0).
         should("test outcome") {
             // uncomment below to test the property
             //modelInstance.outcome shouldBe ("TODO")
+        }
+
+        // to test the property `reason` - Why it refused: `rate-limit` · `quota` · `key` · `challenge` (a bot check) · `js-only` · `blocked` · `timeout` · `network` · `server` · `paced` (held back at its own cap). Since gateway 0.233.0.
+        should("test reason") {
+            // uncomment below to test the property
+            //modelInstance.reason shouldBe ("TODO")
+        }
+
+        // to test the property `via` - `browser` when the results page was read in a browser.
+        should("test via") {
+            // uncomment below to test the property
+            //modelInstance.via shouldBe ("TODO")
+        }
+
+        // to test the property `ms`
+        should("test ms") {
+            // uncomment below to test the property
+            //modelInstance.ms shouldBe ("TODO")
         }
 
         // to test the property `found` - How many results it returned.

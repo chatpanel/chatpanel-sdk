@@ -10,6 +10,9 @@ Method | HTTP request | Description
 [**retrievalReadAlias**](RetrievalAPI.md#retrievalreadalias) | **GET** /v1/read/{url} | The r.jina.ai-shaped alias — &#x60;GET /v1/read/https://…&#x60; — for clients that already speak it.
 [**retrievalSearch**](RetrievalAPI.md#retrievalsearch) | **POST** /v1/search | Search the web through the provider this gateway is configured with; optionally read the top results in the same request.
 [**retrievalSearchAlias**](RetrievalAPI.md#retrievalsearchalias) | **GET** /v1/search/{q} | The s.jina.ai-shaped alias — &#x60;GET /v1/search/&lt;query&gt;&#x60; — the top results WITH their content.
+[**retrievalSearchSearxng**](RetrievalAPI.md#retrievalsearchsearxng) | **GET** /search | The same search in SearXNG&#39;s JSON shape — point a tool that speaks SearXNG here unchanged.
+[**retrievalSearchStatus**](RetrievalAPI.md#retrievalsearchstatus) | **GET** /v1/search | The search router&#39;s state — every engine in the order it would ask them, each with its record and budget.
+[**retrievalSearchTavily**](RetrievalAPI.md#retrievalsearchtavily) | **POST** /tavily/search | The same search in Tavily&#39;s shape — point a Tavily client&#39;s base URL here.
 [**retrievalVideoTranscript**](RetrievalAPI.md#retrievalvideotranscript) | **POST** /v1/video/transcript | What a video or audio recording says — a link or a file on this machine.
 
 
@@ -231,7 +234,7 @@ The `search` capability (docs/web-retrieval.md §4.1). Providers are listed by `
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import ChatPanel
 
-let webSearchRequest = WebSearchRequest(q: "q_example", limit: 123, lang: "lang_example", site: "site_example", freshness: "freshness_example", read: 123, provider: "provider_example", budgetMs: 123) // WebSearchRequest | 
+let webSearchRequest = WebSearchRequest(q: "q_example", limit: 123, lang: "lang_example", site: "site_example", freshness: "freshness_example", read: 123, provider: "provider_example", budgetMs: 123, fanout: "fanout_example") // WebSearchRequest | 
 
 // Search the web through the provider this gateway is configured with; optionally read the top results in the same request.
 RetrievalAPI.retrievalSearch(webSearchRequest: webSearchRequest) { (response, error) in
@@ -315,6 +318,158 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **retrievalSearchSearxng**
+```swift
+    open class func retrievalSearchSearxng(q: String, format: Format_retrievalSearchSearxng? = nil, timeRange: TimeRange_retrievalSearchSearxng? = nil, language: String? = nil, completion: @escaping (_ data: RetrievalSearchSearxng200Response?, _ error: Error?) -> Void)
+```
+
+The same search in SearXNG's JSON shape — point a tool that speaks SearXNG here unchanged.
+
+A thin door over `POST /v1/search` (the same router, redaction and budgets): `q`, `format=json` (the only format), `time_range` (day/week/month/year) and `language`. Answers `{ query, number_of_results, results: [{ url, title, content, engine, engines, score, category }], answers, corrections, infoboxes, suggestions, unresponsive_engines }`. 
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ChatPanel
+
+let q = "q_example" // String | 
+let format = "format_example" // String |  (optional) (default to .json)
+let timeRange = "timeRange_example" // String |  (optional)
+let language = "language_example" // String |  (optional)
+
+// The same search in SearXNG's JSON shape — point a tool that speaks SearXNG here unchanged.
+RetrievalAPI.retrievalSearchSearxng(q: q, format: format, timeRange: timeRange, language: language) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **String** |  | 
+ **format** | **String** |  | [optional] [default to .json]
+ **timeRange** | **String** |  | [optional] 
+ **language** | **String** |  | [optional] 
+
+### Return type
+
+[**RetrievalSearchSearxng200Response**](RetrievalSearchSearxng200Response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **retrievalSearchStatus**
+```swift
+    open class func retrievalSearchStatus(completion: @escaping (_ data: SearchStatus?, _ error: Error?) -> Void)
+```
+
+The search router's state — every engine in the order it would ask them, each with its record and budget.
+
+Since gateway 0.233.0 every search goes through one router (one ranking for SearXNG, the results pages and the person's search APIs): the engines that keep coming back with results on this machine first, the person's pinned engines above them, each provider's budget deciding only whether it can be asked now. This is that state: `engines` in the order the router takes them — `pinned` or Auto, `score`, `success` (share of recent searches with usable results), `ms` (typical latency), `lastFailure`, and for a provider `windows` (cap, used and headroom per second/minute/hour) and `allowance` (left this period, its limit, `resetAt`, and `source`: `provider` when its usage answer said so, `counted` when counted here). Counts and names only — never a key, never a query. 
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ChatPanel
+
+
+// The search router's state — every engine in the order it would ask them, each with its record and budget.
+RetrievalAPI.retrievalSearchStatus() { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**SearchStatus**](SearchStatus.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **retrievalSearchTavily**
+```swift
+    open class func retrievalSearchTavily(retrievalSearchTavilyRequest: RetrievalSearchTavilyRequest, completion: @escaping (_ data: RetrievalSearchTavily200Response?, _ error: Error?) -> Void)
+```
+
+The same search in Tavily's shape — point a Tavily client's base URL here.
+
+A thin door over `POST /v1/search`: `query`, `max_results` (1–20, default 5), `include_raw_content` (the top pages read, up to 5), `time_range` or `days`. Answers `{ query, answer: null, images: [], results: [{ title, url, content, score, raw_content }], response_time }`. No Tavily key is needed or used: the person's own engines answer. 
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ChatPanel
+
+let retrievalSearchTavilyRequest = retrieval_searchTavily_request(query: "query_example", maxResults: 123, includeRawContent: retrieval_searchTavily_request_include_raw_content(), timeRange: "timeRange_example", days: 123) // RetrievalSearchTavilyRequest | 
+
+// The same search in Tavily's shape — point a Tavily client's base URL here.
+RetrievalAPI.retrievalSearchTavily(retrievalSearchTavilyRequest: retrievalSearchTavilyRequest) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **retrievalSearchTavilyRequest** | [**RetrievalSearchTavilyRequest**](RetrievalSearchTavilyRequest.md) |  | 
+
+### Return type
+
+[**RetrievalSearchTavily200Response**](RetrievalSearchTavily200Response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

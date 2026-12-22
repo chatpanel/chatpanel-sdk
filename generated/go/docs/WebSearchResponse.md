@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **Provider** | **string** |  | 
 **Ms** | **float32** |  | 
 **Trail** | Pointer to [**SearchTrail**](SearchTrail.md) |  | [optional] 
+**Fanout** | Pointer to [**WebSearchResponseFanout**](WebSearchResponseFanout.md) |  | [optional] 
 
 ## Methods
 
@@ -268,6 +269,31 @@ SetTrail sets Trail field to given value.
 `func (o *WebSearchResponse) HasTrail() bool`
 
 HasTrail returns a boolean if a field has been set.
+
+### GetFanout
+
+`func (o *WebSearchResponse) GetFanout() WebSearchResponseFanout`
+
+GetFanout returns the Fanout field if non-nil, zero value otherwise.
+
+### GetFanoutOk
+
+`func (o *WebSearchResponse) GetFanoutOk() (*WebSearchResponseFanout, bool)`
+
+GetFanoutOk returns a tuple with the Fanout field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFanout
+
+`func (o *WebSearchResponse) SetFanout(v WebSearchResponseFanout)`
+
+SetFanout sets Fanout field to given value.
+
+### HasFanout
+
+`func (o *WebSearchResponse) HasFanout() bool`
+
+HasFanout returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

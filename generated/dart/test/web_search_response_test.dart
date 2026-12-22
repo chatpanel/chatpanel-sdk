@@ -62,5 +62,10 @@ void main() {
       // TODO
     });
 
+    // WebSearchResponseFanout fanout
+    test('to test the property `fanout`', () async {
+      // TODO
+    });
+
   });
 }

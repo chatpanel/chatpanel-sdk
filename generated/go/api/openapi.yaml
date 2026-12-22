@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.88.0
+  version: 0.89.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -3223,6 +3223,32 @@ paths:
       x-chatpanel-scope: "the state text and the questions, to the configured decision\
         \ model"
   /v1/search:
+    get:
+      description: |
+        Since gateway 0.233.0 every search goes through one router (one ranking for SearXNG, the
+        results pages and the person's search APIs): the engines that keep coming back with
+        results on this machine first, the person's pinned engines above them, each provider's
+        budget deciding only whether it can be asked now. This is that state: `engines` in the
+        order the router takes them — `pinned` or Auto, `score`, `success` (share of recent
+        searches with usable results), `ms` (typical latency), `lastFailure`, and for a provider
+        `windows` (cap, used and headroom per second/minute/hour) and `allowance` (left this
+        period, its limit, `resetAt`, and `source`: `provider` when its usage answer said so,
+        `counted` when counted here). Counts and names only — never a key, never a query.
+      operationId: retrieval.searchStatus
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SearchStatus"
+          description: The ranking and budgets.
+      summary: "The search router's state — every engine in the order it would ask\
+        \ them, each with its record and budget."
+      tags:
+      - retrieval
+      x-chatpanel-auth: open
+      x-chatpanel-since: 0.233.0
+      x-chatpanel-scope: nothing leaves the machine
     post:
       description: |
         The `search` capability (docs/web-retrieval.md §4.1). Providers are listed by
@@ -3301,6 +3327,108 @@ paths:
       x-chatpanel-since: 0.15.0
       x-chatpanel-scope: "the query (after layer-1 redaction), to the configured provider;\
         \ the top pages when `read` is set"
+  /search:
+    get:
+      description: |
+        A thin door over `POST /v1/search` (the same router, redaction and budgets): `q`,
+        `format=json` (the only format), `time_range` (day/week/month/year) and `language`.
+        Answers `{ query, number_of_results, results: [{ url, title, content, engine, engines,
+        score, category }], answers, corrections, infoboxes, suggestions, unresponsive_engines }`.
+      operationId: retrieval.searchSearxng
+      parameters:
+      - explode: true
+        in: query
+        name: q
+        required: true
+        schema:
+          maxLength: 1024
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: format
+        required: false
+        schema:
+          default: json
+          enum:
+          - json
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: time_range
+        required: false
+        schema:
+          enum:
+          - day
+          - week
+          - month
+          - year
+          type: string
+        style: form
+      - explode: true
+        in: query
+        name: language
+        required: false
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/retrieval_searchSearxng_200_response"
+          description: SearXNG-shaped results.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Not `format=json`, or a bad query (`invalid_request`, `unsafe_query`)."
+      summary: The same search in SearXNG's JSON shape — point a tool that speaks
+        SearXNG here unchanged.
+      tags:
+      - retrieval
+      x-chatpanel-auth: open
+      x-chatpanel-since: 0.233.0
+      x-chatpanel-scope: "the query (after layer-1 redaction), to the engines the\
+        \ router picks"
+  /tavily/search:
+    post:
+      description: |
+        A thin door over `POST /v1/search`: `query`, `max_results` (1–20, default 5),
+        `include_raw_content` (the top pages read, up to 5), `time_range` or `days`. Answers
+        `{ query, answer: null, images: [], results: [{ title, url, content, score, raw_content }],
+        response_time }`. No Tavily key is needed or used: the person's own engines answer.
+      operationId: retrieval.searchTavily
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/retrieval_searchTavily_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/retrieval_searchTavily_200_response"
+          description: Tavily-shaped results.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "A bad body (`invalid_request`, `unsafe_query`)."
+      summary: The same search in Tavily's shape — point a Tavily client's base URL
+        here.
+      tags:
+      - retrieval
+      x-chatpanel-auth: open
+      x-chatpanel-since: 0.233.0
+      x-chatpanel-scope: "the query (after layer-1 redaction), to the engines the\
+        \ router picks; the top pages when include_raw_content"
   /v1/search/{q}:
     get:
       description: |
@@ -9618,6 +9746,7 @@ components:
         read: 6
         provider: provider
         budgetMs: 0.14658129805029452
+        fanout: auto
       properties:
         q:
           minLength: 1
@@ -9654,6 +9783,15 @@ components:
         budgetMs:
           minimum: 0
           type: number
+        fanout:
+          description: "Ask several engines at once for this search: `auto` (when\
+            \ it pays — a question about today, a slow engine, a weak answer), `always`,\
+            \ `never`. Default: the person's setting (Auto). Since gateway 0.233.0."
+          enum:
+          - auto
+          - always
+          - never
+          type: string
       required:
       - q
     WebSearchResult:
@@ -9693,7 +9831,8 @@ components:
             \ it as it is. Since gateway 0.79.0."
           type: string
         engines:
-          description: "SearXNG: every engine that returned it."
+          description: "Every engine that returned it — SearXNG's own, or (since gateway\
+            \ 0.233.0) the engines a fan-out asked."
           items:
             type: string
           type: array
@@ -9760,21 +9899,32 @@ components:
           asked:
           - id: id
             outcome: outcome
+            reason: reason
+            via: via
+            ms: 5.962133916683182
             found: 0
-            status: 5
+            status: 2
             timedOut: true
             network: true
           - id: id
             outcome: outcome
+            reason: reason
+            via: via
+            ms: 5.962133916683182
             found: 0
-            status: 5
+            status: 2
             timedOut: true
             network: true
           resting:
           - id: id
-            until: 2
+            until: 1
           - id: id
-            until: 2
+            until: 1
+        fanout:
+          why: why
+          engines:
+          - engines
+          - engines
       properties:
         results:
           items:
@@ -9816,10 +9966,111 @@ components:
           type: number
         trail:
           $ref: "#/components/schemas/SearchTrail"
+        fanout:
+          $ref: "#/components/schemas/WebSearchResponse_fanout"
       required:
       - ms
       - provider
       - results
+    SearchStatus:
+      example:
+        engines:
+        - id: id
+          name: name
+          kind: kind
+          enabled: true
+          pinned: true
+          score: 0.8008281904610115
+          success: 0.6027456183070403
+          searches: 1
+          ms: 5.962133916683182
+          lastFailure: lastFailure
+          lastFailureAt: 5
+          windows:
+            key:
+              cap: 2
+              used: 7
+              headroom: 9
+              source: provider
+          allowance:
+            left: 3
+            limit: 2
+            resetAt: 4
+            source: provider
+            period: period
+            reserve: true
+          restingUntil: 7
+          reason: reason
+        - id: id
+          name: name
+          kind: kind
+          enabled: true
+          pinned: true
+          score: 0.8008281904610115
+          success: 0.6027456183070403
+          searches: 1
+          ms: 5.962133916683182
+          lastFailure: lastFailure
+          lastFailureAt: 5
+          windows:
+            key:
+              cap: 2
+              used: 7
+              headroom: 9
+              source: provider
+          allowance:
+            left: 3
+            limit: 2
+            resetAt: 4
+            source: provider
+            period: period
+            reserve: true
+          restingUntil: 7
+          reason: reason
+        order:
+        - order
+        - order
+        spread: true
+        fanout: auto
+        resting:
+        - id: id
+          until: 1
+        - id: id
+          until: 1
+        searxng: searxng
+      properties:
+        engines:
+          items:
+            $ref: "#/components/schemas/SearchStatus_engines_inner"
+          type: array
+          default: null
+        order:
+          description: "The person's pins, first to last."
+          items:
+            type: string
+          type: array
+          default: null
+        spread:
+          type: boolean
+        fanout:
+          enum:
+          - auto
+          - always
+          - never
+          type: string
+        resting:
+          items:
+            $ref: "#/components/schemas/SearchTrailResting"
+          type: array
+          default: null
+        searxng:
+          description: '`off` · `unknown` · `ready` · `down`.'
+          type: string
+      required:
+      - engines
+      - fanout
+      - order
+      x-chatpanel-since: 0.233.0
     SearchTrail:
       description: "What the search did — each provider and engine asked, what it\
         \ did, which are resting — and how it ended. Optional on every response that\
@@ -9829,21 +10080,27 @@ components:
         asked:
         - id: id
           outcome: outcome
+          reason: reason
+          via: via
+          ms: 5.962133916683182
           found: 0
-          status: 5
+          status: 2
           timedOut: true
           network: true
         - id: id
           outcome: outcome
+          reason: reason
+          via: via
+          ms: 5.962133916683182
           found: 0
-          status: 5
+          status: 2
           timedOut: true
           network: true
         resting:
         - id: id
-          until: 2
+          until: 1
         - id: id
-          until: 2
+          until: 1
       properties:
         status:
           description: "How it ended: `answered` (results came back) · `nothing` (engines\
@@ -9876,8 +10133,11 @@ components:
       example:
         id: id
         outcome: outcome
+        reason: reason
+        via: via
+        ms: 5.962133916683182
         found: 0
-        status: 5
+        status: 2
         timedOut: true
         network: true
       properties:
@@ -9887,8 +10147,19 @@ components:
           type: string
         outcome:
           description: "`answered` · `empty` (answered, found nothing) · `refused`\
-            \ (a refusing status, a timeout or no answer at all)."
+            \ (a refusing status, a timeout or no answer at all) · `cancelled` (a\
+            \ fan-out had its answer first; since gateway 0.233.0)."
           type: string
+        reason:
+          description: "Why it refused: `rate-limit` · `quota` · `key` · `challenge`\
+            \ (a bot check) · `js-only` · `blocked` · `timeout` · `network` · `server`\
+            \ · `paced` (held back at its own cap). Since gateway 0.233.0."
+          type: string
+        via:
+          description: '`browser` when the results page was read in a browser.'
+          type: string
+        ms:
+          type: number
         found:
           description: How many results it returned.
           minimum: 0
@@ -9910,7 +10181,7 @@ components:
     SearchTrailResting:
       example:
         id: id
-        until: 2
+        until: 1
       properties:
         id:
           description: The resting engine.
@@ -25066,6 +25337,224 @@ components:
       - deleted
       - ok
       - skipped
+    retrieval_searchSearxng_200_response_results_inner:
+      example:
+        url: url
+        title: title
+        content: content
+        engine: engine
+        engines:
+        - engines
+        - engines
+        score: 6.027456183070403
+        category: category
+      properties:
+        url:
+          type: string
+        title:
+          type: string
+        content:
+          type: string
+        engine:
+          type: string
+        engines:
+          items:
+            type: string
+          type: array
+          default: null
+        score:
+          type: number
+        category:
+          type: string
+      required:
+      - content
+      - title
+      - url
+    retrieval_searchSearxng_200_response:
+      example:
+        query: query
+        number_of_results: 0
+        results:
+        - url: url
+          title: title
+          content: content
+          engine: engine
+          engines:
+          - engines
+          - engines
+          score: 6.027456183070403
+          category: category
+        - url: url
+          title: title
+          content: content
+          engine: engine
+          engines:
+          - engines
+          - engines
+          score: 6.027456183070403
+          category: category
+        answers:
+        - answers
+        - answers
+        corrections:
+        - corrections
+        - corrections
+        infoboxes:
+        - "{}"
+        - "{}"
+        suggestions:
+        - suggestions
+        - suggestions
+        unresponsive_engines:
+        - - unresponsive_engines
+          - unresponsive_engines
+        - - unresponsive_engines
+          - unresponsive_engines
+      properties:
+        query:
+          type: string
+        number_of_results:
+          type: integer
+        results:
+          items:
+            $ref: "#/components/schemas/retrieval_searchSearxng_200_response_results_inner"
+          type: array
+          default: null
+        answers:
+          items:
+            type: string
+          type: array
+          default: null
+        corrections:
+          items:
+            type: string
+          type: array
+          default: null
+        infoboxes:
+          items:
+            type: object
+          type: array
+          default: null
+        suggestions:
+          items:
+            type: string
+          type: array
+          default: null
+        unresponsive_engines:
+          items:
+            items:
+              type: string
+            type: array
+            default: null
+          type: array
+          default: null
+      required:
+      - number_of_results
+      - query
+      - results
+    retrieval_searchTavily_request_include_raw_content:
+      oneOf:
+      - type: boolean
+      - enum:
+        - markdown
+        - text
+        type: string
+    retrieval_searchTavily_request:
+      properties:
+        query:
+          type: string
+        max_results:
+          maximum: 20
+          minimum: 1
+          type: integer
+        include_raw_content:
+          $ref: "#/components/schemas/retrieval_searchTavily_request_include_raw_content"
+        time_range:
+          enum:
+          - day
+          - week
+          - month
+          - year
+          type: string
+        days:
+          minimum: 1
+          type: integer
+      required:
+      - query
+    retrieval_searchTavily_200_response_results_inner:
+      example:
+        title: title
+        url: url
+        content: content
+        score: 6.027456183070403
+        raw_content: raw_content
+      properties:
+        title:
+          type: string
+        url:
+          type: string
+        content:
+          type: string
+        score:
+          type: number
+        raw_content:
+          type: string
+          nullable: true
+      required:
+      - content
+      - score
+      - title
+      - url
+    retrieval_searchTavily_200_response:
+      example:
+        query: query
+        answer: answer
+        images:
+        - images
+        - images
+        follow_up_questions:
+        - follow_up_questions
+        - follow_up_questions
+        response_time: 0.8008281904610115
+        results:
+        - title: title
+          url: url
+          content: content
+          score: 6.027456183070403
+          raw_content: raw_content
+        - title: title
+          url: url
+          content: content
+          score: 6.027456183070403
+          raw_content: raw_content
+      properties:
+        query:
+          type: string
+        answer:
+          type: string
+          nullable: true
+        images:
+          items:
+            type: string
+          type: array
+          default: null
+        follow_up_questions:
+          items:
+            type: string
+          type: array
+          nullable: true
+          default: null
+        response_time:
+          type: number
+        results:
+          items:
+            $ref: "#/components/schemas/retrieval_searchTavily_200_response_results_inner"
+          type: array
+          default: null
+      required:
+      - query
+      - response_time
+      - results
     retrieval_searchAlias_200_response_data_inner:
       example:
         url: url
@@ -25123,21 +25612,27 @@ components:
           asked:
           - id: id
             outcome: outcome
+            reason: reason
+            via: via
+            ms: 5.962133916683182
             found: 0
-            status: 5
+            status: 2
             timedOut: true
             network: true
           - id: id
             outcome: outcome
+            reason: reason
+            via: via
+            ms: 5.962133916683182
             found: 0
-            status: 5
+            status: 2
             timedOut: true
             network: true
           resting:
           - id: id
-            until: 2
+            until: 1
           - id: id
-            until: 2
+            until: 1
       properties:
         code:
           type: integer
@@ -26604,6 +27099,138 @@ components:
       oneOf:
       - type: string
       - $ref: "#/components/schemas/DecideOption"
+    WebSearchResponse_fanout:
+      description: "Present when several engines were asked at once (since gateway\
+        \ 0.233.0): why (`fresh` · `slow` · `weak` · `always`) and which."
+      example:
+        why: why
+        engines:
+        - engines
+        - engines
+      properties:
+        why:
+          type: string
+        engines:
+          items:
+            type: string
+          type: array
+          default: null
+    SearchStatus_engines_inner_windows_value:
+      example:
+        cap: 2
+        used: 7
+        headroom: 9
+        source: provider
+      properties:
+        cap:
+          type: integer
+        used:
+          type: integer
+        headroom:
+          type: integer
+        source:
+          enum:
+          - provider
+          - declared
+          type: string
+    SearchStatus_engines_inner_allowance:
+      example:
+        left: 3
+        limit: 2
+        resetAt: 4
+        source: provider
+        period: period
+        reserve: true
+      properties:
+        left:
+          type: integer
+        limit:
+          type: integer
+        resetAt:
+          format: int64
+          type: integer
+        source:
+          enum:
+          - provider
+          - counted
+          type: string
+        period:
+          type: string
+        reserve:
+          type: boolean
+    SearchStatus_engines_inner:
+      example:
+        id: id
+        name: name
+        kind: kind
+        enabled: true
+        pinned: true
+        score: 0.8008281904610115
+        success: 0.6027456183070403
+        searches: 1
+        ms: 5.962133916683182
+        lastFailure: lastFailure
+        lastFailureAt: 5
+        windows:
+          key:
+            cap: 2
+            used: 7
+            headroom: 9
+            source: provider
+        allowance:
+          left: 3
+          limit: 2
+          resetAt: 4
+          source: provider
+          period: period
+          reserve: true
+        restingUntil: 7
+        reason: reason
+      properties:
+        id:
+          description: "`searxng`, a results page (`bing`, `duckduckgo`…) or `api:<id>`."
+          type: string
+        name:
+          type: string
+        kind:
+          type: string
+        enabled:
+          type: boolean
+        pinned:
+          description: The person put it here; otherwise its place is Auto (its score).
+          type: boolean
+        score:
+          type: number
+        success:
+          maximum: 1
+          minimum: 0
+          type: number
+        searches:
+          type: integer
+        ms:
+          type: number
+        lastFailure:
+          type: string
+        lastFailureAt:
+          format: int64
+          type: integer
+        windows:
+          additionalProperties:
+            $ref: "#/components/schemas/SearchStatus_engines_inner_windows_value"
+          type: object
+        allowance:
+          $ref: "#/components/schemas/SearchStatus_engines_inner_allowance"
+        restingUntil:
+          format: int64
+          type: integer
+        reason:
+          type: string
+      required:
+      - enabled
+      - id
+      - kind
+      - name
+      - pinned
     ExtractContextRequest_documents_inner:
       example:
         name: name

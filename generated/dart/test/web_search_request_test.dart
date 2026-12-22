@@ -52,5 +52,11 @@ void main() {
       // TODO
     });
 
+    // Ask several engines at once for this search: `auto` (when it pays — a question about today, a slow engine, a weak answer), `always`, `never`. Default: the person's setting (Auto). Since gateway 0.233.0.
+    // String fanout
+    test('to test the property `fanout`', () async {
+      // TODO
+    });
+
   });
 }

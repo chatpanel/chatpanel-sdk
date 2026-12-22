@@ -10,6 +10,9 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**retrieval_read_alias**](RetrievalApi.md#retrieval_read_alias) | **GET** /v1/read/{url} | The r.jina.ai-shaped alias — &#x60;GET /v1/read/https://…&#x60; — for clients that already speak it. |
 | [**retrieval_search**](RetrievalApi.md#retrieval_search) | **POST** /v1/search | Search the web through the provider this gateway is configured with; optionally read the top results in the same request. |
 | [**retrieval_search_alias**](RetrievalApi.md#retrieval_search_alias) | **GET** /v1/search/{q} | The s.jina.ai-shaped alias — &#x60;GET /v1/search/&lt;query&gt;&#x60; — the top results WITH their content. |
+| [**retrieval_search_searxng**](RetrievalApi.md#retrieval_search_searxng) | **GET** /search | The same search in SearXNG&#39;s JSON shape — point a tool that speaks SearXNG here unchanged. |
+| [**retrieval_search_status**](RetrievalApi.md#retrieval_search_status) | **GET** /v1/search | The search router&#39;s state — every engine in the order it would ask them, each with its record and budget. |
+| [**retrieval_search_tavily**](RetrievalApi.md#retrieval_search_tavily) | **POST** /tavily/search | The same search in Tavily&#39;s shape — point a Tavily client&#39;s base URL here. |
 | [**retrieval_video_transcript**](RetrievalApi.md#retrieval_video_transcript) | **POST** /v1/video/transcript | What a video or audio recording says — a link or a file on this machine. |
 
 
@@ -434,6 +437,218 @@ end
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## retrieval_search_searxng
+
+> <RetrievalSearchSearxng200Response> retrieval_search_searxng(q, opts)
+
+The same search in SearXNG's JSON shape — point a tool that speaks SearXNG here unchanged.
+
+A thin door over `POST /v1/search` (the same router, redaction and budgets): `q`, `format=json` (the only format), `time_range` (day/week/month/year) and `language`. Answers `{ query, number_of_results, results: [{ url, title, content, engine, engines, score, category }], answers, corrections, infoboxes, suggestions, unresponsive_engines }`. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::RetrievalApi.new
+q = 'q_example' # String | 
+opts = {
+  format: 'json', # String | 
+  time_range: 'day', # String | 
+  language: 'language_example' # String | 
+}
+
+begin
+  # The same search in SearXNG's JSON shape — point a tool that speaks SearXNG here unchanged.
+  result = api_instance.retrieval_search_searxng(q, opts)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling RetrievalApi->retrieval_search_searxng: #{e}"
+end
+```
+
+#### Using the retrieval_search_searxng_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<RetrievalSearchSearxng200Response>, Integer, Hash)> retrieval_search_searxng_with_http_info(q, opts)
+
+```ruby
+begin
+  # The same search in SearXNG's JSON shape — point a tool that speaks SearXNG here unchanged.
+  data, status_code, headers = api_instance.retrieval_search_searxng_with_http_info(q, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <RetrievalSearchSearxng200Response>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling RetrievalApi->retrieval_search_searxng_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **q** | **String** |  |  |
+| **format** | **String** |  | [optional][default to &#39;json&#39;] |
+| **time_range** | **String** |  | [optional] |
+| **language** | **String** |  | [optional] |
+
+### Return type
+
+[**RetrievalSearchSearxng200Response**](RetrievalSearchSearxng200Response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## retrieval_search_status
+
+> <SearchStatus> retrieval_search_status
+
+The search router's state — every engine in the order it would ask them, each with its record and budget.
+
+Since gateway 0.233.0 every search goes through one router (one ranking for SearXNG, the results pages and the person's search APIs): the engines that keep coming back with results on this machine first, the person's pinned engines above them, each provider's budget deciding only whether it can be asked now. This is that state: `engines` in the order the router takes them — `pinned` or Auto, `score`, `success` (share of recent searches with usable results), `ms` (typical latency), `lastFailure`, and for a provider `windows` (cap, used and headroom per second/minute/hour) and `allowance` (left this period, its limit, `resetAt`, and `source`: `provider` when its usage answer said so, `counted` when counted here). Counts and names only — never a key, never a query. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::RetrievalApi.new
+
+begin
+  # The search router's state — every engine in the order it would ask them, each with its record and budget.
+  result = api_instance.retrieval_search_status
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling RetrievalApi->retrieval_search_status: #{e}"
+end
+```
+
+#### Using the retrieval_search_status_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SearchStatus>, Integer, Hash)> retrieval_search_status_with_http_info
+
+```ruby
+begin
+  # The search router's state — every engine in the order it would ask them, each with its record and budget.
+  data, status_code, headers = api_instance.retrieval_search_status_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SearchStatus>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling RetrievalApi->retrieval_search_status_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**SearchStatus**](SearchStatus.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## retrieval_search_tavily
+
+> <RetrievalSearchTavily200Response> retrieval_search_tavily(retrieval_search_tavily_request)
+
+The same search in Tavily's shape — point a Tavily client's base URL here.
+
+A thin door over `POST /v1/search`: `query`, `max_results` (1–20, default 5), `include_raw_content` (the top pages read, up to 5), `time_range` or `days`. Answers `{ query, answer: null, images: [], results: [{ title, url, content, score, raw_content }], response_time }`. No Tavily key is needed or used: the person's own engines answer. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::RetrievalApi.new
+retrieval_search_tavily_request = ChatPanel::RetrievalSearchTavilyRequest.new({query: 'query_example'}) # RetrievalSearchTavilyRequest | 
+
+begin
+  # The same search in Tavily's shape — point a Tavily client's base URL here.
+  result = api_instance.retrieval_search_tavily(retrieval_search_tavily_request)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling RetrievalApi->retrieval_search_tavily: #{e}"
+end
+```
+
+#### Using the retrieval_search_tavily_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<RetrievalSearchTavily200Response>, Integer, Hash)> retrieval_search_tavily_with_http_info(retrieval_search_tavily_request)
+
+```ruby
+begin
+  # The same search in Tavily's shape — point a Tavily client's base URL here.
+  data, status_code, headers = api_instance.retrieval_search_tavily_with_http_info(retrieval_search_tavily_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <RetrievalSearchTavily200Response>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling RetrievalApi->retrieval_search_tavily_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **retrieval_search_tavily_request** | [**RetrievalSearchTavilyRequest**](RetrievalSearchTavilyRequest.md) |  |  |
+
+### Return type
+
+[**RetrievalSearchTavily200Response**](RetrievalSearchTavily200Response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 

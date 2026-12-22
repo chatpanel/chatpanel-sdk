@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **read** | Option<**i32**> | Read the top N results in this request. | [optional][default to 0]
 **provider** | Option<**String**> | One of the providers `GET /v1/capabilities` lists for `search`; 404 otherwise. | [optional]
 **budget_ms** | Option<**f64**> |  | [optional]
+**fanout** | Option<**Fanout**> | Ask several engines at once for this search: `auto` (when it pays — a question about today, a slow engine, a weak answer), `always`, `never`. Default: the person's setting (Auto). Since gateway 0.233.0. (enum: auto, always, never) | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

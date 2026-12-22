@@ -12,7 +12,10 @@ part 'search_trail_ask.g.dart';
 ///
 /// Properties:
 /// * [id] - The engine or provider asked — `searxng`, `serp`, `duckduckgo`, `startpage`, `bing`, `api:<id>`.
-/// * [outcome] - `answered` · `empty` (answered, found nothing) · `refused` (a refusing status, a timeout or no answer at all).
+/// * [outcome] - `answered` · `empty` (answered, found nothing) · `refused` (a refusing status, a timeout or no answer at all) · `cancelled` (a fan-out had its answer first; since gateway 0.233.0).
+/// * [reason] - Why it refused: `rate-limit` · `quota` · `key` · `challenge` (a bot check) · `js-only` · `blocked` · `timeout` · `network` · `server` · `paced` (held back at its own cap). Since gateway 0.233.0.
+/// * [via] - `browser` when the results page was read in a browser.
+/// * [ms] 
 /// * [found] - How many results it returned.
 /// * [status] - The HTTP status of a refusal (429, 403, …), when there was one.
 /// * [timedOut] - It did not answer within its share of the budget.
@@ -23,9 +26,20 @@ abstract class SearchTrailAsk implements Built<SearchTrailAsk, SearchTrailAskBui
   @BuiltValueField(wireName: r'id')
   String get id;
 
-  /// `answered` · `empty` (answered, found nothing) · `refused` (a refusing status, a timeout or no answer at all).
+  /// `answered` · `empty` (answered, found nothing) · `refused` (a refusing status, a timeout or no answer at all) · `cancelled` (a fan-out had its answer first; since gateway 0.233.0).
   @BuiltValueField(wireName: r'outcome')
   String get outcome;
+
+  /// Why it refused: `rate-limit` · `quota` · `key` · `challenge` (a bot check) · `js-only` · `blocked` · `timeout` · `network` · `server` · `paced` (held back at its own cap). Since gateway 0.233.0.
+  @BuiltValueField(wireName: r'reason')
+  String? get reason;
+
+  /// `browser` when the results page was read in a browser.
+  @BuiltValueField(wireName: r'via')
+  String? get via;
+
+  @BuiltValueField(wireName: r'ms')
+  num? get ms;
 
   /// How many results it returned.
   @BuiltValueField(wireName: r'found')
@@ -76,6 +90,27 @@ class _$SearchTrailAskSerializer implements PrimitiveSerializer<SearchTrailAsk> 
       object.outcome,
       specifiedType: const FullType(String),
     );
+    if (object.reason != null) {
+      yield r'reason';
+      yield serializers.serialize(
+        object.reason,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.via != null) {
+      yield r'via';
+      yield serializers.serialize(
+        object.via,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.ms != null) {
+      yield r'ms';
+      yield serializers.serialize(
+        object.ms,
+        specifiedType: const FullType(num),
+      );
+    }
     if (object.found != null) {
       yield r'found';
       yield serializers.serialize(
@@ -140,6 +175,30 @@ class _$SearchTrailAskSerializer implements PrimitiveSerializer<SearchTrailAsk> 
             specifiedType: const FullType(String),
           ) as String;
           result.outcome = valueDes;
+          break;
+        case r'reason':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.reason = valueDes;
+          break;
+        case r'via':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.via = valueDes;
+          break;
+        case r'ms':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
+          if (valueDes == null) continue;
+          result.ms = valueDes;
           break;
         case r'found':
           final valueDes = serializers.deserialize(

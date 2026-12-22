@@ -16,6 +16,12 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**retrievalSearchWithHttpInfo**](RetrievalApi.md#retrievalSearchWithHttpInfo) | **POST** /v1/search | Search the web through the provider this gateway is configured with; optionally read the top results in the same request. |
 | [**retrievalSearchAlias**](RetrievalApi.md#retrievalSearchAlias) | **GET** /v1/search/{q} | The s.jina.ai-shaped alias — &#x60;GET /v1/search/&lt;query&gt;&#x60; — the top results WITH their content. |
 | [**retrievalSearchAliasWithHttpInfo**](RetrievalApi.md#retrievalSearchAliasWithHttpInfo) | **GET** /v1/search/{q} | The s.jina.ai-shaped alias — &#x60;GET /v1/search/&lt;query&gt;&#x60; — the top results WITH their content. |
+| [**retrievalSearchSearxng**](RetrievalApi.md#retrievalSearchSearxng) | **GET** /search | The same search in SearXNG&#39;s JSON shape — point a tool that speaks SearXNG here unchanged. |
+| [**retrievalSearchSearxngWithHttpInfo**](RetrievalApi.md#retrievalSearchSearxngWithHttpInfo) | **GET** /search | The same search in SearXNG&#39;s JSON shape — point a tool that speaks SearXNG here unchanged. |
+| [**retrievalSearchStatus**](RetrievalApi.md#retrievalSearchStatus) | **GET** /v1/search | The search router&#39;s state — every engine in the order it would ask them, each with its record and budget. |
+| [**retrievalSearchStatusWithHttpInfo**](RetrievalApi.md#retrievalSearchStatusWithHttpInfo) | **GET** /v1/search | The search router&#39;s state — every engine in the order it would ask them, each with its record and budget. |
+| [**retrievalSearchTavily**](RetrievalApi.md#retrievalSearchTavily) | **POST** /tavily/search | The same search in Tavily&#39;s shape — point a Tavily client&#39;s base URL here. |
+| [**retrievalSearchTavilyWithHttpInfo**](RetrievalApi.md#retrievalSearchTavilyWithHttpInfo) | **POST** /tavily/search | The same search in Tavily&#39;s shape — point a Tavily client&#39;s base URL here. |
 | [**retrievalVideoTranscript**](RetrievalApi.md#retrievalVideoTranscript) | **POST** /v1/video/transcript | What a video or audio recording says — a link or a file on this machine. |
 | [**retrievalVideoTranscriptWithHttpInfo**](RetrievalApi.md#retrievalVideoTranscriptWithHttpInfo) | **POST** /v1/video/transcript | What a video or audio recording says — a link or a file on this machine. |
 
@@ -953,6 +959,446 @@ ApiResponse<[**RetrievalSearchAlias200Response**](RetrievalSearchAlias200Respons
 | **502** | An error, in the gateway&#39;s words. |  -  |
 | **503** | An error, in the gateway&#39;s words. |  -  |
 | **504** | An error, in the gateway&#39;s words. |  -  |
+
+
+## retrievalSearchSearxng
+
+> RetrievalSearchSearxng200Response retrievalSearchSearxng(q, format, timeRange, language)
+
+The same search in SearXNG&#39;s JSON shape — point a tool that speaks SearXNG here unchanged.
+
+A thin door over &#x60;POST /v1/search&#x60; (the same router, redaction and budgets): &#x60;q&#x60;, &#x60;format&#x3D;json&#x60; (the only format), &#x60;time_range&#x60; (day/week/month/year) and &#x60;language&#x60;. Answers &#x60;{ query, number_of_results, results: [{ url, title, content, engine, engines, score, category }], answers, corrections, infoboxes, suggestions, unresponsive_engines }&#x60;. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.RetrievalApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        RetrievalApi apiInstance = new RetrievalApi(defaultClient);
+        String q = "q_example"; // String | 
+        String format = "json"; // String | 
+        String timeRange = "day"; // String | 
+        String language = "language_example"; // String | 
+        try {
+            RetrievalSearchSearxng200Response result = apiInstance.retrievalSearchSearxng(q, format, timeRange, language);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling RetrievalApi#retrievalSearchSearxng");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **q** | **String**|  | |
+| **format** | **String**|  | [optional] [default to json] [enum: json] |
+| **timeRange** | **String**|  | [optional] [enum: day, week, month, year] |
+| **language** | **String**|  | [optional] |
+
+### Return type
+
+[**RetrievalSearchSearxng200Response**](RetrievalSearchSearxng200Response.md)
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | SearXNG-shaped results. |  -  |
+| **400** | Not &#x60;format&#x3D;json&#x60;, or a bad query (&#x60;invalid_request&#x60;, &#x60;unsafe_query&#x60;). |  -  |
+
+## retrievalSearchSearxngWithHttpInfo
+
+> ApiResponse<RetrievalSearchSearxng200Response> retrievalSearchSearxngWithHttpInfo(q, format, timeRange, language)
+
+The same search in SearXNG&#39;s JSON shape — point a tool that speaks SearXNG here unchanged.
+
+A thin door over &#x60;POST /v1/search&#x60; (the same router, redaction and budgets): &#x60;q&#x60;, &#x60;format&#x3D;json&#x60; (the only format), &#x60;time_range&#x60; (day/week/month/year) and &#x60;language&#x60;. Answers &#x60;{ query, number_of_results, results: [{ url, title, content, engine, engines, score, category }], answers, corrections, infoboxes, suggestions, unresponsive_engines }&#x60;. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.RetrievalApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        RetrievalApi apiInstance = new RetrievalApi(defaultClient);
+        String q = "q_example"; // String | 
+        String format = "json"; // String | 
+        String timeRange = "day"; // String | 
+        String language = "language_example"; // String | 
+        try {
+            ApiResponse<RetrievalSearchSearxng200Response> response = apiInstance.retrievalSearchSearxngWithHttpInfo(q, format, timeRange, language);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling RetrievalApi#retrievalSearchSearxng");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **q** | **String**|  | |
+| **format** | **String**|  | [optional] [default to json] [enum: json] |
+| **timeRange** | **String**|  | [optional] [enum: day, week, month, year] |
+| **language** | **String**|  | [optional] |
+
+### Return type
+
+ApiResponse<[**RetrievalSearchSearxng200Response**](RetrievalSearchSearxng200Response.md)>
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | SearXNG-shaped results. |  -  |
+| **400** | Not &#x60;format&#x3D;json&#x60;, or a bad query (&#x60;invalid_request&#x60;, &#x60;unsafe_query&#x60;). |  -  |
+
+
+## retrievalSearchStatus
+
+> SearchStatus retrievalSearchStatus()
+
+The search router&#39;s state — every engine in the order it would ask them, each with its record and budget.
+
+Since gateway 0.233.0 every search goes through one router (one ranking for SearXNG, the results pages and the person&#39;s search APIs): the engines that keep coming back with results on this machine first, the person&#39;s pinned engines above them, each provider&#39;s budget deciding only whether it can be asked now. This is that state: &#x60;engines&#x60; in the order the router takes them — &#x60;pinned&#x60; or Auto, &#x60;score&#x60;, &#x60;success&#x60; (share of recent searches with usable results), &#x60;ms&#x60; (typical latency), &#x60;lastFailure&#x60;, and for a provider &#x60;windows&#x60; (cap, used and headroom per second/minute/hour) and &#x60;allowance&#x60; (left this period, its limit, &#x60;resetAt&#x60;, and &#x60;source&#x60;: &#x60;provider&#x60; when its usage answer said so, &#x60;counted&#x60; when counted here). Counts and names only — never a key, never a query. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.RetrievalApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        RetrievalApi apiInstance = new RetrievalApi(defaultClient);
+        try {
+            SearchStatus result = apiInstance.retrievalSearchStatus();
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling RetrievalApi#retrievalSearchStatus");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**SearchStatus**](SearchStatus.md)
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The ranking and budgets. |  -  |
+
+## retrievalSearchStatusWithHttpInfo
+
+> ApiResponse<SearchStatus> retrievalSearchStatusWithHttpInfo()
+
+The search router&#39;s state — every engine in the order it would ask them, each with its record and budget.
+
+Since gateway 0.233.0 every search goes through one router (one ranking for SearXNG, the results pages and the person&#39;s search APIs): the engines that keep coming back with results on this machine first, the person&#39;s pinned engines above them, each provider&#39;s budget deciding only whether it can be asked now. This is that state: &#x60;engines&#x60; in the order the router takes them — &#x60;pinned&#x60; or Auto, &#x60;score&#x60;, &#x60;success&#x60; (share of recent searches with usable results), &#x60;ms&#x60; (typical latency), &#x60;lastFailure&#x60;, and for a provider &#x60;windows&#x60; (cap, used and headroom per second/minute/hour) and &#x60;allowance&#x60; (left this period, its limit, &#x60;resetAt&#x60;, and &#x60;source&#x60;: &#x60;provider&#x60; when its usage answer said so, &#x60;counted&#x60; when counted here). Counts and names only — never a key, never a query. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.RetrievalApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        RetrievalApi apiInstance = new RetrievalApi(defaultClient);
+        try {
+            ApiResponse<SearchStatus> response = apiInstance.retrievalSearchStatusWithHttpInfo();
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling RetrievalApi#retrievalSearchStatus");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+ApiResponse<[**SearchStatus**](SearchStatus.md)>
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The ranking and budgets. |  -  |
+
+
+## retrievalSearchTavily
+
+> RetrievalSearchTavily200Response retrievalSearchTavily(retrievalSearchTavilyRequest)
+
+The same search in Tavily&#39;s shape — point a Tavily client&#39;s base URL here.
+
+A thin door over &#x60;POST /v1/search&#x60;: &#x60;query&#x60;, &#x60;max_results&#x60; (1–20, default 5), &#x60;include_raw_content&#x60; (the top pages read, up to 5), &#x60;time_range&#x60; or &#x60;days&#x60;. Answers &#x60;{ query, answer: null, images: [], results: [{ title, url, content, score, raw_content }], response_time }&#x60;. No Tavily key is needed or used: the person&#39;s own engines answer. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.RetrievalApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        RetrievalApi apiInstance = new RetrievalApi(defaultClient);
+        RetrievalSearchTavilyRequest retrievalSearchTavilyRequest = new RetrievalSearchTavilyRequest(); // RetrievalSearchTavilyRequest | 
+        try {
+            RetrievalSearchTavily200Response result = apiInstance.retrievalSearchTavily(retrievalSearchTavilyRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling RetrievalApi#retrievalSearchTavily");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **retrievalSearchTavilyRequest** | [**RetrievalSearchTavilyRequest**](RetrievalSearchTavilyRequest.md)|  | |
+
+### Return type
+
+[**RetrievalSearchTavily200Response**](RetrievalSearchTavily200Response.md)
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Tavily-shaped results. |  -  |
+| **400** | A bad body (&#x60;invalid_request&#x60;, &#x60;unsafe_query&#x60;). |  -  |
+
+## retrievalSearchTavilyWithHttpInfo
+
+> ApiResponse<RetrievalSearchTavily200Response> retrievalSearchTavilyWithHttpInfo(retrievalSearchTavilyRequest)
+
+The same search in Tavily&#39;s shape — point a Tavily client&#39;s base URL here.
+
+A thin door over &#x60;POST /v1/search&#x60;: &#x60;query&#x60;, &#x60;max_results&#x60; (1–20, default 5), &#x60;include_raw_content&#x60; (the top pages read, up to 5), &#x60;time_range&#x60; or &#x60;days&#x60;. Answers &#x60;{ query, answer: null, images: [], results: [{ title, url, content, score, raw_content }], response_time }&#x60;. No Tavily key is needed or used: the person&#39;s own engines answer. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.RetrievalApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        RetrievalApi apiInstance = new RetrievalApi(defaultClient);
+        RetrievalSearchTavilyRequest retrievalSearchTavilyRequest = new RetrievalSearchTavilyRequest(); // RetrievalSearchTavilyRequest | 
+        try {
+            ApiResponse<RetrievalSearchTavily200Response> response = apiInstance.retrievalSearchTavilyWithHttpInfo(retrievalSearchTavilyRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling RetrievalApi#retrievalSearchTavily");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **retrievalSearchTavilyRequest** | [**RetrievalSearchTavilyRequest**](RetrievalSearchTavilyRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**RetrievalSearchTavily200Response**](RetrievalSearchTavily200Response.md)>
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Tavily-shaped results. |  -  |
+| **400** | A bad body (&#x60;invalid_request&#x60;, &#x60;unsafe_query&#x60;). |  -  |
 
 
 ## retrievalVideoTranscript

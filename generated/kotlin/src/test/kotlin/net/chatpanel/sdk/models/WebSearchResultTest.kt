@@ -70,7 +70,7 @@ class WebSearchResultTest : ShouldSpec() {
             //modelInstance.via shouldBe ("TODO")
         }
 
-        // to test the property `engines` - SearXNG: every engine that returned it.
+        // to test the property `engines` - Every engine that returned it — SearXNG's own, or (since gateway 0.233.0) the engines a fan-out asked.
         should("test engines") {
             // uncomment below to test the property
             //modelInstance.engines shouldBe ("TODO")

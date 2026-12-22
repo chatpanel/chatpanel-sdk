@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.88.0
+- API version: 0.89.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.88.0</version>
+  <version>0.89.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.88.0"
+compile "net.chatpanel:chatpanel-sdk:0.89.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.88.0.jar`
+- `target/chatpanel-sdk-0.89.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -440,6 +440,12 @@ Class | Method | HTTP request | Description
 *RetrievalApi* | [**retrievalSearchWithHttpInfo**](docs/RetrievalApi.md#retrievalSearchWithHttpInfo) | **POST** /v1/search | Search the web through the provider this gateway is configured with; optionally read the top results in the same request.
 *RetrievalApi* | [**retrievalSearchAlias**](docs/RetrievalApi.md#retrievalSearchAlias) | **GET** /v1/search/{q} | The s.jina.ai-shaped alias — &#x60;GET /v1/search/&lt;query&gt;&#x60; — the top results WITH their content.
 *RetrievalApi* | [**retrievalSearchAliasWithHttpInfo**](docs/RetrievalApi.md#retrievalSearchAliasWithHttpInfo) | **GET** /v1/search/{q} | The s.jina.ai-shaped alias — &#x60;GET /v1/search/&lt;query&gt;&#x60; — the top results WITH their content.
+*RetrievalApi* | [**retrievalSearchSearxng**](docs/RetrievalApi.md#retrievalSearchSearxng) | **GET** /search | The same search in SearXNG&#39;s JSON shape — point a tool that speaks SearXNG here unchanged.
+*RetrievalApi* | [**retrievalSearchSearxngWithHttpInfo**](docs/RetrievalApi.md#retrievalSearchSearxngWithHttpInfo) | **GET** /search | The same search in SearXNG&#39;s JSON shape — point a tool that speaks SearXNG here unchanged.
+*RetrievalApi* | [**retrievalSearchStatus**](docs/RetrievalApi.md#retrievalSearchStatus) | **GET** /v1/search | The search router&#39;s state — every engine in the order it would ask them, each with its record and budget.
+*RetrievalApi* | [**retrievalSearchStatusWithHttpInfo**](docs/RetrievalApi.md#retrievalSearchStatusWithHttpInfo) | **GET** /v1/search | The search router&#39;s state — every engine in the order it would ask them, each with its record and budget.
+*RetrievalApi* | [**retrievalSearchTavily**](docs/RetrievalApi.md#retrievalSearchTavily) | **POST** /tavily/search | The same search in Tavily&#39;s shape — point a Tavily client&#39;s base URL here.
+*RetrievalApi* | [**retrievalSearchTavilyWithHttpInfo**](docs/RetrievalApi.md#retrievalSearchTavilyWithHttpInfo) | **POST** /tavily/search | The same search in Tavily&#39;s shape — point a Tavily client&#39;s base URL here.
 *RetrievalApi* | [**retrievalVideoTranscript**](docs/RetrievalApi.md#retrievalVideoTranscript) | **POST** /v1/video/transcript | What a video or audio recording says — a link or a file on this machine.
 *RetrievalApi* | [**retrievalVideoTranscriptWithHttpInfo**](docs/RetrievalApi.md#retrievalVideoTranscriptWithHttpInfo) | **POST** /v1/video/transcript | What a video or audio recording says — a link or a file on this machine.
 *RoutinesApi* | [**routinesCreate**](docs/RoutinesApi.md#routinesCreate) | **POST** /v1/routines | Make a routine — a goal the task host starts as a fresh task on a schedule.
@@ -913,6 +919,12 @@ Class | Method | HTTP request | Description
  - [RetrievalReadAlias200Response](docs/RetrievalReadAlias200Response.md)
  - [RetrievalSearchAlias200Response](docs/RetrievalSearchAlias200Response.md)
  - [RetrievalSearchAlias200ResponseDataInner](docs/RetrievalSearchAlias200ResponseDataInner.md)
+ - [RetrievalSearchSearxng200Response](docs/RetrievalSearchSearxng200Response.md)
+ - [RetrievalSearchSearxng200ResponseResultsInner](docs/RetrievalSearchSearxng200ResponseResultsInner.md)
+ - [RetrievalSearchTavily200Response](docs/RetrievalSearchTavily200Response.md)
+ - [RetrievalSearchTavily200ResponseResultsInner](docs/RetrievalSearchTavily200ResponseResultsInner.md)
+ - [RetrievalSearchTavilyRequest](docs/RetrievalSearchTavilyRequest.md)
+ - [RetrievalSearchTavilyRequestIncludeRawContent](docs/RetrievalSearchTavilyRequestIncludeRawContent.md)
  - [Routine](docs/Routine.md)
  - [RoutineBudget](docs/RoutineBudget.md)
  - [RoutineCreate](docs/RoutineCreate.md)
@@ -941,6 +953,10 @@ Class | Method | HTTP request | Description
  - [SearchHit](docs/SearchHit.md)
  - [SearchRequest](docs/SearchRequest.md)
  - [SearchResponse](docs/SearchResponse.md)
+ - [SearchStatus](docs/SearchStatus.md)
+ - [SearchStatusEnginesInner](docs/SearchStatusEnginesInner.md)
+ - [SearchStatusEnginesInnerAllowance](docs/SearchStatusEnginesInnerAllowance.md)
+ - [SearchStatusEnginesInnerWindowsValue](docs/SearchStatusEnginesInnerWindowsValue.md)
  - [SearchTrail](docs/SearchTrail.md)
  - [SearchTrailAsk](docs/SearchTrailAsk.md)
  - [SearchTrailResting](docs/SearchTrailResting.md)
@@ -1005,6 +1021,7 @@ Class | Method | HTTP request | Description
  - [VoiceEmbed200Response](docs/VoiceEmbed200Response.md)
  - [WebSearchRequest](docs/WebSearchRequest.md)
  - [WebSearchResponse](docs/WebSearchResponse.md)
+ - [WebSearchResponseFanout](docs/WebSearchResponseFanout.md)
  - [WebSearchResult](docs/WebSearchResult.md)
  - [WhoAmI](docs/WhoAmI.md)
 

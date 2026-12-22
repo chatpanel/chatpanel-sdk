@@ -36,6 +36,10 @@ import net.chatpanel.sdk.models.ReadRequest
 import net.chatpanel.sdk.models.ReadResponse
 import net.chatpanel.sdk.models.RetrievalReadAlias200Response
 import net.chatpanel.sdk.models.RetrievalSearchAlias200Response
+import net.chatpanel.sdk.models.RetrievalSearchSearxng200Response
+import net.chatpanel.sdk.models.RetrievalSearchTavily200Response
+import net.chatpanel.sdk.models.RetrievalSearchTavilyRequest
+import net.chatpanel.sdk.models.SearchStatus
 import net.chatpanel.sdk.models.VideoTranscriptRequest
 import net.chatpanel.sdk.models.VideoTranscriptResponse
 import net.chatpanel.sdk.models.VideoTranscriptRunning
@@ -534,6 +538,279 @@ open class RetrievalApi(basePath: kotlin.String = defaultBasePath, client: Call.
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/search/{q}".replace("{"+"q"+"}", encodeURIComponent(q.toString())),
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * enum for parameter format
+     */
+     enum class FormatRetrievalSearchSearxng(val value: kotlin.String) {
+         @Json(name = "json") json("json");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * enum for parameter timeRange
+     */
+     enum class TimeRangeRetrievalSearchSearxng(val value: kotlin.String) {
+         @Json(name = "day") day("day"),
+         @Json(name = "week") week("week"),
+         @Json(name = "month") month("month"),
+         @Json(name = "year") year("year");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * GET /search
+     * The same search in SearXNG&#39;s JSON shape — point a tool that speaks SearXNG here unchanged.
+     * A thin door over &#x60;POST /v1/search&#x60; (the same router, redaction and budgets): &#x60;q&#x60;, &#x60;format&#x3D;json&#x60; (the only format), &#x60;time_range&#x60; (day/week/month/year) and &#x60;language&#x60;. Answers &#x60;{ query, number_of_results, results: [{ url, title, content, engine, engines, score, category }], answers, corrections, infoboxes, suggestions, unresponsive_engines }&#x60;. 
+     * @param q 
+     * @param format  (optional, default to Format.json)
+     * @param timeRange  (optional)
+     * @param language  (optional)
+     * @return RetrievalSearchSearxng200Response
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun retrievalSearchSearxng(q: kotlin.String, format: FormatRetrievalSearchSearxng? = FormatRetrievalSearchSearxng.json, timeRange: TimeRangeRetrievalSearchSearxng? = null, language: kotlin.String? = null) : RetrievalSearchSearxng200Response {
+        val localVarResponse = retrievalSearchSearxngWithHttpInfo(q = q, format = format, timeRange = timeRange, language = language)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as RetrievalSearchSearxng200Response
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /search
+     * The same search in SearXNG&#39;s JSON shape — point a tool that speaks SearXNG here unchanged.
+     * A thin door over &#x60;POST /v1/search&#x60; (the same router, redaction and budgets): &#x60;q&#x60;, &#x60;format&#x3D;json&#x60; (the only format), &#x60;time_range&#x60; (day/week/month/year) and &#x60;language&#x60;. Answers &#x60;{ query, number_of_results, results: [{ url, title, content, engine, engines, score, category }], answers, corrections, infoboxes, suggestions, unresponsive_engines }&#x60;. 
+     * @param q 
+     * @param format  (optional, default to Format.json)
+     * @param timeRange  (optional)
+     * @param language  (optional)
+     * @return ApiResponse<RetrievalSearchSearxng200Response?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun retrievalSearchSearxngWithHttpInfo(q: kotlin.String, format: FormatRetrievalSearchSearxng?, timeRange: TimeRangeRetrievalSearchSearxng?, language: kotlin.String?) : ApiResponse<RetrievalSearchSearxng200Response?> {
+        val localVariableConfig = retrievalSearchSearxngRequestConfig(q = q, format = format, timeRange = timeRange, language = language)
+
+        return request<Unit, RetrievalSearchSearxng200Response>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation retrievalSearchSearxng
+     *
+     * @param q 
+     * @param format  (optional, default to Format.json)
+     * @param timeRange  (optional)
+     * @param language  (optional)
+     * @return RequestConfig
+     */
+    fun retrievalSearchSearxngRequestConfig(q: kotlin.String, format: FormatRetrievalSearchSearxng?, timeRange: TimeRangeRetrievalSearchSearxng?, language: kotlin.String?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                put("q", listOf(q.toString()))
+                if (format != null) {
+                    put("format", listOf(format.value))
+                }
+                if (timeRange != null) {
+                    put("time_range", listOf(timeRange.value))
+                }
+                if (language != null) {
+                    put("language", listOf(language.toString()))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/search",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v1/search
+     * The search router&#39;s state — every engine in the order it would ask them, each with its record and budget.
+     * Since gateway 0.233.0 every search goes through one router (one ranking for SearXNG, the results pages and the person&#39;s search APIs): the engines that keep coming back with results on this machine first, the person&#39;s pinned engines above them, each provider&#39;s budget deciding only whether it can be asked now. This is that state: &#x60;engines&#x60; in the order the router takes them — &#x60;pinned&#x60; or Auto, &#x60;score&#x60;, &#x60;success&#x60; (share of recent searches with usable results), &#x60;ms&#x60; (typical latency), &#x60;lastFailure&#x60;, and for a provider &#x60;windows&#x60; (cap, used and headroom per second/minute/hour) and &#x60;allowance&#x60; (left this period, its limit, &#x60;resetAt&#x60;, and &#x60;source&#x60;: &#x60;provider&#x60; when its usage answer said so, &#x60;counted&#x60; when counted here). Counts and names only — never a key, never a query. 
+     * @return SearchStatus
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun retrievalSearchStatus() : SearchStatus {
+        val localVarResponse = retrievalSearchStatusWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as SearchStatus
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/search
+     * The search router&#39;s state — every engine in the order it would ask them, each with its record and budget.
+     * Since gateway 0.233.0 every search goes through one router (one ranking for SearXNG, the results pages and the person&#39;s search APIs): the engines that keep coming back with results on this machine first, the person&#39;s pinned engines above them, each provider&#39;s budget deciding only whether it can be asked now. This is that state: &#x60;engines&#x60; in the order the router takes them — &#x60;pinned&#x60; or Auto, &#x60;score&#x60;, &#x60;success&#x60; (share of recent searches with usable results), &#x60;ms&#x60; (typical latency), &#x60;lastFailure&#x60;, and for a provider &#x60;windows&#x60; (cap, used and headroom per second/minute/hour) and &#x60;allowance&#x60; (left this period, its limit, &#x60;resetAt&#x60;, and &#x60;source&#x60;: &#x60;provider&#x60; when its usage answer said so, &#x60;counted&#x60; when counted here). Counts and names only — never a key, never a query. 
+     * @return ApiResponse<SearchStatus?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun retrievalSearchStatusWithHttpInfo() : ApiResponse<SearchStatus?> {
+        val localVariableConfig = retrievalSearchStatusRequestConfig()
+
+        return request<Unit, SearchStatus>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation retrievalSearchStatus
+     *
+     * @return RequestConfig
+     */
+    fun retrievalSearchStatusRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/search",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /tavily/search
+     * The same search in Tavily&#39;s shape — point a Tavily client&#39;s base URL here.
+     * A thin door over &#x60;POST /v1/search&#x60;: &#x60;query&#x60;, &#x60;max_results&#x60; (1–20, default 5), &#x60;include_raw_content&#x60; (the top pages read, up to 5), &#x60;time_range&#x60; or &#x60;days&#x60;. Answers &#x60;{ query, answer: null, images: [], results: [{ title, url, content, score, raw_content }], response_time }&#x60;. No Tavily key is needed or used: the person&#39;s own engines answer. 
+     * @param retrievalSearchTavilyRequest 
+     * @return RetrievalSearchTavily200Response
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun retrievalSearchTavily(retrievalSearchTavilyRequest: RetrievalSearchTavilyRequest) : RetrievalSearchTavily200Response {
+        val localVarResponse = retrievalSearchTavilyWithHttpInfo(retrievalSearchTavilyRequest = retrievalSearchTavilyRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as RetrievalSearchTavily200Response
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /tavily/search
+     * The same search in Tavily&#39;s shape — point a Tavily client&#39;s base URL here.
+     * A thin door over &#x60;POST /v1/search&#x60;: &#x60;query&#x60;, &#x60;max_results&#x60; (1–20, default 5), &#x60;include_raw_content&#x60; (the top pages read, up to 5), &#x60;time_range&#x60; or &#x60;days&#x60;. Answers &#x60;{ query, answer: null, images: [], results: [{ title, url, content, score, raw_content }], response_time }&#x60;. No Tavily key is needed or used: the person&#39;s own engines answer. 
+     * @param retrievalSearchTavilyRequest 
+     * @return ApiResponse<RetrievalSearchTavily200Response?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun retrievalSearchTavilyWithHttpInfo(retrievalSearchTavilyRequest: RetrievalSearchTavilyRequest) : ApiResponse<RetrievalSearchTavily200Response?> {
+        val localVariableConfig = retrievalSearchTavilyRequestConfig(retrievalSearchTavilyRequest = retrievalSearchTavilyRequest)
+
+        return request<RetrievalSearchTavilyRequest, RetrievalSearchTavily200Response>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation retrievalSearchTavily
+     *
+     * @param retrievalSearchTavilyRequest 
+     * @return RequestConfig
+     */
+    fun retrievalSearchTavilyRequestConfig(retrievalSearchTavilyRequest: RetrievalSearchTavilyRequest) : RequestConfig<RetrievalSearchTavilyRequest> {
+        val localVariableBody = retrievalSearchTavilyRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/tavily/search",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

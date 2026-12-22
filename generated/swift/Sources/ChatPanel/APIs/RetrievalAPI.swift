@@ -274,6 +274,153 @@ open class RetrievalAPI {
     }
 
     /**
+     * enum for parameter format
+     */
+    public enum Format_retrievalSearchSearxng: String, Sendable, CaseIterable {
+        case json = "json"
+    }
+
+    /**
+     * enum for parameter timeRange
+     */
+    public enum TimeRange_retrievalSearchSearxng: String, Sendable, CaseIterable {
+        case day = "day"
+        case week = "week"
+        case month = "month"
+        case year = "year"
+    }
+
+    /**
+     The same search in SearXNG's JSON shape — point a tool that speaks SearXNG here unchanged.
+     
+     - parameter q: (query)  
+     - parameter format: (query)  (optional, default to .json)
+     - parameter timeRange: (query)  (optional)
+     - parameter language: (query)  (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RetrievalSearchSearxng200Response
+     */
+    open class func retrievalSearchSearxng(q: String, format: Format_retrievalSearchSearxng? = nil, timeRange: TimeRange_retrievalSearchSearxng? = nil, language: String? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> RetrievalSearchSearxng200Response {
+        return try await retrievalSearchSearxngWithRequestBuilder(q: q, format: format, timeRange: timeRange, language: language, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     The same search in SearXNG's JSON shape — point a tool that speaks SearXNG here unchanged.
+     - GET /search
+     - A thin door over `POST /v1/search` (the same router, redaction and budgets): `q`, `format=json` (the only format), `time_range` (day/week/month/year) and `language`. Answers `{ query, number_of_results, results: [{ url, title, content, engine, engines, score, category }], answers, corrections, infoboxes, suggestions, unresponsive_engines }`. 
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter q: (query)  
+     - parameter format: (query)  (optional, default to .json)
+     - parameter timeRange: (query)  (optional)
+     - parameter language: (query)  (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<RetrievalSearchSearxng200Response> 
+     */
+    open class func retrievalSearchSearxngWithRequestBuilder(q: String, format: Format_retrievalSearchSearxng? = nil, timeRange: TimeRange_retrievalSearchSearxng? = nil, language: String? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<RetrievalSearchSearxng200Response> {
+        let localVariablePath = "/search"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "q": (wrappedValue: q.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "format": (wrappedValue: format?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "time_range": (wrappedValue: timeRange?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "language": (wrappedValue: language?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<RetrievalSearchSearxng200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     The search router's state — every engine in the order it would ask them, each with its record and budget.
+     
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: SearchStatus
+     */
+    open class func retrievalSearchStatus(apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> SearchStatus {
+        return try await retrievalSearchStatusWithRequestBuilder(apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     The search router's state — every engine in the order it would ask them, each with its record and budget.
+     - GET /v1/search
+     - Since gateway 0.233.0 every search goes through one router (one ranking for SearXNG, the results pages and the person's search APIs): the engines that keep coming back with results on this machine first, the person's pinned engines above them, each provider's budget deciding only whether it can be asked now. This is that state: `engines` in the order the router takes them — `pinned` or Auto, `score`, `success` (share of recent searches with usable results), `ms` (typical latency), `lastFailure`, and for a provider `windows` (cap, used and headroom per second/minute/hour) and `allowance` (left this period, its limit, `resetAt`, and `source`: `provider` when its usage answer said so, `counted` when counted here). Counts and names only — never a key, never a query. 
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<SearchStatus> 
+     */
+    open class func retrievalSearchStatusWithRequestBuilder(apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<SearchStatus> {
+        let localVariablePath = "/v1/search"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<SearchStatus>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
+     The same search in Tavily's shape — point a Tavily client's base URL here.
+     
+     - parameter retrievalSearchTavilyRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RetrievalSearchTavily200Response
+     */
+    open class func retrievalSearchTavily(retrievalSearchTavilyRequest: RetrievalSearchTavilyRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> RetrievalSearchTavily200Response {
+        return try await retrievalSearchTavilyWithRequestBuilder(retrievalSearchTavilyRequest: retrievalSearchTavilyRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     The same search in Tavily's shape — point a Tavily client's base URL here.
+     - POST /tavily/search
+     - A thin door over `POST /v1/search`: `query`, `max_results` (1–20, default 5), `include_raw_content` (the top pages read, up to 5), `time_range` or `days`. Answers `{ query, answer: null, images: [], results: [{ title, url, content, score, raw_content }], response_time }`. No Tavily key is needed or used: the person's own engines answer. 
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter retrievalSearchTavilyRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<RetrievalSearchTavily200Response> 
+     */
+    open class func retrievalSearchTavilyWithRequestBuilder(retrievalSearchTavilyRequest: RetrievalSearchTavilyRequest, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<RetrievalSearchTavily200Response> {
+        let localVariablePath = "/tavily/search"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: retrievalSearchTavilyRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<RetrievalSearchTavily200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      What a video or audio recording says — a link or a file on this machine.
      
      - parameter videoTranscriptRequest: (body)  

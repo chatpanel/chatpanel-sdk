@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:chatpanel/src/model/web_search_result.dart';
+import 'package:chatpanel/src/model/web_search_response_fanout.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:chatpanel/src/model/search_trail.dart';
 import 'package:built_value/built_value.dart';
@@ -24,6 +25,7 @@ part 'web_search_response.g.dart';
 /// * [provider] 
 /// * [ms] 
 /// * [trail] 
+/// * [fanout] 
 @BuiltValue()
 abstract class WebSearchResponse implements Built<WebSearchResponse, WebSearchResponseBuilder> {
   @BuiltValueField(wireName: r'results')
@@ -60,6 +62,9 @@ abstract class WebSearchResponse implements Built<WebSearchResponse, WebSearchRe
 
   @BuiltValueField(wireName: r'trail')
   SearchTrail? get trail;
+
+  @BuiltValueField(wireName: r'fanout')
+  WebSearchResponseFanout? get fanout;
 
   WebSearchResponse._();
 
@@ -146,6 +151,13 @@ class _$WebSearchResponseSerializer implements PrimitiveSerializer<WebSearchResp
       yield serializers.serialize(
         object.trail,
         specifiedType: const FullType(SearchTrail),
+      );
+    }
+    if (object.fanout != null) {
+      yield r'fanout';
+      yield serializers.serialize(
+        object.fanout,
+        specifiedType: const FullType(WebSearchResponseFanout),
       );
     }
   }
@@ -247,6 +259,14 @@ class _$WebSearchResponseSerializer implements PrimitiveSerializer<WebSearchResp
           ) as SearchTrail?;
           if (valueDes == null) continue;
           result.trail.replace(valueDes);
+          break;
+        case r'fanout':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(WebSearchResponseFanout),
+          ) as WebSearchResponseFanout?;
+          if (valueDes == null) continue;
+          result.fanout.replace(valueDes);
           break;
         default:
           unhandled.add(key);

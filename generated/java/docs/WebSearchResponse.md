@@ -17,6 +17,7 @@
 |**provider** | **String** |  |  |
 |**ms** | **BigDecimal** |  |  |
 |**trail** | [**SearchTrail**](SearchTrail.md) |  |  [optional] |
+|**fanout** | [**WebSearchResponseFanout**](WebSearchResponseFanout.md) |  |  [optional] |
 
 
 

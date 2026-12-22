@@ -81,5 +81,11 @@ class WebSearchRequestTest : ShouldSpec() {
             //modelInstance.budgetMs shouldBe ("TODO")
         }
 
+        // to test the property `fanout` - Ask several engines at once for this search: `auto` (when it pays — a question about today, a slow engine, a weak answer), `always`, `never`. Default: the person's setting (Auto). Since gateway 0.233.0.
+        should("test fanout") {
+            // uncomment below to test the property
+            //modelInstance.fanout shouldBe ("TODO")
+        }
+
     }
 }

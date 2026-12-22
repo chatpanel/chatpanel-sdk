@@ -10,6 +10,9 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**RetrievalReadAlias**](RetrievalApi.md#retrievalreadalias) | **GET** /v1/read/{url} | The r.jina.ai-shaped alias — &#x60;GET /v1/read/https://…&#x60; — for clients that already speak it. |
 | [**RetrievalSearch**](RetrievalApi.md#retrievalsearch) | **POST** /v1/search | Search the web through the provider this gateway is configured with; optionally read the top results in the same request. |
 | [**RetrievalSearchAlias**](RetrievalApi.md#retrievalsearchalias) | **GET** /v1/search/{q} | The s.jina.ai-shaped alias — &#x60;GET /v1/search/&lt;query&gt;&#x60; — the top results WITH their content. |
+| [**RetrievalSearchSearxng**](RetrievalApi.md#retrievalsearchsearxng) | **GET** /search | The same search in SearXNG&#39;s JSON shape — point a tool that speaks SearXNG here unchanged. |
+| [**RetrievalSearchStatus**](RetrievalApi.md#retrievalsearchstatus) | **GET** /v1/search | The search router&#39;s state — every engine in the order it would ask them, each with its record and budget. |
+| [**RetrievalSearchTavily**](RetrievalApi.md#retrievalsearchtavily) | **POST** /tavily/search | The same search in Tavily&#39;s shape — point a Tavily client&#39;s base URL here. |
 | [**RetrievalVideoTranscript**](RetrievalApi.md#retrievalvideotranscript) | **POST** /v1/video/transcript | What a video or audio recording says — a link or a file on this machine. |
 
 <a id="retrievalextract"></a>
@@ -257,6 +260,115 @@ Same search as `POST /v1/search` with `read: 5` (`?read=N`, 0–10, changes it),
 | **502** | An error, in the gateway&#39;s words. |  -  |
 | **503** | An error, in the gateway&#39;s words. |  -  |
 | **504** | An error, in the gateway&#39;s words. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="retrievalsearchsearxng"></a>
+# **RetrievalSearchSearxng**
+> RetrievalSearchSearxng200Response RetrievalSearchSearxng (string q, string format = null, string timeRange = null, string language = null)
+
+The same search in SearXNG's JSON shape — point a tool that speaks SearXNG here unchanged.
+
+A thin door over `POST /v1/search` (the same router, redaction and budgets): `q`, `format=json` (the only format), `time_range` (day/week/month/year) and `language`. Answers `{ query, number_of_results, results: [{ url, title, content, engine, engines, score, category }], answers, corrections, infoboxes, suggestions, unresponsive_engines }`. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **q** | **string** |  |  |
+| **format** | **string** |  | [optional] [default to json] |
+| **timeRange** | **string** |  | [optional]  |
+| **language** | **string** |  | [optional]  |
+
+### Return type
+
+[**RetrievalSearchSearxng200Response**](RetrievalSearchSearxng200Response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | SearXNG-shaped results. |  -  |
+| **400** | Not &#x60;format&#x3D;json&#x60;, or a bad query (&#x60;invalid_request&#x60;, &#x60;unsafe_query&#x60;). |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="retrievalsearchstatus"></a>
+# **RetrievalSearchStatus**
+> SearchStatus RetrievalSearchStatus ()
+
+The search router's state — every engine in the order it would ask them, each with its record and budget.
+
+Since gateway 0.233.0 every search goes through one router (one ranking for SearXNG, the results pages and the person's search APIs): the engines that keep coming back with results on this machine first, the person's pinned engines above them, each provider's budget deciding only whether it can be asked now. This is that state: `engines` in the order the router takes them — `pinned` or Auto, `score`, `success` (share of recent searches with usable results), `ms` (typical latency), `lastFailure`, and for a provider `windows` (cap, used and headroom per second/minute/hour) and `allowance` (left this period, its limit, `resetAt`, and `source`: `provider` when its usage answer said so, `counted` when counted here). Counts and names only — never a key, never a query. 
+
+
+### Parameters
+This endpoint does not need any parameter.
+### Return type
+
+[**SearchStatus**](SearchStatus.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The ranking and budgets. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="retrievalsearchtavily"></a>
+# **RetrievalSearchTavily**
+> RetrievalSearchTavily200Response RetrievalSearchTavily (RetrievalSearchTavilyRequest retrievalSearchTavilyRequest)
+
+The same search in Tavily's shape — point a Tavily client's base URL here.
+
+A thin door over `POST /v1/search`: `query`, `max_results` (1–20, default 5), `include_raw_content` (the top pages read, up to 5), `time_range` or `days`. Answers `{ query, answer: null, images: [], results: [{ title, url, content, score, raw_content }], response_time }`. No Tavily key is needed or used: the person's own engines answer. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **retrievalSearchTavilyRequest** | [**RetrievalSearchTavilyRequest**](RetrievalSearchTavilyRequest.md) |  |  |
+
+### Return type
+
+[**RetrievalSearchTavily200Response**](RetrievalSearchTavily200Response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Tavily-shaped results. |  -  |
+| **400** | A bad body (&#x60;invalid_request&#x60;, &#x60;unsafe_query&#x60;). |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 

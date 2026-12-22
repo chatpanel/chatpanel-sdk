@@ -15,6 +15,11 @@ public struct WebSearchRequest: Sendable, Codable, Hashable {
         case month = "month"
         case year = "year"
     }
+    public enum Fanout: String, Sendable, Codable, CaseIterable {
+        case auto = "auto"
+        case always = "always"
+        case never = "never"
+    }
     public static let qRule = StringRule(minLength: 1, maxLength: nil, pattern: nil)
     public static let limitRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 50, exclusiveMaximum: false, multipleOf: nil)
     public static let readRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 10, exclusiveMaximum: false, multipleOf: nil)
@@ -32,8 +37,10 @@ public struct WebSearchRequest: Sendable, Codable, Hashable {
     /** One of the providers `GET /v1/capabilities` lists for `search`; 404 otherwise. */
     public var provider: String?
     public var budgetMs: Double?
+    /** Ask several engines at once for this search: `auto` (when it pays — a question about today, a slow engine, a weak answer), `always`, `never`. Default: the person's setting (Auto). Since gateway 0.233.0. */
+    public var fanout: Fanout?
 
-    public init(q: String, limit: Int? = 8, lang: String? = nil, site: String? = nil, freshness: Freshness? = nil, read: Int? = 0, provider: String? = nil, budgetMs: Double? = nil) {
+    public init(q: String, limit: Int? = 8, lang: String? = nil, site: String? = nil, freshness: Freshness? = nil, read: Int? = 0, provider: String? = nil, budgetMs: Double? = nil, fanout: Fanout? = nil) {
         self.q = q
         self.limit = limit
         self.lang = lang
@@ -42,6 +49,7 @@ public struct WebSearchRequest: Sendable, Codable, Hashable {
         self.read = read
         self.provider = provider
         self.budgetMs = budgetMs
+        self.fanout = fanout
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -53,6 +61,7 @@ public struct WebSearchRequest: Sendable, Codable, Hashable {
         case read
         case provider
         case budgetMs
+        case fanout
     }
 
     // Encodable protocol methods
@@ -67,6 +76,7 @@ public struct WebSearchRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(read, forKey: .read)
         try container.encodeIfPresent(provider, forKey: .provider)
         try container.encodeIfPresent(budgetMs, forKey: .budgetMs)
+        try container.encodeIfPresent(fanout, forKey: .fanout)
     }
 }
 

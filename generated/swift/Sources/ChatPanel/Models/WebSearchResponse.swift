@@ -24,8 +24,9 @@ public struct WebSearchResponse: Sendable, Codable, Hashable {
     public var provider: String
     public var ms: Double
     public var trail: SearchTrail?
+    public var fanout: WebSearchResponseFanout?
 
-    public init(results: [WebSearchResult], answers: [String]? = nil, suggestions: [String]? = nil, engines: [String]? = nil, unresponsive: [String]? = nil, redacted: Bool? = nil, query: String? = nil, provider: String, ms: Double, trail: SearchTrail? = nil) {
+    public init(results: [WebSearchResult], answers: [String]? = nil, suggestions: [String]? = nil, engines: [String]? = nil, unresponsive: [String]? = nil, redacted: Bool? = nil, query: String? = nil, provider: String, ms: Double, trail: SearchTrail? = nil, fanout: WebSearchResponseFanout? = nil) {
         self.results = results
         self.answers = answers
         self.suggestions = suggestions
@@ -36,6 +37,7 @@ public struct WebSearchResponse: Sendable, Codable, Hashable {
         self.provider = provider
         self.ms = ms
         self.trail = trail
+        self.fanout = fanout
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -49,6 +51,7 @@ public struct WebSearchResponse: Sendable, Codable, Hashable {
         case provider
         case ms
         case trail
+        case fanout
     }
 
     // Encodable protocol methods
@@ -65,6 +68,7 @@ public struct WebSearchResponse: Sendable, Codable, Hashable {
         try container.encode(provider, forKey: .provider)
         try container.encode(ms, forKey: .ms)
         try container.encodeIfPresent(trail, forKey: .trail)
+        try container.encodeIfPresent(fanout, forKey: .fanout)
     }
 }
 

@@ -10,6 +10,9 @@ Method | HTTP request | Description
 [**RetrievalReadAlias**](RetrievalAPI.md#RetrievalReadAlias) | **Get** /v1/read/{url} | The r.jina.ai-shaped alias — &#x60;GET /v1/read/https://…&#x60; — for clients that already speak it.
 [**RetrievalSearch**](RetrievalAPI.md#RetrievalSearch) | **Post** /v1/search | Search the web through the provider this gateway is configured with; optionally read the top results in the same request.
 [**RetrievalSearchAlias**](RetrievalAPI.md#RetrievalSearchAlias) | **Get** /v1/search/{q} | The s.jina.ai-shaped alias — &#x60;GET /v1/search/&lt;query&gt;&#x60; — the top results WITH their content.
+[**RetrievalSearchSearxng**](RetrievalAPI.md#RetrievalSearchSearxng) | **Get** /search | The same search in SearXNG&#39;s JSON shape — point a tool that speaks SearXNG here unchanged.
+[**RetrievalSearchStatus**](RetrievalAPI.md#RetrievalSearchStatus) | **Get** /v1/search | The search router&#39;s state — every engine in the order it would ask them, each with its record and budget.
+[**RetrievalSearchTavily**](RetrievalAPI.md#RetrievalSearchTavily) | **Post** /tavily/search | The same search in Tavily&#39;s shape — point a Tavily client&#39;s base URL here.
 [**RetrievalVideoTranscript**](RetrievalAPI.md#RetrievalVideoTranscript) | **Post** /v1/video/transcript | What a video or audio recording says — a link or a file on this machine.
 
 
@@ -417,6 +420,205 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## RetrievalSearchSearxng
+
+> RetrievalSearchSearxng200Response RetrievalSearchSearxng(ctx).Q(q).Format(format).TimeRange(timeRange).Language(language).Execute()
+
+The same search in SearXNG's JSON shape — point a tool that speaks SearXNG here unchanged.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	q := "q_example" // string | 
+	format := "format_example" // string |  (optional) (default to "json")
+	timeRange := "timeRange_example" // string |  (optional)
+	language := "language_example" // string |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.RetrievalAPI.RetrievalSearchSearxng(context.Background()).Q(q).Format(format).TimeRange(timeRange).Language(language).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `RetrievalAPI.RetrievalSearchSearxng``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `RetrievalSearchSearxng`: RetrievalSearchSearxng200Response
+	fmt.Fprintf(os.Stdout, "Response from `RetrievalAPI.RetrievalSearchSearxng`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiRetrievalSearchSearxngRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **q** | **string** |  | 
+ **format** | **string** |  | [default to &quot;json&quot;]
+ **timeRange** | **string** |  | 
+ **language** | **string** |  | 
+
+### Return type
+
+[**RetrievalSearchSearxng200Response**](RetrievalSearchSearxng200Response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## RetrievalSearchStatus
+
+> SearchStatus RetrievalSearchStatus(ctx).Execute()
+
+The search router's state — every engine in the order it would ask them, each with its record and budget.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.RetrievalAPI.RetrievalSearchStatus(context.Background()).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `RetrievalAPI.RetrievalSearchStatus``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `RetrievalSearchStatus`: SearchStatus
+	fmt.Fprintf(os.Stdout, "Response from `RetrievalAPI.RetrievalSearchStatus`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiRetrievalSearchStatusRequest struct via the builder pattern
+
+
+### Return type
+
+[**SearchStatus**](SearchStatus.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## RetrievalSearchTavily
+
+> RetrievalSearchTavily200Response RetrievalSearchTavily(ctx).RetrievalSearchTavilyRequest(retrievalSearchTavilyRequest).Execute()
+
+The same search in Tavily's shape — point a Tavily client's base URL here.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	retrievalSearchTavilyRequest := *openapiclient.NewRetrievalSearchTavilyRequest("Query_example") // RetrievalSearchTavilyRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.RetrievalAPI.RetrievalSearchTavily(context.Background()).RetrievalSearchTavilyRequest(retrievalSearchTavilyRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `RetrievalAPI.RetrievalSearchTavily``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `RetrievalSearchTavily`: RetrievalSearchTavily200Response
+	fmt.Fprintf(os.Stdout, "Response from `RetrievalAPI.RetrievalSearchTavily`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiRetrievalSearchTavilyRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **retrievalSearchTavilyRequest** | [**RetrievalSearchTavilyRequest**](RetrievalSearchTavilyRequest.md) |  | 
+
+### Return type
+
+[**RetrievalSearchTavily200Response**](RetrievalSearchTavily200Response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

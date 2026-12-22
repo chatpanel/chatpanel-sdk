@@ -61,6 +61,33 @@ void main() {
       // TODO
     });
 
+    // The same search in SearXNG's JSON shape — point a tool that speaks SearXNG here unchanged.
+    //
+    // A thin door over `POST /v1/search` (the same router, redaction and budgets): `q`, `format=json` (the only format), `time_range` (day/week/month/year) and `language`. Answers `{ query, number_of_results, results: [{ url, title, content, engine, engines, score, category }], answers, corrections, infoboxes, suggestions, unresponsive_engines }`. 
+    //
+    //Future<RetrievalSearchSearxng200Response> retrievalSearchSearxng(String q, { String format, String timeRange, String language }) async
+    test('test retrievalSearchSearxng', () async {
+      // TODO
+    });
+
+    // The search router's state — every engine in the order it would ask them, each with its record and budget.
+    //
+    // Since gateway 0.233.0 every search goes through one router (one ranking for SearXNG, the results pages and the person's search APIs): the engines that keep coming back with results on this machine first, the person's pinned engines above them, each provider's budget deciding only whether it can be asked now. This is that state: `engines` in the order the router takes them — `pinned` or Auto, `score`, `success` (share of recent searches with usable results), `ms` (typical latency), `lastFailure`, and for a provider `windows` (cap, used and headroom per second/minute/hour) and `allowance` (left this period, its limit, `resetAt`, and `source`: `provider` when its usage answer said so, `counted` when counted here). Counts and names only — never a key, never a query. 
+    //
+    //Future<SearchStatus> retrievalSearchStatus() async
+    test('test retrievalSearchStatus', () async {
+      // TODO
+    });
+
+    // The same search in Tavily's shape — point a Tavily client's base URL here.
+    //
+    // A thin door over `POST /v1/search`: `query`, `max_results` (1–20, default 5), `include_raw_content` (the top pages read, up to 5), `time_range` or `days`. Answers `{ query, answer: null, images: [], results: [{ title, url, content, score, raw_content }], response_time }`. No Tavily key is needed or used: the person's own engines answer. 
+    //
+    //Future<RetrievalSearchTavily200Response> retrievalSearchTavily(RetrievalSearchTavilyRequest retrievalSearchTavilyRequest) async
+    test('test retrievalSearchTavily', () async {
+      // TODO
+    });
+
     // What a video or audio recording says — a link or a file on this machine.
     //
     // Its captions when its site has them; else its sound, taken with `ffmpeg` (or macOS's own converter) and, for a site whose player hides it, `yt-dlp` when installed, through this gateway's speech-to-text. The sound is deleted once heard; the transcript stays in memory for half an hour. One recording is transcribed at a time. Past `waitMs` the answer is 202 with how far it is, and the same request again is the same job. Links are public web only. A `path` is a read on this machine: 403 to anyone but the owner's own client on it. 

@@ -19,7 +19,7 @@ part 'web_search_result.g.dart';
 /// * [snippet] 
 /// * [engine] - The engine that produced it (SearXNG: the first of `engines`; serp: the engine asked — `duckduckgo`, `startpage`, `bing`, or `api:<id>` for a search API such as `api:exa`). Since gateway 0.79.0 every result carries it; the provider id when nothing finer is known.
 /// * [via] - The kind of door it came through: `gateway` · `searxng` · `api` (a search API) · `page` (a results page read) · `browser` (the person's own browser). A client meeting a value it does not know shows it as it is. Since gateway 0.79.0.
-/// * [engines] - SearXNG: every engine that returned it.
+/// * [engines] - Every engine that returned it — SearXNG's own, or (since gateway 0.233.0) the engines a fan-out asked.
 /// * [score] - SearXNG's fused score.
 /// * [publishedDate] 
 /// * [read] - Present for the top `read` results.
@@ -45,7 +45,7 @@ abstract class WebSearchResult implements Built<WebSearchResult, WebSearchResult
   @BuiltValueField(wireName: r'via')
   String? get via;
 
-  /// SearXNG: every engine that returned it.
+  /// Every engine that returned it — SearXNG's own, or (since gateway 0.233.0) the engines a fan-out asked.
   @BuiltValueField(wireName: r'engines')
   BuiltList<String>? get engines;
 

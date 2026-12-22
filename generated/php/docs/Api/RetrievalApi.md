@@ -12,6 +12,9 @@ All URIs are relative to http://127.0.0.1:4320, except if the operation defines 
 | [**retrievalReadAlias()**](RetrievalApi.md#retrievalReadAlias) | **GET** /v1/read/{url} | The r.jina.ai-shaped alias — &#x60;GET /v1/read/https://…&#x60; — for clients that already speak it. |
 | [**retrievalSearch()**](RetrievalApi.md#retrievalSearch) | **POST** /v1/search | Search the web through the provider this gateway is configured with; optionally read the top results in the same request. |
 | [**retrievalSearchAlias()**](RetrievalApi.md#retrievalSearchAlias) | **GET** /v1/search/{q} | The s.jina.ai-shaped alias — &#x60;GET /v1/search/&lt;query&gt;&#x60; — the top results WITH their content. |
+| [**retrievalSearchSearxng()**](RetrievalApi.md#retrievalSearchSearxng) | **GET** /search | The same search in SearXNG&#39;s JSON shape — point a tool that speaks SearXNG here unchanged. |
+| [**retrievalSearchStatus()**](RetrievalApi.md#retrievalSearchStatus) | **GET** /v1/search | The search router&#39;s state — every engine in the order it would ask them, each with its record and budget. |
+| [**retrievalSearchTavily()**](RetrievalApi.md#retrievalSearchTavily) | **POST** /tavily/search | The same search in Tavily&#39;s shape — point a Tavily client&#39;s base URL here. |
 | [**retrievalVideoTranscript()**](RetrievalApi.md#retrievalVideoTranscript) | **POST** /v1/video/transcript | What a video or audio recording says — a link or a file on this machine. |
 
 
@@ -375,6 +378,189 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `retrievalSearchSearxng()`
+
+```php
+retrievalSearchSearxng($q, $format, $time_range, $language): \ChatPanelSdk\Model\RetrievalSearchSearxng200Response
+```
+
+The same search in SearXNG's JSON shape — point a tool that speaks SearXNG here unchanged.
+
+A thin door over `POST /v1/search` (the same router, redaction and budgets): `q`, `format=json` (the only format), `time_range` (day/week/month/year) and `language`. Answers `{ query, number_of_results, results: [{ url, title, content, engine, engines, score, category }], answers, corrections, infoboxes, suggestions, unresponsive_engines }`.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: gatewayToken
+$config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new ChatPanelSdk\Api\RetrievalApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$q = 'q_example'; // string
+$format = 'json'; // string
+$time_range = 'time_range_example'; // string
+$language = 'language_example'; // string
+
+try {
+    $result = $apiInstance->retrievalSearchSearxng($q, $format, $time_range, $language);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling RetrievalApi->retrievalSearchSearxng: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **q** | **string**|  | |
+| **format** | **string**|  | [optional] [default to &#39;json&#39;] |
+| **time_range** | **string**|  | [optional] |
+| **language** | **string**|  | [optional] |
+
+### Return type
+
+[**\ChatPanelSdk\Model\RetrievalSearchSearxng200Response**](../Model/RetrievalSearchSearxng200Response.md)
+
+### Authorization
+
+[gatewayToken](../../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `retrievalSearchStatus()`
+
+```php
+retrievalSearchStatus(): \ChatPanelSdk\Model\SearchStatus
+```
+
+The search router's state — every engine in the order it would ask them, each with its record and budget.
+
+Since gateway 0.233.0 every search goes through one router (one ranking for SearXNG, the results pages and the person's search APIs): the engines that keep coming back with results on this machine first, the person's pinned engines above them, each provider's budget deciding only whether it can be asked now. This is that state: `engines` in the order the router takes them — `pinned` or Auto, `score`, `success` (share of recent searches with usable results), `ms` (typical latency), `lastFailure`, and for a provider `windows` (cap, used and headroom per second/minute/hour) and `allowance` (left this period, its limit, `resetAt`, and `source`: `provider` when its usage answer said so, `counted` when counted here). Counts and names only — never a key, never a query.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: gatewayToken
+$config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new ChatPanelSdk\Api\RetrievalApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+
+try {
+    $result = $apiInstance->retrievalSearchStatus();
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling RetrievalApi->retrievalSearchStatus: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**\ChatPanelSdk\Model\SearchStatus**](../Model/SearchStatus.md)
+
+### Authorization
+
+[gatewayToken](../../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `retrievalSearchTavily()`
+
+```php
+retrievalSearchTavily($retrieval_search_tavily_request): \ChatPanelSdk\Model\RetrievalSearchTavily200Response
+```
+
+The same search in Tavily's shape — point a Tavily client's base URL here.
+
+A thin door over `POST /v1/search`: `query`, `max_results` (1–20, default 5), `include_raw_content` (the top pages read, up to 5), `time_range` or `days`. Answers `{ query, answer: null, images: [], results: [{ title, url, content, score, raw_content }], response_time }`. No Tavily key is needed or used: the person's own engines answer.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: gatewayToken
+$config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new ChatPanelSdk\Api\RetrievalApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$retrieval_search_tavily_request = new \ChatPanelSdk\Model\RetrievalSearchTavilyRequest(); // \ChatPanelSdk\Model\RetrievalSearchTavilyRequest
+
+try {
+    $result = $apiInstance->retrievalSearchTavily($retrieval_search_tavily_request);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling RetrievalApi->retrievalSearchTavily: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **retrieval_search_tavily_request** | [**\ChatPanelSdk\Model\RetrievalSearchTavilyRequest**](../Model/RetrievalSearchTavilyRequest.md)|  | |
+
+### Return type
+
+[**\ChatPanelSdk\Model\RetrievalSearchTavily200Response**](../Model/RetrievalSearchTavily200Response.md)
+
+### Authorization
+
+[gatewayToken](../../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

@@ -98,6 +98,42 @@ func Test_chatpanel_RetrievalAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test RetrievalAPIService RetrievalSearchSearxng", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.RetrievalAPI.RetrievalSearchSearxng(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test RetrievalAPIService RetrievalSearchStatus", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.RetrievalAPI.RetrievalSearchStatus(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test RetrievalAPIService RetrievalSearchTavily", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.RetrievalAPI.RetrievalSearchTavily(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test RetrievalAPIService RetrievalVideoTranscript", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

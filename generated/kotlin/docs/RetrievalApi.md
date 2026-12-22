@@ -10,6 +10,9 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**retrievalReadAlias**](RetrievalApi.md#retrievalReadAlias) | **GET** /v1/read/{url} | The r.jina.ai-shaped alias — &#x60;GET /v1/read/https://…&#x60; — for clients that already speak it. |
 | [**retrievalSearch**](RetrievalApi.md#retrievalSearch) | **POST** /v1/search | Search the web through the provider this gateway is configured with; optionally read the top results in the same request. |
 | [**retrievalSearchAlias**](RetrievalApi.md#retrievalSearchAlias) | **GET** /v1/search/{q} | The s.jina.ai-shaped alias — &#x60;GET /v1/search/&lt;query&gt;&#x60; — the top results WITH their content. |
+| [**retrievalSearchSearxng**](RetrievalApi.md#retrievalSearchSearxng) | **GET** /search | The same search in SearXNG&#39;s JSON shape — point a tool that speaks SearXNG here unchanged. |
+| [**retrievalSearchStatus**](RetrievalApi.md#retrievalSearchStatus) | **GET** /v1/search | The search router&#39;s state — every engine in the order it would ask them, each with its record and budget. |
+| [**retrievalSearchTavily**](RetrievalApi.md#retrievalSearchTavily) | **POST** /tavily/search | The same search in Tavily&#39;s shape — point a Tavily client&#39;s base URL here. |
 | [**retrievalVideoTranscript**](RetrievalApi.md#retrievalVideoTranscript) | **POST** /v1/video/transcript | What a video or audio recording says — a link or a file on this machine. |
 
 
@@ -341,6 +344,171 @@ apiInstance.accessTokenProvider = { "" }
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a id="retrievalSearchSearxng"></a>
+# **retrievalSearchSearxng**
+> RetrievalSearchSearxng200Response retrievalSearchSearxng(q, format, timeRange, language)
+
+The same search in SearXNG&#39;s JSON shape — point a tool that speaks SearXNG here unchanged.
+
+A thin door over &#x60;POST /v1/search&#x60; (the same router, redaction and budgets): &#x60;q&#x60;, &#x60;format&#x3D;json&#x60; (the only format), &#x60;time_range&#x60; (day/week/month/year) and &#x60;language&#x60;. Answers &#x60;{ query, number_of_results, results: [{ url, title, content, engine, engines, score, category }], answers, corrections, infoboxes, suggestions, unresponsive_engines }&#x60;. 
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = RetrievalApi()
+val q : kotlin.String = q_example // kotlin.String | 
+val format : kotlin.String = format_example // kotlin.String | 
+val timeRange : kotlin.String = timeRange_example // kotlin.String | 
+val language : kotlin.String = language_example // kotlin.String | 
+try {
+    val result : RetrievalSearchSearxng200Response = apiInstance.retrievalSearchSearxng(q, format, timeRange, language)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling RetrievalApi#retrievalSearchSearxng")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling RetrievalApi#retrievalSearchSearxng")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **q** | **kotlin.String**|  | |
+| **format** | **kotlin.String**|  | [optional] [default to Format.json] [enum: json] |
+| **timeRange** | **kotlin.String**|  | [optional] [enum: day, week, month, year] |
+| **language** | **kotlin.String**|  | [optional] |
+
+### Return type
+
+[**RetrievalSearchSearxng200Response**](RetrievalSearchSearxng200Response.md)
+
+### Authorization
+
+
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a id="retrievalSearchStatus"></a>
+# **retrievalSearchStatus**
+> SearchStatus retrievalSearchStatus()
+
+The search router&#39;s state — every engine in the order it would ask them, each with its record and budget.
+
+Since gateway 0.233.0 every search goes through one router (one ranking for SearXNG, the results pages and the person&#39;s search APIs): the engines that keep coming back with results on this machine first, the person&#39;s pinned engines above them, each provider&#39;s budget deciding only whether it can be asked now. This is that state: &#x60;engines&#x60; in the order the router takes them — &#x60;pinned&#x60; or Auto, &#x60;score&#x60;, &#x60;success&#x60; (share of recent searches with usable results), &#x60;ms&#x60; (typical latency), &#x60;lastFailure&#x60;, and for a provider &#x60;windows&#x60; (cap, used and headroom per second/minute/hour) and &#x60;allowance&#x60; (left this period, its limit, &#x60;resetAt&#x60;, and &#x60;source&#x60;: &#x60;provider&#x60; when its usage answer said so, &#x60;counted&#x60; when counted here). Counts and names only — never a key, never a query. 
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = RetrievalApi()
+try {
+    val result : SearchStatus = apiInstance.retrievalSearchStatus()
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling RetrievalApi#retrievalSearchStatus")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling RetrievalApi#retrievalSearchStatus")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+[**SearchStatus**](SearchStatus.md)
+
+### Authorization
+
+
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+<a id="retrievalSearchTavily"></a>
+# **retrievalSearchTavily**
+> RetrievalSearchTavily200Response retrievalSearchTavily(retrievalSearchTavilyRequest)
+
+The same search in Tavily&#39;s shape — point a Tavily client&#39;s base URL here.
+
+A thin door over &#x60;POST /v1/search&#x60;: &#x60;query&#x60;, &#x60;max_results&#x60; (1–20, default 5), &#x60;include_raw_content&#x60; (the top pages read, up to 5), &#x60;time_range&#x60; or &#x60;days&#x60;. Answers &#x60;{ query, answer: null, images: [], results: [{ title, url, content, score, raw_content }], response_time }&#x60;. No Tavily key is needed or used: the person&#39;s own engines answer. 
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = RetrievalApi()
+val retrievalSearchTavilyRequest : RetrievalSearchTavilyRequest =  // RetrievalSearchTavilyRequest | 
+try {
+    val result : RetrievalSearchTavily200Response = apiInstance.retrievalSearchTavily(retrievalSearchTavilyRequest)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling RetrievalApi#retrievalSearchTavily")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling RetrievalApi#retrievalSearchTavily")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **retrievalSearchTavilyRequest** | [**RetrievalSearchTavilyRequest**](RetrievalSearchTavilyRequest.md)|  | |
+
+### Return type
+
+[**RetrievalSearchTavily200Response**](RetrievalSearchTavily200Response.md)
+
+### Authorization
+
+
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 <a id="retrievalVideoTranscript"></a>

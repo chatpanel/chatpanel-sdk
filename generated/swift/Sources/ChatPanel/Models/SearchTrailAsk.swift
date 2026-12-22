@@ -12,8 +12,13 @@ public struct SearchTrailAsk: Sendable, Codable, Hashable {
     public static let foundRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
     /** The engine or provider asked — `searxng`, `serp`, `duckduckgo`, `startpage`, `bing`, `api:<id>`. */
     public var id: String
-    /** `answered` · `empty` (answered, found nothing) · `refused` (a refusing status, a timeout or no answer at all). */
+    /** `answered` · `empty` (answered, found nothing) · `refused` (a refusing status, a timeout or no answer at all) · `cancelled` (a fan-out had its answer first; since gateway 0.233.0). */
     public var outcome: String
+    /** Why it refused: `rate-limit` · `quota` · `key` · `challenge` (a bot check) · `js-only` · `blocked` · `timeout` · `network` · `server` · `paced` (held back at its own cap). Since gateway 0.233.0. */
+    public var reason: String?
+    /** `browser` when the results page was read in a browser. */
+    public var via: String?
+    public var ms: Double?
     /** How many results it returned. */
     public var found: Int?
     /** The HTTP status of a refusal (429, 403, …), when there was one. */
@@ -23,9 +28,12 @@ public struct SearchTrailAsk: Sendable, Codable, Hashable {
     /** It failed at the network — no status at all. */
     public var network: Bool?
 
-    public init(id: String, outcome: String, found: Int? = nil, status: Int? = nil, timedOut: Bool? = nil, network: Bool? = nil) {
+    public init(id: String, outcome: String, reason: String? = nil, via: String? = nil, ms: Double? = nil, found: Int? = nil, status: Int? = nil, timedOut: Bool? = nil, network: Bool? = nil) {
         self.id = id
         self.outcome = outcome
+        self.reason = reason
+        self.via = via
+        self.ms = ms
         self.found = found
         self.status = status
         self.timedOut = timedOut
@@ -35,6 +43,9 @@ public struct SearchTrailAsk: Sendable, Codable, Hashable {
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case id
         case outcome
+        case reason
+        case via
+        case ms
         case found
         case status
         case timedOut
@@ -47,6 +58,9 @@ public struct SearchTrailAsk: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encode(outcome, forKey: .outcome)
+        try container.encodeIfPresent(reason, forKey: .reason)
+        try container.encodeIfPresent(via, forKey: .via)
+        try container.encodeIfPresent(ms, forKey: .ms)
         try container.encodeIfPresent(found, forKey: .found)
         try container.encodeIfPresent(status, forKey: .status)
         try container.encodeIfPresent(timedOut, forKey: .timedOut)

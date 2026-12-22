@@ -14,6 +14,7 @@
 | **provider** | **String** |  |  |
 | **ms** | **Float** |  |  |
 | **trail** | [**SearchTrail**](SearchTrail.md) |  | [optional] |
+| **fanout** | [**WebSearchResponseFanout**](WebSearchResponseFanout.md) |  | [optional] |
 
 ## Example
 
@@ -30,7 +31,8 @@ instance = ChatPanel::WebSearchResponse.new(
   query: null,
   provider: null,
   ms: null,
-  trail: null
+  trail: null,
+  fanout: null
 )
 ```
 

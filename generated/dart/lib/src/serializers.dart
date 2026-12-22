@@ -383,6 +383,12 @@ import 'package:chatpanel/src/model/restore_item.dart';
 import 'package:chatpanel/src/model/retrieval_read_alias200_response.dart';
 import 'package:chatpanel/src/model/retrieval_search_alias200_response.dart';
 import 'package:chatpanel/src/model/retrieval_search_alias200_response_data_inner.dart';
+import 'package:chatpanel/src/model/retrieval_search_searxng200_response.dart';
+import 'package:chatpanel/src/model/retrieval_search_searxng200_response_results_inner.dart';
+import 'package:chatpanel/src/model/retrieval_search_tavily200_response.dart';
+import 'package:chatpanel/src/model/retrieval_search_tavily200_response_results_inner.dart';
+import 'package:chatpanel/src/model/retrieval_search_tavily_request.dart';
+import 'package:chatpanel/src/model/retrieval_search_tavily_request_include_raw_content.dart';
 import 'package:chatpanel/src/model/routine.dart';
 import 'package:chatpanel/src/model/routine_budget.dart';
 import 'package:chatpanel/src/model/routine_create.dart';
@@ -411,6 +417,10 @@ import 'package:chatpanel/src/model/search_filters.dart';
 import 'package:chatpanel/src/model/search_hit.dart';
 import 'package:chatpanel/src/model/search_request.dart';
 import 'package:chatpanel/src/model/search_response.dart';
+import 'package:chatpanel/src/model/search_status.dart';
+import 'package:chatpanel/src/model/search_status_engines_inner.dart';
+import 'package:chatpanel/src/model/search_status_engines_inner_allowance.dart';
+import 'package:chatpanel/src/model/search_status_engines_inner_windows_value.dart';
 import 'package:chatpanel/src/model/search_trail.dart';
 import 'package:chatpanel/src/model/search_trail_ask.dart';
 import 'package:chatpanel/src/model/search_trail_resting.dart';
@@ -475,6 +485,7 @@ import 'package:chatpanel/src/model/video_transcript_running.dart';
 import 'package:chatpanel/src/model/voice_embed200_response.dart';
 import 'package:chatpanel/src/model/web_search_request.dart';
 import 'package:chatpanel/src/model/web_search_response.dart';
+import 'package:chatpanel/src/model/web_search_response_fanout.dart';
 import 'package:chatpanel/src/model/web_search_result.dart';
 import 'package:chatpanel/src/model/who_am_i.dart';
 
@@ -850,6 +861,12 @@ part 'serializers.g.dart';
   RetrievalReadAlias200Response,
   RetrievalSearchAlias200Response,
   RetrievalSearchAlias200ResponseDataInner,
+  RetrievalSearchSearxng200Response,
+  RetrievalSearchSearxng200ResponseResultsInner,
+  RetrievalSearchTavily200Response,
+  RetrievalSearchTavily200ResponseResultsInner,
+  RetrievalSearchTavilyRequest,
+  RetrievalSearchTavilyRequestIncludeRawContent,
   Routine,
   RoutineBudget,
   RoutineCreate,
@@ -878,6 +895,10 @@ part 'serializers.g.dart';
   SearchHit,
   SearchRequest,
   SearchResponse,$SearchResponse,
+  SearchStatus,
+  SearchStatusEnginesInner,
+  SearchStatusEnginesInnerAllowance,
+  SearchStatusEnginesInnerWindowsValue,
   SearchTrail,
   SearchTrailAsk,
   SearchTrailResting,
@@ -942,6 +963,7 @@ part 'serializers.g.dart';
   VoiceEmbed200Response,
   WebSearchRequest,
   WebSearchResponse,
+  WebSearchResponseFanout,
   WebSearchResult,
   WhoAmI,
 ])
@@ -1041,6 +1063,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbAddResponseAddedInner)]),
         () => ListBuilder<KbAddResponseAddedInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltMap, [FullType(String), FullType(SearchStatusEnginesInnerWindowsValue)]),
+        () => MapBuilder<String, SearchStatusEnginesInnerWindowsValue>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(LinkApproval)]),
@@ -1155,6 +1181,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<ChatMessage>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(BuiltList, [FullType(String)])]),
+        () => ListBuilder<BuiltList<String>>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbGraphResponsePathInner)]),
         () => ListBuilder<KbGraphResponsePathInner>(),
       )
@@ -1197,6 +1227,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbPageStripPagesInner)]),
         () => ListBuilder<KbPageStripPagesInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(JsonObject)]),
+        () => ListBuilder<JsonObject>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(FusionListFusionsInnerMembersInner)]),
@@ -1281,6 +1315,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbWholeGraphNodesInner)]),
         () => ListBuilder<KbWholeGraphNodesInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(RetrievalSearchTavily200ResponseResultsInner)]),
+        () => ListBuilder<RetrievalSearchTavily200ResponseResultsInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(TaskChoice)]),
@@ -1427,6 +1465,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<PushEventsResponseRejectedInner>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(SearchStatusEnginesInner)]),
+        () => ListBuilder<SearchStatusEnginesInner>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(RuntimePluginsEnginesInner)]),
         () => ListBuilder<RuntimePluginsEnginesInner>(),
       )
@@ -1457,6 +1499,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(WebSearchResult)]),
         () => ListBuilder<WebSearchResult>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(RetrievalSearchSearxng200ResponseResultsInner)]),
+        () => ListBuilder<RetrievalSearchSearxng200ResponseResultsInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbWordCountFormsInner)]),

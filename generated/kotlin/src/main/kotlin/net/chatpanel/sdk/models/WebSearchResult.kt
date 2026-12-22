@@ -37,7 +37,7 @@ import com.squareup.moshi.JsonClass
  * @param snippet 
  * @param engine The engine that produced it (SearXNG: the first of `engines`; serp: the engine asked — `duckduckgo`, `startpage`, `bing`, or `api:<id>` for a search API such as `api:exa`). Since gateway 0.79.0 every result carries it; the provider id when nothing finer is known.
  * @param via The kind of door it came through: `gateway` · `searxng` · `api` (a search API) · `page` (a results page read) · `browser` (the person's own browser). A client meeting a value it does not know shows it as it is. Since gateway 0.79.0.
- * @param engines SearXNG: every engine that returned it.
+ * @param engines Every engine that returned it — SearXNG's own, or (since gateway 0.233.0) the engines a fan-out asked.
  * @param score SearXNG's fused score.
  * @param publishedDate 
  * @param read Present for the top `read` results.
@@ -66,7 +66,7 @@ data class WebSearchResult (
     @Json(name = "via")
     val via: kotlin.String? = null,
 
-    /* SearXNG: every engine that returned it. */
+    /* Every engine that returned it — SearXNG's own, or (since gateway 0.233.0) the engines a fan-out asked. */
     @Json(name = "engines")
     val engines: kotlin.collections.List<kotlin.String>? = null,
 

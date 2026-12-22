@@ -28,6 +28,7 @@ import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.WebSearchResponse
 import net.chatpanel.sdk.models.SearchTrail
+import net.chatpanel.sdk.models.WebSearchResponseFanout
 import net.chatpanel.sdk.models.WebSearchResult
 
 class WebSearchResponseTest : ShouldSpec() {
@@ -93,6 +94,12 @@ class WebSearchResponseTest : ShouldSpec() {
         should("test trail") {
             // uncomment below to test the property
             //modelInstance.trail shouldBe ("TODO")
+        }
+
+        // to test the property `fanout`
+        should("test fanout") {
+            // uncomment below to test the property
+            //modelInstance.fanout shouldBe ("TODO")
         }
 
     }

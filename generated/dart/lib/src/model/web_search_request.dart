@@ -20,6 +20,7 @@ part 'web_search_request.g.dart';
 /// * [read] - Read the top N results in this request.
 /// * [provider] - One of the providers `GET /v1/capabilities` lists for `search`; 404 otherwise.
 /// * [budgetMs] 
+/// * [fanout] - Ask several engines at once for this search: `auto` (when it pays — a question about today, a slow engine, a weak answer), `always`, `never`. Default: the person's setting (Auto). Since gateway 0.233.0.
 @BuiltValue()
 abstract class WebSearchRequest implements Built<WebSearchRequest, WebSearchRequestBuilder> {
   @BuiltValueField(wireName: r'q')
@@ -51,6 +52,11 @@ abstract class WebSearchRequest implements Built<WebSearchRequest, WebSearchRequ
 
   @BuiltValueField(wireName: r'budgetMs')
   num? get budgetMs;
+
+  /// Ask several engines at once for this search: `auto` (when it pays — a question about today, a slow engine, a weak answer), `always`, `never`. Default: the person's setting (Auto). Since gateway 0.233.0.
+  @BuiltValueField(wireName: r'fanout')
+  WebSearchRequestFanoutEnum? get fanout;
+  // enum fanoutEnum {  auto,  always,  never,  };
 
   WebSearchRequest._();
 
@@ -129,6 +135,13 @@ class _$WebSearchRequestSerializer implements PrimitiveSerializer<WebSearchReque
       yield serializers.serialize(
         object.budgetMs,
         specifiedType: const FullType(num),
+      );
+    }
+    if (object.fanout != null) {
+      yield r'fanout';
+      yield serializers.serialize(
+        object.fanout,
+        specifiedType: const FullType(WebSearchRequestFanoutEnum),
       );
     }
   }
@@ -217,6 +230,14 @@ class _$WebSearchRequestSerializer implements PrimitiveSerializer<WebSearchReque
           if (valueDes == null) continue;
           result.budgetMs = valueDes;
           break;
+        case r'fanout':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(WebSearchRequestFanoutEnum),
+          ) as WebSearchRequestFanoutEnum?;
+          if (valueDes == null) continue;
+          result.fanout = valueDes;
+          break;
         default:
           unhandled.add(key);
           unhandled.add(value);
@@ -265,5 +286,23 @@ class WebSearchRequestFreshnessEnum extends EnumClass {
 
   static BuiltSet<WebSearchRequestFreshnessEnum> get values => _$webSearchRequestFreshnessEnumValues;
   static WebSearchRequestFreshnessEnum valueOf(String name) => _$webSearchRequestFreshnessEnumValueOf(name);
+}
+
+/// Ask several engines at once for this search: `auto` (when it pays — a question about today, a slow engine, a weak answer), `always`, `never`. Default: the person's setting (Auto). Since gateway 0.233.0.
+class WebSearchRequestFanoutEnum extends EnumClass {
+
+  @BuiltValueEnumConst(wireName: r'auto')
+  static const WebSearchRequestFanoutEnum auto = _$webSearchRequestFanoutEnum_auto;
+  @BuiltValueEnumConst(wireName: r'always')
+  static const WebSearchRequestFanoutEnum always = _$webSearchRequestFanoutEnum_always;
+  @BuiltValueEnumConst(wireName: r'never')
+  static const WebSearchRequestFanoutEnum never = _$webSearchRequestFanoutEnum_never;
+
+  static Serializer<WebSearchRequestFanoutEnum> get serializer => _$webSearchRequestFanoutEnumSerializer;
+
+  const WebSearchRequestFanoutEnum._(String name): super(name);
+
+  static BuiltSet<WebSearchRequestFanoutEnum> get values => _$webSearchRequestFanoutEnumValues;
+  static WebSearchRequestFanoutEnum valueOf(String name) => _$webSearchRequestFanoutEnumValueOf(name);
 }
 

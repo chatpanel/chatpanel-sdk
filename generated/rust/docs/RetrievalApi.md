@@ -10,6 +10,9 @@ Method | HTTP request | Description
 [**retrieval_read_alias**](RetrievalApi.md#retrieval_read_alias) | **GET** /v1/read/{url} | The r.jina.ai-shaped alias — `GET /v1/read/https://…` — for clients that already speak it.
 [**retrieval_search**](RetrievalApi.md#retrieval_search) | **POST** /v1/search | Search the web through the provider this gateway is configured with; optionally read the top results in the same request.
 [**retrieval_search_alias**](RetrievalApi.md#retrieval_search_alias) | **GET** /v1/search/{q} | The s.jina.ai-shaped alias — `GET /v1/search/<query>` — the top results WITH their content.
+[**retrieval_search_searxng**](RetrievalApi.md#retrieval_search_searxng) | **GET** /search | The same search in SearXNG's JSON shape — point a tool that speaks SearXNG here unchanged.
+[**retrieval_search_status**](RetrievalApi.md#retrieval_search_status) | **GET** /v1/search | The search router's state — every engine in the order it would ask them, each with its record and budget.
+[**retrieval_search_tavily**](RetrievalApi.md#retrieval_search_tavily) | **POST** /tavily/search | The same search in Tavily's shape — point a Tavily client's base URL here.
 [**retrieval_video_transcript**](RetrievalApi.md#retrieval_video_transcript) | **POST** /v1/video/transcript | What a video or audio recording says — a link or a file on this machine.
 
 
@@ -192,6 +195,96 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## retrieval_search_searxng
+
+> models::RetrievalSearchSearxng200Response retrieval_search_searxng(q, format, time_range, language)
+The same search in SearXNG's JSON shape — point a tool that speaks SearXNG here unchanged.
+
+A thin door over `POST /v1/search` (the same router, redaction and budgets): `q`, `format=json` (the only format), `time_range` (day/week/month/year) and `language`. Answers `{ query, number_of_results, results: [{ url, title, content, engine, engines, score, category }], answers, corrections, infoboxes, suggestions, unresponsive_engines }`. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**q** | **String** |  | [required] |
+**format** | Option<**String**> |  |  |[default to json]
+**time_range** | Option<**String**> |  |  |
+**language** | Option<**String**> |  |  |
+
+### Return type
+
+[**models::RetrievalSearchSearxng200Response**](retrieval_searchSearxng_200_response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## retrieval_search_status
+
+> models::SearchStatus retrieval_search_status()
+The search router's state — every engine in the order it would ask them, each with its record and budget.
+
+Since gateway 0.233.0 every search goes through one router (one ranking for SearXNG, the results pages and the person's search APIs): the engines that keep coming back with results on this machine first, the person's pinned engines above them, each provider's budget deciding only whether it can be asked now. This is that state: `engines` in the order the router takes them — `pinned` or Auto, `score`, `success` (share of recent searches with usable results), `ms` (typical latency), `lastFailure`, and for a provider `windows` (cap, used and headroom per second/minute/hour) and `allowance` (left this period, its limit, `resetAt`, and `source`: `provider` when its usage answer said so, `counted` when counted here). Counts and names only — never a key, never a query. 
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**models::SearchStatus**](SearchStatus.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## retrieval_search_tavily
+
+> models::RetrievalSearchTavily200Response retrieval_search_tavily(retrieval_search_tavily_request)
+The same search in Tavily's shape — point a Tavily client's base URL here.
+
+A thin door over `POST /v1/search`: `query`, `max_results` (1–20, default 5), `include_raw_content` (the top pages read, up to 5), `time_range` or `days`. Answers `{ query, answer: null, images: [], results: [{ title, url, content, score, raw_content }], response_time }`. No Tavily key is needed or used: the person's own engines answer. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**retrieval_search_tavily_request** | [**RetrievalSearchTavilyRequest**](RetrievalSearchTavilyRequest.md) |  | [required] |
+
+### Return type
+
+[**models::RetrievalSearchTavily200Response**](retrieval_searchTavily_200_response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

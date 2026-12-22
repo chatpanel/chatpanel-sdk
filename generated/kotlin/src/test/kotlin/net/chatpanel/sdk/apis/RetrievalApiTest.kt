@@ -36,6 +36,10 @@ import net.chatpanel.sdk.models.ReadRequest
 import net.chatpanel.sdk.models.ReadResponse
 import net.chatpanel.sdk.models.RetrievalReadAlias200Response
 import net.chatpanel.sdk.models.RetrievalSearchAlias200Response
+import net.chatpanel.sdk.models.RetrievalSearchSearxng200Response
+import net.chatpanel.sdk.models.RetrievalSearchTavily200Response
+import net.chatpanel.sdk.models.RetrievalSearchTavilyRequest
+import net.chatpanel.sdk.models.SearchStatus
 import net.chatpanel.sdk.models.VideoTranscriptRequest
 import net.chatpanel.sdk.models.VideoTranscriptResponse
 import net.chatpanel.sdk.models.VideoTranscriptRunning
@@ -95,6 +99,32 @@ class RetrievalApiTest : ShouldSpec() {
             //val q : kotlin.String = q_example // kotlin.String | The query, percent-encoded.
             //val read : kotlin.Int = 56 // kotlin.Int | 
             //val result : RetrievalSearchAlias200Response = apiInstance.retrievalSearchAlias(q, read)
+            //result shouldBe ("TODO")
+        }
+
+        // to test retrievalSearchSearxng
+        should("test retrievalSearchSearxng") {
+            // uncomment below to test retrievalSearchSearxng
+            //val q : kotlin.String = q_example // kotlin.String | 
+            //val format : kotlin.String = format_example // kotlin.String | 
+            //val timeRange : kotlin.String = timeRange_example // kotlin.String | 
+            //val language : kotlin.String = language_example // kotlin.String | 
+            //val result : RetrievalSearchSearxng200Response = apiInstance.retrievalSearchSearxng(q, format, timeRange, language)
+            //result shouldBe ("TODO")
+        }
+
+        // to test retrievalSearchStatus
+        should("test retrievalSearchStatus") {
+            // uncomment below to test retrievalSearchStatus
+            //val result : SearchStatus = apiInstance.retrievalSearchStatus()
+            //result shouldBe ("TODO")
+        }
+
+        // to test retrievalSearchTavily
+        should("test retrievalSearchTavily") {
+            // uncomment below to test retrievalSearchTavily
+            //val retrievalSearchTavilyRequest : RetrievalSearchTavilyRequest =  // RetrievalSearchTavilyRequest | 
+            //val result : RetrievalSearchTavily200Response = apiInstance.retrievalSearchTavily(retrievalSearchTavilyRequest)
             //result shouldBe ("TODO")
         }
 

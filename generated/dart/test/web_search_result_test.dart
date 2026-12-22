@@ -39,7 +39,7 @@ void main() {
       // TODO
     });
 
-    // SearXNG: every engine that returned it.
+    // Every engine that returned it — SearXNG's own, or (since gateway 0.233.0) the engines a fan-out asked.
     // BuiltList<String> engines
     test('to test the property `engines`', () async {
       // TODO

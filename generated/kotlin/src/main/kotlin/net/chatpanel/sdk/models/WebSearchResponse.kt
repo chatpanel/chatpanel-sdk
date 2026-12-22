@@ -24,6 +24,7 @@
 package net.chatpanel.sdk.models
 
 import net.chatpanel.sdk.models.SearchTrail
+import net.chatpanel.sdk.models.WebSearchResponseFanout
 import net.chatpanel.sdk.models.WebSearchResult
 
 import com.squareup.moshi.Json
@@ -42,6 +43,7 @@ import com.squareup.moshi.JsonClass
  * @param redacted Layer-1 redaction removed something from the query.
  * @param query The query as sent, when `redacted`.
  * @param trail 
+ * @param fanout 
  */
 
 
@@ -80,7 +82,10 @@ data class WebSearchResponse (
     val query: kotlin.String? = null,
 
     @Json(name = "trail")
-    val trail: SearchTrail? = null
+    val trail: SearchTrail? = null,
+
+    @Json(name = "fanout")
+    val fanout: WebSearchResponseFanout? = null
 
 ) {
 
