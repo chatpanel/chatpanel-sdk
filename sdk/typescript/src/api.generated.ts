@@ -107,7 +107,10 @@ export const OPERATIONS = {
   "capabilities.deleteKeptAudio": { id: "capabilities.deleteKeptAudio", method: "DELETE", path: "/v1/stt/kept", auth: "token", since: "0.230.0", stream: null, pathParams: [], queryParams: [] },
   "capabilities.rerank": { id: "capabilities.rerank", method: "POST", path: "/v1/rerank", auth: "open", since: "0.20.0", stream: null, pathParams: [], queryParams: [] },
   "capabilities.decide": { id: "capabilities.decide", method: "POST", path: "/v1/decide", auth: "open", since: "0.20.0", stream: null, pathParams: [], queryParams: [] },
+  "retrieval.searchStatus": { id: "retrieval.searchStatus", method: "GET", path: "/v1/search", auth: "open", since: "0.233.0", stream: null, pathParams: [], queryParams: [] },
   "retrieval.search": { id: "retrieval.search", method: "POST", path: "/v1/search", auth: "open", since: "0.15.0", stream: null, pathParams: [], queryParams: [] },
+  "retrieval.searchSearxng": { id: "retrieval.searchSearxng", method: "GET", path: "/search", auth: "open", since: "0.233.0", stream: null, pathParams: [], queryParams: ["q","format","time_range","language"] },
+  "retrieval.searchTavily": { id: "retrieval.searchTavily", method: "POST", path: "/tavily/search", auth: "open", since: "0.233.0", stream: null, pathParams: [], queryParams: [] },
   "retrieval.searchAlias": { id: "retrieval.searchAlias", method: "GET", path: "/v1/search/{q}", auth: "open", since: "0.15.0", stream: null, pathParams: ["q"], queryParams: ["read"] },
   "capabilities.embed": { id: "capabilities.embed", method: "POST", path: "/v1/embeddings", auth: "open", since: "0.101.0", stream: null, pathParams: [], queryParams: [] },
   "retrieval.extractContext": { id: "retrieval.extractContext", method: "POST", path: "/v1/extract/context", auth: "open", since: "0.102.0", stream: null, pathParams: [], queryParams: [] },
@@ -1021,9 +1024,57 @@ export class RuntimeApi {
 export class RetrievalApi {
   private readonly rt: Runtime;
   constructor(rt: Runtime) { this.rt = rt; }
+  /** The search router's state — every engine in the order it would ask them, each with its record and budget. Since gateway 0.233.0 every search goes through one router (one ranking for SearXNG, the results pages and the person's search APIs): the engines that keep coming back with results on this machine first, the person's pinned engines above them, each provider's budget deciding only whether it can be asked now. This is that state: `engines` in the order the router takes them — `pinned` or Auto, `score`, `success` (share of recent searches with usable results), `ms` (typical latency), `lastFailure`, and for a provider `windows` (cap, used and headroom per second/minute/hour) and `allowance` (left this period, its limit, `resetAt`, and `source`: `provider` when its usage answer said so, `counted` when counted here). Counts and names only — never a key, never a query. — Gateway 0.233.0+. */
+  searchStatus(opts?: RequestOptions): Promise<T.SearchStatus> {
+    return this.rt.request(OPERATIONS["retrieval.searchStatus"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
   /** Search the web through the provider this gateway is configured with; optionally read the top results in the same request. The `search` capability (docs/web-retrieval.md §4.1). Providers are listed by `GET /v1/capabilities`: `serp` (a results page fetched and read with the shared rules — no install, the default) and `searxng` (the user's own metasearch, preferred the moment it answers). `read: N` reads the top N results in parallel in this request, each carrying a §4.2 document under `read` — one round-trip instead of 1 + N; a page that will not be read keeps its snippet with `read.restricted.reason`. The query goes through layer-1 redaction (emails, cards, keys, dictionary terms — never the name detector) before it leaves; what was replaced is dropped and `redacted: true` says so; a query with nothing left is 400 `unsafe_query`. `freshness` and `lang` are honoured by SearXNG; `site` by both. `budgetMs` covers the search and its reads and is refused (503 `over_budget`) from the provider's record. `engines` names what was actually asked, so an empty list can be told from a blocked one. Since gateway 0.78.0 `serp` asks one built-in engine per search (DuckDuckGo, Startpage, Bing) plus any search API the person added in the gateway's settings (Exa, Brave, Tavily, Serper, SerpApi, Google Programmable Search, Jina, Mwmbl, or one they describe — keyed ones first); an engine that refuses rests for a while. Since gateway 0.79.0 every result is tagged with its `engine` and `via` (the kind of door it came through), and `trail` says what each provider and engine asked did and, when nothing came back, why — `nothing` (they answered, found nothing) reads differently from `blocked`, `resting` or `offline`. Both are optional: an older gateway sends neither. — Gateway 0.15.0+. */
   search(body: T.WebSearchRequest, opts?: RequestOptions): Promise<T.WebSearchResponse> {
     return this.rt.request(OPERATIONS["retrieval.search"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** The same search in SearXNG's JSON shape — point a tool that speaks SearXNG here unchanged. A thin door over `POST /v1/search` (the same router, redaction and budgets): `q`, `format=json` (the only format), `time_range` (day/week/month/year) and `language`. Answers `{ query, number_of_results, results: [{ url, title, content, engine, engines, score, category }], answers, corrections, infoboxes, suggestions, unresponsive_engines }`. — Gateway 0.233.0+. */
+  searchSearxng(query: { q: string; format?: "json"; time_range?: "day" | "week" | "month" | "year"; language?: string }, opts?: RequestOptions): Promise<{
+    query: string;
+    number_of_results: number;
+    results: Array<{
+      url: string;
+      title: string;
+      content: string;
+      engine?: string;
+      engines?: Array<string>;
+      score?: number;
+      category?: string;
+    }>;
+    answers?: Array<string>;
+    corrections?: Array<string>;
+    infoboxes?: Array<Record<string, never>>;
+    suggestions?: Array<string>;
+    unresponsive_engines?: Array<Array<string>>;
+  }> {
+    return this.rt.request(OPERATIONS["retrieval.searchSearxng"], { path: {  }, query: query, headers: opts?.headers, body: undefined, opts });
+  }
+  /** The same search in Tavily's shape — point a Tavily client's base URL here. A thin door over `POST /v1/search`: `query`, `max_results` (1–20, default 5), `include_raw_content` (the top pages read, up to 5), `time_range` or `days`. Answers `{ query, answer: null, images: [], results: [{ title, url, content, score, raw_content }], response_time }`. No Tavily key is needed or used: the person's own engines answer. — Gateway 0.233.0+. */
+  searchTavily(body: {
+    query: string;
+    max_results?: number;
+    include_raw_content?: boolean | "markdown" | "text";
+    time_range?: "day" | "week" | "month" | "year";
+    days?: number;
+  }, opts?: RequestOptions): Promise<{
+    query: string;
+    answer?: string;
+    images?: Array<string>;
+    follow_up_questions?: Array<string>;
+    response_time: number;
+    results: Array<{
+      title: string;
+      url: string;
+      content: string;
+      score: number;
+      raw_content?: string;
+    }>;
+  }> {
+    return this.rt.request(OPERATIONS["retrieval.searchTavily"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
   }
   /** The s.jina.ai-shaped alias — `GET /v1/search/<query>` — the top results WITH their content. Same search as `POST /v1/search` with `read: 5` (`?read=N`, 0–10, changes it), answered in the shape the shipped ChatPanel extension's *Web search API* engine already reads: `{ code, status, data: [{ url, title, description, content, publishedTime? }] }` where `content` is the page's Markdown when it was read and the snippet otherwise — nothing needs fetching on the client. A Bearer token is accepted and ignored. Since gateway 0.79.0 each item may carry `engine` and `via`, and the top level `trail`, exactly as `POST /v1/search` does (a Jina reader ignores them). — Gateway 0.15.0+. */
   searchAlias(q: string, query?: { read?: number }, opts?: RequestOptions): Promise<{

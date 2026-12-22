@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.88.0
+  version: 0.89.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -2405,6 +2405,29 @@ paths:
               schema: { $ref: '#/components/schemas/ErrorResponse' }
 
   /v1/search:
+    get:
+      operationId: retrieval.searchStatus
+      tags: [retrieval]
+      summary: The search router's state — every engine in the order it would ask them, each with its record and budget.
+      description: |
+        Since gateway 0.233.0 every search goes through one router (one ranking for SearXNG, the
+        results pages and the person's search APIs): the engines that keep coming back with
+        results on this machine first, the person's pinned engines above them, each provider's
+        budget deciding only whether it can be asked now. This is that state: `engines` in the
+        order the router takes them — `pinned` or Auto, `score`, `success` (share of recent
+        searches with usable results), `ms` (typical latency), `lastFailure`, and for a provider
+        `windows` (cap, used and headroom per second/minute/hour) and `allowance` (left this
+        period, its limit, `resetAt`, and `source`: `provider` when its usage answer said so,
+        `counted` when counted here). Counts and names only — never a key, never a query.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.233.0'
+      x-chatpanel-scope: nothing leaves the machine
+      responses:
+        '200':
+          description: The ranking and budgets.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SearchStatus' }
     post:
       operationId: retrieval.search
       tags: [retrieval]
@@ -2459,6 +2482,110 @@ paths:
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
         '504':
           description: The provider did not answer within the budget (`fetch_timeout`).
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+  /search:
+    get:
+      operationId: retrieval.searchSearxng
+      tags: [retrieval]
+      summary: The same search in SearXNG's JSON shape — point a tool that speaks SearXNG here unchanged.
+      description: |
+        A thin door over `POST /v1/search` (the same router, redaction and budgets): `q`,
+        `format=json` (the only format), `time_range` (day/week/month/year) and `language`.
+        Answers `{ query, number_of_results, results: [{ url, title, content, engine, engines,
+        score, category }], answers, corrections, infoboxes, suggestions, unresponsive_engines }`.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.233.0'
+      x-chatpanel-scope: the query (after layer-1 redaction), to the engines the router picks
+      parameters:
+        - { name: q, in: query, required: true, schema: { type: string, maxLength: 1024 } }
+        - { name: format, in: query, required: false, schema: { type: string, enum: [json], default: json } }
+        - { name: time_range, in: query, required: false, schema: { type: string, enum: [day, week, month, year] } }
+        - { name: language, in: query, required: false, schema: { type: string } }
+      responses:
+        '200':
+          description: SearXNG-shaped results.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [query, number_of_results, results]
+                properties:
+                  query: { type: string }
+                  number_of_results: { type: integer }
+                  results:
+                    type: array
+                    items:
+                      type: object
+                      required: [url, title, content]
+                      properties:
+                        url: { type: string }
+                        title: { type: string }
+                        content: { type: string }
+                        engine: { type: string }
+                        engines: { type: array, items: { type: string } }
+                        score: { type: number }
+                        category: { type: string }
+                  answers: { type: array, items: { type: string } }
+                  corrections: { type: array, items: { type: string } }
+                  infoboxes: { type: array, items: { type: object } }
+                  suggestions: { type: array, items: { type: string } }
+                  unresponsive_engines: { type: array, items: { type: array, items: { type: string } } }
+        '400':
+          description: Not `format=json`, or a bad query (`invalid_request`, `unsafe_query`).
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+  /tavily/search:
+    post:
+      operationId: retrieval.searchTavily
+      tags: [retrieval]
+      summary: The same search in Tavily's shape — point a Tavily client's base URL here.
+      description: |
+        A thin door over `POST /v1/search`: `query`, `max_results` (1–20, default 5),
+        `include_raw_content` (the top pages read, up to 5), `time_range` or `days`. Answers
+        `{ query, answer: null, images: [], results: [{ title, url, content, score, raw_content }],
+        response_time }`. No Tavily key is needed or used: the person's own engines answer.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.233.0'
+      x-chatpanel-scope: the query (after layer-1 redaction), to the engines the router picks; the top pages when include_raw_content
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [query]
+              properties:
+                query: { type: string }
+                max_results: { type: integer, minimum: 1, maximum: 20 }
+                include_raw_content: { oneOf: [{ type: boolean }, { type: string, enum: [markdown, text] }] }
+                time_range: { type: string, enum: [day, week, month, year] }
+                days: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: Tavily-shaped results.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [query, results, response_time]
+                properties:
+                  query: { type: string }
+                  answer: { type: string, nullable: true }
+                  images: { type: array, items: { type: string } }
+                  follow_up_questions: { type: array, items: { type: string }, nullable: true }
+                  response_time: { type: number }
+                  results:
+                    type: array
+                    items:
+                      type: object
+                      required: [title, url, content, score]
+                      properties:
+                        title: { type: string }
+                        url: { type: string }
+                        content: { type: string }
+                        score: { type: number }
+                        raw_content: { type: string, nullable: true }
+        '400':
+          description: A bad body (`invalid_request`, `unsafe_query`).
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
   /v1/search/{q}:
     get:
@@ -5909,6 +6036,7 @@ components:
         read: { type: integer, minimum: 0, maximum: 10, default: 0, description: "Read the top N results in this request." }
         provider: { type: string, description: "One of the providers `GET /v1/capabilities` lists for `search`; 404 otherwise." }
         budgetMs: { type: number, minimum: 0 }
+        fanout: { type: string, enum: [auto, always, never], description: "Ask several engines at once for this search: `auto` (when it pays — a question about today, a slow engine, a weak answer), `always`, `never`. Default: the person's setting (Auto). Since gateway 0.233.0." }
     WebSearchResult:
       type: object
       required: [rank, url, title, snippet]
@@ -5919,7 +6047,7 @@ components:
         snippet: { type: string }
         engine: { type: string, description: "The engine that produced it (SearXNG: the first of `engines`; serp: the engine asked — `duckduckgo`, `startpage`, `bing`, or `api:<id>` for a search API such as `api:exa`). Since gateway 0.79.0 every result carries it; the provider id when nothing finer is known." }
         via: { type: string, description: "The kind of door it came through: `gateway` · `searxng` · `api` (a search API) · `page` (a results page read) · `browser` (the person's own browser). A client meeting a value it does not know shows it as it is. Since gateway 0.79.0." }
-        engines: { type: array, items: { type: string }, description: "SearXNG: every engine that returned it." }
+        engines: { type: array, items: { type: string }, description: "Every engine that returned it — SearXNG's own, or (since gateway 0.233.0) the engines a fan-out asked." }
         score: { type: number, description: "SearXNG's fused score." }
         publishedDate: { type: string }
         read: { $ref: '#/components/schemas/ReadResponse', description: "Present for the top `read` results." }
@@ -5937,6 +6065,43 @@ components:
         provider: { type: string }
         ms: { type: number }
         trail: { $ref: '#/components/schemas/SearchTrail' }
+        fanout:
+          type: object
+          description: "Present when several engines were asked at once (since gateway 0.233.0): why (`fresh` · `slow` · `weak` · `always`) and which."
+          properties:
+            why: { type: string }
+            engines: { type: array, items: { type: string } }
+    SearchStatus:
+      type: object
+      x-chatpanel-since: '0.233.0'
+      required: [engines, order, fanout]
+      properties:
+        engines:
+          type: array
+          items:
+            type: object
+            required: [id, name, kind, enabled, pinned]
+            properties:
+              id: { type: string, description: "`searxng`, a results page (`bing`, `duckduckgo`…) or `api:<id>`." }
+              name: { type: string }
+              kind: { type: string }
+              enabled: { type: boolean }
+              pinned: { type: boolean, description: "The person put it here; otherwise its place is Auto (its score)." }
+              score: { type: number }
+              success: { type: number, minimum: 0, maximum: 1 }
+              searches: { type: integer }
+              ms: { type: number }
+              lastFailure: { type: string }
+              lastFailureAt: { type: integer, format: int64 }
+              windows: { type: object, additionalProperties: { type: object, properties: { cap: { type: integer }, used: { type: integer }, headroom: { type: integer }, source: { type: string, enum: [provider, declared] } } } }
+              allowance: { type: object, properties: { left: { type: integer }, limit: { type: integer }, resetAt: { type: integer, format: int64 }, source: { type: string, enum: [provider, counted] }, period: { type: string }, reserve: { type: boolean } } }
+              restingUntil: { type: integer, format: int64 }
+              reason: { type: string }
+        order: { type: array, items: { type: string }, description: "The person's pins, first to last." }
+        spread: { type: boolean }
+        fanout: { type: string, enum: [auto, always, never] }
+        resting: { type: array, items: { $ref: '#/components/schemas/SearchTrailResting' } }
+        searxng: { type: string, description: "`off` · `unknown` · `ready` · `down`." }
     SearchTrail:
       type: object
       x-chatpanel-since: '0.79.0'
@@ -5952,7 +6117,10 @@ components:
       required: [id, outcome]
       properties:
         id: { type: string, description: "The engine or provider asked — `searxng`, `serp`, `duckduckgo`, `startpage`, `bing`, `api:<id>`." }
-        outcome: { type: string, description: "`answered` · `empty` (answered, found nothing) · `refused` (a refusing status, a timeout or no answer at all)." }
+        outcome: { type: string, description: "`answered` · `empty` (answered, found nothing) · `refused` (a refusing status, a timeout or no answer at all) · `cancelled` (a fan-out had its answer first; since gateway 0.233.0)." }
+        reason: { type: string, description: "Why it refused: `rate-limit` · `quota` · `key` · `challenge` (a bot check) · `js-only` · `blocked` · `timeout` · `network` · `server` · `paced` (held back at its own cap). Since gateway 0.233.0." }
+        via: { type: string, description: "`browser` when the results page was read in a browser." }
+        ms: { type: number }
         found: { type: integer, minimum: 0, description: "How many results it returned." }
         status: { type: integer, description: "The HTTP status of a refusal (429, 403, …), when there was one." }
         timedOut: { type: boolean, description: "It did not answer within its share of the budget." }

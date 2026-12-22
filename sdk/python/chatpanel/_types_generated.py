@@ -419,6 +419,7 @@ class WebSearchRequest(TypedDict, total=False):
     read: NotRequired[int]  # Read the top N results in this request.
     provider: NotRequired[str]  # One of the providers `GET /v1/capabilities` lists for `search`; 404 otherwise.
     budgetMs: NotRequired[float]
+    fanout: NotRequired[Literal["auto", "always", "never"]]  # Ask several engines at once for this search: `auto` (when it pays — a question about today, a slow engine, a weak answer), `always`, `never`. Default: the person's setting (Auto). Since gateway 0.233.0.
 
 
 class WebSearchResult(TypedDict, total=False):
@@ -429,7 +430,7 @@ class WebSearchResult(TypedDict, total=False):
     snippet: str
     engine: NotRequired[str]  # The engine that produced it (SearXNG: the first of `engines`; serp: the engine asked — `duckduckgo`, `startpage`, `bing`, or `api:<id>` for a search API such as `api:exa`). Since gateway 0.79.0 every result carries it; the provider id when nothing finer is known.
     via: NotRequired[str]  # The kind of door it came through: `gateway` · `searxng` · `api` (a search API) · `page` (a results page read) · `browser` (the person's own browser). A client meeting a value it does not know shows it as it is. Since gateway 0.79.0.
-    engines: NotRequired[List[str]]  # SearXNG: every engine that returned it.
+    engines: NotRequired[List[str]]  # Every engine that returned it — SearXNG's own, or (since gateway 0.233.0) the engines a fan-out asked.
     score: NotRequired[float]  # SearXNG's fused score.
     publishedDate: NotRequired[str]
     read: NotRequired["ReadResponse"]  # Present for the top `read` results.
@@ -447,6 +448,17 @@ class WebSearchResponse(TypedDict, total=False):
     provider: str
     ms: float
     trail: NotRequired["SearchTrail"]
+    fanout: NotRequired[Dict[str, Any]]  # Present when several engines were asked at once (since gateway 0.233.0): why (`fresh` · `slow` · `weak` · `always`) and which.
+
+
+class SearchStatus(TypedDict, total=False):
+    """SearchStatus"""
+    engines: List[Dict[str, Any]]
+    order: List[str]  # The person's pins, first to last.
+    spread: NotRequired[bool]
+    fanout: Literal["auto", "always", "never"]
+    resting: NotRequired[List["SearchTrailResting"]]
+    searxng: NotRequired[str]  # `off` · `unknown` · `ready` · `down`.
 
 
 class SearchTrail(TypedDict, total=False):
@@ -459,7 +471,10 @@ class SearchTrail(TypedDict, total=False):
 class SearchTrailAsk(TypedDict, total=False):
     """SearchTrailAsk"""
     id: str  # The engine or provider asked — `searxng`, `serp`, `duckduckgo`, `startpage`, `bing`, `api:<id>`.
-    outcome: str  # `answered` · `empty` (answered, found nothing) · `refused` (a refusing status, a timeout or no answer at all).
+    outcome: str  # `answered` · `empty` (answered, found nothing) · `refused` (a refusing status, a timeout or no answer at all) · `cancelled` (a fan-out had its answer first; since gateway 0.233.0).
+    reason: NotRequired[str]  # Why it refused: `rate-limit` · `quota` · `key` · `challenge` (a bot check) · `js-only` · `blocked` · `timeout` · `network` · `server` · `paced` (held back at its own cap). Since gateway 0.233.0.
+    via: NotRequired[str]  # `browser` when the results page was read in a browser.
+    ms: NotRequired[float]
     found: NotRequired[int]  # How many results it returned.
     status: NotRequired[int]  # The HTTP status of a refusal (429, 403, …), when there was one.
     timedOut: NotRequired[bool]  # It did not answer within its share of the budget.

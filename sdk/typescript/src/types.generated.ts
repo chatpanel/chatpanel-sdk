@@ -602,6 +602,8 @@ export interface WebSearchRequest {
   /** One of the providers `GET /v1/capabilities` lists for `search`; 404 otherwise. */
   provider?: string;
   budgetMs?: number;
+  /** Ask several engines at once for this search: `auto` (when it pays — a question about today, a slow engine, a weak answer), `always`, `never`. Default: the person's setting (Auto). Since gateway 0.233.0. */
+  fanout?: "auto" | "always" | "never";
 }
 
 export interface WebSearchResult {
@@ -613,7 +615,7 @@ export interface WebSearchResult {
   engine?: string;
   /** The kind of door it came through: `gateway` · `searxng` · `api` (a search API) · `page` (a results page read) · `browser` (the person's own browser). A client meeting a value it does not know shows it as it is. Since gateway 0.79.0. */
   via?: string;
-  /** SearXNG: every engine that returned it. */
+  /** Every engine that returned it — SearXNG's own, or (since gateway 0.233.0) the engines a fan-out asked. */
   engines?: Array<string>;
   /** SearXNG's fused score. */
   score?: number;
@@ -638,6 +640,54 @@ export interface WebSearchResponse {
   provider: string;
   ms: number;
   trail?: SearchTrail;
+  /** Present when several engines were asked at once (since gateway 0.233.0): why (`fresh` · `slow` · `weak` · `always`) and which. */
+  fanout?: {
+    why?: string;
+    engines?: Array<string>;
+  };
+}
+
+export interface SearchStatus {
+  engines: Array<{
+    /** `searxng`, a results page (`bing`, `duckduckgo`…) or `api:<id>`. */
+    id: string;
+    name: string;
+    kind: string;
+    enabled: boolean;
+    /** The person put it here; otherwise its place is Auto (its score). */
+    pinned: boolean;
+    score?: number;
+    success?: number;
+    searches?: number;
+    ms?: number;
+    lastFailure?: string;
+    lastFailureAt?: number;
+    windows?: {
+      [key: string]: {
+        cap?: number;
+        used?: number;
+        headroom?: number;
+        source?: "provider" | "declared";
+      };
+    };
+    allowance?: {
+      left?: number;
+      limit?: number;
+      resetAt?: number;
+      source?: "provider" | "counted";
+      period?: string;
+      reserve?: boolean;
+    };
+    restingUntil?: number;
+    reason?: string;
+  }>;
+  /** The person's pins, first to last. */
+  order: Array<string>;
+  spread?: boolean;
+  fanout: "auto" | "always" | "never";
+  resting?: Array<SearchTrailResting>;
+  /** `off` · `unknown` · `ready` · `down`. */
+  searxng?: string;
 }
 
 /** What the search did — each provider and engine asked, what it did, which are resting — and how it ended. Optional on every response that carries it; an older gateway sends none. Since gateway 0.79.0. */
@@ -653,8 +703,13 @@ export interface SearchTrail {
 export interface SearchTrailAsk {
   /** The engine or provider asked — `searxng`, `serp`, `duckduckgo`, `startpage`, `bing`, `api:<id>`. */
   id: string;
-  /** `answered` · `empty` (answered, found nothing) · `refused` (a refusing status, a timeout or no answer at all). */
+  /** `answered` · `empty` (answered, found nothing) · `refused` (a refusing status, a timeout or no answer at all) · `cancelled` (a fan-out had its answer first; since gateway 0.233.0). */
   outcome: string;
+  /** Why it refused: `rate-limit` · `quota` · `key` · `challenge` (a bot check) · `js-only` · `blocked` · `timeout` · `network` · `server` · `paced` (held back at its own cap). Since gateway 0.233.0. */
+  reason?: string;
+  /** `browser` when the results page was read in a browser. */
+  via?: string;
+  ms?: number;
   /** How many results it returned. */
   found?: number;
   /** The HTTP status of a refusal (429, 403, …), when there was one. */
