@@ -1565,6 +1565,30 @@ SearchRequest = Dict[str, Any]
 
 SmartSearchRequest = Dict[str, Any]
 
+class FacetConstraints(TypedDict, total=False):
+    """Who, what was done, about what — matched against the facets stored with each meeting, chat and note (who spoke which line; whether a line decides, takes something on, asks, is left unanswered, pushes back, agrees, recommends, speaks from experience, raises a concern; the record's topics; what a line carries). They re-rank the keyword results (`boost`, the default) or keep only exact matches (`filter`); records the facets alone find join within the same filters. Never the only signal: a question with none is ranked as before."""
+    people: NotRequired[List[str]]  # Names as spoken (first or full).
+    self: NotRequired[bool]  # The person asking ("what did I promise").
+    says: NotRequired[List[Literal["decision", "commitment", "action", "question", "unanswered", "disagreement", "agreement", "recommendation", "experience", "concern"]]]
+    owes: NotRequired[bool]  # The people named owe something (an action item assigned to them).
+    topics: NotRequired[List[str]]
+    contains: NotRequired[List[Literal["link", "figure", "date", "code"]]]
+    kind: NotRequired[Literal["meeting", "chat", "note"]]
+    terms: NotRequired[List[str]]  # Words the matching line should carry.
+    mode: NotRequired[Literal["boost", "filter"]]
+
+
+class FacetsRead(TypedDict, total=False):
+    """The constraints the ranking used — the question's and the caller's together."""
+    people: NotRequired[List[str]]
+    self: NotRequired[bool]
+    says: NotRequired[List[str]]
+    topics: NotRequired[List[str]]
+    contains: NotRequired[List[str]]
+    kind: NotRequired[str]
+    mode: NotRequired[Literal["boost", "filter"]]
+
+
 class ResearchPlan(TypedDict, total=False):
     """How the question was framed — the typed plan the store was queried with."""
     intent: NotRequired[Literal["find", "latest", "earliest", "count", "group", "people", "list", "detail"]]
@@ -1595,6 +1619,7 @@ class ResearchRequest(TypedDict, total=False):
     previous: NotRequired["ResearchFollowUp"]
     model: NotRequired[str]  # A model id to read with (condense long records, check the evidence). Needs the gateway token; without one the parts are quoted as they are.
     excludeId: NotRequired[str]  # A record that is not evidence — the conversation asking.
+    facets: NotRequired[Union["FacetConstraints", bool]]  # Constraints of your own for finding and listing (who, which act, which topic), or `false` to leave them out. Omitted: the question is read for them.
 
 
 class ResearchResponse(TypedDict, total=False):
@@ -1626,6 +1651,7 @@ class SearchHit(TypedDict, total=False):
     type: NotRequired["RecordType"]
     date: NotRequired[int]
     snippet: NotRequired[str]
+    facetMatch: NotRequired[List[str]]  # Which facets this record matched (person, act, said-there, topic, kind) — when facets ranked the results.
 
 
 class SearchResponse(TypedDict, total=False):
@@ -1634,9 +1660,24 @@ class SearchResponse(TypedDict, total=False):
     size: NotRequired[int]
     newest: NotRequired[int]
     results: List["SearchHit"]
+    facets: NotRequired["FacetsRead"]
 
 
 SmartSearchResponse = Dict[str, Any]
+
+class RecordGuide(TypedDict, total=False):
+    """A record's guide (events record-guide.js). Each item carries `units`, the line indices it rests on."""
+    scope: NotRequired[Dict[str, Any]]
+    facets: NotRequired[List[Dict[str, Any]]]
+    decided: NotRequired[List[Dict[str, Any]]]
+    owed: NotRequired[List[Dict[str, Any]]]
+    disputed: NotRequired[List[Dict[str, Any]]]
+    open: NotRequired[List[Dict[str, Any]]]
+    drove: NotRequired[List[Dict[str, Any]]]
+    exchanges: NotRequired[List[Dict[str, Any]]]
+    drew: NotRequired[List[Dict[str, Any]]]
+    note: NotRequired[str]
+
 
 class HistoryStatus(TypedDict, total=False):
     """HistoryStatus"""

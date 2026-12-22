@@ -2492,6 +2492,7 @@ export interface SearchFilters {
 export type SearchRequest = (SearchFilters) & ({
   query: string;
   offset?: number;
+  facets?: FacetConstraints;
 });
 
 export type SmartSearchRequest = (SearchFilters) & ({
@@ -2500,7 +2501,37 @@ export type SmartSearchRequest = (SearchFilters) & ({
   /** 2–4 keyword phrasings of your own; they lead. */
   queries?: Array<string>;
   maxQueries?: number;
+  /** Constraints of your own (they win over what the question states), or `false` to rank by the words alone. Omitted: the question is read for a person, an act, a topic and a kind. */
+  facets?: FacetConstraints | boolean;
 });
+
+/** Who, what was done, about what — matched against the facets stored with each meeting, chat and note (who spoke which line; whether a line decides, takes something on, asks, is left unanswered, pushes back, agrees, recommends, speaks from experience, raises a concern; the record's topics; what a line carries). They re-rank the keyword results (`boost`, the default) or keep only exact matches (`filter`); records the facets alone find join within the same filters. Never the only signal: a question with none is ranked as before. */
+export interface FacetConstraints {
+  /** Names as spoken (first or full). */
+  people?: Array<string>;
+  /** The person asking ("what did I promise"). */
+  self?: boolean;
+  says?: Array<"decision" | "commitment" | "action" | "question" | "unanswered" | "disagreement" | "agreement" | "recommendation" | "experience" | "concern">;
+  /** The people named owe something (an action item assigned to them). */
+  owes?: boolean;
+  topics?: Array<string>;
+  contains?: Array<"link" | "figure" | "date" | "code">;
+  kind?: "meeting" | "chat" | "note";
+  /** Words the matching line should carry. */
+  terms?: Array<string>;
+  mode?: "boost" | "filter";
+}
+
+/** The constraints the ranking used — the question's and the caller's together. */
+export interface FacetsRead {
+  people?: Array<string>;
+  self?: boolean;
+  says?: Array<string>;
+  topics?: Array<string>;
+  contains?: Array<string>;
+  kind?: string;
+  mode?: "boost" | "filter";
+}
 
 /** How the question was framed — the typed plan the store was queried with. */
 export interface ResearchPlan {
@@ -2539,6 +2570,8 @@ export interface ResearchRequest {
   model?: string;
   /** A record that is not evidence — the conversation asking. */
   excludeId?: string;
+  /** Constraints of your own for finding and listing (who, which act, which topic), or `false` to leave them out. Omitted: the question is read for them. */
+  facets?: FacetConstraints | boolean;
 }
 
 export interface ResearchResponse {
@@ -2595,6 +2628,8 @@ export interface SearchHit {
   type?: RecordType;
   date?: number;
   snippet?: string;
+  /** Which facets this record matched (person, act, said-there, topic, kind) — when facets ranked the results. */
+  facetMatch?: Array<string>;
   [key: string]: unknown;
 }
 
@@ -2603,11 +2638,58 @@ export interface SearchResponse {
   size?: number;
   newest?: number;
   results: Array<SearchHit>;
+  facets?: FacetsRead;
 }
 
 export type SmartSearchResponse = (SearchResponse) & ({
   queries?: Array<string>;
 });
+
+/** A record's guide (events record-guide.js). Each item carries `units`, the line indices it rests on. */
+export interface RecordGuide {
+  scope?: {
+    kind?: string;
+    units?: number;
+    people?: number;
+    line?: string;
+    [key: string]: unknown;
+  };
+  facets?: Array<{
+    facet: string;
+    label: string;
+    note?: string;
+    values: Array<{
+      value?: string;
+      label?: string;
+      count?: number;
+      [key: string]: unknown;
+    }>;
+    [key: string]: unknown;
+  }>;
+  decided?: Array<{
+    [key: string]: unknown;
+  }>;
+  owed?: Array<{
+    [key: string]: unknown;
+  }>;
+  disputed?: Array<{
+    [key: string]: unknown;
+  }>;
+  open?: Array<{
+    [key: string]: unknown;
+  }>;
+  drove?: Array<{
+    [key: string]: unknown;
+  }>;
+  exchanges?: Array<{
+    [key: string]: unknown;
+  }>;
+  drew?: Array<{
+    [key: string]: unknown;
+  }>;
+  note?: string;
+  [key: string]: unknown;
+}
 
 export interface HistoryStatus {
   ok: boolean;

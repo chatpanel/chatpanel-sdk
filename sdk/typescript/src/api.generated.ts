@@ -17,6 +17,7 @@ export const OPERATIONS = {
   "history.smartSearch": { id: "history.smartSearch", method: "POST", path: "/v1/history/smart-search", auth: "open", since: null, stream: null, pathParams: [], queryParams: [] },
   "history.research": { id: "history.research", method: "POST", path: "/v1/research", auth: "open", since: "0.58.0", stream: null, pathParams: [], queryParams: [] },
   "history.related": { id: "history.related", method: "GET", path: "/v1/history/related", auth: "open", since: null, stream: null, pathParams: [], queryParams: ["id","limit"] },
+  "history.facets": { id: "history.facets", method: "GET", path: "/v1/history/facets", auth: "open", since: "0.237.0", stream: null, pathParams: [], queryParams: ["id"] },
   "history.status": { id: "history.status", method: "GET", path: "/v1/history/status", auth: "open", since: null, stream: null, pathParams: [], queryParams: [] },
   "history.list": { id: "history.list", method: "GET", path: "/v1/history/list", auth: "open", since: null, stream: null, pathParams: [], queryParams: ["limit","offset","type"] },
   "history.get": { id: "history.get", method: "GET", path: "/v1/history/get", auth: "open", since: null, stream: null, pathParams: [], queryParams: ["id","maxChars","offset"] },
@@ -300,6 +301,18 @@ export class HistoryApi {
     results: Array<T.SearchHit>;
   }> {
     return this.rt.request(OPERATIONS["history.related"], { path: {  }, query: query, headers: opts?.headers, body: undefined, opts });
+  }
+  /** One meeting, chat or note's facets and its guide. Read from the record itself, by rule (no model): who spoke and how much, what each line does (decides, takes on, asks, leaves unanswered, pushes back, agrees, recommends, speaks from experience, raises a concern), what it carries, its topics — and the guide built from them: what was decided, what is owed by whom, what was disputed, the questions left open, who led each part, the longest back-and-forths, counted facets whose values select the record's lines. Every line names its unit indices. A personal read, gated as every history read is. — Gateway 0.237.0+. */
+  facets(query: { id: string }, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    id: string;
+    /** The compact facets stored for search (people, says, saysBy, contains, topics, acts). */
+    facets?: {
+      [key: string]: unknown;
+    } | null;
+    guide: T.RecordGuide;
+  }> {
+    return this.rt.request(OPERATIONS["history.facets"], { path: {  }, query: query, headers: opts?.headers, body: undefined, opts });
   }
   /** Size and freshness of the warm index (and the lossless tier from 0.10.0). */
   status(opts?: RequestOptions): Promise<T.HistoryStatus> {

@@ -17,6 +17,7 @@ OPERATIONS: Dict[str, Operation] = {
     "history.smartSearch": Operation(id="history.smartSearch", method="POST", path="/v1/history/smart-search", auth="open", since=None, stream=None, path_params=(), query_params=()),
     "history.research": Operation(id="history.research", method="POST", path="/v1/research", auth="open", since="0.58.0", stream=None, path_params=(), query_params=()),
     "history.related": Operation(id="history.related", method="GET", path="/v1/history/related", auth="open", since=None, stream=None, path_params=(), query_params=("id", "limit",)),
+    "history.facets": Operation(id="history.facets", method="GET", path="/v1/history/facets", auth="open", since="0.237.0", stream=None, path_params=(), query_params=("id",)),
     "history.status": Operation(id="history.status", method="GET", path="/v1/history/status", auth="open", since=None, stream=None, path_params=(), query_params=()),
     "history.list": Operation(id="history.list", method="GET", path="/v1/history/list", auth="open", since=None, stream=None, path_params=(), query_params=("limit", "offset", "type",)),
     "history.get": Operation(id="history.get", method="GET", path="/v1/history/get", auth="open", since=None, stream=None, path_params=(), query_params=("id", "maxChars", "offset",)),
@@ -297,6 +298,10 @@ class HistoryApi:
     def related(self, query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
         """The records most connected to one record."""
         return self._rt.request(OPERATIONS["history.related"], path={}, query=query, headers=headers, body=None, timeout=timeout)
+
+    def facets(self, query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """One meeting, chat or note's facets and its guide. Read from the record itself, by rule (no model): who spoke and how much, what each line does (decides, takes on, asks, leaves unanswered, pushes back, agrees, recommends, speaks from experience, raises a concern), what it carries, its topics — and the guide built from them: what was decided, what is owed by whom, what was disputed, the questions left open, who led each part, the longest back-and-forths, counted facets whose values select the record's lines. Every line names its unit indices. A personal read, gated as every history read is. — Gateway 0.237.0+."""
+        return self._rt.request(OPERATIONS["history.facets"], path={}, query=query, headers=headers, body=None, timeout=timeout)
 
     def status(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.HistoryStatus":
         """Size and freshness of the warm index (and the lossless tier from 0.10.0)."""

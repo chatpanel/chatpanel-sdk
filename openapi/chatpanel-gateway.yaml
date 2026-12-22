@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.90.0
+  version: 0.91.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -383,6 +383,37 @@ paths:
                 properties:
                   ok: { type: boolean }
                   results: { type: array, items: { $ref: '#/components/schemas/SearchHit' } }
+  /v1/history/facets:
+    get:
+      operationId: history.facets
+      tags: [history]
+      summary: One meeting, chat or note's facets and its guide.
+      description: |
+        Read from the record itself, by rule (no model): who spoke and how much, what each line does (decides, takes
+        on, asks, leaves unanswered, pushes back, agrees, recommends, speaks from experience, raises a concern), what
+        it carries, its topics — and the guide built from them: what was decided, what is owed by whom, what was
+        disputed, the questions left open, who led each part, the longest back-and-forths, counted facets whose
+        values select the record's lines. Every line names its unit indices. A personal read, gated as every history read is.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.237.0'
+      parameters:
+        - { name: id, in: query, required: true, schema: { type: string } }
+      responses:
+        '200':
+          description: The stored facets and the guide.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, id, guide]
+                properties:
+                  ok: { type: boolean }
+                  id: { type: string }
+                  facets: { type: [object, 'null'], additionalProperties: true, description: "The compact facets stored for search (people, says, saysBy, contains, topics, acts)." }
+                  guide: { $ref: '#/components/schemas/RecordGuide' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+        '501': { $ref: '#/components/responses/Error' }
   /v1/history/status:
     get:
       operationId: history.status
@@ -7735,6 +7766,9 @@ components:
           properties:
             query: { type: string }
             offset: { type: integer, minimum: 0, default: 0 }
+            facets:
+              $ref: '#/components/schemas/FacetConstraints'
+              x-chatpanel-since: '0.237.0'
     SmartSearchRequest:
       allOf:
         - $ref: '#/components/schemas/SearchFilters'
@@ -7744,6 +7778,44 @@ components:
             question: { type: string, description: "The natural-language question." }
             queries: { type: array, items: { type: string }, description: "2–4 keyword phrasings of your own; they lead." }
             maxQueries: { type: integer, minimum: 1, maximum: 6, default: 4 }
+            facets:
+              x-chatpanel-since: '0.237.0'
+              description: "Constraints of your own (they win over what the question states), or `false` to rank by the words alone. Omitted: the question is read for a person, an act, a topic and a kind."
+              oneOf:
+                - $ref: '#/components/schemas/FacetConstraints'
+                - type: boolean
+    FacetConstraints:
+      type: object
+      description: |
+        Who, what was done, about what — matched against the facets stored with each meeting, chat and note
+        (who spoke which line; whether a line decides, takes something on, asks, is left unanswered, pushes back,
+        agrees, recommends, speaks from experience, raises a concern; the record's topics; what a line carries).
+        They re-rank the keyword results (`boost`, the default) or keep only exact matches (`filter`); records the
+        facets alone find join within the same filters. Never the only signal: a question with none is ranked as before.
+      properties:
+        people: { type: array, maxItems: 8, items: { type: string }, description: "Names as spoken (first or full)." }
+        self: { type: boolean, description: "The person asking (\"what did I promise\")." }
+        says:
+          type: array
+          maxItems: 8
+          items: { type: string, enum: [decision, commitment, action, question, unanswered, disagreement, agreement, recommendation, experience, concern] }
+        owes: { type: boolean, description: "The people named owe something (an action item assigned to them)." }
+        topics: { type: array, maxItems: 8, items: { type: string } }
+        contains: { type: array, items: { type: string, enum: [link, figure, date, code] } }
+        kind: { type: string, enum: [meeting, chat, note] }
+        terms: { type: array, maxItems: 12, items: { type: string }, description: "Words the matching line should carry." }
+        mode: { type: string, enum: [boost, filter], default: boost }
+    FacetsRead:
+      type: object
+      description: The constraints the ranking used — the question's and the caller's together.
+      properties:
+        people: { type: array, items: { type: string } }
+        self: { type: boolean }
+        says: { type: array, items: { type: string } }
+        topics: { type: array, items: { type: string } }
+        contains: { type: array, items: { type: string } }
+        kind: { type: string }
+        mode: { type: string, enum: [boost, filter] }
     ResearchPlan:
       type: object
       description: How the question was framed — the typed plan the store was queried with.
@@ -7778,6 +7850,12 @@ components:
         previous: { $ref: '#/components/schemas/ResearchFollowUp' }
         model: { type: string, description: "A model id to read with (condense long records, check the evidence). Needs the gateway token; without one the parts are quoted as they are." }
         excludeId: { type: string, description: "A record that is not evidence — the conversation asking." }
+        facets:
+          x-chatpanel-since: '0.237.0'
+          description: "Constraints of your own for finding and listing (who, which act, which topic), or `false` to leave them out. Omitted: the question is read for them."
+          oneOf:
+            - $ref: '#/components/schemas/FacetConstraints'
+            - type: boolean
     ResearchResponse:
       type: object
       required: [ok, plan, how, rows, read, next]
@@ -7854,6 +7932,7 @@ components:
         type: { $ref: '#/components/schemas/RecordType' }
         date: { type: integer, format: int64 }
         snippet: { type: string }
+        facetMatch: { type: array, items: { type: string }, description: "Which facets this record matched (person, act, said-there, topic, kind) — when facets ranked the results." }
     SearchResponse:
       type: object
       required: [ok, results]
@@ -7862,12 +7941,53 @@ components:
         size: { type: integer }
         newest: { type: integer, format: int64 }
         results: { type: array, items: { $ref: '#/components/schemas/SearchHit' } }
+        facets: { $ref: '#/components/schemas/FacetsRead' }
     SmartSearchResponse:
       allOf:
         - $ref: '#/components/schemas/SearchResponse'
         - type: object
           properties:
             queries: { type: array, items: { type: string } }
+    RecordGuide:
+      type: object
+      additionalProperties: true
+      description: A record's guide (events record-guide.js). Each item carries `units`, the line indices it rests on.
+      properties:
+        scope:
+          type: object
+          additionalProperties: true
+          properties:
+            kind: { type: string }
+            units: { type: integer }
+            people: { type: integer }
+            line: { type: string }
+        facets:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+            required: [facet, label, values]
+            properties:
+              facet: { type: string }
+              label: { type: string }
+              note: { type: string }
+              values:
+                type: array
+                items:
+                  type: object
+                  additionalProperties: true
+                  properties:
+                    value: { type: string }
+                    label: { type: string }
+                    count: { type: integer }
+        decided: { type: array, items: { type: object, additionalProperties: true } }
+        owed: { type: array, items: { type: object, additionalProperties: true } }
+        disputed: { type: array, items: { type: object, additionalProperties: true } }
+        open: { type: array, items: { type: object, additionalProperties: true } }
+        drove: { type: array, items: { type: object, additionalProperties: true } }
+        exchanges: { type: array, items: { type: object, additionalProperties: true } }
+        drew: { type: array, items: { type: object, additionalProperties: true } }
+        note: { type: string }
     HistoryStatus:
       type: object
       required: [ok, size]
