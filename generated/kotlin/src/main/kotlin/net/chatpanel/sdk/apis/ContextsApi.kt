@@ -815,7 +815,7 @@ open class ContextsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      * For a client that holds no records of its own (a CLI, a phone, an eval): the binders &#x60;chat&#x60; is filed in and those &#x60;named&#x60;, only the ones the caller may use. &#x60;turn&#x60; is null when the chat is in none. 
      * @param chat The chat&#39;s id (&#x60;chat:&lt;id&gt;&#x60; or the bare id).
      * @param named Binder (context) ids put on this turn, comma-separated. (optional)
-     * @param closed Folder refs (&#x60;folder:&lt;id&gt;&#x60;, comma-separated) the caller cannot open on its machine — left out of &#x60;folders&#x60; and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking. (optional)
+     * @param closed Folder refs (&#x60;folder:&lt;id&gt;&#x60;, comma-separated) the caller cannot open on its machine — left out of &#x60;folders&#x60; and named on the line as out of reach; &#x60;*&#x60; (since 0.230.8) for every folder, from a surface that opens none (a phone, a channel). A knowledge base no longer on this gateway is out of reach without asking. (optional)
      * @return ContextsTurn200Response
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -849,7 +849,7 @@ open class ContextsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      * For a client that holds no records of its own (a CLI, a phone, an eval): the binders &#x60;chat&#x60; is filed in and those &#x60;named&#x60;, only the ones the caller may use. &#x60;turn&#x60; is null when the chat is in none. 
      * @param chat The chat&#39;s id (&#x60;chat:&lt;id&gt;&#x60; or the bare id).
      * @param named Binder (context) ids put on this turn, comma-separated. (optional)
-     * @param closed Folder refs (&#x60;folder:&lt;id&gt;&#x60;, comma-separated) the caller cannot open on its machine — left out of &#x60;folders&#x60; and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking. (optional)
+     * @param closed Folder refs (&#x60;folder:&lt;id&gt;&#x60;, comma-separated) the caller cannot open on its machine — left out of &#x60;folders&#x60; and named on the line as out of reach; &#x60;*&#x60; (since 0.230.8) for every folder, from a surface that opens none (a phone, a channel). A knowledge base no longer on this gateway is out of reach without asking. (optional)
      * @return ApiResponse<ContextsTurn200Response?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -869,7 +869,7 @@ open class ContextsApi(basePath: kotlin.String = defaultBasePath, client: Call.F
      *
      * @param chat The chat&#39;s id (&#x60;chat:&lt;id&gt;&#x60; or the bare id).
      * @param named Binder (context) ids put on this turn, comma-separated. (optional)
-     * @param closed Folder refs (&#x60;folder:&lt;id&gt;&#x60;, comma-separated) the caller cannot open on its machine — left out of &#x60;folders&#x60; and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking. (optional)
+     * @param closed Folder refs (&#x60;folder:&lt;id&gt;&#x60;, comma-separated) the caller cannot open on its machine — left out of &#x60;folders&#x60; and named on the line as out of reach; &#x60;*&#x60; (since 0.230.8) for every folder, from a surface that opens none (a phone, a channel). A knowledge base no longer on this gateway is out of reach without asking. (optional)
      * @return RequestConfig
      */
     fun contextsTurnRequestConfig(chat: kotlin.String, named: kotlin.String?, closed: kotlin.String?) : RequestConfig<Unit> {

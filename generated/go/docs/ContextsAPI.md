@@ -720,7 +720,7 @@ import (
 func main() {
 	chat := "chat_example" // string | The chat's id (`chat:<id>` or the bare id).
 	named := "named_example" // string | Binder (context) ids put on this turn, comma-separated. (optional)
-	closed := "closed_example" // string | Folder refs (`folder:<id>`, comma-separated) the caller cannot open on its machine — left out of `folders` and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking. (optional)
+	closed := "closed_example" // string | Folder refs (`folder:<id>`, comma-separated) the caller cannot open on its machine — left out of `folders` and named on the line as out of reach; `*` (since 0.230.8) for every folder, from a surface that opens none (a phone, a channel). A knowledge base no longer on this gateway is out of reach without asking. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -747,7 +747,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **chat** | **string** | The chat&#39;s id (&#x60;chat:&lt;id&gt;&#x60; or the bare id). | 
  **named** | **string** | Binder (context) ids put on this turn, comma-separated. | 
- **closed** | **string** | Folder refs (&#x60;folder:&lt;id&gt;&#x60;, comma-separated) the caller cannot open on its machine — left out of &#x60;folders&#x60; and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking. | 
+ **closed** | **string** | Folder refs (&#x60;folder:&lt;id&gt;&#x60;, comma-separated) the caller cannot open on its machine — left out of &#x60;folders&#x60; and named on the line as out of reach; &#x60;*&#x60; (since 0.230.8) for every folder, from a surface that opens none (a phone, a channel). A knowledge base no longer on this gateway is out of reach without asking. | 
 
 ### Return type
 

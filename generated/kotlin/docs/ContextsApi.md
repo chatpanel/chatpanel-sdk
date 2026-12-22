@@ -597,7 +597,7 @@ For a client that holds no records of its own (a CLI, a phone, an eval): the bin
 val apiInstance = ContextsApi()
 val chat : kotlin.String = chat_example // kotlin.String | The chat's id (`chat:<id>` or the bare id).
 val named : kotlin.String = named_example // kotlin.String | Binder (context) ids put on this turn, comma-separated.
-val closed : kotlin.String = closed_example // kotlin.String | Folder refs (`folder:<id>`, comma-separated) the caller cannot open on its machine — left out of `folders` and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking.
+val closed : kotlin.String = closed_example // kotlin.String | Folder refs (`folder:<id>`, comma-separated) the caller cannot open on its machine — left out of `folders` and named on the line as out of reach; `*` (since 0.230.8) for every folder, from a surface that opens none (a phone, a channel). A knowledge base no longer on this gateway is out of reach without asking.
 try {
     val result : ContextsTurn200Response = apiInstance.contextsTurn(chat, named, closed)
     println(result)
@@ -615,7 +615,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **chat** | **kotlin.String**| The chat&#39;s id (&#x60;chat:&lt;id&gt;&#x60; or the bare id). | |
 | **named** | **kotlin.String**| Binder (context) ids put on this turn, comma-separated. | [optional] |
-| **closed** | **kotlin.String**| Folder refs (&#x60;folder:&lt;id&gt;&#x60;, comma-separated) the caller cannot open on its machine — left out of &#x60;folders&#x60; and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking. | [optional] |
+| **closed** | **kotlin.String**| Folder refs (&#x60;folder:&lt;id&gt;&#x60;, comma-separated) the caller cannot open on its machine — left out of &#x60;folders&#x60; and named on the line as out of reach; &#x60;*&#x60; (since 0.230.8) for every folder, from a surface that opens none (a phone, a channel). A knowledge base no longer on this gateway is out of reach without asking. | [optional] |
 
 ### Return type
 

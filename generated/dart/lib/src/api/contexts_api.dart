@@ -1023,7 +1023,7 @@ class ContextsApi {
   /// Parameters:
   /// * [chat] - The chat's id (`chat:<id>` or the bare id).
   /// * [named] - Binder (context) ids put on this turn, comma-separated.
-  /// * [closed] - Folder refs (`folder:<id>`, comma-separated) the caller cannot open on its machine — left out of `folders` and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking.
+  /// * [closed] - Folder refs (`folder:<id>`, comma-separated) the caller cannot open on its machine — left out of `folders` and named on the line as out of reach; `*` (since 0.230.8) for every folder, from a surface that opens none (a phone, a channel). A knowledge base no longer on this gateway is out of reach without asking.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request

@@ -399,7 +399,7 @@ For a client that holds no records of its own (a CLI, a phone, an eval): the bin
 |------|------|-------------|-------|
 | **chat** | **string** | The chat&#39;s id (&#x60;chat:&lt;id&gt;&#x60; or the bare id). |  |
 | **named** | **string** | Binder (context) ids put on this turn, comma-separated. | [optional]  |
-| **closed** | **string** | Folder refs (&#x60;folder:&lt;id&gt;&#x60;, comma-separated) the caller cannot open on its machine — left out of &#x60;folders&#x60; and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking. | [optional]  |
+| **closed** | **string** | Folder refs (&#x60;folder:&lt;id&gt;&#x60;, comma-separated) the caller cannot open on its machine — left out of &#x60;folders&#x60; and named on the line as out of reach; &#x60;*&#x60; (since 0.230.8) for every folder, from a surface that opens none (a phone, a channel). A knowledge base no longer on this gateway is out of reach without asking. | [optional]  |
 
 ### Return type
 

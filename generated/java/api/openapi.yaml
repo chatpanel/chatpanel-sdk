@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.86.1
+  version: 0.86.2
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -7282,8 +7282,9 @@ paths:
         style: form
       - description: "Folder refs (`folder:<id>`, comma-separated) the caller cannot\
           \ open on its machine — left out of `folders` and named on the line as out\
-          \ of reach. A knowledge base no longer on this gateway is out of reach without\
-          \ asking."
+          \ of reach; `*` (since 0.230.8) for every folder, from a surface that opens\
+          \ none (a phone, a channel). A knowledge base no longer on this gateway\
+          \ is out of reach without asking."
         explode: true
         in: query
         name: closed

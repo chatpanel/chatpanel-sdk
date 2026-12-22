@@ -321,7 +321,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **chat** | **String** | The chat's id (`chat:<id>` or the bare id). | [required] |
 **named** | Option<**String**> | Binder (context) ids put on this turn, comma-separated. |  |
-**closed** | Option<**String**> | Folder refs (`folder:<id>`, comma-separated) the caller cannot open on its machine — left out of `folders` and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking. |  |
+**closed** | Option<**String**> | Folder refs (`folder:<id>`, comma-separated) the caller cannot open on its machine — left out of `folders` and named on the line as out of reach; `*` (since 0.230.8) for every folder, from a surface that opens none (a phone, a channel). A knowledge base no longer on this gateway is out of reach without asking. |  |
 
 ### Return type
 

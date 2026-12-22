@@ -502,7 +502,7 @@ import 'package:chatpanel/api.dart';
 final api = Chatpanel().getContextsApi();
 final String chat = chat_example; // String | The chat's id (`chat:<id>` or the bare id).
 final String named = named_example; // String | Binder (context) ids put on this turn, comma-separated.
-final String closed = closed_example; // String | Folder refs (`folder:<id>`, comma-separated) the caller cannot open on its machine — left out of `folders` and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking.
+final String closed = closed_example; // String | Folder refs (`folder:<id>`, comma-separated) the caller cannot open on its machine — left out of `folders` and named on the line as out of reach; `*` (since 0.230.8) for every folder, from a surface that opens none (a phone, a channel). A knowledge base no longer on this gateway is out of reach without asking.
 
 try {
     final response = api.contextsTurn(chat, named, closed);
@@ -518,7 +518,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **chat** | **String**| The chat's id (`chat:<id>` or the bare id). | 
  **named** | **String**| Binder (context) ids put on this turn, comma-separated. | [optional] 
- **closed** | **String**| Folder refs (`folder:<id>`, comma-separated) the caller cannot open on its machine — left out of `folders` and named on the line as out of reach. A knowledge base no longer on this gateway is out of reach without asking. | [optional] 
+ **closed** | **String**| Folder refs (`folder:<id>`, comma-separated) the caller cannot open on its machine — left out of `folders` and named on the line as out of reach; `*` (since 0.230.8) for every folder, from a surface that opens none (a phone, a channel). A knowledge base no longer on this gateway is out of reach without asking. | [optional] 
 
 ### Return type
 
