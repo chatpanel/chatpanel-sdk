@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.91.0
+  version: 0.91.1
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -6140,7 +6140,7 @@ components:
         trail: { $ref: '#/components/schemas/SearchTrail' }
         fanout:
           type: object
-          description: "Present when several engines were asked at once (since gateway 0.233.0): why (`fresh` · `slow` · `weak` · `always`) and which."
+          description: "Present when several engines were asked at once (since gateway 0.233.0): why (`fresh` · `slow` · `weak` · `always` · `learning` — Auto had not yet compared its leading engine with another, since gateway 0.236.0) and which."
           properties:
             why: { type: string }
             engines: { type: array, items: { type: string } }

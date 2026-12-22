@@ -448,7 +448,7 @@ class WebSearchResponse(TypedDict, total=False):
     provider: str
     ms: float
     trail: NotRequired["SearchTrail"]
-    fanout: NotRequired[Dict[str, Any]]  # Present when several engines were asked at once (since gateway 0.233.0): why (`fresh` · `slow` · `weak` · `always`) and which.
+    fanout: NotRequired[Dict[str, Any]]  # Present when several engines were asked at once (since gateway 0.233.0): why (`fresh` · `slow` · `weak` · `always` · `learning` — Auto had not yet compared its leading engine with another, since gateway 0.236.0) and which.
 
 
 class SearchStatus(TypedDict, total=False):
