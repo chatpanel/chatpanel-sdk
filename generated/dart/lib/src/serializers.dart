@@ -153,6 +153,7 @@ import 'package:chatpanel/src/model/fusion_list_fusions_inner_members_inner.dart
 import 'package:chatpanel/src/model/fusion_list_fusions_inner_members_inner_one_of.dart';
 import 'package:chatpanel/src/model/fusion_list_kinds_value.dart';
 import 'package:chatpanel/src/model/gateway_pair_request.dart';
+import 'package:chatpanel/src/model/gateway_settings.dart';
 import 'package:chatpanel/src/model/health.dart';
 import 'package:chatpanel/src/model/history_get200_response.dart';
 import 'package:chatpanel/src/model/history_ingest200_response.dart';
@@ -375,6 +376,7 @@ import 'package:chatpanel/src/model/research_response_groups_inner.dart';
 import 'package:chatpanel/src/model/research_response_read_inner.dart';
 import 'package:chatpanel/src/model/research_response_read_inner_speakers_inner.dart';
 import 'package:chatpanel/src/model/research_response_rows_inner.dart';
+import 'package:chatpanel/src/model/restore_item.dart';
 import 'package:chatpanel/src/model/retrieval_read_alias200_response.dart';
 import 'package:chatpanel/src/model/retrieval_search_alias200_response.dart';
 import 'package:chatpanel/src/model/retrieval_search_alias200_response_data_inner.dart';
@@ -409,6 +411,9 @@ import 'package:chatpanel/src/model/search_response.dart';
 import 'package:chatpanel/src/model/search_trail.dart';
 import 'package:chatpanel/src/model/search_trail_ask.dart';
 import 'package:chatpanel/src/model/search_trail_resting.dart';
+import 'package:chatpanel/src/model/settings_export.dart';
+import 'package:chatpanel/src/model/settings_import.dart';
+import 'package:chatpanel/src/model/settings_import_result.dart';
 import 'package:chatpanel/src/model/skill.dart';
 import 'package:chatpanel/src/model/skills_file200_response.dart';
 import 'package:chatpanel/src/model/skills_get200_response.dart';
@@ -612,6 +617,7 @@ part 'serializers.g.dart';
   FusionListFusionsInnerMembersInnerOneOf,
   FusionListKindsValue,
   GatewayPairRequest,
+  GatewaySettings,
   Health,
   HistoryGet200Response,
   HistoryIngest200Response,
@@ -834,6 +840,7 @@ part 'serializers.g.dart';
   ResearchResponseReadInner,
   ResearchResponseReadInnerSpeakersInner,
   ResearchResponseRowsInner,
+  RestoreItem,
   RetrievalReadAlias200Response,
   RetrievalSearchAlias200Response,
   RetrievalSearchAlias200ResponseDataInner,
@@ -868,6 +875,9 @@ part 'serializers.g.dart';
   SearchTrail,
   SearchTrailAsk,
   SearchTrailResting,
+  SettingsExport,
+  SettingsImport,
+  SettingsImportResult,
   Skill,
   SkillsFile200Response,
   SkillsGet200Response,
@@ -1061,6 +1071,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbResearchResponseHitsInner)]),
         () => ListBuilder<KbResearchResponseHitsInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(RestoreItem)]),
+        () => ListBuilder<RestoreItem>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ContextRef)]),

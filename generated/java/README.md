@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.86.2
+- API version: 0.87.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.86.2</version>
+  <version>0.87.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.86.2"
+compile "net.chatpanel:chatpanel-sdk:0.87.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.86.2.jar`
+- `target/chatpanel-sdk-0.87.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -396,8 +396,12 @@ Class | Method | HTTP request | Description
 *PrefsApi* | [**prefsDeleteWithHttpInfo**](docs/PrefsApi.md#prefsDeleteWithHttpInfo) | **DELETE** /v1/prefs | Remove one section.
 *PrefsApi* | [**prefsEvents**](docs/PrefsApi.md#prefsEvents) | **GET** /v1/prefs/events | Live — which sections another client wrote.
 *PrefsApi* | [**prefsEventsWithHttpInfo**](docs/PrefsApi.md#prefsEventsWithHttpInfo) | **GET** /v1/prefs/events | Live — which sections another client wrote.
+*PrefsApi* | [**prefsExportSettings**](docs/PrefsApi.md#prefsExportSettings) | **GET** /v1/settings/export | Every setting and key, to move to a new machine.
+*PrefsApi* | [**prefsExportSettingsWithHttpInfo**](docs/PrefsApi.md#prefsExportSettingsWithHttpInfo) | **GET** /v1/settings/export | Every setting and key, to move to a new machine.
 *PrefsApi* | [**prefsGet**](docs/PrefsApi.md#prefsGet) | **GET** /v1/prefs | The shared sections, or only their stamps.
 *PrefsApi* | [**prefsGetWithHttpInfo**](docs/PrefsApi.md#prefsGetWithHttpInfo) | **GET** /v1/prefs | The shared sections, or only their stamps.
+*PrefsApi* | [**prefsImportSettings**](docs/PrefsApi.md#prefsImportSettings) | **POST** /v1/settings/import | Put an export from another machine back.
+*PrefsApi* | [**prefsImportSettingsWithHttpInfo**](docs/PrefsApi.md#prefsImportSettingsWithHttpInfo) | **POST** /v1/settings/import | Put an export from another machine back.
 *PrefsApi* | [**prefsPut**](docs/PrefsApi.md#prefsPut) | **POST** /v1/prefs | Write sections; per-section last-writer-wins by stamp.
 *PrefsApi* | [**prefsPutWithHttpInfo**](docs/PrefsApi.md#prefsPutWithHttpInfo) | **POST** /v1/prefs | Write sections; per-section last-writer-wins by stamp.
 *ProjectsApi* | [**projectsAppendEvents**](docs/ProjectsApi.md#projectsAppendEvents) | **POST** /v1/projects/{projectId}/events | The executive loop appends (status, run.linked, run.spent, decision, report).
@@ -679,6 +683,7 @@ Class | Method | HTTP request | Description
  - [FusionListFusionsInnerMembersInnerOneOf](docs/FusionListFusionsInnerMembersInnerOneOf.md)
  - [FusionListKindsValue](docs/FusionListKindsValue.md)
  - [GatewayPairRequest](docs/GatewayPairRequest.md)
+ - [GatewaySettings](docs/GatewaySettings.md)
  - [Health](docs/Health.md)
  - [HistoryGet200Response](docs/HistoryGet200Response.md)
  - [HistoryIngest200Response](docs/HistoryIngest200Response.md)
@@ -901,6 +906,7 @@ Class | Method | HTTP request | Description
  - [ResearchResponseReadInner](docs/ResearchResponseReadInner.md)
  - [ResearchResponseReadInnerSpeakersInner](docs/ResearchResponseReadInnerSpeakersInner.md)
  - [ResearchResponseRowsInner](docs/ResearchResponseRowsInner.md)
+ - [RestoreItem](docs/RestoreItem.md)
  - [RetrievalReadAlias200Response](docs/RetrievalReadAlias200Response.md)
  - [RetrievalSearchAlias200Response](docs/RetrievalSearchAlias200Response.md)
  - [RetrievalSearchAlias200ResponseDataInner](docs/RetrievalSearchAlias200ResponseDataInner.md)
@@ -935,6 +941,9 @@ Class | Method | HTTP request | Description
  - [SearchTrail](docs/SearchTrail.md)
  - [SearchTrailAsk](docs/SearchTrailAsk.md)
  - [SearchTrailResting](docs/SearchTrailResting.md)
+ - [SettingsExport](docs/SettingsExport.md)
+ - [SettingsImport](docs/SettingsImport.md)
+ - [SettingsImportResult](docs/SettingsImportResult.md)
  - [Skill](docs/Skill.md)
  - [SkillsFile200Response](docs/SkillsFile200Response.md)
  - [SkillsGet200Response](docs/SkillsGet200Response.md)

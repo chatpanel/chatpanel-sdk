@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.86.2
+  version: 0.87.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -1163,6 +1163,64 @@ paths:
       - prefs
       x-chatpanel-auth: open
       x-chatpanel-since: 0.6.77
+  /v1/settings/export:
+    get:
+      description: "The shared settings tree (the prefs document's sections) and the\
+        \ gateway's own config — destinations with their keys, search APIs with theirs,\
+        \ redaction, tools, sandbox hosts. What belongs to this machine (its address,\
+        \ tokens, Pro, the Link route, the engines the Runtime installed, paths) is\
+        \ left out and named in `gateway.notCarried`. The answer carries secrets:\
+        \ seal it (an encrypted ChatPanel backup) before it leaves the loopback."
+      operationId: prefs.exportSettings
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SettingsExport"
+          description: The settings and the gateway's part.
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: "Every setting and key, to move to a new machine."
+      tags:
+      - prefs
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.231.0
+  /v1/settings/import:
+    post:
+      description: "`settings` goes to the prefs document stamped now, so every client\
+        \ takes it; `gateway` is merged into the config and validated as a settings\
+        \ save is — a refused part refuses the whole import. This machine's own address,\
+        \ tokens and paths are never taken from the file."
+      operationId: prefs.importSettings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SettingsImport"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SettingsImportResult"
+          description: What was restored and what needs redoing on this machine.
+        "400":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: Put an export from another machine back.
+      tags:
+      - prefs
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.231.0
   /v1/prefs/events:
     get:
       operationId: prefs.events
@@ -22665,6 +22723,156 @@ components:
       required:
       - ok
       - revision
+    RestoreItem:
+      example:
+        id: id
+        label: label
+        why: why
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+        why:
+          type: string
+      required:
+      - id
+      - label
+      - why
+    GatewaySettings:
+      additionalProperties: true
+      example:
+        type: chatpanel-gateway-settings
+        v: 0
+        version: version
+        config:
+          key: ""
+        notCarried:
+        - id: id
+          label: label
+          why: why
+        - id: id
+          label: label
+          why: why
+      properties:
+        type:
+          enum:
+          - chatpanel-gateway-settings
+          type: string
+        v:
+          type: integer
+        version:
+          description: The gateway that wrote it.
+          type: string
+        config:
+          additionalProperties: true
+          description: A domain object whose shape is owned by `@chatpanel/events`;
+            the SDK carries it as-is.
+          type: object
+        notCarried:
+          items:
+            $ref: "#/components/schemas/RestoreItem"
+          type: array
+          default: null
+      required:
+      - config
+      - type
+    SettingsExport:
+      example:
+        ok: true
+        settings:
+          key: ""
+        gateway:
+          type: chatpanel-gateway-settings
+          v: 0
+          version: version
+          config:
+            key: ""
+          notCarried:
+          - id: id
+            label: label
+            why: why
+          - id: id
+            label: label
+            why: why
+      properties:
+        ok:
+          type: boolean
+        settings:
+          additionalProperties: true
+          description: A domain object whose shape is owned by `@chatpanel/events`;
+            the SDK carries it as-is.
+          type: object
+        gateway:
+          $ref: "#/components/schemas/GatewaySettings"
+      required:
+      - gateway
+      - ok
+      - settings
+    SettingsImport:
+      additionalProperties: true
+      example:
+        settings:
+          key: ""
+        gateway:
+          type: chatpanel-gateway-settings
+          v: 0
+          version: version
+          config:
+            key: ""
+          notCarried:
+          - id: id
+            label: label
+            why: why
+          - id: id
+            label: label
+            why: why
+      properties:
+        settings:
+          additionalProperties: true
+          description: A domain object whose shape is owned by `@chatpanel/events`;
+            the SDK carries it as-is.
+          type: object
+        gateway:
+          $ref: "#/components/schemas/GatewaySettings"
+    SettingsImportResult:
+      example:
+        ok: true
+        sections:
+        - sections
+        - sections
+        applied:
+        - applied
+        - applied
+        redo:
+        - id: id
+          label: label
+          why: why
+        - id: id
+          label: label
+          why: why
+      properties:
+        ok:
+          type: boolean
+        sections:
+          description: The shared sections restored.
+          items:
+            type: string
+          type: array
+          default: null
+        applied:
+          description: The gateway config sections restored.
+          items:
+            type: string
+          type: array
+          default: null
+        redo:
+          items:
+            $ref: "#/components/schemas/RestoreItem"
+          type: array
+          default: null
+      required:
+      - ok
     RunEvent:
       additionalProperties: true
       example:

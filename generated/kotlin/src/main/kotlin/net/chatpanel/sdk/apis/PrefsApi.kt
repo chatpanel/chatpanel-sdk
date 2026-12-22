@@ -32,6 +32,9 @@ import net.chatpanel.sdk.models.Prefs
 import net.chatpanel.sdk.models.PrefsDelete200Response
 import net.chatpanel.sdk.models.PrefsWrite
 import net.chatpanel.sdk.models.PrefsWriteResult
+import net.chatpanel.sdk.models.SettingsExport
+import net.chatpanel.sdk.models.SettingsImport
+import net.chatpanel.sdk.models.SettingsImportResult
 
 import com.squareup.moshi.Json
 
@@ -204,6 +207,76 @@ open class PrefsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
     }
 
     /**
+     * GET /v1/settings/export
+     * Every setting and key, to move to a new machine.
+     * The shared settings tree (the prefs document&#39;s sections) and the gateway&#39;s own config — destinations with their keys, search APIs with theirs, redaction, tools, sandbox hosts. What belongs to this machine (its address, tokens, Pro, the Link route, the engines the Runtime installed, paths) is left out and named in &#x60;gateway.notCarried&#x60;. The answer carries secrets: seal it (an encrypted ChatPanel backup) before it leaves the loopback.
+     * @return SettingsExport
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun prefsExportSettings() : SettingsExport {
+        val localVarResponse = prefsExportSettingsWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as SettingsExport
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/settings/export
+     * Every setting and key, to move to a new machine.
+     * The shared settings tree (the prefs document&#39;s sections) and the gateway&#39;s own config — destinations with their keys, search APIs with theirs, redaction, tools, sandbox hosts. What belongs to this machine (its address, tokens, Pro, the Link route, the engines the Runtime installed, paths) is left out and named in &#x60;gateway.notCarried&#x60;. The answer carries secrets: seal it (an encrypted ChatPanel backup) before it leaves the loopback.
+     * @return ApiResponse<SettingsExport?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun prefsExportSettingsWithHttpInfo() : ApiResponse<SettingsExport?> {
+        val localVariableConfig = prefsExportSettingsRequestConfig()
+
+        return request<Unit, SettingsExport>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation prefsExportSettings
+     *
+     * @return RequestConfig
+     */
+    fun prefsExportSettingsRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/settings/export",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
      * GET /v1/prefs
      * The shared sections, or only their stamps.
      * 
@@ -280,6 +353,80 @@ open class PrefsApi(basePath: kotlin.String = defaultBasePath, client: Call.Fact
         return RequestConfig(
             method = RequestMethod.GET,
             path = "/v1/prefs",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/settings/import
+     * Put an export from another machine back.
+     * &#x60;settings&#x60; goes to the prefs document stamped now, so every client takes it; &#x60;gateway&#x60; is merged into the config and validated as a settings save is — a refused part refuses the whole import. This machine&#39;s own address, tokens and paths are never taken from the file.
+     * @param settingsImport 
+     * @return SettingsImportResult
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun prefsImportSettings(settingsImport: SettingsImport) : SettingsImportResult {
+        val localVarResponse = prefsImportSettingsWithHttpInfo(settingsImport = settingsImport)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as SettingsImportResult
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/settings/import
+     * Put an export from another machine back.
+     * &#x60;settings&#x60; goes to the prefs document stamped now, so every client takes it; &#x60;gateway&#x60; is merged into the config and validated as a settings save is — a refused part refuses the whole import. This machine&#39;s own address, tokens and paths are never taken from the file.
+     * @param settingsImport 
+     * @return ApiResponse<SettingsImportResult?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun prefsImportSettingsWithHttpInfo(settingsImport: SettingsImport) : ApiResponse<SettingsImportResult?> {
+        val localVariableConfig = prefsImportSettingsRequestConfig(settingsImport = settingsImport)
+
+        return request<SettingsImport, SettingsImportResult>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation prefsImportSettings
+     *
+     * @param settingsImport 
+     * @return RequestConfig
+     */
+    fun prefsImportSettingsRequestConfig(settingsImport: SettingsImport) : RequestConfig<SettingsImport> {
+        val localVariableBody = settingsImport
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/settings/import",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

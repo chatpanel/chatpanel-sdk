@@ -32,6 +32,9 @@ import net.chatpanel.sdk.models.Prefs
 import net.chatpanel.sdk.models.PrefsDelete200Response
 import net.chatpanel.sdk.models.PrefsWrite
 import net.chatpanel.sdk.models.PrefsWriteResult
+import net.chatpanel.sdk.models.SettingsExport
+import net.chatpanel.sdk.models.SettingsImport
+import net.chatpanel.sdk.models.SettingsImportResult
 
 class PrefsApiTest : ShouldSpec() {
     init {
@@ -53,12 +56,27 @@ class PrefsApiTest : ShouldSpec() {
             //result shouldBe ("TODO")
         }
 
+        // to test prefsExportSettings
+        should("test prefsExportSettings") {
+            // uncomment below to test prefsExportSettings
+            //val result : SettingsExport = apiInstance.prefsExportSettings()
+            //result shouldBe ("TODO")
+        }
+
         // to test prefsGet
         should("test prefsGet") {
             // uncomment below to test prefsGet
             //val section : kotlin.String = section_example // kotlin.String | 
             //val stamps : kotlin.Boolean = true // kotlin.Boolean | Only `{ revision, stamps }`.
             //val result : Prefs = apiInstance.prefsGet(section, stamps)
+            //result shouldBe ("TODO")
+        }
+
+        // to test prefsImportSettings
+        should("test prefsImportSettings") {
+            // uncomment below to test prefsImportSettings
+            //val settingsImport : SettingsImport =  // SettingsImport | 
+            //val result : SettingsImportResult = apiInstance.prefsImportSettings(settingsImport)
             //result shouldBe ("TODO")
         }
 
