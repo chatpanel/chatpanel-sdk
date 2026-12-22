@@ -269,6 +269,9 @@ import 'package:chatpanel/src/model/kb_research_request.dart';
 import 'package:chatpanel/src/model/kb_research_response.dart';
 import 'package:chatpanel/src/model/kb_research_response_ask.dart';
 import 'package:chatpanel/src/model/kb_research_response_attachment.dart';
+import 'package:chatpanel/src/model/kb_research_response_family.dart';
+import 'package:chatpanel/src/model/kb_research_response_family_groups_inner.dart';
+import 'package:chatpanel/src/model/kb_research_response_family_groups_inner_also_inner.dart';
 import 'package:chatpanel/src/model/kb_research_response_frame.dart';
 import 'package:chatpanel/src/model/kb_research_response_hits_inner.dart';
 import 'package:chatpanel/src/model/kb_reveal_request.dart';
@@ -733,6 +736,9 @@ part 'serializers.g.dart';
   KbResearchResponse,
   KbResearchResponseAsk,
   KbResearchResponseAttachment,
+  KbResearchResponseFamily,
+  KbResearchResponseFamilyGroupsInner,
+  KbResearchResponseFamilyGroupsInnerAlsoInner,
   KbResearchResponseFrame,
   KbResearchResponseHitsInner,
   KbRevealRequest,
@@ -1229,6 +1235,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<String>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbResearchResponseFamilyGroupsInnerAlsoInner)]),
+        () => ListBuilder<KbResearchResponseFamilyGroupsInnerAlsoInner>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbExtractResultCasesInner)]),
         () => ListBuilder<KbExtractResultCasesInner>(),
       )
@@ -1311,6 +1321,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(IngestRequestUpsertsInner)]),
         () => ListBuilder<IngestRequestUpsertsInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbResearchResponseFamilyGroupsInner)]),
+        () => ListBuilder<KbResearchResponseFamilyGroupsInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(Destination)]),

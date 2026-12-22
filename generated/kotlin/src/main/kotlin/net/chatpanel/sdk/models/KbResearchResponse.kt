@@ -25,6 +25,7 @@ package net.chatpanel.sdk.models
 
 import net.chatpanel.sdk.models.KbResearchResponseAsk
 import net.chatpanel.sdk.models.KbResearchResponseAttachment
+import net.chatpanel.sdk.models.KbResearchResponseFamily
 import net.chatpanel.sdk.models.KbResearchResponseFrame
 import net.chatpanel.sdk.models.KbResearchResponseHitsInner
 
@@ -44,6 +45,7 @@ import com.squareup.moshi.JsonClass
  * @param ask 
  * @param how How it was searched, in words.
  * @param frame 
+ * @param family 
  */
 
 
@@ -80,7 +82,10 @@ data class KbResearchResponse (
     val how: kotlin.String? = null,
 
     @Json(name = "frame")
-    val frame: KbResearchResponseFrame? = null
+    val frame: KbResearchResponseFrame? = null,
+
+    @Json(name = "family")
+    val family: KbResearchResponseFamily? = null
 
 ) {
 

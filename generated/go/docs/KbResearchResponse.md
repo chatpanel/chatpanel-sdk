@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **Ask** | Pointer to [**KbResearchResponseAsk**](KbResearchResponseAsk.md) |  | [optional] 
 **How** | Pointer to **string** | How it was searched, in words. | [optional] 
 **Frame** | Pointer to [**KbResearchResponseFrame**](KbResearchResponseFrame.md) |  | [optional] 
+**Family** | Pointer to [**KbResearchResponseFamily**](KbResearchResponseFamily.md) |  | [optional] 
 **Ms** | **float32** |  | 
 
 ## Methods
@@ -248,6 +249,31 @@ SetFrame sets Frame field to given value.
 `func (o *KbResearchResponse) HasFrame() bool`
 
 HasFrame returns a boolean if a field has been set.
+
+### GetFamily
+
+`func (o *KbResearchResponse) GetFamily() KbResearchResponseFamily`
+
+GetFamily returns the Family field if non-nil, zero value otherwise.
+
+### GetFamilyOk
+
+`func (o *KbResearchResponse) GetFamilyOk() (*KbResearchResponseFamily, bool)`
+
+GetFamilyOk returns a tuple with the Family field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFamily
+
+`func (o *KbResearchResponse) SetFamily(v KbResearchResponseFamily)`
+
+SetFamily sets Family field to given value.
+
+### HasFamily
+
+`func (o *KbResearchResponse) HasFamily() bool`
+
+HasFamily returns a boolean if a field has been set.
 
 ### GetMs
 

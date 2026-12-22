@@ -29,6 +29,7 @@ import io.kotlintest.specs.ShouldSpec
 import net.chatpanel.sdk.models.KbResearchResponse
 import net.chatpanel.sdk.models.KbResearchResponseAsk
 import net.chatpanel.sdk.models.KbResearchResponseAttachment
+import net.chatpanel.sdk.models.KbResearchResponseFamily
 import net.chatpanel.sdk.models.KbResearchResponseFrame
 import net.chatpanel.sdk.models.KbResearchResponseHitsInner
 
@@ -95,6 +96,12 @@ class KbResearchResponseTest : ShouldSpec() {
         should("test frame") {
             // uncomment below to test the property
             //modelInstance.frame shouldBe ("TODO")
+        }
+
+        // to test the property `family`
+        should("test family") {
+            // uncomment below to test the property
+            //modelInstance.family shouldBe ("TODO")
         }
 
     }

@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **ask** | [**\ChatPanelSdk\Model\KbResearchResponseAsk**](KbResearchResponseAsk.md) |  | [optional]
 **how** | **string** | How it was searched, in words. | [optional]
 **frame** | [**\ChatPanelSdk\Model\KbResearchResponseFrame**](KbResearchResponseFrame.md) |  | [optional]
+**family** | [**\ChatPanelSdk\Model\KbResearchResponseFamily**](KbResearchResponseFamily.md) |  | [optional]
 **ms** | **float** |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

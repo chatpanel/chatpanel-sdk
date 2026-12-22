@@ -55,6 +55,11 @@ void main() {
       // TODO
     });
 
+    // KbResearchResponseFamily family
+    test('to test the property `family`', () async {
+      // TODO
+    });
+
     // num ms
     test('to test the property `ms`', () async {
       // TODO

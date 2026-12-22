@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:chatpanel/src/model/kb_research_response_family.dart';
 import 'package:chatpanel/src/model/kb_research_response_frame.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:chatpanel/src/model/kb_research_response_ask.dart';
@@ -26,6 +27,7 @@ part 'kb_research_response.g.dart';
 /// * [ask] 
 /// * [how] - How it was searched, in words.
 /// * [frame] 
+/// * [family] 
 /// * [ms] 
 @BuiltValue()
 abstract class KbResearchResponse implements Built<KbResearchResponse, KbResearchResponseBuilder> {
@@ -59,6 +61,9 @@ abstract class KbResearchResponse implements Built<KbResearchResponse, KbResearc
 
   @BuiltValueField(wireName: r'frame')
   KbResearchResponseFrame? get frame;
+
+  @BuiltValueField(wireName: r'family')
+  KbResearchResponseFamily? get family;
 
   @BuiltValueField(wireName: r'ms')
   num get ms;
@@ -139,6 +144,13 @@ class _$KbResearchResponseSerializer implements PrimitiveSerializer<KbResearchRe
       yield serializers.serialize(
         object.frame,
         specifiedType: const FullType(KbResearchResponseFrame),
+      );
+    }
+    if (object.family != null) {
+      yield r'family';
+      yield serializers.serialize(
+        object.family,
+        specifiedType: const FullType(KbResearchResponseFamily),
       );
     }
     yield r'ms';
@@ -236,6 +248,14 @@ class _$KbResearchResponseSerializer implements PrimitiveSerializer<KbResearchRe
           ) as KbResearchResponseFrame?;
           if (valueDes == null) continue;
           result.frame.replace(valueDes);
+          break;
+        case r'family':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(KbResearchResponseFamily),
+          ) as KbResearchResponseFamily?;
+          if (valueDes == null) continue;
+          result.family.replace(valueDes);
           break;
         case r'ms':
           final valueDes = serializers.deserialize(

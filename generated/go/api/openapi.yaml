@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.87.0
+  version: 0.88.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -19955,7 +19955,55 @@ components:
           docs:
           - docs
           - docs
-        ms: 5.962133916683182
+        family:
+          title: title
+          columns: columns
+          doc: doc
+          k: k
+          tables: 5
+          rowsOnly: true
+          groups:
+          - id: id
+            name: name
+            page: 5
+            section: section
+            cite: cite
+            head: head
+            rows:
+            - rows
+            - rows
+            also:
+            - id: id
+              name: name
+              page: 2
+              section: section
+              cite: cite
+            - id: id
+              name: name
+              page: 2
+              section: section
+              cite: cite
+          - id: id
+            name: name
+            page: 5
+            section: section
+            cite: cite
+            head: head
+            rows:
+            - rows
+            - rows
+            also:
+            - id: id
+              name: name
+              page: 2
+              section: section
+              cite: cite
+            - id: id
+              name: name
+              page: 2
+              section: section
+              cite: cite
+        ms: 7.061401241503109
       properties:
         attachment:
           $ref: "#/components/schemas/KbResearchResponse_attachment"
@@ -19995,6 +20043,8 @@ components:
           type: string
         frame:
           $ref: "#/components/schemas/KbResearchResponse_frame"
+        family:
+          $ref: "#/components/schemas/KbResearchResponse_family"
         ms:
           type: number
       required:
@@ -28840,6 +28890,172 @@ components:
             type: string
           type: array
           default: null
+    KbResearchResponse_family_groups_inner_also_inner:
+      example:
+        id: id
+        name: name
+        page: 2
+        section: section
+        cite: cite
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        page:
+          type: integer
+        section:
+          type: string
+        cite:
+          type: string
+    KbResearchResponse_family_groups_inner:
+      example:
+        id: id
+        name: name
+        page: 5
+        section: section
+        cite: cite
+        head: head
+        rows:
+        - rows
+        - rows
+        also:
+        - id: id
+          name: name
+          page: 2
+          section: section
+          cite: cite
+        - id: id
+          name: name
+          page: 2
+          section: section
+          cite: cite
+      properties:
+        id:
+          description: The table's passage id.
+          type: string
+        name:
+          description: "What names its schedule: its lead-in lines (and, for columns,\
+            \ its own first heading)."
+          type: string
+        page:
+          type: integer
+        section:
+          type: string
+        cite:
+          type: string
+        head:
+          description: The table's header row.
+          type: string
+        rows:
+          description: "Its rows, cells joined by ` | `, in the document's words."
+          items:
+            type: string
+          type: array
+          default: null
+        also:
+          description: The other schedules whose rows are the same.
+          items:
+            $ref: "#/components/schemas/KbResearchResponse_family_groups_inner_also_inner"
+          type: array
+          default: null
+      required:
+      - also
+      - cite
+      - id
+      - name
+      - page
+      - rows
+    KbResearchResponse_family:
+      description: |
+        The table family read for the question, as data (events kb-research.js readFamily): when the
+        answer is a row of one kind of table repeated per schedule — the same title line, or with none
+        the same columns — every such table in the document, in page order, each schedule with its name
+        (its lead-in lines), page and citation, and only the rows the question names (`rowsOnly`).
+        Identical rows are one group whose `also` names every other schedule they serve. Complete even
+        when the block had room for only some of it. Null when the question asked of no such family.
+      example:
+        title: title
+        columns: columns
+        doc: doc
+        k: k
+        tables: 5
+        rowsOnly: true
+        groups:
+        - id: id
+          name: name
+          page: 5
+          section: section
+          cite: cite
+          head: head
+          rows:
+          - rows
+          - rows
+          also:
+          - id: id
+            name: name
+            page: 2
+            section: section
+            cite: cite
+          - id: id
+            name: name
+            page: 2
+            section: section
+            cite: cite
+        - id: id
+          name: name
+          page: 5
+          section: section
+          cite: cite
+          head: head
+          rows:
+          - rows
+          - rows
+          also:
+          - id: id
+            name: name
+            page: 2
+            section: section
+            cite: cite
+          - id: id
+            name: name
+            page: 2
+            section: section
+            cite: cite
+      properties:
+        title:
+          description: The tables' title line; empty for a family of columns.
+          type: string
+        columns:
+          description: "The column headings after the first, lower-cased, for a family\
+            \ with no title."
+          type: string
+        doc:
+          type: string
+        k:
+          description: "The view key for links into the document, when this gateway\
+            \ signs them."
+          type: string
+        tables:
+          description: How many tables of the family were read.
+          type: integer
+        rowsOnly:
+          description: "Only the rows the question names are given (false: every table\
+            \ whole)."
+          type: boolean
+        groups:
+          items:
+            $ref: "#/components/schemas/KbResearchResponse_family_groups_inner"
+          type: array
+          default: null
+      required:
+      - doc
+      - groups
+      - rowsOnly
+      - tables
+      - title
+      x-chatpanel-since: 0.232.0
+      nullable: true
     KbGraphResponse_node:
       example:
         id: id
