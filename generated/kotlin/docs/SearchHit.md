@@ -10,6 +10,7 @@
 | **type** | [**RecordType**](RecordType.md) |  |  [optional] |
 | **date** | **kotlin.Long** |  |  [optional] |
 | **snippet** | **kotlin.String** |  |  [optional] |
+| **facetMatch** | **kotlin.collections.List&lt;kotlin.String&gt;** | Which facets this record matched (person, act, said-there, topic, kind) — when facets ranked the results. |  [optional] |
 
 
 

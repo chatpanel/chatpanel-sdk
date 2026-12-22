@@ -24,6 +24,7 @@
 package net.chatpanel.sdk.models
 
 import net.chatpanel.sdk.models.ResearchFollowUp
+import net.chatpanel.sdk.models.ResearchRequestFacets
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -35,6 +36,7 @@ import com.squareup.moshi.JsonClass
  * @param previous 
  * @param model A model id to read with (condense long records, check the evidence). Needs the gateway token; without one the parts are quoted as they are.
  * @param excludeId A record that is not evidence — the conversation asking.
+ * @param facets 
  */
 
 
@@ -53,7 +55,10 @@ data class ResearchRequest (
 
     /* A record that is not evidence — the conversation asking. */
     @Json(name = "excludeId")
-    val excludeId: kotlin.String? = null
+    val excludeId: kotlin.String? = null,
+
+    @Json(name = "facets")
+    val facets: ResearchRequestFacets? = null
 
 ) {
 

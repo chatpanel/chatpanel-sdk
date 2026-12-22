@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **Limit** | **int** |  | [optional] [default to 10]
 **Queries** | **List&lt;string&gt;** | 2–4 keyword phrasings of your own; they lead. | [optional] 
 **MaxQueries** | **int** |  | [optional] [default to 4]
+**Facets** | [**SmartSearchRequestAllOfFacets**](SmartSearchRequestAllOfFacets.md) |  | [optional] 
 
 [[Back to Model list]](../../README.md#documentation-for-models) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to README]](../../README.md)
 

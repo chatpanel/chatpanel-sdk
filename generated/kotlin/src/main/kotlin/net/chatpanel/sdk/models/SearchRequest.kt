@@ -23,6 +23,7 @@
 
 package net.chatpanel.sdk.models
 
+import net.chatpanel.sdk.models.FacetConstraints
 import net.chatpanel.sdk.models.RecordType
 
 import com.squareup.moshi.Json
@@ -37,6 +38,7 @@ import com.squareup.moshi.JsonClass
  * @param before ms since epoch
  * @param limit 
  * @param offset 
+ * @param facets 
  */
 
 
@@ -60,7 +62,10 @@ data class SearchRequest (
     val limit: kotlin.Int? = 10,
 
     @Json(name = "offset")
-    val offset: kotlin.Int? = 0
+    val offset: kotlin.Int? = 0,
+
+    @Json(name = "facets")
+    val facets: FacetConstraints? = null
 
 ) {
 

@@ -46,5 +46,10 @@ void main() {
       // TODO
     });
 
+    // SmartSearchRequestAllOfFacets facets
+    test('to test the property `facets`', () async {
+      // TODO
+    });
+
   });
 }

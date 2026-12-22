@@ -9,7 +9,7 @@ import 'package:chatpanel/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **folder** | **String** | The folder as resolved (its real path). | 
-**added** | [**BuiltList&lt;BuiltMap&lt;String, JsonObject?&gt;&gt;**](BuiltMap.md) | Files read for the first time: { id, title, pages, chunks, path }. | 
+**added** | [**BuiltList&lt;BuiltMap&lt;String, JsonObject&gt;&gt;**](BuiltMap.md) | Files read for the first time: { id, title, pages, chunks, path }. | 
 **changed** | [**BuiltList&lt;BuiltMap&lt;String, JsonObject&gt;&gt;**](BuiltMap.md) | Files read again because their size or time moved: { id, title, pages, chunks, replaced, path }. | 
 **removed** | **BuiltList&lt;String&gt;** | Files gone from the folder | 
 **same** | **int** | Files unchanged — not opened. | 

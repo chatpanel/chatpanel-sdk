@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **Question** | **string** | The natural-language question. | 
 **Queries** | Pointer to **[]string** | 2–4 keyword phrasings of your own; they lead. | [optional] 
 **MaxQueries** | Pointer to **int32** |  | [optional] [default to 4]
+**Facets** | Pointer to [**SmartSearchRequestAllOfFacets**](SmartSearchRequestAllOfFacets.md) |  | [optional] 
 
 ## Methods
 
@@ -200,6 +201,31 @@ SetMaxQueries sets MaxQueries field to given value.
 `func (o *SmartSearchRequest) HasMaxQueries() bool`
 
 HasMaxQueries returns a boolean if a field has been set.
+
+### GetFacets
+
+`func (o *SmartSearchRequest) GetFacets() SmartSearchRequestAllOfFacets`
+
+GetFacets returns the Facets field if non-nil, zero value otherwise.
+
+### GetFacetsOk
+
+`func (o *SmartSearchRequest) GetFacetsOk() (*SmartSearchRequestAllOfFacets, bool)`
+
+GetFacetsOk returns a tuple with the Facets field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFacets
+
+`func (o *SmartSearchRequest) SetFacets(v SmartSearchRequestAllOfFacets)`
+
+SetFacets sets Facets field to given value.
+
+### HasFacets
+
+`func (o *SmartSearchRequest) HasFacets() bool`
+
+HasFacets returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

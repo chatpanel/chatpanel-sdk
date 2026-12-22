@@ -4,6 +4,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**HistoryFacets**](HistoryAPI.md#HistoryFacets) | **Get** /v1/history/facets | One meeting, chat or note&#39;s facets and its guide.
 [**HistoryGet**](HistoryAPI.md#HistoryGet) | **Get** /v1/history/get | One full warm record, optionally paged by characters.
 [**HistoryIndexSweep**](HistoryAPI.md#HistoryIndexSweep) | **Post** /v1/index/sweep | Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone.
 [**HistoryIngest**](HistoryAPI.md#HistoryIngest) | **Post** /v1/history/ingest | Push flattened (lossy) records into the warm index.
@@ -17,6 +18,72 @@ Method | HTTP request | Description
 [**HistoryStatus**](HistoryAPI.md#HistoryStatus) | **Get** /v1/history/status | Size and freshness of the warm index (and the lossless tier from 0.10.0).
 [**HistoryStream**](HistoryAPI.md#HistoryStream) | **Get** /v1/history/stream | Live record changes — &#x60;hello&#x60; once, then a &#x60;records&#x60; event per change.
 
+
+
+## HistoryFacets
+
+> HistoryFacets200Response HistoryFacets(ctx).Id(id).Execute()
+
+One meeting, chat or note's facets and its guide.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	id := "id_example" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.HistoryAPI.HistoryFacets(context.Background()).Id(id).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `HistoryAPI.HistoryFacets``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `HistoryFacets`: HistoryFacets200Response
+	fmt.Fprintf(os.Stdout, "Response from `HistoryAPI.HistoryFacets`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiHistoryFacetsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string** |  | 
+
+### Return type
+
+[**HistoryFacets200Response**](HistoryFacets200Response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
 
 
 ## HistoryGet

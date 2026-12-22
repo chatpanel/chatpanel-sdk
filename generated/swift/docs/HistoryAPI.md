@@ -4,6 +4,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**historyFacets**](HistoryAPI.md#historyfacets) | **GET** /v1/history/facets | One meeting, chat or note&#39;s facets and its guide.
 [**historyGet**](HistoryAPI.md#historyget) | **GET** /v1/history/get | One full warm record, optionally paged by characters.
 [**historyIndexSweep**](HistoryAPI.md#historyindexsweep) | **POST** /v1/index/sweep | Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone.
 [**historyIngest**](HistoryAPI.md#historyingest) | **POST** /v1/history/ingest | Push flattened (lossy) records into the warm index.
@@ -17,6 +18,56 @@ Method | HTTP request | Description
 [**historyStatus**](HistoryAPI.md#historystatus) | **GET** /v1/history/status | Size and freshness of the warm index (and the lossless tier from 0.10.0).
 [**historyStream**](HistoryAPI.md#historystream) | **GET** /v1/history/stream | Live record changes — &#x60;hello&#x60; once, then a &#x60;records&#x60; event per change.
 
+
+# **historyFacets**
+```swift
+    open class func historyFacets(id: String, completion: @escaping (_ data: HistoryFacets200Response?, _ error: Error?) -> Void)
+```
+
+One meeting, chat or note's facets and its guide.
+
+Read from the record itself, by rule (no model): who spoke and how much, what each line does (decides, takes on, asks, leaves unanswered, pushes back, agrees, recommends, speaks from experience, raises a concern), what it carries, its topics — and the guide built from them: what was decided, what is owed by whom, what was disputed, the questions left open, who led each part, the longest back-and-forths, counted facets whose values select the record's lines. Every line names its unit indices. A personal read, gated as every history read is. 
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ChatPanel
+
+let id = "id_example" // String | 
+
+// One meeting, chat or note's facets and its guide.
+HistoryAPI.historyFacets(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** |  | 
+
+### Return type
+
+[**HistoryFacets200Response**](HistoryFacets200Response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **historyGet**
 ```swift
@@ -392,7 +443,7 @@ The shared bounded loop over the warm store: the question is framed (kind of rec
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import ChatPanel
 
-let researchRequest = ResearchRequest(question: "question_example", previous: ResearchFollowUp(plan: ResearchPlan(intent: "intent_example", kind: "kind_example", names: ["names_example"], terms: ["terms_example"], sort: "sort_example", limit: 123, since: 123, after: 123, before: 123, group: "group_example", readFull: false, followUp: false, target: "target_example"), top: "top_example", answer: "answer_example"), model: "model_example", excludeId: "excludeId_example") // ResearchRequest | 
+let researchRequest = ResearchRequest(question: "question_example", previous: ResearchFollowUp(plan: ResearchPlan(intent: "intent_example", kind: "kind_example", names: ["names_example"], terms: ["terms_example"], sort: "sort_example", limit: 123, since: 123, after: 123, before: 123, group: "group_example", readFull: false, followUp: false, target: "target_example"), top: "top_example", answer: "answer_example"), model: "model_example", excludeId: "excludeId_example", facets: ResearchRequest_facets(people: ["people_example"], _self: false, says: ["says_example"], owes: false, topics: ["topics_example"], contains: ["contains_example"], kind: "kind_example", terms: ["terms_example"], mode: "mode_example")) // ResearchRequest | 
 
 // A question about the person's own data, researched over the whole store.
 HistoryAPI.historyResearch(researchRequest: researchRequest) { (response, error) in
@@ -440,7 +491,7 @@ One keyword query over the warm index.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import ChatPanel
 
-let searchRequest = SearchRequest(type: RecordType(), since: 123, before: 123, limit: 123, query: "query_example", offset: 123) // SearchRequest | 
+let searchRequest = SearchRequest(type: RecordType(), since: 123, before: 123, limit: 123, query: "query_example", offset: 123, facets: FacetConstraints(people: ["people_example"], _self: false, says: ["says_example"], owes: false, topics: ["topics_example"], contains: ["contains_example"], kind: "kind_example", terms: ["terms_example"], mode: "mode_example")) // SearchRequest | 
 
 // One keyword query over the warm index.
 HistoryAPI.historySearch(searchRequest: searchRequest) { (response, error) in
@@ -488,7 +539,7 @@ Several phrasings at once, rank-fused; briefs lead.
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import ChatPanel
 
-let smartSearchRequest = SmartSearchRequest(type: RecordType(), since: 123, before: 123, limit: 123, question: "question_example", queries: ["queries_example"], maxQueries: 123) // SmartSearchRequest | 
+let smartSearchRequest = SmartSearchRequest(type: RecordType(), since: 123, before: 123, limit: 123, question: "question_example", queries: ["queries_example"], maxQueries: 123, facets: SmartSearchRequest_allOf_facets(people: ["people_example"], _self: false, says: ["says_example"], owes: false, topics: ["topics_example"], contains: ["contains_example"], kind: "kind_example", terms: ["terms_example"], mode: "mode_example")) // SmartSearchRequest | 
 
 // Several phrasings at once, rank-fused; briefs lead.
 HistoryAPI.historySmartSearch(smartSearchRequest: smartSearchRequest) { (response, error) in

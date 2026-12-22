@@ -13,12 +13,14 @@ public struct SearchResponse: Sendable, Codable, Hashable {
     public var size: Int?
     public var newest: Int64?
     public var results: [SearchHit]
+    public var facets: FacetsRead?
 
-    public init(ok: Bool, size: Int? = nil, newest: Int64? = nil, results: [SearchHit]) {
+    public init(ok: Bool, size: Int? = nil, newest: Int64? = nil, results: [SearchHit], facets: FacetsRead? = nil) {
         self.ok = ok
         self.size = size
         self.newest = newest
         self.results = results
+        self.facets = facets
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -26,6 +28,7 @@ public struct SearchResponse: Sendable, Codable, Hashable {
         case size
         case newest
         case results
+        case facets
     }
 
     // Encodable protocol methods
@@ -36,6 +39,7 @@ public struct SearchResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(size, forKey: .size)
         try container.encodeIfPresent(newest, forKey: .newest)
         try container.encode(results, forKey: .results)
+        try container.encodeIfPresent(facets, forKey: .facets)
     }
 }
 

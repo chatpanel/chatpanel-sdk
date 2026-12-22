@@ -28,6 +28,7 @@ import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.SmartSearchRequest
 import net.chatpanel.sdk.models.RecordType
+import net.chatpanel.sdk.models.SmartSearchRequestAllOfFacets
 
 class SmartSearchRequestTest : ShouldSpec() {
     init {
@@ -74,6 +75,12 @@ class SmartSearchRequestTest : ShouldSpec() {
         should("test maxQueries") {
             // uncomment below to test the property
             //modelInstance.maxQueries shouldBe ("TODO")
+        }
+
+        // to test the property `facets`
+        should("test facets") {
+            // uncomment below to test the property
+            //modelInstance.facets shouldBe ("TODO")
         }
 
     }

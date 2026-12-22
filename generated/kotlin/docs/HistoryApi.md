@@ -4,6 +4,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
+| [**historyFacets**](HistoryApi.md#historyFacets) | **GET** /v1/history/facets | One meeting, chat or note&#39;s facets and its guide. |
 | [**historyGet**](HistoryApi.md#historyGet) | **GET** /v1/history/get | One full warm record, optionally paged by characters. |
 | [**historyIndexSweep**](HistoryApi.md#historyIndexSweep) | **POST** /v1/index/sweep | Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone. |
 | [**historyIngest**](HistoryApi.md#historyIngest) | **POST** /v1/history/ingest | Push flattened (lossy) records into the warm index. |
@@ -17,6 +18,60 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**historyStatus**](HistoryApi.md#historyStatus) | **GET** /v1/history/status | Size and freshness of the warm index (and the lossless tier from 0.10.0). |
 | [**historyStream**](HistoryApi.md#historyStream) | **GET** /v1/history/stream | Live record changes — &#x60;hello&#x60; once, then a &#x60;records&#x60; event per change. |
 
+
+<a id="historyFacets"></a>
+# **historyFacets**
+> HistoryFacets200Response historyFacets(id)
+
+One meeting, chat or note&#39;s facets and its guide.
+
+Read from the record itself, by rule (no model): who spoke and how much, what each line does (decides, takes on, asks, leaves unanswered, pushes back, agrees, recommends, speaks from experience, raises a concern), what it carries, its topics — and the guide built from them: what was decided, what is owed by whom, what was disputed, the questions left open, who led each part, the longest back-and-forths, counted facets whose values select the record&#39;s lines. Every line names its unit indices. A personal read, gated as every history read is. 
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = HistoryApi()
+val id : kotlin.String = id_example // kotlin.String | 
+try {
+    val result : HistoryFacets200Response = apiInstance.historyFacets(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling HistoryApi#historyFacets")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling HistoryApi#historyFacets")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **kotlin.String**|  | |
+
+### Return type
+
+[**HistoryFacets200Response**](HistoryFacets200Response.md)
+
+### Authorization
+
+
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
 
 <a id="historyGet"></a>
 # **historyGet**

@@ -11,6 +11,7 @@
 | **limit** | **kotlin.Int** |  |  [optional] |
 | **queries** | **kotlin.collections.List&lt;kotlin.String&gt;** | 2–4 keyword phrasings of your own; they lead. |  [optional] |
 | **maxQueries** | **kotlin.Int** |  |  [optional] |
+| **facets** | [**SmartSearchRequestAllOfFacets**](SmartSearchRequestAllOfFacets.md) |  |  [optional] |
 
 
 

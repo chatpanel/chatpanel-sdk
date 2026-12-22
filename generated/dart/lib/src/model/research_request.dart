@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:chatpanel/src/model/research_follow_up.dart';
+import 'package:chatpanel/src/model/research_request_facets.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -16,6 +17,7 @@ part 'research_request.g.dart';
 /// * [previous] 
 /// * [model] - A model id to read with (condense long records, check the evidence). Needs the gateway token; without one the parts are quoted as they are.
 /// * [excludeId] - A record that is not evidence — the conversation asking.
+/// * [facets] 
 @BuiltValue()
 abstract class ResearchRequest implements Built<ResearchRequest, ResearchRequestBuilder> {
   /// The person's question, in their words.
@@ -32,6 +34,9 @@ abstract class ResearchRequest implements Built<ResearchRequest, ResearchRequest
   /// A record that is not evidence — the conversation asking.
   @BuiltValueField(wireName: r'excludeId')
   String? get excludeId;
+
+  @BuiltValueField(wireName: r'facets')
+  ResearchRequestFacets? get facets;
 
   ResearchRequest._();
 
@@ -80,6 +85,13 @@ class _$ResearchRequestSerializer implements PrimitiveSerializer<ResearchRequest
       yield serializers.serialize(
         object.excludeId,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.facets != null) {
+      yield r'facets';
+      yield serializers.serialize(
+        object.facets,
+        specifiedType: const FullType(ResearchRequestFacets),
       );
     }
   }
@@ -135,6 +147,14 @@ class _$ResearchRequestSerializer implements PrimitiveSerializer<ResearchRequest
           ) as String?;
           if (valueDes == null) continue;
           result.excludeId = valueDes;
+          break;
+        case r'facets':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(ResearchRequestFacets),
+          ) as ResearchRequestFacets?;
+          if (valueDes == null) continue;
+          result.facets.replace(valueDes);
           break;
         default:
           unhandled.add(key);

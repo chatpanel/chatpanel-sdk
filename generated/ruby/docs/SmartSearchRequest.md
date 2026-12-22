@@ -11,6 +11,7 @@
 | **question** | **String** | The natural-language question. |  |
 | **queries** | **Array&lt;String&gt;** | 2–4 keyword phrasings of your own; they lead. | [optional] |
 | **max_queries** | **Integer** |  | [optional][default to 4] |
+| **facets** | [**SmartSearchRequestAllOfFacets**](SmartSearchRequestAllOfFacets.md) |  | [optional] |
 
 ## Example
 
@@ -24,7 +25,8 @@ instance = ChatPanel::SmartSearchRequest.new(
   limit: null,
   question: null,
   queries: null,
-  max_queries: null
+  max_queries: null,
+  facets: null
 )
 ```
 

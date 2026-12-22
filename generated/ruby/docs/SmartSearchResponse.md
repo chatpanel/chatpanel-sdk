@@ -8,6 +8,7 @@
 | **size** | **Integer** |  | [optional] |
 | **newest** | **Integer** |  | [optional] |
 | **results** | [**Array&lt;SearchHit&gt;**](SearchHit.md) |  |  |
+| **facets** | [**FacetsRead**](FacetsRead.md) |  | [optional] |
 | **queries** | **Array&lt;String&gt;** |  | [optional] |
 
 ## Example
@@ -20,6 +21,7 @@ instance = ChatPanel::SmartSearchResponse.new(
   size: null,
   newest: null,
   results: null,
+  facets: null,
   queries: null
 )
 ```

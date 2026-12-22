@@ -14,7 +14,7 @@ void main() {
     });
 
     // Files read for the first time: { id, title, pages, chunks, path }.
-    // BuiltList<BuiltMap<String, JsonObject?>> added
+    // BuiltList<BuiltMap<String, JsonObject>> added
     test('to test the property `added`', () async {
       // TODO
     });

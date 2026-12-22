@@ -22,8 +22,9 @@ public struct SmartSearchRequest: Sendable, Codable, Hashable {
     /** 2–4 keyword phrasings of your own; they lead. */
     public var queries: [String]?
     public var maxQueries: Int? = 4
+    public var facets: SmartSearchRequestAllOfFacets?
 
-    public init(type: RecordType? = nil, since: Int64? = nil, before: Int64? = nil, limit: Int? = 10, question: String, queries: [String]? = nil, maxQueries: Int? = 4) {
+    public init(type: RecordType? = nil, since: Int64? = nil, before: Int64? = nil, limit: Int? = 10, question: String, queries: [String]? = nil, maxQueries: Int? = 4, facets: SmartSearchRequestAllOfFacets? = nil) {
         self.type = type
         self.since = since
         self.before = before
@@ -31,6 +32,7 @@ public struct SmartSearchRequest: Sendable, Codable, Hashable {
         self.question = question
         self.queries = queries
         self.maxQueries = maxQueries
+        self.facets = facets
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -41,6 +43,7 @@ public struct SmartSearchRequest: Sendable, Codable, Hashable {
         case question
         case queries
         case maxQueries
+        case facets
     }
 
     // Encodable protocol methods
@@ -54,6 +57,7 @@ public struct SmartSearchRequest: Sendable, Codable, Hashable {
         try container.encode(question, forKey: .question)
         try container.encodeIfPresent(queries, forKey: .queries)
         try container.encodeIfPresent(maxQueries, forKey: .maxQueries)
+        try container.encodeIfPresent(facets, forKey: .facets)
     }
 }
 

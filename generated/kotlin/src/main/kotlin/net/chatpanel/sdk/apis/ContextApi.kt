@@ -354,7 +354,7 @@ open class ContextApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * Run a team bucket now — a builder indexes what changed and publishes the next revision; a replica fetches it.
      * 
      * @param id The provider id.
-     * @return kotlin.collections.Map<kotlin.String, kotlin.Any?>
+     * @return kotlin.collections.Map<kotlin.String, kotlin.Any>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -363,11 +363,11 @@ open class ContextApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun contextSyncBucket(id: kotlin.String) : kotlin.collections.Map<kotlin.String, kotlin.Any?> {
+    fun contextSyncBucket(id: kotlin.String) : kotlin.collections.Map<kotlin.String, kotlin.Any> {
         val localVarResponse = contextSyncBucketWithHttpInfo(id = id)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.collections.Map<kotlin.String, kotlin.Any?>
+            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.collections.Map<kotlin.String, kotlin.Any>
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -386,16 +386,16 @@ open class ContextApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * Run a team bucket now — a builder indexes what changed and publishes the next revision; a replica fetches it.
      * 
      * @param id The provider id.
-     * @return ApiResponse<kotlin.collections.Map<kotlin.String, kotlin.Any?>?>
+     * @return ApiResponse<kotlin.collections.Map<kotlin.String, kotlin.Any>?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun contextSyncBucketWithHttpInfo(id: kotlin.String) : ApiResponse<kotlin.collections.Map<kotlin.String, kotlin.Any?>?> {
+    fun contextSyncBucketWithHttpInfo(id: kotlin.String) : ApiResponse<kotlin.collections.Map<kotlin.String, kotlin.Any>?> {
         val localVariableConfig = contextSyncBucketRequestConfig(id = id)
 
-        return request<Unit, kotlin.collections.Map<kotlin.String, kotlin.Any?>>(
+        return request<Unit, kotlin.collections.Map<kotlin.String, kotlin.Any>>(
             localVariableConfig
         )
     }

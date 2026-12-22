@@ -3,6 +3,7 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:chatpanel/src/model/facets_read.dart';
 import 'package:chatpanel/src/model/search_hit.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:built_value/built_value.dart';
@@ -17,6 +18,7 @@ part 'search_response.g.dart';
 /// * [size] 
 /// * [newest] 
 /// * [results] 
+/// * [facets] 
 @BuiltValue(instantiable: false)
 abstract class SearchResponse  {
   @BuiltValueField(wireName: r'ok')
@@ -30,6 +32,9 @@ abstract class SearchResponse  {
 
   @BuiltValueField(wireName: r'results')
   BuiltList<SearchHit> get results;
+
+  @BuiltValueField(wireName: r'facets')
+  FacetsRead? get facets;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<SearchResponse> get serializer => _$SearchResponseSerializer();
@@ -71,6 +76,13 @@ class _$SearchResponseSerializer implements PrimitiveSerializer<SearchResponse> 
       object.results,
       specifiedType: const FullType(BuiltList, [FullType(SearchHit)]),
     );
+    if (object.facets != null) {
+      yield r'facets';
+      yield serializers.serialize(
+        object.facets,
+        specifiedType: const FullType(FacetsRead),
+      );
+    }
   }
 
   @override
@@ -164,6 +176,14 @@ class _$$SearchResponseSerializer implements PrimitiveSerializer<$SearchResponse
             specifiedType: const FullType(BuiltList, [FullType(SearchHit)]),
           ) as BuiltList<SearchHit>;
           result.results.replace(valueDes);
+          break;
+        case r'facets':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(FacetsRead),
+          ) as FacetsRead?;
+          if (valueDes == null) continue;
+          result.facets.replace(valueDes);
           break;
         default:
           unhandled.add(key);

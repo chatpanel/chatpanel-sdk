@@ -10,6 +10,49 @@ import Foundation
 open class HistoryAPI {
 
     /**
+     One meeting, chat or note's facets and its guide.
+     
+     - parameter id: (query)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: HistoryFacets200Response
+     */
+    open class func historyFacets(id: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> HistoryFacets200Response {
+        return try await historyFacetsWithRequestBuilder(id: id, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     One meeting, chat or note's facets and its guide.
+     - GET /v1/history/facets
+     - Read from the record itself, by rule (no model): who spoke and how much, what each line does (decides, takes on, asks, leaves unanswered, pushes back, agrees, recommends, speaks from experience, raises a concern), what it carries, its topics — and the guide built from them: what was decided, what is owed by whom, what was disputed, the questions left open, who led each part, the longest back-and-forths, counted facets whose values select the record's lines. Every line names its unit indices. A personal read, gated as every history read is. 
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter id: (query)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<HistoryFacets200Response> 
+     */
+    open class func historyFacetsWithRequestBuilder(id: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<HistoryFacets200Response> {
+        let localVariablePath = "/v1/history/facets"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "id": (wrappedValue: id.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<HistoryFacets200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      One full warm record, optionally paged by characters.
      
      - parameter id: (query)  

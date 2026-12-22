@@ -11,5 +11,6 @@ Name | Type | Description | Notes
 **question** | **string** | The natural-language question. |
 **queries** | **string[]** | 2–4 keyword phrasings of your own; they lead. | [optional]
 **max_queries** | **int** |  | [optional] [default to 4]
+**facets** | [**\ChatPanelSdk\Model\SmartSearchRequestAllOfFacets**](SmartSearchRequestAllOfFacets.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

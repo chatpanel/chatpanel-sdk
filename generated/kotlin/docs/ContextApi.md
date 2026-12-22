@@ -229,7 +229,7 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="contextSyncBucket"></a>
 # **contextSyncBucket**
-> kotlin.collections.Map&lt;kotlin.String, kotlin.Any?&gt; contextSyncBucket(id)
+> kotlin.collections.Map&lt;kotlin.String, kotlin.Any&gt; contextSyncBucket(id)
 
 Run a team bucket now — a builder indexes what changed and publishes the next revision; a replica fetches it.
 
@@ -242,7 +242,7 @@ Run a team bucket now — a builder indexes what changed and publishes the next 
 val apiInstance = ContextApi()
 val id : kotlin.String = id_example // kotlin.String | The provider id.
 try {
-    val result : kotlin.collections.Map<kotlin.String, kotlin.Any?> = apiInstance.contextSyncBucket(id)
+    val result : kotlin.collections.Map<kotlin.String, kotlin.Any> = apiInstance.contextSyncBucket(id)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling ContextApi#contextSyncBucket")
@@ -260,7 +260,7 @@ try {
 
 ### Return type
 
-[**kotlin.collections.Map&lt;kotlin.String, kotlin.Any?&gt;**](kotlin.Any.md)
+[**kotlin.collections.Map&lt;kotlin.String, kotlin.Any&gt;**](kotlin.Any.md)
 
 ### Authorization
 

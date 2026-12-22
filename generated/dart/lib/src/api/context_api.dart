@@ -411,9 +411,9 @@ class ContextApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [BuiltMap<String, JsonObject?>] as data
+  /// Returns a [Future] containing a [Response] with a [BuiltMap<String, JsonObject>] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<BuiltMap<String, JsonObject?>>> contextSyncBucket({ 
+  Future<Response<BuiltMap<String, JsonObject>>> contextSyncBucket({ 
     required String id,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -454,14 +454,14 @@ class ContextApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    BuiltMap<String, JsonObject?>? _responseData;
+    BuiltMap<String, JsonObject>? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
         specifiedType: const FullType(BuiltMap, [FullType(String), FullType(JsonObject)]),
-      ) as BuiltMap<String, JsonObject?>;
+      ) as BuiltMap<String, JsonObject>;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -473,7 +473,7 @@ class ContextApi {
       );
     }
 
-    return Response<BuiltMap<String, JsonObject?>>(
+    return Response<BuiltMap<String, JsonObject>>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

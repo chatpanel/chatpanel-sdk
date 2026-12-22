@@ -7,6 +7,15 @@ void main() {
   final instance = Chatpanel().getHistoryApi();
 
   group(HistoryApi, () {
+    // One meeting, chat or note's facets and its guide.
+    //
+    // Read from the record itself, by rule (no model): who spoke and how much, what each line does (decides, takes on, asks, leaves unanswered, pushes back, agrees, recommends, speaks from experience, raises a concern), what it carries, its topics — and the guide built from them: what was decided, what is owed by whom, what was disputed, the questions left open, who led each part, the longest back-and-forths, counted facets whose values select the record's lines. Every line names its unit indices. A personal read, gated as every history read is. 
+    //
+    //Future<HistoryFacets200Response> historyFacets(String id) async
+    test('test historyFacets', () async {
+      // TODO
+    });
+
     // One full warm record, optionally paged by characters.
     //
     //Future<HistoryGet200Response> historyGet(String id, { int maxChars, int offset }) async

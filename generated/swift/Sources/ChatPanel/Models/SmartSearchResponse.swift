@@ -13,13 +13,15 @@ public struct SmartSearchResponse: Sendable, Codable, Hashable {
     public var size: Int?
     public var newest: Int64?
     public var results: [SearchHit]
+    public var facets: FacetsRead?
     public var queries: [String]?
 
-    public init(ok: Bool, size: Int? = nil, newest: Int64? = nil, results: [SearchHit], queries: [String]? = nil) {
+    public init(ok: Bool, size: Int? = nil, newest: Int64? = nil, results: [SearchHit], facets: FacetsRead? = nil, queries: [String]? = nil) {
         self.ok = ok
         self.size = size
         self.newest = newest
         self.results = results
+        self.facets = facets
         self.queries = queries
     }
 
@@ -28,6 +30,7 @@ public struct SmartSearchResponse: Sendable, Codable, Hashable {
         case size
         case newest
         case results
+        case facets
         case queries
     }
 
@@ -39,6 +42,7 @@ public struct SmartSearchResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(size, forKey: .size)
         try container.encodeIfPresent(newest, forKey: .newest)
         try container.encode(results, forKey: .results)
+        try container.encodeIfPresent(facets, forKey: .facets)
         try container.encodeIfPresent(queries, forKey: .queries)
     }
 }

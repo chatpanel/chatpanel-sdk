@@ -12,7 +12,7 @@ public struct KnowledgeSync200Response: Sendable, Codable, Hashable {
     /** The folder as resolved (its real path). */
     public var folder: String
     /** Files read for the first time: { id, title, pages, chunks, path }. */
-    public var added: [[String: JSONValue?]]
+    public var added: [[String: JSONValue]]
     /** Files read again because their size or time moved: { id, title, pages, chunks, replaced, path }. */
     public var changed: [[String: JSONValue]]
     /** Files gone from the folder */
@@ -28,7 +28,7 @@ public struct KnowledgeSync200Response: Sendable, Codable, Hashable {
     public var kb: [String: JSONValue?]
     public var ms: Int?
 
-    public init(folder: String, added: [[String: JSONValue?]], changed: [[String: JSONValue]], removed: [String], same: Int, skipped: [[String: JSONValue]]? = nil, embedded: Int? = nil, made: Bool? = nil, kb: [String: JSONValue?], ms: Int? = nil) {
+    public init(folder: String, added: [[String: JSONValue]], changed: [[String: JSONValue]], removed: [String], same: Int, skipped: [[String: JSONValue]]? = nil, embedded: Int? = nil, made: Bool? = nil, kb: [String: JSONValue?], ms: Int? = nil) {
         self.folder = folder
         self.added = added
         self.changed = changed

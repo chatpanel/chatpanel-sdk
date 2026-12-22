@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.89.0
+- API version: 0.91.0
 
 - Generator version: 7.25.0
 
@@ -60,7 +60,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.89.0</version>
+  <version>0.91.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +70,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.89.0"
+compile "net.chatpanel:chatpanel-sdk:0.91.0"
 ```
 
 ### Others
@@ -83,7 +83,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.89.0.jar`
+- `target/chatpanel-sdk-0.91.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -260,6 +260,8 @@ Class | Method | HTTP request | Description
 *GatewayApi* | [**gatewayPairCodeWithHttpInfo**](docs/GatewayApi.md#gatewayPairCodeWithHttpInfo) | **POST** /pair/code | Mint a one-time pairing code (5 minutes, one use, 5 attempts).
 *GatewayApi* | [**gatewayWhoami**](docs/GatewayApi.md#gatewayWhoami) | **POST** /whoami | What the gateway makes of this caller.
 *GatewayApi* | [**gatewayWhoamiWithHttpInfo**](docs/GatewayApi.md#gatewayWhoamiWithHttpInfo) | **POST** /whoami | What the gateway makes of this caller.
+*HistoryApi* | [**historyFacets**](docs/HistoryApi.md#historyFacets) | **GET** /v1/history/facets | One meeting, chat or note&#39;s facets and its guide.
+*HistoryApi* | [**historyFacetsWithHttpInfo**](docs/HistoryApi.md#historyFacetsWithHttpInfo) | **GET** /v1/history/facets | One meeting, chat or note&#39;s facets and its guide.
 *HistoryApi* | [**historyGet**](docs/HistoryApi.md#historyGet) | **GET** /v1/history/get | One full warm record, optionally paged by characters.
 *HistoryApi* | [**historyGetWithHttpInfo**](docs/HistoryApi.md#historyGetWithHttpInfo) | **GET** /v1/history/get | One full warm record, optionally paged by characters.
 *HistoryApi* | [**historyIndexSweep**](docs/HistoryApi.md#historyIndexSweep) | **POST** /v1/index/sweep | Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone.
@@ -685,6 +687,8 @@ Class | Method | HTTP request | Description
  - [ExtractOutlineEntry](docs/ExtractOutlineEntry.md)
  - [ExtractRequest](docs/ExtractRequest.md)
  - [ExtractResponse](docs/ExtractResponse.md)
+ - [FacetConstraints](docs/FacetConstraints.md)
+ - [FacetsRead](docs/FacetsRead.md)
  - [FusionList](docs/FusionList.md)
  - [FusionListFusionsInner](docs/FusionListFusionsInner.md)
  - [FusionListFusionsInnerMembersInner](docs/FusionListFusionsInnerMembersInner.md)
@@ -693,6 +697,7 @@ Class | Method | HTTP request | Description
  - [GatewayPairRequest](docs/GatewayPairRequest.md)
  - [GatewaySettings](docs/GatewaySettings.md)
  - [Health](docs/Health.md)
+ - [HistoryFacets200Response](docs/HistoryFacets200Response.md)
  - [HistoryGet200Response](docs/HistoryGet200Response.md)
  - [HistoryIndexSweep200Response](docs/HistoryIndexSweep200Response.md)
  - [HistoryIndexSweepRequest](docs/HistoryIndexSweepRequest.md)
@@ -901,6 +906,10 @@ Class | Method | HTTP request | Description
  - [ReadSection](docs/ReadSection.md)
  - [RecallRequest](docs/RecallRequest.md)
  - [RecallResponse](docs/RecallResponse.md)
+ - [RecordGuide](docs/RecordGuide.md)
+ - [RecordGuideFacetsInner](docs/RecordGuideFacetsInner.md)
+ - [RecordGuideFacetsInnerValuesInner](docs/RecordGuideFacetsInnerValuesInner.md)
+ - [RecordGuideScope](docs/RecordGuideScope.md)
  - [RecordType](docs/RecordType.md)
  - [RecordsPage](docs/RecordsPage.md)
  - [RedactionPreview](docs/RedactionPreview.md)
@@ -913,6 +922,7 @@ Class | Method | HTTP request | Description
  - [ResearchFollowUp](docs/ResearchFollowUp.md)
  - [ResearchPlan](docs/ResearchPlan.md)
  - [ResearchRequest](docs/ResearchRequest.md)
+ - [ResearchRequestFacets](docs/ResearchRequestFacets.md)
  - [ResearchResponse](docs/ResearchResponse.md)
  - [ResearchResponseAttachment](docs/ResearchResponseAttachment.md)
  - [ResearchResponseGroupsInner](docs/ResearchResponseGroupsInner.md)
@@ -973,6 +983,7 @@ Class | Method | HTTP request | Description
  - [SkillsList200Response](docs/SkillsList200Response.md)
  - [SkillsQuarantined200Response](docs/SkillsQuarantined200Response.md)
  - [SmartSearchRequest](docs/SmartSearchRequest.md)
+ - [SmartSearchRequestAllOfFacets](docs/SmartSearchRequestAllOfFacets.md)
  - [SmartSearchResponse](docs/SmartSearchResponse.md)
  - [TailscaleState](docs/TailscaleState.md)
  - [TailscaleStateRow](docs/TailscaleStateRow.md)

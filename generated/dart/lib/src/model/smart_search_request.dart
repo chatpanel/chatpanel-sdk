@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:chatpanel/src/model/record_type.dart';
 import 'package:built_collection/built_collection.dart';
+import 'package:chatpanel/src/model/smart_search_request_all_of_facets.dart';
 import 'package:chatpanel/src/model/search_filters.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -21,6 +22,7 @@ part 'smart_search_request.g.dart';
 /// * [question] - The natural-language question.
 /// * [queries] - 2–4 keyword phrasings of your own; they lead.
 /// * [maxQueries] 
+/// * [facets] 
 @BuiltValue()
 abstract class SmartSearchRequest implements SearchFilters, Built<SmartSearchRequest, SmartSearchRequestBuilder> {
   /// The natural-language question.
@@ -33,6 +35,9 @@ abstract class SmartSearchRequest implements SearchFilters, Built<SmartSearchReq
   /// 2–4 keyword phrasings of your own; they lead.
   @BuiltValueField(wireName: r'queries')
   BuiltList<String>? get queries;
+
+  @BuiltValueField(wireName: r'facets')
+  SmartSearchRequestAllOfFacets? get facets;
 
   SmartSearchRequest._();
 
@@ -97,6 +102,13 @@ class _$SmartSearchRequestSerializer implements PrimitiveSerializer<SmartSearchR
       yield serializers.serialize(
         object.queries,
         specifiedType: const FullType(BuiltList, [FullType(String)]),
+      );
+    }
+    if (object.facets != null) {
+      yield r'facets';
+      yield serializers.serialize(
+        object.facets,
+        specifiedType: const FullType(SmartSearchRequestAllOfFacets),
       );
     }
     if (object.since != null) {
@@ -175,6 +187,14 @@ class _$SmartSearchRequestSerializer implements PrimitiveSerializer<SmartSearchR
           ) as BuiltList<String>?;
           if (valueDes == null) continue;
           result.queries.replace(valueDes);
+          break;
+        case r'facets':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(SmartSearchRequestAllOfFacets),
+          ) as SmartSearchRequestAllOfFacets?;
+          if (valueDes == null) continue;
+          result.facets.replace(valueDes);
           break;
         case r'since':
           final valueDes = serializers.deserialize(

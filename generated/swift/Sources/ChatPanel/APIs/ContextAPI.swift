@@ -175,9 +175,9 @@ open class ContextAPI {
      
      - parameter id: (path) The provider id. 
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: [String: JSONValue?]
+     - returns: [String: JSONValue]
      */
-    open class func contextSyncBucket(id: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> [String: JSONValue?] {
+    open class func contextSyncBucket(id: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> [String: JSONValue] {
         return try await contextSyncBucketWithRequestBuilder(id: id, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -192,9 +192,9 @@ open class ContextAPI {
        - name: gatewayToken
      - parameter id: (path) The provider id. 
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<[String: JSONValue?]> 
+     - returns: RequestBuilder<[String: JSONValue]> 
      */
-    open class func contextSyncBucketWithRequestBuilder(id: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<[String: JSONValue?]> {
+    open class func contextSyncBucketWithRequestBuilder(id: String, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<[String: JSONValue]> {
         var localVariablePath = "/v1/context/providers/{id}/sync"
         let idPreEscape = "\(APIHelper.mapValueToPathItem(id))"
         let idPostEscape = idPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -210,7 +210,7 @@ open class ContextAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<[String: JSONValue?]>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<[String: JSONValue]>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
     }

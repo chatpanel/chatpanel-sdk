@@ -16,12 +16,14 @@ public struct ResearchRequest: Sendable, Codable, Hashable {
     public var model: String?
     /** A record that is not evidence — the conversation asking. */
     public var excludeId: String?
+    public var facets: ResearchRequestFacets?
 
-    public init(question: String, previous: ResearchFollowUp? = nil, model: String? = nil, excludeId: String? = nil) {
+    public init(question: String, previous: ResearchFollowUp? = nil, model: String? = nil, excludeId: String? = nil, facets: ResearchRequestFacets? = nil) {
         self.question = question
         self.previous = previous
         self.model = model
         self.excludeId = excludeId
+        self.facets = facets
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -29,6 +31,7 @@ public struct ResearchRequest: Sendable, Codable, Hashable {
         case previous
         case model
         case excludeId
+        case facets
     }
 
     // Encodable protocol methods
@@ -39,6 +42,7 @@ public struct ResearchRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(previous, forKey: .previous)
         try container.encodeIfPresent(model, forKey: .model)
         try container.encodeIfPresent(excludeId, forKey: .excludeId)
+        try container.encodeIfPresent(facets, forKey: .facets)
     }
 }
 

@@ -20,6 +20,7 @@ part 'search_hit.g.dart';
 /// * [type] 
 /// * [date] 
 /// * [snippet] 
+/// * [facetMatch] - Which facets this record matched (person, act, said-there, topic, kind) — when facets ranked the results.
 @BuiltValue()
 abstract class SearchHit implements Built<SearchHit, SearchHitBuilder> {
   @BuiltValueField(wireName: r'id')
@@ -40,6 +41,10 @@ abstract class SearchHit implements Built<SearchHit, SearchHitBuilder> {
 
   @BuiltValueField(wireName: r'snippet')
   String? get snippet;
+
+  /// Which facets this record matched (person, act, said-there, topic, kind) — when facets ranked the results.
+  @BuiltValueField(wireName: r'facetMatch')
+  BuiltList<String>? get facetMatch;
 
   SearchHit._();
 
@@ -102,6 +107,13 @@ class _$SearchHitSerializer implements PrimitiveSerializer<SearchHit> {
       yield serializers.serialize(
         object.snippet,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.facetMatch != null) {
+      yield r'facetMatch';
+      yield serializers.serialize(
+        object.facetMatch,
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
       );
     }
   }
@@ -173,6 +185,14 @@ class _$SearchHitSerializer implements PrimitiveSerializer<SearchHit> {
           ) as String?;
           if (valueDes == null) continue;
           result.snippet = valueDes;
+          break;
+        case r'facetMatch':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
+          result.facetMatch.replace(valueDes);
           break;
         default:
           unhandled.add(key);

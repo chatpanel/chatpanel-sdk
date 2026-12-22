@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Limit** | Pointer to **int32** |  | [optional] [default to 10]
 **Query** | **string** |  | 
 **Offset** | Pointer to **int32** |  | [optional] [default to 0]
+**Facets** | Pointer to [**FacetConstraints**](FacetConstraints.md) |  | [optional] 
 
 ## Methods
 
@@ -174,6 +175,31 @@ SetOffset sets Offset field to given value.
 `func (o *SearchRequest) HasOffset() bool`
 
 HasOffset returns a boolean if a field has been set.
+
+### GetFacets
+
+`func (o *SearchRequest) GetFacets() FacetConstraints`
+
+GetFacets returns the Facets field if non-nil, zero value otherwise.
+
+### GetFacetsOk
+
+`func (o *SearchRequest) GetFacetsOk() (*FacetConstraints, bool)`
+
+GetFacetsOk returns a tuple with the Facets field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFacets
+
+`func (o *SearchRequest) SetFacets(v FacetConstraints)`
+
+SetFacets sets Facets field to given value.
+
+### HasFacets
+
+`func (o *SearchRequest) HasFacets() bool`
+
+HasFacets returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

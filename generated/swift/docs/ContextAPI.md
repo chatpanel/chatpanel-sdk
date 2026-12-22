@@ -205,7 +205,7 @@ Name | Type | Description  | Notes
 
 # **contextSyncBucket**
 ```swift
-    open class func contextSyncBucket(id: String, completion: @escaping (_ data: [String: JSONValue?]?, _ error: Error?) -> Void)
+    open class func contextSyncBucket(id: String, completion: @escaping (_ data: [String: JSONValue]?, _ error: Error?) -> Void)
 ```
 
 Run a team bucket now — a builder indexes what changed and publishes the next revision; a replica fetches it.
@@ -238,7 +238,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**[String: JSONValue?]**
+**[String: JSONValue]**
 
 ### Authorization
 

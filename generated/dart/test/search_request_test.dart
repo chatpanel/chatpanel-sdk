@@ -39,5 +39,10 @@ void main() {
       // TODO
     });
 
+    // FacetConstraints facets
+    test('to test the property `facets`', () async {
+      // TODO
+    });
+
   });
 }

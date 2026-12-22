@@ -23,6 +23,7 @@
 
 package net.chatpanel.sdk.models
 
+import net.chatpanel.sdk.models.FacetsRead
 import net.chatpanel.sdk.models.SearchHit
 
 import com.squareup.moshi.Json
@@ -35,6 +36,7 @@ import com.squareup.moshi.JsonClass
  * @param results 
  * @param propertySize 
  * @param newest 
+ * @param facets 
  * @param queries 
  */
 
@@ -52,6 +54,9 @@ data class SmartSearchResponse (
 
     @Json(name = "newest")
     val newest: kotlin.Long? = null,
+
+    @Json(name = "facets")
+    val facets: FacetsRead? = null,
 
     @Json(name = "queries")
     val queries: kotlin.collections.List<kotlin.String>? = null

@@ -37,6 +37,7 @@ import com.squareup.moshi.JsonClass
  * @param type 
  * @param date 
  * @param snippet 
+ * @param facetMatch Which facets this record matched (person, act, said-there, topic, kind) — when facets ranked the results.
  */
 
 
@@ -58,7 +59,11 @@ data class SearchHit (
     val date: kotlin.Long? = null,
 
     @Json(name = "snippet")
-    val snippet: kotlin.String? = null
+    val snippet: kotlin.String? = null,
+
+    /* Which facets this record matched (person, act, said-there, topic, kind) — when facets ranked the results. */
+    @Json(name = "facetMatch")
+    val facetMatch: kotlin.collections.List<kotlin.String>? = null
 
 ) : kotlin.collections.HashMap<String, kotlin.Any>() {
 

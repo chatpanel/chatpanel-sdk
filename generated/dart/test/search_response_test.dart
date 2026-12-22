@@ -27,5 +27,10 @@ void main() {
       // TODO
     });
 
+    // FacetsRead facets
+    test('to test the property `facets`', () async {
+      // TODO
+    });
+
   });
 }

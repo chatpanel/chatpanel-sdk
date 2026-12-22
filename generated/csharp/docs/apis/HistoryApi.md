@@ -4,6 +4,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
+| [**HistoryFacets**](HistoryApi.md#historyfacets) | **GET** /v1/history/facets | One meeting, chat or note&#39;s facets and its guide. |
 | [**HistoryGet**](HistoryApi.md#historyget) | **GET** /v1/history/get | One full warm record, optionally paged by characters. |
 | [**HistoryIndexSweep**](HistoryApi.md#historyindexsweep) | **POST** /v1/index/sweep | Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone. |
 | [**HistoryIngest**](HistoryApi.md#historyingest) | **POST** /v1/history/ingest | Push flattened (lossy) records into the warm index. |
@@ -16,6 +17,45 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**HistorySmartSearch**](HistoryApi.md#historysmartsearch) | **POST** /v1/history/smart-search | Several phrasings at once, rank-fused; briefs lead. |
 | [**HistoryStatus**](HistoryApi.md#historystatus) | **GET** /v1/history/status | Size and freshness of the warm index (and the lossless tier from 0.10.0). |
 | [**HistoryStream**](HistoryApi.md#historystream) | **GET** /v1/history/stream | Live record changes — &#x60;hello&#x60; once, then a &#x60;records&#x60; event per change. |
+
+<a id="historyfacets"></a>
+# **HistoryFacets**
+> HistoryFacets200Response HistoryFacets (string id)
+
+One meeting, chat or note's facets and its guide.
+
+Read from the record itself, by rule (no model): who spoke and how much, what each line does (decides, takes on, asks, leaves unanswered, pushes back, agrees, recommends, speaks from experience, raises a concern), what it carries, its topics — and the guide built from them: what was decided, what is owed by whom, what was disputed, the questions left open, who led each part, the longest back-and-forths, counted facets whose values select the record's lines. Every line names its unit indices. A personal read, gated as every history read is. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **id** | **string** |  |  |
+
+### Return type
+
+[**HistoryFacets200Response**](HistoryFacets200Response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The stored facets and the guide. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+| **501** | An error, in the gateway&#39;s words. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
 <a id="historyget"></a>
 # **HistoryGet**

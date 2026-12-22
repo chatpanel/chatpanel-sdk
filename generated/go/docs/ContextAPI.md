@@ -268,7 +268,7 @@ Name | Type | Description  | Notes
 
 ## ContextSyncBucket
 
-> map[string]*interface{} ContextSyncBucket(ctx, id).Execute()
+> map[string]interface{} ContextSyncBucket(ctx, id).Execute()
 
 Run a team bucket now — a builder indexes what changed and publishes the next revision; a replica fetches it.
 
@@ -294,7 +294,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `ContextAPI.ContextSyncBucket``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ContextSyncBucket`: map[string]*interface{}
+	// response from `ContextSyncBucket`: map[string]interface{}
 	fmt.Fprintf(os.Stdout, "Response from `ContextAPI.ContextSyncBucket`: %v\n", resp)
 }
 ```
@@ -318,7 +318,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**map[string]*interface{}**
+**map[string]interface{}**
 
 ### Authorization
 

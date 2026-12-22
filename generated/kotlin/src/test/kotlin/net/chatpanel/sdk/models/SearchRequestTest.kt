@@ -27,6 +27,7 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.SearchRequest
+import net.chatpanel.sdk.models.FacetConstraints
 import net.chatpanel.sdk.models.RecordType
 
 class SearchRequestTest : ShouldSpec() {
@@ -68,6 +69,12 @@ class SearchRequestTest : ShouldSpec() {
         should("test offset") {
             // uncomment below to test the property
             //modelInstance.offset shouldBe ("TODO")
+        }
+
+        // to test the property `facets`
+        should("test facets") {
+            // uncomment below to test the property
+            //modelInstance.facets shouldBe ("TODO")
         }
 
     }

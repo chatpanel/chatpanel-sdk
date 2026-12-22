@@ -1,0 +1,14 @@
+# RecordGuideScope
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**kind** | Option<**String**> |  | [optional]
+**units** | Option<**i32**> |  | [optional]
+**people** | Option<**i32**> |  | [optional]
+**line** | Option<**String**> |  | [optional]
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

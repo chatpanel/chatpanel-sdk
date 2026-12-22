@@ -15,14 +15,17 @@ public struct SearchHit: Sendable, Codable, Hashable {
     public var type: RecordType?
     public var date: Int64?
     public var snippet: String?
+    /** Which facets this record matched (person, act, said-there, topic, kind) — when facets ranked the results. */
+    public var facetMatch: [String]?
 
-    public init(id: String, score: Double? = nil, title: String? = nil, type: RecordType? = nil, date: Int64? = nil, snippet: String? = nil) {
+    public init(id: String, score: Double? = nil, title: String? = nil, type: RecordType? = nil, date: Int64? = nil, snippet: String? = nil, facetMatch: [String]? = nil) {
         self.id = id
         self.score = score
         self.title = title
         self.type = type
         self.date = date
         self.snippet = snippet
+        self.facetMatch = facetMatch
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -32,6 +35,7 @@ public struct SearchHit: Sendable, Codable, Hashable {
         case type
         case date
         case snippet
+        case facetMatch
     }
 
     public var additionalProperties: [String: JSONValue] = [:]
@@ -59,6 +63,7 @@ public struct SearchHit: Sendable, Codable, Hashable {
         try container.encodeIfPresent(type, forKey: .type)
         try container.encodeIfPresent(date, forKey: .date)
         try container.encodeIfPresent(snippet, forKey: .snippet)
+        try container.encodeIfPresent(facetMatch, forKey: .facetMatch)
         var additionalPropertiesContainer = encoder.container(keyedBy: String.self)
         try additionalPropertiesContainer.encodeMap(additionalProperties)
     }
@@ -74,6 +79,7 @@ public struct SearchHit: Sendable, Codable, Hashable {
         type = try container.decodeIfPresent(RecordType.self, forKey: .type)
         date = try container.decodeIfPresent(Int64.self, forKey: .date)
         snippet = try container.decodeIfPresent(String.self, forKey: .snippet)
+        facetMatch = try container.decodeIfPresent([String].self, forKey: .facetMatch)
         var nonAdditionalPropertyKeys = Set<String>()
         nonAdditionalPropertyKeys.insert("id")
         nonAdditionalPropertyKeys.insert("score")
@@ -81,6 +87,7 @@ public struct SearchHit: Sendable, Codable, Hashable {
         nonAdditionalPropertyKeys.insert("type")
         nonAdditionalPropertyKeys.insert("date")
         nonAdditionalPropertyKeys.insert("snippet")
+        nonAdditionalPropertyKeys.insert("facetMatch")
         let additionalPropertiesContainer = try decoder.container(keyedBy: String.self)
         additionalProperties = try additionalPropertiesContainer.decodeMap(JSONValue.self, excludedKeys: nonAdditionalPropertyKeys)
     }

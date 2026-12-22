@@ -4,6 +4,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 
 | Method | HTTP request | Description |
 | ------ | ------------ | ----------- |
+| [**history_facets**](HistoryApi.md#history_facets) | **GET** /v1/history/facets | One meeting, chat or note&#39;s facets and its guide. |
 | [**history_get**](HistoryApi.md#history_get) | **GET** /v1/history/get | One full warm record, optionally paged by characters. |
 | [**history_index_sweep**](HistoryApi.md#history_index_sweep) | **POST** /v1/index/sweep | Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone. |
 | [**history_ingest**](HistoryApi.md#history_ingest) | **POST** /v1/history/ingest | Push flattened (lossy) records into the warm index. |
@@ -16,6 +17,75 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**history_smart_search**](HistoryApi.md#history_smart_search) | **POST** /v1/history/smart-search | Several phrasings at once, rank-fused; briefs lead. |
 | [**history_status**](HistoryApi.md#history_status) | **GET** /v1/history/status | Size and freshness of the warm index (and the lossless tier from 0.10.0). |
 | [**history_stream**](HistoryApi.md#history_stream) | **GET** /v1/history/stream | Live record changes — &#x60;hello&#x60; once, then a &#x60;records&#x60; event per change. |
+
+
+## history_facets
+
+> <HistoryFacets200Response> history_facets(id)
+
+One meeting, chat or note's facets and its guide.
+
+Read from the record itself, by rule (no model): who spoke and how much, what each line does (decides, takes on, asks, leaves unanswered, pushes back, agrees, recommends, speaks from experience, raises a concern), what it carries, its topics — and the guide built from them: what was decided, what is owed by whom, what was disputed, the questions left open, who led each part, the longest back-and-forths, counted facets whose values select the record's lines. Every line names its unit indices. A personal read, gated as every history read is. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::HistoryApi.new
+id = 'id_example' # String | 
+
+begin
+  # One meeting, chat or note's facets and its guide.
+  result = api_instance.history_facets(id)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling HistoryApi->history_facets: #{e}"
+end
+```
+
+#### Using the history_facets_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<HistoryFacets200Response>, Integer, Hash)> history_facets_with_http_info(id)
+
+```ruby
+begin
+  # One meeting, chat or note's facets and its guide.
+  data, status_code, headers = api_instance.history_facets_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <HistoryFacets200Response>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling HistoryApi->history_facets_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** |  |  |
+
+### Return type
+
+[**HistoryFacets200Response**](HistoryFacets200Response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
 
 
 ## history_get

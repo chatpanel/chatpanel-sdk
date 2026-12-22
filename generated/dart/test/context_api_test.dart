@@ -43,7 +43,7 @@ void main() {
 
     // Run a team bucket now — a builder indexes what changed and publishes the next revision; a replica fetches it.
     //
-    //Future<BuiltMap<String, JsonObject?>> contextSyncBucket(String id) async
+    //Future<BuiltMap<String, JsonObject>> contextSyncBucket(String id) async
     test('test contextSyncBucket', () async {
       // TODO
     });

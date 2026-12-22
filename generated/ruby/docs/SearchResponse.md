@@ -8,6 +8,7 @@
 | **size** | **Integer** |  | [optional] |
 | **newest** | **Integer** |  | [optional] |
 | **results** | [**Array&lt;SearchHit&gt;**](SearchHit.md) |  |  |
+| **facets** | [**FacetsRead**](FacetsRead.md) |  | [optional] |
 
 ## Example
 
@@ -18,7 +19,8 @@ instance = ChatPanel::SearchResponse.new(
   ok: null,
   size: null,
   newest: null,
-  results: null
+  results: null,
+  facets: null
 )
 ```
 

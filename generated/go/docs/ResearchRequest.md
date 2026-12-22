@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Previous** | Pointer to [**ResearchFollowUp**](ResearchFollowUp.md) |  | [optional] 
 **Model** | Pointer to **string** | A model id to read with (condense long records, check the evidence). Needs the gateway token; without one the parts are quoted as they are. | [optional] 
 **ExcludeId** | Pointer to **string** | A record that is not evidence — the conversation asking. | [optional] 
+**Facets** | Pointer to [**ResearchRequestFacets**](ResearchRequestFacets.md) |  | [optional] 
 
 ## Methods
 
@@ -122,6 +123,31 @@ SetExcludeId sets ExcludeId field to given value.
 `func (o *ResearchRequest) HasExcludeId() bool`
 
 HasExcludeId returns a boolean if a field has been set.
+
+### GetFacets
+
+`func (o *ResearchRequest) GetFacets() ResearchRequestFacets`
+
+GetFacets returns the Facets field if non-nil, zero value otherwise.
+
+### GetFacetsOk
+
+`func (o *ResearchRequest) GetFacetsOk() (*ResearchRequestFacets, bool)`
+
+GetFacetsOk returns a tuple with the Facets field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFacets
+
+`func (o *ResearchRequest) SetFacets(v ResearchRequestFacets)`
+
+SetFacets sets Facets field to given value.
+
+### HasFacets
+
+`func (o *ResearchRequest) HasFacets() bool`
+
+HasFacets returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

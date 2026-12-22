@@ -147,6 +147,8 @@ import 'package:chatpanel/src/model/extract_context_response_skipped_inner.dart'
 import 'package:chatpanel/src/model/extract_outline_entry.dart';
 import 'package:chatpanel/src/model/extract_request.dart';
 import 'package:chatpanel/src/model/extract_response.dart';
+import 'package:chatpanel/src/model/facet_constraints.dart';
+import 'package:chatpanel/src/model/facets_read.dart';
 import 'package:chatpanel/src/model/fusion_list.dart';
 import 'package:chatpanel/src/model/fusion_list_fusions_inner.dart';
 import 'package:chatpanel/src/model/fusion_list_fusions_inner_members_inner.dart';
@@ -155,6 +157,7 @@ import 'package:chatpanel/src/model/fusion_list_kinds_value.dart';
 import 'package:chatpanel/src/model/gateway_pair_request.dart';
 import 'package:chatpanel/src/model/gateway_settings.dart';
 import 'package:chatpanel/src/model/health.dart';
+import 'package:chatpanel/src/model/history_facets200_response.dart';
 import 'package:chatpanel/src/model/history_get200_response.dart';
 import 'package:chatpanel/src/model/history_index_sweep200_response.dart';
 import 'package:chatpanel/src/model/history_index_sweep_request.dart';
@@ -363,6 +366,10 @@ import 'package:chatpanel/src/model/read_restriction.dart';
 import 'package:chatpanel/src/model/read_section.dart';
 import 'package:chatpanel/src/model/recall_request.dart';
 import 'package:chatpanel/src/model/recall_response.dart';
+import 'package:chatpanel/src/model/record_guide.dart';
+import 'package:chatpanel/src/model/record_guide_facets_inner.dart';
+import 'package:chatpanel/src/model/record_guide_facets_inner_values_inner.dart';
+import 'package:chatpanel/src/model/record_guide_scope.dart';
 import 'package:chatpanel/src/model/record_type.dart';
 import 'package:chatpanel/src/model/records_page.dart';
 import 'package:chatpanel/src/model/redaction_preview.dart';
@@ -375,6 +382,7 @@ import 'package:chatpanel/src/model/rerank_result.dart';
 import 'package:chatpanel/src/model/research_follow_up.dart';
 import 'package:chatpanel/src/model/research_plan.dart';
 import 'package:chatpanel/src/model/research_request.dart';
+import 'package:chatpanel/src/model/research_request_facets.dart';
 import 'package:chatpanel/src/model/research_response.dart';
 import 'package:chatpanel/src/model/research_response_attachment.dart';
 import 'package:chatpanel/src/model/research_response_groups_inner.dart';
@@ -435,6 +443,7 @@ import 'package:chatpanel/src/model/skills_get200_response.dart';
 import 'package:chatpanel/src/model/skills_list200_response.dart';
 import 'package:chatpanel/src/model/skills_quarantined200_response.dart';
 import 'package:chatpanel/src/model/smart_search_request.dart';
+import 'package:chatpanel/src/model/smart_search_request_all_of_facets.dart';
 import 'package:chatpanel/src/model/smart_search_response.dart';
 import 'package:chatpanel/src/model/tailscale_state.dart';
 import 'package:chatpanel/src/model/tailscale_state_row.dart';
@@ -627,6 +636,8 @@ part 'serializers.g.dart';
   ExtractOutlineEntry,
   ExtractRequest,
   ExtractResponse,
+  FacetConstraints,
+  FacetsRead,
   FusionList,
   FusionListFusionsInner,
   FusionListFusionsInnerMembersInner,
@@ -635,6 +646,7 @@ part 'serializers.g.dart';
   GatewayPairRequest,
   GatewaySettings,
   Health,
+  HistoryFacets200Response,
   HistoryGet200Response,
   HistoryIndexSweep200Response,
   HistoryIndexSweepRequest,
@@ -843,6 +855,10 @@ part 'serializers.g.dart';
   ReadSection,
   RecallRequest,
   RecallResponse,
+  RecordGuide,
+  RecordGuideFacetsInner,
+  RecordGuideFacetsInnerValuesInner,
+  RecordGuideScope,
   RecordType,
   RecordsPage,
   RedactionPreview,
@@ -855,6 +871,7 @@ part 'serializers.g.dart';
   ResearchFollowUp,
   ResearchPlan,
   ResearchRequest,
+  ResearchRequestFacets,
   ResearchResponse,
   ResearchResponseAttachment,
   ResearchResponseGroupsInner,
@@ -915,6 +932,7 @@ part 'serializers.g.dart';
   SkillsList200Response,
   SkillsQuarantined200Response,
   SmartSearchRequest,
+  SmartSearchRequestAllOfFacets,
   SmartSearchResponse,
   TailscaleState,
   TailscaleStateRow,
@@ -1063,6 +1081,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(DecideAnswerOption)]),
         () => ListBuilder<DecideAnswerOption>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(RecordGuideFacetsInnerValuesInner)]),
+        () => ListBuilder<RecordGuideFacetsInnerValuesInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbAddResponseAddedInner)]),
@@ -1247,6 +1269,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(Routine)]),
         () => ListBuilder<Routine>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(RecordGuideFacetsInner)]),
+        () => ListBuilder<RecordGuideFacetsInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbUnread)]),

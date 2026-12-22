@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Folder** | **string** | The folder as resolved (its real path). | 
-**Added** | **[]map[string]*interface{}** | Files read for the first time: { id, title, pages, chunks, path }. | 
+**Added** | **[]map[string]interface{}** | Files read for the first time: { id, title, pages, chunks, path }. | 
 **Changed** | **[]map[string]interface{}** | Files read again because their size or time moved: { id, title, pages, chunks, replaced, path }. | 
 **Removed** | **[]string** | Files gone from the folder | 
 **Same** | **int32** | Files unchanged — not opened. | 
@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 
 ### NewKnowledgeSync200Response
 
-`func NewKnowledgeSync200Response(folder string, added []map[string]*interface{}, changed []map[string]interface{}, removed []string, same int32, kb map[string]*interface{}, ) *KnowledgeSync200Response`
+`func NewKnowledgeSync200Response(folder string, added []map[string]interface{}, changed []map[string]interface{}, removed []string, same int32, kb map[string]*interface{}, ) *KnowledgeSync200Response`
 
 NewKnowledgeSync200Response instantiates a new KnowledgeSync200Response object
 This constructor will assign default values to properties that have it defined,
@@ -56,20 +56,20 @@ SetFolder sets Folder field to given value.
 
 ### GetAdded
 
-`func (o *KnowledgeSync200Response) GetAdded() []map[string]*interface{}`
+`func (o *KnowledgeSync200Response) GetAdded() []map[string]interface{}`
 
 GetAdded returns the Added field if non-nil, zero value otherwise.
 
 ### GetAddedOk
 
-`func (o *KnowledgeSync200Response) GetAddedOk() (*[]map[string]*interface{}, bool)`
+`func (o *KnowledgeSync200Response) GetAddedOk() (*[]map[string]interface{}, bool)`
 
 GetAddedOk returns a tuple with the Added field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAdded
 
-`func (o *KnowledgeSync200Response) SetAdded(v []map[string]*interface{})`
+`func (o *KnowledgeSync200Response) SetAdded(v []map[string]interface{})`
 
 SetAdded sets Added field to given value.
 

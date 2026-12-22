@@ -10,6 +10,7 @@
 | **limit** | **Integer** |  | [optional][default to 10] |
 | **query** | **String** |  |  |
 | **offset** | **Integer** |  | [optional][default to 0] |
+| **facets** | [**FacetConstraints**](FacetConstraints.md) |  | [optional] |
 
 ## Example
 
@@ -22,7 +23,8 @@ instance = ChatPanel::SearchRequest.new(
   before: null,
   limit: null,
   query: null,
-  offset: null
+  offset: null,
+  facets: null
 )
 ```
 

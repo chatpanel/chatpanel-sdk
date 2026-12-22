@@ -13,6 +13,7 @@
 |**limit** | **Integer** |  |  [optional] |
 |**query** | **String** |  |  |
 |**offset** | **Integer** |  |  [optional] |
+|**facets** | [**FacetConstraints**](FacetConstraints.md) |  |  [optional] |
 
 
 

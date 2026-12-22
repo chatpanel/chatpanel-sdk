@@ -76,7 +76,7 @@ class ContextApiTest : ShouldSpec() {
         should("test contextSyncBucket") {
             // uncomment below to test contextSyncBucket
             //val id : kotlin.String = id_example // kotlin.String | The provider id.
-            //val result : kotlin.collections.Map<kotlin.String, kotlin.Any?> = apiInstance.contextSyncBucket(id)
+            //val result : kotlin.collections.Map<kotlin.String, kotlin.Any> = apiInstance.contextSyncBucket(id)
             //result shouldBe ("TODO")
         }
 

@@ -51,7 +51,7 @@ data class KnowledgeSync200Response (
 
     /* Files read for the first time: { id, title, pages, chunks, path }. */
     @Json(name = "added")
-    val added: kotlin.collections.List<kotlin.collections.Map<kotlin.String, kotlin.Any?>>,
+    val added: kotlin.collections.List<kotlin.collections.Map<kotlin.String, kotlin.Any>>,
 
     /* Files read again because their size or time moved: { id, title, pages, chunks, replaced, path }. */
     @Json(name = "changed")

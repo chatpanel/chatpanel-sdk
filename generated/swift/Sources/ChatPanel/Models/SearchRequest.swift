@@ -19,14 +19,16 @@ public struct SearchRequest: Sendable, Codable, Hashable {
     public var limit: Int? = 10
     public var query: String
     public var offset: Int? = 0
+    public var facets: FacetConstraints?
 
-    public init(type: RecordType? = nil, since: Int64? = nil, before: Int64? = nil, limit: Int? = 10, query: String, offset: Int? = 0) {
+    public init(type: RecordType? = nil, since: Int64? = nil, before: Int64? = nil, limit: Int? = 10, query: String, offset: Int? = 0, facets: FacetConstraints? = nil) {
         self.type = type
         self.since = since
         self.before = before
         self.limit = limit
         self.query = query
         self.offset = offset
+        self.facets = facets
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -36,6 +38,7 @@ public struct SearchRequest: Sendable, Codable, Hashable {
         case limit
         case query
         case offset
+        case facets
     }
 
     // Encodable protocol methods
@@ -48,6 +51,7 @@ public struct SearchRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(limit, forKey: .limit)
         try container.encode(query, forKey: .query)
         try container.encodeIfPresent(offset, forKey: .offset)
+        try container.encodeIfPresent(facets, forKey: .facets)
     }
 }
 

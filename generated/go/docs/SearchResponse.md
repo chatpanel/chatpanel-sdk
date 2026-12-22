@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Size** | Pointer to **int32** |  | [optional] 
 **Newest** | Pointer to **int64** |  | [optional] 
 **Results** | [**[]SearchHit**](SearchHit.md) |  | 
+**Facets** | Pointer to [**FacetsRead**](FacetsRead.md) |  | [optional] 
 
 ## Methods
 
@@ -117,6 +118,31 @@ and a boolean to check if the value has been set.
 
 SetResults sets Results field to given value.
 
+
+### GetFacets
+
+`func (o *SearchResponse) GetFacets() FacetsRead`
+
+GetFacets returns the Facets field if non-nil, zero value otherwise.
+
+### GetFacetsOk
+
+`func (o *SearchResponse) GetFacetsOk() (*FacetsRead, bool)`
+
+GetFacetsOk returns a tuple with the Facets field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFacets
+
+`func (o *SearchResponse) SetFacets(v FacetsRead)`
+
+SetFacets sets Facets field to given value.
+
+### HasFacets
+
+`func (o *SearchResponse) HasFacets() bool`
+
+HasFacets returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

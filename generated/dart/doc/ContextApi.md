@@ -189,7 +189,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **contextSyncBucket**
-> BuiltMap<String, JsonObject?> contextSyncBucket(id)
+> BuiltMap<String, JsonObject> contextSyncBucket(id)
 
 Run a team bucket now — a builder indexes what changed and publishes the next revision; a replica fetches it.
 
@@ -220,7 +220,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BuiltMap&lt;String, JsonObject?&gt;**](JsonObject.md)
+[**BuiltMap&lt;String, JsonObject&gt;**](JsonObject.md)
 
 ### Authorization
 

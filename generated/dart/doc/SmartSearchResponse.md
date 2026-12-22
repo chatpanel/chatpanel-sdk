@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **size** | **int** |  | [optional] 
 **newest** | **int** |  | [optional] 
 **results** | [**BuiltList&lt;SearchHit&gt;**](SearchHit.md) |  | 
+**facets** | [**FacetsRead**](FacetsRead.md) |  | [optional] 
 **queries** | **BuiltList&lt;String&gt;** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

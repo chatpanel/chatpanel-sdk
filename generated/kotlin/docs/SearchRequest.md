@@ -10,6 +10,7 @@
 | **before** | **kotlin.Long** | ms since epoch |  [optional] |
 | **limit** | **kotlin.Int** |  |  [optional] |
 | **offset** | **kotlin.Int** |  |  [optional] |
+| **facets** | [**FacetConstraints**](FacetConstraints.md) |  |  [optional] |
 
 
 

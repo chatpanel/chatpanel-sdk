@@ -14,6 +14,7 @@
 |**question** | **String** | The natural-language question. |  |
 |**queries** | **List&lt;String&gt;** | 2–4 keyword phrasings of your own; they lead. |  [optional] |
 |**maxQueries** | **Integer** |  |  [optional] |
+|**facets** | [**SmartSearchRequestAllOfFacets**](SmartSearchRequestAllOfFacets.md) |  |  [optional] |
 
 
 

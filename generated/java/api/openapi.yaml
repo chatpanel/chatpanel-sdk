@@ -24,7 +24,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.89.0
+  version: 0.91.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -458,6 +458,43 @@ paths:
       tags:
       - history
       x-chatpanel-auth: open
+      x-accepts:
+      - application/json
+  /v1/history/facets:
+    get:
+      description: |
+        Read from the record itself, by rule (no model): who spoke and how much, what each line does (decides, takes
+        on, asks, leaves unanswered, pushes back, agrees, recommends, speaks from experience, raises a concern), what
+        it carries, its topics — and the guide built from them: what was decided, what is owed by whom, what was
+        disputed, the questions left open, who led each part, the longest back-and-forths, counted facets whose
+        values select the record's lines. Every line names its unit indices. A personal read, gated as every history read is.
+      operationId: history.facets
+      parameters:
+      - explode: true
+        in: query
+        name: id
+        required: true
+        schema:
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/history_facets_200_response"
+          description: The stored facets and the guide.
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/Error"
+        "501":
+          $ref: "#/components/responses/Error"
+      summary: "One meeting, chat or note's facets and its guide."
+      tags:
+      - history
+      x-chatpanel-auth: open
+      x-chatpanel-since: 0.237.0
       x-accepts:
       - application/json
   /v1/history/status:
@@ -6265,8 +6302,7 @@ paths:
           content:
             application/json:
               schema:
-                additionalProperties:
-                  nullable: true
+                additionalProperties: true
                 type: object
           description: "What the run did (`published`, `revision`, `add`/`change`/`remove`\
             \ for a build; `revision`, `added`/`changed`/`removed` for a pull), or\
@@ -21513,6 +21549,10 @@ components:
             default: 0
             minimum: 0
             type: integer
+          facets:
+            allOf:
+            - $ref: "#/components/schemas/FacetConstraints"
+            x-chatpanel-since: 0.237.0
         required:
         - query
       example:
@@ -21522,6 +21562,7 @@ components:
         limit: 8
         query: query
         offset: 0
+        facets: ""
     SmartSearchRequest:
       allOf:
       - $ref: "#/components/schemas/SearchFilters"
@@ -21540,6 +21581,8 @@ components:
             maximum: 6
             minimum: 1
             type: integer
+          facets:
+            $ref: "#/components/schemas/SmartSearchRequest_allOf_facets"
         required:
         - question
       example:
@@ -21552,6 +21595,193 @@ components:
         - queries
         - queries
         maxQueries: 3
+        facets:
+          people:
+          - people
+          - people
+          - people
+          - people
+          - people
+          self: true
+          says:
+          - decision
+          - decision
+          - decision
+          - decision
+          - decision
+          owes: true
+          topics:
+          - topics
+          - topics
+          - topics
+          - topics
+          - topics
+          contains:
+          - link
+          - link
+          kind: meeting
+          terms:
+          - terms
+          - terms
+          - terms
+          - terms
+          - terms
+          mode: boost
+    FacetConstraints:
+      description: |
+        Who, what was done, about what — matched against the facets stored with each meeting, chat and note
+        (who spoke which line; whether a line decides, takes something on, asks, is left unanswered, pushes back,
+        agrees, recommends, speaks from experience, raises a concern; the record's topics; what a line carries).
+        They re-rank the keyword results (`boost`, the default) or keep only exact matches (`filter`); records the
+        facets alone find join within the same filters. Never the only signal: a question with none is ranked as before.
+      example:
+        people:
+        - people
+        - people
+        - people
+        - people
+        - people
+        self: true
+        says:
+        - decision
+        - decision
+        - decision
+        - decision
+        - decision
+        owes: true
+        topics:
+        - topics
+        - topics
+        - topics
+        - topics
+        - topics
+        contains:
+        - link
+        - link
+        kind: meeting
+        terms:
+        - terms
+        - terms
+        - terms
+        - terms
+        - terms
+        mode: boost
+      properties:
+        people:
+          description: Names as spoken (first or full).
+          items:
+            type: string
+          maxItems: 8
+          type: array
+          default: null
+        self:
+          description: The person asking ("what did I promise").
+          type: boolean
+        says:
+          items:
+            enum:
+            - decision
+            - commitment
+            - action
+            - question
+            - unanswered
+            - disagreement
+            - agreement
+            - recommendation
+            - experience
+            - concern
+            type: string
+          maxItems: 8
+          type: array
+          default: null
+        owes:
+          description: The people named owe something (an action item assigned to
+            them).
+          type: boolean
+        topics:
+          items:
+            type: string
+          maxItems: 8
+          type: array
+          default: null
+        contains:
+          items:
+            enum:
+            - link
+            - figure
+            - date
+            - code
+            type: string
+          type: array
+          default: null
+        kind:
+          enum:
+          - meeting
+          - chat
+          - note
+          type: string
+        terms:
+          description: Words the matching line should carry.
+          items:
+            type: string
+          maxItems: 12
+          type: array
+          default: null
+        mode:
+          default: boost
+          enum:
+          - boost
+          - filter
+          type: string
+    FacetsRead:
+      description: The constraints the ranking used — the question's and the caller's
+        together.
+      example:
+        people:
+        - people
+        - people
+        self: true
+        says:
+        - says
+        - says
+        topics:
+        - topics
+        - topics
+        contains:
+        - contains
+        - contains
+        kind: kind
+        mode: boost
+      properties:
+        people:
+          items:
+            type: string
+          type: array
+          default: null
+        self:
+          type: boolean
+        says:
+          items:
+            type: string
+          type: array
+          default: null
+        topics:
+          items:
+            type: string
+          type: array
+          default: null
+        contains:
+          items:
+            type: string
+          type: array
+          default: null
+        kind:
+          type: string
+        mode:
+          enum:
+          - boost
+          - filter
+          type: string
     ResearchPlan:
       additionalProperties: true
       description: How the question was framed — the typed plan the store was queried
@@ -21688,6 +21918,38 @@ components:
           answer: answer
         model: model
         excludeId: excludeId
+        facets:
+          people:
+          - people
+          - people
+          - people
+          - people
+          - people
+          self: true
+          says:
+          - decision
+          - decision
+          - decision
+          - decision
+          - decision
+          owes: true
+          topics:
+          - topics
+          - topics
+          - topics
+          - topics
+          - topics
+          contains:
+          - link
+          - link
+          kind: meeting
+          terms:
+          - terms
+          - terms
+          - terms
+          - terms
+          - terms
+          mode: boost
       properties:
         question:
           description: "The person's question, in their words."
@@ -21702,6 +21964,8 @@ components:
         excludeId:
           description: A record that is not evidence — the conversation asking.
           type: string
+        facets:
+          $ref: "#/components/schemas/ResearchRequest_facets"
       required:
       - question
     ResearchResponse:
@@ -21877,6 +22141,9 @@ components:
         type: chat
         date: 5
         snippet: snippet
+        facetMatch:
+        - facetMatch
+        - facetMatch
       properties:
         id:
           type: string
@@ -21891,6 +22158,13 @@ components:
           type: integer
         snippet:
           type: string
+        facetMatch:
+          description: "Which facets this record matched (person, act, said-there,\
+            \ topic, kind) — when facets ranked the results."
+          items:
+            type: string
+          type: array
+          default: null
       required:
       - id
     SearchResponse:
@@ -21905,12 +22179,34 @@ components:
           type: chat
           date: 5
           snippet: snippet
+          facetMatch:
+          - facetMatch
+          - facetMatch
         - id: id
           score: 1.4658129805029452
           title: title
           type: chat
           date: 5
           snippet: snippet
+          facetMatch:
+          - facetMatch
+          - facetMatch
+        facets:
+          people:
+          - people
+          - people
+          self: true
+          says:
+          - says
+          - says
+          topics:
+          - topics
+          - topics
+          contains:
+          - contains
+          - contains
+          kind: kind
+          mode: boost
       properties:
         ok:
           type: boolean
@@ -21924,6 +22220,8 @@ components:
             $ref: "#/components/schemas/SearchHit"
           type: array
           default: null
+        facets:
+          $ref: "#/components/schemas/FacetsRead"
       required:
       - ok
       - results
@@ -21947,15 +22245,142 @@ components:
           type: chat
           date: 5
           snippet: snippet
+          facetMatch:
+          - facetMatch
+          - facetMatch
         - id: id
           score: 1.4658129805029452
           title: title
           type: chat
           date: 5
           snippet: snippet
+          facetMatch:
+          - facetMatch
+          - facetMatch
+        facets:
+          people:
+          - people
+          - people
+          self: true
+          says:
+          - says
+          - says
+          topics:
+          - topics
+          - topics
+          contains:
+          - contains
+          - contains
+          kind: kind
+          mode: boost
         queries:
         - queries
         - queries
+    RecordGuide:
+      additionalProperties: {}
+      description: "A record's guide (events record-guide.js). Each item carries `units`,\
+        \ the line indices it rests on."
+      example:
+        scope:
+          kind: kind
+          units: 0
+          people: 6
+          line: line
+        facets:
+        - facet: facet
+          label: label
+          note: note
+          values:
+          - value: value
+            label: label
+            count: 1
+          - value: value
+            label: label
+            count: 1
+        - facet: facet
+          label: label
+          note: note
+          values:
+          - value: value
+            label: label
+            count: 1
+          - value: value
+            label: label
+            count: 1
+        decided:
+        - key: ""
+        - key: ""
+        owed:
+        - key: ""
+        - key: ""
+        disputed:
+        - key: ""
+        - key: ""
+        open:
+        - key: ""
+        - key: ""
+        drove:
+        - key: ""
+        - key: ""
+        exchanges:
+        - key: ""
+        - key: ""
+        drew:
+        - key: ""
+        - key: ""
+        note: note
+      properties:
+        scope:
+          $ref: "#/components/schemas/RecordGuide_scope"
+        facets:
+          items:
+            $ref: "#/components/schemas/RecordGuide_facets_inner"
+          type: array
+          default: null
+        decided:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          default: null
+        owed:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          default: null
+        disputed:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          default: null
+        open:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          default: null
+        drove:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          default: null
+        exchanges:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          default: null
+        drew:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          default: null
+        note:
+          type: string
     HistoryStatus:
       example:
         ok: true
@@ -25111,12 +25536,18 @@ components:
           type: chat
           date: 5
           snippet: snippet
+          facetMatch:
+          - facetMatch
+          - facetMatch
         - id: id
           score: 1.4658129805029452
           title: title
           type: chat
           date: 5
           snippet: snippet
+          facetMatch:
+          - facetMatch
+          - facetMatch
       properties:
         ok:
           type: boolean
@@ -25128,6 +25559,79 @@ components:
       required:
       - ok
       - results
+    history_facets_200_response:
+      example:
+        ok: true
+        id: id
+        facets:
+          key: ""
+        guide:
+          scope:
+            kind: kind
+            units: 0
+            people: 6
+            line: line
+          facets:
+          - facet: facet
+            label: label
+            note: note
+            values:
+            - value: value
+              label: label
+              count: 1
+            - value: value
+              label: label
+              count: 1
+          - facet: facet
+            label: label
+            note: note
+            values:
+            - value: value
+              label: label
+              count: 1
+            - value: value
+              label: label
+              count: 1
+          decided:
+          - key: ""
+          - key: ""
+          owed:
+          - key: ""
+          - key: ""
+          disputed:
+          - key: ""
+          - key: ""
+          open:
+          - key: ""
+          - key: ""
+          drove:
+          - key: ""
+          - key: ""
+          exchanges:
+          - key: ""
+          - key: ""
+          drew:
+          - key: ""
+          - key: ""
+          note: note
+      properties:
+        ok:
+          type: boolean
+        id:
+          type: string
+        facets:
+          additionalProperties:
+            nullable: true
+          description: "The compact facets stored for search (people, says, saysBy,\
+            \ contains, topics, acts)."
+          nullable: true
+          type: object
+        guide:
+          $ref: "#/components/schemas/RecordGuide"
+      required:
+      - guide
+      - id
+      - ok
     history_get_200_response:
       example:
         ok: true
@@ -26327,8 +26831,7 @@ components:
           description: "Files read for the first time: { id, title, pages, chunks,\
             \ path }."
           items:
-            additionalProperties:
-              nullable: true
+            additionalProperties: true
             type: object
           type: array
           default: null
@@ -30431,6 +30934,22 @@ components:
         first:
           description: The first passage id of the section.
           type: string
+    SmartSearchRequest_allOf_facets:
+      description: "Constraints of your own (they win over what the question states),\
+        \ or `false` to rank by the words alone. Omitted: the question is read for\
+        \ a person, an act, a topic and a kind."
+      oneOf:
+      - $ref: "#/components/schemas/FacetConstraints"
+      - type: boolean
+      x-chatpanel-since: 0.237.0
+    ResearchRequest_facets:
+      description: "Constraints of your own for finding and listing (who, which act,\
+        \ which topic), or `false` to leave them out. Omitted: the question is read\
+        \ for them."
+      oneOf:
+      - $ref: "#/components/schemas/FacetConstraints"
+      - type: boolean
+      x-chatpanel-since: 0.237.0
     ResearchResponse_rows_inner:
       additionalProperties: true
       example:
@@ -30527,6 +31046,64 @@ components:
       required:
       - text
       - title
+    RecordGuide_scope:
+      additionalProperties: true
+      example:
+        kind: kind
+        units: 0
+        people: 6
+        line: line
+      properties:
+        kind:
+          type: string
+        units:
+          type: integer
+        people:
+          type: integer
+        line:
+          type: string
+    RecordGuide_facets_inner_values_inner:
+      additionalProperties: true
+      example:
+        value: value
+        label: label
+        count: 1
+      properties:
+        value:
+          type: string
+        label:
+          type: string
+        count:
+          type: integer
+    RecordGuide_facets_inner:
+      additionalProperties: true
+      example:
+        facet: facet
+        label: label
+        note: note
+        values:
+        - value: value
+          label: label
+          count: 1
+        - value: value
+          label: label
+          count: 1
+      properties:
+        facet:
+          type: string
+        label:
+          type: string
+        note:
+          type: string
+        values:
+          items:
+            $ref: "#/components/schemas/RecordGuide_facets_inner_values_inner"
+          type: array
+          default: null
+      required:
+      - facet
+      - label
+      - values
     HistoryStatus_lossless:
       example:
         records: 5

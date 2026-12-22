@@ -28,6 +28,7 @@ import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.ResearchRequest
 import net.chatpanel.sdk.models.ResearchFollowUp
+import net.chatpanel.sdk.models.ResearchRequestFacets
 
 class ResearchRequestTest : ShouldSpec() {
     init {
@@ -56,6 +57,12 @@ class ResearchRequestTest : ShouldSpec() {
         should("test excludeId") {
             // uncomment below to test the property
             //modelInstance.excludeId shouldBe ("TODO")
+        }
+
+        // to test the property `facets`
+        should("test facets") {
+            // uncomment below to test the property
+            //modelInstance.facets shouldBe ("TODO")
         }
 
     }

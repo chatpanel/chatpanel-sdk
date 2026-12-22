@@ -70,5 +70,11 @@ class SearchHitTest : ShouldSpec() {
             //modelInstance.snippet shouldBe ("TODO")
         }
 
+        // to test the property `facetMatch` - Which facets this record matched (person, act, said-there, topic, kind) — when facets ranked the results.
+        should("test facetMatch") {
+            // uncomment below to test the property
+            //modelInstance.facetMatch shouldBe ("TODO")
+        }
+
     }
 }

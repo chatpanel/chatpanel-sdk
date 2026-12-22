@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:chatpanel/src/model/record_type.dart';
+import 'package:chatpanel/src/model/facet_constraints.dart';
 import 'package:chatpanel/src/model/search_filters.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -19,6 +20,7 @@ part 'search_request.g.dart';
 /// * [limit] 
 /// * [query] 
 /// * [offset] 
+/// * [facets] 
 @BuiltValue()
 abstract class SearchRequest implements SearchFilters, Built<SearchRequest, SearchRequestBuilder> {
   @BuiltValueField(wireName: r'offset')
@@ -27,14 +29,17 @@ abstract class SearchRequest implements SearchFilters, Built<SearchRequest, Sear
   @BuiltValueField(wireName: r'query')
   String get query;
 
+  @BuiltValueField(wireName: r'facets')
+  FacetConstraints? get facets;
+
   SearchRequest._();
 
   factory SearchRequest([void updates(SearchRequestBuilder b)]) = _$SearchRequest;
 
   @BuiltValueHook(initializeBuilder: true)
   static void _defaults(SearchRequestBuilder b) => b
-      ..limit = 10
-      ..offset = 0;
+      ..offset = 0
+      ..limit = 10;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<SearchRequest> get serializer => _$SearchRequestSerializer();
@@ -52,25 +57,11 @@ class _$SearchRequestSerializer implements PrimitiveSerializer<SearchRequest> {
     SearchRequest object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
-    if (object.limit != null) {
-      yield r'limit';
-      yield serializers.serialize(
-        object.limit,
-        specifiedType: const FullType(int),
-      );
-    }
     if (object.offset != null) {
       yield r'offset';
       yield serializers.serialize(
         object.offset,
         specifiedType: const FullType(int),
-      );
-    }
-    if (object.type != null) {
-      yield r'type';
-      yield serializers.serialize(
-        object.type,
-        specifiedType: const FullType(RecordType),
       );
     }
     if (object.before != null) {
@@ -85,6 +76,27 @@ class _$SearchRequestSerializer implements PrimitiveSerializer<SearchRequest> {
       object.query,
       specifiedType: const FullType(String),
     );
+    if (object.limit != null) {
+      yield r'limit';
+      yield serializers.serialize(
+        object.limit,
+        specifiedType: const FullType(int),
+      );
+    }
+    if (object.type != null) {
+      yield r'type';
+      yield serializers.serialize(
+        object.type,
+        specifiedType: const FullType(RecordType),
+      );
+    }
+    if (object.facets != null) {
+      yield r'facets';
+      yield serializers.serialize(
+        object.facets,
+        specifiedType: const FullType(FacetConstraints),
+      );
+    }
     if (object.since != null) {
       yield r'since';
       yield serializers.serialize(
@@ -115,14 +127,6 @@ class _$SearchRequestSerializer implements PrimitiveSerializer<SearchRequest> {
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
-        case r'limit':
-          final valueDes = serializers.deserialize(
-            value,
-            specifiedType: const FullType.nullable(int),
-          ) as int?;
-          if (valueDes == null) continue;
-          result.limit = valueDes;
-          break;
         case r'offset':
           final valueDes = serializers.deserialize(
             value,
@@ -130,14 +134,6 @@ class _$SearchRequestSerializer implements PrimitiveSerializer<SearchRequest> {
           ) as int?;
           if (valueDes == null) continue;
           result.offset = valueDes;
-          break;
-        case r'type':
-          final valueDes = serializers.deserialize(
-            value,
-            specifiedType: const FullType.nullable(RecordType),
-          ) as RecordType?;
-          if (valueDes == null) continue;
-          result.type = valueDes;
           break;
         case r'before':
           final valueDes = serializers.deserialize(
@@ -153,6 +149,30 @@ class _$SearchRequestSerializer implements PrimitiveSerializer<SearchRequest> {
             specifiedType: const FullType(String),
           ) as String;
           result.query = valueDes;
+          break;
+        case r'limit':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.limit = valueDes;
+          break;
+        case r'type':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(RecordType),
+          ) as RecordType?;
+          if (valueDes == null) continue;
+          result.type = valueDes;
+          break;
+        case r'facets':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(FacetConstraints),
+          ) as FacetConstraints?;
+          if (valueDes == null) continue;
+          result.facets.replace(valueDes);
           break;
         case r'since':
           final valueDes = serializers.deserialize(

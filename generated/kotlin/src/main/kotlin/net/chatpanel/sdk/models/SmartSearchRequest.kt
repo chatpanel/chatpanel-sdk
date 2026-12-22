@@ -24,6 +24,7 @@
 package net.chatpanel.sdk.models
 
 import net.chatpanel.sdk.models.RecordType
+import net.chatpanel.sdk.models.SmartSearchRequestAllOfFacets
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -38,6 +39,7 @@ import com.squareup.moshi.JsonClass
  * @param limit 
  * @param queries 2–4 keyword phrasings of your own; they lead.
  * @param maxQueries 
+ * @param facets 
  */
 
 
@@ -66,7 +68,10 @@ data class SmartSearchRequest (
     val queries: kotlin.collections.List<kotlin.String>? = null,
 
     @Json(name = "maxQueries")
-    val maxQueries: kotlin.Int? = 4
+    val maxQueries: kotlin.Int? = 4,
+
+    @Json(name = "facets")
+    val facets: SmartSearchRequestAllOfFacets? = null
 
 ) {
 

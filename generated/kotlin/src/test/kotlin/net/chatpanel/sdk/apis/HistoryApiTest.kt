@@ -28,6 +28,7 @@ import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.apis.HistoryApi
 import net.chatpanel.sdk.models.ErrorResponse
+import net.chatpanel.sdk.models.HistoryFacets200Response
 import net.chatpanel.sdk.models.HistoryGet200Response
 import net.chatpanel.sdk.models.HistoryIndexSweep200Response
 import net.chatpanel.sdk.models.HistoryIndexSweepRequest
@@ -51,6 +52,14 @@ class HistoryApiTest : ShouldSpec() {
     init {
         // uncomment below to create an instance of HistoryApi
         //val apiInstance = HistoryApi()
+
+        // to test historyFacets
+        should("test historyFacets") {
+            // uncomment below to test historyFacets
+            //val id : kotlin.String = id_example // kotlin.String | 
+            //val result : HistoryFacets200Response = apiInstance.historyFacets(id)
+            //result shouldBe ("TODO")
+        }
 
         // to test historyGet
         should("test historyGet") {

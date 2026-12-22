@@ -37,5 +37,11 @@ void main() {
       // TODO
     });
 
+    // Which facets this record matched (person, act, said-there, topic, kind) — when facets ranked the results.
+    // BuiltList<String> facetMatch
+    test('to test the property `facetMatch`', () async {
+      // TODO
+    });
+
   });
 }

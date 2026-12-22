@@ -27,6 +27,7 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.SmartSearchResponse
+import net.chatpanel.sdk.models.FacetsRead
 import net.chatpanel.sdk.models.SearchHit
 
 class SmartSearchResponseTest : ShouldSpec() {
@@ -56,6 +57,12 @@ class SmartSearchResponseTest : ShouldSpec() {
         should("test newest") {
             // uncomment below to test the property
             //modelInstance.newest shouldBe ("TODO")
+        }
+
+        // to test the property `facets`
+        should("test facets") {
+            // uncomment below to test the property
+            //modelInstance.facets shouldBe ("TODO")
         }
 
         // to test the property `queries`
