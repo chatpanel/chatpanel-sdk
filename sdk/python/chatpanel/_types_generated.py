@@ -271,7 +271,16 @@ class KeptAudio(TypedDict, total=False):
     bytes: int  # Their size on disk.
     folder: str  # Where they are, on this computer.
     open: int  # Kept sessions still being recorded.
+    forgets: NotRequired[bool]  # This gateway can delete one meeting's audio (0.238.0+).
     sessions: List[Dict[str, Any]]  # Newest first (at most 200).
+
+
+class KeptAudioRemoved(TypedDict, total=False):
+    """KeptAudioRemoved"""
+    ok: NotRequired[bool]
+    removed: int  # Sessions deleted.
+    failed: int  # Sessions that could not be deleted; tried again at the next deletion or sweep.
+    recording: int  # Sessions still recording; deleted when they end.
 
 
 class DictationEditRequest(TypedDict, total=False):
@@ -1823,6 +1832,7 @@ class PutRecordsResponse(TypedDict, total=False):
     conflicts: NotRequired[List["AnyObject"]]  # The current record for each one sent with a `baseRev` that is no longer current — merge and send again.
     merged: NotRequired[List["AnyObject"]]  # Gateway 0.64.0+, with `merge: true`: each note merged from an outdated copy, as stored (with its new `rev`) — replace yours with it.
     rev: NotRequired[int]  # The newest revision after this write.
+    keptAudio: NotRequired["KeptAudioRemoved"]
 
 
 class IngestRequest(TypedDict, total=False):

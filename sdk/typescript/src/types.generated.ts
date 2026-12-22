@@ -115,8 +115,10 @@ export interface ErrorResponse {
     message: string;
     /** A stable machine word — `not_found`, `invalid_request`, `unavailable`, `auth`, `policy`, … */
     type?: string;
-    /** A finer word when there is one — `agent_lane_token_required`, `org_policy`. */
+    /** A finer word when there is one — `agent_lane_token_required`, `org_policy`, `name_detection_failed`. */
     code?: string;
+    /** With `name_detection_failed`: why — `error`, `timeout`, `starting`, `not-running`. */
+    reason?: string;
   };
 }
 
@@ -415,6 +417,8 @@ export interface KeptAudio {
   folder: string;
   /** Kept sessions still being recorded. */
   open: number;
+  /** This gateway can delete one meeting's audio (0.238.0+). */
+  forgets?: boolean;
   /** Newest first (at most 200). */
   sessions: Array<{
     id?: string | null;
@@ -423,6 +427,16 @@ export interface KeptAudio {
     endedAt?: number | null;
     seconds?: number | null;
   }>;
+}
+
+export interface KeptAudioRemoved {
+  ok?: boolean;
+  /** Sessions deleted. */
+  removed: number;
+  /** Sessions that could not be deleted; tried again at the next deletion or sweep. */
+  failed: number;
+  /** Sessions still recording; deleted when they end. */
+  recording: number;
 }
 
 export interface DictationEditRequest {
@@ -2888,6 +2902,7 @@ export interface PutRecordsResponse {
   merged?: Array<AnyObject>;
   /** The newest revision after this write. */
   rev?: number;
+  keptAudio?: KeptAudioRemoved;
 }
 
 export interface IngestRequest {
