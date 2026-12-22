@@ -2056,6 +2056,43 @@ class PrefsWriteResult(TypedDict, total=False):
     kept: NotRequired[List[str]]
 
 
+class RestoreItem(TypedDict, total=False):
+    """RestoreItem"""
+    id: str
+    label: str
+    why: str
+
+
+class GatewaySettings(TypedDict, total=False):
+    """GatewaySettings"""
+    type: Literal["chatpanel-gateway-settings"]
+    v: NotRequired[int]
+    version: NotRequired[str]  # The gateway that wrote it.
+    config: "AnyObject"
+    notCarried: NotRequired[List["RestoreItem"]]
+
+
+class SettingsExport(TypedDict, total=False):
+    """SettingsExport"""
+    ok: bool
+    settings: "AnyObject"
+    gateway: "GatewaySettings"
+
+
+class SettingsImport(TypedDict, total=False):
+    """SettingsImport"""
+    settings: NotRequired["AnyObject"]
+    gateway: NotRequired["GatewaySettings"]
+
+
+class SettingsImportResult(TypedDict, total=False):
+    """SettingsImportResult"""
+    ok: bool
+    sections: NotRequired[List[str]]  # The shared sections restored.
+    applied: NotRequired[List[str]]  # The gateway config sections restored.
+    redo: NotRequired[List["RestoreItem"]]
+
+
 class RunEvent(TypedDict, total=False):
     """RunEvent"""
     seq: NotRequired[int]

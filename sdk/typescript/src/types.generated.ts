@@ -3053,6 +3053,43 @@ export interface PrefsWriteResult {
   [key: string]: unknown;
 }
 
+export interface RestoreItem {
+  id: string;
+  label: string;
+  why: string;
+}
+
+export interface GatewaySettings {
+  type: "chatpanel-gateway-settings";
+  v?: number;
+  /** The gateway that wrote it. */
+  version?: string;
+  config: AnyObject;
+  notCarried?: Array<RestoreItem>;
+  [key: string]: unknown;
+}
+
+export interface SettingsExport {
+  ok: boolean;
+  settings: AnyObject;
+  gateway: GatewaySettings;
+}
+
+export interface SettingsImport {
+  settings?: AnyObject;
+  gateway?: GatewaySettings;
+  [key: string]: unknown;
+}
+
+export interface SettingsImportResult {
+  ok: boolean;
+  /** The shared sections restored. */
+  sections?: Array<string>;
+  /** The gateway config sections restored. */
+  applied?: Array<string>;
+  redo?: Array<RestoreItem>;
+}
+
 export interface RunEvent {
   seq?: number;
   type: string;

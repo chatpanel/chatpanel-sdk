@@ -39,6 +39,8 @@ OPERATIONS: Dict[str, Operation] = {
     "prefs.get": Operation(id="prefs.get", method="GET", path="/v1/prefs", auth="open", since="0.6.77", stream=None, path_params=(), query_params=("section", "stamps",)),
     "prefs.put": Operation(id="prefs.put", method="POST", path="/v1/prefs", auth="open", since="0.6.77", stream=None, path_params=(), query_params=()),
     "prefs.delete": Operation(id="prefs.delete", method="DELETE", path="/v1/prefs", auth="open", since="0.6.77", stream=None, path_params=(), query_params=("section",)),
+    "prefs.exportSettings": Operation(id="prefs.exportSettings", method="GET", path="/v1/settings/export", auth="token", since="0.231.0", stream=None, path_params=(), query_params=()),
+    "prefs.importSettings": Operation(id="prefs.importSettings", method="POST", path="/v1/settings/import", auth="token", since="0.231.0", stream=None, path_params=(), query_params=()),
     "prefs.events": Operation(id="prefs.events", method="GET", path="/v1/prefs/events", auth="open", since="0.6.77", stream="sse", path_params=(), query_params=()),
     "tasks.list": Operation(id="tasks.list", method="GET", path="/v1/tasks", auth="token", since="0.187.0", stream=None, path_params=(), query_params=("limit",)),
     "tasks.create": Operation(id="tasks.create", method="POST", path="/v1/tasks", auth="token", since="0.187.0", stream=None, path_params=(), query_params=()),
@@ -407,6 +409,14 @@ class PrefsApi:
     def delete(self, query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
         """Remove one section. — Gateway 0.6.77+."""
         return self._rt.request(OPERATIONS["prefs.delete"], path={}, query=query, headers=headers, body=None, timeout=timeout)
+
+    def export_settings(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.SettingsExport":
+        """Every setting and key, to move to a new machine. The shared settings tree (the prefs document's sections) and the gateway's own config — destinations with their keys, search APIs with theirs, redaction, tools, sandbox hosts. What belongs to this machine (its address, tokens, Pro, the Link route, the engines the Runtime installed, paths) is left out and named in `gateway.notCarried`. The answer carries secrets: seal it (an encrypted ChatPanel backup) before it leaves the loopback. — Requires the gateway token. Gateway 0.231.0+."""
+        return self._rt.request(OPERATIONS["prefs.exportSettings"], path={}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def import_settings(self, body: "T.SettingsImport", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.SettingsImportResult":
+        """Put an export from another machine back. `settings` goes to the prefs document stamped now, so every client takes it; `gateway` is merged into the config and validated as a settings save is — a refused part refuses the whole import. This machine's own address, tokens and paths are never taken from the file. — Requires the gateway token. Gateway 0.231.0+."""
+        return self._rt.request(OPERATIONS["prefs.importSettings"], path={}, query=query, headers=headers, body=body, timeout=timeout)
 
     def events(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Iterator[SseFrame["T.PrefsEvent"]]:
         """Live — which sections another client wrote. — Gateway 0.6.77+."""

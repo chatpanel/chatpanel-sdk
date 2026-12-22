@@ -39,6 +39,8 @@ export const OPERATIONS = {
   "prefs.get": { id: "prefs.get", method: "GET", path: "/v1/prefs", auth: "open", since: "0.6.77", stream: null, pathParams: [], queryParams: ["section","stamps"] },
   "prefs.put": { id: "prefs.put", method: "POST", path: "/v1/prefs", auth: "open", since: "0.6.77", stream: null, pathParams: [], queryParams: [] },
   "prefs.delete": { id: "prefs.delete", method: "DELETE", path: "/v1/prefs", auth: "open", since: "0.6.77", stream: null, pathParams: [], queryParams: ["section"] },
+  "prefs.exportSettings": { id: "prefs.exportSettings", method: "GET", path: "/v1/settings/export", auth: "token", since: "0.231.0", stream: null, pathParams: [], queryParams: [] },
+  "prefs.importSettings": { id: "prefs.importSettings", method: "POST", path: "/v1/settings/import", auth: "token", since: "0.231.0", stream: null, pathParams: [], queryParams: [] },
   "prefs.events": { id: "prefs.events", method: "GET", path: "/v1/prefs/events", auth: "open", since: "0.6.77", stream: "sse", pathParams: [], queryParams: [] },
   "tasks.list": { id: "tasks.list", method: "GET", path: "/v1/tasks", auth: "token", since: "0.187.0", stream: null, pathParams: [], queryParams: ["limit"] },
   "tasks.create": { id: "tasks.create", method: "POST", path: "/v1/tasks", auth: "token", since: "0.187.0", stream: null, pathParams: [], queryParams: [] },
@@ -440,6 +442,14 @@ export class PrefsApi {
     removed: boolean;
   }> {
     return this.rt.request(OPERATIONS["prefs.delete"], { path: {  }, query: query, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Every setting and key, to move to a new machine. The shared settings tree (the prefs document's sections) and the gateway's own config — destinations with their keys, search APIs with theirs, redaction, tools, sandbox hosts. What belongs to this machine (its address, tokens, Pro, the Link route, the engines the Runtime installed, paths) is left out and named in `gateway.notCarried`. The answer carries secrets: seal it (an encrypted ChatPanel backup) before it leaves the loopback. — Requires the gateway token. Gateway 0.231.0+. */
+  exportSettings(opts?: RequestOptions): Promise<T.SettingsExport> {
+    return this.rt.request(OPERATIONS["prefs.exportSettings"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Put an export from another machine back. `settings` goes to the prefs document stamped now, so every client takes it; `gateway` is merged into the config and validated as a settings save is — a refused part refuses the whole import. This machine's own address, tokens and paths are never taken from the file. — Requires the gateway token. Gateway 0.231.0+. */
+  importSettings(body: T.SettingsImport, opts?: RequestOptions): Promise<T.SettingsImportResult> {
+    return this.rt.request(OPERATIONS["prefs.importSettings"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
   }
   /** Live — which sections another client wrote. — Gateway 0.6.77+. */
   events(opts?: RequestOptions): AsyncIterable<SseFrame<T.PrefsEvent>> {

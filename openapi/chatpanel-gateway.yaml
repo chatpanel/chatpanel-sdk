@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.86.2
+  version: 0.87.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -856,6 +856,51 @@ paths:
                 properties:
                   ok: { type: boolean }
                   removed: { type: boolean }
+  /v1/settings/export:
+    get:
+      operationId: prefs.exportSettings
+      tags: [prefs]
+      summary: Every setting and key, to move to a new machine.
+      description: >-
+        The shared settings tree (the prefs document's sections) and the gateway's own config — destinations with their
+        keys, search APIs with theirs, redaction, tools, sandbox hosts. What belongs to this machine (its address, tokens,
+        Pro, the Link route, the engines the Runtime installed, paths) is left out and named in `gateway.notCarried`.
+        The answer carries secrets: seal it (an encrypted ChatPanel backup) before it leaves the loopback.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.231.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      responses:
+        '200':
+          description: The settings and the gateway's part.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SettingsExport' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/settings/import:
+    post:
+      operationId: prefs.importSettings
+      tags: [prefs]
+      summary: Put an export from another machine back.
+      description: >-
+        `settings` goes to the prefs document stamped now, so every client takes it; `gateway` is merged into the config
+        and validated as a settings save is — a refused part refuses the whole import. This machine's own address,
+        tokens and paths are never taken from the file.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.231.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SettingsImport' }
+      responses:
+        '200':
+          description: What was restored and what needs redoing on this machine.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SettingsImportResult' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
   /v1/prefs/events:
     get:
       operationId: prefs.events
@@ -8126,6 +8171,45 @@ components:
         revision: { type: integer }
         applied: { type: array, items: { type: string } }
         kept: { type: array, items: { type: string } }
+
+    RestoreItem:
+      type: object
+      required: [id, label, why]
+      properties:
+        id: { type: string }
+        label: { type: string }
+        why: { type: string }
+    GatewaySettings:
+      type: object
+      required: [type, config]
+      additionalProperties: true
+      properties:
+        type: { type: string, enum: [chatpanel-gateway-settings] }
+        v: { type: integer }
+        version: { type: string, description: "The gateway that wrote it." }
+        config: { $ref: '#/components/schemas/AnyObject' }
+        notCarried: { type: array, items: { $ref: '#/components/schemas/RestoreItem' } }
+    SettingsExport:
+      type: object
+      required: [ok, settings, gateway]
+      properties:
+        ok: { type: boolean }
+        settings: { $ref: '#/components/schemas/AnyObject' }
+        gateway: { $ref: '#/components/schemas/GatewaySettings' }
+    SettingsImport:
+      type: object
+      additionalProperties: true
+      properties:
+        settings: { $ref: '#/components/schemas/AnyObject' }
+        gateway: { $ref: '#/components/schemas/GatewaySettings' }
+    SettingsImportResult:
+      type: object
+      required: [ok]
+      properties:
+        ok: { type: boolean }
+        sections: { type: array, items: { type: string }, description: "The shared sections restored." }
+        applied: { type: array, items: { type: string }, description: "The gateway config sections restored." }
+        redo: { type: array, items: { $ref: '#/components/schemas/RestoreItem' } }
 
     RunEvent:
       type: object
