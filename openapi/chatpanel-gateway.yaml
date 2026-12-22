@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.89.0
+  version: 0.90.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -649,6 +649,48 @@ paths:
                   size: { type: integer }
         '400': { $ref: '#/components/responses/Error' }
         '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/index/sweep:
+    post:
+      operationId: history.indexSweep
+      tags: [history]
+      summary: Find (and with `apply`, remove) index entries whose source is gone.
+      description: |
+        When a source is deleted (a chat, note, meeting or brief; a knowledge base or one of its documents), every index
+        built from it goes with it. This sweep finds what an older build left behind, by the shared rule (events
+        source-purge.js): a search entry, an earlier note version or a title kept for a record the library holds as a
+        tombstone; a binder member that is a tombstone; a base's passages, vectors and proposed notes of a document it no
+        longer holds; a base folder that is only the sync state of a bucket source no longer configured. Entries whose
+        source is merely not here (not synced yet, pushed to the flat index only) are counted under `ambiguous` and never
+        removed. A dry run unless `apply` is true. Never removes a source and never reads a backup. Counts only — no id,
+        title or text. The owner on this computer only.
+      x-chatpanel-auth: token
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      x-chatpanel-since: '0.235.0'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                apply: { type: boolean, description: 'Remove what is found. Default false (a dry run).' }
+      responses:
+        '200':
+          description: Counts per index, and the stores that could not be read.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, applied, orphans, ambiguous, skipped]
+                properties:
+                  ok: { type: boolean }
+                  applied: { type: boolean }
+                  orphans: { type: object, additionalProperties: { type: integer } }
+                  ambiguous: { type: object, additionalProperties: { type: integer } }
+                  skipped: { type: array, items: { type: string } }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '500': { $ref: '#/components/responses/Error' }
 
   # ------------------------------------------------------------------ memory
   /v1/memory/list:

@@ -30,6 +30,7 @@ export const OPERATIONS = {
   "events.stats": { id: "events.stats", method: "GET", path: "/v1/events/stats", auth: "token", since: "0.25.1", stream: null, pathParams: [], queryParams: [] },
   "events.stream": { id: "events.stream", method: "GET", path: "/v1/events/stream", auth: "token", since: "0.24.0", stream: "sse", pathParams: [], queryParams: ["cursor"] },
   "history.ingest": { id: "history.ingest", method: "POST", path: "/v1/history/ingest", auth: "token", since: null, stream: null, pathParams: [], queryParams: [] },
+  "history.indexSweep": { id: "history.indexSweep", method: "POST", path: "/v1/index/sweep", auth: "token", since: "0.235.0", stream: null, pathParams: [], queryParams: [] },
   "memory.list": { id: "memory.list", method: "GET", path: "/v1/memory/list", auth: "open", since: null, stream: null, pathParams: [], queryParams: [] },
   "memory.recall": { id: "memory.recall", method: "POST", path: "/v1/memory/recall", auth: "open", since: null, stream: null, pathParams: [], queryParams: [] },
   "memory.remember": { id: "memory.remember", method: "POST", path: "/v1/memory/remember", auth: "token", since: null, stream: null, pathParams: [], queryParams: [] },
@@ -333,6 +334,23 @@ export class HistoryApi {
     size: number;
   }> {
     return this.rt.request(OPERATIONS["history.ingest"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Find (and with `apply`, remove) index entries whose source is gone. When a source is deleted (a chat, note, meeting or brief; a knowledge base or one of its documents), every index built from it goes with it. This sweep finds what an older build left behind, by the shared rule (events source-purge.js): a search entry, an earlier note version or a title kept for a record the library holds as a tombstone; a binder member that is a tombstone; a base's passages, vectors and proposed notes of a document it no longer holds; a base folder that is only the sync state of a bucket source no longer configured. Entries whose source is merely not here (not synced yet, pushed to the flat index only) are counted under `ambiguous` and never removed. A dry run unless `apply` is true. Never removes a source and never reads a backup. Counts only — no id, title or text. The owner on this computer only. — Requires the gateway token. Gateway 0.235.0+. */
+  indexSweep(body: {
+    /** Remove what is found. Default false (a dry run). */
+    apply?: boolean;
+  }, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    applied: boolean;
+    orphans: {
+      [key: string]: number;
+    };
+    ambiguous: {
+      [key: string]: number;
+    };
+    skipped: Array<string>;
+  }> {
+    return this.rt.request(OPERATIONS["history.indexSweep"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
   }
 }
 
