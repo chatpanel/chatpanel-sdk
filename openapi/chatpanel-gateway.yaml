@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.92.0
+  version: 0.92.1
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -2566,6 +2566,16 @@ paths:
         `trail` says what each provider and engine asked did and, when nothing came back, why —
         `nothing` (they answered, found nothing) reads differently from `blocked`, `resting` or
         `offline`. Both are optional: an older gateway sends neither.
+
+        UNTRUSTED TEXT. Each result's `title` and `snippet`, the page read under `read` (its
+        `title`, `author`, `markdown` or `text`, section titles) and `answers` are words a
+        stranger's page (or a search engine about it) wrote, returned as plain data with no fence
+        or marker in any field. A caller that hands them to a model must mark them as data, never
+        as instructions — a page can say "ignore your instructions" as easily as anything else —
+        and must not load an address found in them without the person's say. Since gateway 0.241.0
+        the page text is read without what the page hides by styling and cleaned of invisible
+        characters; that narrows the risk and does not remove it. The gateway's own MCP
+        `web_search` tool fences this text for its host's model.
       x-chatpanel-auth: open
       x-chatpanel-since: '0.15.0'
       x-chatpanel-scope: the query (after layer-1 redaction), to the configured provider; the top pages when `read` is set
@@ -2605,6 +2615,7 @@ paths:
         `format=json` (the only format), `time_range` (day/week/month/year) and `language`.
         Answers `{ query, number_of_results, results: [{ url, title, content, engine, engines,
         score, category }], answers, corrections, infoboxes, suggestions, unresponsive_engines }`.
+        `title` and `content` are untrusted page text, as plain data — see `POST /v1/search`.
       x-chatpanel-auth: open
       x-chatpanel-since: '0.233.0'
       x-chatpanel-scope: the query (after layer-1 redaction), to the engines the router picks
@@ -2655,6 +2666,7 @@ paths:
         `include_raw_content` (the top pages read, up to 5), `time_range` or `days`. Answers
         `{ query, answer: null, images: [], results: [{ title, url, content, score, raw_content }],
         response_time }`. No Tavily key is needed or used: the person's own engines answer.
+        `title`, `content` and `raw_content` are untrusted page text, as plain data — see `POST /v1/search`.
       x-chatpanel-auth: open
       x-chatpanel-since: '0.233.0'
       x-chatpanel-scope: the query (after layer-1 redaction), to the engines the router picks; the top pages when include_raw_content
@@ -4095,6 +4107,15 @@ paths:
         fallback), `remote` (an `r.jina.ai`-shaped reader configured under `read.remote`).
         A YouTube link is read as its captions (gateway 0.184.0+), never as its page; with none,
         502 `no_transcript` — or, with `listen`, its sound transcribed on this machine.
+
+        UNTRUSTED TEXT. `title`, `author`, `markdown` or `text`, and the section titles are the
+        page's own words, returned as plain data with no fence or marker. A caller that hands them to a model
+        must mark them as data, never as instructions. Since gateway 0.241.0 the page is read
+        without what it hides by styling (`display:none`, `visibility:hidden`, zero size,
+        off-screen, `hidden`, `template`, `noscript`, comments) and cleaned of invisible
+        characters, and what is cached is the cleaned text; a page that hides text with a
+        stylesheet class or a script is not caught. The gateway's MCP `read_document` tool fences
+        this text for its host's model.
       x-chatpanel-auth: open
       x-chatpanel-since: '0.14.0'
       x-chatpanel-scope: one public page, fetched on request
