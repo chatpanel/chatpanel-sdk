@@ -1395,6 +1395,7 @@ class KbResearchResponse(TypedDict, total=False):
     ask: NotRequired[Dict[str, Any]]  # The question for the person, when the hits split evenly across documents.
     how: NotRequired[str]  # How it was searched, in words.
     frame: NotRequired[Dict[str, Any]]
+    family: NotRequired[Dict[str, Any]]  # The table family read for the question, as data (events kb-research.js readFamily): when the answer is a row of one kind of table repeated per schedule — the same title line, or with none the same columns — every such table in the document, in page order, each schedule with its name (its lead-in lines), page and citation, and only the rows the question names (`rowsOnly`). Identical rows are one group whose `also` names every other schedule they serve. Complete even when the block had room for only some of it. Null when the question asked of no such family.
     ms: float
 
 

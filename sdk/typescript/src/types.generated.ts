@@ -2189,6 +2189,41 @@ export interface KbResearchResponse {
     whole?: boolean;
     docs?: Array<string>;
   };
+  /** The table family read for the question, as data (events kb-research.js readFamily): when the answer is a row of one kind of table repeated per schedule — the same title line, or with none the same columns — every such table in the document, in page order, each schedule with its name (its lead-in lines), page and citation, and only the rows the question names (`rowsOnly`). Identical rows are one group whose `also` names every other schedule they serve. Complete even when the block had room for only some of it. Null when the question asked of no such family. */
+  family?: {
+    /** The tables' title line; empty for a family of columns. */
+    title: string;
+    /** The column headings after the first, lower-cased, for a family with no title. */
+    columns?: string;
+    doc: string;
+    /** The view key for links into the document, when this gateway signs them. */
+    k?: string;
+    /** How many tables of the family were read. */
+    tables: number;
+    /** Only the rows the question names are given (false: every table whole). */
+    rowsOnly: boolean;
+    groups: Array<{
+      /** The table's passage id. */
+      id: string;
+      /** What names its schedule: its lead-in lines (and, for columns, its own first heading). */
+      name: string;
+      page: number;
+      section?: string;
+      cite: string;
+      /** The table's header row. */
+      head?: string;
+      /** Its rows, cells joined by ` | `, in the document's words. */
+      rows: Array<string>;
+      /** The other schedules whose rows are the same. */
+      also: Array<{
+        id?: string;
+        name?: string;
+        page?: number;
+        section?: string;
+        cite?: string;
+      }>;
+    }>;
+  };
   ms: number;
 }
 
