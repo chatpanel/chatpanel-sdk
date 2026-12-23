@@ -429,6 +429,7 @@ class WebSearchRequest(TypedDict, total=False):
     provider: NotRequired[str]  # One of the providers `GET /v1/capabilities` lists for `search`; 404 otherwise.
     budgetMs: NotRequired[float]
     fanout: NotRequired[Literal["auto", "always", "never"]]  # Ask several engines at once for this search: `auto` (when it pays — a question about today, a slow engine, a weak answer), `always`, `never`. Default: the person's setting (Auto). Since gateway 0.233.0.
+    deep: NotRequired[bool]  # Research the question: asked a few ways, the top pages read in full, one link followed from an index page, a second round when the pages do not answer. `read` is ignored and `budgetMs` is the whole pass's budget (45 000 ms when absent). Since gateway 0.245.0; an older gateway ignores it.
 
 
 class WebSearchResult(TypedDict, total=False):
@@ -442,7 +443,27 @@ class WebSearchResult(TypedDict, total=False):
     engines: NotRequired[List[str]]  # Every engine that returned it — SearXNG's own, or (since gateway 0.233.0) the engines a fan-out asked.
     score: NotRequired[float]  # SearXNG's fused score.
     publishedDate: NotRequired[str]
-    read: NotRequired["ReadResponse"]  # Present for the top `read` results.
+    read: NotRequired["ReadResponse"]  # Present for the top `read` results. Never on a researched search (`deep`), whose results carry `text`.
+    note: NotRequired[str]  # A researched search (`deep`, gateway 0.245.0+): the source's date and how much of it was read, in the gateway's own words — and, for a page reached by following a link, the rank of the source that linked it.
+    state: NotRequired[str]  # A researched search: how much of the source was read — `full` · `parts` (a long page: the passages that match the question) · `cut` (only its beginning could be read) · `engine` (not opened: the text the search engine sent) · `snippet` (it could not be read: the search snippet) · `unread` (not opened: the search snippet). A client meeting a value it does not know shows it as it is. Since gateway 0.245.0.
+    date: NotRequired[str]  # A researched search: the source's date as `YYYY-MM-DD`, when the page or its result states one. Since gateway 0.245.0.
+    text: NotRequired[str]  # A researched search: what was read of the page, for a `state` of `full`, `parts`, `cut` or `engine` — untrusted page text, as plain data. Absent for `snippet` and `unread`, whose words are in `snippet`. Since gateway 0.245.0.
+
+
+class WebSearchInquiry(TypedDict, total=False):
+    """What a researched search (`deep`) did — counts, the queries asked and the verdict. Nothing a page wrote is in it but the figures under `agree` and `differ`."""
+    queries: List[str]  # Every query that was asked, in order — the question as written first.
+    rounds: NotRequired[int]  # Rounds of searching and reading.
+    read: int  # Pages opened and read (`full`, `parts` or `cut`).
+    hops: NotRequired[int]  # Pages reached by following one link from an index page.
+    covered: NotRequired[bool]  # Whether what was read carries the question — the model's verdict when there is one, else the rule's (the share of the question's words the pages read carry).
+    verdict: NotRequired[str]  # `yes`, `partly` or `no` when a model on the host judged the pages; empty when none did. The gateway's own route asks no model (0.245.x): empty.
+    share: NotRequired[float]  # The share of the question's words the pages read carry. Absent when nothing came back.
+    agree: NotRequired[List[Dict[str, Any]]]  # Figures the question is about that two or more sources state.
+    differ: NotRequired[List[Dict[str, Any]]]  # One unit with different values across sources — offered to be checked, never settled here.
+    findings: NotRequired[List[Dict[str, Any]]]  # What the inbound cleaner met in the pages, by code and count only — never the text.
+    flagged: NotRequired[int]  # How many times the cleaner found text addressed to an assistant rather than a reader (the `addressed-to-assistant` finding). The text is still returned, as data.
+    ms: NotRequired[float]
 
 
 class WebSearchResponse(TypedDict, total=False):
@@ -458,6 +479,10 @@ class WebSearchResponse(TypedDict, total=False):
     ms: float
     trail: NotRequired["SearchTrail"]
     fanout: NotRequired[Dict[str, Any]]  # Present when several engines were asked at once (since gateway 0.233.0): why (`fresh` · `slow` · `weak` · `always` · `learning` — Auto had not yet compared its leading engine with another, since gateway 0.236.0) and which.
+    page: NotRequired[Dict[str, Any]]  # What a results page read in a browser said beside its results (since gateway 0.243.0): bounded plain text and its related searches — never markup, never an address. Untrusted, as the results are.
+    lead: NotRequired[str]  # A researched search (`deep`, gateway 0.245.0+): how many searches were run and pages read, and how the sources are to be treated — the gateway's own words, for a caller to put OUTSIDE whatever it marks as page text.
+    compare: NotRequired[str]  # A researched search: one line per figure that more than one source states, and per figure that differs between sources, each with its source's rank. Absent when there is nothing to compare. Since gateway 0.245.0.
+    inquiry: NotRequired["WebSearchInquiry"]  # Present on a researched search (`deep`) only. Since gateway 0.245.0.
 
 
 class SearchStatus(TypedDict, total=False):

@@ -39,11 +39,12 @@ from .errors import (
     GatewayUnreachableError,
     InvalidRequestError,
     NotFoundError,
+    SourcesClosedError,
 )
 
 __all__ = [
     "ChatPanel", "Runtime", "Operation", "OPERATIONS", "SseFrame", "types",
-    "ChatPanelError", "ForbiddenError", "GatewayTooOldError", "GatewayUnreachableError", "InvalidRequestError", "NotFoundError",
+    "ChatPanelError", "ForbiddenError", "GatewayTooOldError", "GatewayUnreachableError", "InvalidRequestError", "NotFoundError", "SourcesClosedError",
     "compare_versions", "normalise_base_url", "parse_frame", "delta_text",
     "discover_base_url", "discover_token", "DEFAULT_BASE_URL", "TOKEN_ENV", "TOKEN_PATH_ENV", "URL_ENV",
 ]

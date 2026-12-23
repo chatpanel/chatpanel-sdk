@@ -124,7 +124,7 @@ and documented for the generated clients in [`generated/README.md`](generated/RE
   jittered; a chat POST is never replayed.
 - **Typed errors.** `ChatPanelError` with `status`, `type` (the gateway's stable machine word)
   and `operation`; subclasses `GatewayUnreachableError`, `GatewayTooOldError`,
-  `ForbiddenError`, `NotFoundError`, `InvalidRequestError`.
+  `ForbiddenError`, `SourcesClosedError`, `NotFoundError`, `InvalidRequestError`.
 
 Full reasoning: [`docs/DESIGN.md`](docs/DESIGN.md) · threat model and what is deliberately
 not in the SDK: [`docs/SECURITY.md`](docs/SECURITY.md).

@@ -48,6 +48,19 @@ class ForbiddenError(ChatPanelError):
         super().__init__(message, status=status, type="forbidden", operation=operation)
 
 
+class SourcesClosedError(ChatPanelError):
+    """The person's Sources setting is "My material only" (gateway 0.245.0+), so a route that reaches
+    the web — a search, a page read, a video by its address — was not run. Not a token problem:
+    pairing does not change it, so it is not a ``ForbiddenError``. Answer from the person's own
+    material, or have them change Sources; their own client may ask for one request with
+    ``X-ChatPanel-Sources``."""
+
+    code = "sources-mine-only"
+
+    def __init__(self, message: str, operation: str = "") -> None:
+        super().__init__(message, status=403, type="sources_mine_only", operation=operation)
+
+
 class NotFoundError(ChatPanelError):
     def __init__(self, message: str, operation: str = "") -> None:
         super().__init__(message, status=404, type="not_found", operation=operation)
@@ -74,6 +87,8 @@ def error_from_response(status: int, body: str, operation: str) -> ChatPanelErro
             etype = str(err.get("type") or "")
     except (ValueError, AttributeError):
         pass
+    if status == 403 and etype == "sources_mine_only":
+        return SourcesClosedError(message, operation)
     if status in (401, 403):
         return ForbiddenError(message, operation, status)
     if status == 404:

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { inspect } from 'node:util';
-import { ChatPanel, ForbiddenError, GatewayTooOldError, GatewayUnreachableError, InvalidRequestError, NotFoundError, ChatPanelError, OPERATIONS, buildApi } from '../dist/index.js';
+import { ChatPanel, ForbiddenError, GatewayTooOldError, GatewayUnreachableError, InvalidRequestError, NotFoundError, SourcesClosedError, ChatPanelError, OPERATIONS, buildApi } from '../dist/index.js';
 import { scripted, json, sse } from './scripted-gateway.mjs';
 
 test('refuses a non-loopback base URL unless allowRemote + https', () => {
@@ -221,6 +221,29 @@ test('an anonymous chat turn to an agent destination is a ForbiddenError with st
     let threw = null;
     try { for await (const _ of cp.chat.text({ model: 'codex', messages: [] })) { /* none */ } } catch (e) { threw = e; }
     assert.ok(threw instanceof ForbiddenError && threw.status === 401);
+  } finally { await gw.close(); }
+});
+
+test('"My material only" is its own error — a closed web route is not a missing token, and a chat\'s own choice rides in the header', async () => {
+  const closed = { error: { type: 'sources_mine_only', code: 'sources-mine-only', message: 'Sources is set to "My material only": nothing is searched, read or fetched online.' } };
+  const gw = await scripted({
+    'POST /v1/search': (req, res, call) => (call.headers['x-chatpanel-sources'] === 'web-first' ? json(200, { results: [], provider: 'serp', ms: 1, inquiry: { queries: ['tidal locking'], read: 0 } }) : json(403, closed))(req, res),
+    'POST /v1/read': json(403, closed),
+    'GET /audit': json(403, { error: 'audit: extension origin or gateway token required' }),
+  }, { version: '0.245.0' });
+  try {
+    const cp = new ChatPanel({ baseUrl: gw.url, token: 't' });
+    for (const call of [() => cp.retrieval.search({ q: 'tidal locking', deep: true }), () => cp.retrieval.read({ url: 'https://example.com/guide' })]) {
+      await assert.rejects(call(), (e) => e instanceof SourcesClosedError && !(e instanceof ForbiddenError) && e.status === 403 && e.type === 'sources_mine_only' && e.code === 'sources-mine-only' && /My material only/.test(e.message));
+    }
+    // Any other 403 is still the token's.
+    await assert.rejects(cp.gateway.audit(), (e) => e instanceof ForbiddenError && !(e instanceof SourcesClosedError));
+    // The header is the caller's to send, and the researched search's answer comes back as it is.
+    const out = await cp.retrieval.search({ q: 'tidal locking', deep: true }, { headers: { 'X-ChatPanel-Sources': 'web-first' } });
+    assert.deepEqual(out.inquiry.queries, ['tidal locking']);
+    const sent = gw.calls.filter((c) => c.path === '/v1/search').at(-1);
+    assert.equal(sent.headers['x-chatpanel-sources'], 'web-first');
+    assert.equal(sent.body.deep, true);
   } finally { await gw.close(); }
 });
 

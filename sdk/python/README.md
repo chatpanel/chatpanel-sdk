@@ -38,7 +38,8 @@ code from `chatpanel-gateway pair` and returns the token for you to keep (keycha
 
 Every failure is a `ChatPanelError` with `status`, `type` and `operation`:
 `GatewayUnreachableError`, `GatewayTooOldError` (`have`, `need`), `ForbiddenError`,
-`NotFoundError`, `InvalidRequestError`.
+`SourcesClosedError` (the person's Sources setting is "My material only", so a route that
+reaches the web was not run — not a token problem), `NotFoundError`, `InvalidRequestError`.
 
 ```python
 ChatPanel(

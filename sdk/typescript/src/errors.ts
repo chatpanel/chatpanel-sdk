@@ -38,6 +38,17 @@ export class ForbiddenError extends ChatPanelError {
   constructor(message: string, operation = '', status: 401 | 403 = 403) { super(message, { status, type: 'forbidden', operation }); }
 }
 
+/**
+ * The person's Sources setting is "My material only" (gateway 0.245.0+), so a route that reaches the
+ * web — a search, a page read, a video by its address — was not run. Not a token problem: pairing
+ * does not change it, so it is not a `ForbiddenError`. Answer from the person's own material, or have
+ * them change Sources; their own client may ask for one request with `X-ChatPanel-Sources`.
+ */
+export class SourcesClosedError extends ChatPanelError {
+  readonly code = 'sources-mine-only';
+  constructor(message: string, operation = '') { super(message, { status: 403, type: 'sources_mine_only', operation }); }
+}
+
 export class NotFoundError extends ChatPanelError {
   constructor(message: string, operation = '') { super(message, { status: 404, type: 'not_found', operation }); }
 }
@@ -56,6 +67,7 @@ export function errorFromResponse(status: number, body: string, operation: strin
     if (typeof j?.error === 'string') message = j.error;
     else if (j?.error && typeof j.error === 'object') { message = String(j.error.message || message); type = String(j.error.type || ''); }
   } catch { /* not JSON — keep the text */ }
+  if (status === 403 && type === 'sources_mine_only') return new SourcesClosedError(message, operation);
   if (status === 403 || status === 401) return new ForbiddenError(message, operation, status);
   if (status === 404) return new NotFoundError(message, operation);
   return new ChatPanelError(message, { status, type: type || `http_${status}`, operation });

@@ -7,6 +7,7 @@ from chatpanel import (
     ChatPanel,
     ChatPanelError,
     ForbiddenError,
+    SourcesClosedError,
     GatewayTooOldError,
     GatewayUnreachableError,
     InvalidRequestError,
@@ -113,6 +114,27 @@ class Errors(unittest.TestCase):
             self.assertEqual(ctx.exception.status, 401)
             with self.assertRaises(ForbiddenError):
                 list(cp.chat.text({"model": "codex", "messages": []}))
+
+    def test_my_material_only_is_its_own_error_and_the_header_is_sent(self):
+        closed = {"error": {"type": "sources_mine_only", "code": "sources-mine-only", "message": 'Sources is set to "My material only": nothing is searched, read or fetched online.'}}
+        with ScriptedGateway({
+            "POST /v1/search": json_reply(403, closed),
+            "POST /v1/read": json_reply(403, closed),
+            "GET /audit": json_reply(403, {"error": "audit: extension origin or gateway token required"}),
+        }, version="0.245.0") as gw:
+            cp = ChatPanel(gw.url, token="t")
+            for call in (lambda: cp.request("retrieval.search", body={"q": "tidal locking", "deep": True}, headers={"X-ChatPanel-Sources": "web-first"}), lambda: cp.request("retrieval.read", body={"url": "https://example.com/guide"})):
+                with self.assertRaises(SourcesClosedError) as ctx:
+                    call()
+                self.assertNotIsInstance(ctx.exception, ForbiddenError)
+                self.assertEqual((ctx.exception.status, ctx.exception.type, ctx.exception.code), (403, "sources_mine_only", "sources-mine-only"))
+                self.assertIn("My material only", str(ctx.exception))
+            # Any other 403 is still the token's.
+            with self.assertRaises(ForbiddenError):
+                cp.gateway.audit()
+            sent = [c for c in gw.calls if c["path"] == "/v1/search"][-1]
+            self.assertEqual({k.lower(): v for k, v in sent["headers"].items()}.get("x-chatpanel-sources"), "web-first")
+            self.assertEqual(sent["body"]["deep"], True)
 
     def test_gateway_words_status_and_type(self):
         with ScriptedGateway({

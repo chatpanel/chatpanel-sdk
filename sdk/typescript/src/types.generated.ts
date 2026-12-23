@@ -113,9 +113,9 @@ export interface AnyObject {
 export interface ErrorResponse {
   error: string | {
     message: string;
-    /** A stable machine word — `not_found`, `invalid_request`, `unavailable`, `auth`, `policy`, … */
+    /** A stable machine word — `not_found`, `invalid_request`, `unavailable`, `auth`, `policy`, `sources_mine_only`, … */
     type?: string;
-    /** A finer word when there is one — `agent_lane_token_required`, `org_policy`, `name_detection_failed`. */
+    /** A finer word when there is one — `agent_lane_token_required`, `org_policy`, `name_detection_failed`, `sources-mine-only`. */
     code?: string;
     /** With `name_detection_failed`: why — `error`, `timeout`, `starting`, `not-running`. */
     reason?: string;
@@ -618,6 +618,8 @@ export interface WebSearchRequest {
   budgetMs?: number;
   /** Ask several engines at once for this search: `auto` (when it pays — a question about today, a slow engine, a weak answer), `always`, `never`. Default: the person's setting (Auto). Since gateway 0.233.0. */
   fanout?: "auto" | "always" | "never";
+  /** Research the question: asked a few ways, the top pages read in full, one link followed from an index page, a second round when the pages do not answer. `read` is ignored and `budgetMs` is the whole pass's budget (45 000 ms when absent). Since gateway 0.245.0; an older gateway ignores it. */
+  deep?: boolean;
 }
 
 export interface WebSearchResult {
@@ -634,8 +636,58 @@ export interface WebSearchResult {
   /** SearXNG's fused score. */
   score?: number;
   publishedDate?: string;
-  /** Present for the top `read` results. */
+  /** Present for the top `read` results. Never on a researched search (`deep`), whose results carry `text`. */
   read?: ReadResponse;
+  /** A researched search (`deep`, gateway 0.245.0+): the source's date and how much of it was read, in the gateway's own words — and, for a page reached by following a link, the rank of the source that linked it. */
+  note?: string;
+  /** A researched search: how much of the source was read — `full` · `parts` (a long page: the passages that match the question) · `cut` (only its beginning could be read) · `engine` (not opened: the text the search engine sent) · `snippet` (it could not be read: the search snippet) · `unread` (not opened: the search snippet). A client meeting a value it does not know shows it as it is. Since gateway 0.245.0. */
+  state?: string;
+  /** A researched search: the source's date as `YYYY-MM-DD`, when the page or its result states one. Since gateway 0.245.0. */
+  date?: string;
+  /** A researched search: what was read of the page, for a `state` of `full`, `parts`, `cut` or `engine` — untrusted page text, as plain data. Absent for `snippet` and `unread`, whose words are in `snippet`. Since gateway 0.245.0. */
+  text?: string;
+}
+
+/** What a researched search (`deep`) did — counts, the queries asked and the verdict. Nothing a page wrote is in it but the figures under `agree` and `differ`. */
+export interface WebSearchInquiry {
+  /** Every query that was asked, in order — the question as written first. */
+  queries: Array<string>;
+  /** Rounds of searching and reading. */
+  rounds?: number;
+  /** Pages opened and read (`full`, `parts` or `cut`). */
+  read: number;
+  /** Pages reached by following one link from an index page. */
+  hops?: number;
+  /** Whether what was read carries the question — the model's verdict when there is one, else the rule's (the share of the question's words the pages read carry). */
+  covered?: boolean;
+  /** `yes`, `partly` or `no` when a model on the host judged the pages; empty when none did. The gateway's own route asks no model (0.245.x): empty. */
+  verdict?: string;
+  /** The share of the question's words the pages read carry. Absent when nothing came back. */
+  share?: number;
+  /** Figures the question is about that two or more sources state. */
+  agree?: Array<{
+    /** The figure as written, with its unit. */
+    shown?: string;
+    /** The ranks of the sources that state it. */
+    sources?: Array<number>;
+  }>;
+  /** One unit with different values across sources — offered to be checked, never settled here. */
+  differ?: Array<{
+    unit?: string;
+    values?: Array<{
+      shown?: string;
+      /** The source's rank. */
+      rank?: number;
+    }>;
+  }>;
+  /** What the inbound cleaner met in the pages, by code and count only — never the text. */
+  findings?: Array<{
+    code?: string;
+    count?: number;
+  }>;
+  /** How many times the cleaner found text addressed to an assistant rather than a reader (the `addressed-to-assistant` finding). The text is still returned, as data. */
+  flagged?: number;
+  ms?: number;
 }
 
 export interface WebSearchResponse {
@@ -659,6 +711,19 @@ export interface WebSearchResponse {
     why?: string;
     engines?: Array<string>;
   };
+  /** What a results page read in a browser said beside its results (since gateway 0.243.0): bounded plain text and its related searches — never markup, never an address. Untrusted, as the results are. */
+  page?: {
+    /** The engine whose results page it was. */
+    engine: string;
+    text?: string;
+    related?: Array<string>;
+  };
+  /** A researched search (`deep`, gateway 0.245.0+): how many searches were run and pages read, and how the sources are to be treated — the gateway's own words, for a caller to put OUTSIDE whatever it marks as page text. */
+  lead?: string;
+  /** A researched search: one line per figure that more than one source states, and per figure that differs between sources, each with its source's rank. Absent when there is nothing to compare. Since gateway 0.245.0. */
+  compare?: string;
+  /** Present on a researched search (`deep`) only. Since gateway 0.245.0. */
+  inquiry?: WebSearchInquiry;
 }
 
 export interface SearchStatus {

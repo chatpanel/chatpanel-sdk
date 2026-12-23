@@ -62,8 +62,10 @@ Scopes, routes and the security model: the repository README, "Remote access for
 
 Every failure is a `ChatPanelError` with `status`, `type` and `operation`:
 `GatewayUnreachableError` (not running / timed out), `GatewayTooOldError` (`have`, `need`),
-`ForbiddenError` (needs the token), `NotFoundError`, `InvalidRequestError` (refused before
-sending — bad base URL, missing path parameter, managed header).
+`ForbiddenError` (needs the token), `SourcesClosedError` (the person's Sources setting is
+"My material only", so a route that reaches the web was not run — not a token problem),
+`NotFoundError`, `InvalidRequestError` (refused before sending — bad base URL, missing path
+parameter, managed header).
 
 ### Options
 
