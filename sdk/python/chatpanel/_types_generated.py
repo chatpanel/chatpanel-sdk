@@ -1685,6 +1685,7 @@ class SearchHit(TypedDict, total=False):
     type: NotRequired["RecordType"]
     date: NotRequired[int]
     snippet: NotRequired[str]
+    joined: NotRequired[bool]  # Of `history.related`: true for a record about the same thing, false for one that only shares its words.
     facetMatch: NotRequired[List[str]]  # Which facets this record matched (person, act, said-there, topic, kind) — when facets ranked the results.
 
 

@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.93.0
+  version: 0.94.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -386,7 +386,11 @@ paths:
     get:
       operationId: history.related
       tags: [history]
-      summary: The records most connected to one record.
+      summary: The records about the same thing as one record, then leads.
+      description: |
+        First the records the library's links join it to (`joined: true`, gateway 0.246.0) — judged over their words, their
+        nearness in time and, with the on-device embedding model, their meaning. Then, up to `limit`, records that only
+        share its words and may be another matter (`joined: false`). A list a person reads shows the joined ones.
       x-chatpanel-auth: open
       parameters:
         - { name: id, in: query, required: true, schema: { type: string } }
@@ -402,6 +406,45 @@ paths:
                 properties:
                   ok: { type: boolean }
                   results: { type: array, items: { $ref: '#/components/schemas/SearchHit' } }
+  /v1/history/links:
+    get:
+      operationId: history.links
+      tags: [history]
+      summary: Which records are about the same thing, and the named groups they make.
+      description: |
+        The library's links, worked out here once for every client from the records themselves; nothing is sent anywhere.
+        Each link once, with its strength; each group — three records or more, nearly all joined with each other — under
+        a topic that fits every one of them (a group nothing names is left out: its records keep their links). Record ids
+        and group names only, never a title or text. `ready: false` until the first run over the library has ended. A
+        deleted record leaves no link and no place in a group. A personal read, gated as every history read is.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.246.0'
+      parameters:
+        - { name: kind, in: query, schema: { type: string, enum: [chat, meeting, note] }, description: "Links and groups among records of one kind; all kinds when absent." }
+      responses:
+        '200':
+          description: The links and the groups.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, ready, links, groups]
+                properties:
+                  ok: { type: boolean }
+                  ready: { type: boolean }
+                  v: { type: integer, description: "The version of the rule that made them." }
+                  links:
+                    type: array
+                    description: "`[id, other id, strength]`, each pair once."
+                    items: { type: array, items: {} }
+                  groups:
+                    type: array
+                    items:
+                      type: object
+                      required: [label, ids]
+                      properties:
+                        label: { type: string }
+                        ids: { type: array, items: { type: string } }
   /v1/history/facets:
     get:
       operationId: history.facets
@@ -8145,6 +8188,7 @@ components:
         type: { $ref: '#/components/schemas/RecordType' }
         date: { type: integer, format: int64 }
         snippet: { type: string }
+        joined: { type: boolean, description: "Of `history.related`: true for a record about the same thing, false for one that only shares its words." }
         facetMatch: { type: array, items: { type: string }, description: "Which facets this record matched (person, act, said-there, topic, kind) — when facets ranked the results." }
     SearchResponse:
       type: object

@@ -17,6 +17,7 @@ OPERATIONS: Dict[str, Operation] = {
     "history.smartSearch": Operation(id="history.smartSearch", method="POST", path="/v1/history/smart-search", auth="open", since=None, stream=None, path_params=(), query_params=()),
     "history.research": Operation(id="history.research", method="POST", path="/v1/research", auth="open", since="0.58.0", stream=None, path_params=(), query_params=()),
     "history.related": Operation(id="history.related", method="GET", path="/v1/history/related", auth="open", since=None, stream=None, path_params=(), query_params=("id", "limit",)),
+    "history.links": Operation(id="history.links", method="GET", path="/v1/history/links", auth="open", since="0.246.0", stream=None, path_params=(), query_params=("kind",)),
     "history.facets": Operation(id="history.facets", method="GET", path="/v1/history/facets", auth="open", since="0.237.0", stream=None, path_params=(), query_params=("id",)),
     "history.status": Operation(id="history.status", method="GET", path="/v1/history/status", auth="open", since=None, stream=None, path_params=(), query_params=()),
     "history.list": Operation(id="history.list", method="GET", path="/v1/history/list", auth="open", since=None, stream=None, path_params=(), query_params=("limit", "offset", "type",)),
@@ -297,8 +298,12 @@ class HistoryApi:
         return self._rt.request(OPERATIONS["history.research"], path={}, query=query, headers=headers, body=body, timeout=timeout)
 
     def related(self, query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
-        """The records most connected to one record."""
+        """The records about the same thing as one record, then leads. First the records the library's links join it to (`joined: true`, gateway 0.246.0) — judged over their words, their nearness in time and, with the on-device embedding model, their meaning. Then, up to `limit`, records that only share its words and may be another matter (`joined: false`). A list a person reads shows the joined ones."""
         return self._rt.request(OPERATIONS["history.related"], path={}, query=query, headers=headers, body=None, timeout=timeout)
+
+    def links(self, query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Which records are about the same thing, and the named groups they make. The library's links, worked out here once for every client from the records themselves; nothing is sent anywhere. Each link once, with its strength; each group — three records or more, nearly all joined with each other — under a topic that fits every one of them (a group nothing names is left out: its records keep their links). Record ids and group names only, never a title or text. `ready: false` until the first run over the library has ended. A deleted record leaves no link and no place in a group. A personal read, gated as every history read is. — Gateway 0.246.0+."""
+        return self._rt.request(OPERATIONS["history.links"], path={}, query=query, headers=headers, body=None, timeout=timeout)
 
     def facets(self, query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
         """One meeting, chat or note's facets and its guide. Read from the record itself, by rule (no model): who spoke and how much, what each line does (decides, takes on, asks, leaves unanswered, pushes back, agrees, recommends, speaks from experience, raises a concern), what it carries, its topics — and the guide built from them: what was decided, what is owed by whom, what was disputed, the questions left open, who led each part, the longest back-and-forths, counted facets whose values select the record's lines. Every line names its unit indices. A personal read, gated as every history read is. — Gateway 0.237.0+."""

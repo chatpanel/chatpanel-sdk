@@ -2707,6 +2707,8 @@ export interface SearchHit {
   type?: RecordType;
   date?: number;
   snippet?: string;
+  /** Of `history.related`: true for a record about the same thing, false for one that only shares its words. */
+  joined?: boolean;
   /** Which facets this record matched (person, act, said-there, topic, kind) — when facets ranked the results. */
   facetMatch?: Array<string>;
   [key: string]: unknown;
