@@ -706,7 +706,7 @@ export interface WebSearchResponse {
   provider: string;
   ms: number;
   trail?: SearchTrail;
-  /** Present when several engines were asked at once (since gateway 0.233.0): why (`fresh` · `slow` · `weak` · `always` · `learning` — Auto had not yet compared its leading engine with another, since gateway 0.236.0) and which. */
+  /** Present when several engines were asked at once (since gateway 0.233.0): why (`fresh` · `slow` · `weak` · `always`) and which. Gateways 0.236.0 and later may also have sent `learning`; it is no longer sent. */
   fanout?: {
     why?: string;
     engines?: Array<string>;
@@ -767,6 +767,22 @@ export interface SearchStatus {
   resting?: Array<SearchTrailResting>;
   /** `off` · `unknown` · `ready` · `down`. */
   searxng?: string;
+  /** Which browser, if any, reads a results page that refused a plain request. Since gateway 0.243.0. */
+  browser?: {
+    /** What the person chose: `own` (the default) · `separate` · `off`. */
+    setting?: string;
+    /** What reads them now: `own` (their browser, in the background) · `separate` (the gateway's own profile) · `http` (no browser). */
+    lane?: string;
+    /** The same in a sentence, for a person. */
+    says?: string;
+    own?: {
+      connected?: boolean;
+      reads?: boolean;
+    };
+    separate?: {
+      available?: boolean;
+    };
+  };
 }
 
 /** What the search did — each provider and engine asked, what it did, which are resting — and how it ended. Optional on every response that carries it; an older gateway sends none. Since gateway 0.79.0. */
@@ -3063,6 +3079,9 @@ export interface HistoryStreamEvent {
 
 export type TaskStatus = "queued" | "running" | "waiting" | "paused" | "done" | "failed" | "stopped";
 
+/** Whose material the whole task answers from, since gateway 0.247.0 (`takes` lists `sources`): `mine-only` closes every route to the web for it — search, page reads, its browser, the hand-off to a coding agent; `mine-first` looks in the person's material first; `web-first` leads with the web. Absent or empty: the person's setting, as it stands while the task runs. A caller other than the person's own client can only narrow it to `mine-only`, and a value that is not one of the three reads as `mine-only`. When it is absent the `x-chatpanel-sources` header of the request is read instead. */
+export type TaskSources = string;
+
 export interface TaskCreate {
   /** The person's own words. */
   goal: string;
@@ -3071,6 +3090,7 @@ export interface TaskCreate {
   from?: "panel" | "desktop" | "cli" | "channel" | "schedule" | "mcp";
   approvals?: TaskApprovals;
   browser?: TaskBrowser;
+  sources?: TaskSources;
   budget?: {
     steps?: number;
     /** Active minutes; time spent waiting on the person does not count. */
@@ -3203,6 +3223,7 @@ export interface Task {
   reason?: string;
   approvals?: TaskApprovals;
   browser?: TaskBrowser;
+  sources?: TaskSources;
   log: Array<TaskLogLine>;
   /** Gateway 0.228.0+: the exchanges before the one now, oldest first. `goal` stays the first request and `result` the latest answer. */
   turns?: Array<{

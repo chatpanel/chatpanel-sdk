@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.94.0
+  version: 0.95.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -1076,6 +1076,10 @@ paths:
                   ok: { type: boolean }
                   tasks: { type: array, items: { $ref: '#/components/schemas/TaskSummary' } }
                   browser: { $ref: '#/components/schemas/AgentBrowserStatus' }
+                  takes:
+                    type: array
+                    items: { type: string }
+                    description: "What a task started here can be given besides its goal: `pages` · `earlier` · `bases` · `agent` (the caller may have the person's coding agent run it) · `sources` (since gateway 0.247.0). Read it before sending one of these — a gateway that does not name it drops the field."
         '403': { $ref: '#/components/responses/Forbidden' }
     post:
       operationId: tasks.create
@@ -6385,7 +6389,7 @@ components:
         trail: { $ref: '#/components/schemas/SearchTrail' }
         fanout:
           type: object
-          description: "Present when several engines were asked at once (since gateway 0.233.0): why (`fresh` · `slow` · `weak` · `always` · `learning` — Auto had not yet compared its leading engine with another, since gateway 0.236.0) and which."
+          description: "Present when several engines were asked at once (since gateway 0.233.0): why (`fresh` · `slow` · `weak` · `always`) and which. Gateways 0.236.0 and later may also have sent `learning`; it is no longer sent."
           properties:
             why: { type: string }
             engines: { type: array, items: { type: string } }
@@ -6431,6 +6435,15 @@ components:
         fanout: { type: string, enum: [auto, always, never] }
         resting: { type: array, items: { $ref: '#/components/schemas/SearchTrailResting' } }
         searxng: { type: string, description: "`off` · `unknown` · `ready` · `down`." }
+        browser:
+          type: object
+          description: "Which browser, if any, reads a results page that refused a plain request. Since gateway 0.243.0."
+          properties:
+            setting: { type: string, description: "What the person chose: `own` (the default) · `separate` · `off`." }
+            lane: { type: string, description: "What reads them now: `own` (their browser, in the background) · `separate` (the gateway's own profile) · `http` (no browser)." }
+            says: { type: string, description: "The same in a sentence, for a person." }
+            own: { type: object, properties: { connected: { type: boolean }, reads: { type: boolean } } }
+            separate: { type: object, properties: { available: { type: boolean } } }
     SearchTrail:
       type: object
       x-chatpanel-since: '0.79.0'
@@ -8541,6 +8554,10 @@ components:
     TaskStatus:
       type: string
       enum: [queued, running, waiting, paused, done, failed, stopped]
+    TaskSources:
+      type: string
+      description: "Whose material the whole task answers from, since gateway 0.247.0 (`takes` lists `sources`): `mine-only` closes every route to the web for it — search, page reads, its browser, the hand-off to a coding agent; `mine-first` looks in the person's material first; `web-first` leads with the web. Absent or empty: the person's setting, as it stands while the task runs. A caller other than the person's own client can only narrow it to `mine-only`, and a value that is not one of the three reads as `mine-only`. When it is absent the `x-chatpanel-sources` header of the request is read instead."
+      x-chatpanel-since: '0.247.0'
     TaskCreate:
       type: object
       required: [goal]
@@ -8550,6 +8567,7 @@ components:
         from: { type: string, enum: [panel, desktop, cli, channel, schedule, mcp], default: panel }
         approvals: { $ref: '#/components/schemas/TaskApprovals' }
         browser: { $ref: '#/components/schemas/TaskBrowser' }
+        sources: { $ref: '#/components/schemas/TaskSources' }
         budget:
           type: object
           properties:
@@ -8701,6 +8719,7 @@ components:
         reason: { type: string, nullable: true }
         approvals: { $ref: '#/components/schemas/TaskApprovals' }
         browser: { $ref: '#/components/schemas/TaskBrowser' }
+        sources: { $ref: '#/components/schemas/TaskSources' }
         log: { type: array, items: { $ref: '#/components/schemas/TaskLogLine' } }
         turns:
           type: array

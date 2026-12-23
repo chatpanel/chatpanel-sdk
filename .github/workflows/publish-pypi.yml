@@ -3,7 +3,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['sdk/python/**', 'openapi/**']
+    # No `paths:` filter: GitHub decides one from the first 300 files of a push, and regenerating the clients changes
+    # thousands, so the publish never started. The version guard below makes every other push a no-op.
 permissions: { id-token: write, contents: read }
 jobs:
   publish:

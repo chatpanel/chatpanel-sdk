@@ -517,6 +517,8 @@ export class TasksApi {
     ok: boolean;
     tasks: Array<T.TaskSummary>;
     browser?: T.AgentBrowserStatus;
+    /** What a task started here can be given besides its goal: `pages` · `earlier` · `bases` · `agent` (the caller may have the person's coding agent run it) · `sources` (since gateway 0.247.0). Read it before sending one of these — a gateway that does not name it drops the field. */
+    takes?: Array<string>;
   }> {
     return this.rt.request(OPERATIONS["tasks.list"], { path: {  }, query: query, headers: opts?.headers, body: undefined, opts });
   }

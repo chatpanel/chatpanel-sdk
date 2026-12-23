@@ -478,7 +478,7 @@ class WebSearchResponse(TypedDict, total=False):
     provider: str
     ms: float
     trail: NotRequired["SearchTrail"]
-    fanout: NotRequired[Dict[str, Any]]  # Present when several engines were asked at once (since gateway 0.233.0): why (`fresh` · `slow` · `weak` · `always` · `learning` — Auto had not yet compared its leading engine with another, since gateway 0.236.0) and which.
+    fanout: NotRequired[Dict[str, Any]]  # Present when several engines were asked at once (since gateway 0.233.0): why (`fresh` · `slow` · `weak` · `always`) and which. Gateways 0.236.0 and later may also have sent `learning`; it is no longer sent.
     page: NotRequired[Dict[str, Any]]  # What a results page read in a browser said beside its results (since gateway 0.243.0): bounded plain text and its related searches — never markup, never an address. Untrusted, as the results are.
     lead: NotRequired[str]  # A researched search (`deep`, gateway 0.245.0+): how many searches were run and pages read, and how the sources are to be treated — the gateway's own words, for a caller to put OUTSIDE whatever it marks as page text.
     compare: NotRequired[str]  # A researched search: one line per figure that more than one source states, and per figure that differs between sources, each with its source's rank. Absent when there is nothing to compare. Since gateway 0.245.0.
@@ -493,6 +493,7 @@ class SearchStatus(TypedDict, total=False):
     fanout: Literal["auto", "always", "never"]
     resting: NotRequired[List["SearchTrailResting"]]
     searxng: NotRequired[str]  # `off` · `unknown` · `ready` · `down`.
+    browser: NotRequired[Dict[str, Any]]  # Which browser, if any, reads a results page that refused a plain request. Since gateway 0.243.0.
 
 
 class SearchTrail(TypedDict, total=False):
@@ -1947,12 +1948,16 @@ class HistoryStreamEvent(TypedDict, total=False):
 
 TaskStatus = Literal["queued", "running", "waiting", "paused", "done", "failed", "stopped"]
 
+TaskSources = str
+"""Whose material the whole task answers from, since gateway 0.247.0 (`takes` lists `sources`): `mine-only` closes every route to the web for it — search, page reads, its browser, the hand-off to a coding agent; `mine-first` looks in the person's material first; `web-first` leads with the web. Absent or empty: the person's setting, as it stands while the task runs. A caller other than the person's own client can only narrow it to `mine-only`, and a value that is not one of the three reads as `mine-only`. When it is absent the `x-chatpanel-sources` header of the request is read instead."""
+
 TaskCreate = TypedDict("TaskCreate", {
     "goal": str,  # The person's own words.
     "model": NotRequired[str],  # The model to run it with; absent means the gateway's tasks.model.
     "from": NotRequired[Literal["panel", "desktop", "cli", "channel", "schedule", "mcp"]],
     "approvals": NotRequired["TaskApprovals"],
     "browser": NotRequired["TaskBrowser"],
+    "sources": NotRequired["TaskSources"],
     "budget": NotRequired[Dict[str, Any]],
 }, total=False)
 """TaskCreate"""
@@ -2071,6 +2076,7 @@ class Task(TypedDict, total=False):
     reason: NotRequired[str]
     approvals: NotRequired["TaskApprovals"]
     browser: NotRequired["TaskBrowser"]
+    sources: NotRequired["TaskSources"]
     log: List["TaskLogLine"]
     turns: NotRequired[List[Dict[str, Any]]]  # Gateway 0.228.0+: the exchanges before the one now, oldest first. `goal` stays the first request and `result` the latest answer.
     ask: NotRequired[Dict[str, Any]]  # Gateway 0.228.0+: the follow-up the task is on now; null when it is on its first request (`goal`).
