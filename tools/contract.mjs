@@ -64,6 +64,8 @@ const NOT_IN_SDK = {
   '/ner/models': 'model manager — the extension\'s settings',
   '/stt/models': 'model manager',
   '/stt/sessions': 'dictation: audio in, SSE out — a later, dedicated SDK surface',
+  '/stt/pipeline': 'model manager — the speech pipeline of Settings › Speech (gateway 0.250.0)',
+  '/stt/pipeline/test': 'the same card trying a recording: raw audio in, never kept (gateway 0.250.0)',
   '/diarize/model': 'model manager',
   '/tts': 'read-aloud — a later surface with /v1/audio/speech',
   '/tts/models': 'model manager',
