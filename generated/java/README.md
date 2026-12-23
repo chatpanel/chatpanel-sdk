@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.93.0
+- API version: 0.94.0
 
 - Generator version: 7.25.0
 
@@ -71,7 +71,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.93.0</version>
+  <version>0.94.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -81,7 +81,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.93.0"
+compile "net.chatpanel:chatpanel-sdk:0.94.0"
 ```
 
 ### Others
@@ -94,7 +94,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.93.0.jar`
+- `target/chatpanel-sdk-0.94.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -281,14 +281,16 @@ Class | Method | HTTP request | Description
 *HistoryApi* | [**historyIndexSweepWithHttpInfo**](docs/HistoryApi.md#historyIndexSweepWithHttpInfo) | **POST** /v1/index/sweep | Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone.
 *HistoryApi* | [**historyIngest**](docs/HistoryApi.md#historyIngest) | **POST** /v1/history/ingest | Push flattened (lossy) records into the warm index.
 *HistoryApi* | [**historyIngestWithHttpInfo**](docs/HistoryApi.md#historyIngestWithHttpInfo) | **POST** /v1/history/ingest | Push flattened (lossy) records into the warm index.
+*HistoryApi* | [**historyLinks**](docs/HistoryApi.md#historyLinks) | **GET** /v1/history/links | Which records are about the same thing, and the named groups they make.
+*HistoryApi* | [**historyLinksWithHttpInfo**](docs/HistoryApi.md#historyLinksWithHttpInfo) | **GET** /v1/history/links | Which records are about the same thing, and the named groups they make.
 *HistoryApi* | [**historyList**](docs/HistoryApi.md#historyList) | **GET** /v1/history/list | A page of the warm index — metadata only, no bodies.
 *HistoryApi* | [**historyListWithHttpInfo**](docs/HistoryApi.md#historyListWithHttpInfo) | **GET** /v1/history/list | A page of the warm index — metadata only, no bodies.
 *HistoryApi* | [**historyPutRecords**](docs/HistoryApi.md#historyPutRecords) | **PUT** /v1/history/records | Push whole records; the gateway derives the searchable text itself.
 *HistoryApi* | [**historyPutRecordsWithHttpInfo**](docs/HistoryApi.md#historyPutRecordsWithHttpInfo) | **PUT** /v1/history/records | Push whole records; the gateway derives the searchable text itself.
 *HistoryApi* | [**historyRecords**](docs/HistoryApi.md#historyRecords) | **GET** /v1/history/records | WHOLE records changed after a stamp, oldest first, paged by cursor, tombstones included.
 *HistoryApi* | [**historyRecordsWithHttpInfo**](docs/HistoryApi.md#historyRecordsWithHttpInfo) | **GET** /v1/history/records | WHOLE records changed after a stamp, oldest first, paged by cursor, tombstones included.
-*HistoryApi* | [**historyRelated**](docs/HistoryApi.md#historyRelated) | **GET** /v1/history/related | The records most connected to one record.
-*HistoryApi* | [**historyRelatedWithHttpInfo**](docs/HistoryApi.md#historyRelatedWithHttpInfo) | **GET** /v1/history/related | The records most connected to one record.
+*HistoryApi* | [**historyRelated**](docs/HistoryApi.md#historyRelated) | **GET** /v1/history/related | The records about the same thing as one record, then leads.
+*HistoryApi* | [**historyRelatedWithHttpInfo**](docs/HistoryApi.md#historyRelatedWithHttpInfo) | **GET** /v1/history/related | The records about the same thing as one record, then leads.
 *HistoryApi* | [**historyResearch**](docs/HistoryApi.md#historyResearch) | **POST** /v1/research | A question about the person&#39;s own data, researched over the whole store.
 *HistoryApi* | [**historyResearchWithHttpInfo**](docs/HistoryApi.md#historyResearchWithHttpInfo) | **POST** /v1/research | A question about the person&#39;s own data, researched over the whole store.
 *HistoryApi* | [**historySearch**](docs/HistoryApi.md#historySearch) | **POST** /v1/history/search | One keyword query over the warm index.
@@ -717,6 +719,8 @@ Class | Method | HTTP request | Description
  - [HistoryIndexSweepRequest](docs/HistoryIndexSweepRequest.md)
  - [HistoryIngest200Response](docs/HistoryIngest200Response.md)
  - [HistoryItem](docs/HistoryItem.md)
+ - [HistoryLinks200Response](docs/HistoryLinks200Response.md)
+ - [HistoryLinks200ResponseGroupsInner](docs/HistoryLinks200ResponseGroupsInner.md)
  - [HistoryPage](docs/HistoryPage.md)
  - [HistoryRecord](docs/HistoryRecord.md)
  - [HistoryRelated200Response](docs/HistoryRelated200Response.md)

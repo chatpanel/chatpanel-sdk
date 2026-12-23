@@ -13,10 +13,11 @@ Method | HTTP request | Description
 [**historyGet**](HistoryApi.md#historyget) | **GET** /v1/history/get | One full warm record, optionally paged by characters.
 [**historyIndexSweep**](HistoryApi.md#historyindexsweep) | **POST** /v1/index/sweep | Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone.
 [**historyIngest**](HistoryApi.md#historyingest) | **POST** /v1/history/ingest | Push flattened (lossy) records into the warm index.
+[**historyLinks**](HistoryApi.md#historylinks) | **GET** /v1/history/links | Which records are about the same thing, and the named groups they make.
 [**historyList**](HistoryApi.md#historylist) | **GET** /v1/history/list | A page of the warm index — metadata only, no bodies.
 [**historyPutRecords**](HistoryApi.md#historyputrecords) | **PUT** /v1/history/records | Push whole records; the gateway derives the searchable text itself.
 [**historyRecords**](HistoryApi.md#historyrecords) | **GET** /v1/history/records | WHOLE records changed after a stamp, oldest first, paged by cursor, tombstones included.
-[**historyRelated**](HistoryApi.md#historyrelated) | **GET** /v1/history/related | The records most connected to one record.
+[**historyRelated**](HistoryApi.md#historyrelated) | **GET** /v1/history/related | The records about the same thing as one record, then leads.
 [**historyResearch**](HistoryApi.md#historyresearch) | **POST** /v1/research | A question about the person&#39;s own data, researched over the whole store.
 [**historySearch**](HistoryApi.md#historysearch) | **POST** /v1/history/search | One keyword query over the warm index.
 [**historySmartSearch**](HistoryApi.md#historysmartsearch) | **POST** /v1/history/smart-search | Several phrasings at once, rank-fused; briefs lead.
@@ -204,6 +205,49 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **historyLinks**
+> HistoryLinks200Response historyLinks(kind)
+
+Which records are about the same thing, and the named groups they make.
+
+The library's links, worked out here once for every client from the records themselves; nothing is sent anywhere. Each link once, with its strength; each group — three records or more, nearly all joined with each other — under a topic that fits every one of them (a group nothing names is left out: its records keep their links). Record ids and group names only, never a title or text. `ready: false` until the first run over the library has ended. A deleted record leaves no link and no place in a group. A personal read, gated as every history read is. 
+
+### Example
+```dart
+import 'package:chatpanel/api.dart';
+
+final api = Chatpanel().getHistoryApi();
+final String kind = kind_example; // String | Links and groups among records of one kind; all kinds when absent.
+
+try {
+    final response = api.historyLinks(kind);
+    print(response);
+} on DioException catch (e) {
+    print('Exception when calling HistoryApi->historyLinks: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **String**| Links and groups among records of one kind; all kinds when absent. | [optional] 
+
+### Return type
+
+[**HistoryLinks200Response**](HistoryLinks200Response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **historyList**
 > HistoryPage historyList(limit, offset, type)
 
@@ -350,7 +394,9 @@ Name | Type | Description  | Notes
 # **historyRelated**
 > HistoryRelated200Response historyRelated(id, limit)
 
-The records most connected to one record.
+The records about the same thing as one record, then leads.
+
+First the records the library's links join it to (`joined: true`, gateway 0.246.0) — judged over their words, their nearness in time and, with the on-device embedding model, their meaning. Then, up to `limit`, records that only share its words and may be another matter (`joined: false`). A list a person reads shows the joined ones. 
 
 ### Example
 ```dart

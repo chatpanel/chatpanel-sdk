@@ -10,10 +10,11 @@ All URIs are relative to http://127.0.0.1:4320, except if the operation defines 
 | [**historyGet()**](HistoryApi.md#historyGet) | **GET** /v1/history/get | One full warm record, optionally paged by characters. |
 | [**historyIndexSweep()**](HistoryApi.md#historyIndexSweep) | **POST** /v1/index/sweep | Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone. |
 | [**historyIngest()**](HistoryApi.md#historyIngest) | **POST** /v1/history/ingest | Push flattened (lossy) records into the warm index. |
+| [**historyLinks()**](HistoryApi.md#historyLinks) | **GET** /v1/history/links | Which records are about the same thing, and the named groups they make. |
 | [**historyList()**](HistoryApi.md#historyList) | **GET** /v1/history/list | A page of the warm index — metadata only, no bodies. |
 | [**historyPutRecords()**](HistoryApi.md#historyPutRecords) | **PUT** /v1/history/records | Push whole records; the gateway derives the searchable text itself. |
 | [**historyRecords()**](HistoryApi.md#historyRecords) | **GET** /v1/history/records | WHOLE records changed after a stamp, oldest first, paged by cursor, tombstones included. |
-| [**historyRelated()**](HistoryApi.md#historyRelated) | **GET** /v1/history/related | The records most connected to one record. |
+| [**historyRelated()**](HistoryApi.md#historyRelated) | **GET** /v1/history/related | The records about the same thing as one record, then leads. |
 | [**historyResearch()**](HistoryApi.md#historyResearch) | **POST** /v1/research | A question about the person&#39;s own data, researched over the whole store. |
 | [**historySearch()**](HistoryApi.md#historySearch) | **POST** /v1/history/search | One keyword query over the warm index. |
 | [**historySmartSearch()**](HistoryApi.md#historySmartSearch) | **POST** /v1/history/smart-search | Several phrasings at once, rank-fused; briefs lead. |
@@ -271,6 +272,66 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `historyLinks()`
+
+```php
+historyLinks($kind): \ChatPanelSdk\Model\HistoryLinks200Response
+```
+
+Which records are about the same thing, and the named groups they make.
+
+The library's links, worked out here once for every client from the records themselves; nothing is sent anywhere. Each link once, with its strength; each group — three records or more, nearly all joined with each other — under a topic that fits every one of them (a group nothing names is left out: its records keep their links). Record ids and group names only, never a title or text. `ready: false` until the first run over the library has ended. A deleted record leaves no link and no place in a group. A personal read, gated as every history read is.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: gatewayToken
+$config = ChatPanelSdk\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new ChatPanelSdk\Api\HistoryApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$kind = 'kind_example'; // string | Links and groups among records of one kind; all kinds when absent.
+
+try {
+    $result = $apiInstance->historyLinks($kind);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling HistoryApi->historyLinks: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **kind** | **string**| Links and groups among records of one kind; all kinds when absent. | [optional] |
+
+### Return type
+
+[**\ChatPanelSdk\Model\HistoryLinks200Response**](../Model/HistoryLinks200Response.md)
+
+### Authorization
+
+[gatewayToken](../../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `historyList()`
 
 ```php
@@ -472,7 +533,9 @@ try {
 historyRelated($id, $limit): \ChatPanelSdk\Model\HistoryRelated200Response
 ```
 
-The records most connected to one record.
+The records about the same thing as one record, then leads.
+
+First the records the library's links join it to (`joined: true`, gateway 0.246.0) — judged over their words, their nearness in time and, with the on-device embedding model, their meaning. Then, up to `limit`, records that only share its words and may be another matter (`joined: false`). A list a person reads shows the joined ones.
 
 ### Example
 

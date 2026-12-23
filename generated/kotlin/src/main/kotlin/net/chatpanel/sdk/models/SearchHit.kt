@@ -37,6 +37,7 @@ import com.squareup.moshi.JsonClass
  * @param type 
  * @param date 
  * @param snippet 
+ * @param joined Of `history.related`: true for a record about the same thing, false for one that only shares its words.
  * @param facetMatch Which facets this record matched (person, act, said-there, topic, kind) — when facets ranked the results.
  */
 
@@ -60,6 +61,10 @@ data class SearchHit (
 
     @Json(name = "snippet")
     val snippet: kotlin.String? = null,
+
+    /* Of `history.related`: true for a record about the same thing, false for one that only shares its words. */
+    @Json(name = "joined")
+    val joined: kotlin.Boolean? = null,
 
     /* Which facets this record matched (person, act, said-there, topic, kind) — when facets ranked the results. */
     @Json(name = "facetMatch")

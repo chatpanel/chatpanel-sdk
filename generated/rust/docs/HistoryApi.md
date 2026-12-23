@@ -8,10 +8,11 @@ Method | HTTP request | Description
 [**history_get**](HistoryApi.md#history_get) | **GET** /v1/history/get | One full warm record, optionally paged by characters.
 [**history_index_sweep**](HistoryApi.md#history_index_sweep) | **POST** /v1/index/sweep | Find (and with `apply`, remove) index entries whose source is gone.
 [**history_ingest**](HistoryApi.md#history_ingest) | **POST** /v1/history/ingest | Push flattened (lossy) records into the warm index.
+[**history_links**](HistoryApi.md#history_links) | **GET** /v1/history/links | Which records are about the same thing, and the named groups they make.
 [**history_list**](HistoryApi.md#history_list) | **GET** /v1/history/list | A page of the warm index — metadata only, no bodies.
 [**history_put_records**](HistoryApi.md#history_put_records) | **PUT** /v1/history/records | Push whole records; the gateway derives the searchable text itself.
 [**history_records**](HistoryApi.md#history_records) | **GET** /v1/history/records | WHOLE records changed after a stamp, oldest first, paged by cursor, tombstones included.
-[**history_related**](HistoryApi.md#history_related) | **GET** /v1/history/related | The records most connected to one record.
+[**history_related**](HistoryApi.md#history_related) | **GET** /v1/history/related | The records about the same thing as one record, then leads.
 [**history_research**](HistoryApi.md#history_research) | **POST** /v1/research | A question about the person's own data, researched over the whole store.
 [**history_search**](HistoryApi.md#history_search) | **POST** /v1/history/search | One keyword query over the warm index.
 [**history_smart_search**](HistoryApi.md#history_smart_search) | **POST** /v1/history/smart-search | Several phrasings at once, rank-fused; briefs lead.
@@ -138,6 +139,36 @@ Name | Type | Description  | Required | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## history_links
+
+> models::HistoryLinks200Response history_links(kind)
+Which records are about the same thing, and the named groups they make.
+
+The library's links, worked out here once for every client from the records themselves; nothing is sent anywhere. Each link once, with its strength; each group — three records or more, nearly all joined with each other — under a topic that fits every one of them (a group nothing names is left out: its records keep their links). Record ids and group names only, never a title or text. `ready: false` until the first run over the library has ended. A deleted record leaves no link and no place in a group. A personal read, gated as every history read is. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**kind** | Option<**String**> | Links and groups among records of one kind; all kinds when absent. |  |
+
+### Return type
+
+[**models::HistoryLinks200Response**](history_links_200_response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## history_list
 
 > models::HistoryPage history_list(limit, offset, r#type)
@@ -234,7 +265,9 @@ Name | Type | Description  | Required | Notes
 ## history_related
 
 > models::HistoryRelated200Response history_related(id, limit)
-The records most connected to one record.
+The records about the same thing as one record, then leads.
+
+First the records the library's links join it to (`joined: true`, gateway 0.246.0) — judged over their words, their nearness in time and, with the on-device embedding model, their meaning. Then, up to `limit`, records that only share its words and may be another matter (`joined: false`). A list a person reads shows the joined ones. 
 
 ### Parameters
 

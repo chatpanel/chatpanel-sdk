@@ -35,7 +35,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.93.0
+  version: 0.94.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -447,6 +447,10 @@ paths:
       - application/json
   /v1/history/related:
     get:
+      description: |
+        First the records the library's links join it to (`joined: true`, gateway 0.246.0) — judged over their words, their
+        nearness in time and, with the on-device embedding model, their meaning. Then, up to `limit`, records that only
+        share its words and may be another matter (`joined: false`). A list a person reads shows the joined ones.
       operationId: history.related
       parameters:
       - explode: true
@@ -473,10 +477,47 @@ paths:
               schema:
                 $ref: "#/components/schemas/history_related_200_response"
           description: Neighbours.
-      summary: The records most connected to one record.
+      summary: "The records about the same thing as one record, then leads."
       tags:
       - history
       x-chatpanel-auth: open
+      x-accepts:
+      - application/json
+  /v1/history/links:
+    get:
+      description: |
+        The library's links, worked out here once for every client from the records themselves; nothing is sent anywhere.
+        Each link once, with its strength; each group — three records or more, nearly all joined with each other — under
+        a topic that fits every one of them (a group nothing names is left out: its records keep their links). Record ids
+        and group names only, never a title or text. `ready: false` until the first run over the library has ended. A
+        deleted record leaves no link and no place in a group. A personal read, gated as every history read is.
+      operationId: history.links
+      parameters:
+      - description: Links and groups among records of one kind; all kinds when absent.
+        explode: true
+        in: query
+        name: kind
+        required: false
+        schema:
+          enum:
+          - chat
+          - meeting
+          - note
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/history_links_200_response"
+          description: The links and the groups.
+      summary: "Which records are about the same thing, and the named groups they\
+        \ make."
+      tags:
+      - history
+      x-chatpanel-auth: open
+      x-chatpanel-since: 0.246.0
       x-accepts:
       - application/json
   /v1/history/facets:
@@ -22501,6 +22542,7 @@ components:
         type: chat
         date: 5
         snippet: snippet
+        joined: true
         facetMatch:
         - facetMatch
         - facetMatch
@@ -22518,6 +22560,10 @@ components:
           type: integer
         snippet:
           type: string
+        joined:
+          description: "Of `history.related`: true for a record about the same thing,\
+            \ false for one that only shares its words."
+          type: boolean
         facetMatch:
           description: "Which facets this record matched (person, act, said-there,\
             \ topic, kind) — when facets ranked the results."
@@ -22539,6 +22585,7 @@ components:
           type: chat
           date: 5
           snippet: snippet
+          joined: true
           facetMatch:
           - facetMatch
           - facetMatch
@@ -22548,6 +22595,7 @@ components:
           type: chat
           date: 5
           snippet: snippet
+          joined: true
           facetMatch:
           - facetMatch
           - facetMatch
@@ -22605,6 +22653,7 @@ components:
           type: chat
           date: 5
           snippet: snippet
+          joined: true
           facetMatch:
           - facetMatch
           - facetMatch
@@ -22614,6 +22663,7 @@ components:
           type: chat
           date: 5
           snippet: snippet
+          joined: true
           facetMatch:
           - facetMatch
           - facetMatch
@@ -25903,6 +25953,7 @@ components:
           type: chat
           date: 5
           snippet: snippet
+          joined: true
           facetMatch:
           - facetMatch
           - facetMatch
@@ -25912,6 +25963,7 @@ components:
           type: chat
           date: 5
           snippet: snippet
+          joined: true
           facetMatch:
           - facetMatch
           - facetMatch
@@ -25926,6 +25978,68 @@ components:
       required:
       - ok
       - results
+    history_links_200_response_groups_inner:
+      example:
+        label: label
+        ids:
+        - ids
+        - ids
+      properties:
+        label:
+          type: string
+        ids:
+          items:
+            type: string
+          type: array
+          default: null
+      required:
+      - ids
+      - label
+    history_links_200_response:
+      example:
+        ok: true
+        ready: true
+        v: 0
+        links:
+        - - ""
+          - ""
+        - - ""
+          - ""
+        groups:
+        - label: label
+          ids:
+          - ids
+          - ids
+        - label: label
+          ids:
+          - ids
+          - ids
+      properties:
+        ok:
+          type: boolean
+        ready:
+          type: boolean
+        v:
+          description: The version of the rule that made them.
+          type: integer
+        links:
+          description: "`[id, other id, strength]`, each pair once."
+          items:
+            items: {}
+            type: array
+            default: null
+          type: array
+          default: null
+        groups:
+          items:
+            $ref: "#/components/schemas/history_links_200_response_groups_inner"
+          type: array
+          default: null
+      required:
+      - groups
+      - links
+      - ok
+      - ready
     history_facets_200_response:
       example:
         ok: true

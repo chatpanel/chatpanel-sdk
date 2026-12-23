@@ -15,6 +15,7 @@ import 'package:chatpanel/src/model/history_get200_response.dart';
 import 'package:chatpanel/src/model/history_index_sweep200_response.dart';
 import 'package:chatpanel/src/model/history_index_sweep_request.dart';
 import 'package:chatpanel/src/model/history_ingest200_response.dart';
+import 'package:chatpanel/src/model/history_links200_response.dart';
 import 'package:chatpanel/src/model/history_page.dart';
 import 'package:chatpanel/src/model/history_related200_response.dart';
 import 'package:chatpanel/src/model/history_status.dart';
@@ -428,6 +429,92 @@ class HistoryApi {
     );
   }
 
+  /// Which records are about the same thing, and the named groups they make.
+  /// The library&#39;s links, worked out here once for every client from the records themselves; nothing is sent anywhere. Each link once, with its strength; each group — three records or more, nearly all joined with each other — under a topic that fits every one of them (a group nothing names is left out: its records keep their links). Record ids and group names only, never a title or text. &#x60;ready: false&#x60; until the first run over the library has ended. A deleted record leaves no link and no place in a group. A personal read, gated as every history read is. 
+  ///
+  /// Parameters:
+  /// * [kind] - Links and groups among records of one kind; all kinds when absent.
+  /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
+  /// * [headers] - Can be used to add additional headers to the request
+  /// * [extras] - Can be used to add flags to the request
+  /// * [validateStatus] - A [ValidateStatus] callback that can be used to determine request success based on the HTTP status of the response
+  /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
+  /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
+  ///
+  /// Returns a [Future] containing a [Response] with a [HistoryLinks200Response] as data
+  /// Throws [DioException] if API call or serialization fails
+  Future<Response<HistoryLinks200Response>> historyLinks({ 
+    String? kind,
+    CancelToken? cancelToken,
+    Map<String, dynamic>? headers,
+    Map<String, dynamic>? extra,
+    ValidateStatus? validateStatus,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+  }) async {
+    final _path = r'/v1/history/links';
+    final _options = Options(
+      method: r'GET',
+      headers: <String, dynamic>{
+        ...?headers,
+      },
+      extra: <String, dynamic>{
+        'secure': <Map<String, String>>[
+          {
+            'type': 'http',
+            'scheme': 'bearer',
+            'name': 'gatewayToken',
+          },
+        ],
+        ...?extra,
+      },
+      validateStatus: validateStatus,
+    );
+
+    final _queryParameters = <String, dynamic>{
+      if (kind != null) r'kind': encodeQueryParameter(_serializers, kind, const FullType(String)),
+    };
+
+    final _response = await _dio.request<Object>(
+      _path,
+      options: _options,
+      queryParameters: _queryParameters,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+    );
+
+    HistoryLinks200Response? _responseData;
+
+    try {
+      final rawResponse = _response.data;
+      _responseData = rawResponse == null ? null : _serializers.deserialize(
+        rawResponse,
+        specifiedType: const FullType(HistoryLinks200Response),
+      ) as HistoryLinks200Response;
+
+    } catch (error, stackTrace) {
+      throw DioException(
+        requestOptions: _response.requestOptions,
+        response: _response,
+        type: DioExceptionType.unknown,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+
+    return Response<HistoryLinks200Response>(
+      data: _responseData,
+      headers: _response.headers,
+      isRedirect: _response.isRedirect,
+      requestOptions: _response.requestOptions,
+      redirects: _response.redirects,
+      statusCode: _response.statusCode,
+      statusMessage: _response.statusMessage,
+      extra: _response.extra,
+    );
+  }
+
   /// A page of the warm index — metadata only, no bodies.
   /// 
   ///
@@ -727,8 +814,8 @@ class HistoryApi {
     );
   }
 
-  /// The records most connected to one record.
-  /// 
+  /// The records about the same thing as one record, then leads.
+  /// First the records the library&#39;s links join it to (&#x60;joined: true&#x60;, gateway 0.246.0) — judged over their words, their nearness in time and, with the on-device embedding model, their meaning. Then, up to &#x60;limit&#x60;, records that only share its words and may be another matter (&#x60;joined: false&#x60;). A list a person reads shows the joined ones. 
   ///
   /// Parameters:
   /// * [id] 

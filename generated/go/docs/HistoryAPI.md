@@ -8,10 +8,11 @@ Method | HTTP request | Description
 [**HistoryGet**](HistoryAPI.md#HistoryGet) | **Get** /v1/history/get | One full warm record, optionally paged by characters.
 [**HistoryIndexSweep**](HistoryAPI.md#HistoryIndexSweep) | **Post** /v1/index/sweep | Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone.
 [**HistoryIngest**](HistoryAPI.md#HistoryIngest) | **Post** /v1/history/ingest | Push flattened (lossy) records into the warm index.
+[**HistoryLinks**](HistoryAPI.md#HistoryLinks) | **Get** /v1/history/links | Which records are about the same thing, and the named groups they make.
 [**HistoryList**](HistoryAPI.md#HistoryList) | **Get** /v1/history/list | A page of the warm index — metadata only, no bodies.
 [**HistoryPutRecords**](HistoryAPI.md#HistoryPutRecords) | **Put** /v1/history/records | Push whole records; the gateway derives the searchable text itself.
 [**HistoryRecords**](HistoryAPI.md#HistoryRecords) | **Get** /v1/history/records | WHOLE records changed after a stamp, oldest first, paged by cursor, tombstones included.
-[**HistoryRelated**](HistoryAPI.md#HistoryRelated) | **Get** /v1/history/related | The records most connected to one record.
+[**HistoryRelated**](HistoryAPI.md#HistoryRelated) | **Get** /v1/history/related | The records about the same thing as one record, then leads.
 [**HistoryResearch**](HistoryAPI.md#HistoryResearch) | **Post** /v1/research | A question about the person&#39;s own data, researched over the whole store.
 [**HistorySearch**](HistoryAPI.md#HistorySearch) | **Post** /v1/history/search | One keyword query over the warm index.
 [**HistorySmartSearch**](HistoryAPI.md#HistorySmartSearch) | **Post** /v1/history/smart-search | Several phrasings at once, rank-fused; briefs lead.
@@ -284,6 +285,72 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## HistoryLinks
+
+> HistoryLinks200Response HistoryLinks(ctx).Kind(kind).Execute()
+
+Which records are about the same thing, and the named groups they make.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	kind := "kind_example" // string | Links and groups among records of one kind; all kinds when absent. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.HistoryAPI.HistoryLinks(context.Background()).Kind(kind).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `HistoryAPI.HistoryLinks``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `HistoryLinks`: HistoryLinks200Response
+	fmt.Fprintf(os.Stdout, "Response from `HistoryAPI.HistoryLinks`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiHistoryLinksRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **string** | Links and groups among records of one kind; all kinds when absent. | 
+
+### Return type
+
+[**HistoryLinks200Response**](HistoryLinks200Response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## HistoryList
 
 > HistoryPage HistoryList(ctx).Limit(limit).Offset(offset).Type_(type_).Execute()
@@ -496,7 +563,9 @@ Name | Type | Description  | Notes
 
 > HistoryRelated200Response HistoryRelated(ctx).Id(id).Limit(limit).Execute()
 
-The records most connected to one record.
+The records about the same thing as one record, then leads.
+
+
 
 ### Example
 

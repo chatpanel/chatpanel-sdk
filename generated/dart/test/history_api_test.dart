@@ -39,6 +39,15 @@ void main() {
       // TODO
     });
 
+    // Which records are about the same thing, and the named groups they make.
+    //
+    // The library's links, worked out here once for every client from the records themselves; nothing is sent anywhere. Each link once, with its strength; each group — three records or more, nearly all joined with each other — under a topic that fits every one of them (a group nothing names is left out: its records keep their links). Record ids and group names only, never a title or text. `ready: false` until the first run over the library has ended. A deleted record leaves no link and no place in a group. A personal read, gated as every history read is. 
+    //
+    //Future<HistoryLinks200Response> historyLinks({ String kind }) async
+    test('test historyLinks', () async {
+      // TODO
+    });
+
     // A page of the warm index — metadata only, no bodies.
     //
     //Future<HistoryPage> historyList({ int limit, int offset, RecordType type }) async
@@ -62,7 +71,9 @@ void main() {
       // TODO
     });
 
-    // The records most connected to one record.
+    // The records about the same thing as one record, then leads.
+    //
+    // First the records the library's links join it to (`joined: true`, gateway 0.246.0) — judged over their words, their nearness in time and, with the on-device embedding model, their meaning. Then, up to `limit`, records that only share its words and may be another matter (`joined: false`). A list a person reads shows the joined ones. 
     //
     //Future<HistoryRelated200Response> historyRelated(String id, { int limit }) async
     test('test historyRelated', () async {

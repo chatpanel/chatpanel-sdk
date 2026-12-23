@@ -186,6 +186,58 @@ open class HistoryAPI {
     }
 
     /**
+     * enum for parameter kind
+     */
+    public enum Kind_historyLinks: String, Sendable, CaseIterable {
+        case chat = "chat"
+        case meeting = "meeting"
+        case note = "note"
+    }
+
+    /**
+     Which records are about the same thing, and the named groups they make.
+     
+     - parameter kind: (query) Links and groups among records of one kind; all kinds when absent. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: HistoryLinks200Response
+     */
+    open class func historyLinks(kind: Kind_historyLinks? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) async throws(ErrorResponse) -> HistoryLinks200Response {
+        return try await historyLinksWithRequestBuilder(kind: kind, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Which records are about the same thing, and the named groups they make.
+     - GET /v1/history/links
+     - The library's links, worked out here once for every client from the records themselves; nothing is sent anywhere. Each link once, with its strength; each group — three records or more, nearly all joined with each other — under a topic that fits every one of them (a group nothing names is left out: its records keep their links). Record ids and group names only, never a title or text. `ready: false` until the first run over the library has ended. A deleted record leaves no link and no place in a group. A personal read, gated as every history read is. 
+     - Bearer Token:
+       - type: http
+       - name: gatewayToken
+     - parameter kind: (query) Links and groups among records of one kind; all kinds when absent. (optional)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<HistoryLinks200Response> 
+     */
+    open class func historyLinksWithRequestBuilder(kind: Kind_historyLinks? = nil, apiConfiguration: ChatPanelAPIConfiguration = ChatPanelAPIConfiguration.shared) -> RequestBuilder<HistoryLinks200Response> {
+        let localVariablePath = "/v1/history/links"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems([
+            "kind": (wrappedValue: kind?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+        ])
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<HistoryLinks200Response>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      A page of the warm index — metadata only, no bodies.
      
      - parameter limit: (query)  (optional, default to 50)
@@ -334,7 +386,7 @@ open class HistoryAPI {
     }
 
     /**
-     The records most connected to one record.
+     The records about the same thing as one record, then leads.
      
      - parameter id: (query)  
      - parameter limit: (query)  (optional, default to 5)
@@ -346,8 +398,9 @@ open class HistoryAPI {
     }
 
     /**
-     The records most connected to one record.
+     The records about the same thing as one record, then leads.
      - GET /v1/history/related
+     - First the records the library's links join it to (`joined: true`, gateway 0.246.0) — judged over their words, their nearness in time and, with the on-device embedding model, their meaning. Then, up to `limit`, records that only share its words and may be another matter (`joined: false`). A list a person reads shows the joined ones. 
      - Bearer Token:
        - type: http
        - name: gatewayToken

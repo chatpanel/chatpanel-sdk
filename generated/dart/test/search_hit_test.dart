@@ -37,6 +37,12 @@ void main() {
       // TODO
     });
 
+    // Of `history.related`: true for a record about the same thing, false for one that only shares its words.
+    // bool joined
+    test('to test the property `joined`', () async {
+      // TODO
+    });
+
     // Which facets this record matched (person, act, said-there, topic, kind) — when facets ranked the results.
     // BuiltList<String> facetMatch
     test('to test the property `facetMatch`', () async {

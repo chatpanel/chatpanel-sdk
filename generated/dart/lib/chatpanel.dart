@@ -189,6 +189,8 @@ export 'package:chatpanel/src/model/history_index_sweep200_response.dart';
 export 'package:chatpanel/src/model/history_index_sweep_request.dart';
 export 'package:chatpanel/src/model/history_ingest200_response.dart';
 export 'package:chatpanel/src/model/history_item.dart';
+export 'package:chatpanel/src/model/history_links200_response.dart';
+export 'package:chatpanel/src/model/history_links200_response_groups_inner.dart';
 export 'package:chatpanel/src/model/history_page.dart';
 export 'package:chatpanel/src/model/history_record.dart';
 export 'package:chatpanel/src/model/history_related200_response.dart';

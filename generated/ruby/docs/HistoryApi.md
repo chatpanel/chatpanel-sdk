@@ -8,10 +8,11 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**history_get**](HistoryApi.md#history_get) | **GET** /v1/history/get | One full warm record, optionally paged by characters. |
 | [**history_index_sweep**](HistoryApi.md#history_index_sweep) | **POST** /v1/index/sweep | Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone. |
 | [**history_ingest**](HistoryApi.md#history_ingest) | **POST** /v1/history/ingest | Push flattened (lossy) records into the warm index. |
+| [**history_links**](HistoryApi.md#history_links) | **GET** /v1/history/links | Which records are about the same thing, and the named groups they make. |
 | [**history_list**](HistoryApi.md#history_list) | **GET** /v1/history/list | A page of the warm index — metadata only, no bodies. |
 | [**history_put_records**](HistoryApi.md#history_put_records) | **PUT** /v1/history/records | Push whole records; the gateway derives the searchable text itself. |
 | [**history_records**](HistoryApi.md#history_records) | **GET** /v1/history/records | WHOLE records changed after a stamp, oldest first, paged by cursor, tombstones included. |
-| [**history_related**](HistoryApi.md#history_related) | **GET** /v1/history/related | The records most connected to one record. |
+| [**history_related**](HistoryApi.md#history_related) | **GET** /v1/history/related | The records about the same thing as one record, then leads. |
 | [**history_research**](HistoryApi.md#history_research) | **POST** /v1/research | A question about the person&#39;s own data, researched over the whole store. |
 | [**history_search**](HistoryApi.md#history_search) | **POST** /v1/history/search | One keyword query over the warm index. |
 | [**history_smart_search**](HistoryApi.md#history_smart_search) | **POST** /v1/history/smart-search | Several phrasings at once, rank-fused; briefs lead. |
@@ -309,6 +310,77 @@ end
 - **Accept**: application/json
 
 
+## history_links
+
+> <HistoryLinks200Response> history_links(opts)
+
+Which records are about the same thing, and the named groups they make.
+
+The library's links, worked out here once for every client from the records themselves; nothing is sent anywhere. Each link once, with its strength; each group — three records or more, nearly all joined with each other — under a topic that fits every one of them (a group nothing names is left out: its records keep their links). Record ids and group names only, never a title or text. `ready: false` until the first run over the library has ended. A deleted record leaves no link and no place in a group. A personal read, gated as every history read is. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::HistoryApi.new
+opts = {
+  kind: 'chat' # String | Links and groups among records of one kind; all kinds when absent.
+}
+
+begin
+  # Which records are about the same thing, and the named groups they make.
+  result = api_instance.history_links(opts)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling HistoryApi->history_links: #{e}"
+end
+```
+
+#### Using the history_links_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<HistoryLinks200Response>, Integer, Hash)> history_links_with_http_info(opts)
+
+```ruby
+begin
+  # Which records are about the same thing, and the named groups they make.
+  data, status_code, headers = api_instance.history_links_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <HistoryLinks200Response>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling HistoryApi->history_links_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **kind** | **String** | Links and groups among records of one kind; all kinds when absent. | [optional] |
+
+### Return type
+
+[**HistoryLinks200Response**](HistoryLinks200Response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## history_list
 
 > <HistoryPage> history_list(opts)
@@ -539,7 +611,9 @@ end
 
 > <HistoryRelated200Response> history_related(id, opts)
 
-The records most connected to one record.
+The records about the same thing as one record, then leads.
+
+First the records the library's links join it to (`joined: true`, gateway 0.246.0) — judged over their words, their nearness in time and, with the on-device embedding model, their meaning. Then, up to `limit`, records that only share its words and may be another matter (`joined: false`). A list a person reads shows the joined ones. 
 
 ### Examples
 
@@ -559,7 +633,7 @@ opts = {
 }
 
 begin
-  # The records most connected to one record.
+  # The records about the same thing as one record, then leads.
   result = api_instance.history_related(id, opts)
   p result
 rescue ChatPanel::ApiError => e
@@ -575,7 +649,7 @@ This returns an Array which contains the response data, status code and headers.
 
 ```ruby
 begin
-  # The records most connected to one record.
+  # The records about the same thing as one record, then leads.
   data, status_code, headers = api_instance.history_related_with_http_info(id, opts)
   p status_code # => 2xx
   p headers # => { ... }

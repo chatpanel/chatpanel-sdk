@@ -164,6 +164,8 @@ import 'package:chatpanel/src/model/history_index_sweep200_response.dart';
 import 'package:chatpanel/src/model/history_index_sweep_request.dart';
 import 'package:chatpanel/src/model/history_ingest200_response.dart';
 import 'package:chatpanel/src/model/history_item.dart';
+import 'package:chatpanel/src/model/history_links200_response.dart';
+import 'package:chatpanel/src/model/history_links200_response_groups_inner.dart';
 import 'package:chatpanel/src/model/history_page.dart';
 import 'package:chatpanel/src/model/history_record.dart';
 import 'package:chatpanel/src/model/history_related200_response.dart';
@@ -661,6 +663,8 @@ part 'serializers.g.dart';
   HistoryIndexSweepRequest,
   HistoryIngest200Response,
   HistoryItem,
+  HistoryLinks200Response,
+  HistoryLinks200ResponseGroupsInner,
   HistoryPage,
   HistoryRecord,
   HistoryRelated200Response,
@@ -1135,6 +1139,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<ReadSection>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(HistoryLinks200ResponseGroupsInner)]),
+        () => ListBuilder<HistoryLinks200ResponseGroupsInner>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(SearchHit)]),
         () => ListBuilder<SearchHit>(),
       )
@@ -1145,6 +1153,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbPreferGroup)]),
         () => ListBuilder<KbPreferGroup>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(BuiltList, [FullType(JsonObject)])]),
+        () => ListBuilder<BuiltList<JsonObject>>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbResearchResponseHitsInner)]),

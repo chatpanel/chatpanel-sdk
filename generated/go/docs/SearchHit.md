@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Type** | Pointer to [**RecordType**](RecordType.md) |  | [optional] 
 **Date** | Pointer to **int64** |  | [optional] 
 **Snippet** | Pointer to **string** |  | [optional] 
+**Joined** | Pointer to **bool** | Of &#x60;history.related&#x60;: true for a record about the same thing, false for one that only shares its words. | [optional] 
 **FacetMatch** | Pointer to **[]string** | Which facets this record matched (person, act, said-there, topic, kind) — when facets ranked the results. | [optional] 
 
 ## Methods
@@ -175,6 +176,31 @@ SetSnippet sets Snippet field to given value.
 `func (o *SearchHit) HasSnippet() bool`
 
 HasSnippet returns a boolean if a field has been set.
+
+### GetJoined
+
+`func (o *SearchHit) GetJoined() bool`
+
+GetJoined returns the Joined field if non-nil, zero value otherwise.
+
+### GetJoinedOk
+
+`func (o *SearchHit) GetJoinedOk() (*bool, bool)`
+
+GetJoinedOk returns a tuple with the Joined field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetJoined
+
+`func (o *SearchHit) SetJoined(v bool)`
+
+SetJoined sets Joined field to given value.
+
+### HasJoined
+
+`func (o *SearchHit) HasJoined() bool`
+
+HasJoined returns a boolean if a field has been set.
 
 ### GetFacetMatch
 

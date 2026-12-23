@@ -33,6 +33,7 @@ import net.chatpanel.sdk.models.HistoryGet200Response
 import net.chatpanel.sdk.models.HistoryIndexSweep200Response
 import net.chatpanel.sdk.models.HistoryIndexSweepRequest
 import net.chatpanel.sdk.models.HistoryIngest200Response
+import net.chatpanel.sdk.models.HistoryLinks200Response
 import net.chatpanel.sdk.models.HistoryPage
 import net.chatpanel.sdk.models.HistoryRelated200Response
 import net.chatpanel.sdk.models.HistoryStatus
@@ -84,6 +85,14 @@ class HistoryApiTest : ShouldSpec() {
             // uncomment below to test historyIngest
             //val ingestRequest : IngestRequest =  // IngestRequest | 
             //val result : HistoryIngest200Response = apiInstance.historyIngest(ingestRequest)
+            //result shouldBe ("TODO")
+        }
+
+        // to test historyLinks
+        should("test historyLinks") {
+            // uncomment below to test historyLinks
+            //val kind : kotlin.String = kind_example // kotlin.String | Links and groups among records of one kind; all kinds when absent.
+            //val result : HistoryLinks200Response = apiInstance.historyLinks(kind)
             //result shouldBe ("TODO")
         }
 

@@ -8,10 +8,11 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**HistoryGet**](HistoryApi.md#historyget) | **GET** /v1/history/get | One full warm record, optionally paged by characters. |
 | [**HistoryIndexSweep**](HistoryApi.md#historyindexsweep) | **POST** /v1/index/sweep | Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone. |
 | [**HistoryIngest**](HistoryApi.md#historyingest) | **POST** /v1/history/ingest | Push flattened (lossy) records into the warm index. |
+| [**HistoryLinks**](HistoryApi.md#historylinks) | **GET** /v1/history/links | Which records are about the same thing, and the named groups they make. |
 | [**HistoryList**](HistoryApi.md#historylist) | **GET** /v1/history/list | A page of the warm index — metadata only, no bodies. |
 | [**HistoryPutRecords**](HistoryApi.md#historyputrecords) | **PUT** /v1/history/records | Push whole records; the gateway derives the searchable text itself. |
 | [**HistoryRecords**](HistoryApi.md#historyrecords) | **GET** /v1/history/records | WHOLE records changed after a stamp, oldest first, paged by cursor, tombstones included. |
-| [**HistoryRelated**](HistoryApi.md#historyrelated) | **GET** /v1/history/related | The records most connected to one record. |
+| [**HistoryRelated**](HistoryApi.md#historyrelated) | **GET** /v1/history/related | The records about the same thing as one record, then leads. |
 | [**HistoryResearch**](HistoryApi.md#historyresearch) | **POST** /v1/research | A question about the person&#39;s own data, researched over the whole store. |
 | [**HistorySearch**](HistoryApi.md#historysearch) | **POST** /v1/history/search | One keyword query over the warm index. |
 | [**HistorySmartSearch**](HistoryApi.md#historysmartsearch) | **POST** /v1/history/smart-search | Several phrasings at once, rank-fused; briefs lead. |
@@ -169,6 +170,42 @@ Push flattened (lossy) records into the warm index.
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
+<a id="historylinks"></a>
+# **HistoryLinks**
+> HistoryLinks200Response HistoryLinks (string kind = null)
+
+Which records are about the same thing, and the named groups they make.
+
+The library's links, worked out here once for every client from the records themselves; nothing is sent anywhere. Each link once, with its strength; each group — three records or more, nearly all joined with each other — under a topic that fits every one of them (a group nothing names is left out: its records keep their links). Record ids and group names only, never a title or text. `ready: false` until the first run over the library has ended. A deleted record leaves no link and no place in a group. A personal read, gated as every history read is. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **kind** | **string** | Links and groups among records of one kind; all kinds when absent. | [optional]  |
+
+### Return type
+
+[**HistoryLinks200Response**](HistoryLinks200Response.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The links and the groups. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
 <a id="historylist"></a>
 # **HistoryList**
 > HistoryPage HistoryList (int limit = null, int offset = null, RecordType type = null)
@@ -288,7 +325,9 @@ The lossless tier. A gateway without the SQLite store answers 501.
 # **HistoryRelated**
 > HistoryRelated200Response HistoryRelated (string id, int limit = null)
 
-The records most connected to one record.
+The records about the same thing as one record, then leads.
+
+First the records the library's links join it to (`joined: true`, gateway 0.246.0) — judged over their words, their nearness in time and, with the on-device embedding model, their meaning. Then, up to `limit`, records that only share its words and may be another matter (`joined: false`). A list a person reads shows the joined ones. 
 
 
 ### Parameters

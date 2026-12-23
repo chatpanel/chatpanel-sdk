@@ -12,14 +12,16 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**historyIndexSweepWithHttpInfo**](HistoryApi.md#historyIndexSweepWithHttpInfo) | **POST** /v1/index/sweep | Find (and with &#x60;apply&#x60;, remove) index entries whose source is gone. |
 | [**historyIngest**](HistoryApi.md#historyIngest) | **POST** /v1/history/ingest | Push flattened (lossy) records into the warm index. |
 | [**historyIngestWithHttpInfo**](HistoryApi.md#historyIngestWithHttpInfo) | **POST** /v1/history/ingest | Push flattened (lossy) records into the warm index. |
+| [**historyLinks**](HistoryApi.md#historyLinks) | **GET** /v1/history/links | Which records are about the same thing, and the named groups they make. |
+| [**historyLinksWithHttpInfo**](HistoryApi.md#historyLinksWithHttpInfo) | **GET** /v1/history/links | Which records are about the same thing, and the named groups they make. |
 | [**historyList**](HistoryApi.md#historyList) | **GET** /v1/history/list | A page of the warm index — metadata only, no bodies. |
 | [**historyListWithHttpInfo**](HistoryApi.md#historyListWithHttpInfo) | **GET** /v1/history/list | A page of the warm index — metadata only, no bodies. |
 | [**historyPutRecords**](HistoryApi.md#historyPutRecords) | **PUT** /v1/history/records | Push whole records; the gateway derives the searchable text itself. |
 | [**historyPutRecordsWithHttpInfo**](HistoryApi.md#historyPutRecordsWithHttpInfo) | **PUT** /v1/history/records | Push whole records; the gateway derives the searchable text itself. |
 | [**historyRecords**](HistoryApi.md#historyRecords) | **GET** /v1/history/records | WHOLE records changed after a stamp, oldest first, paged by cursor, tombstones included. |
 | [**historyRecordsWithHttpInfo**](HistoryApi.md#historyRecordsWithHttpInfo) | **GET** /v1/history/records | WHOLE records changed after a stamp, oldest first, paged by cursor, tombstones included. |
-| [**historyRelated**](HistoryApi.md#historyRelated) | **GET** /v1/history/related | The records most connected to one record. |
-| [**historyRelatedWithHttpInfo**](HistoryApi.md#historyRelatedWithHttpInfo) | **GET** /v1/history/related | The records most connected to one record. |
+| [**historyRelated**](HistoryApi.md#historyRelated) | **GET** /v1/history/related | The records about the same thing as one record, then leads. |
+| [**historyRelatedWithHttpInfo**](HistoryApi.md#historyRelatedWithHttpInfo) | **GET** /v1/history/related | The records about the same thing as one record, then leads. |
 | [**historyResearch**](HistoryApi.md#historyResearch) | **POST** /v1/research | A question about the person&#39;s own data, researched over the whole store. |
 | [**historyResearchWithHttpInfo**](HistoryApi.md#historyResearchWithHttpInfo) | **POST** /v1/research | A question about the person&#39;s own data, researched over the whole store. |
 | [**historySearch**](HistoryApi.md#historySearch) | **POST** /v1/history/search | One keyword query over the warm index. |
@@ -651,6 +653,150 @@ ApiResponse<[**HistoryIngest200Response**](HistoryIngest200Response.md)>
 | **403** | The caller lacks the token this route needs. |  -  |
 
 
+## historyLinks
+
+> HistoryLinks200Response historyLinks(kind)
+
+Which records are about the same thing, and the named groups they make.
+
+The library&#39;s links, worked out here once for every client from the records themselves; nothing is sent anywhere. Each link once, with its strength; each group — three records or more, nearly all joined with each other — under a topic that fits every one of them (a group nothing names is left out: its records keep their links). Record ids and group names only, never a title or text. &#x60;ready: false&#x60; until the first run over the library has ended. A deleted record leaves no link and no place in a group. A personal read, gated as every history read is. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.HistoryApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        HistoryApi apiInstance = new HistoryApi(defaultClient);
+        String kind = "chat"; // String | Links and groups among records of one kind; all kinds when absent.
+        try {
+            HistoryLinks200Response result = apiInstance.historyLinks(kind);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling HistoryApi#historyLinks");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **kind** | **String**| Links and groups among records of one kind; all kinds when absent. | [optional] [enum: chat, meeting, note] |
+
+### Return type
+
+[**HistoryLinks200Response**](HistoryLinks200Response.md)
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The links and the groups. |  -  |
+
+## historyLinksWithHttpInfo
+
+> ApiResponse<HistoryLinks200Response> historyLinksWithHttpInfo(kind)
+
+Which records are about the same thing, and the named groups they make.
+
+The library&#39;s links, worked out here once for every client from the records themselves; nothing is sent anywhere. Each link once, with its strength; each group — three records or more, nearly all joined with each other — under a topic that fits every one of them (a group nothing names is left out: its records keep their links). Record ids and group names only, never a title or text. &#x60;ready: false&#x60; until the first run over the library has ended. A deleted record leaves no link and no place in a group. A personal read, gated as every history read is. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.HistoryApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        HistoryApi apiInstance = new HistoryApi(defaultClient);
+        String kind = "chat"; // String | Links and groups among records of one kind; all kinds when absent.
+        try {
+            ApiResponse<HistoryLinks200Response> response = apiInstance.historyLinksWithHttpInfo(kind);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling HistoryApi#historyLinks");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **kind** | **String**| Links and groups among records of one kind; all kinds when absent. | [optional] [enum: chat, meeting, note] |
+
+### Return type
+
+ApiResponse<[**HistoryLinks200Response**](HistoryLinks200Response.md)>
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The links and the groups. |  -  |
+
+
 ## historyList
 
 > HistoryPage historyList(limit, offset, type)
@@ -1127,7 +1273,9 @@ ApiResponse<[**RecordsPage**](RecordsPage.md)>
 
 > HistoryRelated200Response historyRelated(id, limit)
 
-The records most connected to one record.
+The records about the same thing as one record, then leads.
+
+First the records the library&#39;s links join it to (&#x60;joined: true&#x60;, gateway 0.246.0) — judged over their words, their nearness in time and, with the on-device embedding model, their meaning. Then, up to &#x60;limit&#x60;, records that only share its words and may be another matter (&#x60;joined: false&#x60;). A list a person reads shows the joined ones. 
 
 ### Example
 
@@ -1197,7 +1345,9 @@ public class Example {
 
 > ApiResponse<HistoryRelated200Response> historyRelatedWithHttpInfo(id, limit)
 
-The records most connected to one record.
+The records about the same thing as one record, then leads.
+
+First the records the library&#39;s links join it to (&#x60;joined: true&#x60;, gateway 0.246.0) — judged over their words, their nearness in time and, with the on-device embedding model, their meaning. Then, up to &#x60;limit&#x60;, records that only share its words and may be another matter (&#x60;joined: false&#x60;). A list a person reads shows the joined ones. 
 
 ### Example
 

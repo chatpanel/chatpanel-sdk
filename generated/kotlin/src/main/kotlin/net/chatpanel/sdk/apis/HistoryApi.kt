@@ -33,6 +33,7 @@ import net.chatpanel.sdk.models.HistoryGet200Response
 import net.chatpanel.sdk.models.HistoryIndexSweep200Response
 import net.chatpanel.sdk.models.HistoryIndexSweepRequest
 import net.chatpanel.sdk.models.HistoryIngest200Response
+import net.chatpanel.sdk.models.HistoryLinks200Response
 import net.chatpanel.sdk.models.HistoryPage
 import net.chatpanel.sdk.models.HistoryRelated200Response
 import net.chatpanel.sdk.models.HistoryStatus
@@ -385,6 +386,102 @@ open class HistoryApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
     }
 
     /**
+     * enum for parameter kind
+     */
+     enum class KindHistoryLinks(val value: kotlin.String) {
+         @Json(name = "chat") chat("chat"),
+         @Json(name = "meeting") meeting("meeting"),
+         @Json(name = "note") note("note");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
+     * GET /v1/history/links
+     * Which records are about the same thing, and the named groups they make.
+     * The library&#39;s links, worked out here once for every client from the records themselves; nothing is sent anywhere. Each link once, with its strength; each group — three records or more, nearly all joined with each other — under a topic that fits every one of them (a group nothing names is left out: its records keep their links). Record ids and group names only, never a title or text. &#x60;ready: false&#x60; until the first run over the library has ended. A deleted record leaves no link and no place in a group. A personal read, gated as every history read is. 
+     * @param kind Links and groups among records of one kind; all kinds when absent. (optional)
+     * @return HistoryLinks200Response
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun historyLinks(kind: KindHistoryLinks? = null) : HistoryLinks200Response {
+        val localVarResponse = historyLinksWithHttpInfo(kind = kind)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as HistoryLinks200Response
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/history/links
+     * Which records are about the same thing, and the named groups they make.
+     * The library&#39;s links, worked out here once for every client from the records themselves; nothing is sent anywhere. Each link once, with its strength; each group — three records or more, nearly all joined with each other — under a topic that fits every one of them (a group nothing names is left out: its records keep their links). Record ids and group names only, never a title or text. &#x60;ready: false&#x60; until the first run over the library has ended. A deleted record leaves no link and no place in a group. A personal read, gated as every history read is. 
+     * @param kind Links and groups among records of one kind; all kinds when absent. (optional)
+     * @return ApiResponse<HistoryLinks200Response?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun historyLinksWithHttpInfo(kind: KindHistoryLinks?) : ApiResponse<HistoryLinks200Response?> {
+        val localVariableConfig = historyLinksRequestConfig(kind = kind)
+
+        return request<Unit, HistoryLinks200Response>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation historyLinks
+     *
+     * @param kind Links and groups among records of one kind; all kinds when absent. (optional)
+     * @return RequestConfig
+     */
+    fun historyLinksRequestConfig(kind: KindHistoryLinks?) : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf<kotlin.String, kotlin.collections.List<kotlin.String>>()
+            .apply {
+                if (kind != null) {
+                    put("kind", listOf(kind.value))
+                }
+            }
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/history/links",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
      * GET /v1/history/list
      * A page of the warm index — metadata only, no bodies.
      * 
@@ -658,8 +755,8 @@ open class HistoryApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
 
     /**
      * GET /v1/history/related
-     * The records most connected to one record.
-     * 
+     * The records about the same thing as one record, then leads.
+     * First the records the library&#39;s links join it to (&#x60;joined: true&#x60;, gateway 0.246.0) — judged over their words, their nearness in time and, with the on-device embedding model, their meaning. Then, up to &#x60;limit&#x60;, records that only share its words and may be another matter (&#x60;joined: false&#x60;). A list a person reads shows the joined ones. 
      * @param id 
      * @param limit  (optional, default to 5)
      * @return HistoryRelated200Response
@@ -691,8 +788,8 @@ open class HistoryApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
 
     /**
      * GET /v1/history/related
-     * The records most connected to one record.
-     * 
+     * The records about the same thing as one record, then leads.
+     * First the records the library&#39;s links join it to (&#x60;joined: true&#x60;, gateway 0.246.0) — judged over their words, their nearness in time and, with the on-device embedding model, their meaning. Then, up to &#x60;limit&#x60;, records that only share its words and may be another matter (&#x60;joined: false&#x60;). A list a person reads shows the joined ones. 
      * @param id 
      * @param limit  (optional, default to 5)
      * @return ApiResponse<HistoryRelated200Response?>

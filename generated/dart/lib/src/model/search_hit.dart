@@ -20,6 +20,7 @@ part 'search_hit.g.dart';
 /// * [type] 
 /// * [date] 
 /// * [snippet] 
+/// * [joined] - Of `history.related`: true for a record about the same thing, false for one that only shares its words.
 /// * [facetMatch] - Which facets this record matched (person, act, said-there, topic, kind) — when facets ranked the results.
 @BuiltValue()
 abstract class SearchHit implements Built<SearchHit, SearchHitBuilder> {
@@ -41,6 +42,10 @@ abstract class SearchHit implements Built<SearchHit, SearchHitBuilder> {
 
   @BuiltValueField(wireName: r'snippet')
   String? get snippet;
+
+  /// Of `history.related`: true for a record about the same thing, false for one that only shares its words.
+  @BuiltValueField(wireName: r'joined')
+  bool? get joined;
 
   /// Which facets this record matched (person, act, said-there, topic, kind) — when facets ranked the results.
   @BuiltValueField(wireName: r'facetMatch')
@@ -107,6 +112,13 @@ class _$SearchHitSerializer implements PrimitiveSerializer<SearchHit> {
       yield serializers.serialize(
         object.snippet,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.joined != null) {
+      yield r'joined';
+      yield serializers.serialize(
+        object.joined,
+        specifiedType: const FullType(bool),
       );
     }
     if (object.facetMatch != null) {
@@ -185,6 +197,14 @@ class _$SearchHitSerializer implements PrimitiveSerializer<SearchHit> {
           ) as String?;
           if (valueDes == null) continue;
           result.snippet = valueDes;
+          break;
+        case r'joined':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.joined = valueDes;
           break;
         case r'facetMatch':
           final valueDes = serializers.deserialize(
