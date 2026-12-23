@@ -151,7 +151,7 @@ Name | Type | Description  | Notes
 
 ## RetrievalRead
 
-> ReadResponse RetrievalRead(ctx).ReadRequest(readRequest).Execute()
+> ReadResponse RetrievalRead(ctx).ReadRequest(readRequest).XChatPanelSources(xChatPanelSources).Execute()
 
 Read one public page as LLM-ready Markdown, cited where it landed, with its sections.
 
@@ -171,10 +171,11 @@ import (
 
 func main() {
 	readRequest := *openapiclient.NewReadRequest("Url_example") // ReadRequest | 
+	xChatPanelSources := "xChatPanelSources_example" // string | Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.RetrievalAPI.RetrievalRead(context.Background()).ReadRequest(readRequest).Execute()
+	resp, r, err := apiClient.RetrievalAPI.RetrievalRead(context.Background()).ReadRequest(readRequest).XChatPanelSources(xChatPanelSources).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `RetrievalAPI.RetrievalRead``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -196,6 +197,7 @@ Other parameters are passed through a pointer to a apiRetrievalReadRequest struc
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **readRequest** | [**ReadRequest**](ReadRequest.md) |  | 
+ **xChatPanelSources** | **string** | Whose information this request may reach (gateway 0.245.0+): &#x60;mine-only&#x60; — the person&#39;s own material, nothing online; &#x60;mine-first&#x60; — the default; &#x60;web-first&#x60;. Absent, or a value the gateway does not know, is the person&#39;s own setting (unset: &#x60;mine-first&#x60;; a setting that cannot be read: &#x60;mine-only&#x60;). Any caller may narrow one request to &#x60;mine-only&#x60;. &#x60;mine-first&#x60; and &#x60;web-first&#x60; reopen the web the person closed only from the person&#39;s own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is &#x60;mine-only&#x60;. Nothing a request asks is kept for the next one. | 
 
 ### Return type
 
@@ -217,7 +219,7 @@ Name | Type | Description  | Notes
 
 ## RetrievalReadAlias
 
-> string RetrievalReadAlias(ctx, url).Accept(accept).XReturnFormat(xReturnFormat).Execute()
+> string RetrievalReadAlias(ctx, url).XChatPanelSources(xChatPanelSources).Accept(accept).XReturnFormat(xReturnFormat).Execute()
 
 The r.jina.ai-shaped alias — `GET /v1/read/https://…` — for clients that already speak it.
 
@@ -237,12 +239,13 @@ import (
 
 func main() {
 	url := "url_example" // string | The page URL, as is or percent-encoded.
+	xChatPanelSources := "xChatPanelSources_example" // string | Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one. (optional)
 	accept := "accept_example" // string | `application/json` for the document; text otherwise. (optional)
 	xReturnFormat := "xReturnFormat_example" // string |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.RetrievalAPI.RetrievalReadAlias(context.Background(), url).Accept(accept).XReturnFormat(xReturnFormat).Execute()
+	resp, r, err := apiClient.RetrievalAPI.RetrievalReadAlias(context.Background(), url).XChatPanelSources(xChatPanelSources).Accept(accept).XReturnFormat(xReturnFormat).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `RetrievalAPI.RetrievalReadAlias``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -268,6 +271,7 @@ Other parameters are passed through a pointer to a apiRetrievalReadAliasRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **xChatPanelSources** | **string** | Whose information this request may reach (gateway 0.245.0+): &#x60;mine-only&#x60; — the person&#39;s own material, nothing online; &#x60;mine-first&#x60; — the default; &#x60;web-first&#x60;. Absent, or a value the gateway does not know, is the person&#39;s own setting (unset: &#x60;mine-first&#x60;; a setting that cannot be read: &#x60;mine-only&#x60;). Any caller may narrow one request to &#x60;mine-only&#x60;. &#x60;mine-first&#x60; and &#x60;web-first&#x60; reopen the web the person closed only from the person&#39;s own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is &#x60;mine-only&#x60;. Nothing a request asks is kept for the next one. | 
  **accept** | **string** | &#x60;application/json&#x60; for the document; text otherwise. | 
  **xReturnFormat** | **string** |  | 
 
@@ -291,7 +295,7 @@ Name | Type | Description  | Notes
 
 ## RetrievalSearch
 
-> WebSearchResponse RetrievalSearch(ctx).WebSearchRequest(webSearchRequest).Execute()
+> WebSearchResponse RetrievalSearch(ctx).WebSearchRequest(webSearchRequest).XChatPanelSources(xChatPanelSources).Execute()
 
 Search the web through the provider this gateway is configured with; optionally read the top results in the same request.
 
@@ -311,10 +315,11 @@ import (
 
 func main() {
 	webSearchRequest := *openapiclient.NewWebSearchRequest("Q_example") // WebSearchRequest | 
+	xChatPanelSources := "xChatPanelSources_example" // string | Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.RetrievalAPI.RetrievalSearch(context.Background()).WebSearchRequest(webSearchRequest).Execute()
+	resp, r, err := apiClient.RetrievalAPI.RetrievalSearch(context.Background()).WebSearchRequest(webSearchRequest).XChatPanelSources(xChatPanelSources).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `RetrievalAPI.RetrievalSearch``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -336,6 +341,7 @@ Other parameters are passed through a pointer to a apiRetrievalSearchRequest str
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **webSearchRequest** | [**WebSearchRequest**](WebSearchRequest.md) |  | 
+ **xChatPanelSources** | **string** | Whose information this request may reach (gateway 0.245.0+): &#x60;mine-only&#x60; — the person&#39;s own material, nothing online; &#x60;mine-first&#x60; — the default; &#x60;web-first&#x60;. Absent, or a value the gateway does not know, is the person&#39;s own setting (unset: &#x60;mine-first&#x60;; a setting that cannot be read: &#x60;mine-only&#x60;). Any caller may narrow one request to &#x60;mine-only&#x60;. &#x60;mine-first&#x60; and &#x60;web-first&#x60; reopen the web the person closed only from the person&#39;s own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is &#x60;mine-only&#x60;. Nothing a request asks is kept for the next one. | 
 
 ### Return type
 
@@ -357,7 +363,7 @@ Name | Type | Description  | Notes
 
 ## RetrievalSearchAlias
 
-> RetrievalSearchAlias200Response RetrievalSearchAlias(ctx, q).Read(read).Execute()
+> RetrievalSearchAlias200Response RetrievalSearchAlias(ctx, q).XChatPanelSources(xChatPanelSources).Read(read).Execute()
 
 The s.jina.ai-shaped alias — `GET /v1/search/<query>` — the top results WITH their content.
 
@@ -377,11 +383,12 @@ import (
 
 func main() {
 	q := "q_example" // string | The query, percent-encoded.
+	xChatPanelSources := "xChatPanelSources_example" // string | Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one. (optional)
 	read := int32(56) // int32 |  (optional) (default to 5)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.RetrievalAPI.RetrievalSearchAlias(context.Background(), q).Read(read).Execute()
+	resp, r, err := apiClient.RetrievalAPI.RetrievalSearchAlias(context.Background(), q).XChatPanelSources(xChatPanelSources).Read(read).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `RetrievalAPI.RetrievalSearchAlias``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -407,6 +414,7 @@ Other parameters are passed through a pointer to a apiRetrievalSearchAliasReques
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **xChatPanelSources** | **string** | Whose information this request may reach (gateway 0.245.0+): &#x60;mine-only&#x60; — the person&#39;s own material, nothing online; &#x60;mine-first&#x60; — the default; &#x60;web-first&#x60;. Absent, or a value the gateway does not know, is the person&#39;s own setting (unset: &#x60;mine-first&#x60;; a setting that cannot be read: &#x60;mine-only&#x60;). Any caller may narrow one request to &#x60;mine-only&#x60;. &#x60;mine-first&#x60; and &#x60;web-first&#x60; reopen the web the person closed only from the person&#39;s own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is &#x60;mine-only&#x60;. Nothing a request asks is kept for the next one. | 
  **read** | **int32** |  | [default to 5]
 
 ### Return type
@@ -429,7 +437,7 @@ Name | Type | Description  | Notes
 
 ## RetrievalSearchSearxng
 
-> RetrievalSearchSearxng200Response RetrievalSearchSearxng(ctx).Q(q).Format(format).TimeRange(timeRange).Language(language).Execute()
+> RetrievalSearchSearxng200Response RetrievalSearchSearxng(ctx).Q(q).XChatPanelSources(xChatPanelSources).Format(format).TimeRange(timeRange).Language(language).Execute()
 
 The same search in SearXNG's JSON shape — point a tool that speaks SearXNG here unchanged.
 
@@ -449,13 +457,14 @@ import (
 
 func main() {
 	q := "q_example" // string | 
+	xChatPanelSources := "xChatPanelSources_example" // string | Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one. (optional)
 	format := "format_example" // string |  (optional) (default to "json")
 	timeRange := "timeRange_example" // string |  (optional)
 	language := "language_example" // string |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.RetrievalAPI.RetrievalSearchSearxng(context.Background()).Q(q).Format(format).TimeRange(timeRange).Language(language).Execute()
+	resp, r, err := apiClient.RetrievalAPI.RetrievalSearchSearxng(context.Background()).Q(q).XChatPanelSources(xChatPanelSources).Format(format).TimeRange(timeRange).Language(language).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `RetrievalAPI.RetrievalSearchSearxng``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -477,6 +486,7 @@ Other parameters are passed through a pointer to a apiRetrievalSearchSearxngRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **q** | **string** |  | 
+ **xChatPanelSources** | **string** | Whose information this request may reach (gateway 0.245.0+): &#x60;mine-only&#x60; — the person&#39;s own material, nothing online; &#x60;mine-first&#x60; — the default; &#x60;web-first&#x60;. Absent, or a value the gateway does not know, is the person&#39;s own setting (unset: &#x60;mine-first&#x60;; a setting that cannot be read: &#x60;mine-only&#x60;). Any caller may narrow one request to &#x60;mine-only&#x60;. &#x60;mine-first&#x60; and &#x60;web-first&#x60; reopen the web the person closed only from the person&#39;s own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is &#x60;mine-only&#x60;. Nothing a request asks is kept for the next one. | 
  **format** | **string** |  | [default to &quot;json&quot;]
  **timeRange** | **string** |  | 
  **language** | **string** |  | 
@@ -562,7 +572,7 @@ Other parameters are passed through a pointer to a apiRetrievalSearchStatusReque
 
 ## RetrievalSearchTavily
 
-> RetrievalSearchTavily200Response RetrievalSearchTavily(ctx).RetrievalSearchTavilyRequest(retrievalSearchTavilyRequest).Execute()
+> RetrievalSearchTavily200Response RetrievalSearchTavily(ctx).RetrievalSearchTavilyRequest(retrievalSearchTavilyRequest).XChatPanelSources(xChatPanelSources).Execute()
 
 The same search in Tavily's shape — point a Tavily client's base URL here.
 
@@ -582,10 +592,11 @@ import (
 
 func main() {
 	retrievalSearchTavilyRequest := *openapiclient.NewRetrievalSearchTavilyRequest("Query_example") // RetrievalSearchTavilyRequest | 
+	xChatPanelSources := "xChatPanelSources_example" // string | Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.RetrievalAPI.RetrievalSearchTavily(context.Background()).RetrievalSearchTavilyRequest(retrievalSearchTavilyRequest).Execute()
+	resp, r, err := apiClient.RetrievalAPI.RetrievalSearchTavily(context.Background()).RetrievalSearchTavilyRequest(retrievalSearchTavilyRequest).XChatPanelSources(xChatPanelSources).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `RetrievalAPI.RetrievalSearchTavily``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -607,6 +618,7 @@ Other parameters are passed through a pointer to a apiRetrievalSearchTavilyReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **retrievalSearchTavilyRequest** | [**RetrievalSearchTavilyRequest**](RetrievalSearchTavilyRequest.md) |  | 
+ **xChatPanelSources** | **string** | Whose information this request may reach (gateway 0.245.0+): &#x60;mine-only&#x60; — the person&#39;s own material, nothing online; &#x60;mine-first&#x60; — the default; &#x60;web-first&#x60;. Absent, or a value the gateway does not know, is the person&#39;s own setting (unset: &#x60;mine-first&#x60;; a setting that cannot be read: &#x60;mine-only&#x60;). Any caller may narrow one request to &#x60;mine-only&#x60;. &#x60;mine-first&#x60; and &#x60;web-first&#x60; reopen the web the person closed only from the person&#39;s own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is &#x60;mine-only&#x60;. Nothing a request asks is kept for the next one. | 
 
 ### Return type
 
@@ -628,7 +640,7 @@ Name | Type | Description  | Notes
 
 ## RetrievalVideoTranscript
 
-> VideoTranscriptResponse RetrievalVideoTranscript(ctx).VideoTranscriptRequest(videoTranscriptRequest).Execute()
+> VideoTranscriptResponse RetrievalVideoTranscript(ctx).VideoTranscriptRequest(videoTranscriptRequest).XChatPanelSources(xChatPanelSources).Execute()
 
 What a video or audio recording says — a link or a file on this machine.
 
@@ -648,10 +660,11 @@ import (
 
 func main() {
 	videoTranscriptRequest := *openapiclient.NewVideoTranscriptRequest() // VideoTranscriptRequest | 
+	xChatPanelSources := "xChatPanelSources_example" // string | Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.RetrievalAPI.RetrievalVideoTranscript(context.Background()).VideoTranscriptRequest(videoTranscriptRequest).Execute()
+	resp, r, err := apiClient.RetrievalAPI.RetrievalVideoTranscript(context.Background()).VideoTranscriptRequest(videoTranscriptRequest).XChatPanelSources(xChatPanelSources).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `RetrievalAPI.RetrievalVideoTranscript``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -673,6 +686,7 @@ Other parameters are passed through a pointer to a apiRetrievalVideoTranscriptRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **videoTranscriptRequest** | [**VideoTranscriptRequest**](VideoTranscriptRequest.md) |  | 
+ **xChatPanelSources** | **string** | Whose information this request may reach (gateway 0.245.0+): &#x60;mine-only&#x60; — the person&#39;s own material, nothing online; &#x60;mine-first&#x60; — the default; &#x60;web-first&#x60;. Absent, or a value the gateway does not know, is the person&#39;s own setting (unset: &#x60;mine-first&#x60;; a setting that cannot be read: &#x60;mine-only&#x60;). Any caller may narrow one request to &#x60;mine-only&#x60;. &#x60;mine-first&#x60; and &#x60;web-first&#x60; reopen the web the person closed only from the person&#39;s own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is &#x60;mine-only&#x60;. Nothing a request asks is kept for the next one. | 
 
 ### Return type
 

@@ -22,7 +22,11 @@ part 'web_search_result.g.dart';
 /// * [engines] - Every engine that returned it — SearXNG's own, or (since gateway 0.233.0) the engines a fan-out asked.
 /// * [score] - SearXNG's fused score.
 /// * [publishedDate] 
-/// * [read] - Present for the top `read` results.
+/// * [read] - Present for the top `read` results. Never on a researched search (`deep`), whose results carry `text`.
+/// * [note] - A researched search (`deep`, gateway 0.245.0+): the source's date and how much of it was read, in the gateway's own words — and, for a page reached by following a link, the rank of the source that linked it.
+/// * [state] - A researched search: how much of the source was read — `full` · `parts` (a long page: the passages that match the question) · `cut` (only its beginning could be read) · `engine` (not opened: the text the search engine sent) · `snippet` (it could not be read: the search snippet) · `unread` (not opened: the search snippet). A client meeting a value it does not know shows it as it is. Since gateway 0.245.0.
+/// * [date] - A researched search: the source's date as `YYYY-MM-DD`, when the page or its result states one. Since gateway 0.245.0.
+/// * [text] - A researched search: what was read of the page, for a `state` of `full`, `parts`, `cut` or `engine` — untrusted page text, as plain data. Absent for `snippet` and `unread`, whose words are in `snippet`. Since gateway 0.245.0.
 @BuiltValue()
 abstract class WebSearchResult implements Built<WebSearchResult, WebSearchResultBuilder> {
   @BuiltValueField(wireName: r'rank')
@@ -56,9 +60,25 @@ abstract class WebSearchResult implements Built<WebSearchResult, WebSearchResult
   @BuiltValueField(wireName: r'publishedDate')
   String? get publishedDate;
 
-  /// Present for the top `read` results.
+  /// Present for the top `read` results. Never on a researched search (`deep`), whose results carry `text`.
   @BuiltValueField(wireName: r'read')
   ReadResponse? get read;
+
+  /// A researched search (`deep`, gateway 0.245.0+): the source's date and how much of it was read, in the gateway's own words — and, for a page reached by following a link, the rank of the source that linked it.
+  @BuiltValueField(wireName: r'note')
+  String? get note;
+
+  /// A researched search: how much of the source was read — `full` · `parts` (a long page: the passages that match the question) · `cut` (only its beginning could be read) · `engine` (not opened: the text the search engine sent) · `snippet` (it could not be read: the search snippet) · `unread` (not opened: the search snippet). A client meeting a value it does not know shows it as it is. Since gateway 0.245.0.
+  @BuiltValueField(wireName: r'state')
+  String? get state;
+
+  /// A researched search: the source's date as `YYYY-MM-DD`, when the page or its result states one. Since gateway 0.245.0.
+  @BuiltValueField(wireName: r'date')
+  String? get date;
+
+  /// A researched search: what was read of the page, for a `state` of `full`, `parts`, `cut` or `engine` — untrusted page text, as plain data. Absent for `snippet` and `unread`, whose words are in `snippet`. Since gateway 0.245.0.
+  @BuiltValueField(wireName: r'text')
+  String? get text;
 
   WebSearchResult._();
 
@@ -143,6 +163,34 @@ class _$WebSearchResultSerializer implements PrimitiveSerializer<WebSearchResult
       yield serializers.serialize(
         object.read,
         specifiedType: const FullType(ReadResponse),
+      );
+    }
+    if (object.note != null) {
+      yield r'note';
+      yield serializers.serialize(
+        object.note,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.state != null) {
+      yield r'state';
+      yield serializers.serialize(
+        object.state,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.date != null) {
+      yield r'date';
+      yield serializers.serialize(
+        object.date,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.text != null) {
+      yield r'text';
+      yield serializers.serialize(
+        object.text,
+        specifiedType: const FullType(String),
       );
     }
   }
@@ -243,6 +291,38 @@ class _$WebSearchResultSerializer implements PrimitiveSerializer<WebSearchResult
           ) as ReadResponse?;
           if (valueDes == null) continue;
           result.read.replace(valueDes);
+          break;
+        case r'note':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.note = valueDes;
+          break;
+        case r'state':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.state = valueDes;
+          break;
+        case r'date':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.date = valueDes;
+          break;
+        case r'text':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.text = valueDes;
           break;
         default:
           unhandled.add(key);

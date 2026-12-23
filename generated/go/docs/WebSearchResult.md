@@ -13,7 +13,11 @@ Name | Type | Description | Notes
 **Engines** | Pointer to **[]string** | Every engine that returned it — SearXNG&#39;s own, or (since gateway 0.233.0) the engines a fan-out asked. | [optional] 
 **Score** | Pointer to **float32** | SearXNG&#39;s fused score. | [optional] 
 **PublishedDate** | Pointer to **string** |  | [optional] 
-**Read** | Pointer to [**ReadResponse**](ReadResponse.md) | Present for the top &#x60;read&#x60; results. | [optional] 
+**Read** | Pointer to [**ReadResponse**](ReadResponse.md) | Present for the top &#x60;read&#x60; results. Never on a researched search (&#x60;deep&#x60;), whose results carry &#x60;text&#x60;. | [optional] 
+**Note** | Pointer to **string** | A researched search (&#x60;deep&#x60;, gateway 0.245.0+): the source&#39;s date and how much of it was read, in the gateway&#39;s own words — and, for a page reached by following a link, the rank of the source that linked it. | [optional] 
+**State** | Pointer to **string** | A researched search: how much of the source was read — &#x60;full&#x60; · &#x60;parts&#x60; (a long page: the passages that match the question) · &#x60;cut&#x60; (only its beginning could be read) · &#x60;engine&#x60; (not opened: the text the search engine sent) · &#x60;snippet&#x60; (it could not be read: the search snippet) · &#x60;unread&#x60; (not opened: the search snippet). A client meeting a value it does not know shows it as it is. Since gateway 0.245.0. | [optional] 
+**Date** | Pointer to **string** | A researched search: the source&#39;s date as &#x60;YYYY-MM-DD&#x60;, when the page or its result states one. Since gateway 0.245.0. | [optional] 
+**Text** | Pointer to **string** | A researched search: what was read of the page, for a &#x60;state&#x60; of &#x60;full&#x60;, &#x60;parts&#x60;, &#x60;cut&#x60; or &#x60;engine&#x60; — untrusted page text, as plain data. Absent for &#x60;snippet&#x60; and &#x60;unread&#x60;, whose words are in &#x60;snippet&#x60;. Since gateway 0.245.0. | [optional] 
 
 ## Methods
 
@@ -263,6 +267,106 @@ SetRead sets Read field to given value.
 `func (o *WebSearchResult) HasRead() bool`
 
 HasRead returns a boolean if a field has been set.
+
+### GetNote
+
+`func (o *WebSearchResult) GetNote() string`
+
+GetNote returns the Note field if non-nil, zero value otherwise.
+
+### GetNoteOk
+
+`func (o *WebSearchResult) GetNoteOk() (*string, bool)`
+
+GetNoteOk returns a tuple with the Note field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNote
+
+`func (o *WebSearchResult) SetNote(v string)`
+
+SetNote sets Note field to given value.
+
+### HasNote
+
+`func (o *WebSearchResult) HasNote() bool`
+
+HasNote returns a boolean if a field has been set.
+
+### GetState
+
+`func (o *WebSearchResult) GetState() string`
+
+GetState returns the State field if non-nil, zero value otherwise.
+
+### GetStateOk
+
+`func (o *WebSearchResult) GetStateOk() (*string, bool)`
+
+GetStateOk returns a tuple with the State field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetState
+
+`func (o *WebSearchResult) SetState(v string)`
+
+SetState sets State field to given value.
+
+### HasState
+
+`func (o *WebSearchResult) HasState() bool`
+
+HasState returns a boolean if a field has been set.
+
+### GetDate
+
+`func (o *WebSearchResult) GetDate() string`
+
+GetDate returns the Date field if non-nil, zero value otherwise.
+
+### GetDateOk
+
+`func (o *WebSearchResult) GetDateOk() (*string, bool)`
+
+GetDateOk returns a tuple with the Date field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDate
+
+`func (o *WebSearchResult) SetDate(v string)`
+
+SetDate sets Date field to given value.
+
+### HasDate
+
+`func (o *WebSearchResult) HasDate() bool`
+
+HasDate returns a boolean if a field has been set.
+
+### GetText
+
+`func (o *WebSearchResult) GetText() string`
+
+GetText returns the Text field if non-nil, zero value otherwise.
+
+### GetTextOk
+
+`func (o *WebSearchResult) GetTextOk() (*string, bool)`
+
+GetTextOk returns a tuple with the Text field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetText
+
+`func (o *WebSearchResult) SetText(v string)`
+
+SetText sets Text field to given value.
+
+### HasText
+
+`func (o *WebSearchResult) HasText() bool`
+
+HasText returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

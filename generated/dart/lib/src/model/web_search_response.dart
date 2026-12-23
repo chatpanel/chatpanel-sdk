@@ -3,9 +3,11 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:chatpanel/src/model/web_search_response_page.dart';
 import 'package:chatpanel/src/model/web_search_result.dart';
 import 'package:chatpanel/src/model/web_search_response_fanout.dart';
 import 'package:built_collection/built_collection.dart';
+import 'package:chatpanel/src/model/web_search_inquiry.dart';
 import 'package:chatpanel/src/model/search_trail.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -26,6 +28,10 @@ part 'web_search_response.g.dart';
 /// * [ms] 
 /// * [trail] 
 /// * [fanout] 
+/// * [page] 
+/// * [lead] - A researched search (`deep`, gateway 0.245.0+): how many searches were run and pages read, and how the sources are to be treated — the gateway's own words, for a caller to put OUTSIDE whatever it marks as page text.
+/// * [compare] - A researched search: one line per figure that more than one source states, and per figure that differs between sources, each with its source's rank. Absent when there is nothing to compare. Since gateway 0.245.0.
+/// * [inquiry] - Present on a researched search (`deep`) only. Since gateway 0.245.0.
 @BuiltValue()
 abstract class WebSearchResponse implements Built<WebSearchResponse, WebSearchResponseBuilder> {
   @BuiltValueField(wireName: r'results')
@@ -65,6 +71,21 @@ abstract class WebSearchResponse implements Built<WebSearchResponse, WebSearchRe
 
   @BuiltValueField(wireName: r'fanout')
   WebSearchResponseFanout? get fanout;
+
+  @BuiltValueField(wireName: r'page')
+  WebSearchResponsePage? get page;
+
+  /// A researched search (`deep`, gateway 0.245.0+): how many searches were run and pages read, and how the sources are to be treated — the gateway's own words, for a caller to put OUTSIDE whatever it marks as page text.
+  @BuiltValueField(wireName: r'lead')
+  String? get lead;
+
+  /// A researched search: one line per figure that more than one source states, and per figure that differs between sources, each with its source's rank. Absent when there is nothing to compare. Since gateway 0.245.0.
+  @BuiltValueField(wireName: r'compare')
+  String? get compare;
+
+  /// Present on a researched search (`deep`) only. Since gateway 0.245.0.
+  @BuiltValueField(wireName: r'inquiry')
+  WebSearchInquiry? get inquiry;
 
   WebSearchResponse._();
 
@@ -158,6 +179,34 @@ class _$WebSearchResponseSerializer implements PrimitiveSerializer<WebSearchResp
       yield serializers.serialize(
         object.fanout,
         specifiedType: const FullType(WebSearchResponseFanout),
+      );
+    }
+    if (object.page != null) {
+      yield r'page';
+      yield serializers.serialize(
+        object.page,
+        specifiedType: const FullType(WebSearchResponsePage),
+      );
+    }
+    if (object.lead != null) {
+      yield r'lead';
+      yield serializers.serialize(
+        object.lead,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.compare != null) {
+      yield r'compare';
+      yield serializers.serialize(
+        object.compare,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.inquiry != null) {
+      yield r'inquiry';
+      yield serializers.serialize(
+        object.inquiry,
+        specifiedType: const FullType(WebSearchInquiry),
       );
     }
   }
@@ -267,6 +316,38 @@ class _$WebSearchResponseSerializer implements PrimitiveSerializer<WebSearchResp
           ) as WebSearchResponseFanout?;
           if (valueDes == null) continue;
           result.fanout.replace(valueDes);
+          break;
+        case r'page':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(WebSearchResponsePage),
+          ) as WebSearchResponsePage?;
+          if (valueDes == null) continue;
+          result.page.replace(valueDes);
+          break;
+        case r'lead':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.lead = valueDes;
+          break;
+        case r'compare':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.compare = valueDes;
+          break;
+        case r'inquiry':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(WebSearchInquiry),
+          ) as WebSearchInquiry?;
+          if (valueDes == null) continue;
+          result.inquiry.replace(valueDes);
           break;
         default:
           unhandled.add(key);

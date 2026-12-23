@@ -67,5 +67,28 @@ void main() {
       // TODO
     });
 
+    // WebSearchResponsePage page
+    test('to test the property `page`', () async {
+      // TODO
+    });
+
+    // A researched search (`deep`, gateway 0.245.0+): how many searches were run and pages read, and how the sources are to be treated — the gateway's own words, for a caller to put OUTSIDE whatever it marks as page text.
+    // String lead
+    test('to test the property `lead`', () async {
+      // TODO
+    });
+
+    // A researched search: one line per figure that more than one source states, and per figure that differs between sources, each with its source's rank. Absent when there is nothing to compare. Since gateway 0.245.0.
+    // String compare
+    test('to test the property `compare`', () async {
+      // TODO
+    });
+
+    // Present on a researched search (`deep`) only. Since gateway 0.245.0.
+    // WebSearchInquiry inquiry
+    test('to test the property `inquiry`', () async {
+      // TODO
+    });
+
   });
 }

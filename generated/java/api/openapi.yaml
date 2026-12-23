@@ -20,11 +20,22 @@ info:
     **Errors** are `{ error: { message, type } }` (or `{ error: "text" }` on the oldest routes)
     with the HTTP status. `type` is a stable machine word: `not_found`, `invalid_request`,
     `unknown_endpoint`, `unavailable`, `bridge_unreachable`, `no_bridge`, `redact_error`,
-    `search_error`, `memory_error`, `team_error`, `ingest_error`, `prefs_error`.
+    `search_error`, `memory_error`, `team_error`, `ingest_error`, `prefs_error`,
+    `sources_mine_only`.
+
+    **Sources (gateway 0.245.0+).** The person chooses whose information an answer is grounded
+    in: `mine-only` ("My material only"), `mine-first` (the default) or `web-first`. Under
+    `mine-only` this gateway reaches nothing online for a request: the search, the reader, a
+    video named by its address and the Context API's web sources are closed, whichever route
+    the request came by, while the person's knowledge bases, history and memory still answer.
+    A closed route answers **403** `{ error: { type: 'sources_mine_only', code:
+    'sources-mine-only', message } }` — the same answer whatever was asked, naming neither the
+    query nor the address. The mode of one request is the person's setting, or what
+    `X-ChatPanel-Sources` asks for (see that header for who is believed).
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.92.1
+  version: 0.93.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -3670,7 +3681,35 @@ paths:
         the page text is read without what the page hides by styling and cleaned of invisible
         characters; that narrows the risk and does not remove it. The gateway's own MCP
         `web_search` tool fences this text for its host's model.
+
+        A RESEARCHED SEARCH — `deep: true` (gateway 0.245.0+). The question is asked a few ways
+        through this same search (the router, the redaction, the budgets and every refusal hold
+        for each one), the top pages are read in full by this gateway's reader, one link is
+        followed from a page that is only an index (a public address, checked like any read),
+        and a second round is asked when the pages read do not carry the question. Slower and
+        more complete than `read: N`. `read` is ignored; `budgetMs` is the budget of the whole
+        pass (45 000 ms when absent) and is not refused beforehand — the pass stops when it runs
+        out and hands on what it has; `limit` is how many sources are handed back (10 when
+        absent); `site`, `lang`, `freshness`, `provider` and `fanout` apply to each search. The
+        answer is this same shape with: each result's `state` (how much of it was read), `note`
+        (its date and that state, in words), `date` when one is known, and `text` — what was
+        read of the page (the passages that match the question when the page is long) — with
+        `snippet` empty for a page that was read and the search snippet for one that was not;
+        no result carries `read`; `lead` (how many searches and pages, and how a model should
+        treat the sources — the gateway's own words); `compare` (figures more than one source
+        states, and figures that differ, each with its source's rank), absent when there is
+        nothing to compare; and `inquiry` — the queries asked, counts and the verdict. `answers`
+        and `suggestions` are empty. When every way of asking was turned away before a search
+        ran (a query that was only private values, a provider that is not here) the answer is that refusal. An older
+        gateway ignores `deep` and answers the plain search: tell the two apart by `inquiry`.
+        `text`, `title` and `snippet` are untrusted page text as above; `lead`, `compare`'s
+        framing and every `note` are the gateway's own.
+
+        SOURCES (gateway 0.245.0+). Under "My material only" this route answers 403
+        `sources_mine_only` and nothing is asked of any engine — see `X-ChatPanel-Sources`.
       operationId: retrieval.search
+      parameters:
+      - $ref: "#/components/parameters/SourcesHeader"
       requestBody:
         content:
           application/json:
@@ -3692,6 +3731,8 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
           description: "A bad body (`invalid_request`), or a query that was only private\
             \ values (`unsafe_query`)."
+        "403":
+          $ref: "#/components/responses/SourcesClosed"
         "404":
           content:
             application/json:
@@ -3724,7 +3765,7 @@ paths:
       x-chatpanel-auth: open
       x-chatpanel-since: 0.15.0
       x-chatpanel-scope: "the query (after layer-1 redaction), to the configured provider;\
-        \ the top pages when `read` is set"
+        \ the top pages when `read` or `deep` is set"
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -3736,8 +3777,10 @@ paths:
         Answers `{ query, number_of_results, results: [{ url, title, content, engine, engines,
         score, category }], answers, corrections, infoboxes, suggestions, unresponsive_engines }`.
         `title` and `content` are untrusted page text, as plain data — see `POST /v1/search`.
+        Closed under "My material only" (403 `sources_mine_only`, gateway 0.245.0+).
       operationId: retrieval.searchSearxng
       parameters:
+      - $ref: "#/components/parameters/SourcesHeader"
       - explode: true
         in: query
         name: q
@@ -3788,6 +3831,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: "Not `format=json`, or a bad query (`invalid_request`, `unsafe_query`)."
+        "403":
+          $ref: "#/components/responses/SourcesClosed"
       summary: The same search in SearXNG's JSON shape — point a tool that speaks
         SearXNG here unchanged.
       tags:
@@ -3806,7 +3851,10 @@ paths:
         `{ query, answer: null, images: [], results: [{ title, url, content, score, raw_content }],
         response_time }`. No Tavily key is needed or used: the person's own engines answer.
         `title`, `content` and `raw_content` are untrusted page text, as plain data — see `POST /v1/search`.
+        Closed under "My material only" (403 `sources_mine_only`, gateway 0.245.0+).
       operationId: retrieval.searchTavily
+      parameters:
+      - $ref: "#/components/parameters/SourcesHeader"
       requestBody:
         content:
           application/json:
@@ -3826,6 +3874,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: "A bad body (`invalid_request`, `unsafe_query`)."
+        "403":
+          $ref: "#/components/responses/SourcesClosed"
       summary: The same search in Tavily's shape — point a Tavily client's base URL
         here.
       tags:
@@ -3846,9 +3896,11 @@ paths:
         `content` is the page's Markdown when it was read and the snippet otherwise — nothing
         needs fetching on the client. A Bearer token is accepted and ignored. Since gateway
         0.79.0 each item may carry `engine` and `via`, and the top level `trail`, exactly as
-        `POST /v1/search` does (a Jina reader ignores them).
+        `POST /v1/search` does (a Jina reader ignores them). Closed under "My material only"
+        (403 `sources_mine_only`, gateway 0.245.0+).
       operationId: retrieval.searchAlias
       parameters:
+      - $ref: "#/components/parameters/SourcesHeader"
       - description: "The query, percent-encoded."
         explode: false
         in: path
@@ -3877,6 +3929,8 @@ paths:
           description: The results with content.
         "400":
           $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/SourcesClosed"
         "502":
           $ref: "#/components/responses/Error"
         "503":
@@ -5991,7 +6045,13 @@ paths:
         deterministic redaction and is not asked when redaction fails; a gateway the person marked
         `trusted` gets it as typed. A caller without the token reaches the bases its grants allow
         and the web search, never a provider that spends the person's cloud account.
+
+        Under "My material only" (gateway 0.245.0+, see `X-ChatPanel-Sources`) this route still
+        answers 200 from the person's own bases: a web source (`web`, `web:<api>`) is not asked,
+        gives no passage, and its row in `providers` carries the reason in `error`.
       operationId: context.search
+      parameters:
+      - $ref: "#/components/parameters/SourcesHeader"
       requestBody:
         content:
           application/json:
@@ -6445,7 +6505,11 @@ paths:
         for half an hour. One recording is transcribed at a time. Past `waitMs` the answer is 202
         with how far it is, and the same request again is the same job. Links are public web only.
         A `path` is a read on this machine: 403 to anyone but the owner's own client on it.
+        Under "My material only" (gateway 0.245.0+, see `X-ChatPanel-Sources`) a recording named
+        by its address is not fetched (403 `sources_mine_only`); a file on this machine still is.
       operationId: retrieval.videoTranscript
+      parameters:
+      - $ref: "#/components/parameters/SourcesHeader"
       requestBody:
         content:
           application/json:
@@ -6473,8 +6537,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
           description: "A `path` from a caller that may not read this machine (`forbidden`),\
-            \ a file that is withheld (`refused`), or speech-to-text switched off\
-            \ (`stt_disabled`)."
+            \ a file that is withheld (`refused`), speech-to-text switched off (`stt_disabled`),\
+            \ or a link asked for under \"My material only\" (`sources_mine_only`,\
+            \ gateway 0.245.0+)."
         "404":
           content:
             application/json:
@@ -6525,7 +6590,12 @@ paths:
         characters, and what is cached is the cleaned text; a page that hides text with a
         stylesheet class or a script is not caught. The gateway's MCP `read_document` tool fences
         this text for its host's model.
+
+        SOURCES (gateway 0.245.0+). Under "My material only" no page is fetched and none is
+        served from the cache either: 403 `sources_mine_only` — see `X-ChatPanel-Sources`.
       operationId: retrieval.read
+      parameters:
+      - $ref: "#/components/parameters/SourcesHeader"
       requestBody:
         content:
           application/json:
@@ -6542,6 +6612,8 @@ paths:
             \ read and the snippet in its place."
         "400":
           $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/SourcesClosed"
         "404":
           content:
             application/json:
@@ -6593,9 +6665,12 @@ paths:
         query string kept. Answers `text/plain` with `Title:` / `URL Source:` / `Published
         Time:` header lines, a blank line and `Markdown Content:`; under
         `Accept: application/json` the §4.2 document wrapped as `{ code, status, data }`.
-        `X-Return-Format: text` selects the text form. A Bearer token is accepted and ignored.
+        `X-Return-Format: text` selects the text form. A Bearer token is accepted and ignored
+        for the read itself. Closed under "My material only" (403 `sources_mine_only`, JSON in
+        either form, gateway 0.245.0+).
       operationId: retrieval.readAlias
       parameters:
+      - $ref: "#/components/parameters/SourcesHeader"
       - description: "The page URL, as is or percent-encoded."
         explode: false
         in: path
@@ -6635,6 +6710,8 @@ paths:
           description: The page.
         "400":
           $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/SourcesClosed"
         "502":
           $ref: "#/components/responses/Error"
         "503":
@@ -8553,6 +8630,28 @@ components:
         - send-anyway
         type: string
       style: simple
+    SourcesHeader:
+      description: "Whose information this request may reach (gateway 0.245.0+): `mine-only`\
+        \ — the person's own material, nothing online; `mine-first` — the default;\
+        \ `web-first`. Absent, or a value the gateway does not know, is the person's\
+        \ own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`).\
+        \ Any caller may narrow one request to `mine-only`. `mine-first` and `web-first`\
+        \ reopen the web the person closed only from the person's own client on this\
+        \ computer — the gateway token or the ChatPanel extension, not an app key,\
+        \ a signed-in device or a linked device; from anyone else they are ignored\
+        \ when the setting is `mine-only`. Nothing a request asks is kept for the\
+        \ next one."
+      explode: false
+      in: header
+      name: X-ChatPanel-Sources
+      required: false
+      schema:
+        enum:
+        - mine-only
+        - mine-first
+        - web-first
+        type: string
+      style: simple
     RunHeader:
       description: A team role's run context (URL-encoded JSON) for the bridge (0.6.89+).
         Never a token.
@@ -8582,6 +8681,16 @@ components:
           schema:
             $ref: "#/components/schemas/ErrorResponse"
       description: The caller lacks the token this route needs.
+    SourcesClosed:
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+      description: "Sources is \"My material only\" for this request (`type: sources_mine_only`,\
+        \ `code: sources-mine-only`, gateway 0.245.0+): nothing was searched, read\
+        \ or fetched online, and the answer names neither the query nor the address.\
+        \ Not a token problem — pairing does not change it; the person changes Sources\
+        \ in their settings or for one chat."
     RoutineResult:
       content:
         application/json:
@@ -10476,6 +10585,7 @@ components:
         provider: provider
         budgetMs: 0.14658129805029452
         fanout: auto
+        deep: true
       properties:
         q:
           minLength: 1
@@ -10521,6 +10631,13 @@ components:
           - always
           - never
           type: string
+        deep:
+          description: "Research the question: asked a few ways, the top pages read\
+            \ in full, one link followed from an index page, a second round when the\
+            \ pages do not answer. `read` is ignored and `budgetMs` is the whole pass's\
+            \ budget (45 000 ms when absent). Since gateway 0.245.0; an older gateway\
+            \ ignores it."
+          type: boolean
       required:
       - q
     WebSearchResult:
@@ -10537,6 +10654,10 @@ components:
         score: 6.027456183070403
         publishedDate: publishedDate
         read: ""
+        note: note
+        state: state
+        date: date
+        text: text
       properties:
         rank:
           minimum: 1
@@ -10574,12 +10695,105 @@ components:
         read:
           allOf:
           - $ref: "#/components/schemas/ReadResponse"
-          description: Present for the top `read` results.
+          description: "Present for the top `read` results. Never on a researched\
+            \ search (`deep`), whose results carry `text`."
+        note:
+          description: "A researched search (`deep`, gateway 0.245.0+): the source's\
+            \ date and how much of it was read, in the gateway's own words — and,\
+            \ for a page reached by following a link, the rank of the source that\
+            \ linked it."
+          type: string
+        state:
+          description: "A researched search: how much of the source was read — `full`\
+            \ · `parts` (a long page: the passages that match the question) · `cut`\
+            \ (only its beginning could be read) · `engine` (not opened: the text\
+            \ the search engine sent) · `snippet` (it could not be read: the search\
+            \ snippet) · `unread` (not opened: the search snippet). A client meeting\
+            \ a value it does not know shows it as it is. Since gateway 0.245.0."
+          type: string
+        date:
+          description: "A researched search: the source's date as `YYYY-MM-DD`, when\
+            \ the page or its result states one. Since gateway 0.245.0."
+          type: string
+        text:
+          description: "A researched search: what was read of the page, for a `state`\
+            \ of `full`, `parts`, `cut` or `engine` — untrusted page text, as plain\
+            \ data. Absent for `snippet` and `unread`, whose words are in `snippet`.\
+            \ Since gateway 0.245.0."
+          type: string
       required:
       - rank
       - snippet
       - title
       - url
+    WebSearchInquiry:
+      description: "What a researched search (`deep`) did — counts, the queries asked\
+        \ and the verdict. Nothing a page wrote is in it but the figures under `agree`\
+        \ and `differ`."
+      properties:
+        queries:
+          description: "Every query that was asked, in order — the question as written\
+            \ first."
+          items:
+            type: string
+          type: array
+          default: null
+        rounds:
+          description: Rounds of searching and reading.
+          type: integer
+        read:
+          description: "Pages opened and read (`full`, `parts` or `cut`)."
+          type: integer
+        hops:
+          description: Pages reached by following one link from an index page.
+          type: integer
+        covered:
+          description: "Whether what was read carries the question — the model's verdict\
+            \ when there is one, else the rule's (the share of the question's words\
+            \ the pages read carry)."
+          type: boolean
+        verdict:
+          description: "`yes`, `partly` or `no` when a model on the host judged the\
+            \ pages; empty when none did. The gateway's own route asks no model (0.245.x):\
+            \ empty."
+          type: string
+        share:
+          description: The share of the question's words the pages read carry. Absent
+            when nothing came back.
+          maximum: 1
+          minimum: 0
+          type: number
+        agree:
+          description: Figures the question is about that two or more sources state.
+          items:
+            $ref: "#/components/schemas/WebSearchInquiry_agree_inner"
+          type: array
+          default: null
+        differ:
+          description: "One unit with different values across sources — offered to\
+            \ be checked, never settled here."
+          items:
+            $ref: "#/components/schemas/WebSearchInquiry_differ_inner"
+          type: array
+          default: null
+        findings:
+          description: "What the inbound cleaner met in the pages, by code and count\
+            \ only — never the text."
+          items:
+            $ref: "#/components/schemas/WebSearchInquiry_findings_inner"
+          type: array
+          default: null
+        flagged:
+          description: "How many times the cleaner found text addressed to an assistant\
+            \ rather than a reader (the `addressed-to-assistant` finding). The text\
+            \ is still returned, as data."
+          type: integer
+        ms:
+          type: number
+      required:
+      - queries
+      - read
+      x-chatpanel-since: 0.245.0
     WebSearchResponse:
       example:
         results:
@@ -10595,6 +10809,10 @@ components:
           score: 6.027456183070403
           publishedDate: publishedDate
           read: ""
+          note: note
+          state: state
+          date: date
+          text: text
         - rank: 1
           url: url
           title: title
@@ -10607,6 +10825,10 @@ components:
           score: 6.027456183070403
           publishedDate: publishedDate
           read: ""
+          note: note
+          state: state
+          date: date
+          text: text
         answers:
         - answers
         - answers
@@ -10654,6 +10876,15 @@ components:
           engines:
           - engines
           - engines
+        page:
+          engine: engine
+          text: text
+          related:
+          - related
+          - related
+        lead: lead
+        compare: compare
+        inquiry: ""
       properties:
         results:
           items:
@@ -10697,6 +10928,25 @@ components:
           $ref: "#/components/schemas/SearchTrail"
         fanout:
           $ref: "#/components/schemas/WebSearchResponse_fanout"
+        page:
+          $ref: "#/components/schemas/WebSearchResponse_page"
+        lead:
+          description: "A researched search (`deep`, gateway 0.245.0+): how many searches\
+            \ were run and pages read, and how the sources are to be treated — the\
+            \ gateway's own words, for a caller to put OUTSIDE whatever it marks as\
+            \ page text."
+          type: string
+        compare:
+          description: "A researched search: one line per figure that more than one\
+            \ source states, and per figure that differs between sources, each with\
+            \ its source's rank. Absent when there is nothing to compare. Since gateway\
+            \ 0.245.0."
+          type: string
+        inquiry:
+          allOf:
+          - $ref: "#/components/schemas/WebSearchInquiry"
+          description: Present on a researched search (`deep`) only. Since gateway
+            0.245.0.
       required:
       - ms
       - provider
@@ -28131,11 +28381,11 @@ components:
           type: string
         type:
           description: "A stable machine word — `not_found`, `invalid_request`, `unavailable`,\
-            \ `auth`, `policy`, …"
+            \ `auth`, `policy`, `sources_mine_only`, …"
           type: string
         code:
           description: "A finer word when there is one — `agent_lane_token_required`,\
-            \ `org_policy`, `name_detection_failed`."
+            \ `org_policy`, `name_detection_failed`, `sources-mine-only`."
           type: string
         reason:
           description: "With `name_detection_failed`: why — `error`, `timeout`, `starting`,\
@@ -28356,6 +28606,39 @@ components:
       oneOf:
       - type: string
       - $ref: "#/components/schemas/DecideOption"
+    WebSearchInquiry_agree_inner:
+      properties:
+        shown:
+          description: "The figure as written, with its unit."
+          type: string
+        sources:
+          description: The ranks of the sources that state it.
+          items:
+            type: integer
+          type: array
+          default: null
+    WebSearchInquiry_differ_inner_values_inner:
+      properties:
+        shown:
+          type: string
+        rank:
+          description: The source's rank.
+          type: integer
+    WebSearchInquiry_differ_inner:
+      properties:
+        unit:
+          type: string
+        values:
+          items:
+            $ref: "#/components/schemas/WebSearchInquiry_differ_inner_values_inner"
+          type: array
+          default: null
+    WebSearchInquiry_findings_inner:
+      properties:
+        code:
+          type: string
+        count:
+          type: integer
     WebSearchResponse_fanout:
       description: "Present when several engines were asked at once (since gateway\
         \ 0.233.0): why (`fresh` · `slow` · `weak` · `always` · `learning` — Auto\
@@ -28374,6 +28657,29 @@ components:
             type: string
           type: array
           default: null
+    WebSearchResponse_page:
+      description: "What a results page read in a browser said beside its results\
+        \ (since gateway 0.243.0): bounded plain text and its related searches — never\
+        \ markup, never an address. Untrusted, as the results are."
+      example:
+        engine: engine
+        text: text
+        related:
+        - related
+        - related
+      properties:
+        engine:
+          description: The engine whose results page it was.
+          type: string
+        text:
+          type: string
+        related:
+          items:
+            type: string
+          type: array
+          default: null
+      required:
+      - engine
     SearchStatus_engines_inner_windows_value:
       example:
         cap: 2

@@ -39,8 +39,10 @@ public struct WebSearchRequest: Sendable, Codable, Hashable {
     public var budgetMs: Double?
     /** Ask several engines at once for this search: `auto` (when it pays — a question about today, a slow engine, a weak answer), `always`, `never`. Default: the person's setting (Auto). Since gateway 0.233.0. */
     public var fanout: Fanout?
+    /** Research the question: asked a few ways, the top pages read in full, one link followed from an index page, a second round when the pages do not answer. `read` is ignored and `budgetMs` is the whole pass's budget (45 000 ms when absent). Since gateway 0.245.0; an older gateway ignores it. */
+    public var deep: Bool?
 
-    public init(q: String, limit: Int? = 8, lang: String? = nil, site: String? = nil, freshness: Freshness? = nil, read: Int? = 0, provider: String? = nil, budgetMs: Double? = nil, fanout: Fanout? = nil) {
+    public init(q: String, limit: Int? = 8, lang: String? = nil, site: String? = nil, freshness: Freshness? = nil, read: Int? = 0, provider: String? = nil, budgetMs: Double? = nil, fanout: Fanout? = nil, deep: Bool? = nil) {
         self.q = q
         self.limit = limit
         self.lang = lang
@@ -50,6 +52,7 @@ public struct WebSearchRequest: Sendable, Codable, Hashable {
         self.provider = provider
         self.budgetMs = budgetMs
         self.fanout = fanout
+        self.deep = deep
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -62,6 +65,7 @@ public struct WebSearchRequest: Sendable, Codable, Hashable {
         case provider
         case budgetMs
         case fanout
+        case deep
     }
 
     // Encodable protocol methods
@@ -77,6 +81,7 @@ public struct WebSearchRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(provider, forKey: .provider)
         try container.encodeIfPresent(budgetMs, forKey: .budgetMs)
         try container.encodeIfPresent(fanout, forKey: .fanout)
+        try container.encodeIfPresent(deep, forKey: .deep)
     }
 }
 

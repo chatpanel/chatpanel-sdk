@@ -56,9 +56,33 @@ void main() {
       // TODO
     });
 
-    // Present for the top `read` results.
+    // Present for the top `read` results. Never on a researched search (`deep`), whose results carry `text`.
     // ReadResponse read
     test('to test the property `read`', () async {
+      // TODO
+    });
+
+    // A researched search (`deep`, gateway 0.245.0+): the source's date and how much of it was read, in the gateway's own words — and, for a page reached by following a link, the rank of the source that linked it.
+    // String note
+    test('to test the property `note`', () async {
+      // TODO
+    });
+
+    // A researched search: how much of the source was read — `full` · `parts` (a long page: the passages that match the question) · `cut` (only its beginning could be read) · `engine` (not opened: the text the search engine sent) · `snippet` (it could not be read: the search snippet) · `unread` (not opened: the search snippet). A client meeting a value it does not know shows it as it is. Since gateway 0.245.0.
+    // String state
+    test('to test the property `state`', () async {
+      // TODO
+    });
+
+    // A researched search: the source's date as `YYYY-MM-DD`, when the page or its result states one. Since gateway 0.245.0.
+    // String date
+    test('to test the property `date`', () async {
+      // TODO
+    });
+
+    // A researched search: what was read of the page, for a `state` of `full`, `parts`, `cut` or `engine` — untrusted page text, as plain data. Absent for `snippet` and `unread`, whose words are in `snippet`. Since gateway 0.245.0.
+    // String text
+    test('to test the property `text`', () async {
       // TODO
     });
 

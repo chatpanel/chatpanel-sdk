@@ -25,8 +25,15 @@ public struct WebSearchResponse: Sendable, Codable, Hashable {
     public var ms: Double
     public var trail: SearchTrail?
     public var fanout: WebSearchResponseFanout?
+    public var page: WebSearchResponsePage?
+    /** A researched search (`deep`, gateway 0.245.0+): how many searches were run and pages read, and how the sources are to be treated — the gateway's own words, for a caller to put OUTSIDE whatever it marks as page text. */
+    public var lead: String?
+    /** A researched search: one line per figure that more than one source states, and per figure that differs between sources, each with its source's rank. Absent when there is nothing to compare. Since gateway 0.245.0. */
+    public var compare: String?
+    /** Present on a researched search (`deep`) only. Since gateway 0.245.0. */
+    public var inquiry: WebSearchInquiry?
 
-    public init(results: [WebSearchResult], answers: [String]? = nil, suggestions: [String]? = nil, engines: [String]? = nil, unresponsive: [String]? = nil, redacted: Bool? = nil, query: String? = nil, provider: String, ms: Double, trail: SearchTrail? = nil, fanout: WebSearchResponseFanout? = nil) {
+    public init(results: [WebSearchResult], answers: [String]? = nil, suggestions: [String]? = nil, engines: [String]? = nil, unresponsive: [String]? = nil, redacted: Bool? = nil, query: String? = nil, provider: String, ms: Double, trail: SearchTrail? = nil, fanout: WebSearchResponseFanout? = nil, page: WebSearchResponsePage? = nil, lead: String? = nil, compare: String? = nil, inquiry: WebSearchInquiry? = nil) {
         self.results = results
         self.answers = answers
         self.suggestions = suggestions
@@ -38,6 +45,10 @@ public struct WebSearchResponse: Sendable, Codable, Hashable {
         self.ms = ms
         self.trail = trail
         self.fanout = fanout
+        self.page = page
+        self.lead = lead
+        self.compare = compare
+        self.inquiry = inquiry
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -52,6 +63,10 @@ public struct WebSearchResponse: Sendable, Codable, Hashable {
         case ms
         case trail
         case fanout
+        case page
+        case lead
+        case compare
+        case inquiry
     }
 
     // Encodable protocol methods
@@ -69,6 +84,10 @@ public struct WebSearchResponse: Sendable, Codable, Hashable {
         try container.encode(ms, forKey: .ms)
         try container.encodeIfPresent(trail, forKey: .trail)
         try container.encodeIfPresent(fanout, forKey: .fanout)
+        try container.encodeIfPresent(page, forKey: .page)
+        try container.encodeIfPresent(lead, forKey: .lead)
+        try container.encodeIfPresent(compare, forKey: .compare)
+        try container.encodeIfPresent(inquiry, forKey: .inquiry)
     }
 }
 

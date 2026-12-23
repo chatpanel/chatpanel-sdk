@@ -40,7 +40,11 @@ import com.squareup.moshi.JsonClass
  * @param engines Every engine that returned it — SearXNG's own, or (since gateway 0.233.0) the engines a fan-out asked.
  * @param score SearXNG's fused score.
  * @param publishedDate 
- * @param read Present for the top `read` results.
+ * @param read Present for the top `read` results. Never on a researched search (`deep`), whose results carry `text`.
+ * @param note A researched search (`deep`, gateway 0.245.0+): the source's date and how much of it was read, in the gateway's own words — and, for a page reached by following a link, the rank of the source that linked it.
+ * @param state A researched search: how much of the source was read — `full` · `parts` (a long page: the passages that match the question) · `cut` (only its beginning could be read) · `engine` (not opened: the text the search engine sent) · `snippet` (it could not be read: the search snippet) · `unread` (not opened: the search snippet). A client meeting a value it does not know shows it as it is. Since gateway 0.245.0.
+ * @param date A researched search: the source's date as `YYYY-MM-DD`, when the page or its result states one. Since gateway 0.245.0.
+ * @param text A researched search: what was read of the page, for a `state` of `full`, `parts`, `cut` or `engine` — untrusted page text, as plain data. Absent for `snippet` and `unread`, whose words are in `snippet`. Since gateway 0.245.0.
  */
 
 
@@ -77,9 +81,25 @@ data class WebSearchResult (
     @Json(name = "publishedDate")
     val publishedDate: kotlin.String? = null,
 
-    /* Present for the top `read` results. */
+    /* Present for the top `read` results. Never on a researched search (`deep`), whose results carry `text`. */
     @Json(name = "read")
-    val read: ReadResponse? = null
+    val read: ReadResponse? = null,
+
+    /* A researched search (`deep`, gateway 0.245.0+): the source's date and how much of it was read, in the gateway's own words — and, for a page reached by following a link, the rank of the source that linked it. */
+    @Json(name = "note")
+    val note: kotlin.String? = null,
+
+    /* A researched search: how much of the source was read — `full` · `parts` (a long page: the passages that match the question) · `cut` (only its beginning could be read) · `engine` (not opened: the text the search engine sent) · `snippet` (it could not be read: the search snippet) · `unread` (not opened: the search snippet). A client meeting a value it does not know shows it as it is. Since gateway 0.245.0. */
+    @Json(name = "state")
+    val state: kotlin.String? = null,
+
+    /* A researched search: the source's date as `YYYY-MM-DD`, when the page or its result states one. Since gateway 0.245.0. */
+    @Json(name = "date")
+    val date: kotlin.String? = null,
+
+    /* A researched search: what was read of the page, for a `state` of `full`, `parts`, `cut` or `engine` — untrusted page text, as plain data. Absent for `snippet` and `unread`, whose words are in `snippet`. Since gateway 0.245.0. */
+    @Json(name = "text")
+    val text: kotlin.String? = null
 
 ) {
 

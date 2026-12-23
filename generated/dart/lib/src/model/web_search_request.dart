@@ -21,6 +21,7 @@ part 'web_search_request.g.dart';
 /// * [provider] - One of the providers `GET /v1/capabilities` lists for `search`; 404 otherwise.
 /// * [budgetMs] 
 /// * [fanout] - Ask several engines at once for this search: `auto` (when it pays — a question about today, a slow engine, a weak answer), `always`, `never`. Default: the person's setting (Auto). Since gateway 0.233.0.
+/// * [deep] - Research the question: asked a few ways, the top pages read in full, one link followed from an index page, a second round when the pages do not answer. `read` is ignored and `budgetMs` is the whole pass's budget (45 000 ms when absent). Since gateway 0.245.0; an older gateway ignores it.
 @BuiltValue()
 abstract class WebSearchRequest implements Built<WebSearchRequest, WebSearchRequestBuilder> {
   @BuiltValueField(wireName: r'q')
@@ -57,6 +58,10 @@ abstract class WebSearchRequest implements Built<WebSearchRequest, WebSearchRequ
   @BuiltValueField(wireName: r'fanout')
   WebSearchRequestFanoutEnum? get fanout;
   // enum fanoutEnum {  auto,  always,  never,  };
+
+  /// Research the question: asked a few ways, the top pages read in full, one link followed from an index page, a second round when the pages do not answer. `read` is ignored and `budgetMs` is the whole pass's budget (45 000 ms when absent). Since gateway 0.245.0; an older gateway ignores it.
+  @BuiltValueField(wireName: r'deep')
+  bool? get deep;
 
   WebSearchRequest._();
 
@@ -142,6 +147,13 @@ class _$WebSearchRequestSerializer implements PrimitiveSerializer<WebSearchReque
       yield serializers.serialize(
         object.fanout,
         specifiedType: const FullType(WebSearchRequestFanoutEnum),
+      );
+    }
+    if (object.deep != null) {
+      yield r'deep';
+      yield serializers.serialize(
+        object.deep,
+        specifiedType: const FullType(bool),
       );
     }
   }
@@ -237,6 +249,14 @@ class _$WebSearchRequestSerializer implements PrimitiveSerializer<WebSearchReque
           ) as WebSearchRequestFanoutEnum?;
           if (valueDes == null) continue;
           result.fanout = valueDes;
+          break;
+        case r'deep':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.deep = valueDes;
           break;
         default:
           unhandled.add(key);

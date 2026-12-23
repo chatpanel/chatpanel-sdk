@@ -68,7 +68,8 @@ class ContextApiTest : ShouldSpec() {
         should("test contextSearch") {
             // uncomment below to test contextSearch
             //val contextRequest : ContextRequest =  // ContextRequest | 
-            //val result : ContextResponse = apiInstance.contextSearch(contextRequest)
+            //val xChatPanelSources : kotlin.String = xChatPanelSources_example // kotlin.String | Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one.
+            //val result : ContextResponse = apiInstance.contextSearch(contextRequest, xChatPanelSources)
             //result shouldBe ("TODO")
         }
 

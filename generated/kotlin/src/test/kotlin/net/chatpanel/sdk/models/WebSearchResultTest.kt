@@ -88,10 +88,34 @@ class WebSearchResultTest : ShouldSpec() {
             //modelInstance.publishedDate shouldBe ("TODO")
         }
 
-        // to test the property `read` - Present for the top `read` results.
+        // to test the property `read` - Present for the top `read` results. Never on a researched search (`deep`), whose results carry `text`.
         should("test read") {
             // uncomment below to test the property
             //modelInstance.read shouldBe ("TODO")
+        }
+
+        // to test the property `note` - A researched search (`deep`, gateway 0.245.0+): the source's date and how much of it was read, in the gateway's own words — and, for a page reached by following a link, the rank of the source that linked it.
+        should("test note") {
+            // uncomment below to test the property
+            //modelInstance.note shouldBe ("TODO")
+        }
+
+        // to test the property `state` - A researched search: how much of the source was read — `full` · `parts` (a long page: the passages that match the question) · `cut` (only its beginning could be read) · `engine` (not opened: the text the search engine sent) · `snippet` (it could not be read: the search snippet) · `unread` (not opened: the search snippet). A client meeting a value it does not know shows it as it is. Since gateway 0.245.0.
+        should("test state") {
+            // uncomment below to test the property
+            //modelInstance.state shouldBe ("TODO")
+        }
+
+        // to test the property `date` - A researched search: the source's date as `YYYY-MM-DD`, when the page or its result states one. Since gateway 0.245.0.
+        should("test date") {
+            // uncomment below to test the property
+            //modelInstance.date shouldBe ("TODO")
+        }
+
+        // to test the property `text` - A researched search: what was read of the page, for a `state` of `full`, `parts`, `cut` or `engine` — untrusted page text, as plain data. Absent for `snippet` and `unread`, whose words are in `snippet`. Since gateway 0.245.0.
+        should("test text") {
+            // uncomment below to test the property
+            //modelInstance.text shouldBe ("TODO")
         }
 
     }

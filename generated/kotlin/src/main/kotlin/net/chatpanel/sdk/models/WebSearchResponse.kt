@@ -24,7 +24,9 @@
 package net.chatpanel.sdk.models
 
 import net.chatpanel.sdk.models.SearchTrail
+import net.chatpanel.sdk.models.WebSearchInquiry
 import net.chatpanel.sdk.models.WebSearchResponseFanout
+import net.chatpanel.sdk.models.WebSearchResponsePage
 import net.chatpanel.sdk.models.WebSearchResult
 
 import com.squareup.moshi.Json
@@ -44,6 +46,10 @@ import com.squareup.moshi.JsonClass
  * @param query The query as sent, when `redacted`.
  * @param trail 
  * @param fanout 
+ * @param page 
+ * @param lead A researched search (`deep`, gateway 0.245.0+): how many searches were run and pages read, and how the sources are to be treated — the gateway's own words, for a caller to put OUTSIDE whatever it marks as page text.
+ * @param compare A researched search: one line per figure that more than one source states, and per figure that differs between sources, each with its source's rank. Absent when there is nothing to compare. Since gateway 0.245.0.
+ * @param inquiry Present on a researched search (`deep`) only. Since gateway 0.245.0.
  */
 
 
@@ -85,7 +91,22 @@ data class WebSearchResponse (
     val trail: SearchTrail? = null,
 
     @Json(name = "fanout")
-    val fanout: WebSearchResponseFanout? = null
+    val fanout: WebSearchResponseFanout? = null,
+
+    @Json(name = "page")
+    val page: WebSearchResponsePage? = null,
+
+    /* A researched search (`deep`, gateway 0.245.0+): how many searches were run and pages read, and how the sources are to be treated — the gateway's own words, for a caller to put OUTSIDE whatever it marks as page text. */
+    @Json(name = "lead")
+    val lead: kotlin.String? = null,
+
+    /* A researched search: one line per figure that more than one source states, and per figure that differs between sources, each with its source's rank. Absent when there is nothing to compare. Since gateway 0.245.0. */
+    @Json(name = "compare")
+    val compare: kotlin.String? = null,
+
+    /* Present on a researched search (`deep`) only. Since gateway 0.245.0. */
+    @Json(name = "inquiry")
+    val inquiry: WebSearchInquiry? = null
 
 ) {
 

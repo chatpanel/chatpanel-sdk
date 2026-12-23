@@ -28,7 +28,9 @@ import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.WebSearchResponse
 import net.chatpanel.sdk.models.SearchTrail
+import net.chatpanel.sdk.models.WebSearchInquiry
 import net.chatpanel.sdk.models.WebSearchResponseFanout
+import net.chatpanel.sdk.models.WebSearchResponsePage
 import net.chatpanel.sdk.models.WebSearchResult
 
 class WebSearchResponseTest : ShouldSpec() {
@@ -100,6 +102,30 @@ class WebSearchResponseTest : ShouldSpec() {
         should("test fanout") {
             // uncomment below to test the property
             //modelInstance.fanout shouldBe ("TODO")
+        }
+
+        // to test the property `page`
+        should("test page") {
+            // uncomment below to test the property
+            //modelInstance.page shouldBe ("TODO")
+        }
+
+        // to test the property `lead` - A researched search (`deep`, gateway 0.245.0+): how many searches were run and pages read, and how the sources are to be treated — the gateway's own words, for a caller to put OUTSIDE whatever it marks as page text.
+        should("test lead") {
+            // uncomment below to test the property
+            //modelInstance.lead shouldBe ("TODO")
+        }
+
+        // to test the property `compare` - A researched search: one line per figure that more than one source states, and per figure that differs between sources, each with its source's rank. Absent when there is nothing to compare. Since gateway 0.245.0.
+        should("test compare") {
+            // uncomment below to test the property
+            //modelInstance.compare shouldBe ("TODO")
+        }
+
+        // to test the property `inquiry` - Present on a researched search (`deep`) only. Since gateway 0.245.0.
+        should("test inquiry") {
+            // uncomment below to test the property
+            //modelInstance.inquiry shouldBe ("TODO")
         }
 
     }

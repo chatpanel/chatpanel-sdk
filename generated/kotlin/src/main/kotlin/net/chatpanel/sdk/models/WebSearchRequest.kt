@@ -39,6 +39,7 @@ import com.squareup.moshi.JsonClass
  * @param provider One of the providers `GET /v1/capabilities` lists for `search`; 404 otherwise.
  * @param budgetMs 
  * @param fanout Ask several engines at once for this search: `auto` (when it pays — a question about today, a slow engine, a weak answer), `always`, `never`. Default: the person's setting (Auto). Since gateway 0.233.0.
+ * @param deep Research the question: asked a few ways, the top pages read in full, one link followed from an index page, a second round when the pages do not answer. `read` is ignored and `budgetMs` is the whole pass's budget (45 000 ms when absent). Since gateway 0.245.0; an older gateway ignores it.
  */
 
 
@@ -75,7 +76,11 @@ data class WebSearchRequest (
 
     /* Ask several engines at once for this search: `auto` (when it pays — a question about today, a slow engine, a weak answer), `always`, `never`. Default: the person's setting (Auto). Since gateway 0.233.0. */
     @Json(name = "fanout")
-    val fanout: WebSearchRequest.Fanout? = null
+    val fanout: WebSearchRequest.Fanout? = null,
+
+    /* Research the question: asked a few ways, the top pages read in full, one link followed from an index page, a second round when the pages do not answer. `read` is ignored and `budgetMs` is the whole pass's budget (45 000 ms when absent). Since gateway 0.245.0; an older gateway ignores it. */
+    @Json(name = "deep")
+    val deep: kotlin.Boolean? = null
 
 ) {
 

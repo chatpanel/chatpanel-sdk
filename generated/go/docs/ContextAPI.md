@@ -202,7 +202,7 @@ Other parameters are passed through a pointer to a apiContextProvidersRequest st
 
 ## ContextSearch
 
-> ContextResponse ContextSearch(ctx).ContextRequest(contextRequest).Execute()
+> ContextResponse ContextSearch(ctx).ContextRequest(contextRequest).XChatPanelSources(xChatPanelSources).Execute()
 
 One search across every knowledge provider — ranked across sources, packed to max_tokens, each passage saying where it came from.
 
@@ -222,10 +222,11 @@ import (
 
 func main() {
 	contextRequest := *openapiclient.NewContextRequest("Query_example") // ContextRequest | 
+	xChatPanelSources := "xChatPanelSources_example" // string | Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ContextAPI.ContextSearch(context.Background()).ContextRequest(contextRequest).Execute()
+	resp, r, err := apiClient.ContextAPI.ContextSearch(context.Background()).ContextRequest(contextRequest).XChatPanelSources(xChatPanelSources).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ContextAPI.ContextSearch``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -247,6 +248,7 @@ Other parameters are passed through a pointer to a apiContextSearchRequest struc
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **contextRequest** | [**ContextRequest**](ContextRequest.md) |  | 
+ **xChatPanelSources** | **string** | Whose information this request may reach (gateway 0.245.0+): &#x60;mine-only&#x60; — the person&#39;s own material, nothing online; &#x60;mine-first&#x60; — the default; &#x60;web-first&#x60;. Absent, or a value the gateway does not know, is the person&#39;s own setting (unset: &#x60;mine-first&#x60;; a setting that cannot be read: &#x60;mine-only&#x60;). Any caller may narrow one request to &#x60;mine-only&#x60;. &#x60;mine-first&#x60; and &#x60;web-first&#x60; reopen the web the person closed only from the person&#39;s own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is &#x60;mine-only&#x60;. Nothing a request asks is kept for the next one. | 
 
 ### Return type
 

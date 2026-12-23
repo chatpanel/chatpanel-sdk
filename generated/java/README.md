@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.92.1
+- API version: 0.93.0
 
 - Generator version: 7.25.0
 
@@ -22,7 +22,18 @@ a one-time code from `chatpanel-gateway pair`). `POST /whoami` says which trust 
 **Errors** are `{ error: { message, type } }` (or `{ error: \"text\" }` on the oldest routes)
 with the HTTP status. `type` is a stable machine word: `not_found`, `invalid_request`,
 `unknown_endpoint`, `unavailable`, `bridge_unreachable`, `no_bridge`, `redact_error`,
-`search_error`, `memory_error`, `team_error`, `ingest_error`, `prefs_error`.
+`search_error`, `memory_error`, `team_error`, `ingest_error`, `prefs_error`,
+`sources_mine_only`.
+
+**Sources (gateway 0.245.0+).** The person chooses whose information an answer is grounded
+in: `mine-only` (\"My material only\"), `mine-first` (the default) or `web-first`. Under
+`mine-only` this gateway reaches nothing online for a request: the search, the reader, a
+video named by its address and the Context API's web sources are closed, whichever route
+the request came by, while the person's knowledge bases, history and memory still answer.
+A closed route answers **403** `{ error: { type: 'sources_mine_only', code:
+'sources-mine-only', message } }` — the same answer whatever was asked, naming neither the
+query nor the address. The mode of one request is the person's setting, or what
+`X-ChatPanel-Sources` asks for (see that header for who is believed).
 
 
   For more information, please visit [https://chatpanel.net](https://chatpanel.net)
@@ -60,7 +71,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.92.1</version>
+  <version>0.93.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -70,7 +81,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.92.1"
+compile "net.chatpanel:chatpanel-sdk:0.93.0"
 ```
 
 ### Others
@@ -83,7 +94,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.92.1.jar`
+- `target/chatpanel-sdk-0.93.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -1038,9 +1049,15 @@ Class | Method | HTTP request | Description
  - [VideoTranscriptResponse](docs/VideoTranscriptResponse.md)
  - [VideoTranscriptRunning](docs/VideoTranscriptRunning.md)
  - [VoiceEmbed200Response](docs/VoiceEmbed200Response.md)
+ - [WebSearchInquiry](docs/WebSearchInquiry.md)
+ - [WebSearchInquiryAgreeInner](docs/WebSearchInquiryAgreeInner.md)
+ - [WebSearchInquiryDifferInner](docs/WebSearchInquiryDifferInner.md)
+ - [WebSearchInquiryDifferInnerValuesInner](docs/WebSearchInquiryDifferInnerValuesInner.md)
+ - [WebSearchInquiryFindingsInner](docs/WebSearchInquiryFindingsInner.md)
  - [WebSearchRequest](docs/WebSearchRequest.md)
  - [WebSearchResponse](docs/WebSearchResponse.md)
  - [WebSearchResponseFanout](docs/WebSearchResponseFanout.md)
+ - [WebSearchResponsePage](docs/WebSearchResponsePage.md)
  - [WebSearchResult](docs/WebSearchResult.md)
  - [WhoAmI](docs/WhoAmI.md)
 

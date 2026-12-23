@@ -71,7 +71,8 @@ class RetrievalApiTest : ShouldSpec() {
         should("test retrievalRead") {
             // uncomment below to test retrievalRead
             //val readRequest : ReadRequest =  // ReadRequest | 
-            //val result : ReadResponse = apiInstance.retrievalRead(readRequest)
+            //val xChatPanelSources : kotlin.String = xChatPanelSources_example // kotlin.String | Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one.
+            //val result : ReadResponse = apiInstance.retrievalRead(readRequest, xChatPanelSources)
             //result shouldBe ("TODO")
         }
 
@@ -79,9 +80,10 @@ class RetrievalApiTest : ShouldSpec() {
         should("test retrievalReadAlias") {
             // uncomment below to test retrievalReadAlias
             //val url : kotlin.String = url_example // kotlin.String | The page URL, as is or percent-encoded.
+            //val xChatPanelSources : kotlin.String = xChatPanelSources_example // kotlin.String | Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one.
             //val accept : kotlin.String = accept_example // kotlin.String | `application/json` for the document; text otherwise.
             //val xReturnFormat : kotlin.String = xReturnFormat_example // kotlin.String | 
-            //val result : kotlin.String = apiInstance.retrievalReadAlias(url, accept, xReturnFormat)
+            //val result : kotlin.String = apiInstance.retrievalReadAlias(url, xChatPanelSources, accept, xReturnFormat)
             //result shouldBe ("TODO")
         }
 
@@ -89,7 +91,8 @@ class RetrievalApiTest : ShouldSpec() {
         should("test retrievalSearch") {
             // uncomment below to test retrievalSearch
             //val webSearchRequest : WebSearchRequest =  // WebSearchRequest | 
-            //val result : WebSearchResponse = apiInstance.retrievalSearch(webSearchRequest)
+            //val xChatPanelSources : kotlin.String = xChatPanelSources_example // kotlin.String | Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one.
+            //val result : WebSearchResponse = apiInstance.retrievalSearch(webSearchRequest, xChatPanelSources)
             //result shouldBe ("TODO")
         }
 
@@ -97,8 +100,9 @@ class RetrievalApiTest : ShouldSpec() {
         should("test retrievalSearchAlias") {
             // uncomment below to test retrievalSearchAlias
             //val q : kotlin.String = q_example // kotlin.String | The query, percent-encoded.
+            //val xChatPanelSources : kotlin.String = xChatPanelSources_example // kotlin.String | Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one.
             //val read : kotlin.Int = 56 // kotlin.Int | 
-            //val result : RetrievalSearchAlias200Response = apiInstance.retrievalSearchAlias(q, read)
+            //val result : RetrievalSearchAlias200Response = apiInstance.retrievalSearchAlias(q, xChatPanelSources, read)
             //result shouldBe ("TODO")
         }
 
@@ -106,10 +110,11 @@ class RetrievalApiTest : ShouldSpec() {
         should("test retrievalSearchSearxng") {
             // uncomment below to test retrievalSearchSearxng
             //val q : kotlin.String = q_example // kotlin.String | 
+            //val xChatPanelSources : kotlin.String = xChatPanelSources_example // kotlin.String | Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one.
             //val format : kotlin.String = format_example // kotlin.String | 
             //val timeRange : kotlin.String = timeRange_example // kotlin.String | 
             //val language : kotlin.String = language_example // kotlin.String | 
-            //val result : RetrievalSearchSearxng200Response = apiInstance.retrievalSearchSearxng(q, format, timeRange, language)
+            //val result : RetrievalSearchSearxng200Response = apiInstance.retrievalSearchSearxng(q, xChatPanelSources, format, timeRange, language)
             //result shouldBe ("TODO")
         }
 
@@ -124,7 +129,8 @@ class RetrievalApiTest : ShouldSpec() {
         should("test retrievalSearchTavily") {
             // uncomment below to test retrievalSearchTavily
             //val retrievalSearchTavilyRequest : RetrievalSearchTavilyRequest =  // RetrievalSearchTavilyRequest | 
-            //val result : RetrievalSearchTavily200Response = apiInstance.retrievalSearchTavily(retrievalSearchTavilyRequest)
+            //val xChatPanelSources : kotlin.String = xChatPanelSources_example // kotlin.String | Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one.
+            //val result : RetrievalSearchTavily200Response = apiInstance.retrievalSearchTavily(retrievalSearchTavilyRequest, xChatPanelSources)
             //result shouldBe ("TODO")
         }
 
@@ -132,7 +138,8 @@ class RetrievalApiTest : ShouldSpec() {
         should("test retrievalVideoTranscript") {
             // uncomment below to test retrievalVideoTranscript
             //val videoTranscriptRequest : VideoTranscriptRequest =  // VideoTranscriptRequest | 
-            //val result : VideoTranscriptResponse = apiInstance.retrievalVideoTranscript(videoTranscriptRequest)
+            //val xChatPanelSources : kotlin.String = xChatPanelSources_example // kotlin.String | Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one.
+            //val result : VideoTranscriptResponse = apiInstance.retrievalVideoTranscript(videoTranscriptRequest, xChatPanelSources)
             //result shouldBe ("TODO")
         }
 

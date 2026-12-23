@@ -15,6 +15,10 @@ Name | Type | Description | Notes
 **ms** | **f64** |  | 
 **trail** | Option<[**models::SearchTrail**](SearchTrail.md)> |  | [optional]
 **fanout** | Option<[**models::WebSearchResponseFanout**](WebSearchResponseFanout.md)> |  | [optional]
+**page** | Option<[**models::WebSearchResponsePage**](WebSearchResponsePage.md)> |  | [optional]
+**lead** | Option<**String**> | A researched search (`deep`, gateway 0.245.0+): how many searches were run and pages read, and how the sources are to be treated — the gateway's own words, for a caller to put OUTSIDE whatever it marks as page text. | [optional]
+**compare** | Option<**String**> | A researched search: one line per figure that more than one source states, and per figure that differs between sources, each with its source's rank. Absent when there is nothing to compare. Since gateway 0.245.0. | [optional]
+**inquiry** | Option<[**models::WebSearchInquiry**](WebSearchInquiry.md)> | Present on a researched search (`deep`) only. Since gateway 0.245.0. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

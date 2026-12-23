@@ -224,11 +224,11 @@ This endpoint does not need any parameter.
 
 ## context_search
 
-> <ContextResponse> context_search(context_request)
+> <ContextResponse> context_search(context_request, opts)
 
 One search across every knowledge provider — ranked across sources, packed to max_tokens, each passage saying where it came from.
 
-`sources` picks the providers: `kb:*` (every base, the default), `kb:<id>`, `web`, `web:<api>` (a search API the person added, e.g. `web:brave`), `bedrock:<id>`, `gw:<id>` (another ChatPanel gateway) or `gw:<id>:kb:<base>`. Every provider is asked in parallel with its own deadline; the answers are normalized, deduplicated, fused by rank across providers (their scores are not comparable), reordered by the gateway's reranker when it answers, and packed greedily to `max_tokens`. `providers` says, per provider, how long it took, how many passages it gave and why it did not answer. A REMOTE provider gets the query after the deterministic redaction and is not asked when redaction fails; a gateway the person marked `trusted` gets it as typed. A caller without the token reaches the bases its grants allow and the web search, never a provider that spends the person's cloud account. 
+`sources` picks the providers: `kb:*` (every base, the default), `kb:<id>`, `web`, `web:<api>` (a search API the person added, e.g. `web:brave`), `bedrock:<id>`, `gw:<id>` (another ChatPanel gateway) or `gw:<id>:kb:<base>`. Every provider is asked in parallel with its own deadline; the answers are normalized, deduplicated, fused by rank across providers (their scores are not comparable), reordered by the gateway's reranker when it answers, and packed greedily to `max_tokens`. `providers` says, per provider, how long it took, how many passages it gave and why it did not answer. A REMOTE provider gets the query after the deterministic redaction and is not asked when redaction fails; a gateway the person marked `trusted` gets it as typed. A caller without the token reaches the bases its grants allow and the web search, never a provider that spends the person's cloud account.  Under \"My material only\" (gateway 0.245.0+, see `X-ChatPanel-Sources`) this route still answers 200 from the person's own bases: a web source (`web`, `web:<api>`) is not asked, gives no passage, and its row in `providers` carries the reason in `error`. 
 
 ### Examples
 
@@ -243,10 +243,13 @@ end
 
 api_instance = ChatPanel::ContextApi.new
 context_request = ChatPanel::ContextRequest.new({query: 'query_example'}) # ContextRequest | 
+opts = {
+  x_chat_panel_sources: 'mine-only' # String | Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one.
+}
 
 begin
   # One search across every knowledge provider — ranked across sources, packed to max_tokens, each passage saying where it came from.
-  result = api_instance.context_search(context_request)
+  result = api_instance.context_search(context_request, opts)
   p result
 rescue ChatPanel::ApiError => e
   puts "Error when calling ContextApi->context_search: #{e}"
@@ -257,12 +260,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<ContextResponse>, Integer, Hash)> context_search_with_http_info(context_request)
+> <Array(<ContextResponse>, Integer, Hash)> context_search_with_http_info(context_request, opts)
 
 ```ruby
 begin
   # One search across every knowledge provider — ranked across sources, packed to max_tokens, each passage saying where it came from.
-  data, status_code, headers = api_instance.context_search_with_http_info(context_request)
+  data, status_code, headers = api_instance.context_search_with_http_info(context_request, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <ContextResponse>
@@ -276,6 +279,7 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **context_request** | [**ContextRequest**](ContextRequest.md) |  |  |
+| **x_chat_panel_sources** | **String** | Whose information this request may reach (gateway 0.245.0+): &#x60;mine-only&#x60; — the person&#39;s own material, nothing online; &#x60;mine-first&#x60; — the default; &#x60;web-first&#x60;. Absent, or a value the gateway does not know, is the person&#39;s own setting (unset: &#x60;mine-first&#x60;; a setting that cannot be read: &#x60;mine-only&#x60;). Any caller may narrow one request to &#x60;mine-only&#x60;. &#x60;mine-first&#x60; and &#x60;web-first&#x60; reopen the web the person closed only from the person&#39;s own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is &#x60;mine-only&#x60;. Nothing a request asks is kept for the next one. | [optional] |
 
 ### Return type
 

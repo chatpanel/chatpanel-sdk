@@ -521,9 +521,15 @@ export 'package:chatpanel/src/model/video_transcript_request.dart';
 export 'package:chatpanel/src/model/video_transcript_response.dart';
 export 'package:chatpanel/src/model/video_transcript_running.dart';
 export 'package:chatpanel/src/model/voice_embed200_response.dart';
+export 'package:chatpanel/src/model/web_search_inquiry.dart';
+export 'package:chatpanel/src/model/web_search_inquiry_agree_inner.dart';
+export 'package:chatpanel/src/model/web_search_inquiry_differ_inner.dart';
+export 'package:chatpanel/src/model/web_search_inquiry_differ_inner_values_inner.dart';
+export 'package:chatpanel/src/model/web_search_inquiry_findings_inner.dart';
 export 'package:chatpanel/src/model/web_search_request.dart';
 export 'package:chatpanel/src/model/web_search_response.dart';
 export 'package:chatpanel/src/model/web_search_response_fanout.dart';
+export 'package:chatpanel/src/model/web_search_response_page.dart';
 export 'package:chatpanel/src/model/web_search_result.dart';
 export 'package:chatpanel/src/model/who_am_i.dart';
 

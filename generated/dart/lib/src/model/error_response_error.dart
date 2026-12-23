@@ -15,8 +15,8 @@ part 'error_response_error.g.dart';
 ///
 /// Properties:
 /// * [message] 
-/// * [type] - A stable machine word — `not_found`, `invalid_request`, `unavailable`, `auth`, `policy`, …
-/// * [code] - A finer word when there is one — `agent_lane_token_required`, `org_policy`, `name_detection_failed`.
+/// * [type] - A stable machine word — `not_found`, `invalid_request`, `unavailable`, `auth`, `policy`, `sources_mine_only`, …
+/// * [code] - A finer word when there is one — `agent_lane_token_required`, `org_policy`, `name_detection_failed`, `sources-mine-only`.
 /// * [reason] - With `name_detection_failed`: why — `error`, `timeout`, `starting`, `not-running`.
 @BuiltValue()
 abstract class ErrorResponseError implements Built<ErrorResponseError, ErrorResponseErrorBuilder> {

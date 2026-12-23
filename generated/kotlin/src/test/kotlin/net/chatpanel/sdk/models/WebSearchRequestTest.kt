@@ -87,5 +87,11 @@ class WebSearchRequestTest : ShouldSpec() {
             //modelInstance.fanout shouldBe ("TODO")
         }
 
+        // to test the property `deep` - Research the question: asked a few ways, the top pages read in full, one link followed from an index page, a second round when the pages do not answer. `read` is ignored and `budgetMs` is the whole pass's budget (45 000 ms when absent). Since gateway 0.245.0; an older gateway ignores it.
+        should("test deep") {
+            // uncomment below to test the property
+            //modelInstance.deep shouldBe ("TODO")
+        }
+
     }
 }

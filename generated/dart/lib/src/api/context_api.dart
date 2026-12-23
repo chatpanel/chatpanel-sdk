@@ -299,10 +299,11 @@ class ContextApi {
   }
 
   /// One search across every knowledge provider — ranked across sources, packed to max_tokens, each passage saying where it came from.
-  /// &#x60;sources&#x60; picks the providers: &#x60;kb:*&#x60; (every base, the default), &#x60;kb:&lt;id&gt;&#x60;, &#x60;web&#x60;, &#x60;web:&lt;api&gt;&#x60; (a search API the person added, e.g. &#x60;web:brave&#x60;), &#x60;bedrock:&lt;id&gt;&#x60;, &#x60;gw:&lt;id&gt;&#x60; (another ChatPanel gateway) or &#x60;gw:&lt;id&gt;:kb:&lt;base&gt;&#x60;. Every provider is asked in parallel with its own deadline; the answers are normalized, deduplicated, fused by rank across providers (their scores are not comparable), reordered by the gateway&#39;s reranker when it answers, and packed greedily to &#x60;max_tokens&#x60;. &#x60;providers&#x60; says, per provider, how long it took, how many passages it gave and why it did not answer. A REMOTE provider gets the query after the deterministic redaction and is not asked when redaction fails; a gateway the person marked &#x60;trusted&#x60; gets it as typed. A caller without the token reaches the bases its grants allow and the web search, never a provider that spends the person&#39;s cloud account. 
+  /// &#x60;sources&#x60; picks the providers: &#x60;kb:*&#x60; (every base, the default), &#x60;kb:&lt;id&gt;&#x60;, &#x60;web&#x60;, &#x60;web:&lt;api&gt;&#x60; (a search API the person added, e.g. &#x60;web:brave&#x60;), &#x60;bedrock:&lt;id&gt;&#x60;, &#x60;gw:&lt;id&gt;&#x60; (another ChatPanel gateway) or &#x60;gw:&lt;id&gt;:kb:&lt;base&gt;&#x60;. Every provider is asked in parallel with its own deadline; the answers are normalized, deduplicated, fused by rank across providers (their scores are not comparable), reordered by the gateway&#39;s reranker when it answers, and packed greedily to &#x60;max_tokens&#x60;. &#x60;providers&#x60; says, per provider, how long it took, how many passages it gave and why it did not answer. A REMOTE provider gets the query after the deterministic redaction and is not asked when redaction fails; a gateway the person marked &#x60;trusted&#x60; gets it as typed. A caller without the token reaches the bases its grants allow and the web search, never a provider that spends the person&#39;s cloud account.  Under \&quot;My material only\&quot; (gateway 0.245.0+, see &#x60;X-ChatPanel-Sources&#x60;) this route still answers 200 from the person&#39;s own bases: a web source (&#x60;web&#x60;, &#x60;web:&lt;api&gt;&#x60;) is not asked, gives no passage, and its row in &#x60;providers&#x60; carries the reason in &#x60;error&#x60;. 
   ///
   /// Parameters:
   /// * [contextRequest] 
+  /// * [xChatPanelSources] - Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -314,6 +315,7 @@ class ContextApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<ContextResponse>> contextSearch({ 
     required ContextRequest contextRequest,
+    String? xChatPanelSources,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -325,6 +327,7 @@ class ContextApi {
     final _options = Options(
       method: r'POST',
       headers: <String, dynamic>{
+        if (xChatPanelSources != null) r'X-ChatPanel-Sources': xChatPanelSources,
         ...?headers,
       },
       extra: <String, dynamic>{

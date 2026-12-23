@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **Provider** | Pointer to **string** | One of the providers &#x60;GET /v1/capabilities&#x60; lists for &#x60;search&#x60;; 404 otherwise. | [optional] 
 **BudgetMs** | Pointer to **float32** |  | [optional] 
 **Fanout** | Pointer to **string** | Ask several engines at once for this search: &#x60;auto&#x60; (when it pays — a question about today, a slow engine, a weak answer), &#x60;always&#x60;, &#x60;never&#x60;. Default: the person&#39;s setting (Auto). Since gateway 0.233.0. | [optional] 
+**Deep** | Pointer to **bool** | Research the question: asked a few ways, the top pages read in full, one link followed from an index page, a second round when the pages do not answer. &#x60;read&#x60; is ignored and &#x60;budgetMs&#x60; is the whole pass&#39;s budget (45 000 ms when absent). Since gateway 0.245.0; an older gateway ignores it. | [optional] 
 
 ## Methods
 
@@ -252,6 +253,31 @@ SetFanout sets Fanout field to given value.
 `func (o *WebSearchRequest) HasFanout() bool`
 
 HasFanout returns a boolean if a field has been set.
+
+### GetDeep
+
+`func (o *WebSearchRequest) GetDeep() bool`
+
+GetDeep returns the Deep field if non-nil, zero value otherwise.
+
+### GetDeepOk
+
+`func (o *WebSearchRequest) GetDeepOk() (*bool, bool)`
+
+GetDeepOk returns a tuple with the Deep field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeep
+
+`func (o *WebSearchRequest) SetDeep(v bool)`
+
+SetDeep sets Deep field to given value.
+
+### HasDeep
+
+`func (o *WebSearchRequest) HasDeep() bool`
+
+HasDeep returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

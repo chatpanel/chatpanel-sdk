@@ -276,10 +276,29 @@ open class ContextApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
     }
 
     /**
+     * enum for parameter xChatPanelSources
+     */
+     enum class XChatPanelSourcesContextSearch(val value: kotlin.String) {
+         @Json(name = "mine-only") mineMinusOnly("mine-only"),
+         @Json(name = "mine-first") mineMinusFirst("mine-first"),
+         @Json(name = "web-first") webMinusFirst("web-first");
+
+        /**
+         * Override [toString()] to avoid using the enum variable name as the value, and instead use
+         * the actual value defined in the API spec file.
+         *
+         * This solves a problem when the variable name and its value are different, and ensures that
+         * the client sends the correct enum values to the server always.
+         */
+        override fun toString(): kotlin.String = "$value"
+     }
+
+    /**
      * POST /v1/context
      * One search across every knowledge provider — ranked across sources, packed to max_tokens, each passage saying where it came from.
-     * &#x60;sources&#x60; picks the providers: &#x60;kb:*&#x60; (every base, the default), &#x60;kb:&lt;id&gt;&#x60;, &#x60;web&#x60;, &#x60;web:&lt;api&gt;&#x60; (a search API the person added, e.g. &#x60;web:brave&#x60;), &#x60;bedrock:&lt;id&gt;&#x60;, &#x60;gw:&lt;id&gt;&#x60; (another ChatPanel gateway) or &#x60;gw:&lt;id&gt;:kb:&lt;base&gt;&#x60;. Every provider is asked in parallel with its own deadline; the answers are normalized, deduplicated, fused by rank across providers (their scores are not comparable), reordered by the gateway&#39;s reranker when it answers, and packed greedily to &#x60;max_tokens&#x60;. &#x60;providers&#x60; says, per provider, how long it took, how many passages it gave and why it did not answer. A REMOTE provider gets the query after the deterministic redaction and is not asked when redaction fails; a gateway the person marked &#x60;trusted&#x60; gets it as typed. A caller without the token reaches the bases its grants allow and the web search, never a provider that spends the person&#39;s cloud account. 
+     * &#x60;sources&#x60; picks the providers: &#x60;kb:*&#x60; (every base, the default), &#x60;kb:&lt;id&gt;&#x60;, &#x60;web&#x60;, &#x60;web:&lt;api&gt;&#x60; (a search API the person added, e.g. &#x60;web:brave&#x60;), &#x60;bedrock:&lt;id&gt;&#x60;, &#x60;gw:&lt;id&gt;&#x60; (another ChatPanel gateway) or &#x60;gw:&lt;id&gt;:kb:&lt;base&gt;&#x60;. Every provider is asked in parallel with its own deadline; the answers are normalized, deduplicated, fused by rank across providers (their scores are not comparable), reordered by the gateway&#39;s reranker when it answers, and packed greedily to &#x60;max_tokens&#x60;. &#x60;providers&#x60; says, per provider, how long it took, how many passages it gave and why it did not answer. A REMOTE provider gets the query after the deterministic redaction and is not asked when redaction fails; a gateway the person marked &#x60;trusted&#x60; gets it as typed. A caller without the token reaches the bases its grants allow and the web search, never a provider that spends the person&#39;s cloud account.  Under \&quot;My material only\&quot; (gateway 0.245.0+, see &#x60;X-ChatPanel-Sources&#x60;) this route still answers 200 from the person&#39;s own bases: a web source (&#x60;web&#x60;, &#x60;web:&lt;api&gt;&#x60;) is not asked, gives no passage, and its row in &#x60;providers&#x60; carries the reason in &#x60;error&#x60;. 
      * @param contextRequest 
+     * @param xChatPanelSources Whose information this request may reach (gateway 0.245.0+): &#x60;mine-only&#x60; — the person&#39;s own material, nothing online; &#x60;mine-first&#x60; — the default; &#x60;web-first&#x60;. Absent, or a value the gateway does not know, is the person&#39;s own setting (unset: &#x60;mine-first&#x60;; a setting that cannot be read: &#x60;mine-only&#x60;). Any caller may narrow one request to &#x60;mine-only&#x60;. &#x60;mine-first&#x60; and &#x60;web-first&#x60; reopen the web the person closed only from the person&#39;s own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is &#x60;mine-only&#x60;. Nothing a request asks is kept for the next one. (optional)
      * @return ContextResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
@@ -289,8 +308,8 @@ open class ContextApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun contextSearch(contextRequest: ContextRequest) : ContextResponse {
-        val localVarResponse = contextSearchWithHttpInfo(contextRequest = contextRequest)
+    fun contextSearch(contextRequest: ContextRequest, xChatPanelSources: XChatPanelSourcesContextSearch? = null) : ContextResponse {
+        val localVarResponse = contextSearchWithHttpInfo(contextRequest = contextRequest, xChatPanelSources = xChatPanelSources)
 
         return when (localVarResponse.responseType) {
             ResponseType.Success -> (localVarResponse as Success<*>).data as ContextResponse
@@ -310,16 +329,17 @@ open class ContextApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
     /**
      * POST /v1/context
      * One search across every knowledge provider — ranked across sources, packed to max_tokens, each passage saying where it came from.
-     * &#x60;sources&#x60; picks the providers: &#x60;kb:*&#x60; (every base, the default), &#x60;kb:&lt;id&gt;&#x60;, &#x60;web&#x60;, &#x60;web:&lt;api&gt;&#x60; (a search API the person added, e.g. &#x60;web:brave&#x60;), &#x60;bedrock:&lt;id&gt;&#x60;, &#x60;gw:&lt;id&gt;&#x60; (another ChatPanel gateway) or &#x60;gw:&lt;id&gt;:kb:&lt;base&gt;&#x60;. Every provider is asked in parallel with its own deadline; the answers are normalized, deduplicated, fused by rank across providers (their scores are not comparable), reordered by the gateway&#39;s reranker when it answers, and packed greedily to &#x60;max_tokens&#x60;. &#x60;providers&#x60; says, per provider, how long it took, how many passages it gave and why it did not answer. A REMOTE provider gets the query after the deterministic redaction and is not asked when redaction fails; a gateway the person marked &#x60;trusted&#x60; gets it as typed. A caller without the token reaches the bases its grants allow and the web search, never a provider that spends the person&#39;s cloud account. 
+     * &#x60;sources&#x60; picks the providers: &#x60;kb:*&#x60; (every base, the default), &#x60;kb:&lt;id&gt;&#x60;, &#x60;web&#x60;, &#x60;web:&lt;api&gt;&#x60; (a search API the person added, e.g. &#x60;web:brave&#x60;), &#x60;bedrock:&lt;id&gt;&#x60;, &#x60;gw:&lt;id&gt;&#x60; (another ChatPanel gateway) or &#x60;gw:&lt;id&gt;:kb:&lt;base&gt;&#x60;. Every provider is asked in parallel with its own deadline; the answers are normalized, deduplicated, fused by rank across providers (their scores are not comparable), reordered by the gateway&#39;s reranker when it answers, and packed greedily to &#x60;max_tokens&#x60;. &#x60;providers&#x60; says, per provider, how long it took, how many passages it gave and why it did not answer. A REMOTE provider gets the query after the deterministic redaction and is not asked when redaction fails; a gateway the person marked &#x60;trusted&#x60; gets it as typed. A caller without the token reaches the bases its grants allow and the web search, never a provider that spends the person&#39;s cloud account.  Under \&quot;My material only\&quot; (gateway 0.245.0+, see &#x60;X-ChatPanel-Sources&#x60;) this route still answers 200 from the person&#39;s own bases: a web source (&#x60;web&#x60;, &#x60;web:&lt;api&gt;&#x60;) is not asked, gives no passage, and its row in &#x60;providers&#x60; carries the reason in &#x60;error&#x60;. 
      * @param contextRequest 
+     * @param xChatPanelSources Whose information this request may reach (gateway 0.245.0+): &#x60;mine-only&#x60; — the person&#39;s own material, nothing online; &#x60;mine-first&#x60; — the default; &#x60;web-first&#x60;. Absent, or a value the gateway does not know, is the person&#39;s own setting (unset: &#x60;mine-first&#x60;; a setting that cannot be read: &#x60;mine-only&#x60;). Any caller may narrow one request to &#x60;mine-only&#x60;. &#x60;mine-first&#x60; and &#x60;web-first&#x60; reopen the web the person closed only from the person&#39;s own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is &#x60;mine-only&#x60;. Nothing a request asks is kept for the next one. (optional)
      * @return ApiResponse<ContextResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun contextSearchWithHttpInfo(contextRequest: ContextRequest) : ApiResponse<ContextResponse?> {
-        val localVariableConfig = contextSearchRequestConfig(contextRequest = contextRequest)
+    fun contextSearchWithHttpInfo(contextRequest: ContextRequest, xChatPanelSources: XChatPanelSourcesContextSearch?) : ApiResponse<ContextResponse?> {
+        val localVariableConfig = contextSearchRequestConfig(contextRequest = contextRequest, xChatPanelSources = xChatPanelSources)
 
         return request<ContextRequest, ContextResponse>(
             localVariableConfig
@@ -330,14 +350,16 @@ open class ContextApi(basePath: kotlin.String = defaultBasePath, client: Call.Fa
      * To obtain the request config of the operation contextSearch
      *
      * @param contextRequest 
+     * @param xChatPanelSources Whose information this request may reach (gateway 0.245.0+): &#x60;mine-only&#x60; — the person&#39;s own material, nothing online; &#x60;mine-first&#x60; — the default; &#x60;web-first&#x60;. Absent, or a value the gateway does not know, is the person&#39;s own setting (unset: &#x60;mine-first&#x60;; a setting that cannot be read: &#x60;mine-only&#x60;). Any caller may narrow one request to &#x60;mine-only&#x60;. &#x60;mine-first&#x60; and &#x60;web-first&#x60; reopen the web the person closed only from the person&#39;s own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is &#x60;mine-only&#x60;. Nothing a request asks is kept for the next one. (optional)
      * @return RequestConfig
      */
-    fun contextSearchRequestConfig(contextRequest: ContextRequest) : RequestConfig<ContextRequest> {
+    fun contextSearchRequestConfig(contextRequest: ContextRequest, xChatPanelSources: XChatPanelSourcesContextSearch?) : RequestConfig<ContextRequest> {
         val localVariableBody = contextRequest
         val localVariableQuery: MultiValueMap = mutableMapOf()
         val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
         localVariableHeaders["Content-Type"] = "application/json"
         localVariableHeaders["Accept"] = "application/json"
+        xChatPanelSources?.apply { localVariableHeaders["X-ChatPanel-Sources"] = this.toString() }
 
         return RequestConfig(
             method = RequestMethod.POST,

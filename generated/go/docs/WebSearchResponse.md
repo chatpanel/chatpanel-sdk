@@ -15,6 +15,10 @@ Name | Type | Description | Notes
 **Ms** | **float32** |  | 
 **Trail** | Pointer to [**SearchTrail**](SearchTrail.md) |  | [optional] 
 **Fanout** | Pointer to [**WebSearchResponseFanout**](WebSearchResponseFanout.md) |  | [optional] 
+**Page** | Pointer to [**WebSearchResponsePage**](WebSearchResponsePage.md) |  | [optional] 
+**Lead** | Pointer to **string** | A researched search (&#x60;deep&#x60;, gateway 0.245.0+): how many searches were run and pages read, and how the sources are to be treated — the gateway&#39;s own words, for a caller to put OUTSIDE whatever it marks as page text. | [optional] 
+**Compare** | Pointer to **string** | A researched search: one line per figure that more than one source states, and per figure that differs between sources, each with its source&#39;s rank. Absent when there is nothing to compare. Since gateway 0.245.0. | [optional] 
+**Inquiry** | Pointer to [**WebSearchInquiry**](WebSearchInquiry.md) | Present on a researched search (&#x60;deep&#x60;) only. Since gateway 0.245.0. | [optional] 
 
 ## Methods
 
@@ -294,6 +298,106 @@ SetFanout sets Fanout field to given value.
 `func (o *WebSearchResponse) HasFanout() bool`
 
 HasFanout returns a boolean if a field has been set.
+
+### GetPage
+
+`func (o *WebSearchResponse) GetPage() WebSearchResponsePage`
+
+GetPage returns the Page field if non-nil, zero value otherwise.
+
+### GetPageOk
+
+`func (o *WebSearchResponse) GetPageOk() (*WebSearchResponsePage, bool)`
+
+GetPageOk returns a tuple with the Page field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPage
+
+`func (o *WebSearchResponse) SetPage(v WebSearchResponsePage)`
+
+SetPage sets Page field to given value.
+
+### HasPage
+
+`func (o *WebSearchResponse) HasPage() bool`
+
+HasPage returns a boolean if a field has been set.
+
+### GetLead
+
+`func (o *WebSearchResponse) GetLead() string`
+
+GetLead returns the Lead field if non-nil, zero value otherwise.
+
+### GetLeadOk
+
+`func (o *WebSearchResponse) GetLeadOk() (*string, bool)`
+
+GetLeadOk returns a tuple with the Lead field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLead
+
+`func (o *WebSearchResponse) SetLead(v string)`
+
+SetLead sets Lead field to given value.
+
+### HasLead
+
+`func (o *WebSearchResponse) HasLead() bool`
+
+HasLead returns a boolean if a field has been set.
+
+### GetCompare
+
+`func (o *WebSearchResponse) GetCompare() string`
+
+GetCompare returns the Compare field if non-nil, zero value otherwise.
+
+### GetCompareOk
+
+`func (o *WebSearchResponse) GetCompareOk() (*string, bool)`
+
+GetCompareOk returns a tuple with the Compare field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCompare
+
+`func (o *WebSearchResponse) SetCompare(v string)`
+
+SetCompare sets Compare field to given value.
+
+### HasCompare
+
+`func (o *WebSearchResponse) HasCompare() bool`
+
+HasCompare returns a boolean if a field has been set.
+
+### GetInquiry
+
+`func (o *WebSearchResponse) GetInquiry() WebSearchInquiry`
+
+GetInquiry returns the Inquiry field if non-nil, zero value otherwise.
+
+### GetInquiryOk
+
+`func (o *WebSearchResponse) GetInquiryOk() (*WebSearchInquiry, bool)`
+
+GetInquiryOk returns a tuple with the Inquiry field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInquiry
+
+`func (o *WebSearchResponse) SetInquiry(v WebSearchInquiry)`
+
+SetInquiry sets Inquiry field to given value.
+
+### HasInquiry
+
+`func (o *WebSearchResponse) HasInquiry() bool`
+
+HasInquiry returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

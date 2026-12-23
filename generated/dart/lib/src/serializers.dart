@@ -496,9 +496,15 @@ import 'package:chatpanel/src/model/video_transcript_request.dart';
 import 'package:chatpanel/src/model/video_transcript_response.dart';
 import 'package:chatpanel/src/model/video_transcript_running.dart';
 import 'package:chatpanel/src/model/voice_embed200_response.dart';
+import 'package:chatpanel/src/model/web_search_inquiry.dart';
+import 'package:chatpanel/src/model/web_search_inquiry_agree_inner.dart';
+import 'package:chatpanel/src/model/web_search_inquiry_differ_inner.dart';
+import 'package:chatpanel/src/model/web_search_inquiry_differ_inner_values_inner.dart';
+import 'package:chatpanel/src/model/web_search_inquiry_findings_inner.dart';
 import 'package:chatpanel/src/model/web_search_request.dart';
 import 'package:chatpanel/src/model/web_search_response.dart';
 import 'package:chatpanel/src/model/web_search_response_fanout.dart';
+import 'package:chatpanel/src/model/web_search_response_page.dart';
 import 'package:chatpanel/src/model/web_search_result.dart';
 import 'package:chatpanel/src/model/who_am_i.dart';
 
@@ -987,9 +993,15 @@ part 'serializers.g.dart';
   VideoTranscriptResponse,
   VideoTranscriptRunning,
   VoiceEmbed200Response,
+  WebSearchInquiry,
+  WebSearchInquiryAgreeInner,
+  WebSearchInquiryDifferInner,
+  WebSearchInquiryDifferInnerValuesInner,
+  WebSearchInquiryFindingsInner,
   WebSearchRequest,
   WebSearchResponse,
   WebSearchResponseFanout,
+  WebSearchResponsePage,
   WebSearchResult,
   WhoAmI,
 ])
@@ -1065,6 +1077,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbScoreRequestKnownInner)]),
         () => ListBuilder<KbScoreRequestKnownInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(WebSearchInquiryDifferInner)]),
+        () => ListBuilder<WebSearchInquiryDifferInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltMap, [FullType(String), FullType.nullable(String)]),
@@ -1319,6 +1335,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<FusionListFusionsInner>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(WebSearchInquiryAgreeInner)]),
+        () => ListBuilder<WebSearchInquiryAgreeInner>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbCardStripInner)]),
         () => ListBuilder<KbCardStripInner>(),
       )
@@ -1329,6 +1349,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(RuntimePluginsRefusedInner)]),
         () => ListBuilder<RuntimePluginsRefusedInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(WebSearchInquiryDifferInnerValuesInner)]),
+        () => ListBuilder<WebSearchInquiryDifferInnerValuesInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(TranscriptionSegmentsInner)]),
@@ -1361,6 +1385,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbKnownValue)]),
         () => ListBuilder<KbKnownValue>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(WebSearchInquiryFindingsInner)]),
+        () => ListBuilder<WebSearchInquiryFindingsInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbAddResponseUnchangedInner)]),

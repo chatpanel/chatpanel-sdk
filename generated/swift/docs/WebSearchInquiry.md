@@ -1,0 +1,21 @@
+# WebSearchInquiry
+
+## Properties
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**queries** | **[String]** | Every query that was asked, in order — the question as written first. | 
+**rounds** | **Int** | Rounds of searching and reading. | [optional] 
+**read** | **Int** | Pages opened and read (&#x60;full&#x60;, &#x60;parts&#x60; or &#x60;cut&#x60;). | 
+**hops** | **Int** | Pages reached by following one link from an index page. | [optional] 
+**covered** | **Bool** | Whether what was read carries the question — the model&#39;s verdict when there is one, else the rule&#39;s (the share of the question&#39;s words the pages read carry). | [optional] 
+**verdict** | **String** | &#x60;yes&#x60;, &#x60;partly&#x60; or &#x60;no&#x60; when a model on the host judged the pages; empty when none did. The gateway&#39;s own route asks no model (0.245.x): empty. | [optional] 
+**share** | **Double** | The share of the question&#39;s words the pages read carry. Absent when nothing came back. | [optional] 
+**agree** | [WebSearchInquiryAgreeInner] | Figures the question is about that two or more sources state. | [optional] 
+**differ** | [WebSearchInquiryDifferInner] | One unit with different values across sources — offered to be checked, never settled here. | [optional] 
+**findings** | [WebSearchInquiryFindingsInner] | What the inbound cleaner met in the pages, by code and count only — never the text. | [optional] 
+**flagged** | **Int** | How many times the cleaner found text addressed to an assistant rather than a reader (the &#x60;addressed-to-assistant&#x60; finding). The text is still returned, as data. | [optional] 
+**ms** | **Double** |  | [optional] 
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

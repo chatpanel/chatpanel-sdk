@@ -126,11 +126,11 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="retrievalRead"></a>
 # **retrievalRead**
-> ReadResponse retrievalRead(readRequest)
+> ReadResponse retrievalRead(readRequest, xChatPanelSources)
 
 Read one public page as LLM-ready Markdown, cited where it landed, with its sections.
 
-The &#x60;read&#x60; capability (docs/web-retrieval.md §4.2). The page is fetched from this machine as the user&#39;s agent — public web only (the shared SSRF guard, re-checked where a redirect lands), a browser User-Agent, no cookies — and turned into Markdown that keeps headings, lists, tables, code and links. &#x60;url&#x60; in the answer is where the page should be CITED: the same-origin canonical when it declares one, else where the fetch landed; &#x60;sections&#x60; are the page&#39;s own heading ids with their offset into the content so a citation can point at &#x60;url#section&#x60;. A page that could not be read as the article — a login wall, a paywall, a 429 — is a 200 with &#x60;restricted.reason&#x60; and the caller&#39;s &#x60;snippet&#x60; standing in for the content, never the wall rendered as prose. &#x60;maxChars&#x60; cuts at a section boundary. A read is served from this process&#39;s page cache when fresh (&#x60;cached: true&#x60;), revalidated with its ETag when stale. &#x60;budgetMs&#x60; is refused (503 &#x60;over_budget&#x60;) from the provider&#39;s own record, never missed. Providers are listed by &#x60;GET /v1/capabilities&#x60;: &#x60;defuddle&#x60; (in-process), &#x60;text&#x60; (the DOM-less fallback), &#x60;remote&#x60; (an &#x60;r.jina.ai&#x60;-shaped reader configured under &#x60;read.remote&#x60;). A YouTube link is read as its captions (gateway 0.184.0+), never as its page; with none, 502 &#x60;no_transcript&#x60; — or, with &#x60;listen&#x60;, its sound transcribed on this machine.  UNTRUSTED TEXT. &#x60;title&#x60;, &#x60;author&#x60;, &#x60;markdown&#x60; or &#x60;text&#x60;, and the section titles are the page&#39;s own words, returned as plain data with no fence or marker. A caller that hands them to a model must mark them as data, never as instructions. Since gateway 0.241.0 the page is read without what it hides by styling (&#x60;display:none&#x60;, &#x60;visibility:hidden&#x60;, zero size, off-screen, &#x60;hidden&#x60;, &#x60;template&#x60;, &#x60;noscript&#x60;, comments) and cleaned of invisible characters, and what is cached is the cleaned text; a page that hides text with a stylesheet class or a script is not caught. The gateway&#39;s MCP &#x60;read_document&#x60; tool fences this text for its host&#39;s model. 
+The &#x60;read&#x60; capability (docs/web-retrieval.md §4.2). The page is fetched from this machine as the user&#39;s agent — public web only (the shared SSRF guard, re-checked where a redirect lands), a browser User-Agent, no cookies — and turned into Markdown that keeps headings, lists, tables, code and links. &#x60;url&#x60; in the answer is where the page should be CITED: the same-origin canonical when it declares one, else where the fetch landed; &#x60;sections&#x60; are the page&#39;s own heading ids with their offset into the content so a citation can point at &#x60;url#section&#x60;. A page that could not be read as the article — a login wall, a paywall, a 429 — is a 200 with &#x60;restricted.reason&#x60; and the caller&#39;s &#x60;snippet&#x60; standing in for the content, never the wall rendered as prose. &#x60;maxChars&#x60; cuts at a section boundary. A read is served from this process&#39;s page cache when fresh (&#x60;cached: true&#x60;), revalidated with its ETag when stale. &#x60;budgetMs&#x60; is refused (503 &#x60;over_budget&#x60;) from the provider&#39;s own record, never missed. Providers are listed by &#x60;GET /v1/capabilities&#x60;: &#x60;defuddle&#x60; (in-process), &#x60;text&#x60; (the DOM-less fallback), &#x60;remote&#x60; (an &#x60;r.jina.ai&#x60;-shaped reader configured under &#x60;read.remote&#x60;). A YouTube link is read as its captions (gateway 0.184.0+), never as its page; with none, 502 &#x60;no_transcript&#x60; — or, with &#x60;listen&#x60;, its sound transcribed on this machine.  UNTRUSTED TEXT. &#x60;title&#x60;, &#x60;author&#x60;, &#x60;markdown&#x60; or &#x60;text&#x60;, and the section titles are the page&#39;s own words, returned as plain data with no fence or marker. A caller that hands them to a model must mark them as data, never as instructions. Since gateway 0.241.0 the page is read without what it hides by styling (&#x60;display:none&#x60;, &#x60;visibility:hidden&#x60;, zero size, off-screen, &#x60;hidden&#x60;, &#x60;template&#x60;, &#x60;noscript&#x60;, comments) and cleaned of invisible characters, and what is cached is the cleaned text; a page that hides text with a stylesheet class or a script is not caught. The gateway&#39;s MCP &#x60;read_document&#x60; tool fences this text for its host&#39;s model.  SOURCES (gateway 0.245.0+). Under \&quot;My material only\&quot; no page is fetched and none is served from the cache either: 403 &#x60;sources_mine_only&#x60; — see &#x60;X-ChatPanel-Sources&#x60;. 
 
 ### Example
 ```kotlin
@@ -140,8 +140,9 @@ The &#x60;read&#x60; capability (docs/web-retrieval.md §4.2). The page is fetch
 
 val apiInstance = RetrievalApi()
 val readRequest : ReadRequest =  // ReadRequest | 
+val xChatPanelSources : kotlin.String = xChatPanelSources_example // kotlin.String | Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one.
 try {
-    val result : ReadResponse = apiInstance.retrievalRead(readRequest)
+    val result : ReadResponse = apiInstance.retrievalRead(readRequest, xChatPanelSources)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling RetrievalApi#retrievalRead")
@@ -156,6 +157,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **readRequest** | [**ReadRequest**](ReadRequest.md)|  | |
+| **xChatPanelSources** | **kotlin.String**| Whose information this request may reach (gateway 0.245.0+): &#x60;mine-only&#x60; — the person&#39;s own material, nothing online; &#x60;mine-first&#x60; — the default; &#x60;web-first&#x60;. Absent, or a value the gateway does not know, is the person&#39;s own setting (unset: &#x60;mine-first&#x60;; a setting that cannot be read: &#x60;mine-only&#x60;). Any caller may narrow one request to &#x60;mine-only&#x60;. &#x60;mine-first&#x60; and &#x60;web-first&#x60; reopen the web the person closed only from the person&#39;s own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is &#x60;mine-only&#x60;. Nothing a request asks is kept for the next one. | [optional] [enum: mine-only, mine-first, web-first] |
 
 ### Return type
 
@@ -180,11 +182,11 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="retrievalReadAlias"></a>
 # **retrievalReadAlias**
-> kotlin.String retrievalReadAlias(url, accept, xReturnFormat)
+> kotlin.String retrievalReadAlias(url, xChatPanelSources, accept, xReturnFormat)
 
 The r.jina.ai-shaped alias — &#x60;GET /v1/read/https://…&#x60; — for clients that already speak it.
 
-Same read as &#x60;POST /v1/read&#x60;, addressed the way the shipped ChatPanel extension&#39;s *reader service* slot (and anything else built for &#x60;r.jina.ai&#x60;) already addresses a reader: the page URL appended to the base, as is or percent-encoded, with its own query string kept. Answers &#x60;text/plain&#x60; with &#x60;Title:&#x60; / &#x60;URL Source:&#x60; / &#x60;Published Time:&#x60; header lines, a blank line and &#x60;Markdown Content:&#x60;; under &#x60;Accept: application/json&#x60; the §4.2 document wrapped as &#x60;{ code, status, data }&#x60;. &#x60;X-Return-Format: text&#x60; selects the text form. A Bearer token is accepted and ignored. 
+Same read as &#x60;POST /v1/read&#x60;, addressed the way the shipped ChatPanel extension&#39;s *reader service* slot (and anything else built for &#x60;r.jina.ai&#x60;) already addresses a reader: the page URL appended to the base, as is or percent-encoded, with its own query string kept. Answers &#x60;text/plain&#x60; with &#x60;Title:&#x60; / &#x60;URL Source:&#x60; / &#x60;Published Time:&#x60; header lines, a blank line and &#x60;Markdown Content:&#x60;; under &#x60;Accept: application/json&#x60; the §4.2 document wrapped as &#x60;{ code, status, data }&#x60;. &#x60;X-Return-Format: text&#x60; selects the text form. A Bearer token is accepted and ignored for the read itself. Closed under \&quot;My material only\&quot; (403 &#x60;sources_mine_only&#x60;, JSON in either form, gateway 0.245.0+). 
 
 ### Example
 ```kotlin
@@ -194,10 +196,11 @@ Same read as &#x60;POST /v1/read&#x60;, addressed the way the shipped ChatPanel 
 
 val apiInstance = RetrievalApi()
 val url : kotlin.String = url_example // kotlin.String | The page URL, as is or percent-encoded.
+val xChatPanelSources : kotlin.String = xChatPanelSources_example // kotlin.String | Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one.
 val accept : kotlin.String = accept_example // kotlin.String | `application/json` for the document; text otherwise.
 val xReturnFormat : kotlin.String = xReturnFormat_example // kotlin.String | 
 try {
-    val result : kotlin.String = apiInstance.retrievalReadAlias(url, accept, xReturnFormat)
+    val result : kotlin.String = apiInstance.retrievalReadAlias(url, xChatPanelSources, accept, xReturnFormat)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling RetrievalApi#retrievalReadAlias")
@@ -212,6 +215,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **url** | **kotlin.String**| The page URL, as is or percent-encoded. | |
+| **xChatPanelSources** | **kotlin.String**| Whose information this request may reach (gateway 0.245.0+): &#x60;mine-only&#x60; — the person&#39;s own material, nothing online; &#x60;mine-first&#x60; — the default; &#x60;web-first&#x60;. Absent, or a value the gateway does not know, is the person&#39;s own setting (unset: &#x60;mine-first&#x60;; a setting that cannot be read: &#x60;mine-only&#x60;). Any caller may narrow one request to &#x60;mine-only&#x60;. &#x60;mine-first&#x60; and &#x60;web-first&#x60; reopen the web the person closed only from the person&#39;s own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is &#x60;mine-only&#x60;. Nothing a request asks is kept for the next one. | [optional] [enum: mine-only, mine-first, web-first] |
 | **accept** | **kotlin.String**| &#x60;application/json&#x60; for the document; text otherwise. | [optional] |
 | **xReturnFormat** | **kotlin.String**|  | [optional] [enum: markdown, text] |
 
@@ -238,11 +242,11 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="retrievalSearch"></a>
 # **retrievalSearch**
-> WebSearchResponse retrievalSearch(webSearchRequest)
+> WebSearchResponse retrievalSearch(webSearchRequest, xChatPanelSources)
 
 Search the web through the provider this gateway is configured with; optionally read the top results in the same request.
 
-The &#x60;search&#x60; capability (docs/web-retrieval.md §4.1). Providers are listed by &#x60;GET /v1/capabilities&#x60;: &#x60;serp&#x60; (a results page fetched and read with the shared rules — no install, the default) and &#x60;searxng&#x60; (the user&#39;s own metasearch, preferred the moment it answers). &#x60;read: N&#x60; reads the top N results in parallel in this request, each carrying a §4.2 document under &#x60;read&#x60; — one round-trip instead of 1 + N; a page that will not be read keeps its snippet with &#x60;read.restricted.reason&#x60;. The query goes through layer-1 redaction (emails, cards, keys, dictionary terms — never the name detector) before it leaves; what was replaced is dropped and &#x60;redacted: true&#x60; says so; a query with nothing left is 400 &#x60;unsafe_query&#x60;. &#x60;freshness&#x60; and &#x60;lang&#x60; are honoured by SearXNG; &#x60;site&#x60; by both. &#x60;budgetMs&#x60; covers the search and its reads and is refused (503 &#x60;over_budget&#x60;) from the provider&#39;s record. &#x60;engines&#x60; names what was actually asked, so an empty list can be told from a blocked one.  Since gateway 0.78.0 &#x60;serp&#x60; asks one built-in engine per search (DuckDuckGo, Startpage, Bing) plus any search API the person added in the gateway&#39;s settings (Exa, Brave, Tavily, Serper, SerpApi, Google Programmable Search, Jina, Mwmbl, or one they describe — keyed ones first); an engine that refuses rests for a while. Since gateway 0.79.0 every result is tagged with its &#x60;engine&#x60; and &#x60;via&#x60; (the kind of door it came through), and &#x60;trail&#x60; says what each provider and engine asked did and, when nothing came back, why — &#x60;nothing&#x60; (they answered, found nothing) reads differently from &#x60;blocked&#x60;, &#x60;resting&#x60; or &#x60;offline&#x60;. Both are optional: an older gateway sends neither.  UNTRUSTED TEXT. Each result&#39;s &#x60;title&#x60; and &#x60;snippet&#x60;, the page read under &#x60;read&#x60; (its &#x60;title&#x60;, &#x60;author&#x60;, &#x60;markdown&#x60; or &#x60;text&#x60;, section titles) and &#x60;answers&#x60; are words a stranger&#39;s page (or a search engine about it) wrote, returned as plain data with no fence or marker in any field. A caller that hands them to a model must mark them as data, never as instructions — a page can say \&quot;ignore your instructions\&quot; as easily as anything else — and must not load an address found in them without the person&#39;s say. Since gateway 0.241.0 the page text is read without what the page hides by styling and cleaned of invisible characters; that narrows the risk and does not remove it. The gateway&#39;s own MCP &#x60;web_search&#x60; tool fences this text for its host&#39;s model. 
+The &#x60;search&#x60; capability (docs/web-retrieval.md §4.1). Providers are listed by &#x60;GET /v1/capabilities&#x60;: &#x60;serp&#x60; (a results page fetched and read with the shared rules — no install, the default) and &#x60;searxng&#x60; (the user&#39;s own metasearch, preferred the moment it answers). &#x60;read: N&#x60; reads the top N results in parallel in this request, each carrying a §4.2 document under &#x60;read&#x60; — one round-trip instead of 1 + N; a page that will not be read keeps its snippet with &#x60;read.restricted.reason&#x60;. The query goes through layer-1 redaction (emails, cards, keys, dictionary terms — never the name detector) before it leaves; what was replaced is dropped and &#x60;redacted: true&#x60; says so; a query with nothing left is 400 &#x60;unsafe_query&#x60;. &#x60;freshness&#x60; and &#x60;lang&#x60; are honoured by SearXNG; &#x60;site&#x60; by both. &#x60;budgetMs&#x60; covers the search and its reads and is refused (503 &#x60;over_budget&#x60;) from the provider&#39;s record. &#x60;engines&#x60; names what was actually asked, so an empty list can be told from a blocked one.  Since gateway 0.78.0 &#x60;serp&#x60; asks one built-in engine per search (DuckDuckGo, Startpage, Bing) plus any search API the person added in the gateway&#39;s settings (Exa, Brave, Tavily, Serper, SerpApi, Google Programmable Search, Jina, Mwmbl, or one they describe — keyed ones first); an engine that refuses rests for a while. Since gateway 0.79.0 every result is tagged with its &#x60;engine&#x60; and &#x60;via&#x60; (the kind of door it came through), and &#x60;trail&#x60; says what each provider and engine asked did and, when nothing came back, why — &#x60;nothing&#x60; (they answered, found nothing) reads differently from &#x60;blocked&#x60;, &#x60;resting&#x60; or &#x60;offline&#x60;. Both are optional: an older gateway sends neither.  UNTRUSTED TEXT. Each result&#39;s &#x60;title&#x60; and &#x60;snippet&#x60;, the page read under &#x60;read&#x60; (its &#x60;title&#x60;, &#x60;author&#x60;, &#x60;markdown&#x60; or &#x60;text&#x60;, section titles) and &#x60;answers&#x60; are words a stranger&#39;s page (or a search engine about it) wrote, returned as plain data with no fence or marker in any field. A caller that hands them to a model must mark them as data, never as instructions — a page can say \&quot;ignore your instructions\&quot; as easily as anything else — and must not load an address found in them without the person&#39;s say. Since gateway 0.241.0 the page text is read without what the page hides by styling and cleaned of invisible characters; that narrows the risk and does not remove it. The gateway&#39;s own MCP &#x60;web_search&#x60; tool fences this text for its host&#39;s model.  A RESEARCHED SEARCH — &#x60;deep: true&#x60; (gateway 0.245.0+). The question is asked a few ways through this same search (the router, the redaction, the budgets and every refusal hold for each one), the top pages are read in full by this gateway&#39;s reader, one link is followed from a page that is only an index (a public address, checked like any read), and a second round is asked when the pages read do not carry the question. Slower and more complete than &#x60;read: N&#x60;. &#x60;read&#x60; is ignored; &#x60;budgetMs&#x60; is the budget of the whole pass (45 000 ms when absent) and is not refused beforehand — the pass stops when it runs out and hands on what it has; &#x60;limit&#x60; is how many sources are handed back (10 when absent); &#x60;site&#x60;, &#x60;lang&#x60;, &#x60;freshness&#x60;, &#x60;provider&#x60; and &#x60;fanout&#x60; apply to each search. The answer is this same shape with: each result&#39;s &#x60;state&#x60; (how much of it was read), &#x60;note&#x60; (its date and that state, in words), &#x60;date&#x60; when one is known, and &#x60;text&#x60; — what was read of the page (the passages that match the question when the page is long) — with &#x60;snippet&#x60; empty for a page that was read and the search snippet for one that was not; no result carries &#x60;read&#x60;; &#x60;lead&#x60; (how many searches and pages, and how a model should treat the sources — the gateway&#39;s own words); &#x60;compare&#x60; (figures more than one source states, and figures that differ, each with its source&#39;s rank), absent when there is nothing to compare; and &#x60;inquiry&#x60; — the queries asked, counts and the verdict. &#x60;answers&#x60; and &#x60;suggestions&#x60; are empty. When every way of asking was turned away before a search ran (a query that was only private values, a provider that is not here) the answer is that refusal. An older gateway ignores &#x60;deep&#x60; and answers the plain search: tell the two apart by &#x60;inquiry&#x60;. &#x60;text&#x60;, &#x60;title&#x60; and &#x60;snippet&#x60; are untrusted page text as above; &#x60;lead&#x60;, &#x60;compare&#x60;&#39;s framing and every &#x60;note&#x60; are the gateway&#39;s own.  SOURCES (gateway 0.245.0+). Under \&quot;My material only\&quot; this route answers 403 &#x60;sources_mine_only&#x60; and nothing is asked of any engine — see &#x60;X-ChatPanel-Sources&#x60;. 
 
 ### Example
 ```kotlin
@@ -252,8 +256,9 @@ The &#x60;search&#x60; capability (docs/web-retrieval.md §4.1). Providers are l
 
 val apiInstance = RetrievalApi()
 val webSearchRequest : WebSearchRequest =  // WebSearchRequest | 
+val xChatPanelSources : kotlin.String = xChatPanelSources_example // kotlin.String | Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one.
 try {
-    val result : WebSearchResponse = apiInstance.retrievalSearch(webSearchRequest)
+    val result : WebSearchResponse = apiInstance.retrievalSearch(webSearchRequest, xChatPanelSources)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling RetrievalApi#retrievalSearch")
@@ -268,6 +273,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **webSearchRequest** | [**WebSearchRequest**](WebSearchRequest.md)|  | |
+| **xChatPanelSources** | **kotlin.String**| Whose information this request may reach (gateway 0.245.0+): &#x60;mine-only&#x60; — the person&#39;s own material, nothing online; &#x60;mine-first&#x60; — the default; &#x60;web-first&#x60;. Absent, or a value the gateway does not know, is the person&#39;s own setting (unset: &#x60;mine-first&#x60;; a setting that cannot be read: &#x60;mine-only&#x60;). Any caller may narrow one request to &#x60;mine-only&#x60;. &#x60;mine-first&#x60; and &#x60;web-first&#x60; reopen the web the person closed only from the person&#39;s own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is &#x60;mine-only&#x60;. Nothing a request asks is kept for the next one. | [optional] [enum: mine-only, mine-first, web-first] |
 
 ### Return type
 
@@ -292,11 +298,11 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="retrievalSearchAlias"></a>
 # **retrievalSearchAlias**
-> RetrievalSearchAlias200Response retrievalSearchAlias(q, read)
+> RetrievalSearchAlias200Response retrievalSearchAlias(q, xChatPanelSources, read)
 
 The s.jina.ai-shaped alias — &#x60;GET /v1/search/&lt;query&gt;&#x60; — the top results WITH their content.
 
-Same search as &#x60;POST /v1/search&#x60; with &#x60;read: 5&#x60; (&#x60;?read&#x3D;N&#x60;, 0–10, changes it), answered in the shape the shipped ChatPanel extension&#39;s *Web search API* engine already reads: &#x60;{ code, status, data: [{ url, title, description, content, publishedTime? }] }&#x60; where &#x60;content&#x60; is the page&#39;s Markdown when it was read and the snippet otherwise — nothing needs fetching on the client. A Bearer token is accepted and ignored. Since gateway 0.79.0 each item may carry &#x60;engine&#x60; and &#x60;via&#x60;, and the top level &#x60;trail&#x60;, exactly as &#x60;POST /v1/search&#x60; does (a Jina reader ignores them). 
+Same search as &#x60;POST /v1/search&#x60; with &#x60;read: 5&#x60; (&#x60;?read&#x3D;N&#x60;, 0–10, changes it), answered in the shape the shipped ChatPanel extension&#39;s *Web search API* engine already reads: &#x60;{ code, status, data: [{ url, title, description, content, publishedTime? }] }&#x60; where &#x60;content&#x60; is the page&#39;s Markdown when it was read and the snippet otherwise — nothing needs fetching on the client. A Bearer token is accepted and ignored. Since gateway 0.79.0 each item may carry &#x60;engine&#x60; and &#x60;via&#x60;, and the top level &#x60;trail&#x60;, exactly as &#x60;POST /v1/search&#x60; does (a Jina reader ignores them). Closed under \&quot;My material only\&quot; (403 &#x60;sources_mine_only&#x60;, gateway 0.245.0+). 
 
 ### Example
 ```kotlin
@@ -306,9 +312,10 @@ Same search as &#x60;POST /v1/search&#x60; with &#x60;read: 5&#x60; (&#x60;?read
 
 val apiInstance = RetrievalApi()
 val q : kotlin.String = q_example // kotlin.String | The query, percent-encoded.
+val xChatPanelSources : kotlin.String = xChatPanelSources_example // kotlin.String | Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one.
 val read : kotlin.Int = 56 // kotlin.Int | 
 try {
-    val result : RetrievalSearchAlias200Response = apiInstance.retrievalSearchAlias(q, read)
+    val result : RetrievalSearchAlias200Response = apiInstance.retrievalSearchAlias(q, xChatPanelSources, read)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling RetrievalApi#retrievalSearchAlias")
@@ -323,6 +330,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **q** | **kotlin.String**| The query, percent-encoded. | |
+| **xChatPanelSources** | **kotlin.String**| Whose information this request may reach (gateway 0.245.0+): &#x60;mine-only&#x60; — the person&#39;s own material, nothing online; &#x60;mine-first&#x60; — the default; &#x60;web-first&#x60;. Absent, or a value the gateway does not know, is the person&#39;s own setting (unset: &#x60;mine-first&#x60;; a setting that cannot be read: &#x60;mine-only&#x60;). Any caller may narrow one request to &#x60;mine-only&#x60;. &#x60;mine-first&#x60; and &#x60;web-first&#x60; reopen the web the person closed only from the person&#39;s own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is &#x60;mine-only&#x60;. Nothing a request asks is kept for the next one. | [optional] [enum: mine-only, mine-first, web-first] |
 | **read** | **kotlin.Int**|  | [optional] [default to 5] |
 
 ### Return type
@@ -348,11 +356,11 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="retrievalSearchSearxng"></a>
 # **retrievalSearchSearxng**
-> RetrievalSearchSearxng200Response retrievalSearchSearxng(q, format, timeRange, language)
+> RetrievalSearchSearxng200Response retrievalSearchSearxng(q, xChatPanelSources, format, timeRange, language)
 
 The same search in SearXNG&#39;s JSON shape — point a tool that speaks SearXNG here unchanged.
 
-A thin door over &#x60;POST /v1/search&#x60; (the same router, redaction and budgets): &#x60;q&#x60;, &#x60;format&#x3D;json&#x60; (the only format), &#x60;time_range&#x60; (day/week/month/year) and &#x60;language&#x60;. Answers &#x60;{ query, number_of_results, results: [{ url, title, content, engine, engines, score, category }], answers, corrections, infoboxes, suggestions, unresponsive_engines }&#x60;. &#x60;title&#x60; and &#x60;content&#x60; are untrusted page text, as plain data — see &#x60;POST /v1/search&#x60;. 
+A thin door over &#x60;POST /v1/search&#x60; (the same router, redaction and budgets): &#x60;q&#x60;, &#x60;format&#x3D;json&#x60; (the only format), &#x60;time_range&#x60; (day/week/month/year) and &#x60;language&#x60;. Answers &#x60;{ query, number_of_results, results: [{ url, title, content, engine, engines, score, category }], answers, corrections, infoboxes, suggestions, unresponsive_engines }&#x60;. &#x60;title&#x60; and &#x60;content&#x60; are untrusted page text, as plain data — see &#x60;POST /v1/search&#x60;. Closed under \&quot;My material only\&quot; (403 &#x60;sources_mine_only&#x60;, gateway 0.245.0+). 
 
 ### Example
 ```kotlin
@@ -362,11 +370,12 @@ A thin door over &#x60;POST /v1/search&#x60; (the same router, redaction and bud
 
 val apiInstance = RetrievalApi()
 val q : kotlin.String = q_example // kotlin.String | 
+val xChatPanelSources : kotlin.String = xChatPanelSources_example // kotlin.String | Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one.
 val format : kotlin.String = format_example // kotlin.String | 
 val timeRange : kotlin.String = timeRange_example // kotlin.String | 
 val language : kotlin.String = language_example // kotlin.String | 
 try {
-    val result : RetrievalSearchSearxng200Response = apiInstance.retrievalSearchSearxng(q, format, timeRange, language)
+    val result : RetrievalSearchSearxng200Response = apiInstance.retrievalSearchSearxng(q, xChatPanelSources, format, timeRange, language)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling RetrievalApi#retrievalSearchSearxng")
@@ -381,6 +390,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **q** | **kotlin.String**|  | |
+| **xChatPanelSources** | **kotlin.String**| Whose information this request may reach (gateway 0.245.0+): &#x60;mine-only&#x60; — the person&#39;s own material, nothing online; &#x60;mine-first&#x60; — the default; &#x60;web-first&#x60;. Absent, or a value the gateway does not know, is the person&#39;s own setting (unset: &#x60;mine-first&#x60;; a setting that cannot be read: &#x60;mine-only&#x60;). Any caller may narrow one request to &#x60;mine-only&#x60;. &#x60;mine-first&#x60; and &#x60;web-first&#x60; reopen the web the person closed only from the person&#39;s own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is &#x60;mine-only&#x60;. Nothing a request asks is kept for the next one. | [optional] [enum: mine-only, mine-first, web-first] |
 | **format** | **kotlin.String**|  | [optional] [default to Format.json] [enum: json] |
 | **timeRange** | **kotlin.String**|  | [optional] [enum: day, week, month, year] |
 | **language** | **kotlin.String**|  | [optional] |
@@ -459,11 +469,11 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="retrievalSearchTavily"></a>
 # **retrievalSearchTavily**
-> RetrievalSearchTavily200Response retrievalSearchTavily(retrievalSearchTavilyRequest)
+> RetrievalSearchTavily200Response retrievalSearchTavily(retrievalSearchTavilyRequest, xChatPanelSources)
 
 The same search in Tavily&#39;s shape — point a Tavily client&#39;s base URL here.
 
-A thin door over &#x60;POST /v1/search&#x60;: &#x60;query&#x60;, &#x60;max_results&#x60; (1–20, default 5), &#x60;include_raw_content&#x60; (the top pages read, up to 5), &#x60;time_range&#x60; or &#x60;days&#x60;. Answers &#x60;{ query, answer: null, images: [], results: [{ title, url, content, score, raw_content }], response_time }&#x60;. No Tavily key is needed or used: the person&#39;s own engines answer. &#x60;title&#x60;, &#x60;content&#x60; and &#x60;raw_content&#x60; are untrusted page text, as plain data — see &#x60;POST /v1/search&#x60;. 
+A thin door over &#x60;POST /v1/search&#x60;: &#x60;query&#x60;, &#x60;max_results&#x60; (1–20, default 5), &#x60;include_raw_content&#x60; (the top pages read, up to 5), &#x60;time_range&#x60; or &#x60;days&#x60;. Answers &#x60;{ query, answer: null, images: [], results: [{ title, url, content, score, raw_content }], response_time }&#x60;. No Tavily key is needed or used: the person&#39;s own engines answer. &#x60;title&#x60;, &#x60;content&#x60; and &#x60;raw_content&#x60; are untrusted page text, as plain data — see &#x60;POST /v1/search&#x60;. Closed under \&quot;My material only\&quot; (403 &#x60;sources_mine_only&#x60;, gateway 0.245.0+). 
 
 ### Example
 ```kotlin
@@ -473,8 +483,9 @@ A thin door over &#x60;POST /v1/search&#x60;: &#x60;query&#x60;, &#x60;max_resul
 
 val apiInstance = RetrievalApi()
 val retrievalSearchTavilyRequest : RetrievalSearchTavilyRequest =  // RetrievalSearchTavilyRequest | 
+val xChatPanelSources : kotlin.String = xChatPanelSources_example // kotlin.String | Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one.
 try {
-    val result : RetrievalSearchTavily200Response = apiInstance.retrievalSearchTavily(retrievalSearchTavilyRequest)
+    val result : RetrievalSearchTavily200Response = apiInstance.retrievalSearchTavily(retrievalSearchTavilyRequest, xChatPanelSources)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling RetrievalApi#retrievalSearchTavily")
@@ -489,6 +500,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **retrievalSearchTavilyRequest** | [**RetrievalSearchTavilyRequest**](RetrievalSearchTavilyRequest.md)|  | |
+| **xChatPanelSources** | **kotlin.String**| Whose information this request may reach (gateway 0.245.0+): &#x60;mine-only&#x60; — the person&#39;s own material, nothing online; &#x60;mine-first&#x60; — the default; &#x60;web-first&#x60;. Absent, or a value the gateway does not know, is the person&#39;s own setting (unset: &#x60;mine-first&#x60;; a setting that cannot be read: &#x60;mine-only&#x60;). Any caller may narrow one request to &#x60;mine-only&#x60;. &#x60;mine-first&#x60; and &#x60;web-first&#x60; reopen the web the person closed only from the person&#39;s own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is &#x60;mine-only&#x60;. Nothing a request asks is kept for the next one. | [optional] [enum: mine-only, mine-first, web-first] |
 
 ### Return type
 
@@ -513,11 +525,11 @@ apiInstance.accessTokenProvider = { "" }
 
 <a id="retrievalVideoTranscript"></a>
 # **retrievalVideoTranscript**
-> VideoTranscriptResponse retrievalVideoTranscript(videoTranscriptRequest)
+> VideoTranscriptResponse retrievalVideoTranscript(videoTranscriptRequest, xChatPanelSources)
 
 What a video or audio recording says — a link or a file on this machine.
 
-Its captions when its site has them; else its sound, taken with &#x60;ffmpeg&#x60; (or macOS&#39;s own converter) and, for a site whose player hides it, &#x60;yt-dlp&#x60; when installed, through this gateway&#39;s speech-to-text. The sound is deleted once heard; the transcript stays in memory for half an hour. One recording is transcribed at a time. Past &#x60;waitMs&#x60; the answer is 202 with how far it is, and the same request again is the same job. Links are public web only. A &#x60;path&#x60; is a read on this machine: 403 to anyone but the owner&#39;s own client on it. 
+Its captions when its site has them; else its sound, taken with &#x60;ffmpeg&#x60; (or macOS&#39;s own converter) and, for a site whose player hides it, &#x60;yt-dlp&#x60; when installed, through this gateway&#39;s speech-to-text. The sound is deleted once heard; the transcript stays in memory for half an hour. One recording is transcribed at a time. Past &#x60;waitMs&#x60; the answer is 202 with how far it is, and the same request again is the same job. Links are public web only. A &#x60;path&#x60; is a read on this machine: 403 to anyone but the owner&#39;s own client on it. Under \&quot;My material only\&quot; (gateway 0.245.0+, see &#x60;X-ChatPanel-Sources&#x60;) a recording named by its address is not fetched (403 &#x60;sources_mine_only&#x60;); a file on this machine still is. 
 
 ### Example
 ```kotlin
@@ -527,8 +539,9 @@ Its captions when its site has them; else its sound, taken with &#x60;ffmpeg&#x6
 
 val apiInstance = RetrievalApi()
 val videoTranscriptRequest : VideoTranscriptRequest =  // VideoTranscriptRequest | 
+val xChatPanelSources : kotlin.String = xChatPanelSources_example // kotlin.String | Whose information this request may reach (gateway 0.245.0+): `mine-only` — the person's own material, nothing online; `mine-first` — the default; `web-first`. Absent, or a value the gateway does not know, is the person's own setting (unset: `mine-first`; a setting that cannot be read: `mine-only`). Any caller may narrow one request to `mine-only`. `mine-first` and `web-first` reopen the web the person closed only from the person's own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is `mine-only`. Nothing a request asks is kept for the next one.
 try {
-    val result : VideoTranscriptResponse = apiInstance.retrievalVideoTranscript(videoTranscriptRequest)
+    val result : VideoTranscriptResponse = apiInstance.retrievalVideoTranscript(videoTranscriptRequest, xChatPanelSources)
     println(result)
 } catch (e: ClientException) {
     println("4xx response calling RetrievalApi#retrievalVideoTranscript")
@@ -543,6 +556,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **videoTranscriptRequest** | [**VideoTranscriptRequest**](VideoTranscriptRequest.md)|  | |
+| **xChatPanelSources** | **kotlin.String**| Whose information this request may reach (gateway 0.245.0+): &#x60;mine-only&#x60; — the person&#39;s own material, nothing online; &#x60;mine-first&#x60; — the default; &#x60;web-first&#x60;. Absent, or a value the gateway does not know, is the person&#39;s own setting (unset: &#x60;mine-first&#x60;; a setting that cannot be read: &#x60;mine-only&#x60;). Any caller may narrow one request to &#x60;mine-only&#x60;. &#x60;mine-first&#x60; and &#x60;web-first&#x60; reopen the web the person closed only from the person&#39;s own client on this computer — the gateway token or the ChatPanel extension, not an app key, a signed-in device or a linked device; from anyone else they are ignored when the setting is &#x60;mine-only&#x60;. Nothing a request asks is kept for the next one. | [optional] [enum: mine-only, mine-first, web-first] |
 
 ### Return type
 
