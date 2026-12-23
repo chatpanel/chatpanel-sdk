@@ -12,17 +12,21 @@ public struct TasksList200Response: Sendable, Codable, Hashable {
     public var ok: Bool
     public var tasks: [TaskSummary]
     public var browser: AgentBrowserStatus?
+    /** What a task started here can be given besides its goal: `pages` · `earlier` · `bases` · `agent` (the caller may have the person's coding agent run it) · `sources` (since gateway 0.247.0). Read it before sending one of these — a gateway that does not name it drops the field. */
+    public var takes: [String]?
 
-    public init(ok: Bool, tasks: [TaskSummary], browser: AgentBrowserStatus? = nil) {
+    public init(ok: Bool, tasks: [TaskSummary], browser: AgentBrowserStatus? = nil, takes: [String]? = nil) {
         self.ok = ok
         self.tasks = tasks
         self.browser = browser
+        self.takes = takes
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case ok
         case tasks
         case browser
+        case takes
     }
 
     // Encodable protocol methods
@@ -32,6 +36,7 @@ public struct TasksList200Response: Sendable, Codable, Hashable {
         try container.encode(ok, forKey: .ok)
         try container.encode(tasks, forKey: .tasks)
         try container.encodeIfPresent(browser, forKey: .browser)
+        try container.encodeIfPresent(takes, forKey: .takes)
     }
 }
 

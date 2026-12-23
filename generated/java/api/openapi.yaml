@@ -35,7 +35,7 @@ info:
   license:
     name: Apache-2.0
   title: ChatPanel Gateway API
-  version: 0.94.0
+  version: 0.95.0
 servers:
 - description: The local gateway. Loopback only.
   url: http://127.0.0.1:4320
@@ -11058,6 +11058,15 @@ components:
         - id: id
           until: 1
         searxng: searxng
+        browser:
+          setting: setting
+          lane: lane
+          says: says
+          own:
+            connected: true
+            reads: true
+          separate:
+            available: true
       properties:
         engines:
           items:
@@ -11086,6 +11095,8 @@ components:
         searxng:
           description: '`off` · `unknown` · `ready` · `down`.'
           type: string
+        browser:
+          $ref: "#/components/schemas/SearchStatus_browser"
       required:
       - engines
       - fanout
@@ -23751,6 +23762,17 @@ components:
       - failed
       - stopped
       type: string
+    TaskSources:
+      description: "Whose material the whole task answers from, since gateway 0.247.0\
+        \ (`takes` lists `sources`): `mine-only` closes every route to the web for\
+        \ it — search, page reads, its browser, the hand-off to a coding agent; `mine-first`\
+        \ looks in the person's material first; `web-first` leads with the web. Absent\
+        \ or empty: the person's setting, as it stands while the task runs. A caller\
+        \ other than the person's own client can only narrow it to `mine-only`, and\
+        \ a value that is not one of the three reads as `mine-only`. When it is absent\
+        \ the `x-chatpanel-sources` header of the request is read instead."
+      type: string
+      x-chatpanel-since: 0.247.0
     TaskCreate:
       example:
         goal: goal
@@ -23758,6 +23780,7 @@ components:
         from: panel
         approvals: ask
         browser: separate
+        sources: sources
         budget:
           steps: 40
           minutes: 145
@@ -23783,6 +23806,18 @@ components:
           $ref: "#/components/schemas/TaskApprovals"
         browser:
           $ref: "#/components/schemas/TaskBrowser"
+        sources:
+          description: "Whose material the whole task answers from, since gateway\
+            \ 0.247.0 (`takes` lists `sources`): `mine-only` closes every route to\
+            \ the web for it — search, page reads, its browser, the hand-off to a\
+            \ coding agent; `mine-first` looks in the person's material first; `web-first`\
+            \ leads with the web. Absent or empty: the person's setting, as it stands\
+            \ while the task runs. A caller other than the person's own client can\
+            \ only narrow it to `mine-only`, and a value that is not one of the three\
+            \ reads as `mine-only`. When it is absent the `x-chatpanel-sources` header\
+            \ of the request is read instead."
+          type: string
+          x-chatpanel-since: 0.247.0
         budget:
           $ref: "#/components/schemas/TaskCreate_budget"
       required:
@@ -24192,6 +24227,7 @@ components:
         reason: reason
         approvals: ask
         browser: separate
+        sources: sources
         log:
         - "n": 0
           at: 6
@@ -24251,6 +24287,18 @@ components:
           $ref: "#/components/schemas/TaskApprovals"
         browser:
           $ref: "#/components/schemas/TaskBrowser"
+        sources:
+          description: "Whose material the whole task answers from, since gateway\
+            \ 0.247.0 (`takes` lists `sources`): `mine-only` closes every route to\
+            \ the web for it — search, page reads, its browser, the hand-off to a\
+            \ coding agent; `mine-first` looks in the person's material first; `web-first`\
+            \ leads with the web. Absent or empty: the person's setting, as it stands\
+            \ while the task runs. A caller other than the person's own client can\
+            \ only narrow it to `mine-only`, and a value that is not one of the three\
+            \ reads as `mine-only`. When it is absent the `x-chatpanel-sources` header\
+            \ of the request is read instead."
+          type: string
+          x-chatpanel-since: 0.247.0
         log:
           items:
             $ref: "#/components/schemas/TaskLogLine"
@@ -26311,6 +26359,9 @@ components:
           tabs: 7
           reason: reason
           signIn: true
+        takes:
+        - takes
+        - takes
       properties:
         ok:
           type: boolean
@@ -26321,6 +26372,15 @@ components:
           default: null
         browser:
           $ref: "#/components/schemas/AgentBrowserStatus"
+        takes:
+          description: "What a task started here can be given besides its goal: `pages`\
+            \ · `earlier` · `bases` · `agent` (the caller may have the person's coding\
+            \ agent run it) · `sources` (since gateway 0.247.0). Read it before sending\
+            \ one of these — a gateway that does not name it drops the field."
+          items:
+            type: string
+          type: array
+          default: null
       required:
       - ok
       - tasks
@@ -26499,6 +26559,7 @@ components:
           reason: reason
           approvals: ask
           browser: separate
+          sources: sources
           log:
           - "n": 0
             at: 6
@@ -28755,9 +28816,8 @@ components:
           type: integer
     WebSearchResponse_fanout:
       description: "Present when several engines were asked at once (since gateway\
-        \ 0.233.0): why (`fresh` · `slow` · `weak` · `always` · `learning` — Auto\
-        \ had not yet compared its leading engine with another, since gateway 0.236.0)\
-        \ and which."
+        \ 0.233.0): why (`fresh` · `slow` · `weak` · `always`) and which. Gateways\
+        \ 0.236.0 and later may also have sent `learning`; it is no longer sent."
       example:
         why: why
         engines:
@@ -28910,6 +28970,49 @@ components:
       - kind
       - name
       - pinned
+    SearchStatus_browser_own:
+      example:
+        connected: true
+        reads: true
+      properties:
+        connected:
+          type: boolean
+        reads:
+          type: boolean
+    SearchStatus_browser_separate:
+      example:
+        available: true
+      properties:
+        available:
+          type: boolean
+    SearchStatus_browser:
+      description: "Which browser, if any, reads a results page that refused a plain\
+        \ request. Since gateway 0.243.0."
+      example:
+        setting: setting
+        lane: lane
+        says: says
+        own:
+          connected: true
+          reads: true
+        separate:
+          available: true
+      properties:
+        setting:
+          description: "What the person chose: `own` (the default) · `separate` ·\
+            \ `off`."
+          type: string
+        lane:
+          description: "What reads them now: `own` (their browser, in the background)\
+            \ · `separate` (the gateway's own profile) · `http` (no browser)."
+          type: string
+        says:
+          description: "The same in a sentence, for a person."
+          type: string
+        own:
+          $ref: "#/components/schemas/SearchStatus_browser_own"
+        separate:
+          $ref: "#/components/schemas/SearchStatus_browser_separate"
     ExtractContextRequest_documents_inner:
       example:
         name: name

@@ -17,6 +17,7 @@ part 'tasks_list200_response.g.dart';
 /// * [ok] 
 /// * [tasks] 
 /// * [browser] 
+/// * [takes] - What a task started here can be given besides its goal: `pages` · `earlier` · `bases` · `agent` (the caller may have the person's coding agent run it) · `sources` (since gateway 0.247.0). Read it before sending one of these — a gateway that does not name it drops the field.
 @BuiltValue()
 abstract class TasksList200Response implements Built<TasksList200Response, TasksList200ResponseBuilder> {
   @BuiltValueField(wireName: r'ok')
@@ -27,6 +28,10 @@ abstract class TasksList200Response implements Built<TasksList200Response, Tasks
 
   @BuiltValueField(wireName: r'browser')
   AgentBrowserStatus? get browser;
+
+  /// What a task started here can be given besides its goal: `pages` · `earlier` · `bases` · `agent` (the caller may have the person's coding agent run it) · `sources` (since gateway 0.247.0). Read it before sending one of these — a gateway that does not name it drops the field.
+  @BuiltValueField(wireName: r'takes')
+  BuiltList<String>? get takes;
 
   TasksList200Response._();
 
@@ -66,6 +71,13 @@ class _$TasksList200ResponseSerializer implements PrimitiveSerializer<TasksList2
       yield serializers.serialize(
         object.browser,
         specifiedType: const FullType(AgentBrowserStatus),
+      );
+    }
+    if (object.takes != null) {
+      yield r'takes';
+      yield serializers.serialize(
+        object.takes,
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
       );
     }
   }
@@ -112,6 +124,14 @@ class _$TasksList200ResponseSerializer implements PrimitiveSerializer<TasksList2
           ) as AgentBrowserStatus?;
           if (valueDes == null) continue;
           result.browser.replace(valueDes);
+          break;
+        case r'takes':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
+          result.takes.replace(valueDes);
           break;
         default:
           unhandled.add(key);

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Fanout** | **string** |  | 
 **Resting** | Pointer to [**[]SearchTrailResting**](SearchTrailResting.md) |  | [optional] 
 **Searxng** | Pointer to **string** | &#x60;off&#x60; · &#x60;unknown&#x60; · &#x60;ready&#x60; · &#x60;down&#x60;. | [optional] 
+**Browser** | Pointer to [**SearchStatusBrowser**](SearchStatusBrowser.md) |  | [optional] 
 
 ## Methods
 
@@ -164,6 +165,31 @@ SetSearxng sets Searxng field to given value.
 `func (o *SearchStatus) HasSearxng() bool`
 
 HasSearxng returns a boolean if a field has been set.
+
+### GetBrowser
+
+`func (o *SearchStatus) GetBrowser() SearchStatusBrowser`
+
+GetBrowser returns the Browser field if non-nil, zero value otherwise.
+
+### GetBrowserOk
+
+`func (o *SearchStatus) GetBrowserOk() (*SearchStatusBrowser, bool)`
+
+GetBrowserOk returns a tuple with the Browser field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBrowser
+
+`func (o *SearchStatus) SetBrowser(v SearchStatusBrowser)`
+
+SetBrowser sets Browser field to given value.
+
+### HasBrowser
+
+`func (o *SearchStatus) HasBrowser() bool`
+
+HasBrowser returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

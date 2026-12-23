@@ -22,5 +22,11 @@ void main() {
       // TODO
     });
 
+    // What a task started here can be given besides its goal: `pages` · `earlier` · `bases` · `agent` (the caller may have the person's coding agent run it) · `sources` (since gateway 0.247.0). Read it before sending one of these — a gateway that does not name it drops the field.
+    // BuiltList<String> takes
+    test('to test the property `takes`', () async {
+      // TODO
+    });
+
   });
 }

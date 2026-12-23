@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Ok** | **bool** |  | 
 **Tasks** | [**[]TaskSummary**](TaskSummary.md) |  | 
 **Browser** | Pointer to [**AgentBrowserStatus**](AgentBrowserStatus.md) |  | [optional] 
+**Takes** | Pointer to **[]string** | What a task started here can be given besides its goal: &#x60;pages&#x60; · &#x60;earlier&#x60; · &#x60;bases&#x60; · &#x60;agent&#x60; (the caller may have the person&#39;s coding agent run it) · &#x60;sources&#x60; (since gateway 0.247.0). Read it before sending one of these — a gateway that does not name it drops the field. | [optional] 
 
 ## Methods
 
@@ -91,6 +92,31 @@ SetBrowser sets Browser field to given value.
 `func (o *TasksList200Response) HasBrowser() bool`
 
 HasBrowser returns a boolean if a field has been set.
+
+### GetTakes
+
+`func (o *TasksList200Response) GetTakes() []string`
+
+GetTakes returns the Takes field if non-nil, zero value otherwise.
+
+### GetTakesOk
+
+`func (o *TasksList200Response) GetTakesOk() (*[]string, bool)`
+
+GetTakesOk returns a tuple with the Takes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTakes
+
+`func (o *TasksList200Response) SetTakes(v []string)`
+
+SetTakes sets Takes field to given value.
+
+### HasTakes
+
+`func (o *TasksList200Response) HasTakes() bool`
+
+HasTakes returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

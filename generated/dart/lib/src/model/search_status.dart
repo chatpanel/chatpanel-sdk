@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
 import 'package:chatpanel/src/model/search_trail_resting.dart';
+import 'package:chatpanel/src/model/search_status_browser.dart';
 import 'package:chatpanel/src/model/search_status_engines_inner.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -20,6 +21,7 @@ part 'search_status.g.dart';
 /// * [fanout] 
 /// * [resting] 
 /// * [searxng] - `off` · `unknown` · `ready` · `down`.
+/// * [browser] 
 @BuiltValue()
 abstract class SearchStatus implements Built<SearchStatus, SearchStatusBuilder> {
   @BuiltValueField(wireName: r'engines')
@@ -42,6 +44,9 @@ abstract class SearchStatus implements Built<SearchStatus, SearchStatusBuilder> 
   /// `off` · `unknown` · `ready` · `down`.
   @BuiltValueField(wireName: r'searxng')
   String? get searxng;
+
+  @BuiltValueField(wireName: r'browser')
+  SearchStatusBrowser? get browser;
 
   SearchStatus._();
 
@@ -100,6 +105,13 @@ class _$SearchStatusSerializer implements PrimitiveSerializer<SearchStatus> {
       yield serializers.serialize(
         object.searxng,
         specifiedType: const FullType(String),
+      );
+    }
+    if (object.browser != null) {
+      yield r'browser';
+      yield serializers.serialize(
+        object.browser,
+        specifiedType: const FullType(SearchStatusBrowser),
       );
     }
   }
@@ -169,6 +181,14 @@ class _$SearchStatusSerializer implements PrimitiveSerializer<SearchStatus> {
           ) as String?;
           if (valueDes == null) continue;
           result.searxng = valueDes;
+          break;
+        case r'browser':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(SearchStatusBrowser),
+          ) as SearchStatusBrowser?;
+          if (valueDes == null) continue;
+          result.browser.replace(valueDes);
           break;
         default:
           unhandled.add(key);

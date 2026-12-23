@@ -87,7 +87,7 @@ Queued at once and picked up by the gateway's task host, which runs it with ever
 // The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
 import ChatPanel
 
-let taskCreate = TaskCreate(goal: "goal_example", model: "model_example", from: "from_example", approvals: TaskApprovals(), browser: TaskBrowser(), budget: TaskCreate_budget(steps: 123, minutes: 123)) // TaskCreate | 
+let taskCreate = TaskCreate(goal: "goal_example", model: "model_example", from: "from_example", approvals: TaskApprovals(), browser: TaskBrowser(), sources: "sources_example", budget: TaskCreate_budget(steps: 123, minutes: 123)) // TaskCreate | 
 
 // Start a task — a goal the agent carries out on its own, in a browser of its own.
 TasksAPI.tasksCreate(taskCreate: taskCreate) { (response, error) in

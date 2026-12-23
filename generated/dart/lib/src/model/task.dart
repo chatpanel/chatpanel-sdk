@@ -28,6 +28,7 @@ part 'task.g.dart';
 /// * [reason] 
 /// * [approvals] 
 /// * [browser] 
+/// * [sources] - Whose material the whole task answers from, since gateway 0.247.0 (`takes` lists `sources`): `mine-only` closes every route to the web for it — search, page reads, its browser, the hand-off to a coding agent; `mine-first` looks in the person's material first; `web-first` leads with the web. Absent or empty: the person's setting, as it stands while the task runs. A caller other than the person's own client can only narrow it to `mine-only`, and a value that is not one of the three reads as `mine-only`. When it is absent the `x-chatpanel-sources` header of the request is read instead.
 /// * [log] 
 /// * [turns] - Gateway 0.228.0+: the exchanges before the one now, oldest first. `goal` stays the first request and `result` the latest answer.
 /// * [ask] 
@@ -60,6 +61,10 @@ abstract class Task implements Built<Task, TaskBuilder> {
   @BuiltValueField(wireName: r'browser')
   TaskBrowser? get browser;
   // enum browserEnum {  own,  separate,  };
+
+  /// Whose material the whole task answers from, since gateway 0.247.0 (`takes` lists `sources`): `mine-only` closes every route to the web for it — search, page reads, its browser, the hand-off to a coding agent; `mine-first` looks in the person's material first; `web-first` leads with the web. Absent or empty: the person's setting, as it stands while the task runs. A caller other than the person's own client can only narrow it to `mine-only`, and a value that is not one of the three reads as `mine-only`. When it is absent the `x-chatpanel-sources` header of the request is read instead.
+  @BuiltValueField(wireName: r'sources')
+  String? get sources;
 
   @BuiltValueField(wireName: r'log')
   BuiltList<TaskLogLine> get log;
@@ -145,6 +150,13 @@ class _$TaskSerializer implements PrimitiveSerializer<Task> {
       yield serializers.serialize(
         object.browser,
         specifiedType: const FullType(TaskBrowser),
+      );
+    }
+    if (object.sources != null) {
+      yield r'sources';
+      yield serializers.serialize(
+        object.sources,
+        specifiedType: const FullType(String),
       );
     }
     yield r'log';
@@ -256,6 +268,14 @@ class _$TaskSerializer implements PrimitiveSerializer<Task> {
           ) as TaskBrowser?;
           if (valueDes == null) continue;
           result.browser = valueDes;
+          break;
+        case r'sources':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.sources = valueDes;
           break;
         case r'log':
           final valueDes = serializers.deserialize(

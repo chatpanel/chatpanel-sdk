@@ -22,14 +22,16 @@ public struct SearchStatus: Sendable, Codable, Hashable {
     public var resting: [SearchTrailResting]?
     /** `off` · `unknown` · `ready` · `down`. */
     public var searxng: String?
+    public var browser: SearchStatusBrowser?
 
-    public init(engines: [SearchStatusEnginesInner], order: [String], spread: Bool? = nil, fanout: Fanout, resting: [SearchTrailResting]? = nil, searxng: String? = nil) {
+    public init(engines: [SearchStatusEnginesInner], order: [String], spread: Bool? = nil, fanout: Fanout, resting: [SearchTrailResting]? = nil, searxng: String? = nil, browser: SearchStatusBrowser? = nil) {
         self.engines = engines
         self.order = order
         self.spread = spread
         self.fanout = fanout
         self.resting = resting
         self.searxng = searxng
+        self.browser = browser
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -39,6 +41,7 @@ public struct SearchStatus: Sendable, Codable, Hashable {
         case fanout
         case resting
         case searxng
+        case browser
     }
 
     // Encodable protocol methods
@@ -51,6 +54,7 @@ public struct SearchStatus: Sendable, Codable, Hashable {
         try container.encode(fanout, forKey: .fanout)
         try container.encodeIfPresent(resting, forKey: .resting)
         try container.encodeIfPresent(searxng, forKey: .searxng)
+        try container.encodeIfPresent(browser, forKey: .browser)
     }
 }
 

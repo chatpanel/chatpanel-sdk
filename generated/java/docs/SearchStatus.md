@@ -13,6 +13,7 @@
 |**fanout** | [**FanoutEnum**](#FanoutEnum) |  |  |
 |**resting** | [**List&lt;SearchTrailResting&gt;**](SearchTrailResting.md) |  |  [optional] |
 |**searxng** | **String** | &#x60;off&#x60; · &#x60;unknown&#x60; · &#x60;ready&#x60; · &#x60;down&#x60;. |  [optional] |
+|**browser** | [**SearchStatusBrowser**](SearchStatusBrowser.md) |  |  [optional] |
 
 
 

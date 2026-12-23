@@ -27,6 +27,7 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.SearchStatus
+import net.chatpanel.sdk.models.SearchStatusBrowser
 import net.chatpanel.sdk.models.SearchStatusEnginesInner
 import net.chatpanel.sdk.models.SearchTrailResting
 
@@ -69,6 +70,12 @@ class SearchStatusTest : ShouldSpec() {
         should("test searxng") {
             // uncomment below to test the property
             //modelInstance.searxng shouldBe ("TODO")
+        }
+
+        // to test the property `browser`
+        should("test browser") {
+            // uncomment below to test the property
+            //modelInstance.browser shouldBe ("TODO")
         }
 
     }

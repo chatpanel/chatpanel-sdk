@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **fanout** | **String** |  | 
 **resting** | [**BuiltList&lt;SearchTrailResting&gt;**](SearchTrailResting.md) |  | [optional] 
 **searxng** | **String** | `off` · `unknown` · `ready` · `down`. | [optional] 
+**browser** | [**SearchStatusBrowser**](SearchStatusBrowser.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

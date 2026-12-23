@@ -35,6 +35,7 @@ import com.squareup.moshi.JsonClass
  * @param ok 
  * @param tasks 
  * @param browser 
+ * @param takes What a task started here can be given besides its goal: `pages` · `earlier` · `bases` · `agent` (the caller may have the person's coding agent run it) · `sources` (since gateway 0.247.0). Read it before sending one of these — a gateway that does not name it drops the field.
  */
 
 
@@ -47,7 +48,11 @@ data class TasksList200Response (
     val tasks: kotlin.collections.List<TaskSummary>,
 
     @Json(name = "browser")
-    val browser: AgentBrowserStatus? = null
+    val browser: AgentBrowserStatus? = null,
+
+    /* What a task started here can be given besides its goal: `pages` · `earlier` · `bases` · `agent` (the caller may have the person's coding agent run it) · `sources` (since gateway 0.247.0). Read it before sending one of these — a gateway that does not name it drops the field. */
+    @Json(name = "takes")
+    val takes: kotlin.collections.List<kotlin.String>? = null
 
 ) {
 

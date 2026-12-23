@@ -39,5 +39,10 @@ void main() {
       // TODO
     });
 
+    // SearchStatusBrowser browser
+    test('to test the property `browser`', () async {
+      // TODO
+    });
+
   });
 }

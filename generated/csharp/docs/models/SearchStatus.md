@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Spread** | **bool** |  | [optional] 
 **Resting** | [**List&lt;SearchTrailResting&gt;**](SearchTrailResting.md) |  | [optional] 
 **Searxng** | **string** | &#x60;off&#x60; · &#x60;unknown&#x60; · &#x60;ready&#x60; · &#x60;down&#x60;. | [optional] 
+**Browser** | [**SearchStatusBrowser**](SearchStatusBrowser.md) |  | [optional] 
 
 [[Back to Model list]](../../README.md#documentation-for-models) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to README]](../../README.md)
 

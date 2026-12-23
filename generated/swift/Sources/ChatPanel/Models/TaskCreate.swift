@@ -25,14 +25,17 @@ public struct TaskCreate: Sendable, Codable, Hashable {
     public var from: From? = .panel
     public var approvals: TaskApprovals?
     public var browser: TaskBrowser?
+    /** Whose material the whole task answers from, since gateway 0.247.0 (`takes` lists `sources`): `mine-only` closes every route to the web for it — search, page reads, its browser, the hand-off to a coding agent; `mine-first` looks in the person's material first; `web-first` leads with the web. Absent or empty: the person's setting, as it stands while the task runs. A caller other than the person's own client can only narrow it to `mine-only`, and a value that is not one of the three reads as `mine-only`. When it is absent the `x-chatpanel-sources` header of the request is read instead. */
+    public var sources: String?
     public var budget: TaskCreateBudget?
 
-    public init(goal: String, model: String? = nil, from: From? = .panel, approvals: TaskApprovals? = nil, browser: TaskBrowser? = nil, budget: TaskCreateBudget? = nil) {
+    public init(goal: String, model: String? = nil, from: From? = .panel, approvals: TaskApprovals? = nil, browser: TaskBrowser? = nil, sources: String? = nil, budget: TaskCreateBudget? = nil) {
         self.goal = goal
         self.model = model
         self.from = from
         self.approvals = approvals
         self.browser = browser
+        self.sources = sources
         self.budget = budget
     }
 
@@ -42,6 +45,7 @@ public struct TaskCreate: Sendable, Codable, Hashable {
         case from
         case approvals
         case browser
+        case sources
         case budget
     }
 
@@ -54,6 +58,7 @@ public struct TaskCreate: Sendable, Codable, Hashable {
         try container.encodeIfPresent(from, forKey: .from)
         try container.encodeIfPresent(approvals, forKey: .approvals)
         try container.encodeIfPresent(browser, forKey: .browser)
+        try container.encodeIfPresent(sources, forKey: .sources)
         try container.encodeIfPresent(budget, forKey: .budget)
     }
 }

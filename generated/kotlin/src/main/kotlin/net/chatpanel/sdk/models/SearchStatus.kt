@@ -23,6 +23,7 @@
 
 package net.chatpanel.sdk.models
 
+import net.chatpanel.sdk.models.SearchStatusBrowser
 import net.chatpanel.sdk.models.SearchStatusEnginesInner
 import net.chatpanel.sdk.models.SearchTrailResting
 
@@ -38,6 +39,7 @@ import com.squareup.moshi.JsonClass
  * @param spread 
  * @param resting 
  * @param searxng `off` · `unknown` · `ready` · `down`.
+ * @param browser 
  */
 
 
@@ -61,7 +63,10 @@ data class SearchStatus (
 
     /* `off` · `unknown` · `ready` · `down`. */
     @Json(name = "searxng")
-    val searxng: kotlin.String? = null
+    val searxng: kotlin.String? = null,
+
+    @Json(name = "browser")
+    val browser: SearchStatusBrowser? = null
 
 ) {
 

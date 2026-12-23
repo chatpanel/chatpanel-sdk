@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **fanout** | **Fanout** |  (enum: auto, always, never) | 
 **resting** | Option<[**Vec<models::SearchTrailResting>**](SearchTrailResting.md)> |  | [optional]
 **searxng** | Option<**String**> | `off` · `unknown` · `ready` · `down`. | [optional]
+**browser** | Option<[**models::SearchStatusBrowser**](SearchStatusBrowser.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

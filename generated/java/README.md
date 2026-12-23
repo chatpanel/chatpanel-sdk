@@ -2,7 +2,7 @@
 
 ChatPanel Gateway API
 
-- API version: 0.94.0
+- API version: 0.95.0
 
 - Generator version: 7.25.0
 
@@ -71,7 +71,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>net.chatpanel</groupId>
   <artifactId>chatpanel-sdk</artifactId>
-  <version>0.94.0</version>
+  <version>0.95.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -81,7 +81,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "net.chatpanel:chatpanel-sdk:0.94.0"
+compile "net.chatpanel:chatpanel-sdk:0.95.0"
 ```
 
 ### Others
@@ -94,7 +94,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/chatpanel-sdk-0.94.0.jar`
+- `target/chatpanel-sdk-0.95.0.jar`
 - `target/lib/*.jar`
 
 ## Getting Started
@@ -987,6 +987,9 @@ Class | Method | HTTP request | Description
  - [SearchRequest](docs/SearchRequest.md)
  - [SearchResponse](docs/SearchResponse.md)
  - [SearchStatus](docs/SearchStatus.md)
+ - [SearchStatusBrowser](docs/SearchStatusBrowser.md)
+ - [SearchStatusBrowserOwn](docs/SearchStatusBrowserOwn.md)
+ - [SearchStatusBrowserSeparate](docs/SearchStatusBrowserSeparate.md)
  - [SearchStatusEnginesInner](docs/SearchStatusEnginesInner.md)
  - [SearchStatusEnginesInnerAllowance](docs/SearchStatusEnginesInnerAllowance.md)
  - [SearchStatusEnginesInnerWindowsValue](docs/SearchStatusEnginesInnerWindowsValue.md)

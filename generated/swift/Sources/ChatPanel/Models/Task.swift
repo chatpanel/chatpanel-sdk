@@ -18,13 +18,15 @@ public struct Task: Sendable, Codable, Hashable {
     public var reason: String?
     public var approvals: TaskApprovals?
     public var browser: TaskBrowser?
+    /** Whose material the whole task answers from, since gateway 0.247.0 (`takes` lists `sources`): `mine-only` closes every route to the web for it — search, page reads, its browser, the hand-off to a coding agent; `mine-first` looks in the person's material first; `web-first` leads with the web. Absent or empty: the person's setting, as it stands while the task runs. A caller other than the person's own client can only narrow it to `mine-only`, and a value that is not one of the three reads as `mine-only`. When it is absent the `x-chatpanel-sources` header of the request is read instead. */
+    public var sources: String?
     public var log: [TaskLogLine]
     /** Gateway 0.228.0+: the exchanges before the one now, oldest first. `goal` stays the first request and `result` the latest answer. */
     public var turns: [TaskTurnsInner]?
     public var ask: TaskAsk?
     public var summary: TaskSummary?
 
-    public init(id: String, goal: String, title: String? = nil, status: TaskStatus, result: String? = nil, reason: String? = nil, approvals: TaskApprovals? = nil, browser: TaskBrowser? = nil, log: [TaskLogLine], turns: [TaskTurnsInner]? = nil, ask: TaskAsk? = nil, summary: TaskSummary? = nil) {
+    public init(id: String, goal: String, title: String? = nil, status: TaskStatus, result: String? = nil, reason: String? = nil, approvals: TaskApprovals? = nil, browser: TaskBrowser? = nil, sources: String? = nil, log: [TaskLogLine], turns: [TaskTurnsInner]? = nil, ask: TaskAsk? = nil, summary: TaskSummary? = nil) {
         self.id = id
         self.goal = goal
         self.title = title
@@ -33,6 +35,7 @@ public struct Task: Sendable, Codable, Hashable {
         self.reason = reason
         self.approvals = approvals
         self.browser = browser
+        self.sources = sources
         self.log = log
         self.turns = turns
         self.ask = ask
@@ -48,6 +51,7 @@ public struct Task: Sendable, Codable, Hashable {
         case reason
         case approvals
         case browser
+        case sources
         case log
         case turns
         case ask
@@ -81,6 +85,7 @@ public struct Task: Sendable, Codable, Hashable {
         try container.encodeIfPresent(reason, forKey: .reason)
         try container.encodeIfPresent(approvals, forKey: .approvals)
         try container.encodeIfPresent(browser, forKey: .browser)
+        try container.encodeIfPresent(sources, forKey: .sources)
         try container.encode(log, forKey: .log)
         try container.encodeIfPresent(turns, forKey: .turns)
         try container.encodeIfPresent(ask, forKey: .ask)
@@ -102,6 +107,7 @@ public struct Task: Sendable, Codable, Hashable {
         reason = try container.decodeIfPresent(String.self, forKey: .reason)
         approvals = try container.decodeIfPresent(TaskApprovals.self, forKey: .approvals)
         browser = try container.decodeIfPresent(TaskBrowser.self, forKey: .browser)
+        sources = try container.decodeIfPresent(String.self, forKey: .sources)
         log = try container.decode([TaskLogLine].self, forKey: .log)
         turns = try container.decodeIfPresent([TaskTurnsInner].self, forKey: .turns)
         ask = try container.decodeIfPresent(TaskAsk.self, forKey: .ask)
@@ -115,6 +121,7 @@ public struct Task: Sendable, Codable, Hashable {
         nonAdditionalPropertyKeys.insert("reason")
         nonAdditionalPropertyKeys.insert("approvals")
         nonAdditionalPropertyKeys.insert("browser")
+        nonAdditionalPropertyKeys.insert("sources")
         nonAdditionalPropertyKeys.insert("log")
         nonAdditionalPropertyKeys.insert("turns")
         nonAdditionalPropertyKeys.insert("ask")

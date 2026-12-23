@@ -432,6 +432,9 @@ import 'package:chatpanel/src/model/search_hit.dart';
 import 'package:chatpanel/src/model/search_request.dart';
 import 'package:chatpanel/src/model/search_response.dart';
 import 'package:chatpanel/src/model/search_status.dart';
+import 'package:chatpanel/src/model/search_status_browser.dart';
+import 'package:chatpanel/src/model/search_status_browser_own.dart';
+import 'package:chatpanel/src/model/search_status_browser_separate.dart';
 import 'package:chatpanel/src/model/search_status_engines_inner.dart';
 import 'package:chatpanel/src/model/search_status_engines_inner_allowance.dart';
 import 'package:chatpanel/src/model/search_status_engines_inner_windows_value.dart';
@@ -931,6 +934,9 @@ part 'serializers.g.dart';
   SearchRequest,
   SearchResponse,$SearchResponse,
   SearchStatus,
+  SearchStatusBrowser,
+  SearchStatusBrowserOwn,
+  SearchStatusBrowserSeparate,
   SearchStatusEnginesInner,
   SearchStatusEnginesInnerAllowance,
   SearchStatusEnginesInnerWindowsValue,

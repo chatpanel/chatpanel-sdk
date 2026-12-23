@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **Reason** | Pointer to **string** |  | [optional] 
 **Approvals** | Pointer to [**TaskApprovals**](TaskApprovals.md) |  | [optional] [default to ASK]
 **Browser** | Pointer to [**TaskBrowser**](TaskBrowser.md) |  | [optional] [default to SEPARATE]
+**Sources** | Pointer to **string** | Whose material the whole task answers from, since gateway 0.247.0 (&#x60;takes&#x60; lists &#x60;sources&#x60;): &#x60;mine-only&#x60; closes every route to the web for it — search, page reads, its browser, the hand-off to a coding agent; &#x60;mine-first&#x60; looks in the person&#39;s material first; &#x60;web-first&#x60; leads with the web. Absent or empty: the person&#39;s setting, as it stands while the task runs. A caller other than the person&#39;s own client can only narrow it to &#x60;mine-only&#x60;, and a value that is not one of the three reads as &#x60;mine-only&#x60;. When it is absent the &#x60;x-chatpanel-sources&#x60; header of the request is read instead. | [optional] 
 **Log** | [**[]TaskLogLine**](TaskLogLine.md) |  | 
 **Turns** | Pointer to [**[]TaskTurnsInner**](TaskTurnsInner.md) | Gateway 0.228.0+: the exchanges before the one now, oldest first. &#x60;goal&#x60; stays the first request and &#x60;result&#x60; the latest answer. | [optional] 
 **Ask** | Pointer to [**TaskAsk**](TaskAsk.md) |  | [optional] 
@@ -220,6 +221,31 @@ SetBrowser sets Browser field to given value.
 `func (o *Task) HasBrowser() bool`
 
 HasBrowser returns a boolean if a field has been set.
+
+### GetSources
+
+`func (o *Task) GetSources() string`
+
+GetSources returns the Sources field if non-nil, zero value otherwise.
+
+### GetSourcesOk
+
+`func (o *Task) GetSourcesOk() (*string, bool)`
+
+GetSourcesOk returns a tuple with the Sources field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSources
+
+`func (o *Task) SetSources(v string)`
+
+SetSources sets Sources field to given value.
+
+### HasSources
+
+`func (o *Task) HasSources() bool`
+
+HasSources returns a boolean if a field has been set.
 
 ### GetLog
 

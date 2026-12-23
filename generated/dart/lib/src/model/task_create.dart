@@ -20,6 +20,7 @@ part 'task_create.g.dart';
 /// * [from] 
 /// * [approvals] 
 /// * [browser] 
+/// * [sources] - Whose material the whole task answers from, since gateway 0.247.0 (`takes` lists `sources`): `mine-only` closes every route to the web for it — search, page reads, its browser, the hand-off to a coding agent; `mine-first` looks in the person's material first; `web-first` leads with the web. Absent or empty: the person's setting, as it stands while the task runs. A caller other than the person's own client can only narrow it to `mine-only`, and a value that is not one of the three reads as `mine-only`. When it is absent the `x-chatpanel-sources` header of the request is read instead.
 /// * [budget] 
 @BuiltValue()
 abstract class TaskCreate implements Built<TaskCreate, TaskCreateBuilder> {
@@ -42,6 +43,10 @@ abstract class TaskCreate implements Built<TaskCreate, TaskCreateBuilder> {
   @BuiltValueField(wireName: r'browser')
   TaskBrowser? get browser;
   // enum browserEnum {  own,  separate,  };
+
+  /// Whose material the whole task answers from, since gateway 0.247.0 (`takes` lists `sources`): `mine-only` closes every route to the web for it — search, page reads, its browser, the hand-off to a coding agent; `mine-first` looks in the person's material first; `web-first` leads with the web. Absent or empty: the person's setting, as it stands while the task runs. A caller other than the person's own client can only narrow it to `mine-only`, and a value that is not one of the three reads as `mine-only`. When it is absent the `x-chatpanel-sources` header of the request is read instead.
+  @BuiltValueField(wireName: r'sources')
+  String? get sources;
 
   @BuiltValueField(wireName: r'budget')
   TaskCreateBudget? get budget;
@@ -101,6 +106,13 @@ class _$TaskCreateSerializer implements PrimitiveSerializer<TaskCreate> {
       yield serializers.serialize(
         object.browser,
         specifiedType: const FullType(TaskBrowser),
+      );
+    }
+    if (object.sources != null) {
+      yield r'sources';
+      yield serializers.serialize(
+        object.sources,
+        specifiedType: const FullType(String),
       );
     }
     if (object.budget != null) {
@@ -171,6 +183,14 @@ class _$TaskCreateSerializer implements PrimitiveSerializer<TaskCreate> {
           ) as TaskBrowser?;
           if (valueDes == null) continue;
           result.browser = valueDes;
+          break;
+        case r'sources':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.sources = valueDes;
           break;
         case r'budget':
           final valueDes = serializers.deserialize(
