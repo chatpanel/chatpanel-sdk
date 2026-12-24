@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **ask** | Option<[**models::KbResearchResponseAsk**](KbResearchResponseAsk.md)> |  | [optional]
 **how** | Option<**String**> | How it was searched, in words. | [optional]
 **frame** | Option<[**models::KbResearchResponseFrame**](KbResearchResponseFrame.md)> |  | [optional]
+**set_out** | Option<[**models::KbResearchResponseSetOut**](KbResearchResponseSetOut.md)> |  | [optional]
 **family** | Option<[**models::KbResearchResponseFamily**](KbResearchResponseFamily.md)> |  | [optional]
 **ms** | **f64** |  | 
 

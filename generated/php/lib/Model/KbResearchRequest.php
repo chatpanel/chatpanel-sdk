@@ -62,6 +62,7 @@ class KbResearchRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'ask' => 'bool',
         'model' => 'string',
         'previous' => 'array<string,mixed>',
+        'earlier' => 'string',
         'docs' => 'string[]'
     ];
 
@@ -78,6 +79,7 @@ class KbResearchRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'ask' => null,
         'model' => null,
         'previous' => null,
+        'earlier' => null,
         'docs' => null
     ];
 
@@ -92,6 +94,7 @@ class KbResearchRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'ask' => false,
         'model' => false,
         'previous' => false,
+        'earlier' => false,
         'docs' => false
     ];
 
@@ -186,6 +189,7 @@ class KbResearchRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'ask' => 'ask',
         'model' => 'model',
         'previous' => 'previous',
+        'earlier' => 'earlier',
         'docs' => 'docs'
     ];
 
@@ -200,6 +204,7 @@ class KbResearchRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'ask' => 'setAsk',
         'model' => 'setModel',
         'previous' => 'setPrevious',
+        'earlier' => 'setEarlier',
         'docs' => 'setDocs'
     ];
 
@@ -214,6 +219,7 @@ class KbResearchRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         'ask' => 'getAsk',
         'model' => 'getModel',
         'previous' => 'getPrevious',
+        'earlier' => 'getEarlier',
         'docs' => 'getDocs'
     ];
 
@@ -279,6 +285,7 @@ class KbResearchRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('ask', $data ?? [], true);
         $this->setIfExists('model', $data ?? [], null);
         $this->setIfExists('previous', $data ?? [], null);
+        $this->setIfExists('earlier', $data ?? [], null);
         $this->setIfExists('docs', $data ?? [], null);
     }
 
@@ -318,6 +325,10 @@ class KbResearchRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
 
         if (!is_null($this->container['answer']) && (mb_strlen($this->container['answer']) > 400)) {
             $invalidProperties[] = "invalid value for 'answer', the character length must be smaller than or equal to 400.";
+        }
+
+        if (!is_null($this->container['earlier']) && (mb_strlen($this->container['earlier']) > 2000)) {
+            $invalidProperties[] = "invalid value for 'earlier', the character length must be smaller than or equal to 2000.";
         }
 
         return $invalidProperties;
@@ -474,6 +485,37 @@ class KbResearchRequest implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable previous cannot be null');
         }
         $this->container['previous'] = $previous;
+
+        return $this;
+    }
+
+    /**
+     * Gets earlier
+     *
+     * @return string|null
+     */
+    public function getEarlier()
+    {
+        return $this->container['earlier'];
+    }
+
+    /**
+     * Sets earlier
+     *
+     * @param string|null $earlier What the person asked before this: a message that only points back (\"are you sure?\", \"why did we miss it?\") is searched as that question. One with a subject of its own is not.
+     *
+     * @return self
+     */
+    public function setEarlier($earlier)
+    {
+        if (is_null($earlier)) {
+            throw new \InvalidArgumentException('non-nullable earlier cannot be null');
+        }
+        if ((mb_strlen($earlier) > 2000)) {
+            throw new \InvalidArgumentException('invalid length for $earlier when calling KbResearchRequest., must be smaller than or equal to 2000.');
+        }
+
+        $this->container['earlier'] = $earlier;
 
         return $this;
     }

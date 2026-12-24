@@ -28,6 +28,7 @@ import net.chatpanel.sdk.model.KbResearchResponseAttachment;
 import net.chatpanel.sdk.model.KbResearchResponseFamily;
 import net.chatpanel.sdk.model.KbResearchResponseFrame;
 import net.chatpanel.sdk.model.KbResearchResponseHitsInner;
+import net.chatpanel.sdk.model.KbResearchResponseSetOut;
 import org.openapitools.jackson.nullable.JsonNullable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -120,6 +121,14 @@ class KbResearchResponseTest {
     @Test
     void frameTest() {
         // TODO: test frame
+    }
+
+    /**
+     * Test the property 'setOut'
+     */
+    @Test
+    void setOutTest() {
+        // TODO: test setOut
     }
 
     /**

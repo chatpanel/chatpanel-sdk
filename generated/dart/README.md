@@ -580,6 +580,7 @@ Class | Method | HTTP request | Description
  - [KbResearchResponseFamilyGroupsInnerAlsoInner](doc/KbResearchResponseFamilyGroupsInnerAlsoInner.md)
  - [KbResearchResponseFrame](doc/KbResearchResponseFrame.md)
  - [KbResearchResponseHitsInner](doc/KbResearchResponseHitsInner.md)
+ - [KbResearchResponseSetOut](doc/KbResearchResponseSetOut.md)
  - [KbRevealRequest](doc/KbRevealRequest.md)
  - [KbRevealResponse](doc/KbRevealResponse.md)
  - [KbRun](doc/KbRun.md)

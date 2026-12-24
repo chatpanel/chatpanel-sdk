@@ -282,6 +282,7 @@ import 'package:chatpanel/src/model/kb_research_response_family_groups_inner.dar
 import 'package:chatpanel/src/model/kb_research_response_family_groups_inner_also_inner.dart';
 import 'package:chatpanel/src/model/kb_research_response_frame.dart';
 import 'package:chatpanel/src/model/kb_research_response_hits_inner.dart';
+import 'package:chatpanel/src/model/kb_research_response_set_out.dart';
 import 'package:chatpanel/src/model/kb_reveal_request.dart';
 import 'package:chatpanel/src/model/kb_reveal_response.dart';
 import 'package:chatpanel/src/model/kb_run.dart';
@@ -784,6 +785,7 @@ part 'serializers.g.dart';
   KbResearchResponseFamilyGroupsInnerAlsoInner,
   KbResearchResponseFrame,
   KbResearchResponseHitsInner,
+  KbResearchResponseSetOut,
   KbRevealRequest,
   KbRevealResponse,
   KbRun,

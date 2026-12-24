@@ -125,6 +125,15 @@ class KbResearchRequestTest extends TestCase
     }
 
     /**
+     * Test attribute "earlier"
+     */
+    public function testPropertyEarlier()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "docs"
      */
     public function testPropertyDocs()

@@ -311,6 +311,7 @@ namespace ChatPanel.Sdk.Client
             _jsonOptions.Converters.Add(new KbResearchResponseFamilyGroupsInnerAlsoInnerJsonConverter());
             _jsonOptions.Converters.Add(new KbResearchResponseFrameJsonConverter());
             _jsonOptions.Converters.Add(new KbResearchResponseHitsInnerJsonConverter());
+            _jsonOptions.Converters.Add(new KbResearchResponseSetOutJsonConverter());
             _jsonOptions.Converters.Add(new KbRevealRequestJsonConverter());
             _jsonOptions.Converters.Add(new KbRevealResponseJsonConverter());
             _jsonOptions.Converters.Add(new KbRunJsonConverter());

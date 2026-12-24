@@ -35,6 +35,7 @@ import com.squareup.moshi.JsonClass
  * @param ask `false`: never pause; search every document.
  * @param model A model (from `GET /v1/models`) for the evidence check; token-gated.
  * @param previous The previous response's `frame`, for a follow-up.
+ * @param earlier What the person asked before this: a message that only points back (\"are you sure?\", \"why did we miss it?\") is searched as that question. One with a subject of its own is not.
  * @param docs Only these documents.
  */
 
@@ -59,6 +60,10 @@ data class KbResearchRequest (
     /* The previous response's `frame`, for a follow-up. */
     @Json(name = "previous")
     val previous: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
+
+    /* What the person asked before this: a message that only points back (\"are you sure?\", \"why did we miss it?\") is searched as that question. One with a subject of its own is not. */
+    @Json(name = "earlier")
+    val earlier: kotlin.String? = null,
 
     /* Only these documents. */
     @Json(name = "docs")

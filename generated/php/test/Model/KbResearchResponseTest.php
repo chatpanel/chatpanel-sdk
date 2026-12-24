@@ -161,6 +161,15 @@ class KbResearchResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "set_out"
+     */
+    public function testPropertySetOut()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "family"
      */
     public function testPropertyFamily()

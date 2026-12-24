@@ -43,9 +43,10 @@ namespace ChatPanel.Sdk.Model
         /// <param name="ask">ask</param>
         /// <param name="how">How it was searched, in words.</param>
         /// <param name="frame">frame</param>
+        /// <param name="setOut">setOut</param>
         /// <param name="family">family</param>
         [JsonConstructor]
-        public KbResearchResponse(List<Dictionary<string, Object>> read, List<KbResearchResponseHitsInner> hits, List<string> queries, int rounds, decimal ms, Option<KbResearchResponseAttachment?> attachment = default, Option<VerdictEnum?> verdict = default, Option<KbResearchResponseAsk?> ask = default, Option<string?> how = default, Option<KbResearchResponseFrame?> frame = default, Option<KbResearchResponseFamily?> family = default)
+        public KbResearchResponse(List<Dictionary<string, Object>> read, List<KbResearchResponseHitsInner> hits, List<string> queries, int rounds, decimal ms, Option<KbResearchResponseAttachment?> attachment = default, Option<VerdictEnum?> verdict = default, Option<KbResearchResponseAsk?> ask = default, Option<string?> how = default, Option<KbResearchResponseFrame?> frame = default, Option<KbResearchResponseSetOut?> setOut = default, Option<KbResearchResponseFamily?> family = default)
         {
             Read = read;
             Hits = hits;
@@ -57,6 +58,7 @@ namespace ChatPanel.Sdk.Model
             AskOption = ask;
             HowOption = how;
             FrameOption = frame;
+            SetOutOption = setOut;
             FamilyOption = family;
             OnCreated();
         }
@@ -246,6 +248,19 @@ namespace ChatPanel.Sdk.Model
         public KbResearchResponseFrame? Frame { get { return this.FrameOption.Value; } set { this.FrameOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of SetOut
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<KbResearchResponseSetOut?> SetOutOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets SetOut
+        /// </summary>
+        [JsonPropertyName("setOut")]
+        public KbResearchResponseSetOut? SetOut { get { return this.SetOutOption.Value; } set { this.SetOutOption = new(value); } }
+
+        /// <summary>
         /// Used to track the state of Family
         /// </summary>
         [JsonIgnore]
@@ -276,6 +291,7 @@ namespace ChatPanel.Sdk.Model
             sb.Append("  Ask: ").Append(Ask).Append("\n");
             sb.Append("  How: ").Append(How).Append("\n");
             sb.Append("  Frame: ").Append(Frame).Append("\n");
+            sb.Append("  SetOut: ").Append(SetOut).Append("\n");
             sb.Append("  Family: ").Append(Family).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -334,6 +350,7 @@ namespace ChatPanel.Sdk.Model
             Option<KbResearchResponseAsk?> ask = default;
             Option<string?> how = default;
             Option<KbResearchResponseFrame?> frame = default;
+            Option<KbResearchResponseSetOut?> setOut = default;
             Option<KbResearchResponseFamily?> family = default;
 
             while (utf8JsonReader.Read())
@@ -390,6 +407,9 @@ namespace ChatPanel.Sdk.Model
                         case "frame":
                             frame = new Option<KbResearchResponseFrame?>(JsonSerializer.Deserialize<KbResearchResponseFrame>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
+                        case "setOut":
+                            setOut = new Option<KbResearchResponseSetOut?>(JsonSerializer.Deserialize<KbResearchResponseSetOut>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
                         case "family":
                             family = new Option<KbResearchResponseFamily?>(JsonSerializer.Deserialize<KbResearchResponseFamily>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
@@ -441,10 +461,13 @@ namespace ChatPanel.Sdk.Model
             if (frame.IsSet && frame.Value == null)
                 throw new ArgumentNullException(nameof(frame), "Property is not nullable for class KbResearchResponse.");
 
+            if (setOut.IsSet && setOut.Value == null)
+                throw new ArgumentNullException(nameof(setOut), "Property is not nullable for class KbResearchResponse.");
+
             if (family.IsSet && family.Value == null)
                 throw new ArgumentNullException(nameof(family), "Property is not nullable for class KbResearchResponse.");
 
-            return new KbResearchResponse(read.Value!, hits.Value!, queries.Value!, rounds.Value!.Value!, ms.Value!.Value!, attachment, verdict, ask, how, frame, family);
+            return new KbResearchResponse(read.Value!, hits.Value!, queries.Value!, rounds.Value!.Value!, ms.Value!.Value!, attachment, verdict, ask, how, frame, setOut, family);
         }
 
         /// <summary>
@@ -492,6 +515,9 @@ namespace ChatPanel.Sdk.Model
             if (kbResearchResponse.FrameOption.IsSet && kbResearchResponse.Frame == null)
                 throw new ArgumentNullException(nameof(kbResearchResponse.Frame), "Property is required for class KbResearchResponse.");
 
+            if (kbResearchResponse.SetOutOption.IsSet && kbResearchResponse.SetOut == null)
+                throw new ArgumentNullException(nameof(kbResearchResponse.SetOut), "Property is required for class KbResearchResponse.");
+
             if (kbResearchResponse.FamilyOption.IsSet && kbResearchResponse.Family == null)
                 throw new ArgumentNullException(nameof(kbResearchResponse.Family), "Property is required for class KbResearchResponse.");
 
@@ -528,6 +554,11 @@ namespace ChatPanel.Sdk.Model
             {
                 writer.WritePropertyName("frame");
                 JsonSerializer.Serialize(writer, kbResearchResponse.Frame, jsonSerializerOptions);
+            }
+            if (kbResearchResponse.SetOutOption.IsSet)
+            {
+                writer.WritePropertyName("setOut");
+                JsonSerializer.Serialize(writer, kbResearchResponse.SetOut, jsonSerializerOptions);
             }
             if (kbResearchResponse.FamilyOption.IsSet)
             {

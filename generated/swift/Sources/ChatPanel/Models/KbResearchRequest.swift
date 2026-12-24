@@ -11,6 +11,7 @@ public struct KbResearchRequest: Sendable, Codable, Hashable {
 
     public static let questionRule = StringRule(minLength: nil, maxLength: 2000, pattern: nil)
     public static let answerRule = StringRule(minLength: nil, maxLength: 400, pattern: nil)
+    public static let earlierRule = StringRule(minLength: nil, maxLength: 2000, pattern: nil)
     public var question: String
     /** The person's answer to a previous `ask` (a document title, or `all`). */
     public var answer: String?
@@ -20,15 +21,18 @@ public struct KbResearchRequest: Sendable, Codable, Hashable {
     public var model: String?
     /** The previous response's `frame`, for a follow-up. */
     public var previous: [String: JSONValue]?
+    /** What the person asked before this: a message that only points back (\"are you sure?\", \"why did we miss it?\") is searched as that question. One with a subject of its own is not. */
+    public var earlier: String?
     /** Only these documents. */
     public var docs: [String]?
 
-    public init(question: String, answer: String? = nil, ask: Bool? = true, model: String? = nil, previous: [String: JSONValue]? = nil, docs: [String]? = nil) {
+    public init(question: String, answer: String? = nil, ask: Bool? = true, model: String? = nil, previous: [String: JSONValue]? = nil, earlier: String? = nil, docs: [String]? = nil) {
         self.question = question
         self.answer = answer
         self.ask = ask
         self.model = model
         self.previous = previous
+        self.earlier = earlier
         self.docs = docs
     }
 
@@ -38,6 +42,7 @@ public struct KbResearchRequest: Sendable, Codable, Hashable {
         case ask
         case model
         case previous
+        case earlier
         case docs
     }
 
@@ -50,6 +55,7 @@ public struct KbResearchRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(ask, forKey: .ask)
         try container.encodeIfPresent(model, forKey: .model)
         try container.encodeIfPresent(previous, forKey: .previous)
+        try container.encodeIfPresent(earlier, forKey: .earlier)
         try container.encodeIfPresent(docs, forKey: .docs)
     }
 }

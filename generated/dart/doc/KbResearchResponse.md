@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **ask** | [**KbResearchResponseAsk**](KbResearchResponseAsk.md) |  | [optional] 
 **how** | **String** | How it was searched, in words. | [optional] 
 **frame** | [**KbResearchResponseFrame**](KbResearchResponseFrame.md) |  | [optional] 
+**setOut** | [**KbResearchResponseSetOut**](KbResearchResponseSetOut.md) |  | [optional] 
 **family** | [**KbResearchResponseFamily**](KbResearchResponseFamily.md) |  | [optional] 
 **ms** | **num** |  | 
 

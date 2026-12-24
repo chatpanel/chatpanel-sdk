@@ -10,6 +10,7 @@ import 'package:chatpanel/src/model/kb_research_response_ask.dart';
 import 'package:chatpanel/src/model/kb_research_response_hits_inner.dart';
 import 'package:chatpanel/src/model/kb_research_response_attachment.dart';
 import 'package:built_value/json_object.dart';
+import 'package:chatpanel/src/model/kb_research_response_set_out.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -27,6 +28,7 @@ part 'kb_research_response.g.dart';
 /// * [ask] 
 /// * [how] - How it was searched, in words.
 /// * [frame] 
+/// * [setOut] 
 /// * [family] 
 /// * [ms] 
 @BuiltValue()
@@ -61,6 +63,9 @@ abstract class KbResearchResponse implements Built<KbResearchResponse, KbResearc
 
   @BuiltValueField(wireName: r'frame')
   KbResearchResponseFrame? get frame;
+
+  @BuiltValueField(wireName: r'setOut')
+  KbResearchResponseSetOut? get setOut;
 
   @BuiltValueField(wireName: r'family')
   KbResearchResponseFamily? get family;
@@ -144,6 +149,13 @@ class _$KbResearchResponseSerializer implements PrimitiveSerializer<KbResearchRe
       yield serializers.serialize(
         object.frame,
         specifiedType: const FullType(KbResearchResponseFrame),
+      );
+    }
+    if (object.setOut != null) {
+      yield r'setOut';
+      yield serializers.serialize(
+        object.setOut,
+        specifiedType: const FullType(KbResearchResponseSetOut),
       );
     }
     if (object.family != null) {
@@ -248,6 +260,14 @@ class _$KbResearchResponseSerializer implements PrimitiveSerializer<KbResearchRe
           ) as KbResearchResponseFrame?;
           if (valueDes == null) continue;
           result.frame.replace(valueDes);
+          break;
+        case r'setOut':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(KbResearchResponseSetOut),
+          ) as KbResearchResponseSetOut?;
+          if (valueDes == null) continue;
+          result.setOut.replace(valueDes);
           break;
         case r'family':
           final valueDes = serializers.deserialize(

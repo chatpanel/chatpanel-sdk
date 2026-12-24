@@ -7724,6 +7724,7 @@ components:
         ask: { type: boolean, default: true, description: "`false`: never pause; search every document." }
         model: { type: string, description: "A model (from `GET /v1/models`) for the evidence check; token-gated." }
         previous: { type: object, additionalProperties: true, description: "The previous response's `frame`, for a follow-up." }
+        earlier: { type: string, maxLength: 2000, x-chatpanel-since: '0.257.0', description: "What the person asked before this: a message that only points back (\"are you sure?\", \"why did we miss it?\") is searched as that question. One with a subject of its own is not." }
         docs: { type: array, items: { type: string }, description: "Only these documents." }
     KbResearchResponse:
       type: object
@@ -7776,6 +7777,26 @@ components:
           properties:
             whole: { type: boolean }
             docs: { type: array, items: { type: string } }
+        setOut:
+          nullable: true
+          type: object
+          x-chatpanel-since: '0.257.0'
+          description: |
+            Asked for ALL of something ("how many zones are there", "list all permit types"): the one place in
+            the documents that establishes it (events kb-setout.js). `n` and `marks` are its list counted by code,
+            given only when the rows are certain — a name and its short mark each, under a heading. To find every
+            form the documents write of each mark, pass `marks` as `count` to the search. The list is what the
+            documents set out: forms that exist only on a map or in a register outside them are not in it.
+          required: [doc, page, section, cite, ids]
+          properties:
+            doc: { type: string }
+            k: { type: string, description: "The view key for links into the document, when this gateway signs them." }
+            page: { type: integer }
+            section: { type: string }
+            cite: { type: string }
+            ids: { type: array, items: { type: string }, description: "Its passages, in the document's order." }
+            n: { type: integer, description: "How many rows its list has." }
+            marks: { type: array, items: { type: string }, description: "The short name each row gives." }
         family:
           nullable: true
           type: object

@@ -534,6 +534,8 @@ pub mod kb_research_response_frame;
 pub use self::kb_research_response_frame::KbResearchResponseFrame;
 pub mod kb_research_response_hits_inner;
 pub use self::kb_research_response_hits_inner::KbResearchResponseHitsInner;
+pub mod kb_research_response_set_out;
+pub use self::kb_research_response_set_out::KbResearchResponseSetOut;
 pub mod kb_reveal_request;
 pub use self::kb_reveal_request::KbRevealRequest;
 pub mod kb_reveal_response;

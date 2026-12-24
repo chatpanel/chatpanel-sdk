@@ -1431,6 +1431,7 @@ class KbResearchRequest(TypedDict, total=False):
     ask: NotRequired[bool]  # `false`: never pause; search every document.
     model: NotRequired[str]  # A model (from `GET /v1/models`) for the evidence check; token-gated.
     previous: NotRequired[Dict[str, Any]]  # The previous response's `frame`, for a follow-up.
+    earlier: NotRequired[str]  # What the person asked before this: a message that only points back ("are you sure?", "why did we miss it?") is searched as that question. One with a subject of its own is not.
     docs: NotRequired[List[str]]  # Only these documents.
 
 
@@ -1445,6 +1446,7 @@ class KbResearchResponse(TypedDict, total=False):
     ask: NotRequired[Dict[str, Any]]  # The question for the person, when the hits split evenly across documents.
     how: NotRequired[str]  # How it was searched, in words.
     frame: NotRequired[Dict[str, Any]]
+    setOut: NotRequired[Dict[str, Any]]  # Asked for ALL of something ("how many zones are there", "list all permit types"): the one place in the documents that establishes it (events kb-setout.js). `n` and `marks` are its list counted by code, given only when the rows are certain — a name and its short mark each, under a heading. To find every form the documents write of each mark, pass `marks` as `count` to the search. The list is what the documents set out: forms that exist only on a map or in a register outside them are not in it.
     family: NotRequired[Dict[str, Any]]  # The table family read for the question, as data (events kb-research.js readFamily): when the answer is a row of one kind of table repeated per schedule — the same title line, or with none the same columns — every such table in the document, in page order, each schedule with its name (its lead-in lines), page and citation, and only the rows the question names (`rowsOnly`). Identical rows are one group whose `also` names every other schedule they serve. Complete even when the block had room for only some of it. Null when the question asked of no such family.
     ms: float
 

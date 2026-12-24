@@ -29,6 +29,9 @@ module ChatPanel
     # The previous response's `frame`, for a follow-up.
     attr_accessor :previous
 
+    # What the person asked before this: a message that only points back (\"are you sure?\", \"why did we miss it?\") is searched as that question. One with a subject of its own is not.
+    attr_accessor :earlier
+
     # Only these documents.
     attr_accessor :docs
 
@@ -40,6 +43,7 @@ module ChatPanel
         :'ask' => :'ask',
         :'model' => :'model',
         :'previous' => :'previous',
+        :'earlier' => :'earlier',
         :'docs' => :'docs'
       }
     end
@@ -62,6 +66,7 @@ module ChatPanel
         :'ask' => :'Boolean',
         :'model' => :'String',
         :'previous' => :'Hash<String, Object>',
+        :'earlier' => :'String',
         :'docs' => :'Array<String>'
       }
     end
@@ -114,6 +119,10 @@ module ChatPanel
         end
       end
 
+      if attributes.key?(:'earlier')
+        self.earlier = attributes[:'earlier']
+      end
+
       if attributes.key?(:'docs')
         if (value = attributes[:'docs']).is_a?(Array)
           self.docs = value
@@ -138,6 +147,10 @@ module ChatPanel
         invalid_properties.push('invalid value for "answer", the character length must be smaller than or equal to 400.')
       end
 
+      if !@earlier.nil? && @earlier.to_s.length > 2000
+        invalid_properties.push('invalid value for "earlier", the character length must be smaller than or equal to 2000.')
+      end
+
       invalid_properties
     end
 
@@ -148,6 +161,7 @@ module ChatPanel
       return false if @question.nil?
       return false if @question.to_s.length > 2000
       return false if !@answer.nil? && @answer.to_s.length > 400
+      return false if !@earlier.nil? && @earlier.to_s.length > 2000
       true
     end
 
@@ -179,6 +193,20 @@ module ChatPanel
       @answer = answer
     end
 
+    # Custom attribute writer method with validation
+    # @param [Object] earlier Value to be assigned
+    def earlier=(earlier)
+      if earlier.nil?
+        fail ArgumentError, 'earlier cannot be nil'
+      end
+
+      if earlier.to_s.length > 2000
+        fail ArgumentError, 'invalid value for "earlier", the character length must be smaller than or equal to 2000.'
+      end
+
+      @earlier = earlier
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -189,6 +217,7 @@ module ChatPanel
           ask == o.ask &&
           model == o.model &&
           previous == o.previous &&
+          earlier == o.earlier &&
           docs == o.docs
     end
 
@@ -201,7 +230,7 @@ module ChatPanel
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [question, answer, ask, model, previous, docs].hash
+      [question, answer, ask, model, previous, earlier, docs].hash
     end
 
     # Builds the object from hash

@@ -32,6 +32,7 @@ type KbResearchResponse struct {
 	// How it was searched, in words.
 	How *string `json:"how,omitempty"`
 	Frame *KbResearchResponseFrame `json:"frame,omitempty"`
+	SetOut *KbResearchResponseSetOut `json:"setOut,omitempty"`
 	Family *KbResearchResponseFamily `json:"family,omitempty"`
 	Ms float32 `json:"ms"`
 	AdditionalProperties map[string]interface{}
@@ -327,6 +328,38 @@ func (o *KbResearchResponse) SetFrame(v KbResearchResponseFrame) {
 	o.Frame = &v
 }
 
+// GetSetOut returns the SetOut field value if set, zero value otherwise.
+func (o *KbResearchResponse) GetSetOut() KbResearchResponseSetOut {
+	if o == nil || IsNil(o.SetOut) {
+		var ret KbResearchResponseSetOut
+		return ret
+	}
+	return *o.SetOut
+}
+
+// GetSetOutOk returns a tuple with the SetOut field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *KbResearchResponse) GetSetOutOk() (*KbResearchResponseSetOut, bool) {
+	if o == nil || IsNil(o.SetOut) {
+		return nil, false
+	}
+	return o.SetOut, true
+}
+
+// HasSetOut returns a boolean if a field has been set.
+func (o *KbResearchResponse) HasSetOut() bool {
+	if o != nil && !IsNil(o.SetOut) {
+		return true
+	}
+
+	return false
+}
+
+// SetSetOut gets a reference to the given KbResearchResponseSetOut and assigns it to the SetOut field.
+func (o *KbResearchResponse) SetSetOut(v KbResearchResponseSetOut) {
+	o.SetOut = &v
+}
+
 // GetFamily returns the Family field value if set, zero value otherwise.
 func (o *KbResearchResponse) GetFamily() KbResearchResponseFamily {
 	if o == nil || IsNil(o.Family) {
@@ -412,6 +445,9 @@ func (o KbResearchResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Frame) {
 		toSerialize["frame"] = o.Frame
 	}
+	if !IsNil(o.SetOut) {
+		toSerialize["setOut"] = o.SetOut
+	}
 	if !IsNil(o.Family) {
 		toSerialize["family"] = o.Family
 	}
@@ -472,6 +508,7 @@ func (o *KbResearchResponse) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "ask")
 		delete(additionalProperties, "how")
 		delete(additionalProperties, "frame")
+		delete(additionalProperties, "setOut")
 		delete(additionalProperties, "family")
 		delete(additionalProperties, "ms")
 		o.AdditionalProperties = additionalProperties

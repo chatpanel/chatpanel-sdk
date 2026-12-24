@@ -13,6 +13,7 @@
 | **ask** | [**KbResearchResponseAsk**](KbResearchResponseAsk.md) |  | [optional] |
 | **how** | **String** | How it was searched, in words. | [optional] |
 | **frame** | [**KbResearchResponseFrame**](KbResearchResponseFrame.md) |  | [optional] |
+| **set_out** | [**KbResearchResponseSetOut**](KbResearchResponseSetOut.md) |  | [optional] |
 | **family** | [**KbResearchResponseFamily**](KbResearchResponseFamily.md) |  | [optional] |
 | **ms** | **Float** |  |  |
 
@@ -31,6 +32,7 @@ instance = ChatPanel::KbResearchResponse.new(
   ask: null,
   how: null,
   frame: null,
+  set_out: null,
   family: null,
   ms: null
 )

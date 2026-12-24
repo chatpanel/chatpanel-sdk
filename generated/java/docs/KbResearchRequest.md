@@ -12,6 +12,7 @@
 |**ask** | **Boolean** | &#x60;false&#x60;: never pause; search every document. |  [optional] |
 |**model** | **String** | A model (from &#x60;GET /v1/models&#x60;) for the evidence check; token-gated. |  [optional] |
 |**previous** | **Map&lt;String, Object&gt;** | The previous response&#39;s &#x60;frame&#x60;, for a follow-up. |  [optional] |
+|**earlier** | **String** | What the person asked before this: a message that only points back (\&quot;are you sure?\&quot;, \&quot;why did we miss it?\&quot;) is searched as that question. One with a subject of its own is not. |  [optional] |
 |**docs** | **List&lt;String&gt;** | Only these documents. |  [optional] |
 
 

@@ -604,6 +604,7 @@ Class | Method | HTTP request | Description
  - [ChatPanel::KbResearchResponseFamilyGroupsInnerAlsoInner](docs/KbResearchResponseFamilyGroupsInnerAlsoInner.md)
  - [ChatPanel::KbResearchResponseFrame](docs/KbResearchResponseFrame.md)
  - [ChatPanel::KbResearchResponseHitsInner](docs/KbResearchResponseHitsInner.md)
+ - [ChatPanel::KbResearchResponseSetOut](docs/KbResearchResponseSetOut.md)
  - [ChatPanel::KbRevealRequest](docs/KbRevealRequest.md)
  - [ChatPanel::KbRevealResponse](docs/KbRevealResponse.md)
  - [ChatPanel::KbRun](docs/KbRun.md)

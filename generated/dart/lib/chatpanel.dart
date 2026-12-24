@@ -307,6 +307,7 @@ export 'package:chatpanel/src/model/kb_research_response_family_groups_inner.dar
 export 'package:chatpanel/src/model/kb_research_response_family_groups_inner_also_inner.dart';
 export 'package:chatpanel/src/model/kb_research_response_frame.dart';
 export 'package:chatpanel/src/model/kb_research_response_hits_inner.dart';
+export 'package:chatpanel/src/model/kb_research_response_set_out.dart';
 export 'package:chatpanel/src/model/kb_reveal_request.dart';
 export 'package:chatpanel/src/model/kb_reveal_response.dart';
 export 'package:chatpanel/src/model/kb_run.dart';

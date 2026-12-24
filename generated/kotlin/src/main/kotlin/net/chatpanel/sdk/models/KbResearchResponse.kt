@@ -28,6 +28,7 @@ import net.chatpanel.sdk.models.KbResearchResponseAttachment
 import net.chatpanel.sdk.models.KbResearchResponseFamily
 import net.chatpanel.sdk.models.KbResearchResponseFrame
 import net.chatpanel.sdk.models.KbResearchResponseHitsInner
+import net.chatpanel.sdk.models.KbResearchResponseSetOut
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -45,6 +46,7 @@ import com.squareup.moshi.JsonClass
  * @param ask 
  * @param how How it was searched, in words.
  * @param frame 
+ * @param setOut 
  * @param family 
  */
 
@@ -83,6 +85,9 @@ data class KbResearchResponse (
 
     @Json(name = "frame")
     val frame: KbResearchResponseFrame? = null,
+
+    @Json(name = "setOut")
+    val setOut: KbResearchResponseSetOut? = null,
 
     @Json(name = "family")
     val family: KbResearchResponseFamily? = null

@@ -34,6 +34,8 @@ pub struct KbResearchResponse {
     pub how: Option<String>,
     #[serde(rename = "frame", skip_serializing_if = "Option::is_none")]
     pub frame: Option<Box<models::KbResearchResponseFrame>>,
+    #[serde(rename = "setOut", skip_serializing_if = "Option::is_none")]
+    pub set_out: Option<Box<models::KbResearchResponseSetOut>>,
     #[serde(rename = "family", skip_serializing_if = "Option::is_none")]
     pub family: Option<Box<models::KbResearchResponseFamily>>,
     #[serde(rename = "ms")]
@@ -52,6 +54,7 @@ impl KbResearchResponse {
             ask: None,
             how: None,
             frame: None,
+            set_out: None,
             family: None,
             ms,
         }

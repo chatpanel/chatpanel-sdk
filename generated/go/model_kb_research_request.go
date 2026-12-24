@@ -29,6 +29,8 @@ type KbResearchRequest struct {
 	Model *string `json:"model,omitempty"`
 	// The previous response's `frame`, for a follow-up.
 	Previous map[string]interface{} `json:"previous,omitempty"`
+	// What the person asked before this: a message that only points back (\"are you sure?\", \"why did we miss it?\") is searched as that question. One with a subject of its own is not.
+	Earlier *string `json:"earlier,omitempty"`
 	// Only these documents.
 	Docs []string `json:"docs,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -210,6 +212,38 @@ func (o *KbResearchRequest) SetPrevious(v map[string]interface{}) {
 	o.Previous = v
 }
 
+// GetEarlier returns the Earlier field value if set, zero value otherwise.
+func (o *KbResearchRequest) GetEarlier() string {
+	if o == nil || IsNil(o.Earlier) {
+		var ret string
+		return ret
+	}
+	return *o.Earlier
+}
+
+// GetEarlierOk returns a tuple with the Earlier field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *KbResearchRequest) GetEarlierOk() (*string, bool) {
+	if o == nil || IsNil(o.Earlier) {
+		return nil, false
+	}
+	return o.Earlier, true
+}
+
+// HasEarlier returns a boolean if a field has been set.
+func (o *KbResearchRequest) HasEarlier() bool {
+	if o != nil && !IsNil(o.Earlier) {
+		return true
+	}
+
+	return false
+}
+
+// SetEarlier gets a reference to the given string and assigns it to the Earlier field.
+func (o *KbResearchRequest) SetEarlier(v string) {
+	o.Earlier = &v
+}
+
 // GetDocs returns the Docs field value if set, zero value otherwise.
 func (o *KbResearchRequest) GetDocs() []string {
 	if o == nil || IsNil(o.Docs) {
@@ -265,6 +299,9 @@ func (o KbResearchRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Previous) {
 		toSerialize["previous"] = o.Previous
 	}
+	if !IsNil(o.Earlier) {
+		toSerialize["earlier"] = o.Earlier
+	}
 	if !IsNil(o.Docs) {
 		toSerialize["docs"] = o.Docs
 	}
@@ -316,6 +353,7 @@ func (o *KbResearchRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "ask")
 		delete(additionalProperties, "model")
 		delete(additionalProperties, "previous")
+		delete(additionalProperties, "earlier")
 		delete(additionalProperties, "docs")
 		o.AdditionalProperties = additionalProperties
 	}

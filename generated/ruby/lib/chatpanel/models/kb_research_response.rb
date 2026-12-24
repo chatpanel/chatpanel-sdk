@@ -36,6 +36,8 @@ module ChatPanel
 
     attr_accessor :frame
 
+    attr_accessor :set_out
+
     attr_accessor :family
 
     attr_accessor :ms
@@ -74,6 +76,7 @@ module ChatPanel
         :'ask' => :'ask',
         :'how' => :'how',
         :'frame' => :'frame',
+        :'set_out' => :'setOut',
         :'family' => :'family',
         :'ms' => :'ms'
       }
@@ -101,6 +104,7 @@ module ChatPanel
         :'ask' => :'KbResearchResponseAsk',
         :'how' => :'String',
         :'frame' => :'KbResearchResponseFrame',
+        :'set_out' => :'KbResearchResponseSetOut',
         :'family' => :'KbResearchResponseFamily',
         :'ms' => :'Float'
       }
@@ -177,6 +181,10 @@ module ChatPanel
 
       if attributes.key?(:'frame')
         self.frame = attributes[:'frame']
+      end
+
+      if attributes.key?(:'set_out')
+        self.set_out = attributes[:'set_out']
       end
 
       if attributes.key?(:'family')
@@ -306,6 +314,7 @@ module ChatPanel
           ask == o.ask &&
           how == o.how &&
           frame == o.frame &&
+          set_out == o.set_out &&
           family == o.family &&
           ms == o.ms
     end
@@ -319,7 +328,7 @@ module ChatPanel
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [attachment, read, hits, queries, verdict, rounds, ask, how, frame, family, ms].hash
+      [attachment, read, hits, queries, verdict, rounds, ask, how, frame, set_out, family, ms].hash
     end
 
     # Builds the object from hash

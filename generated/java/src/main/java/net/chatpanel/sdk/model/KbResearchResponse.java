@@ -34,6 +34,7 @@ import net.chatpanel.sdk.model.KbResearchResponseAttachment;
 import net.chatpanel.sdk.model.KbResearchResponseFamily;
 import net.chatpanel.sdk.model.KbResearchResponseFrame;
 import net.chatpanel.sdk.model.KbResearchResponseHitsInner;
+import net.chatpanel.sdk.model.KbResearchResponseSetOut;
 import org.openapitools.jackson.nullable.JsonNullable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -55,6 +56,7 @@ import net.chatpanel.sdk.ApiClient;
   KbResearchResponse.JSON_PROPERTY_ASK,
   KbResearchResponse.JSON_PROPERTY_HOW,
   KbResearchResponse.JSON_PROPERTY_FRAME,
+  KbResearchResponse.JSON_PROPERTY_SET_OUT,
   KbResearchResponse.JSON_PROPERTY_FAMILY,
   KbResearchResponse.JSON_PROPERTY_MS
 })
@@ -131,6 +133,10 @@ public class KbResearchResponse {
   public static final String JSON_PROPERTY_FRAME = "frame";
   @jakarta.annotation.Nullable
   private KbResearchResponseFrame frame;
+
+  public static final String JSON_PROPERTY_SET_OUT = "setOut";
+  @jakarta.annotation.Nullable
+  private KbResearchResponseSetOut setOut;
 
   public static final String JSON_PROPERTY_FAMILY = "family";
   @jakarta.annotation.Nullable
@@ -391,6 +397,30 @@ public class KbResearchResponse {
   }
 
 
+  public KbResearchResponse setOut(@jakarta.annotation.Nullable KbResearchResponseSetOut setOut) {
+    this.setOut = setOut;
+    return this;
+  }
+
+  /**
+   * Get setOut
+   * @return setOut
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SET_OUT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public KbResearchResponseSetOut getSetOut() {
+    return setOut;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SET_OUT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSetOut(@jakarta.annotation.Nullable KbResearchResponseSetOut setOut) {
+    this.setOut = setOut;
+  }
+
+
   public KbResearchResponse family(@jakarta.annotation.Nullable KbResearchResponseFamily family) {
     this.family = family;
     return this;
@@ -460,6 +490,7 @@ public class KbResearchResponse {
         Objects.equals(this.ask, kbResearchResponse.ask) &&
         Objects.equals(this.how, kbResearchResponse.how) &&
         Objects.equals(this.frame, kbResearchResponse.frame) &&
+        Objects.equals(this.setOut, kbResearchResponse.setOut) &&
         Objects.equals(this.family, kbResearchResponse.family) &&
         Objects.equals(this.ms, kbResearchResponse.ms);
   }
@@ -470,7 +501,7 @@ public class KbResearchResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(attachment, read, hits, queries, hashCodeNullable(verdict), rounds, ask, how, frame, family, ms);
+    return Objects.hash(attachment, read, hits, queries, hashCodeNullable(verdict), rounds, ask, how, frame, setOut, family, ms);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -493,6 +524,7 @@ public class KbResearchResponse {
     sb.append("    ask: ").append(toIndentedString(ask)).append("\n");
     sb.append("    how: ").append(toIndentedString(how)).append("\n");
     sb.append("    frame: ").append(toIndentedString(frame)).append("\n");
+    sb.append("    setOut: ").append(toIndentedString(setOut)).append("\n");
     sb.append("    family: ").append(toIndentedString(family)).append("\n");
     sb.append("    ms: ").append(toIndentedString(ms)).append("\n");
     sb.append("}");
@@ -595,6 +627,11 @@ public class KbResearchResponse {
     // add `frame` to the URL query string
     if (getFrame() != null) {
       joiner.add(getFrame().toUrlQueryString(prefix + "frame" + suffix));
+    }
+
+    // add `setOut` to the URL query string
+    if (getSetOut() != null) {
+      joiner.add(getSetOut().toUrlQueryString(prefix + "setOut" + suffix));
     }
 
     // add `family` to the URL query string

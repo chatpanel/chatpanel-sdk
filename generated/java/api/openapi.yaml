@@ -21168,6 +21168,7 @@ components:
         model: model
         previous:
           key: ""
+        earlier: earlier
         docs:
         - docs
         - docs
@@ -21191,6 +21192,13 @@ components:
           additionalProperties: true
           description: "The previous response's `frame`, for a follow-up."
           type: object
+        earlier:
+          description: "What the person asked before this: a message that only points\
+            \ back (\"are you sure?\", \"why did we miss it?\") is searched as that\
+            \ question. One with a subject of its own is not."
+          maxLength: 2000
+          type: string
+          x-chatpanel-since: 0.257.0
         docs:
           description: Only these documents.
           items:
@@ -21257,17 +21265,30 @@ components:
           docs:
           - docs
           - docs
+        setOut:
+          doc: doc
+          k: k
+          page: 5
+          section: section
+          cite: cite
+          ids:
+          - ids
+          - ids
+          "n": 5
+          marks:
+          - marks
+          - marks
         family:
           title: title
           columns: columns
           doc: doc
           k: k
-          tables: 5
+          tables: 2
           rowsOnly: true
           groups:
           - id: id
             name: name
-            page: 5
+            page: 7
             section: section
             cite: cite
             head: head
@@ -21277,17 +21298,17 @@ components:
             also:
             - id: id
               name: name
-              page: 2
+              page: 9
               section: section
               cite: cite
             - id: id
               name: name
-              page: 2
+              page: 9
               section: section
               cite: cite
           - id: id
             name: name
-            page: 5
+            page: 7
             section: section
             cite: cite
             head: head
@@ -21297,15 +21318,15 @@ components:
             also:
             - id: id
               name: name
-              page: 2
+              page: 9
               section: section
               cite: cite
             - id: id
               name: name
-              page: 2
+              page: 9
               section: section
               cite: cite
-        ms: 7.061401241503109
+        ms: 3.616076749251911
       properties:
         attachment:
           $ref: "#/components/schemas/KbResearchResponse_attachment"
@@ -21345,6 +21366,8 @@ components:
           type: string
         frame:
           $ref: "#/components/schemas/KbResearchResponse_frame"
+        setOut:
+          $ref: "#/components/schemas/KbResearchResponse_setOut"
         family:
           $ref: "#/components/schemas/KbResearchResponse_family"
         ms:
@@ -31299,11 +31322,67 @@ components:
             type: string
           type: array
           default: null
+    KbResearchResponse_setOut:
+      description: |
+        Asked for ALL of something ("how many zones are there", "list all permit types"): the one place in
+        the documents that establishes it (events kb-setout.js). `n` and `marks` are its list counted by code,
+        given only when the rows are certain — a name and its short mark each, under a heading. To find every
+        form the documents write of each mark, pass `marks` as `count` to the search. The list is what the
+        documents set out: forms that exist only on a map or in a register outside them are not in it.
+      example:
+        doc: doc
+        k: k
+        page: 5
+        section: section
+        cite: cite
+        ids:
+        - ids
+        - ids
+        "n": 5
+        marks:
+        - marks
+        - marks
+      properties:
+        doc:
+          type: string
+        k:
+          description: "The view key for links into the document, when this gateway\
+            \ signs them."
+          type: string
+        page:
+          type: integer
+        section:
+          type: string
+        cite:
+          type: string
+        ids:
+          description: "Its passages, in the document's order."
+          items:
+            type: string
+          type: array
+          default: null
+        "n":
+          description: How many rows its list has.
+          type: integer
+        marks:
+          description: The short name each row gives.
+          items:
+            type: string
+          type: array
+          default: null
+      required:
+      - cite
+      - doc
+      - ids
+      - page
+      - section
+      x-chatpanel-since: 0.257.0
+      nullable: true
     KbResearchResponse_family_groups_inner_also_inner:
       example:
         id: id
         name: name
-        page: 2
+        page: 9
         section: section
         cite: cite
       properties:
@@ -31321,7 +31400,7 @@ components:
       example:
         id: id
         name: name
-        page: 5
+        page: 7
         section: section
         cite: cite
         head: head
@@ -31331,12 +31410,12 @@ components:
         also:
         - id: id
           name: name
-          page: 2
+          page: 9
           section: section
           cite: cite
         - id: id
           name: name
-          page: 2
+          page: 9
           section: section
           cite: cite
       properties:
@@ -31388,12 +31467,12 @@ components:
         columns: columns
         doc: doc
         k: k
-        tables: 5
+        tables: 2
         rowsOnly: true
         groups:
         - id: id
           name: name
-          page: 5
+          page: 7
           section: section
           cite: cite
           head: head
@@ -31403,17 +31482,17 @@ components:
           also:
           - id: id
             name: name
-            page: 2
+            page: 9
             section: section
             cite: cite
           - id: id
             name: name
-            page: 2
+            page: 9
             section: section
             cite: cite
         - id: id
           name: name
-          page: 5
+          page: 7
           section: section
           cite: cite
           head: head
@@ -31423,12 +31502,12 @@ components:
           also:
           - id: id
             name: name
-            page: 2
+            page: 9
             section: section
             cite: cite
           - id: id
             name: name
-            page: 2
+            page: 9
             section: section
             cite: cite
       properties:

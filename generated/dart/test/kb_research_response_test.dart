@@ -55,6 +55,11 @@ void main() {
       // TODO
     });
 
+    // KbResearchResponseSetOut setOut
+    test('to test the property `setOut`', () async {
+      // TODO
+    });
+
     // KbResearchResponseFamily family
     test('to test the property `family`', () async {
       // TODO

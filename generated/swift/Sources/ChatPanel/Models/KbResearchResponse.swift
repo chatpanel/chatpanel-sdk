@@ -26,10 +26,11 @@ public struct KbResearchResponse: Sendable, Codable, Hashable {
     /** How it was searched, in words. */
     public var how: String?
     public var frame: KbResearchResponseFrame?
+    public var setOut: KbResearchResponseSetOut?
     public var family: KbResearchResponseFamily?
     public var ms: Double
 
-    public init(attachment: KbResearchResponseAttachment? = nil, read: [[String: JSONValue]], hits: [KbResearchResponseHitsInner], queries: [String], verdict: Verdict? = nil, rounds: Int, ask: KbResearchResponseAsk? = nil, how: String? = nil, frame: KbResearchResponseFrame? = nil, family: KbResearchResponseFamily? = nil, ms: Double) {
+    public init(attachment: KbResearchResponseAttachment? = nil, read: [[String: JSONValue]], hits: [KbResearchResponseHitsInner], queries: [String], verdict: Verdict? = nil, rounds: Int, ask: KbResearchResponseAsk? = nil, how: String? = nil, frame: KbResearchResponseFrame? = nil, setOut: KbResearchResponseSetOut? = nil, family: KbResearchResponseFamily? = nil, ms: Double) {
         self.attachment = attachment
         self.read = read
         self.hits = hits
@@ -39,6 +40,7 @@ public struct KbResearchResponse: Sendable, Codable, Hashable {
         self.ask = ask
         self.how = how
         self.frame = frame
+        self.setOut = setOut
         self.family = family
         self.ms = ms
     }
@@ -53,6 +55,7 @@ public struct KbResearchResponse: Sendable, Codable, Hashable {
         case ask
         case how
         case frame
+        case setOut
         case family
         case ms
     }
@@ -70,6 +73,7 @@ public struct KbResearchResponse: Sendable, Codable, Hashable {
         try container.encodeIfPresent(ask, forKey: .ask)
         try container.encodeIfPresent(how, forKey: .how)
         try container.encodeIfPresent(frame, forKey: .frame)
+        try container.encodeIfPresent(setOut, forKey: .setOut)
         try container.encodeIfPresent(family, forKey: .family)
         try container.encode(ms, forKey: .ms)
     }

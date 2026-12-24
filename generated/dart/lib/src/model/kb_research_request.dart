@@ -18,6 +18,7 @@ part 'kb_research_request.g.dart';
 /// * [ask] - `false`: never pause; search every document.
 /// * [model] - A model (from `GET /v1/models`) for the evidence check; token-gated.
 /// * [previous] - The previous response's `frame`, for a follow-up.
+/// * [earlier] - What the person asked before this: a message that only points back (\"are you sure?\", \"why did we miss it?\") is searched as that question. One with a subject of its own is not.
 /// * [docs] - Only these documents.
 @BuiltValue()
 abstract class KbResearchRequest implements Built<KbResearchRequest, KbResearchRequestBuilder> {
@@ -39,6 +40,10 @@ abstract class KbResearchRequest implements Built<KbResearchRequest, KbResearchR
   /// The previous response's `frame`, for a follow-up.
   @BuiltValueField(wireName: r'previous')
   BuiltMap<String, JsonObject?>? get previous;
+
+  /// What the person asked before this: a message that only points back (\"are you sure?\", \"why did we miss it?\") is searched as that question. One with a subject of its own is not.
+  @BuiltValueField(wireName: r'earlier')
+  String? get earlier;
 
   /// Only these documents.
   @BuiltValueField(wireName: r'docs')
@@ -99,6 +104,13 @@ class _$KbResearchRequestSerializer implements PrimitiveSerializer<KbResearchReq
       yield serializers.serialize(
         object.previous,
         specifiedType: const FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+      );
+    }
+    if (object.earlier != null) {
+      yield r'earlier';
+      yield serializers.serialize(
+        object.earlier,
+        specifiedType: const FullType(String),
       );
     }
     if (object.docs != null) {
@@ -169,6 +181,14 @@ class _$KbResearchRequestSerializer implements PrimitiveSerializer<KbResearchReq
           ) as BuiltMap<String, JsonObject?>?;
           if (valueDes == null) continue;
           result.previous.replace(valueDes);
+          break;
+        case r'earlier':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.earlier = valueDes;
           break;
         case r'docs':
           final valueDes = serializers.deserialize(

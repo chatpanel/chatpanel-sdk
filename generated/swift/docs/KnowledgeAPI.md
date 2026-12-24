@@ -1321,7 +1321,7 @@ The harness's loop (events kb-research.js), not a model's tool calls: a whole-do
 import ChatPanel
 
 let id = "id_example" // String | The base id.
-let kbResearchRequest = KbResearchRequest(question: "question_example", answer: "answer_example", ask: false, model: "model_example", previous: "TODO", docs: ["docs_example"]) // KbResearchRequest | 
+let kbResearchRequest = KbResearchRequest(question: "question_example", answer: "answer_example", ask: false, model: "model_example", previous: "TODO", earlier: "earlier_example", docs: ["docs_example"]) // KbResearchRequest | 
 
 // The bounded loop over a base — framed, searched, read, checked once, asked when ambiguous — as one cited block for a model.
 KnowledgeAPI.knowledgeResearch(id: id, kbResearchRequest: kbResearchRequest) { (response, error) in

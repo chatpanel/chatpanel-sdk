@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **Ask** | [**KbResearchResponseAsk**](KbResearchResponseAsk.md) |  | [optional] 
 **How** | **string** | How it was searched, in words. | [optional] 
 **Frame** | [**KbResearchResponseFrame**](KbResearchResponseFrame.md) |  | [optional] 
+**SetOut** | [**KbResearchResponseSetOut**](KbResearchResponseSetOut.md) |  | [optional] 
 **Family** | [**KbResearchResponseFamily**](KbResearchResponseFamily.md) |  | [optional] 
 
 [[Back to Model list]](../../README.md#documentation-for-models) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to README]](../../README.md)

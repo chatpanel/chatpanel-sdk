@@ -27,6 +27,9 @@ pub struct KbResearchRequest {
     /// The previous response's `frame`, for a follow-up.
     #[serde(rename = "previous", skip_serializing_if = "Option::is_none")]
     pub previous: Option<std::collections::HashMap<String, serde_json::Value>>,
+    /// What the person asked before this: a message that only points back (\"are you sure?\", \"why did we miss it?\") is searched as that question. One with a subject of its own is not.
+    #[serde(rename = "earlier", skip_serializing_if = "Option::is_none")]
+    pub earlier: Option<String>,
     /// Only these documents.
     #[serde(rename = "docs", skip_serializing_if = "Option::is_none")]
     pub docs: Option<Vec<String>>,
@@ -40,6 +43,7 @@ impl KbResearchRequest {
             ask: None,
             model: None,
             previous: None,
+            earlier: None,
             docs: None,
         }
     }

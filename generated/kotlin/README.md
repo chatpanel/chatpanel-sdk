@@ -562,6 +562,7 @@ All URIs are relative to *http://127.0.0.1:4320*
  - [net.chatpanel.sdk.models.KbResearchResponseFamilyGroupsInnerAlsoInner](docs/KbResearchResponseFamilyGroupsInnerAlsoInner.md)
  - [net.chatpanel.sdk.models.KbResearchResponseFrame](docs/KbResearchResponseFrame.md)
  - [net.chatpanel.sdk.models.KbResearchResponseHitsInner](docs/KbResearchResponseHitsInner.md)
+ - [net.chatpanel.sdk.models.KbResearchResponseSetOut](docs/KbResearchResponseSetOut.md)
  - [net.chatpanel.sdk.models.KbRevealRequest](docs/KbRevealRequest.md)
  - [net.chatpanel.sdk.models.KbRevealResponse](docs/KbRevealResponse.md)
  - [net.chatpanel.sdk.models.KbRun](docs/KbRun.md)

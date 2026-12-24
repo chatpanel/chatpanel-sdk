@@ -2291,6 +2291,8 @@ export interface KbResearchRequest {
   previous?: {
     [key: string]: unknown;
   };
+  /** What the person asked before this: a message that only points back ("are you sure?", "why did we miss it?") is searched as that question. One with a subject of its own is not. */
+  earlier?: string;
   /** Only these documents. */
   docs?: Array<string>;
 }
@@ -2338,6 +2340,21 @@ export interface KbResearchResponse {
   frame?: {
     whole?: boolean;
     docs?: Array<string>;
+  };
+  /** Asked for ALL of something ("how many zones are there", "list all permit types"): the one place in the documents that establishes it (events kb-setout.js). `n` and `marks` are its list counted by code, given only when the rows are certain — a name and its short mark each, under a heading. To find every form the documents write of each mark, pass `marks` as `count` to the search. The list is what the documents set out: forms that exist only on a map or in a register outside them are not in it. */
+  setOut?: {
+    doc: string;
+    /** The view key for links into the document, when this gateway signs them. */
+    k?: string;
+    page: number;
+    section: string;
+    cite: string;
+    /** Its passages, in the document's order. */
+    ids: Array<string>;
+    /** How many rows its list has. */
+    n?: number;
+    /** The short name each row gives. */
+    marks?: Array<string>;
   };
   /** The table family read for the question, as data (events kb-research.js readFamily): when the answer is a row of one kind of table repeated per schedule — the same title line, or with none the same columns — every such table in the document, in page order, each schedule with its name (its lead-in lines), page and citation, and only the rows the question names (`rowsOnly`). Identical rows are one group whose `also` names every other schedule they serve. Complete even when the block had room for only some of it. Null when the question asked of no such family. */
   family?: {

@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **Ask** | Pointer to **bool** | &#x60;false&#x60;: never pause; search every document. | [optional] [default to true]
 **Model** | Pointer to **string** | A model (from &#x60;GET /v1/models&#x60;) for the evidence check; token-gated. | [optional] 
 **Previous** | Pointer to **map[string]interface{}** | The previous response&#39;s &#x60;frame&#x60;, for a follow-up. | [optional] 
+**Earlier** | Pointer to **string** | What the person asked before this: a message that only points back (\&quot;are you sure?\&quot;, \&quot;why did we miss it?\&quot;) is searched as that question. One with a subject of its own is not. | [optional] 
 **Docs** | Pointer to **[]string** | Only these documents. | [optional] 
 
 ## Methods
@@ -149,6 +150,31 @@ SetPrevious sets Previous field to given value.
 `func (o *KbResearchRequest) HasPrevious() bool`
 
 HasPrevious returns a boolean if a field has been set.
+
+### GetEarlier
+
+`func (o *KbResearchRequest) GetEarlier() string`
+
+GetEarlier returns the Earlier field if non-nil, zero value otherwise.
+
+### GetEarlierOk
+
+`func (o *KbResearchRequest) GetEarlierOk() (*string, bool)`
+
+GetEarlierOk returns a tuple with the Earlier field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEarlier
+
+`func (o *KbResearchRequest) SetEarlier(v string)`
+
+SetEarlier sets Earlier field to given value.
+
+### HasEarlier
+
+`func (o *KbResearchRequest) HasEarlier() bool`
+
+HasEarlier returns a boolean if a field has been set.
 
 ### GetDocs
 

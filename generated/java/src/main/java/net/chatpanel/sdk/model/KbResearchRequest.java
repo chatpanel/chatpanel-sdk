@@ -42,6 +42,7 @@ import net.chatpanel.sdk.ApiClient;
   KbResearchRequest.JSON_PROPERTY_ASK,
   KbResearchRequest.JSON_PROPERTY_MODEL,
   KbResearchRequest.JSON_PROPERTY_PREVIOUS,
+  KbResearchRequest.JSON_PROPERTY_EARLIER,
   KbResearchRequest.JSON_PROPERTY_DOCS
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.25.0")
@@ -65,6 +66,10 @@ public class KbResearchRequest {
   public static final String JSON_PROPERTY_PREVIOUS = "previous";
   @jakarta.annotation.Nullable
   private Map<String, Object> previous = new HashMap<>();
+
+  public static final String JSON_PROPERTY_EARLIER = "earlier";
+  @jakarta.annotation.Nullable
+  private String earlier;
 
   public static final String JSON_PROPERTY_DOCS = "docs";
   @jakarta.annotation.Nullable
@@ -201,6 +206,30 @@ public class KbResearchRequest {
   }
 
 
+  public KbResearchRequest earlier(@jakarta.annotation.Nullable String earlier) {
+    this.earlier = earlier;
+    return this;
+  }
+
+  /**
+   * What the person asked before this: a message that only points back (\&quot;are you sure?\&quot;, \&quot;why did we miss it?\&quot;) is searched as that question. One with a subject of its own is not.
+   * @return earlier
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_EARLIER, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getEarlier() {
+    return earlier;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_EARLIER, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setEarlier(@jakarta.annotation.Nullable String earlier) {
+    this.earlier = earlier;
+  }
+
+
   public KbResearchRequest docs(@jakarta.annotation.Nullable List<String> docs) {
     this.docs = docs;
     return this;
@@ -250,12 +279,13 @@ public class KbResearchRequest {
         Objects.equals(this.ask, kbResearchRequest.ask) &&
         Objects.equals(this.model, kbResearchRequest.model) &&
         Objects.equals(this.previous, kbResearchRequest.previous) &&
+        Objects.equals(this.earlier, kbResearchRequest.earlier) &&
         Objects.equals(this.docs, kbResearchRequest.docs);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(question, answer, ask, model, previous, docs);
+    return Objects.hash(question, answer, ask, model, previous, earlier, docs);
   }
 
   @Override
@@ -267,6 +297,7 @@ public class KbResearchRequest {
     sb.append("    ask: ").append(toIndentedString(ask)).append("\n");
     sb.append("    model: ").append(toIndentedString(model)).append("\n");
     sb.append("    previous: ").append(toIndentedString(previous)).append("\n");
+    sb.append("    earlier: ").append(toIndentedString(earlier)).append("\n");
     sb.append("    docs: ").append(toIndentedString(docs)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -339,6 +370,11 @@ public class KbResearchRequest {
             "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, _key, containerSuffix),
             getPrevious().get(_key), ApiClient.urlEncode(ApiClient.valueToString(getPrevious().get(_key)))));
       }
+    }
+
+    // add `earlier` to the URL query string
+    if (getEarlier() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%searlier%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getEarlier()))));
     }
 
     // add `docs` to the URL query string

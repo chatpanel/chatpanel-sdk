@@ -63,6 +63,12 @@ class KbResearchRequestTest : ShouldSpec() {
             //modelInstance.previous shouldBe ("TODO")
         }
 
+        // to test the property `earlier` - What the person asked before this: a message that only points back (\"are you sure?\", \"why did we miss it?\") is searched as that question. One with a subject of its own is not.
+        should("test earlier") {
+            // uncomment below to test the property
+            //modelInstance.earlier shouldBe ("TODO")
+        }
+
         // to test the property `docs` - Only these documents.
         should("test docs") {
             // uncomment below to test the property

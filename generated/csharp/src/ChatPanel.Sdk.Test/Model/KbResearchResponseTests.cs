@@ -144,6 +144,15 @@ namespace ChatPanel.Sdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'SetOut'
+        /// </summary>
+        [Fact]
+        public void SetOutTest()
+        {
+            // TODO unit test for the property 'SetOut'
+        }
+
+        /// <summary>
         /// Test the property 'Family'
         /// </summary>
         [Fact]

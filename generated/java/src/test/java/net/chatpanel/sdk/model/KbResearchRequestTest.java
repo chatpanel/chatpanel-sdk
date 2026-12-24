@@ -82,6 +82,14 @@ class KbResearchRequestTest {
     }
 
     /**
+     * Test the property 'earlier'
+     */
+    @Test
+    void earlierTest() {
+        // TODO: test earlier
+    }
+
+    /**
      * Test the property 'docs'
      */
     @Test

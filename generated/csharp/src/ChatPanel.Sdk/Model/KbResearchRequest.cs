@@ -38,15 +38,17 @@ namespace ChatPanel.Sdk.Model
         /// <param name="ask">&#x60;false&#x60;: never pause; search every document. (default to true)</param>
         /// <param name="model">A model (from &#x60;GET /v1/models&#x60;) for the evidence check; token-gated.</param>
         /// <param name="previous">The previous response&#39;s &#x60;frame&#x60;, for a follow-up.</param>
+        /// <param name="earlier">What the person asked before this: a message that only points back (\&quot;are you sure?\&quot;, \&quot;why did we miss it?\&quot;) is searched as that question. One with a subject of its own is not.</param>
         /// <param name="docs">Only these documents.</param>
         [JsonConstructor]
-        public KbResearchRequest(string question, Option<string?> answer = default, Option<bool?> ask = default, Option<string?> model = default, Option<Dictionary<string, Object>?> previous = default, Option<List<string>?> docs = default)
+        public KbResearchRequest(string question, Option<string?> answer = default, Option<bool?> ask = default, Option<string?> model = default, Option<Dictionary<string, Object>?> previous = default, Option<string?> earlier = default, Option<List<string>?> docs = default)
         {
             Question = question;
             AnswerOption = answer;
             AskOption = ask;
             ModelOption = model;
             PreviousOption = previous;
+            EarlierOption = earlier;
             DocsOption = docs;
             OnCreated();
         }
@@ -116,6 +118,20 @@ namespace ChatPanel.Sdk.Model
         public Dictionary<string, Object>? Previous { get { return this.PreviousOption.Value; } set { this.PreviousOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of Earlier
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> EarlierOption { get; private set; }
+
+        /// <summary>
+        /// What the person asked before this: a message that only points back (\&quot;are you sure?\&quot;, \&quot;why did we miss it?\&quot;) is searched as that question. One with a subject of its own is not.
+        /// </summary>
+        /// <value>What the person asked before this: a message that only points back (\&quot;are you sure?\&quot;, \&quot;why did we miss it?\&quot;) is searched as that question. One with a subject of its own is not.</value>
+        [JsonPropertyName("earlier")]
+        public string? Earlier { get { return this.EarlierOption.Value; } set { this.EarlierOption = new(value); } }
+
+        /// <summary>
         /// Used to track the state of Docs
         /// </summary>
         [JsonIgnore]
@@ -142,6 +158,7 @@ namespace ChatPanel.Sdk.Model
             sb.Append("  Ask: ").Append(Ask).Append("\n");
             sb.Append("  Model: ").Append(Model).Append("\n");
             sb.Append("  Previous: ").Append(Previous).Append("\n");
+            sb.Append("  Earlier: ").Append(Earlier).Append("\n");
             sb.Append("  Docs: ").Append(Docs).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -164,6 +181,12 @@ namespace ChatPanel.Sdk.Model
             if (this.Answer != null && this.Answer.Length > 400)
             {
                 yield return new ValidationResult("Invalid value for Answer, length must be less than 400.", new [] { "Answer" });
+            }
+
+            // Earlier (string) maxLength
+            if (this.Earlier != null && this.Earlier.Length > 2000)
+            {
+                yield return new ValidationResult("Invalid value for Earlier, length must be less than 2000.", new [] { "Earlier" });
             }
 
             yield break;
@@ -207,6 +230,7 @@ namespace ChatPanel.Sdk.Model
             Option<bool?> ask = default;
             Option<string?> model = default;
             Option<Dictionary<string, Object>?> previous = default;
+            Option<string?> earlier = default;
             Option<List<string>?> docs = default;
 
             while (utf8JsonReader.Read())
@@ -239,6 +263,9 @@ namespace ChatPanel.Sdk.Model
                         case "previous":
                             previous = new Option<Dictionary<string, Object>?>(JsonSerializer.Deserialize<Dictionary<string, Object>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
+                        case "earlier":
+                            earlier = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
                         case "docs":
                             docs = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
@@ -266,10 +293,13 @@ namespace ChatPanel.Sdk.Model
             if (previous.IsSet && previous.Value == null)
                 throw new ArgumentNullException(nameof(previous), "Property is not nullable for class KbResearchRequest.");
 
+            if (earlier.IsSet && earlier.Value == null)
+                throw new ArgumentNullException(nameof(earlier), "Property is not nullable for class KbResearchRequest.");
+
             if (docs.IsSet && docs.Value == null)
                 throw new ArgumentNullException(nameof(docs), "Property is not nullable for class KbResearchRequest.");
 
-            return new KbResearchRequest(question.Value!, answer, ask, model, previous, docs);
+            return new KbResearchRequest(question.Value!, answer, ask, model, previous, earlier, docs);
         }
 
         /// <summary>
@@ -308,6 +338,9 @@ namespace ChatPanel.Sdk.Model
             if (kbResearchRequest.PreviousOption.IsSet && kbResearchRequest.Previous == null)
                 throw new ArgumentNullException(nameof(kbResearchRequest.Previous), "Property is required for class KbResearchRequest.");
 
+            if (kbResearchRequest.EarlierOption.IsSet && kbResearchRequest.Earlier == null)
+                throw new ArgumentNullException(nameof(kbResearchRequest.Earlier), "Property is required for class KbResearchRequest.");
+
             if (kbResearchRequest.DocsOption.IsSet && kbResearchRequest.Docs == null)
                 throw new ArgumentNullException(nameof(kbResearchRequest.Docs), "Property is required for class KbResearchRequest.");
 
@@ -327,6 +360,9 @@ namespace ChatPanel.Sdk.Model
                 writer.WritePropertyName("previous");
                 JsonSerializer.Serialize(writer, kbResearchRequest.Previous, jsonSerializerOptions);
             }
+            if (kbResearchRequest.EarlierOption.IsSet)
+                writer.WriteString("earlier", kbResearchRequest.Earlier);
+
             if (kbResearchRequest.DocsOption.IsSet)
             {
                 writer.WritePropertyName("docs");

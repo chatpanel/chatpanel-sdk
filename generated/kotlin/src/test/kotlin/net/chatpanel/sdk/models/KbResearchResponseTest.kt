@@ -32,6 +32,7 @@ import net.chatpanel.sdk.models.KbResearchResponseAttachment
 import net.chatpanel.sdk.models.KbResearchResponseFamily
 import net.chatpanel.sdk.models.KbResearchResponseFrame
 import net.chatpanel.sdk.models.KbResearchResponseHitsInner
+import net.chatpanel.sdk.models.KbResearchResponseSetOut
 
 class KbResearchResponseTest : ShouldSpec() {
     init {
@@ -96,6 +97,12 @@ class KbResearchResponseTest : ShouldSpec() {
         should("test frame") {
             // uncomment below to test the property
             //modelInstance.frame shouldBe ("TODO")
+        }
+
+        // to test the property `setOut`
+        should("test setOut") {
+            // uncomment below to test the property
+            //modelInstance.setOut shouldBe ("TODO")
         }
 
         // to test the property `family`

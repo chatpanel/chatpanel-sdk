@@ -66,6 +66,7 @@ class KbResearchResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'ask' => '\ChatPanelSdk\Model\KbResearchResponseAsk',
         'how' => 'string',
         'frame' => '\ChatPanelSdk\Model\KbResearchResponseFrame',
+        'set_out' => '\ChatPanelSdk\Model\KbResearchResponseSetOut',
         'family' => '\ChatPanelSdk\Model\KbResearchResponseFamily',
         'ms' => 'float'
     ];
@@ -87,6 +88,7 @@ class KbResearchResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'ask' => null,
         'how' => null,
         'frame' => null,
+        'set_out' => null,
         'family' => null,
         'ms' => null
     ];
@@ -106,6 +108,7 @@ class KbResearchResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'ask' => false,
         'how' => false,
         'frame' => false,
+        'set_out' => false,
         'family' => false,
         'ms' => false
     ];
@@ -205,6 +208,7 @@ class KbResearchResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'ask' => 'ask',
         'how' => 'how',
         'frame' => 'frame',
+        'set_out' => 'setOut',
         'family' => 'family',
         'ms' => 'ms'
     ];
@@ -224,6 +228,7 @@ class KbResearchResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'ask' => 'setAsk',
         'how' => 'setHow',
         'frame' => 'setFrame',
+        'set_out' => 'setSetOut',
         'family' => 'setFamily',
         'ms' => 'setMs'
     ];
@@ -243,6 +248,7 @@ class KbResearchResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'ask' => 'getAsk',
         'how' => 'getHow',
         'frame' => 'getFrame',
+        'set_out' => 'getSetOut',
         'family' => 'getFamily',
         'ms' => 'getMs'
     ];
@@ -330,6 +336,7 @@ class KbResearchResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->setIfExists('ask', $data ?? [], null);
         $this->setIfExists('how', $data ?? [], null);
         $this->setIfExists('frame', $data ?? [], null);
+        $this->setIfExists('set_out', $data ?? [], null);
         $this->setIfExists('family', $data ?? [], null);
         $this->setIfExists('ms', $data ?? [], null);
     }
@@ -656,6 +663,33 @@ class KbResearchResponse implements ModelInterface, ArrayAccess, \JsonSerializab
             throw new \InvalidArgumentException('non-nullable frame cannot be null');
         }
         $this->container['frame'] = $frame;
+
+        return $this;
+    }
+
+    /**
+     * Gets set_out
+     *
+     * @return \ChatPanelSdk\Model\KbResearchResponseSetOut|null
+     */
+    public function getSetOut()
+    {
+        return $this->container['set_out'];
+    }
+
+    /**
+     * Sets set_out
+     *
+     * @param \ChatPanelSdk\Model\KbResearchResponseSetOut|null $set_out set_out
+     *
+     * @return self
+     */
+    public function setSetOut($set_out)
+    {
+        if (is_null($set_out)) {
+            throw new \InvalidArgumentException('non-nullable set_out cannot be null');
+        }
+        $this->container['set_out'] = $set_out;
 
         return $this;
     }

@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **Ask** | Pointer to [**KbResearchResponseAsk**](KbResearchResponseAsk.md) |  | [optional] 
 **How** | Pointer to **string** | How it was searched, in words. | [optional] 
 **Frame** | Pointer to [**KbResearchResponseFrame**](KbResearchResponseFrame.md) |  | [optional] 
+**SetOut** | Pointer to [**KbResearchResponseSetOut**](KbResearchResponseSetOut.md) |  | [optional] 
 **Family** | Pointer to [**KbResearchResponseFamily**](KbResearchResponseFamily.md) |  | [optional] 
 **Ms** | **float32** |  | 
 
@@ -249,6 +250,31 @@ SetFrame sets Frame field to given value.
 `func (o *KbResearchResponse) HasFrame() bool`
 
 HasFrame returns a boolean if a field has been set.
+
+### GetSetOut
+
+`func (o *KbResearchResponse) GetSetOut() KbResearchResponseSetOut`
+
+GetSetOut returns the SetOut field if non-nil, zero value otherwise.
+
+### GetSetOutOk
+
+`func (o *KbResearchResponse) GetSetOutOk() (*KbResearchResponseSetOut, bool)`
+
+GetSetOutOk returns a tuple with the SetOut field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSetOut
+
+`func (o *KbResearchResponse) SetSetOut(v KbResearchResponseSetOut)`
+
+SetSetOut sets SetOut field to given value.
+
+### HasSetOut
+
+`func (o *KbResearchResponse) HasSetOut() bool`
+
+HasSetOut returns a boolean if a field has been set.
 
 ### GetFamily
 

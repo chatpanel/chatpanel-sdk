@@ -99,6 +99,15 @@ namespace ChatPanel.Sdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Earlier'
+        /// </summary>
+        [Fact]
+        public void EarlierTest()
+        {
+            // TODO unit test for the property 'Earlier'
+        }
+
+        /// <summary>
         /// Test the property 'Docs'
         /// </summary>
         [Fact]
