@@ -31,6 +31,9 @@ module ChatPanel
 
     attr_accessor :guides
 
+    # Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page.
+    attr_accessor :doubts
+
     attr_accessor :pictures
 
     # Passages.
@@ -82,6 +85,7 @@ module ChatPanel
         :'only' => :'only',
         :'tables' => :'tables',
         :'guides' => :'guides',
+        :'doubts' => :'doubts',
         :'pictures' => :'pictures',
         :'chunks' => :'chunks',
         :'type' => :'type',
@@ -121,6 +125,7 @@ module ChatPanel
         :'only' => :'String',
         :'tables' => :'KbDocumentTables',
         :'guides' => :'Array<KbGuide>',
+        :'doubts' => :'Array<Integer>',
         :'pictures' => :'KbDocumentPictures',
         :'chunks' => :'Integer',
         :'type' => :'String',
@@ -195,6 +200,12 @@ module ChatPanel
       if attributes.key?(:'guides')
         if (value = attributes[:'guides']).is_a?(Array)
           self.guides = value
+        end
+      end
+
+      if attributes.key?(:'doubts')
+        if (value = attributes[:'doubts']).is_a?(Array)
+          self.doubts = value
         end
       end
 
@@ -392,6 +403,7 @@ module ChatPanel
           only == o.only &&
           tables == o.tables &&
           guides == o.guides &&
+          doubts == o.doubts &&
           pictures == o.pictures &&
           chunks == o.chunks &&
           type == o.type &&
@@ -419,7 +431,7 @@ module ChatPanel
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, title, pages, unread, only, tables, guides, pictures, chunks, type, source, added_at, work, checked_at, valid_from, valid_to, tags, proposed, basis, official, excluded, standing, past].hash
+      [id, title, pages, unread, only, tables, guides, doubts, pictures, chunks, type, source, added_at, work, checked_at, valid_from, valid_to, tags, proposed, basis, official, excluded, standing, past].hash
     end
 
     # Builds the object from hash

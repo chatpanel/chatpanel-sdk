@@ -41,6 +41,7 @@ namespace ChatPanel.Sdk.Model
         /// <param name="only">The pages that were read, when only some were asked for.</param>
         /// <param name="tables">tables</param>
         /// <param name="guides">guides</param>
+        /// <param name="doubts">Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page.</param>
         /// <param name="pictures">pictures</param>
         /// <param name="type">type</param>
         /// <param name="source">source</param>
@@ -57,7 +58,7 @@ namespace ChatPanel.Sdk.Model
         /// <param name="standing">standing</param>
         /// <param name="past">Another version holds now, or it has ended: kept, and left out of a search that does not ask for it.</param>
         [JsonConstructor]
-        public KbDocument(string id, string title, int pages, int chunks, Option<int?> unread = default, Option<string?> only = default, Option<KbDocumentTables?> tables = default, Option<List<KbGuide>?> guides = default, Option<KbDocumentPictures?> pictures = default, Option<string?> type = default, Option<KbDocumentSource?> source = default, Option<long?> addedAt = default, Option<string?> work = default, Option<long?> checkedAt = default, Option<DateOnly?> validFrom = default, Option<DateOnly?> validTo = default, Option<List<string>?> tags = default, Option<bool?> proposed = default, Option<string?> basis = default, Option<string?> official = default, Option<bool?> excluded = default, Option<KbStanding?> standing = default, Option<bool?> past = default)
+        public KbDocument(string id, string title, int pages, int chunks, Option<int?> unread = default, Option<string?> only = default, Option<KbDocumentTables?> tables = default, Option<List<KbGuide>?> guides = default, Option<List<int>?> doubts = default, Option<KbDocumentPictures?> pictures = default, Option<string?> type = default, Option<KbDocumentSource?> source = default, Option<long?> addedAt = default, Option<string?> work = default, Option<long?> checkedAt = default, Option<DateOnly?> validFrom = default, Option<DateOnly?> validTo = default, Option<List<string>?> tags = default, Option<bool?> proposed = default, Option<string?> basis = default, Option<string?> official = default, Option<bool?> excluded = default, Option<KbStanding?> standing = default, Option<bool?> past = default)
         {
             Id = id;
             Title = title;
@@ -67,6 +68,7 @@ namespace ChatPanel.Sdk.Model
             OnlyOption = only;
             TablesOption = tables;
             GuidesOption = guides;
+            DoubtsOption = doubts;
             PicturesOption = pictures;
             TypeOption = type;
             SourceOption = source;
@@ -165,6 +167,20 @@ namespace ChatPanel.Sdk.Model
         /// </summary>
         [JsonPropertyName("guides")]
         public List<KbGuide>? Guides { get { return this.GuidesOption.Value; } set { this.GuidesOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of Doubts
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<int>?> DoubtsOption { get; private set; }
+
+        /// <summary>
+        /// Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page.
+        /// </summary>
+        /// <value>Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page.</value>
+        [JsonPropertyName("doubts")]
+        public List<int>? Doubts { get { return this.DoubtsOption.Value; } set { this.DoubtsOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of Pictures
@@ -385,6 +401,7 @@ namespace ChatPanel.Sdk.Model
             sb.Append("  Only: ").Append(Only).Append("\n");
             sb.Append("  Tables: ").Append(Tables).Append("\n");
             sb.Append("  Guides: ").Append(Guides).Append("\n");
+            sb.Append("  Doubts: ").Append(Doubts).Append("\n");
             sb.Append("  Pictures: ").Append(Pictures).Append("\n");
             sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("  Source: ").Append(Source).Append("\n");
@@ -471,6 +488,7 @@ namespace ChatPanel.Sdk.Model
             Option<string?> only = default;
             Option<KbDocumentTables?> tables = default;
             Option<List<KbGuide>?> guides = default;
+            Option<List<int>?> doubts = default;
             Option<KbDocumentPictures?> pictures = default;
             Option<string?> type = default;
             Option<KbDocumentSource?> source = default;
@@ -525,6 +543,9 @@ namespace ChatPanel.Sdk.Model
                             break;
                         case "guides":
                             guides = new Option<List<KbGuide>?>(JsonSerializer.Deserialize<List<KbGuide>>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "doubts":
+                            doubts = new Option<List<int>?>(JsonSerializer.Deserialize<List<int>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "pictures":
                             pictures = new Option<KbDocumentPictures?>(JsonSerializer.Deserialize<KbDocumentPictures>(ref utf8JsonReader, jsonSerializerOptions)!);
@@ -613,6 +634,9 @@ namespace ChatPanel.Sdk.Model
             if (guides.IsSet && guides.Value == null)
                 throw new ArgumentNullException(nameof(guides), "Property is not nullable for class KbDocument.");
 
+            if (doubts.IsSet && doubts.Value == null)
+                throw new ArgumentNullException(nameof(doubts), "Property is not nullable for class KbDocument.");
+
             if (pictures.IsSet && pictures.Value == null)
                 throw new ArgumentNullException(nameof(pictures), "Property is not nullable for class KbDocument.");
 
@@ -658,7 +682,7 @@ namespace ChatPanel.Sdk.Model
             if (past.IsSet && past.Value == null)
                 throw new ArgumentNullException(nameof(past), "Property is not nullable for class KbDocument.");
 
-            return new KbDocument(id.Value!, title.Value!, pages.Value!.Value!, chunks.Value!.Value!, unread, only, tables, guides, pictures, type, source, addedAt, work, checkedAt, validFrom, validTo, tags, proposed, basis, official, excluded, standing, past);
+            return new KbDocument(id.Value!, title.Value!, pages.Value!.Value!, chunks.Value!.Value!, unread, only, tables, guides, doubts, pictures, type, source, addedAt, work, checkedAt, validFrom, validTo, tags, proposed, basis, official, excluded, standing, past);
         }
 
         /// <summary>
@@ -699,6 +723,9 @@ namespace ChatPanel.Sdk.Model
 
             if (kbDocument.GuidesOption.IsSet && kbDocument.Guides == null)
                 throw new ArgumentNullException(nameof(kbDocument.Guides), "Property is required for class KbDocument.");
+
+            if (kbDocument.DoubtsOption.IsSet && kbDocument.Doubts == null)
+                throw new ArgumentNullException(nameof(kbDocument.Doubts), "Property is required for class KbDocument.");
 
             if (kbDocument.PicturesOption.IsSet && kbDocument.Pictures == null)
                 throw new ArgumentNullException(nameof(kbDocument.Pictures), "Property is required for class KbDocument.");
@@ -747,6 +774,11 @@ namespace ChatPanel.Sdk.Model
             {
                 writer.WritePropertyName("guides");
                 JsonSerializer.Serialize(writer, kbDocument.Guides, jsonSerializerOptions);
+            }
+            if (kbDocument.DoubtsOption.IsSet)
+            {
+                writer.WritePropertyName("doubts");
+                JsonSerializer.Serialize(writer, kbDocument.Doubts, jsonSerializerOptions);
             }
             if (kbDocument.PicturesOption.IsSet)
             {

@@ -10,7 +10,7 @@ How a value was read out of a table: its row, its column, its notes and its plac
 |------------ | ------------- | ------------- | -------------|
 |**id** | **String** |  |  [optional] |
 |**caption** | **String** |  |  |
-|**how** | [**HowEnum**](#HowEnum) |  |  |
+|**how** | **String** | As on the table (KbTable). |  |
 |**sure** | **Boolean** |  |  |
 |**why** | **List&lt;String&gt;** |  |  [optional] |
 |**page** | **Integer** |  |  [optional] |
@@ -22,16 +22,6 @@ How a value was read out of a table: its row, its column, its notes and its plac
 |**column** | **List&lt;String&gt;** |  |  |
 |**notes** | [**List&lt;KbTableNote&gt;**](KbTableNote.md) |  |  |
 |**true** | **List&lt;Map&lt;String, Object&gt;&gt;** | When a note states the value: the cells that carry the note. |  [optional] |
-
-
-
-## Enum: HowEnum
-
-| Name | Value |
-|---- | -----|
-| RULED | &quot;ruled&quot; |
-| MARKUP | &quot;markup&quot; |
-| SPACING | &quot;spacing&quot; |
 
 
 

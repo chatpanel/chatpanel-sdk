@@ -36,7 +36,7 @@ import com.squareup.moshi.JsonClass
  * @param cols 
  * @param head How many of its first rows are headings.
  * @param cells 
- * @param how What its cells were known by: drawn lines, the file's own markup, or only words lined up by spaces.
+ * @param how What its cells were known by: `ruled` drawn lines, `across` lines drawn only under its rows, `spaced` or `spacing` words lined up with white between them, `markup` the file's own, `seen` its layout from a model on this machine that was shown the page, every figure of it found in the page's own print. More may come.
  * @param sure The reading was checked and held.
  * @param id `p2862.1`: its page, and its place there.
  * @param page 
@@ -65,9 +65,9 @@ data class KbTable (
     @Json(name = "cells")
     val cells: kotlin.collections.List<KbTableCell>,
 
-    /* What its cells were known by: drawn lines, the file's own markup, or only words lined up by spaces. */
+    /* What its cells were known by: `ruled` drawn lines, `across` lines drawn only under its rows, `spaced` or `spacing` words lined up with white between them, `markup` the file's own, `seen` its layout from a model on this machine that was shown the page, every figure of it found in the page's own print. More may come. */
     @Json(name = "how")
-    val how: KbTable.How,
+    val how: kotlin.String,
 
     /* The reading was checked and held. */
     @Json(name = "sure")
@@ -108,17 +108,6 @@ data class KbTable (
 
 ) {
 
-    /**
-     * What its cells were known by: drawn lines, the file's own markup, or only words lined up by spaces.
-     *
-     * Values: ruled,markup,spacing
-     */
-    @JsonClass(generateAdapter = false)
-    enum class How(val value: kotlin.String) {
-        @Json(name = "ruled") ruled("ruled"),
-        @Json(name = "markup") markup("markup"),
-        @Json(name = "spacing") spacing("spacing");
-    }
 
 }
 

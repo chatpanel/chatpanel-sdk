@@ -17,6 +17,7 @@ void main() {
       // TODO
     });
 
+    // As on the table (KbTable).
     // String how
     test('to test the property `how`', () async {
       // TODO

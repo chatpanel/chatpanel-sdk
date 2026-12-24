@@ -64,46 +64,9 @@ public class KbCellCite {
   @jakarta.annotation.Nonnull
   private String caption;
 
-  /**
-   * Gets or Sets how
-   */
-  public enum HowEnum {
-    RULED(String.valueOf("ruled")),
-    
-    MARKUP(String.valueOf("markup")),
-    
-    SPACING(String.valueOf("spacing"));
-
-    private String value;
-
-    HowEnum(String value) {
-      this.value = value;
-    }
-
-    @JsonValue
-    public String getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-
-    @JsonCreator
-    public static HowEnum fromValue(String value) {
-      for (HowEnum b : HowEnum.values()) {
-        if (b.value.equals(value)) {
-          return b;
-        }
-      }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
-    }
-  }
-
   public static final String JSON_PROPERTY_HOW = "how";
   @jakarta.annotation.Nonnull
-  private HowEnum how;
+  private String how;
 
   public static final String JSON_PROPERTY_SURE = "sure";
   @jakarta.annotation.Nonnull
@@ -200,26 +163,26 @@ public class KbCellCite {
   }
 
 
-  public KbCellCite how(@jakarta.annotation.Nonnull HowEnum how) {
+  public KbCellCite how(@jakarta.annotation.Nonnull String how) {
     this.how = how;
     return this;
   }
 
   /**
-   * Get how
+   * As on the table (KbTable).
    * @return how
    */
   @jakarta.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_HOW, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public HowEnum getHow() {
+  public String getHow() {
     return how;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_HOW, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setHow(@jakarta.annotation.Nonnull HowEnum how) {
+  public void setHow(@jakarta.annotation.Nonnull String how) {
     this.how = how;
   }
 

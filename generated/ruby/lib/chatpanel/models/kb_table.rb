@@ -34,7 +34,7 @@ module ChatPanel
 
     attr_accessor :notes
 
-    # What its cells were known by: drawn lines, the file's own markup, or only words lined up by spaces.
+    # What its cells were known by: `ruled` drawn lines, `across` lines drawn only under its rows, `spaced` or `spacing` words lined up with white between them, `markup` the file's own, `seen` its layout from a model on this machine that was shown the page, every figure of it found in the page's own print. More may come.
     attr_accessor :how
 
     # The reading was checked and held.
@@ -54,28 +54,6 @@ module ChatPanel
 
     # The id of its first part.
     attr_accessor :first
-
-    class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
-
-      def initialize(datatype, allowable_values)
-        @allowable_values = allowable_values.map do |value|
-          case datatype.to_s
-          when /Integer/i
-            value.to_i
-          when /Float/i
-            value.to_f
-          else
-            value
-          end
-        end
-      end
-
-      def valid?(value)
-        !value || allowable_values.include?(value)
-      end
-    end
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -277,8 +255,6 @@ module ChatPanel
       return false if @head.nil?
       return false if @cells.nil?
       return false if @how.nil?
-      how_validator = EnumAttributeValidator.new('String', ["ruled", "markup", "spacing"])
-      return false unless how_validator.valid?(@how)
       return false if @sure.nil?
       true
     end
@@ -323,13 +299,13 @@ module ChatPanel
       @cells = cells
     end
 
-    # Custom attribute writer method checking allowed values (enum).
-    # @param [Object] how Object to be assigned
+    # Custom attribute writer method with validation
+    # @param [Object] how Value to be assigned
     def how=(how)
-      validator = EnumAttributeValidator.new('String', ["ruled", "markup", "spacing"])
-      unless validator.valid?(how)
-        fail ArgumentError, "invalid value for \"how\", must be one of #{validator.allowable_values}."
+      if how.nil?
+        fail ArgumentError, 'how cannot be nil'
       end
+
       @how = how
     end
 

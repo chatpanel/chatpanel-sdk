@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ------------ | ------------- | ------------- | ------------- |
 | **caption** | **kotlin.String** |  |  |
-| **how** | [**inline**](#How) |  |  |
+| **how** | **kotlin.String** | As on the table (KbTable). |  |
 | **sure** | **kotlin.Boolean** |  |  |
 | **row** | **kotlin.collections.List&lt;kotlin.String&gt;** | The headings of its row, from the outermost in. |  |
 | **column** | **kotlin.collections.List&lt;kotlin.String&gt;** |  |  |
@@ -18,13 +18,6 @@
 | **part** | **kotlin.collections.List&lt;kotlin.Int&gt;** |  |  [optional] |
 | **cell** | [**KbTableCell**](KbTableCell.md) |  |  [optional] |
 | **&#x60;true&#x60;** | **kotlin.collections.List&lt;kotlin.collections.Map&lt;kotlin.String, kotlin.Any&gt;&gt;** | When a note states the value: the cells that carry the note. |  [optional] |
-
-
-<a id="How"></a>
-## Enum: how
-| Name | Value |
-| ---- | ----- |
-| how | ruled, markup, spacing |
 
 
 

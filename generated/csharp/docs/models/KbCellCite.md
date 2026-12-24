@@ -6,7 +6,7 @@ How a value was read out of a table: its row, its column, its notes and its plac
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Caption** | **string** |  | 
-**How** | **string** |  | 
+**How** | **string** | As on the table (KbTable). | 
 **Sure** | **bool** |  | 
 **Row** | **List&lt;string&gt;** | The headings of its row, from the outermost in. | 
 **Column** | **List&lt;string&gt;** |  | 

@@ -22,7 +22,7 @@ var _ MappedNullable = &KbDocumentTables{}
 type KbDocumentTables struct {
 	Read int32 `json:"read"`
 	Doubted int32 `json:"doubted"`
-	// How many were known by `ruled` lines, `markup` or `spacing`.
+	// How many were known by each means (`how` of a KbTable).
 	How map[string]int32 `json:"how"`
 	// The first doubted ones: `{ page, caption, why }`.
 	See []map[string]interface{} `json:"see,omitempty"`

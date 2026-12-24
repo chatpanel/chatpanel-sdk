@@ -43,6 +43,7 @@ import com.squareup.moshi.JsonClass
  * @param only The pages that were read, when only some were asked for.
  * @param tables 
  * @param guides 
+ * @param doubts Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page.
  * @param pictures 
  * @param type 
  * @param source 
@@ -89,6 +90,10 @@ data class KbDocument (
 
     @Json(name = "guides")
     val guides: kotlin.collections.List<KbGuide>? = null,
+
+    /* Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page. */
+    @Json(name = "doubts")
+    val doubts: kotlin.collections.List<kotlin.Int>? = null,
 
     @Json(name = "pictures")
     val pictures: KbDocumentPictures? = null,

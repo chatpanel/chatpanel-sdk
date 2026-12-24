@@ -6,7 +6,7 @@
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** |  | [optional] |
 | **caption** | **String** |  |  |
-| **how** | **String** |  |  |
+| **how** | **String** | As on the table (KbTable). |  |
 | **sure** | **Boolean** |  |  |
 | **why** | **Array&lt;String&gt;** |  | [optional] |
 | **page** | **Integer** |  | [optional] |

@@ -10,11 +10,6 @@ import Foundation
 /** A table as its cells, whatever it was read from: enough to draw it again. A merged cell is one cell with &#x60;rs&#x60; or &#x60;cs&#x60;. A raised mark is written in place, &#x60;80[^1]&#x60;, and its note is in &#x60;notes&#x60;. */
 public struct KbTable: Sendable, Codable, Hashable {
 
-    public enum How: String, Sendable, Codable, CaseIterable {
-        case ruled = "ruled"
-        case markup = "markup"
-        case spacing = "spacing"
-    }
     /** `p2862.1`: its page, and its place there. */
     public var id: String?
     public var page: Int?
@@ -25,8 +20,8 @@ public struct KbTable: Sendable, Codable, Hashable {
     public var head: Int
     public var cells: [KbTableCell]
     public var notes: [KbTableNote]?
-    /** What its cells were known by: drawn lines, the file's own markup, or only words lined up by spaces. */
-    public var how: How
+    /** What its cells were known by: `ruled` drawn lines, `across` lines drawn only under its rows, `spaced` or `spacing` words lined up with white between them, `markup` the file's own, `seen` its layout from a model on this machine that was shown the page, every figure of it found in the page's own print. More may come. */
+    public var how: String
     /** The reading was checked and held. */
     public var sure: Bool
     /** What did not hold, when it is not sure. */
@@ -40,7 +35,7 @@ public struct KbTable: Sendable, Codable, Hashable {
     /** The id of its first part. */
     public var first: String?
 
-    public init(id: String? = nil, page: Int? = nil, caption: String? = nil, rows: Int, cols: Int, head: Int, cells: [KbTableCell], notes: [KbTableNote]? = nil, how: How, sure: Bool, why: [String]? = nil, box: [Double]? = nil, of: [Double]? = nil, part: [Int]? = nil, first: String? = nil) {
+    public init(id: String? = nil, page: Int? = nil, caption: String? = nil, rows: Int, cols: Int, head: Int, cells: [KbTableCell], notes: [KbTableNote]? = nil, how: String, sure: Bool, why: [String]? = nil, box: [Double]? = nil, of: [Double]? = nil, part: [Int]? = nil, first: String? = nil) {
         self.id = id
         self.page = page
         self.caption = caption

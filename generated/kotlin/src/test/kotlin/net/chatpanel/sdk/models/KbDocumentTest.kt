@@ -86,6 +86,12 @@ class KbDocumentTest : ShouldSpec() {
             //modelInstance.guides shouldBe ("TODO")
         }
 
+        // to test the property `doubts` - Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page.
+        should("test doubts") {
+            // uncomment below to test the property
+            //modelInstance.doubts shouldBe ("TODO")
+        }
+
         // to test the property `pictures`
         should("test pictures") {
             // uncomment below to test the property

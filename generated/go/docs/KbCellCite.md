@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** |  | [optional] 
 **Caption** | **string** |  | 
-**How** | **string** |  | 
+**How** | **string** | As on the table (KbTable). | 
 **Sure** | **bool** |  | 
 **Why** | Pointer to **[]string** |  | [optional] 
 **Page** | Pointer to **int32** |  | [optional] 

@@ -10,14 +10,10 @@ import Foundation
 /** How a value was read out of a table: its row, its column, its notes and its place - said by code from the table&#39;s cells, never by the model. */
 public struct KbCellCite: Sendable, Codable, Hashable {
 
-    public enum How: String, Sendable, Codable, CaseIterable {
-        case ruled = "ruled"
-        case markup = "markup"
-        case spacing = "spacing"
-    }
     public var id: String?
     public var caption: String
-    public var how: How
+    /** As on the table (KbTable). */
+    public var how: String
     public var sure: Bool
     public var why: [String]?
     public var page: Int?
@@ -32,7 +28,7 @@ public struct KbCellCite: Sendable, Codable, Hashable {
     /** When a note states the value: the cells that carry the note. */
     public var _true: [[String: JSONValue]]?
 
-    public init(id: String? = nil, caption: String, how: How, sure: Bool, why: [String]? = nil, page: Int? = nil, box: [Double]? = nil, of: [Double]? = nil, part: [Int]? = nil, cell: KbTableCell? = nil, row: [String], column: [String], notes: [KbTableNote], _true: [[String: JSONValue]]? = nil) {
+    public init(id: String? = nil, caption: String, how: String, sure: Bool, why: [String]? = nil, page: Int? = nil, box: [Double]? = nil, of: [Double]? = nil, part: [Int]? = nil, cell: KbTableCell? = nil, row: [String], column: [String], notes: [KbTableNote], _true: [[String: JSONValue]]? = nil) {
         self.id = id
         self.caption = caption
         self.how = how

@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | Option<**String**> |  | [optional]
 **caption** | **String** |  | 
-**how** | **How** |  (enum: ruled, markup, spacing) | 
+**how** | **String** | As on the table (KbTable). | 
 **sure** | **bool** |  | 
 **why** | Option<**Vec<String>**> |  | [optional]
 **page** | Option<**i32**> |  | [optional]

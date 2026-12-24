@@ -13107,17 +13107,20 @@ components:
               sample:
               - sample
               - sample
+            doubts:
+            - 1
+            - 1
             pictures: ""
-            chunks: 1
+            chunks: 4
             type: type
             source:
               kind: file
               path: path
               url: url
               name: name
-            addedAt: 4
+            addedAt: 5
             work: work
-            checkedAt: 5
+            checkedAt: 9
             validFrom: 2000-01-23
             validTo: 2000-01-23
             tags:
@@ -13166,17 +13169,20 @@ components:
               sample:
               - sample
               - sample
+            doubts:
+            - 1
+            - 1
             pictures: ""
-            chunks: 1
+            chunks: 4
             type: type
             source:
               kind: file
               path: path
               url: url
               name: name
-            addedAt: 4
+            addedAt: 5
             work: work
-            checkedAt: 5
+            checkedAt: 9
             validFrom: 2000-01-23
             validTo: 2000-01-23
             tags:
@@ -14209,17 +14215,20 @@ components:
           sample:
           - sample
           - sample
+        doubts:
+        - 1
+        - 1
         pictures: ""
-        chunks: 1
+        chunks: 4
         type: type
         source:
           kind: file
           path: path
           url: url
           name: name
-        addedAt: 4
+        addedAt: 5
         work: work
-        checkedAt: 5
+        checkedAt: 9
         validFrom: 2000-01-23
         validTo: 2000-01-23
         tags:
@@ -14264,6 +14273,17 @@ components:
             $ref: "#/components/schemas/KbGuide"
           type: array
           x-chatpanel-since: 0.214.0
+          default: null
+        doubts:
+          description: "Pages of a PDF with a table the reader is not sure of. A model\
+            \ on this machine that sees is shown them when one can answer, in the\
+            \ background, and the document is read again with both readings: a table\
+            \ is laid out as the model saw it only where every figure is printed on\
+            \ the page."
+          items:
+            type: integer
+          type: array
+          x-chatpanel-since: 0.268.0
           default: null
         pictures:
           allOf:
@@ -14412,17 +14432,20 @@ components:
             sample:
             - sample
             - sample
+          doubts:
+          - 1
+          - 1
           pictures: ""
-          chunks: 1
+          chunks: 4
           type: type
           source:
             kind: file
             path: path
             url: url
             name: name
-          addedAt: 4
+          addedAt: 5
           work: work
-          checkedAt: 5
+          checkedAt: 9
           validFrom: 2000-01-23
           validTo: 2000-01-23
           tags:
@@ -14471,17 +14494,20 @@ components:
             sample:
             - sample
             - sample
+          doubts:
+          - 1
+          - 1
           pictures: ""
-          chunks: 1
+          chunks: 4
           type: type
           source:
             kind: file
             path: path
             url: url
             name: name
-          addedAt: 4
+          addedAt: 5
           work: work
-          checkedAt: 5
+          checkedAt: 9
           validFrom: 2000-01-23
           validTo: 2000-01-23
           tags:
@@ -14681,17 +14707,20 @@ components:
               sample:
               - sample
               - sample
+            doubts:
+            - 1
+            - 1
             pictures: ""
-            chunks: 1
+            chunks: 4
             type: type
             source:
               kind: file
               path: path
               url: url
               name: name
-            addedAt: 4
+            addedAt: 5
             work: work
-            checkedAt: 5
+            checkedAt: 9
             validFrom: 2000-01-23
             validTo: 2000-01-23
             tags:
@@ -14740,17 +14769,20 @@ components:
               sample:
               - sample
               - sample
+            doubts:
+            - 1
+            - 1
             pictures: ""
-            chunks: 1
+            chunks: 4
             type: type
             source:
               kind: file
               path: path
               url: url
               name: name
-            addedAt: 4
+            addedAt: 5
             work: work
-            checkedAt: 5
+            checkedAt: 9
             validFrom: 2000-01-23
             validTo: 2000-01-23
             tags:
@@ -14819,17 +14851,20 @@ components:
             sample:
             - sample
             - sample
+          doubts:
+          - 1
+          - 1
           pictures: ""
-          chunks: 1
+          chunks: 4
           type: type
           source:
             kind: file
             path: path
             url: url
             name: name
-          addedAt: 4
+          addedAt: 5
           work: work
-          checkedAt: 5
+          checkedAt: 9
           validFrom: 2000-01-23
           validTo: 2000-01-23
           tags:
@@ -14878,17 +14913,20 @@ components:
             sample:
             - sample
             - sample
+          doubts:
+          - 1
+          - 1
           pictures: ""
-          chunks: 1
+          chunks: 4
           type: type
           source:
             kind: file
             path: path
             url: url
             name: name
-          addedAt: 4
+          addedAt: 5
           work: work
-          checkedAt: 5
+          checkedAt: 9
           validFrom: 2000-01-23
           validTo: 2000-01-23
           tags:
@@ -15440,17 +15478,20 @@ components:
               sample:
               - sample
               - sample
+            doubts:
+            - 1
+            - 1
             pictures: ""
-            chunks: 1
+            chunks: 4
             type: type
             source:
               kind: file
               path: path
               url: url
               name: name
-            addedAt: 4
+            addedAt: 5
             work: work
-            checkedAt: 5
+            checkedAt: 9
             validFrom: 2000-01-23
             validTo: 2000-01-23
             tags:
@@ -15499,17 +15540,20 @@ components:
               sample:
               - sample
               - sample
+            doubts:
+            - 1
+            - 1
             pictures: ""
-            chunks: 1
+            chunks: 4
             type: type
             source:
               kind: file
               path: path
               url: url
               name: name
-            addedAt: 4
+            addedAt: 5
             work: work
-            checkedAt: 5
+            checkedAt: 9
             validFrom: 2000-01-23
             validTo: 2000-01-23
             tags:
@@ -15636,12 +15680,11 @@ components:
           type: array
           default: null
         how:
-          description: "What its cells were known by: drawn lines, the file's own\
-            \ markup, or only words lined up by spaces."
-          enum:
-          - ruled
-          - markup
-          - spacing
+          description: "What its cells were known by: `ruled` drawn lines, `across`\
+            \ lines drawn only under its rows, `spaced` or `spacing` words lined up\
+            \ with white between them, `markup` the file's own, `seen` its layout\
+            \ from a model on this machine that was shown the page, every figure of\
+            \ it found in the page's own print. More may come."
           type: string
         sure:
           description: The reading was checked and held.
@@ -15740,10 +15783,7 @@ components:
         caption:
           type: string
         how:
-          enum:
-          - ruled
-          - markup
-          - spacing
+          description: As on the table (KbTable).
           type: string
         sure:
           type: boolean
@@ -15923,7 +15963,7 @@ components:
         how:
           additionalProperties:
             type: integer
-          description: "How many were known by `ruled` lines, `markup` or `spacing`."
+          description: How many were known by each means (`how` of a KbTable).
           type: object
         see:
           description: "The first doubted ones: `{ page, caption, why }`."

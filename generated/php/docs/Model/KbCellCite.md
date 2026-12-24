@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **string** |  | [optional]
 **caption** | **string** |  |
-**how** | **string** |  |
+**how** | **string** | As on the table (KbTable). |
 **sure** | **bool** |  |
 **why** | **string[]** |  | [optional]
 **page** | **int** |  | [optional]

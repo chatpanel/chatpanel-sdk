@@ -25,6 +25,7 @@ part 'kb_document.g.dart';
 /// * [only] - The pages that were read, when only some were asked for.
 /// * [tables] 
 /// * [guides] 
+/// * [doubts] - Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page.
 /// * [pictures] 
 /// * [chunks] - Passages.
 /// * [type] 
@@ -65,6 +66,10 @@ abstract class KbDocument implements Built<KbDocument, KbDocumentBuilder> {
 
   @BuiltValueField(wireName: r'guides')
   BuiltList<KbGuide>? get guides;
+
+  /// Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page.
+  @BuiltValueField(wireName: r'doubts')
+  BuiltList<int>? get doubts;
 
   @BuiltValueField(wireName: r'pictures')
   KbDocumentPictures? get pictures;
@@ -187,6 +192,13 @@ class _$KbDocumentSerializer implements PrimitiveSerializer<KbDocument> {
       yield serializers.serialize(
         object.guides,
         specifiedType: const FullType(BuiltList, [FullType(KbGuide)]),
+      );
+    }
+    if (object.doubts != null) {
+      yield r'doubts';
+      yield serializers.serialize(
+        object.doubts,
+        specifiedType: const FullType(BuiltList, [FullType(int)]),
       );
     }
     if (object.pictures != null) {
@@ -374,6 +386,14 @@ class _$KbDocumentSerializer implements PrimitiveSerializer<KbDocument> {
           ) as BuiltList<KbGuide>?;
           if (valueDes == null) continue;
           result.guides.replace(valueDes);
+          break;
+        case r'doubts':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(int)]),
+          ) as BuiltList<int>?;
+          if (valueDes == null) continue;
+          result.doubts.replace(valueDes);
           break;
         case r'pictures':
           final valueDes = serializers.deserialize(

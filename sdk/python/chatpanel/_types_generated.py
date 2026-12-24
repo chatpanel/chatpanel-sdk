@@ -942,6 +942,7 @@ class KbDocument(TypedDict, total=False):
     only: NotRequired[str]  # The pages that were read, when only some were asked for.
     tables: NotRequired["KbDocumentTables"]
     guides: NotRequired[List["KbGuide"]]
+    doubts: NotRequired[List[int]]  # Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page.
     pictures: NotRequired["KbDocumentPictures"]
     chunks: int  # Passages.
     type: NotRequired[str]
@@ -1118,7 +1119,7 @@ class KbTable(TypedDict, total=False):
     head: int  # How many of its first rows are headings.
     cells: List["KbTableCell"]
     notes: NotRequired[List["KbTableNote"]]
-    how: Literal["ruled", "markup", "spacing"]  # What its cells were known by: drawn lines, the file's own markup, or only words lined up by spaces.
+    how: str  # What its cells were known by: `ruled` drawn lines, `across` lines drawn only under its rows, `spaced` or `spacing` words lined up with white between them, `markup` the file's own, `seen` its layout from a model on this machine that was shown the page, every figure of it found in the page's own print. More may come.
     sure: bool  # The reading was checked and held.
     why: NotRequired[List[str]]  # What did not hold, when it is not sure.
     box: NotRequired[List[float]]  # Where it stands on the page: left, bottom, right, top, in the page's points (a PDF).
@@ -1153,7 +1154,7 @@ class KbCellCite(TypedDict, total=False):
     """How a value was read out of a table: its row, its column, its notes and its place - said by code from the table's cells, never by the model."""
     id: NotRequired[str]
     caption: str
-    how: Literal["ruled", "markup", "spacing"]
+    how: str  # As on the table (KbTable).
     sure: bool
     why: NotRequired[List[str]]
     page: NotRequired[int]
@@ -1203,7 +1204,7 @@ class KbDocumentTables(TypedDict, total=False):
     """KbDocumentTables"""
     read: int
     doubted: int
-    how: Dict[str, int]  # How many were known by `ruled` lines, `markup` or `spacing`.
+    how: Dict[str, int]  # How many were known by each means (`how` of a KbTable).
     see: NotRequired[List[Dict[str, Any]]]  # The first doubted ones: `{ page, caption, why }`.
 
 

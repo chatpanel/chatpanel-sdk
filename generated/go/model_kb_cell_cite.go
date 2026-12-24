@@ -22,6 +22,7 @@ var _ MappedNullable = &KbCellCite{}
 type KbCellCite struct {
 	Id *string `json:"id,omitempty"`
 	Caption string `json:"caption"`
+	// As on the table (KbTable).
 	How string `json:"how"`
 	Sure bool `json:"sure"`
 	Why []string `json:"why,omitempty"`

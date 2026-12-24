@@ -88,46 +88,9 @@ public class KbTable {
   @jakarta.annotation.Nullable
   private List<KbTableNote> notes = new ArrayList<>();
 
-  /**
-   * What its cells were known by: drawn lines, the file&#39;s own markup, or only words lined up by spaces.
-   */
-  public enum HowEnum {
-    RULED(String.valueOf("ruled")),
-    
-    MARKUP(String.valueOf("markup")),
-    
-    SPACING(String.valueOf("spacing"));
-
-    private String value;
-
-    HowEnum(String value) {
-      this.value = value;
-    }
-
-    @JsonValue
-    public String getValue() {
-      return value;
-    }
-
-    @Override
-    public String toString() {
-      return String.valueOf(value);
-    }
-
-    @JsonCreator
-    public static HowEnum fromValue(String value) {
-      for (HowEnum b : HowEnum.values()) {
-        if (b.value.equals(value)) {
-          return b;
-        }
-      }
-      throw new IllegalArgumentException("Unexpected value '" + value + "'");
-    }
-  }
-
   public static final String JSON_PROPERTY_HOW = "how";
   @jakarta.annotation.Nonnull
-  private HowEnum how;
+  private String how;
 
   public static final String JSON_PROPERTY_SURE = "sure";
   @jakarta.annotation.Nonnull
@@ -364,26 +327,26 @@ public class KbTable {
   }
 
 
-  public KbTable how(@jakarta.annotation.Nonnull HowEnum how) {
+  public KbTable how(@jakarta.annotation.Nonnull String how) {
     this.how = how;
     return this;
   }
 
   /**
-   * What its cells were known by: drawn lines, the file&#39;s own markup, or only words lined up by spaces.
+   * What its cells were known by: &#x60;ruled&#x60; drawn lines, &#x60;across&#x60; lines drawn only under its rows, &#x60;spaced&#x60; or &#x60;spacing&#x60; words lined up with white between them, &#x60;markup&#x60; the file&#39;s own, &#x60;seen&#x60; its layout from a model on this machine that was shown the page, every figure of it found in the page&#39;s own print. More may come.
    * @return how
    */
   @jakarta.annotation.Nonnull
   @JsonProperty(value = JSON_PROPERTY_HOW, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public HowEnum getHow() {
+  public String getHow() {
     return how;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_HOW, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setHow(@jakarta.annotation.Nonnull HowEnum how) {
+  public void setHow(@jakarta.annotation.Nonnull String how) {
     this.how = how;
   }
 

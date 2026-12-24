@@ -18,8 +18,9 @@ pub struct KbCellCite {
     pub id: Option<String>,
     #[serde(rename = "caption")]
     pub caption: String,
+    /// As on the table (KbTable).
     #[serde(rename = "how")]
-    pub how: How,
+    pub how: String,
     #[serde(rename = "sure")]
     pub sure: bool,
     #[serde(rename = "why", skip_serializing_if = "Option::is_none")]
@@ -48,7 +49,7 @@ pub struct KbCellCite {
 
 impl KbCellCite {
     /// How a value was read out of a table: its row, its column, its notes and its place - said by code from the table's cells, never by the model.
-    pub fn new(caption: String, how: How, sure: bool, row: Vec<String>, column: Vec<String>, notes: Vec<models::KbTableNote>) -> KbCellCite {
+    pub fn new(caption: String, how: String, sure: bool, row: Vec<String>, column: Vec<String>, notes: Vec<models::KbTableNote>) -> KbCellCite {
         KbCellCite {
             id: None,
             caption,
@@ -65,22 +66,6 @@ impl KbCellCite {
             notes,
             r#true: None,
         }
-    }
-}
-/// 
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
-pub enum How {
-    #[serde(rename = "ruled")]
-    Ruled,
-    #[serde(rename = "markup")]
-    Markup,
-    #[serde(rename = "spacing")]
-    Spacing,
-}
-
-impl Default for How {
-    fn default() -> How {
-        Self::Ruled
     }
 }
 

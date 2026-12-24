@@ -69,6 +69,12 @@ describe ChatPanel::KbDocument do
     end
   end
 
+  describe 'test attribute "doubts"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   describe 'test attribute "pictures"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/

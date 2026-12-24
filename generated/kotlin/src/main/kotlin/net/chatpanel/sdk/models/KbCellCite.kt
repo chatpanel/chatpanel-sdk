@@ -33,7 +33,7 @@ import com.squareup.moshi.JsonClass
  * How a value was read out of a table: its row, its column, its notes and its place - said by code from the table's cells, never by the model.
  *
  * @param caption 
- * @param how 
+ * @param how As on the table (KbTable).
  * @param sure 
  * @param row The headings of its row, from the outermost in.
  * @param column 
@@ -54,8 +54,9 @@ data class KbCellCite (
     @Json(name = "caption")
     val caption: kotlin.String,
 
+    /* As on the table (KbTable). */
     @Json(name = "how")
-    val how: KbCellCite.How,
+    val how: kotlin.String,
 
     @Json(name = "sure")
     val sure: kotlin.Boolean,
@@ -97,17 +98,6 @@ data class KbCellCite (
 
 ) {
 
-    /**
-     * 
-     *
-     * Values: ruled,markup,spacing
-     */
-    @JsonClass(generateAdapter = false)
-    enum class How(val value: kotlin.String) {
-        @Json(name = "ruled") ruled("ruled"),
-        @Json(name = "markup") markup("markup"),
-        @Json(name = "spacing") spacing("spacing");
-    }
 
 }
 

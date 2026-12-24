@@ -34,7 +34,7 @@ namespace ChatPanel.Sdk.Model
         /// Initializes a new instance of the <see cref="KbCellCite" /> class.
         /// </summary>
         /// <param name="caption">caption</param>
-        /// <param name="how">how</param>
+        /// <param name="how">As on the table (KbTable).</param>
         /// <param name="sure">sure</param>
         /// <param name="row">The headings of its row, from the outermost in.</param>
         /// <param name="column">column</param>
@@ -48,7 +48,7 @@ namespace ChatPanel.Sdk.Model
         /// <param name="cell">cell</param>
         /// <param name="true">When a note states the value: the cells that carry the note.</param>
         [JsonConstructor]
-        public KbCellCite(string caption, HowEnum how, bool sure, List<string> row, List<string> column, List<KbTableNote> notes, Option<string?> id = default, Option<List<string>?> why = default, Option<int?> page = default, Option<List<decimal>?> box = default, Option<List<decimal>?> of = default, Option<List<int>?> part = default, Option<KbTableCell?> cell = default, Option<List<Dictionary<string, Object>>?> @true = default)
+        public KbCellCite(string caption, string how, bool sure, List<string> row, List<string> column, List<KbTableNote> notes, Option<string?> id = default, Option<List<string>?> why = default, Option<int?> page = default, Option<List<decimal>?> box = default, Option<List<decimal>?> of = default, Option<List<int>?> part = default, Option<KbTableCell?> cell = default, Option<List<Dictionary<string, Object>>?> @true = default)
         {
             Caption = caption;
             How = how;
@@ -70,96 +70,17 @@ namespace ChatPanel.Sdk.Model
         partial void OnCreated();
 
         /// <summary>
-        /// Defines How
-        /// </summary>
-        public enum HowEnum
-        {
-            /// <summary>
-            /// Enum Ruled for value: ruled
-            /// </summary>
-            Ruled = 1,
-
-            /// <summary>
-            /// Enum Markup for value: markup
-            /// </summary>
-            Markup = 2,
-
-            /// <summary>
-            /// Enum Spacing for value: spacing
-            /// </summary>
-            Spacing = 3
-        }
-
-        /// <summary>
-        /// Returns a <see cref="HowEnum"/>
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        /// <exception cref="NotImplementedException"></exception>
-        public static HowEnum HowEnumFromString(string value)
-        {
-            if (value.Equals("ruled"))
-                return HowEnum.Ruled;
-
-            if (value.Equals("markup"))
-                return HowEnum.Markup;
-
-            if (value.Equals("spacing"))
-                return HowEnum.Spacing;
-
-            throw new NotImplementedException($"Could not convert value to type HowEnum: '{value}'");
-        }
-
-        /// <summary>
-        /// Returns a <see cref="HowEnum"/>
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        public static HowEnum? HowEnumFromStringOrDefault(string value)
-        {
-            if (value.Equals("ruled"))
-                return HowEnum.Ruled;
-
-            if (value.Equals("markup"))
-                return HowEnum.Markup;
-
-            if (value.Equals("spacing"))
-                return HowEnum.Spacing;
-
-            return null;
-        }
-
-        /// <summary>
-        /// Converts the <see cref="HowEnum"/> to the json value
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        /// <exception cref="NotImplementedException"></exception>
-        public static string HowEnumToJsonValue(HowEnum value)
-        {
-            if (value == HowEnum.Ruled)
-                return "ruled";
-
-            if (value == HowEnum.Markup)
-                return "markup";
-
-            if (value == HowEnum.Spacing)
-                return "spacing";
-
-            throw new NotImplementedException($"Value could not be handled: '{value}'");
-        }
-
-        /// <summary>
-        /// Gets or Sets How
-        /// </summary>
-        [JsonPropertyName("how")]
-        public HowEnum How { get; set; }
-
-        /// <summary>
         /// Gets or Sets Caption
         /// </summary>
         [JsonPropertyName("caption")]
         public string Caption { get; set; }
+
+        /// <summary>
+        /// As on the table (KbTable).
+        /// </summary>
+        /// <value>As on the table (KbTable).</value>
+        [JsonPropertyName("how")]
+        public string How { get; set; }
 
         /// <summary>
         /// Gets or Sets Sure
@@ -361,7 +282,7 @@ namespace ChatPanel.Sdk.Model
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<string?> caption = default;
-            Option<KbCellCite.HowEnum?> how = default;
+            Option<string?> how = default;
             Option<bool?> sure = default;
             Option<List<string>?> row = default;
             Option<List<string>?> column = default;
@@ -394,14 +315,7 @@ namespace ChatPanel.Sdk.Model
                             caption = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "how":
-                            string? howRawValue = utf8JsonReader.GetString();
-                            if (howRawValue != null)
-                            {
-                                KbCellCite.HowEnum? howValue = KbCellCite.HowEnumFromStringOrDefault(howRawValue);
-                                if (howValue == null)
-                                    throw new JsonException();
-                                how = new Option<KbCellCite.HowEnum?>(howValue);
-                            }
+                            how = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "sure":
                             sure = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
@@ -505,7 +419,7 @@ namespace ChatPanel.Sdk.Model
             if (varTrue.IsSet && varTrue.Value == null)
                 throw new ArgumentNullException(nameof(varTrue), "Property is not nullable for class KbCellCite.");
 
-            return new KbCellCite(caption.Value!, how.Value!.Value!, sure.Value!.Value!, row.Value!, column.Value!, notes.Value!, id, why, page, box, of, part, cell, varTrue);
+            return new KbCellCite(caption.Value!, how.Value!, sure.Value!.Value!, row.Value!, column.Value!, notes.Value!, id, why, page, box, of, part, cell, varTrue);
         }
 
         /// <summary>
@@ -534,6 +448,9 @@ namespace ChatPanel.Sdk.Model
         {
             if (kbCellCite.Caption == null)
                 throw new ArgumentNullException(nameof(kbCellCite.Caption), "Property is required for class KbCellCite.");
+
+            if (kbCellCite.How == null)
+                throw new ArgumentNullException(nameof(kbCellCite.How), "Property is required for class KbCellCite.");
 
             if (kbCellCite.Row == null)
                 throw new ArgumentNullException(nameof(kbCellCite.Row), "Property is required for class KbCellCite.");
@@ -567,8 +484,8 @@ namespace ChatPanel.Sdk.Model
 
             writer.WriteString("caption", kbCellCite.Caption);
 
-            var howRawValue = KbCellCite.HowEnumToJsonValue(kbCellCite.How);
-            writer.WriteString("how", howRawValue);
+            writer.WriteString("how", kbCellCite.How);
+
             writer.WriteBoolean("sure", kbCellCite.Sure);
 
             writer.WritePropertyName("row");

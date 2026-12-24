@@ -17,7 +17,7 @@ void main() {
       // TODO
     });
 
-    // How many were known by `ruled` lines, `markup` or `spacing`.
+    // How many were known by each means (`how` of a KbTable).
     // BuiltMap<String, int> how
     test('to test the property `how`', () async {
       // TODO

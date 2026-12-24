@@ -125,7 +125,7 @@ public class KbDocumentTables {
   }
 
   /**
-   * How many were known by &#x60;ruled&#x60; lines, &#x60;markup&#x60; or &#x60;spacing&#x60;.
+   * How many were known by each means (&#x60;how&#x60; of a KbTable).
    * @return how
    */
   @jakarta.annotation.Nonnull

@@ -17,7 +17,7 @@ part 'kb_cell_cite.g.dart';
 /// Properties:
 /// * [id] 
 /// * [caption] 
-/// * [how] 
+/// * [how] - As on the table (KbTable).
 /// * [sure] 
 /// * [why] 
 /// * [page] 
@@ -37,9 +37,9 @@ abstract class KbCellCite implements Built<KbCellCite, KbCellCiteBuilder> {
   @BuiltValueField(wireName: r'caption')
   String get caption;
 
+  /// As on the table (KbTable).
   @BuiltValueField(wireName: r'how')
-  KbCellCiteHowEnum get how;
-  // enum howEnum {  ruled,  markup,  spacing,  };
+  String get how;
 
   @BuiltValueField(wireName: r'sure')
   bool get sure;
@@ -114,7 +114,7 @@ class _$KbCellCiteSerializer implements PrimitiveSerializer<KbCellCite> {
     yield r'how';
     yield serializers.serialize(
       object.how,
-      specifiedType: const FullType(KbCellCiteHowEnum),
+      specifiedType: const FullType(String),
     );
     yield r'sure';
     yield serializers.serialize(
@@ -226,8 +226,8 @@ class _$KbCellCiteSerializer implements PrimitiveSerializer<KbCellCite> {
         case r'how':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(KbCellCiteHowEnum),
-          ) as KbCellCiteHowEnum;
+            specifiedType: const FullType(String),
+          ) as String;
           result.how = valueDes;
           break;
         case r'sure':
@@ -343,21 +343,4 @@ class _$KbCellCiteSerializer implements PrimitiveSerializer<KbCellCite> {
   }
 }
 
-
-class KbCellCiteHowEnum extends EnumClass {
-
-  @BuiltValueEnumConst(wireName: r'ruled')
-  static const KbCellCiteHowEnum ruled = _$kbCellCiteHowEnum_ruled;
-  @BuiltValueEnumConst(wireName: r'markup')
-  static const KbCellCiteHowEnum markup = _$kbCellCiteHowEnum_markup;
-  @BuiltValueEnumConst(wireName: r'spacing')
-  static const KbCellCiteHowEnum spacing = _$kbCellCiteHowEnum_spacing;
-
-  static Serializer<KbCellCiteHowEnum> get serializer => _$kbCellCiteHowEnumSerializer;
-
-  const KbCellCiteHowEnum._(String name): super(name);
-
-  static BuiltSet<KbCellCiteHowEnum> get values => _$kbCellCiteHowEnumValues;
-  static KbCellCiteHowEnum valueOf(String name) => _$kbCellCiteHowEnumValueOf(name);
-}
 

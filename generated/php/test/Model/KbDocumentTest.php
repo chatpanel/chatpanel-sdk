@@ -143,6 +143,15 @@ class KbDocumentTest extends TestCase
     }
 
     /**
+     * Test attribute "doubts"
+     */
+    public function testPropertyDoubts()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "pictures"
      */
     public function testPropertyPictures()

@@ -19,7 +19,7 @@ module ChatPanel
 
     attr_accessor :doubted
 
-    # How many were known by `ruled` lines, `markup` or `spacing`.
+    # How many were known by each means (`how` of a KbTable).
     attr_accessor :how
 
     # The first doubted ones: `{ page, caption, why }`.

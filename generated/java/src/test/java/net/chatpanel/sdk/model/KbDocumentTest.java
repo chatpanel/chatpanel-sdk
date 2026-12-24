@@ -102,6 +102,14 @@ class KbDocumentTest {
     }
 
     /**
+     * Test the property 'doubts'
+     */
+    @Test
+    void doubtsTest() {
+        // TODO: test doubts
+    }
+
+    /**
      * Test the property 'pictures'
      */
     @Test

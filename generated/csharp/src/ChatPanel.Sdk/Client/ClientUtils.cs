@@ -256,8 +256,6 @@ namespace ChatPanel.Sdk.Client
                 return KbCardTeamFreshness.StateEnumToJsonValue(kbCardTeamFreshnessStateEnum);
             if (obj is KbCatalogField.TypeEnum kbCatalogFieldTypeEnum)
                 return KbCatalogField.TypeEnumToJsonValue(kbCatalogFieldTypeEnum);
-            if (obj is KbCellCite.HowEnum kbCellCiteHowEnum)
-                return KbCellCite.HowEnumToJsonValue(kbCellCiteHowEnum);
             if (obj is KbChangesDocumentsInner.IsEnum kbChangesDocumentsInnerIsEnum)
                 return KbChangesDocumentsInner.IsEnumToJsonValue(kbChangesDocumentsInnerIsEnum);
             if (obj is KbCreateRequest.EmbedEnum kbCreateRequestEmbedEnum)
@@ -322,8 +320,6 @@ namespace ChatPanel.Sdk.Client
                 return KbStanding.StateEnumToJsonValue(kbStandingStateEnum);
             if (obj is KbStatus.EmbedEnum kbStatusEmbedEnum)
                 return KbStatus.EmbedEnumToJsonValue(kbStatusEmbedEnum);
-            if (obj is KbTable.HowEnum kbTableHowEnum)
-                return KbTable.HowEnumToJsonValue(kbTableHowEnum);
             if (obj is KbWholeGraphItemsInner.KindEnum kbWholeGraphItemsInnerKindEnum)
                 return KbWholeGraphItemsInner.KindEnumToJsonValue(kbWholeGraphItemsInnerKindEnum);
             if (obj is LinkAnswerApprovalRequest.DecisionEnum linkAnswerApprovalRequestDecisionEnum)

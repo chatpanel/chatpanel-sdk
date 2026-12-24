@@ -64,6 +64,7 @@ class KbDocument implements ModelInterface, ArrayAccess, \JsonSerializable
         'only' => 'string',
         'tables' => '\ChatPanelSdk\Model\KbDocumentTables',
         'guides' => '\ChatPanelSdk\Model\KbGuide[]',
+        'doubts' => 'int[]',
         'pictures' => '\ChatPanelSdk\Model\KbDocumentPictures',
         'chunks' => 'int',
         'type' => 'string',
@@ -97,6 +98,7 @@ class KbDocument implements ModelInterface, ArrayAccess, \JsonSerializable
         'only' => null,
         'tables' => null,
         'guides' => null,
+        'doubts' => null,
         'pictures' => null,
         'chunks' => null,
         'type' => null,
@@ -128,6 +130,7 @@ class KbDocument implements ModelInterface, ArrayAccess, \JsonSerializable
         'only' => false,
         'tables' => false,
         'guides' => false,
+        'doubts' => false,
         'pictures' => false,
         'chunks' => false,
         'type' => false,
@@ -239,6 +242,7 @@ class KbDocument implements ModelInterface, ArrayAccess, \JsonSerializable
         'only' => 'only',
         'tables' => 'tables',
         'guides' => 'guides',
+        'doubts' => 'doubts',
         'pictures' => 'pictures',
         'chunks' => 'chunks',
         'type' => 'type',
@@ -270,6 +274,7 @@ class KbDocument implements ModelInterface, ArrayAccess, \JsonSerializable
         'only' => 'setOnly',
         'tables' => 'setTables',
         'guides' => 'setGuides',
+        'doubts' => 'setDoubts',
         'pictures' => 'setPictures',
         'chunks' => 'setChunks',
         'type' => 'setType',
@@ -301,6 +306,7 @@ class KbDocument implements ModelInterface, ArrayAccess, \JsonSerializable
         'only' => 'getOnly',
         'tables' => 'getTables',
         'guides' => 'getGuides',
+        'doubts' => 'getDoubts',
         'pictures' => 'getPictures',
         'chunks' => 'getChunks',
         'type' => 'getType',
@@ -383,6 +389,7 @@ class KbDocument implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('only', $data ?? [], null);
         $this->setIfExists('tables', $data ?? [], null);
         $this->setIfExists('guides', $data ?? [], null);
+        $this->setIfExists('doubts', $data ?? [], null);
         $this->setIfExists('pictures', $data ?? [], null);
         $this->setIfExists('chunks', $data ?? [], null);
         $this->setIfExists('type', $data ?? [], null);
@@ -648,6 +655,33 @@ class KbDocument implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable guides cannot be null');
         }
         $this->container['guides'] = $guides;
+
+        return $this;
+    }
+
+    /**
+     * Gets doubts
+     *
+     * @return int[]|null
+     */
+    public function getDoubts()
+    {
+        return $this->container['doubts'];
+    }
+
+    /**
+     * Sets doubts
+     *
+     * @param int[]|null $doubts Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page.
+     *
+     * @return self
+     */
+    public function setDoubts($doubts)
+    {
+        if (is_null($doubts)) {
+            throw new \InvalidArgumentException('non-nullable doubts cannot be null');
+        }
+        $this->container['doubts'] = $doubts;
 
         return $this;
     }

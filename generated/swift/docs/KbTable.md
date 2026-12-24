@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **head** | **Int** | How many of its first rows are headings. | 
 **cells** | [KbTableCell] |  | 
 **notes** | [KbTableNote] |  | [optional] 
-**how** | **String** | What its cells were known by: drawn lines, the file&#39;s own markup, or only words lined up by spaces. | 
+**how** | **String** | What its cells were known by: &#x60;ruled&#x60; drawn lines, &#x60;across&#x60; lines drawn only under its rows, &#x60;spaced&#x60; or &#x60;spacing&#x60; words lined up with white between them, &#x60;markup&#x60; the file&#39;s own, &#x60;seen&#x60; its layout from a model on this machine that was shown the page, every figure of it found in the page&#39;s own print. More may come. | 
 **sure** | **Bool** | The reading was checked and held. | 
 **why** | **[String]** | What did not hold, when it is not sure. | [optional] 
 **box** | **[Double]** | Where it stands on the page: left, bottom, right, top, in the page&#39;s points (a PDF). | [optional] 

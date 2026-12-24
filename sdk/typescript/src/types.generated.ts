@@ -1485,6 +1485,8 @@ export interface KbDocument {
   only?: string;
   tables?: KbDocumentTables;
   guides?: Array<KbGuide>;
+  /** Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page. */
+  doubts?: Array<number>;
   pictures?: KbDocumentPictures;
   /** Passages. */
   chunks: number;
@@ -1737,8 +1739,8 @@ export interface KbTable {
   head: number;
   cells: Array<KbTableCell>;
   notes?: Array<KbTableNote>;
-  /** What its cells were known by: drawn lines, the file's own markup, or only words lined up by spaces. */
-  how: "ruled" | "markup" | "spacing";
+  /** What its cells were known by: `ruled` drawn lines, `across` lines drawn only under its rows, `spaced` or `spacing` words lined up with white between them, `markup` the file's own, `seen` its layout from a model on this machine that was shown the page, every figure of it found in the page's own print. More may come. */
+  how: string;
   /** The reading was checked and held. */
   sure: boolean;
   /** What did not hold, when it is not sure. */
@@ -1781,7 +1783,8 @@ export interface KbTableNote {
 export interface KbCellCite {
   id?: string;
   caption: string;
-  how: "ruled" | "markup" | "spacing";
+  /** As on the table (KbTable). */
+  how: string;
   sure: boolean;
   why?: Array<string>;
   page?: number;
@@ -1841,7 +1844,7 @@ export interface KbGuideMark {
 export interface KbDocumentTables {
   read: number;
   doubted: number;
-  /** How many were known by `ruled` lines, `markup` or `spacing`. */
+  /** How many were known by each means (`how` of a KbTable). */
   how: {
     [key: string]: number;
   };

@@ -22,7 +22,7 @@ part 'kb_table.g.dart';
 /// * [head] - How many of its first rows are headings.
 /// * [cells] 
 /// * [notes] 
-/// * [how] - What its cells were known by: drawn lines, the file's own markup, or only words lined up by spaces.
+/// * [how] - What its cells were known by: `ruled` drawn lines, `across` lines drawn only under its rows, `spaced` or `spacing` words lined up with white between them, `markup` the file's own, `seen` its layout from a model on this machine that was shown the page, every figure of it found in the page's own print. More may come.
 /// * [sure] - The reading was checked and held.
 /// * [why] - What did not hold, when it is not sure.
 /// * [box] - Where it stands on the page: left, bottom, right, top, in the page's points (a PDF).
@@ -57,10 +57,9 @@ abstract class KbTable implements Built<KbTable, KbTableBuilder> {
   @BuiltValueField(wireName: r'notes')
   BuiltList<KbTableNote>? get notes;
 
-  /// What its cells were known by: drawn lines, the file's own markup, or only words lined up by spaces.
+  /// What its cells were known by: `ruled` drawn lines, `across` lines drawn only under its rows, `spaced` or `spacing` words lined up with white between them, `markup` the file's own, `seen` its layout from a model on this machine that was shown the page, every figure of it found in the page's own print. More may come.
   @BuiltValueField(wireName: r'how')
-  KbTableHowEnum get how;
-  // enum howEnum {  ruled,  markup,  spacing,  };
+  String get how;
 
   /// The reading was checked and held.
   @BuiltValueField(wireName: r'sure')
@@ -160,7 +159,7 @@ class _$KbTableSerializer implements PrimitiveSerializer<KbTable> {
     yield r'how';
     yield serializers.serialize(
       object.how,
-      specifiedType: const FullType(KbTableHowEnum),
+      specifiedType: const FullType(String),
     );
     yield r'sure';
     yield serializers.serialize(
@@ -288,8 +287,8 @@ class _$KbTableSerializer implements PrimitiveSerializer<KbTable> {
         case r'how':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(KbTableHowEnum),
-          ) as KbTableHowEnum;
+            specifiedType: const FullType(String),
+          ) as String;
           result.how = valueDes;
           break;
         case r'sure':
@@ -368,22 +367,4 @@ class _$KbTableSerializer implements PrimitiveSerializer<KbTable> {
   }
 }
 
-
-/// What its cells were known by: drawn lines, the file's own markup, or only words lined up by spaces.
-class KbTableHowEnum extends EnumClass {
-
-  @BuiltValueEnumConst(wireName: r'ruled')
-  static const KbTableHowEnum ruled = _$kbTableHowEnum_ruled;
-  @BuiltValueEnumConst(wireName: r'markup')
-  static const KbTableHowEnum markup = _$kbTableHowEnum_markup;
-  @BuiltValueEnumConst(wireName: r'spacing')
-  static const KbTableHowEnum spacing = _$kbTableHowEnum_spacing;
-
-  static Serializer<KbTableHowEnum> get serializer => _$kbTableHowEnumSerializer;
-
-  const KbTableHowEnum._(String name): super(name);
-
-  static BuiltSet<KbTableHowEnum> get values => _$kbTableHowEnumValues;
-  static KbTableHowEnum valueOf(String name) => _$kbTableHowEnumValueOf(name);
-}
 

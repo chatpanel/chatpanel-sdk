@@ -41,7 +41,7 @@ class KbCellCiteTest : ShouldSpec() {
             //modelInstance.caption shouldBe ("TODO")
         }
 
-        // to test the property `how`
+        // to test the property `how` - As on the table (KbTable).
         should("test how") {
             // uncomment below to test the property
             //modelInstance.how shouldBe ("TODO")

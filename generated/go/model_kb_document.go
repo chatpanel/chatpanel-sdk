@@ -29,6 +29,8 @@ type KbDocument struct {
 	Only *string `json:"only,omitempty"`
 	Tables *KbDocumentTables `json:"tables,omitempty"`
 	Guides []KbGuide `json:"guides,omitempty"`
+	// Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page.
+	Doubts []int32 `json:"doubts,omitempty"`
 	Pictures *KbDocumentPictures `json:"pictures,omitempty"`
 	// Passages.
 	Chunks int32 `json:"chunks"`
@@ -278,6 +280,38 @@ func (o *KbDocument) HasGuides() bool {
 // SetGuides gets a reference to the given []KbGuide and assigns it to the Guides field.
 func (o *KbDocument) SetGuides(v []KbGuide) {
 	o.Guides = v
+}
+
+// GetDoubts returns the Doubts field value if set, zero value otherwise.
+func (o *KbDocument) GetDoubts() []int32 {
+	if o == nil || IsNil(o.Doubts) {
+		var ret []int32
+		return ret
+	}
+	return o.Doubts
+}
+
+// GetDoubtsOk returns a tuple with the Doubts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *KbDocument) GetDoubtsOk() ([]int32, bool) {
+	if o == nil || IsNil(o.Doubts) {
+		return nil, false
+	}
+	return o.Doubts, true
+}
+
+// HasDoubts returns a boolean if a field has been set.
+func (o *KbDocument) HasDoubts() bool {
+	if o != nil && !IsNil(o.Doubts) {
+		return true
+	}
+
+	return false
+}
+
+// SetDoubts gets a reference to the given []int32 and assigns it to the Doubts field.
+func (o *KbDocument) SetDoubts(v []int32) {
+	o.Doubts = v
 }
 
 // GetPictures returns the Pictures field value if set, zero value otherwise.
@@ -809,6 +843,9 @@ func (o KbDocument) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Guides) {
 		toSerialize["guides"] = o.Guides
 	}
+	if !IsNil(o.Doubts) {
+		toSerialize["doubts"] = o.Doubts
+	}
 	if !IsNil(o.Pictures) {
 		toSerialize["pictures"] = o.Pictures
 	}
@@ -908,6 +945,7 @@ func (o *KbDocument) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "only")
 		delete(additionalProperties, "tables")
 		delete(additionalProperties, "guides")
+		delete(additionalProperties, "doubts")
 		delete(additionalProperties, "pictures")
 		delete(additionalProperties, "chunks")
 		delete(additionalProperties, "type")

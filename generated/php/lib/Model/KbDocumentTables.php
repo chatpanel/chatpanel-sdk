@@ -386,7 +386,7 @@ class KbDocumentTables implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets how
      *
-     * @param array<string,int> $how How many were known by `ruled` lines, `markup` or `spacing`.
+     * @param array<string,int> $how How many were known by each means (`how` of a KbTable).
      *
      * @return self
      */

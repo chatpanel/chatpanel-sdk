@@ -32,7 +32,7 @@ import com.squareup.moshi.JsonClass
  *
  * @param read 
  * @param doubted 
- * @param how How many were known by `ruled` lines, `markup` or `spacing`.
+ * @param how How many were known by each means (`how` of a KbTable).
  * @param see The first doubted ones: `{ page, caption, why }`.
  */
 
@@ -45,7 +45,7 @@ data class KbDocumentTables (
     @Json(name = "doubted")
     val doubted: kotlin.Int,
 
-    /* How many were known by `ruled` lines, `markup` or `spacing`. */
+    /* How many were known by each means (`how` of a KbTable). */
     @Json(name = "how")
     val how: kotlin.collections.Map<kotlin.String, kotlin.Int>,
 

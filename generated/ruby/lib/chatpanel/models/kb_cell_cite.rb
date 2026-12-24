@@ -20,6 +20,7 @@ module ChatPanel
 
     attr_accessor :caption
 
+    # As on the table (KbTable).
     attr_accessor :how
 
     attr_accessor :sure
@@ -45,28 +46,6 @@ module ChatPanel
 
     # When a note states the value: the cells that carry the note.
     attr_accessor :_true
-
-    class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
-
-      def initialize(datatype, allowable_values)
-        @allowable_values = allowable_values.map do |value|
-          case datatype.to_s
-          when /Integer/i
-            value.to_i
-          when /Float/i
-            value.to_f
-          else
-            value
-          end
-        end
-      end
-
-      def valid?(value)
-        !value || allowable_values.include?(value)
-      end
-    end
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -263,8 +242,6 @@ module ChatPanel
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @caption.nil?
       return false if @how.nil?
-      how_validator = EnumAttributeValidator.new('String', ["ruled", "markup", "spacing"])
-      return false unless how_validator.valid?(@how)
       return false if @sure.nil?
       return false if @row.nil?
       return false if @column.nil?
@@ -282,13 +259,13 @@ module ChatPanel
       @caption = caption
     end
 
-    # Custom attribute writer method checking allowed values (enum).
-    # @param [Object] how Object to be assigned
+    # Custom attribute writer method with validation
+    # @param [Object] how Value to be assigned
     def how=(how)
-      validator = EnumAttributeValidator.new('String', ["ruled", "markup", "spacing"])
-      unless validator.valid?(how)
-        fail ArgumentError, "invalid value for \"how\", must be one of #{validator.allowable_values}."
+      if how.nil?
+        fail ArgumentError, 'how cannot be nil'
       end
+
       @how = how
     end
 

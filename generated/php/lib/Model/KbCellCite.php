@@ -307,23 +307,6 @@ class KbCellCite implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
-    public const HOW_RULED = 'ruled';
-    public const HOW_MARKUP = 'markup';
-    public const HOW_SPACING = 'spacing';
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public function getHowAllowableValues()
-    {
-        return [
-            self::HOW_RULED,
-            self::HOW_MARKUP,
-            self::HOW_SPACING,
-        ];
-    }
 
     /**
      * Associative array for storing property values
@@ -389,15 +372,6 @@ class KbCellCite implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['how'] === null) {
             $invalidProperties[] = "'how' can't be null";
         }
-        $allowedValues = $this->getHowAllowableValues();
-        if (!is_null($this->container['how']) && !in_array($this->container['how'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'how', must be one of '%s'",
-                $this->container['how'],
-                implode("', '", $allowedValues)
-            );
-        }
-
         if ($this->container['sure'] === null) {
             $invalidProperties[] = "'sure' can't be null";
         }
@@ -492,7 +466,7 @@ class KbCellCite implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets how
      *
-     * @param string $how how
+     * @param string $how As on the table (KbTable).
      *
      * @return self
      */
@@ -500,16 +474,6 @@ class KbCellCite implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         if (is_null($how)) {
             throw new \InvalidArgumentException('non-nullable how cannot be null');
-        }
-        $allowedValues = $this->getHowAllowableValues();
-        if (!in_array($how, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'how', must be one of '%s'",
-                    $how,
-                    implode("', '", $allowedValues)
-                )
-            );
         }
         $this->container['how'] = $how;
 

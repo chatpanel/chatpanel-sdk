@@ -45,7 +45,7 @@ class KbDocumentTablesTest : ShouldSpec() {
             //modelInstance.doubted shouldBe ("TODO")
         }
 
-        // to test the property `how` - How many were known by `ruled` lines, `markup` or `spacing`.
+        // to test the property `how` - How many were known by each means (`how` of a KbTable).
         should("test how") {
             // uncomment below to test the property
             //modelInstance.how shouldBe ("TODO")

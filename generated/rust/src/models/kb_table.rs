@@ -32,9 +32,9 @@ pub struct KbTable {
     pub cells: Vec<models::KbTableCell>,
     #[serde(rename = "notes", skip_serializing_if = "Option::is_none")]
     pub notes: Option<Vec<models::KbTableNote>>,
-    /// What its cells were known by: drawn lines, the file's own markup, or only words lined up by spaces.
+    /// What its cells were known by: `ruled` drawn lines, `across` lines drawn only under its rows, `spaced` or `spacing` words lined up with white between them, `markup` the file's own, `seen` its layout from a model on this machine that was shown the page, every figure of it found in the page's own print. More may come.
     #[serde(rename = "how")]
-    pub how: How,
+    pub how: String,
     /// The reading was checked and held.
     #[serde(rename = "sure")]
     pub sure: bool,
@@ -57,7 +57,7 @@ pub struct KbTable {
 
 impl KbTable {
     /// A table as its cells, whatever it was read from: enough to draw it again. A merged cell is one cell with `rs` or `cs`. A raised mark is written in place, `80[^1]`, and its note is in `notes`.
-    pub fn new(rows: i32, cols: i32, head: i32, cells: Vec<models::KbTableCell>, how: How, sure: bool) -> KbTable {
+    pub fn new(rows: i32, cols: i32, head: i32, cells: Vec<models::KbTableCell>, how: String, sure: bool) -> KbTable {
         KbTable {
             id: None,
             page: None,
@@ -75,22 +75,6 @@ impl KbTable {
             part: None,
             first: None,
         }
-    }
-}
-/// What its cells were known by: drawn lines, the file's own markup, or only words lined up by spaces.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
-pub enum How {
-    #[serde(rename = "ruled")]
-    Ruled,
-    #[serde(rename = "markup")]
-    Markup,
-    #[serde(rename = "spacing")]
-    Spacing,
-}
-
-impl Default for How {
-    fn default() -> How {
-        Self::Ruled
     }
 }
 

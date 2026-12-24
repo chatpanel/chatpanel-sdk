@@ -78,10 +78,6 @@ describe ChatPanel::KbTable do
   describe 'test attribute "how"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
-      # validator = Petstore::EnumTest::EnumAttributeValidator.new('String', ["ruled", "markup", "spacing"])
-      # validator.allowable_values.each do |value|
-      #   expect { instance.how = value }.not_to raise_error
-      # end
     end
   end
 

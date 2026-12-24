@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **Only** | Pointer to **string** | The pages that were read, when only some were asked for. | [optional] 
 **Tables** | Pointer to [**KbDocumentTables**](KbDocumentTables.md) |  | [optional] 
 **Guides** | Pointer to [**[]KbGuide**](KbGuide.md) |  | [optional] 
+**Doubts** | Pointer to **[]int32** | Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page. | [optional] 
 **Pictures** | Pointer to [**KbDocumentPictures**](KbDocumentPictures.md) |  | [optional] 
 **Chunks** | **int32** | Passages. | 
 **Type** | Pointer to **string** |  | [optional] 
@@ -206,6 +207,31 @@ SetGuides sets Guides field to given value.
 `func (o *KbDocument) HasGuides() bool`
 
 HasGuides returns a boolean if a field has been set.
+
+### GetDoubts
+
+`func (o *KbDocument) GetDoubts() []int32`
+
+GetDoubts returns the Doubts field if non-nil, zero value otherwise.
+
+### GetDoubtsOk
+
+`func (o *KbDocument) GetDoubtsOk() (*[]int32, bool)`
+
+GetDoubtsOk returns a tuple with the Doubts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDoubts
+
+`func (o *KbDocument) SetDoubts(v []int32)`
+
+SetDoubts sets Doubts field to given value.
+
+### HasDoubts
+
+`func (o *KbDocument) HasDoubts() bool`
+
+HasDoubts returns a boolean if a field has been set.
 
 ### GetPictures
 

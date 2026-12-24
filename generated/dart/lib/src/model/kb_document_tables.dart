@@ -15,7 +15,7 @@ part 'kb_document_tables.g.dart';
 /// Properties:
 /// * [read] 
 /// * [doubted] 
-/// * [how] - How many were known by `ruled` lines, `markup` or `spacing`.
+/// * [how] - How many were known by each means (`how` of a KbTable).
 /// * [see] - The first doubted ones: `{ page, caption, why }`.
 @BuiltValue()
 abstract class KbDocumentTables implements Built<KbDocumentTables, KbDocumentTablesBuilder> {
@@ -25,7 +25,7 @@ abstract class KbDocumentTables implements Built<KbDocumentTables, KbDocumentTab
   @BuiltValueField(wireName: r'doubted')
   int get doubted;
 
-  /// How many were known by `ruled` lines, `markup` or `spacing`.
+  /// How many were known by each means (`how` of a KbTable).
   @BuiltValueField(wireName: r'how')
   BuiltMap<String, int> get how;
 

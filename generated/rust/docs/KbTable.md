@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **head** | **i32** | How many of its first rows are headings. | 
 **cells** | [**Vec<models::KbTableCell>**](KbTableCell.md) |  | 
 **notes** | Option<[**Vec<models::KbTableNote>**](KbTableNote.md)> |  | [optional]
-**how** | **How** | What its cells were known by: drawn lines, the file's own markup, or only words lined up by spaces. (enum: ruled, markup, spacing) | 
+**how** | **String** | What its cells were known by: `ruled` drawn lines, `across` lines drawn only under its rows, `spaced` or `spacing` words lined up with white between them, `markup` the file's own, `seen` its layout from a model on this machine that was shown the page, every figure of it found in the page's own print. More may come. | 
 **sure** | **bool** | The reading was checked and held. | 
 **why** | Option<**Vec<String>**> | What did not hold, when it is not sure. | [optional]
 **r#box** | Option<**Vec<f64>**> | Where it stands on the page: left, bottom, right, top, in the page's points (a PDF). | [optional]

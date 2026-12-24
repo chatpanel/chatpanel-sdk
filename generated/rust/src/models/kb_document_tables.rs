@@ -17,7 +17,7 @@ pub struct KbDocumentTables {
     pub read: i32,
     #[serde(rename = "doubted")]
     pub doubted: i32,
-    /// How many were known by `ruled` lines, `markup` or `spacing`.
+    /// How many were known by each means (`how` of a KbTable).
     #[serde(rename = "how")]
     pub how: std::collections::HashMap<String, i32>,
     /// The first doubted ones: `{ page, caption, why }`.

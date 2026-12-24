@@ -30,7 +30,7 @@ type KbTable struct {
 	Head int32 `json:"head"`
 	Cells []KbTableCell `json:"cells"`
 	Notes []KbTableNote `json:"notes,omitempty"`
-	// What its cells were known by: drawn lines, the file's own markup, or only words lined up by spaces.
+	// What its cells were known by: `ruled` drawn lines, `across` lines drawn only under its rows, `spaced` or `spacing` words lined up with white between them, `markup` the file's own, `seen` its layout from a model on this machine that was shown the page, every figure of it found in the page's own print. More may come.
 	How string `json:"how"`
 	// The reading was checked and held.
 	Sure bool `json:"sure"`

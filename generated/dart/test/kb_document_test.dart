@@ -44,6 +44,12 @@ void main() {
       // TODO
     });
 
+    // Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page.
+    // BuiltList<int> doubts
+    test('to test the property `doubts`', () async {
+      // TODO
+    });
+
     // KbDocumentPictures pictures
     test('to test the property `pictures`', () async {
       // TODO

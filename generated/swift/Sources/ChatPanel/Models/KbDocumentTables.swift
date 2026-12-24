@@ -11,7 +11,7 @@ public struct KbDocumentTables: Sendable, Codable, Hashable {
 
     public var read: Int
     public var doubted: Int
-    /** How many were known by `ruled` lines, `markup` or `spacing`. */
+    /** How many were known by each means (`how` of a KbTable). */
     public var how: [String: Int]
     /** The first doubted ones: `{ page, caption, why }`. */
     public var see: [[String: JSONValue]]?

@@ -7102,6 +7102,11 @@ components:
         only: { type: string, description: "The pages that were read, when only some were asked for." }
         tables: { $ref: '#/components/schemas/KbDocumentTables', x-chatpanel-since: '0.214.0' }
         guides: { type: array, items: { $ref: '#/components/schemas/KbGuide' }, x-chatpanel-since: '0.214.0' }
+        doubts:
+          type: array
+          items: { type: integer }
+          x-chatpanel-since: '0.268.0'
+          description: "Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page."
         pictures: { $ref: '#/components/schemas/KbDocumentPictures', x-chatpanel-since: '0.217.0' }
         chunks: { type: integer, description: "Passages." }
         type: { type: string }
@@ -7322,7 +7327,7 @@ components:
         head: { type: integer, description: "How many of its first rows are headings." }
         cells: { type: array, items: { $ref: '#/components/schemas/KbTableCell' } }
         notes: { type: array, items: { $ref: '#/components/schemas/KbTableNote' } }
-        how: { type: string, enum: [ruled, markup, spacing], description: "What its cells were known by: drawn lines, the file's own markup, or only words lined up by spaces." }
+        how: { type: string, description: "What its cells were known by: `ruled` drawn lines, `across` lines drawn only under its rows, `spaced` or `spacing` words lined up with white between them, `markup` the file's own, `seen` its layout from a model on this machine that was shown the page, every figure of it found in the page's own print. More may come." }
         sure: { type: boolean, description: "The reading was checked and held." }
         why: { type: array, items: { type: string }, description: "What did not hold, when it is not sure." }
         box: { type: array, items: { type: number }, description: "Where it stands on the page: left, bottom, right, top, in the page's points (a PDF)." }
@@ -7357,7 +7362,7 @@ components:
       properties:
         id: { type: string }
         caption: { type: string }
-        how: { type: string, enum: [ruled, markup, spacing] }
+        how: { type: string, description: "As on the table (KbTable)." }
         sure: { type: boolean }
         why: { type: array, items: { type: string } }
         page: { type: integer }
@@ -7408,7 +7413,7 @@ components:
       properties:
         read: { type: integer }
         doubted: { type: integer }
-        how: { type: object, additionalProperties: { type: integer }, description: "How many were known by `ruled` lines, `markup` or `spacing`." }
+        how: { type: object, additionalProperties: { type: integer }, description: "How many were known by each means (`how` of a KbTable)." }
         see: { type: array, items: { type: object, additionalProperties: true }, description: "The first doubted ones: `{ page, caption, why }`." }
     KbPassage:
       type: object

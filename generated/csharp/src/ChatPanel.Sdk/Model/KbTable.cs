@@ -37,7 +37,7 @@ namespace ChatPanel.Sdk.Model
         /// <param name="cols">cols</param>
         /// <param name="head">How many of its first rows are headings.</param>
         /// <param name="cells">cells</param>
-        /// <param name="how">What its cells were known by: drawn lines, the file&#39;s own markup, or only words lined up by spaces.</param>
+        /// <param name="how">What its cells were known by: &#x60;ruled&#x60; drawn lines, &#x60;across&#x60; lines drawn only under its rows, &#x60;spaced&#x60; or &#x60;spacing&#x60; words lined up with white between them, &#x60;markup&#x60; the file&#39;s own, &#x60;seen&#x60; its layout from a model on this machine that was shown the page, every figure of it found in the page&#39;s own print. More may come.</param>
         /// <param name="sure">The reading was checked and held.</param>
         /// <param name="id">&#x60;p2862.1&#x60;: its page, and its place there.</param>
         /// <param name="page">page</param>
@@ -49,7 +49,7 @@ namespace ChatPanel.Sdk.Model
         /// <param name="part">&#x60;[2, 3]&#x60;: the second of three pages it goes over.</param>
         /// <param name="first">The id of its first part.</param>
         [JsonConstructor]
-        public KbTable(int rows, int cols, int head, List<KbTableCell> cells, HowEnum how, bool sure, Option<string?> id = default, Option<int?> page = default, Option<string?> caption = default, Option<List<KbTableNote>?> notes = default, Option<List<string>?> why = default, Option<List<decimal>?> box = default, Option<List<decimal>?> of = default, Option<List<int>?> part = default, Option<string?> first = default)
+        public KbTable(int rows, int cols, int head, List<KbTableCell> cells, string how, bool sure, Option<string?> id = default, Option<int?> page = default, Option<string?> caption = default, Option<List<KbTableNote>?> notes = default, Option<List<string>?> why = default, Option<List<decimal>?> box = default, Option<List<decimal>?> of = default, Option<List<int>?> part = default, Option<string?> first = default)
         {
             Rows = rows;
             Cols = cols;
@@ -70,94 +70,6 @@ namespace ChatPanel.Sdk.Model
         }
 
         partial void OnCreated();
-
-        /// <summary>
-        /// What its cells were known by: drawn lines, the file&#39;s own markup, or only words lined up by spaces.
-        /// </summary>
-        /// <value>What its cells were known by: drawn lines, the file&#39;s own markup, or only words lined up by spaces.</value>
-        public enum HowEnum
-        {
-            /// <summary>
-            /// Enum Ruled for value: ruled
-            /// </summary>
-            Ruled = 1,
-
-            /// <summary>
-            /// Enum Markup for value: markup
-            /// </summary>
-            Markup = 2,
-
-            /// <summary>
-            /// Enum Spacing for value: spacing
-            /// </summary>
-            Spacing = 3
-        }
-
-        /// <summary>
-        /// Returns a <see cref="HowEnum"/>
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        /// <exception cref="NotImplementedException"></exception>
-        public static HowEnum HowEnumFromString(string value)
-        {
-            if (value.Equals("ruled"))
-                return HowEnum.Ruled;
-
-            if (value.Equals("markup"))
-                return HowEnum.Markup;
-
-            if (value.Equals("spacing"))
-                return HowEnum.Spacing;
-
-            throw new NotImplementedException($"Could not convert value to type HowEnum: '{value}'");
-        }
-
-        /// <summary>
-        /// Returns a <see cref="HowEnum"/>
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        public static HowEnum? HowEnumFromStringOrDefault(string value)
-        {
-            if (value.Equals("ruled"))
-                return HowEnum.Ruled;
-
-            if (value.Equals("markup"))
-                return HowEnum.Markup;
-
-            if (value.Equals("spacing"))
-                return HowEnum.Spacing;
-
-            return null;
-        }
-
-        /// <summary>
-        /// Converts the <see cref="HowEnum"/> to the json value
-        /// </summary>
-        /// <param name="value"></param>
-        /// <returns></returns>
-        /// <exception cref="NotImplementedException"></exception>
-        public static string HowEnumToJsonValue(HowEnum value)
-        {
-            if (value == HowEnum.Ruled)
-                return "ruled";
-
-            if (value == HowEnum.Markup)
-                return "markup";
-
-            if (value == HowEnum.Spacing)
-                return "spacing";
-
-            throw new NotImplementedException($"Value could not be handled: '{value}'");
-        }
-
-        /// <summary>
-        /// What its cells were known by: drawn lines, the file&#39;s own markup, or only words lined up by spaces.
-        /// </summary>
-        /// <value>What its cells were known by: drawn lines, the file&#39;s own markup, or only words lined up by spaces.</value>
-        [JsonPropertyName("how")]
-        public HowEnum How { get; set; }
 
         /// <summary>
         /// Gets or Sets Rows
@@ -183,6 +95,13 @@ namespace ChatPanel.Sdk.Model
         /// </summary>
         [JsonPropertyName("cells")]
         public List<KbTableCell> Cells { get; set; }
+
+        /// <summary>
+        /// What its cells were known by: &#x60;ruled&#x60; drawn lines, &#x60;across&#x60; lines drawn only under its rows, &#x60;spaced&#x60; or &#x60;spacing&#x60; words lined up with white between them, &#x60;markup&#x60; the file&#39;s own, &#x60;seen&#x60; its layout from a model on this machine that was shown the page, every figure of it found in the page&#39;s own print. More may come.
+        /// </summary>
+        /// <value>What its cells were known by: &#x60;ruled&#x60; drawn lines, &#x60;across&#x60; lines drawn only under its rows, &#x60;spaced&#x60; or &#x60;spacing&#x60; words lined up with white between them, &#x60;markup&#x60; the file&#39;s own, &#x60;seen&#x60; its layout from a model on this machine that was shown the page, every figure of it found in the page&#39;s own print. More may come.</value>
+        [JsonPropertyName("how")]
+        public string How { get; set; }
 
         /// <summary>
         /// The reading was checked and held.
@@ -388,7 +307,7 @@ namespace ChatPanel.Sdk.Model
             Option<int?> cols = default;
             Option<int?> head = default;
             Option<List<KbTableCell>?> cells = default;
-            Option<KbTable.HowEnum?> how = default;
+            Option<string?> how = default;
             Option<bool?> sure = default;
             Option<string?> id = default;
             Option<int?> page = default;
@@ -428,14 +347,7 @@ namespace ChatPanel.Sdk.Model
                             cells = new Option<List<KbTableCell>?>(JsonSerializer.Deserialize<List<KbTableCell>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "how":
-                            string? howRawValue = utf8JsonReader.GetString();
-                            if (howRawValue != null)
-                            {
-                                KbTable.HowEnum? howValue = KbTable.HowEnumFromStringOrDefault(howRawValue);
-                                if (howValue == null)
-                                    throw new JsonException();
-                                how = new Option<KbTable.HowEnum?>(howValue);
-                            }
+                            how = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
                         case "sure":
                             sure = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
@@ -536,7 +448,7 @@ namespace ChatPanel.Sdk.Model
             if (first.IsSet && first.Value == null)
                 throw new ArgumentNullException(nameof(first), "Property is not nullable for class KbTable.");
 
-            return new KbTable(rows.Value!.Value!, cols.Value!.Value!, head.Value!.Value!, cells.Value!, how.Value!.Value!, sure.Value!.Value!, id, page, caption, notes, why, box, of, part, first);
+            return new KbTable(rows.Value!.Value!, cols.Value!.Value!, head.Value!.Value!, cells.Value!, how.Value!, sure.Value!.Value!, id, page, caption, notes, why, box, of, part, first);
         }
 
         /// <summary>
@@ -565,6 +477,9 @@ namespace ChatPanel.Sdk.Model
         {
             if (kbTable.Cells == null)
                 throw new ArgumentNullException(nameof(kbTable.Cells), "Property is required for class KbTable.");
+
+            if (kbTable.How == null)
+                throw new ArgumentNullException(nameof(kbTable.How), "Property is required for class KbTable.");
 
             if (kbTable.IdOption.IsSet && kbTable.Id == null)
                 throw new ArgumentNullException(nameof(kbTable.Id), "Property is required for class KbTable.");
@@ -598,8 +513,8 @@ namespace ChatPanel.Sdk.Model
 
             writer.WritePropertyName("cells");
             JsonSerializer.Serialize(writer, kbTable.Cells, jsonSerializerOptions);
-            var howRawValue = KbTable.HowEnumToJsonValue(kbTable.How);
-            writer.WriteString("how", howRawValue);
+            writer.WriteString("how", kbTable.How);
+
             writer.WriteBoolean("sure", kbTable.Sure);
 
             if (kbTable.IdOption.IsSet)

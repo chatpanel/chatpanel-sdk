@@ -35,7 +35,7 @@ namespace ChatPanel.Sdk.Model
         /// </summary>
         /// <param name="read">read</param>
         /// <param name="doubted">doubted</param>
-        /// <param name="how">How many were known by &#x60;ruled&#x60; lines, &#x60;markup&#x60; or &#x60;spacing&#x60;.</param>
+        /// <param name="how">How many were known by each means (&#x60;how&#x60; of a KbTable).</param>
         /// <param name="see">The first doubted ones: &#x60;{ page, caption, why }&#x60;.</param>
         [JsonConstructor]
         public KbDocumentTables(int read, int doubted, Dictionary<string, int> how, Option<List<Dictionary<string, Object>>?> see = default)
@@ -62,9 +62,9 @@ namespace ChatPanel.Sdk.Model
         public int Doubted { get; set; }
 
         /// <summary>
-        /// How many were known by &#x60;ruled&#x60; lines, &#x60;markup&#x60; or &#x60;spacing&#x60;.
+        /// How many were known by each means (&#x60;how&#x60; of a KbTable).
         /// </summary>
-        /// <value>How many were known by &#x60;ruled&#x60; lines, &#x60;markup&#x60; or &#x60;spacing&#x60;.</value>
+        /// <value>How many were known by each means (&#x60;how&#x60; of a KbTable).</value>
         [JsonPropertyName("how")]
         public Dictionary<string, int> How { get; set; }
 

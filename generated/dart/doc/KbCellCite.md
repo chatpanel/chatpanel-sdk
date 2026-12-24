@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** |  | [optional] 
 **caption** | **String** |  | 
-**how** | **String** |  | 
+**how** | **String** | As on the table (KbTable). | 
 **sure** | **bool** |  | 
 **why** | **BuiltList&lt;String&gt;** |  | [optional] 
 **page** | **int** |  | [optional] 

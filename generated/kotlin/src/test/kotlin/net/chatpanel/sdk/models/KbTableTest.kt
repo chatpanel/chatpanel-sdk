@@ -59,7 +59,7 @@ class KbTableTest : ShouldSpec() {
             //modelInstance.cells shouldBe ("TODO")
         }
 
-        // to test the property `how` - What its cells were known by: drawn lines, the file's own markup, or only words lined up by spaces.
+        // to test the property `how` - What its cells were known by: `ruled` drawn lines, `across` lines drawn only under its rows, `spaced` or `spacing` words lined up with white between them, `markup` the file's own, `seen` its layout from a model on this machine that was shown the page, every figure of it found in the page's own print. More may come.
         should("test how") {
             // uncomment below to test the property
             //modelInstance.how shouldBe ("TODO")
