@@ -4811,6 +4811,8 @@ paths:
         returned. A quote that stands is evidence, not proof: check what matters.
         A number the documents state as a rule in words ("85% of the base", "the average of its neighbours")
         is never put among the values: it comes back in `rules`, cited the same way (gateway 0.261.0+).
+        Asked for a case (a district, a plan, a model), the parts of the documents written for others only are
+        set aside first and named in `reach`; a value that holds on a condition says it in `when` (0.262.0+).
         A field nothing answered is looked for again where the model points (`seek`); `more: true` says
         its passages ran out while they were still giving values.
         With no `model` the answer is the map — the passages where each field is answered, no model
@@ -12312,6 +12314,12 @@ components:
           - avoid
           - avoid
           - avoid
+          headings:
+          - headings
+          - headings
+          - headings
+          - headings
+          - headings
           guide: guide
           sameAs: sameAs
         - id: id
@@ -12341,6 +12349,12 @@ components:
           - avoid
           - avoid
           - avoid
+          headings:
+          - headings
+          - headings
+          - headings
+          - headings
+          - headings
           guide: guide
           sameAs: sameAs
         - id: id
@@ -12370,6 +12384,12 @@ components:
           - avoid
           - avoid
           - avoid
+          headings:
+          - headings
+          - headings
+          - headings
+          - headings
+          - headings
           guide: guide
           sameAs: sameAs
         - id: id
@@ -12399,6 +12419,12 @@ components:
           - avoid
           - avoid
           - avoid
+          headings:
+          - headings
+          - headings
+          - headings
+          - headings
+          - headings
           guide: guide
           sameAs: sameAs
         - id: id
@@ -12428,6 +12454,12 @@ components:
           - avoid
           - avoid
           - avoid
+          headings:
+          - headings
+          - headings
+          - headings
+          - headings
+          - headings
           guide: guide
           sameAs: sameAs
       properties:
@@ -12506,6 +12538,12 @@ components:
         - avoid
         - avoid
         - avoid
+        headings:
+        - headings
+        - headings
+        - headings
+        - headings
+        - headings
         guide: guide
         sameAs: sameAs
       properties:
@@ -12565,6 +12603,15 @@ components:
             type: string
           maxItems: 12
           type: array
+          default: null
+        headings:
+          description: "The headings documents usually set it out under: told to whoever\
+            \ chooses among titles."
+          items:
+            type: string
+          maxItems: 12
+          type: array
+          x-chatpanel-since: 0.262.0
           default: null
         guide:
           maxLength: 4000
@@ -16487,6 +16534,12 @@ components:
         - avoid
         - avoid
         - avoid
+        headings:
+        - headings
+        - headings
+        - headings
+        - headings
+        - headings
         guide: guide
         sameAs: sameAs
       properties:
@@ -16542,6 +16595,15 @@ components:
           maxItems: 12
           type: array
           x-chatpanel-since: 0.259.0
+          default: null
+        headings:
+          description: "The headings documents usually set it out under: told to whoever\
+            \ chooses among titles."
+          items:
+            type: string
+          maxItems: 12
+          type: array
+          x-chatpanel-since: 0.262.0
           default: null
         guide:
           description: "How to read it, in plain words: told to the model."
@@ -16707,6 +16769,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -16741,6 +16805,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -16776,6 +16842,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -16810,6 +16878,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -16845,6 +16915,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -16879,6 +16951,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -16999,6 +17073,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -17033,6 +17109,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -17068,6 +17146,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -17102,6 +17182,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -17137,6 +17219,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -17171,6 +17255,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -17291,6 +17377,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -17325,6 +17413,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -17360,6 +17450,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -17394,6 +17486,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -17429,6 +17523,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -17463,6 +17559,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -17583,6 +17681,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -17617,6 +17717,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -17652,6 +17754,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -17686,6 +17790,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -17721,6 +17827,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -17755,6 +17863,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -17875,6 +17985,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -17909,6 +18021,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -17944,6 +18058,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -17978,6 +18094,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -18013,6 +18131,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -18047,6 +18167,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -18292,6 +18414,12 @@ components:
           - avoid
           - avoid
           - avoid
+          headings:
+          - headings
+          - headings
+          - headings
+          - headings
+          - headings
           guide: guide
           sameAs: sameAs
         - id: id
@@ -18318,6 +18446,12 @@ components:
           - avoid
           - avoid
           - avoid
+          headings:
+          - headings
+          - headings
+          - headings
+          - headings
+          - headings
           guide: guide
           sameAs: sameAs
         - id: id
@@ -18344,6 +18478,12 @@ components:
           - avoid
           - avoid
           - avoid
+          headings:
+          - headings
+          - headings
+          - headings
+          - headings
+          - headings
           guide: guide
           sameAs: sameAs
         - id: id
@@ -18370,6 +18510,12 @@ components:
           - avoid
           - avoid
           - avoid
+          headings:
+          - headings
+          - headings
+          - headings
+          - headings
+          - headings
           guide: guide
           sameAs: sameAs
         - id: id
@@ -18396,6 +18542,12 @@ components:
           - avoid
           - avoid
           - avoid
+          headings:
+          - headings
+          - headings
+          - headings
+          - headings
+          - headings
           guide: guide
           sameAs: sameAs
         catalog: ""
@@ -18487,8 +18639,9 @@ components:
           additionalProperties: true
           description: "Any JSON Schema; its leaves are the fields, each `id` its\
             \ path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use),\
-            \ `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and\
-            \ `x-same-as` (the path of the field it repeats) are read too."
+            \ `x-avoid` (what it is mistaken for), `x-guide` (how to read it), `x-headings`\
+            \ (the headings it is usually set out under) and `x-same-as` (the path\
+            \ of the field it repeats) are read too."
           type: object
         fields:
           items:
@@ -18681,6 +18834,8 @@ components:
         - cases
         casesBy: place
         times: 0.8008281904610115
+        printed: printed
+        when: when
         quote: quote
         group: group
         differs: true
@@ -18738,6 +18893,18 @@ components:
             \ Ft.\"): `value` is the figure as printed, times this."
           type: number
           x-chatpanel-since: 0.261.0
+        printed:
+          description: "The amount as printed, where the words give it in another\
+            \ unit of the field's kind (\"42 inches\" for 3.5 feet): `value` is in\
+            \ the field's own."
+          type: string
+          x-chatpanel-since: 0.262.0
+        when:
+          description: "The part of the documents it stands in holds for the case\
+            \ only on this condition (an overlay, a program): what must be true, in\
+            \ a few words."
+          type: string
+          x-chatpanel-since: 0.262.0
         quote:
           type: string
         group:
@@ -18787,6 +18954,8 @@ components:
           - cases
           casesBy: place
           times: 0.8008281904610115
+          printed: printed
+          when: when
           quote: quote
           group: group
           differs: true
@@ -18821,6 +18990,8 @@ components:
           - cases
           casesBy: place
           times: 0.8008281904610115
+          printed: printed
+          when: when
           quote: quote
           group: group
           differs: true
@@ -18856,6 +19027,8 @@ components:
           - cases
           casesBy: place
           times: 0.8008281904610115
+          printed: printed
+          when: when
           quote: quote
           group: group
           differs: true
@@ -18890,6 +19063,8 @@ components:
           - cases
           casesBy: place
           times: 0.8008281904610115
+          printed: printed
+          when: when
           quote: quote
           group: group
           differs: true
@@ -18925,6 +19100,8 @@ components:
           - cases
           casesBy: place
           times: 0.8008281904610115
+          printed: printed
+          when: when
           quote: quote
           group: group
           differs: true
@@ -18959,6 +19136,8 @@ components:
           - cases
           casesBy: place
           times: 0.8008281904610115
+          printed: printed
+          when: when
           quote: quote
           group: group
           differs: true
@@ -19156,6 +19335,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -19190,6 +19371,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -19225,6 +19408,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -19259,6 +19444,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -19294,6 +19481,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -19328,6 +19517,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -19448,6 +19639,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -19482,6 +19675,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -19517,6 +19712,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -19551,6 +19748,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -19586,6 +19785,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -19620,6 +19821,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -19730,6 +19933,21 @@ components:
             lost: lost
         report:
           key: ""
+        reach:
+          others:
+          - doc: doc
+            path: path
+            when: when
+          - doc: doc
+            path: path
+            when: when
+          sometimes:
+          - doc: doc
+            path: path
+            when: when
+          - doc: doc
+            path: path
+            when: when
         next:
         - next
         - next
@@ -19748,6 +19966,8 @@ components:
             \ those time ran out on, field by field. `alike` pairs fields defined\
             \ in the same words that are not declared `sameAs`."
           type: object
+        reach:
+          $ref: "#/components/schemas/KbReach"
         next:
           description: "The fields not reached, for the next call's `only`."
           items:
@@ -19760,6 +19980,59 @@ components:
       - fields
       - next
       - report
+    KbReach:
+      description: "With `cases` and a `model`: which parts of the documents the cases\
+        \ are under, settled from their titles before anything is looked up."
+      example:
+        others:
+        - doc: doc
+          path: path
+          when: when
+        - doc: doc
+          path: path
+          when: when
+        sometimes:
+        - doc: doc
+          path: path
+          when: when
+        - doc: doc
+          path: path
+          when: when
+      properties:
+        others:
+          description: "Parts set out for other cases only: not searched, and no value\
+            \ is taken from them."
+          items:
+            $ref: "#/components/schemas/KbReachPart"
+          type: array
+          default: null
+        sometimes:
+          description: "Parts that hold on a condition: a value from one carries it\
+            \ in `when`."
+          items:
+            $ref: "#/components/schemas/KbReachPart"
+          type: array
+          default: null
+      required:
+      - others
+      - sometimes
+      x-chatpanel-since: 0.262.0
+    KbReachPart:
+      example:
+        doc: doc
+        path: path
+        when: when
+      properties:
+        doc:
+          type: string
+        path:
+          description: "The headings it stands under, joined by ` › `."
+          type: string
+        when:
+          type: string
+      required:
+      - doc
+      - path
     KbExtractFrame:
       description: One frame of a streamed extraction.
       properties:
@@ -19792,6 +20065,8 @@ components:
             nullable: true
           description: On `done`.
           type: object
+        reach:
+          $ref: "#/components/schemas/KbReach"
         next:
           description: "On `done`: the fields not reached."
           items:
@@ -19937,6 +20212,12 @@ components:
           - avoid
           - avoid
           - avoid
+          headings:
+          - headings
+          - headings
+          - headings
+          - headings
+          - headings
           guide: guide
           sameAs: sameAs
         - id: id
@@ -19963,6 +20244,12 @@ components:
           - avoid
           - avoid
           - avoid
+          headings:
+          - headings
+          - headings
+          - headings
+          - headings
+          - headings
           guide: guide
           sameAs: sameAs
         - id: id
@@ -19989,6 +20276,12 @@ components:
           - avoid
           - avoid
           - avoid
+          headings:
+          - headings
+          - headings
+          - headings
+          - headings
+          - headings
           guide: guide
           sameAs: sameAs
         - id: id
@@ -20015,6 +20308,12 @@ components:
           - avoid
           - avoid
           - avoid
+          headings:
+          - headings
+          - headings
+          - headings
+          - headings
+          - headings
           guide: guide
           sameAs: sameAs
         - id: id
@@ -20041,6 +20340,12 @@ components:
           - avoid
           - avoid
           - avoid
+          headings:
+          - headings
+          - headings
+          - headings
+          - headings
+          - headings
           guide: guide
           sameAs: sameAs
         answers:
@@ -20056,6 +20361,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -20090,6 +20397,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -20125,6 +20434,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -20159,6 +20470,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -20194,6 +20507,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -20228,6 +20543,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -20348,6 +20665,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -20382,6 +20701,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -20417,6 +20738,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -20451,6 +20774,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -20486,6 +20811,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -20520,6 +20847,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -20677,6 +21006,12 @@ components:
           - avoid
           - avoid
           - avoid
+          headings:
+          - headings
+          - headings
+          - headings
+          - headings
+          - headings
           guide: guide
           sameAs: sameAs
         - id: id
@@ -20703,6 +21038,12 @@ components:
           - avoid
           - avoid
           - avoid
+          headings:
+          - headings
+          - headings
+          - headings
+          - headings
+          - headings
           guide: guide
           sameAs: sameAs
         - id: id
@@ -20729,6 +21070,12 @@ components:
           - avoid
           - avoid
           - avoid
+          headings:
+          - headings
+          - headings
+          - headings
+          - headings
+          - headings
           guide: guide
           sameAs: sameAs
         - id: id
@@ -20755,6 +21102,12 @@ components:
           - avoid
           - avoid
           - avoid
+          headings:
+          - headings
+          - headings
+          - headings
+          - headings
+          - headings
           guide: guide
           sameAs: sameAs
         - id: id
@@ -20781,6 +21134,12 @@ components:
           - avoid
           - avoid
           - avoid
+          headings:
+          - headings
+          - headings
+          - headings
+          - headings
+          - headings
           guide: guide
           sameAs: sameAs
         before:
@@ -20811,6 +21170,12 @@ components:
             - avoid
             - avoid
             - avoid
+            headings:
+            - headings
+            - headings
+            - headings
+            - headings
+            - headings
             guide: guide
             sameAs: sameAs
           - id: id
@@ -20837,6 +21202,12 @@ components:
             - avoid
             - avoid
             - avoid
+            headings:
+            - headings
+            - headings
+            - headings
+            - headings
+            - headings
             guide: guide
             sameAs: sameAs
           - id: id
@@ -20863,6 +21234,12 @@ components:
             - avoid
             - avoid
             - avoid
+            headings:
+            - headings
+            - headings
+            - headings
+            - headings
+            - headings
             guide: guide
             sameAs: sameAs
           - id: id
@@ -20889,6 +21266,12 @@ components:
             - avoid
             - avoid
             - avoid
+            headings:
+            - headings
+            - headings
+            - headings
+            - headings
+            - headings
             guide: guide
             sameAs: sameAs
           - id: id
@@ -20915,6 +21298,12 @@ components:
             - avoid
             - avoid
             - avoid
+            headings:
+            - headings
+            - headings
+            - headings
+            - headings
+            - headings
             guide: guide
             sameAs: sameAs
           answers:
@@ -20930,6 +21319,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -20964,6 +21355,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -20999,6 +21392,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -21033,6 +21428,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -21068,6 +21465,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -21102,6 +21501,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -21222,6 +21623,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -21256,6 +21659,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -21291,6 +21696,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -21325,6 +21732,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -21360,6 +21769,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -21394,6 +21805,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -21515,6 +21928,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -21549,6 +21964,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -21584,6 +22001,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -21618,6 +22037,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -21653,6 +22074,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -21687,6 +22110,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -21807,6 +22232,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -21841,6 +22268,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -21876,6 +22305,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -21910,6 +22341,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -21945,6 +22378,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -21979,6 +22414,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -22396,6 +22833,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -22430,6 +22869,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -22465,6 +22906,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -22499,6 +22942,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -22536,6 +22981,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -22570,6 +23017,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -22605,6 +23054,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -22639,6 +23090,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -22677,6 +23130,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -22711,6 +23166,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -22746,6 +23203,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -22780,6 +23239,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -22817,6 +23278,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -22851,6 +23314,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -22886,6 +23351,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -22920,6 +23387,8 @@ components:
               - cases
               casesBy: place
               times: 0.8008281904610115
+              printed: printed
+              when: when
               quote: quote
               group: group
               differs: true
@@ -32324,6 +32793,8 @@ components:
           - cases
           casesBy: place
           times: 0.8008281904610115
+          printed: printed
+          when: when
           quote: quote
           group: group
           differs: true
@@ -32358,6 +32829,8 @@ components:
           - cases
           casesBy: place
           times: 0.8008281904610115
+          printed: printed
+          when: when
           quote: quote
           group: group
           differs: true
@@ -32393,6 +32866,8 @@ components:
           - cases
           casesBy: place
           times: 0.8008281904610115
+          printed: printed
+          when: when
           quote: quote
           group: group
           differs: true
@@ -32427,6 +32902,8 @@ components:
           - cases
           casesBy: place
           times: 0.8008281904610115
+          printed: printed
+          when: when
           quote: quote
           group: group
           differs: true
@@ -32485,6 +32962,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -32519,6 +32998,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -32554,6 +33035,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -32588,6 +33071,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -32625,6 +33110,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -32659,6 +33146,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -32694,6 +33183,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -32728,6 +33219,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -32766,6 +33259,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -32800,6 +33295,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -32835,6 +33332,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -32869,6 +33368,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -32906,6 +33407,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -32940,6 +33443,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -32975,6 +33480,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true
@@ -33009,6 +33516,8 @@ components:
             - cases
             casesBy: place
             times: 0.8008281904610115
+            printed: printed
+            when: when
             quote: quote
             group: group
             differs: true

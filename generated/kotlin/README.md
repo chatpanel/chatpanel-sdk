@@ -561,6 +561,8 @@ All URIs are relative to *http://127.0.0.1:4320*
  - [net.chatpanel.sdk.models.KbPolicyResponse](docs/KbPolicyResponse.md)
  - [net.chatpanel.sdk.models.KbPreferGroup](docs/KbPreferGroup.md)
  - [net.chatpanel.sdk.models.KbPreferGroupOneOf](docs/KbPreferGroupOneOf.md)
+ - [net.chatpanel.sdk.models.KbReach](docs/KbReach.md)
+ - [net.chatpanel.sdk.models.KbReachPart](docs/KbReachPart.md)
  - [net.chatpanel.sdk.models.KbRecordCounts](docs/KbRecordCounts.md)
  - [net.chatpanel.sdk.models.KbResearchRequest](docs/KbResearchRequest.md)
  - [net.chatpanel.sdk.models.KbResearchResponse](docs/KbResearchResponse.md)

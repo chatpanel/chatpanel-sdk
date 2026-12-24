@@ -279,6 +279,8 @@ import 'package:chatpanel/src/model/kb_policy.dart';
 import 'package:chatpanel/src/model/kb_policy_response.dart';
 import 'package:chatpanel/src/model/kb_prefer_group.dart';
 import 'package:chatpanel/src/model/kb_prefer_group_one_of.dart';
+import 'package:chatpanel/src/model/kb_reach.dart';
+import 'package:chatpanel/src/model/kb_reach_part.dart';
 import 'package:chatpanel/src/model/kb_record_counts.dart';
 import 'package:chatpanel/src/model/kb_research_request.dart';
 import 'package:chatpanel/src/model/kb_research_response.dart';
@@ -789,6 +791,8 @@ part 'serializers.g.dart';
   KbPolicyResponse,
   KbPreferGroup,
   KbPreferGroupOneOf,
+  KbReach,
+  KbReachPart,
   KbRecordCounts,
   KbResearchRequest,
   KbResearchResponse,
@@ -1032,6 +1036,10 @@ part 'serializers.g.dart';
   WhoAmI,
 ])
 Serializers serializers = (_$serializers.toBuilder()
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbReachPart)]),
+        () => ListBuilder<KbReachPart>(),
+      )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(LinkDevice)]),
         () => ListBuilder<LinkDevice>(),

@@ -24,6 +24,10 @@ public struct KbExtractValue: Sendable, Codable, Hashable {
     public var casesBy: CasesBy?
     /** The line's own label counts in multiples (\"Thousands of Sq. Ft.\"): `value` is the figure as printed, times this. */
     public var times: Double?
+    /** The amount as printed, where the words give it in another unit of the field's kind (\"42 inches\" for 3.5 feet): `value` is in the field's own. */
+    public var printed: String?
+    /** The part of the documents it stands in holds for the case only on this condition (an overlay, a program): what must be true, in a few words. */
+    public var when: String?
     public var quote: String
     /** With an order of authority: the step it came from (gateway 0.207.0+). */
     public var group: String?
@@ -42,13 +46,15 @@ public struct KbExtractValue: Sendable, Codable, Hashable {
     /** On one refused by the second look: what the quote is about. */
     public var _is: String?
 
-    public init(value: JSONValue?, unit: String? = nil, appliesTo: String? = nil, cases: [String]? = nil, casesBy: CasesBy? = nil, times: Double? = nil, quote: String, group: String? = nil, differs: Bool? = nil, columns: String? = nil, cite: KbExtractCite? = nil, doubt: String? = nil, via: KbExtractValueVia? = nil, confirmed: Bool? = nil, why: String? = nil, _is: String? = nil) {
+    public init(value: JSONValue?, unit: String? = nil, appliesTo: String? = nil, cases: [String]? = nil, casesBy: CasesBy? = nil, times: Double? = nil, printed: String? = nil, when: String? = nil, quote: String, group: String? = nil, differs: Bool? = nil, columns: String? = nil, cite: KbExtractCite? = nil, doubt: String? = nil, via: KbExtractValueVia? = nil, confirmed: Bool? = nil, why: String? = nil, _is: String? = nil) {
         self.value = value
         self.unit = unit
         self.appliesTo = appliesTo
         self.cases = cases
         self.casesBy = casesBy
         self.times = times
+        self.printed = printed
+        self.when = when
         self.quote = quote
         self.group = group
         self.differs = differs
@@ -68,6 +74,8 @@ public struct KbExtractValue: Sendable, Codable, Hashable {
         case cases
         case casesBy
         case times
+        case printed
+        case when
         case quote
         case group
         case differs
@@ -90,6 +98,8 @@ public struct KbExtractValue: Sendable, Codable, Hashable {
         try container.encodeIfPresent(cases, forKey: .cases)
         try container.encodeIfPresent(casesBy, forKey: .casesBy)
         try container.encodeIfPresent(times, forKey: .times)
+        try container.encodeIfPresent(printed, forKey: .printed)
+        try container.encodeIfPresent(when, forKey: .when)
         try container.encode(quote, forKey: .quote)
         try container.encodeIfPresent(group, forKey: .group)
         try container.encodeIfPresent(differs, forKey: .differs)

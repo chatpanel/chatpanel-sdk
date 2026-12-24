@@ -18,6 +18,7 @@
 | **core** | **kotlin.Boolean** | One of the few to read first. |  [optional] |
 | **terms** | **kotlin.collections.List&lt;kotlin.String&gt;** | The words documents use for it: searched. |  [optional] |
 | **avoid** | **kotlin.collections.List&lt;kotlin.String&gt;** | What it is mistaken for: told to the model, never searched. |  [optional] |
+| **headings** | **kotlin.collections.List&lt;kotlin.String&gt;** | The headings documents usually set it out under: told to whoever chooses among titles. |  [optional] |
 | **guide** | **kotlin.String** |  |  [optional] |
 | **sameAs** | **kotlin.String** | The id of the field it repeats. |  [optional] |
 

@@ -32,6 +32,8 @@ module ChatPanel
     # On `done`.
     attr_accessor :report
 
+    attr_accessor :reach
+
     # On `done`: the fields not reached.
     attr_accessor :_next
 
@@ -71,6 +73,7 @@ module ChatPanel
         :'field' => :'field',
         :'step' => :'step',
         :'report' => :'report',
+        :'reach' => :'reach',
         :'_next' => :'next',
         :'model' => :'model',
         :'error' => :'error'
@@ -96,6 +99,7 @@ module ChatPanel
         :'field' => :'KbExtractFrameField',
         :'step' => :'Hash<String, Object>',
         :'report' => :'Hash<String, Object>',
+        :'reach' => :'KbReach',
         :'_next' => :'Array<String>',
         :'model' => :'String',
         :'error' => :'Hash<String, Object>'
@@ -152,6 +156,10 @@ module ChatPanel
         if (value = attributes[:'report']).is_a?(Hash)
           self.report = value
         end
+      end
+
+      if attributes.key?(:'reach')
+        self.reach = attributes[:'reach']
       end
 
       if attributes.key?(:'_next')
@@ -226,6 +234,7 @@ module ChatPanel
           field == o.field &&
           step == o.step &&
           report == o.report &&
+          reach == o.reach &&
           _next == o._next &&
           model == o.model &&
           error == o.error
@@ -240,7 +249,7 @@ module ChatPanel
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [type, at, title, field, step, report, _next, model, error].hash
+      [type, at, title, field, step, report, reach, _next, model, error].hash
     end
 
     # Builds the object from hash

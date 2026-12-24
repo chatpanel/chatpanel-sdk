@@ -33,7 +33,7 @@ namespace ChatPanel.Sdk.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="KbExtractRequest" /> class.
         /// </summary>
-        /// <param name="schema">Any JSON Schema; its leaves are the fields, each &#x60;id&#x60; its path (&#x60;fees[].amount&#x60;). &#x60;x-unit&#x60;, &#x60;x-terms&#x60; (the words documents use), &#x60;x-avoid&#x60; (what it is mistaken for), &#x60;x-guide&#x60; (how to read it) and &#x60;x-same-as&#x60; (the path of the field it repeats) are read too.</param>
+        /// <param name="schema">Any JSON Schema; its leaves are the fields, each &#x60;id&#x60; its path (&#x60;fees[].amount&#x60;). &#x60;x-unit&#x60;, &#x60;x-terms&#x60; (the words documents use), &#x60;x-avoid&#x60; (what it is mistaken for), &#x60;x-guide&#x60; (how to read it), &#x60;x-headings&#x60; (the headings it is usually set out under) and &#x60;x-same-as&#x60; (the path of the field it repeats) are read too.</param>
         /// <param name="fields">fields</param>
         /// <param name="catalog">catalog</param>
         /// <param name="groups">From a catalog: only the fields of these groups.</param>
@@ -91,9 +91,9 @@ namespace ChatPanel.Sdk.Model
         public Option<Dictionary<string, Object>?> SchemaOption { get; private set; }
 
         /// <summary>
-        /// Any JSON Schema; its leaves are the fields, each &#x60;id&#x60; its path (&#x60;fees[].amount&#x60;). &#x60;x-unit&#x60;, &#x60;x-terms&#x60; (the words documents use), &#x60;x-avoid&#x60; (what it is mistaken for), &#x60;x-guide&#x60; (how to read it) and &#x60;x-same-as&#x60; (the path of the field it repeats) are read too.
+        /// Any JSON Schema; its leaves are the fields, each &#x60;id&#x60; its path (&#x60;fees[].amount&#x60;). &#x60;x-unit&#x60;, &#x60;x-terms&#x60; (the words documents use), &#x60;x-avoid&#x60; (what it is mistaken for), &#x60;x-guide&#x60; (how to read it), &#x60;x-headings&#x60; (the headings it is usually set out under) and &#x60;x-same-as&#x60; (the path of the field it repeats) are read too.
         /// </summary>
-        /// <value>Any JSON Schema; its leaves are the fields, each &#x60;id&#x60; its path (&#x60;fees[].amount&#x60;). &#x60;x-unit&#x60;, &#x60;x-terms&#x60; (the words documents use), &#x60;x-avoid&#x60; (what it is mistaken for), &#x60;x-guide&#x60; (how to read it) and &#x60;x-same-as&#x60; (the path of the field it repeats) are read too.</value>
+        /// <value>Any JSON Schema; its leaves are the fields, each &#x60;id&#x60; its path (&#x60;fees[].amount&#x60;). &#x60;x-unit&#x60;, &#x60;x-terms&#x60; (the words documents use), &#x60;x-avoid&#x60; (what it is mistaken for), &#x60;x-guide&#x60; (how to read it), &#x60;x-headings&#x60; (the headings it is usually set out under) and &#x60;x-same-as&#x60; (the path of the field it repeats) are read too.</value>
         [JsonPropertyName("schema")]
         public Dictionary<string, Object>? Schema { get { return this.SchemaOption.Value; } set { this.SchemaOption = new(value); } }
 

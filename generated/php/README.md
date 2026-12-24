@@ -593,6 +593,8 @@ Class | Method | HTTP request | Description
 - [KbPolicyResponse](docs/Model/KbPolicyResponse.md)
 - [KbPreferGroup](docs/Model/KbPreferGroup.md)
 - [KbPreferGroupOneOf](docs/Model/KbPreferGroupOneOf.md)
+- [KbReach](docs/Model/KbReach.md)
+- [KbReachPart](docs/Model/KbReachPart.md)
 - [KbRecordCounts](docs/Model/KbRecordCounts.md)
 - [KbResearchRequest](docs/Model/KbResearchRequest.md)
 - [KbResearchResponse](docs/Model/KbResearchResponse.md)

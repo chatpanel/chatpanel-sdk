@@ -20,6 +20,7 @@ public struct KbCatalogField: Sendable, Codable, Hashable {
     public static let meaningRule = StringRule(minLength: nil, maxLength: 1200, pattern: nil)
     public static let termsRule = ArrayRule(minItems: nil, maxItems: 24, uniqueItems: false)
     public static let avoidRule = ArrayRule(minItems: nil, maxItems: 12, uniqueItems: false)
+    public static let headingsRule = ArrayRule(minItems: nil, maxItems: 12, uniqueItems: false)
     public static let guideRule = StringRule(minLength: nil, maxLength: 4000, pattern: nil)
     /** Its own within the group; where groups share it, an extraction calls it `group/id`. */
     public var id: String
@@ -41,11 +42,13 @@ public struct KbCatalogField: Sendable, Codable, Hashable {
     public var terms: [String]?
     /** What it is mistaken for: told to the model, never searched. */
     public var avoid: [String]?
+    /** The headings documents usually set it out under: told to whoever chooses among titles. */
+    public var headings: [String]?
     public var guide: String?
     /** The id of the field it repeats. */
     public var sameAs: String?
 
-    public init(id: String, title: String? = nil, meaning: String? = nil, group: String? = nil, type: ModelType? = .string, unit: String? = nil, values: [KbCatalogFieldValuesInner]? = nil, means: [String: String]? = nil, many: Bool? = nil, min: Double? = nil, max: Double? = nil, core: Bool? = nil, terms: [String]? = nil, avoid: [String]? = nil, guide: String? = nil, sameAs: String? = nil) {
+    public init(id: String, title: String? = nil, meaning: String? = nil, group: String? = nil, type: ModelType? = .string, unit: String? = nil, values: [KbCatalogFieldValuesInner]? = nil, means: [String: String]? = nil, many: Bool? = nil, min: Double? = nil, max: Double? = nil, core: Bool? = nil, terms: [String]? = nil, avoid: [String]? = nil, headings: [String]? = nil, guide: String? = nil, sameAs: String? = nil) {
         self.id = id
         self.title = title
         self.meaning = meaning
@@ -60,6 +63,7 @@ public struct KbCatalogField: Sendable, Codable, Hashable {
         self.core = core
         self.terms = terms
         self.avoid = avoid
+        self.headings = headings
         self.guide = guide
         self.sameAs = sameAs
     }
@@ -79,6 +83,7 @@ public struct KbCatalogField: Sendable, Codable, Hashable {
         case core
         case terms
         case avoid
+        case headings
         case guide
         case sameAs
     }
@@ -101,6 +106,7 @@ public struct KbCatalogField: Sendable, Codable, Hashable {
         try container.encodeIfPresent(core, forKey: .core)
         try container.encodeIfPresent(terms, forKey: .terms)
         try container.encodeIfPresent(avoid, forKey: .avoid)
+        try container.encodeIfPresent(headings, forKey: .headings)
         try container.encodeIfPresent(guide, forKey: .guide)
         try container.encodeIfPresent(sameAs, forKey: .sameAs)
     }

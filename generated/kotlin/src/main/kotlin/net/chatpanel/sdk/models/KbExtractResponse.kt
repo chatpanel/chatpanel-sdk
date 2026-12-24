@@ -24,6 +24,7 @@
 package net.chatpanel.sdk.models
 
 import net.chatpanel.sdk.models.KbExtractResult
+import net.chatpanel.sdk.models.KbReach
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -34,6 +35,7 @@ import com.squareup.moshi.JsonClass
  * @param fields 
  * @param report Counts only, no content: fields by state, values refused by reason, calls and time. With `filters.asOf`, `undated` names the documents relied on whose first day nobody stated. With `cases`, `casesLeft` names those time ran out on, field by field. `alike` pairs fields defined in the same words that are not declared `sameAs`.
  * @param next The fields not reached, for the next call's `only`.
+ * @param reach 
  * @param model 
  */
 
@@ -50,6 +52,9 @@ data class KbExtractResponse (
     /* The fields not reached, for the next call's `only`. */
     @Json(name = "next")
     val next: kotlin.collections.List<kotlin.String>,
+
+    @Json(name = "reach")
+    val reach: KbReach? = null,
 
     @Json(name = "model")
     val model: kotlin.String? = null

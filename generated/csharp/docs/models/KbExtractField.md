@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **Unit** | **string** |  | [optional] 
 **Terms** | **List&lt;string&gt;** | Other words documents use for it: the first 15 are searched. | [optional] 
 **Avoid** | **List&lt;string&gt;** | What it is mistaken for: told to the model, never searched. | [optional] 
+**Headings** | **List&lt;string&gt;** | The headings documents usually set it out under: told to whoever chooses among titles. | [optional] 
 **Guide** | **string** | How to read it, in plain words: told to the model. | [optional] 
 **SameAs** | **string** | The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+). | [optional] 
 

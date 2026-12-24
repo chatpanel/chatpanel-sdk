@@ -73,6 +73,12 @@ void main() {
       // TODO
     });
 
+    // The headings documents usually set it out under: told to whoever chooses among titles.
+    // BuiltList<String> headings
+    test('to test the property `headings`', () async {
+      // TODO
+    });
+
     // How to read it, in plain words: told to the model.
     // String guide
     test('to test the property `guide`', () async {

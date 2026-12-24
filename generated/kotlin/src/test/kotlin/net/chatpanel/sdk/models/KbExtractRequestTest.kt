@@ -39,7 +39,7 @@ class KbExtractRequestTest : ShouldSpec() {
         // uncomment below to create an instance of KbExtractRequest
         //val modelInstance = KbExtractRequest()
 
-        // to test the property `schema` - Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too.
+        // to test the property `schema` - Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it), `x-headings` (the headings it is usually set out under) and `x-same-as` (the path of the field it repeats) are read too.
         should("test schema") {
             // uncomment below to test the property
             //modelInstance.schema shouldBe ("TODO")

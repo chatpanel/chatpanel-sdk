@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **unit** | Option<**String**> |  | [optional]
 **terms** | Option<**Vec<String>**> | Other words documents use for it: the first 15 are searched. | [optional]
 **avoid** | Option<**Vec<String>**> | What it is mistaken for: told to the model, never searched. | [optional]
+**headings** | Option<**Vec<String>**> | The headings documents usually set it out under: told to whoever chooses among titles. | [optional]
 **guide** | Option<**String**> | How to read it, in plain words: told to the model. | [optional]
 **same_as** | Option<**String**> | The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+). | [optional]
 

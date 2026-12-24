@@ -63,6 +63,8 @@ class KbExtractValue implements ModelInterface, ArrayAccess, \JsonSerializable
         'cases' => 'string[]',
         'cases_by' => 'string',
         'times' => 'float',
+        'printed' => 'string',
+        'when' => 'string',
         'quote' => 'string',
         'group' => 'string',
         'differs' => 'bool',
@@ -89,6 +91,8 @@ class KbExtractValue implements ModelInterface, ArrayAccess, \JsonSerializable
         'cases' => null,
         'cases_by' => null,
         'times' => null,
+        'printed' => null,
+        'when' => null,
         'quote' => null,
         'group' => null,
         'differs' => null,
@@ -113,6 +117,8 @@ class KbExtractValue implements ModelInterface, ArrayAccess, \JsonSerializable
         'cases' => false,
         'cases_by' => false,
         'times' => false,
+        'printed' => false,
+        'when' => false,
         'quote' => false,
         'group' => false,
         'differs' => false,
@@ -217,6 +223,8 @@ class KbExtractValue implements ModelInterface, ArrayAccess, \JsonSerializable
         'cases' => 'cases',
         'cases_by' => 'casesBy',
         'times' => 'times',
+        'printed' => 'printed',
+        'when' => 'when',
         'quote' => 'quote',
         'group' => 'group',
         'differs' => 'differs',
@@ -241,6 +249,8 @@ class KbExtractValue implements ModelInterface, ArrayAccess, \JsonSerializable
         'cases' => 'setCases',
         'cases_by' => 'setCasesBy',
         'times' => 'setTimes',
+        'printed' => 'setPrinted',
+        'when' => 'setWhen',
         'quote' => 'setQuote',
         'group' => 'setGroup',
         'differs' => 'setDiffers',
@@ -265,6 +275,8 @@ class KbExtractValue implements ModelInterface, ArrayAccess, \JsonSerializable
         'cases' => 'getCases',
         'cases_by' => 'getCasesBy',
         'times' => 'getTimes',
+        'printed' => 'getPrinted',
+        'when' => 'getWhen',
         'quote' => 'getQuote',
         'group' => 'getGroup',
         'differs' => 'getDiffers',
@@ -355,6 +367,8 @@ class KbExtractValue implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('cases', $data ?? [], null);
         $this->setIfExists('cases_by', $data ?? [], null);
         $this->setIfExists('times', $data ?? [], null);
+        $this->setIfExists('printed', $data ?? [], null);
+        $this->setIfExists('when', $data ?? [], null);
         $this->setIfExists('quote', $data ?? [], null);
         $this->setIfExists('group', $data ?? [], null);
         $this->setIfExists('differs', $data ?? [], null);
@@ -599,6 +613,60 @@ class KbExtractValue implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable times cannot be null');
         }
         $this->container['times'] = $times;
+
+        return $this;
+    }
+
+    /**
+     * Gets printed
+     *
+     * @return string|null
+     */
+    public function getPrinted()
+    {
+        return $this->container['printed'];
+    }
+
+    /**
+     * Sets printed
+     *
+     * @param string|null $printed The amount as printed, where the words give it in another unit of the field's kind (\"42 inches\" for 3.5 feet): `value` is in the field's own.
+     *
+     * @return self
+     */
+    public function setPrinted($printed)
+    {
+        if (is_null($printed)) {
+            throw new \InvalidArgumentException('non-nullable printed cannot be null');
+        }
+        $this->container['printed'] = $printed;
+
+        return $this;
+    }
+
+    /**
+     * Gets when
+     *
+     * @return string|null
+     */
+    public function getWhen()
+    {
+        return $this->container['when'];
+    }
+
+    /**
+     * Sets when
+     *
+     * @param string|null $when The part of the documents it stands in holds for the case only on this condition (an overlay, a program): what must be true, in a few words.
+     *
+     * @return self
+     */
+    public function setWhen($when)
+    {
+        if (is_null($when)) {
+            throw new \InvalidArgumentException('non-nullable when cannot be null');
+        }
+        $this->container['when'] = $when;
 
         return $this;
     }

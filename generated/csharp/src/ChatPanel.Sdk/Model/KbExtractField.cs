@@ -45,10 +45,11 @@ namespace ChatPanel.Sdk.Model
         /// <param name="unit">unit</param>
         /// <param name="terms">Other words documents use for it: the first 15 are searched.</param>
         /// <param name="avoid">What it is mistaken for: told to the model, never searched.</param>
+        /// <param name="headings">The headings documents usually set it out under: told to whoever chooses among titles.</param>
         /// <param name="guide">How to read it, in plain words: told to the model.</param>
         /// <param name="sameAs">The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+).</param>
         [JsonConstructor]
-        public KbExtractField(string id, Option<string?> title = default, Option<string?> description = default, Option<string?> section = default, Option<TypeEnum?> type = default, Option<List<string>?> values = default, Option<bool?> many = default, Option<decimal?> min = default, Option<decimal?> max = default, Option<string?> unit = default, Option<List<string>?> terms = default, Option<List<string>?> avoid = default, Option<string?> guide = default, Option<string?> sameAs = default)
+        public KbExtractField(string id, Option<string?> title = default, Option<string?> description = default, Option<string?> section = default, Option<TypeEnum?> type = default, Option<List<string>?> values = default, Option<bool?> many = default, Option<decimal?> min = default, Option<decimal?> max = default, Option<string?> unit = default, Option<List<string>?> terms = default, Option<List<string>?> avoid = default, Option<List<string>?> headings = default, Option<string?> guide = default, Option<string?> sameAs = default)
         {
             Id = id;
             TitleOption = title;
@@ -62,6 +63,7 @@ namespace ChatPanel.Sdk.Model
             UnitOption = unit;
             TermsOption = terms;
             AvoidOption = avoid;
+            HeadingsOption = headings;
             GuideOption = guide;
             SameAsOption = sameAs;
             OnCreated();
@@ -347,6 +349,20 @@ namespace ChatPanel.Sdk.Model
         public List<string>? Avoid { get { return this.AvoidOption.Value; } set { this.AvoidOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of Headings
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<string>?> HeadingsOption { get; private set; }
+
+        /// <summary>
+        /// The headings documents usually set it out under: told to whoever chooses among titles.
+        /// </summary>
+        /// <value>The headings documents usually set it out under: told to whoever chooses among titles.</value>
+        [JsonPropertyName("headings")]
+        public List<string>? Headings { get { return this.HeadingsOption.Value; } set { this.HeadingsOption = new(value); } }
+
+        /// <summary>
         /// Used to track the state of Guide
         /// </summary>
         [JsonIgnore]
@@ -394,6 +410,7 @@ namespace ChatPanel.Sdk.Model
             sb.Append("  Unit: ").Append(Unit).Append("\n");
             sb.Append("  Terms: ").Append(Terms).Append("\n");
             sb.Append("  Avoid: ").Append(Avoid).Append("\n");
+            sb.Append("  Headings: ").Append(Headings).Append("\n");
             sb.Append("  Guide: ").Append(Guide).Append("\n");
             sb.Append("  SameAs: ").Append(SameAs).Append("\n");
             sb.Append("}\n");
@@ -467,6 +484,7 @@ namespace ChatPanel.Sdk.Model
             Option<string?> unit = default;
             Option<List<string>?> terms = default;
             Option<List<string>?> avoid = default;
+            Option<List<string>?> headings = default;
             Option<string?> guide = default;
             Option<string?> sameAs = default;
 
@@ -528,6 +546,9 @@ namespace ChatPanel.Sdk.Model
                         case "avoid":
                             avoid = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
+                        case "headings":
+                            headings = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
                         case "guide":
                             guide = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
@@ -579,13 +600,16 @@ namespace ChatPanel.Sdk.Model
             if (avoid.IsSet && avoid.Value == null)
                 throw new ArgumentNullException(nameof(avoid), "Property is not nullable for class KbExtractField.");
 
+            if (headings.IsSet && headings.Value == null)
+                throw new ArgumentNullException(nameof(headings), "Property is not nullable for class KbExtractField.");
+
             if (guide.IsSet && guide.Value == null)
                 throw new ArgumentNullException(nameof(guide), "Property is not nullable for class KbExtractField.");
 
             if (sameAs.IsSet && sameAs.Value == null)
                 throw new ArgumentNullException(nameof(sameAs), "Property is not nullable for class KbExtractField.");
 
-            return new KbExtractField(id.Value!, title, description, section, type, values, many, min, max, unit, terms, avoid, guide, sameAs);
+            return new KbExtractField(id.Value!, title, description, section, type, values, many, min, max, unit, terms, avoid, headings, guide, sameAs);
         }
 
         /// <summary>
@@ -636,6 +660,9 @@ namespace ChatPanel.Sdk.Model
             if (kbExtractField.AvoidOption.IsSet && kbExtractField.Avoid == null)
                 throw new ArgumentNullException(nameof(kbExtractField.Avoid), "Property is required for class KbExtractField.");
 
+            if (kbExtractField.HeadingsOption.IsSet && kbExtractField.Headings == null)
+                throw new ArgumentNullException(nameof(kbExtractField.Headings), "Property is required for class KbExtractField.");
+
             if (kbExtractField.GuideOption.IsSet && kbExtractField.Guide == null)
                 throw new ArgumentNullException(nameof(kbExtractField.Guide), "Property is required for class KbExtractField.");
 
@@ -681,6 +708,11 @@ namespace ChatPanel.Sdk.Model
             {
                 writer.WritePropertyName("avoid");
                 JsonSerializer.Serialize(writer, kbExtractField.Avoid, jsonSerializerOptions);
+            }
+            if (kbExtractField.HeadingsOption.IsSet)
+            {
+                writer.WritePropertyName("headings");
+                JsonSerializer.Serialize(writer, kbExtractField.Headings, jsonSerializerOptions);
             }
             if (kbExtractField.GuideOption.IsSet)
                 writer.WriteString("guide", kbExtractField.Guide);

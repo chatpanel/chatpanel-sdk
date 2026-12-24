@@ -206,6 +206,15 @@ class KbCatalogFieldTest extends TestCase
     }
 
     /**
+     * Test attribute "headings"
+     */
+    public function testPropertyHeadings()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "guide"
      */
     public function testPropertyGuide()

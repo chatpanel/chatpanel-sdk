@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **core** | Option<**bool**> | One of the few to read first. | [optional]
 **terms** | Option<**Vec<String>**> | The words documents use for it: searched. | [optional]
 **avoid** | Option<**Vec<String>**> | What it is mistaken for: told to the model, never searched. | [optional]
+**headings** | Option<**Vec<String>**> | The headings documents usually set it out under: told to whoever chooses among titles. | [optional]
 **guide** | Option<**String**> |  | [optional]
 **same_as** | Option<**String**> | The id of the field it repeats. | [optional]
 

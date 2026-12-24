@@ -18,6 +18,11 @@ void main() {
       // TODO
     });
 
+    // KbReach reach
+    test('to test the property `reach`', () async {
+      // TODO
+    });
+
     // The fields not reached, for the next call's `only`.
     // BuiltList<String> next
     test('to test the property `next`', () async {

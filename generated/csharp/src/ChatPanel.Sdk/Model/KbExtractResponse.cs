@@ -36,13 +36,15 @@ namespace ChatPanel.Sdk.Model
         /// <param name="fields">fields</param>
         /// <param name="report">Counts only, no content: fields by state, values refused by reason, calls and time. With &#x60;filters.asOf&#x60;, &#x60;undated&#x60; names the documents relied on whose first day nobody stated. With &#x60;cases&#x60;, &#x60;casesLeft&#x60; names those time ran out on, field by field. &#x60;alike&#x60; pairs fields defined in the same words that are not declared &#x60;sameAs&#x60;.</param>
         /// <param name="next">The fields not reached, for the next call&#39;s &#x60;only&#x60;.</param>
+        /// <param name="reach">reach</param>
         /// <param name="model">model</param>
         [JsonConstructor]
-        public KbExtractResponse(List<KbExtractResult> fields, Dictionary<string, Object> report, List<string> next, Option<string?> model = default)
+        public KbExtractResponse(List<KbExtractResult> fields, Dictionary<string, Object> report, List<string> next, Option<KbReach?> reach = default, Option<string?> model = default)
         {
             Fields = fields;
             Report = report;
             Next = next;
+            ReachOption = reach;
             ModelOption = model;
             OnCreated();
         }
@@ -70,6 +72,19 @@ namespace ChatPanel.Sdk.Model
         public List<string> Next { get; set; }
 
         /// <summary>
+        /// Used to track the state of Reach
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<KbReach?> ReachOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets Reach
+        /// </summary>
+        [JsonPropertyName("reach")]
+        public KbReach? Reach { get { return this.ReachOption.Value; } set { this.ReachOption = new(value); } }
+
+        /// <summary>
         /// Used to track the state of Model
         /// </summary>
         [JsonIgnore]
@@ -93,6 +108,7 @@ namespace ChatPanel.Sdk.Model
             sb.Append("  Fields: ").Append(Fields).Append("\n");
             sb.Append("  Report: ").Append(Report).Append("\n");
             sb.Append("  Next: ").Append(Next).Append("\n");
+            sb.Append("  Reach: ").Append(Reach).Append("\n");
             sb.Append("  Model: ").Append(Model).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -144,6 +160,7 @@ namespace ChatPanel.Sdk.Model
             Option<List<KbExtractResult>?> fields = default;
             Option<Dictionary<string, Object>?> report = default;
             Option<List<string>?> next = default;
+            Option<KbReach?> reach = default;
             Option<string?> model = default;
 
             while (utf8JsonReader.Read())
@@ -169,6 +186,9 @@ namespace ChatPanel.Sdk.Model
                             break;
                         case "next":
                             next = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "reach":
+                            reach = new Option<KbReach?>(JsonSerializer.Deserialize<KbReach>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "model":
                             model = new Option<string?>(utf8JsonReader.GetString()!);
@@ -197,10 +217,13 @@ namespace ChatPanel.Sdk.Model
             if (next.IsSet && next.Value == null)
                 throw new ArgumentNullException(nameof(next), "Property is not nullable for class KbExtractResponse.");
 
+            if (reach.IsSet && reach.Value == null)
+                throw new ArgumentNullException(nameof(reach), "Property is not nullable for class KbExtractResponse.");
+
             if (model.IsSet && model.Value == null)
                 throw new ArgumentNullException(nameof(model), "Property is not nullable for class KbExtractResponse.");
 
-            return new KbExtractResponse(fields.Value!, report.Value!, next.Value!, model);
+            return new KbExtractResponse(fields.Value!, report.Value!, next.Value!, reach, model);
         }
 
         /// <summary>
@@ -236,6 +259,9 @@ namespace ChatPanel.Sdk.Model
             if (kbExtractResponse.Next == null)
                 throw new ArgumentNullException(nameof(kbExtractResponse.Next), "Property is required for class KbExtractResponse.");
 
+            if (kbExtractResponse.ReachOption.IsSet && kbExtractResponse.Reach == null)
+                throw new ArgumentNullException(nameof(kbExtractResponse.Reach), "Property is required for class KbExtractResponse.");
+
             if (kbExtractResponse.ModelOption.IsSet && kbExtractResponse.Model == null)
                 throw new ArgumentNullException(nameof(kbExtractResponse.Model), "Property is required for class KbExtractResponse.");
 
@@ -245,6 +271,11 @@ namespace ChatPanel.Sdk.Model
             JsonSerializer.Serialize(writer, kbExtractResponse.Report, jsonSerializerOptions);
             writer.WritePropertyName("next");
             JsonSerializer.Serialize(writer, kbExtractResponse.Next, jsonSerializerOptions);
+            if (kbExtractResponse.ReachOption.IsSet)
+            {
+                writer.WritePropertyName("reach");
+                JsonSerializer.Serialize(writer, kbExtractResponse.Reach, jsonSerializerOptions);
+            }
             if (kbExtractResponse.ModelOption.IsSet)
                 writer.WriteString("model", kbExtractResponse.Model);
         }

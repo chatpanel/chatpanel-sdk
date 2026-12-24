@@ -41,6 +41,11 @@ void main() {
       // TODO
     });
 
+    // KbReach reach
+    test('to test the property `reach`', () async {
+      // TODO
+    });
+
     // On `done`: the fields not reached.
     // BuiltList<String> next
     test('to test the property `next`', () async {

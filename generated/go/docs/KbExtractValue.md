@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **Cases** | Pointer to **[]string** | With &#x60;cases&#x60; asked: which of them it is for, read by code from its words, its table&#39;s caption and heading, or its place. Empty: it names none. | [optional] 
 **CasesBy** | Pointer to **string** | How &#x60;cases&#x60; is known where its words name none: &#x60;place&#x60;, the part of the document it is printed in; &#x60;column&#x60;, the column or table of the case it was read from (gateway 0.260.0+). | [optional] 
 **Times** | Pointer to **float32** | The line&#39;s own label counts in multiples (\&quot;Thousands of Sq. Ft.\&quot;): &#x60;value&#x60; is the figure as printed, times this. | [optional] 
+**Printed** | Pointer to **string** | The amount as printed, where the words give it in another unit of the field&#39;s kind (\&quot;42 inches\&quot; for 3.5 feet): &#x60;value&#x60; is in the field&#39;s own. | [optional] 
+**When** | Pointer to **string** | The part of the documents it stands in holds for the case only on this condition (an overlay, a program): what must be true, in a few words. | [optional] 
 **Quote** | **string** |  | 
 **Group** | Pointer to **string** | With an order of authority: the step it came from (gateway 0.207.0+). | [optional] 
 **Differs** | Pointer to **bool** | An earlier step states something else for the same case (gateway 0.207.0+). | [optional] 
@@ -194,6 +196,56 @@ SetTimes sets Times field to given value.
 `func (o *KbExtractValue) HasTimes() bool`
 
 HasTimes returns a boolean if a field has been set.
+
+### GetPrinted
+
+`func (o *KbExtractValue) GetPrinted() string`
+
+GetPrinted returns the Printed field if non-nil, zero value otherwise.
+
+### GetPrintedOk
+
+`func (o *KbExtractValue) GetPrintedOk() (*string, bool)`
+
+GetPrintedOk returns a tuple with the Printed field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrinted
+
+`func (o *KbExtractValue) SetPrinted(v string)`
+
+SetPrinted sets Printed field to given value.
+
+### HasPrinted
+
+`func (o *KbExtractValue) HasPrinted() bool`
+
+HasPrinted returns a boolean if a field has been set.
+
+### GetWhen
+
+`func (o *KbExtractValue) GetWhen() string`
+
+GetWhen returns the When field if non-nil, zero value otherwise.
+
+### GetWhenOk
+
+`func (o *KbExtractValue) GetWhenOk() (*string, bool)`
+
+GetWhenOk returns a tuple with the When field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWhen
+
+`func (o *KbExtractValue) SetWhen(v string)`
+
+SetWhen sets When field to given value.
+
+### HasWhen
+
+`func (o *KbExtractValue) HasWhen() bool`
+
+HasWhen returns a boolean if a field has been set.
 
 ### GetQuote
 

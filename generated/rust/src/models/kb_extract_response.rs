@@ -18,6 +18,8 @@ pub struct KbExtractResponse {
     /// Counts only, no content: fields by state, values refused by reason, calls and time. With `filters.asOf`, `undated` names the documents relied on whose first day nobody stated. With `cases`, `casesLeft` names those time ran out on, field by field. `alike` pairs fields defined in the same words that are not declared `sameAs`.
     #[serde(rename = "report")]
     pub report: std::collections::HashMap<String, serde_json::Value>,
+    #[serde(rename = "reach", skip_serializing_if = "Option::is_none")]
+    pub reach: Option<Box<models::KbReach>>,
     /// The fields not reached, for the next call's `only`.
     #[serde(rename = "next")]
     pub next: Vec<String>,
@@ -30,6 +32,7 @@ impl KbExtractResponse {
         KbExtractResponse {
             fields,
             report,
+            reach: None,
             next,
             model: None,
         }

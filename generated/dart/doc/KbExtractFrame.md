@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **field** | [**KbExtractFrameField**](KbExtractFrameField.md) |  | [optional] 
 **step** | [**BuiltMap&lt;String, JsonObject?&gt;**](JsonObject.md) | `stage` (search, read, propose, confirm, seek) and what it was given and passed on; with `steps: text`, the `prompt` too. | [optional] 
 **report** | [**BuiltMap&lt;String, JsonObject?&gt;**](JsonObject.md) | On `done`. | [optional] 
+**reach** | [**KbReach**](KbReach.md) |  | [optional] 
 **next** | **BuiltList&lt;String&gt;** | On `done`: the fields not reached. | [optional] 
 **model** | **String** |  | [optional] 
 **error** | [**BuiltMap&lt;String, JsonObject?&gt;**](JsonObject.md) | On `error`: `message`. | [optional] 

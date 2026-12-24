@@ -48,6 +48,7 @@ import net.chatpanel.sdk.ApiClient;
   KbExtractField.JSON_PROPERTY_UNIT,
   KbExtractField.JSON_PROPERTY_TERMS,
   KbExtractField.JSON_PROPERTY_AVOID,
+  KbExtractField.JSON_PROPERTY_HEADINGS,
   KbExtractField.JSON_PROPERTY_GUIDE,
   KbExtractField.JSON_PROPERTY_SAME_AS
 })
@@ -143,6 +144,10 @@ public class KbExtractField {
   public static final String JSON_PROPERTY_AVOID = "avoid";
   @jakarta.annotation.Nullable
   private List<String> avoid = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_HEADINGS = "headings";
+  @jakarta.annotation.Nullable
+  private List<String> headings = new ArrayList<>();
 
   public static final String JSON_PROPERTY_GUIDE = "guide";
   @jakarta.annotation.Nullable
@@ -467,6 +472,38 @@ public class KbExtractField {
   }
 
 
+  public KbExtractField headings(@jakarta.annotation.Nullable List<String> headings) {
+    this.headings = headings;
+    return this;
+  }
+
+  public KbExtractField addHeadingsItem(String headingsItem) {
+    if (this.headings == null) {
+      this.headings = new ArrayList<>();
+    }
+    this.headings.add(headingsItem);
+    return this;
+  }
+
+  /**
+   * The headings documents usually set it out under: told to whoever chooses among titles.
+   * @return headings
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_HEADINGS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getHeadings() {
+    return headings;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_HEADINGS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setHeadings(@jakarta.annotation.Nullable List<String> headings) {
+    this.headings = headings;
+  }
+
+
   public KbExtractField guide(@jakarta.annotation.Nullable String guide) {
     this.guide = guide;
     return this;
@@ -539,13 +576,14 @@ public class KbExtractField {
         Objects.equals(this.unit, kbExtractField.unit) &&
         Objects.equals(this.terms, kbExtractField.terms) &&
         Objects.equals(this.avoid, kbExtractField.avoid) &&
+        Objects.equals(this.headings, kbExtractField.headings) &&
         Objects.equals(this.guide, kbExtractField.guide) &&
         Objects.equals(this.sameAs, kbExtractField.sameAs);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, title, description, section, type, values, many, min, max, unit, terms, avoid, guide, sameAs);
+    return Objects.hash(id, title, description, section, type, values, many, min, max, unit, terms, avoid, headings, guide, sameAs);
   }
 
   @Override
@@ -564,6 +602,7 @@ public class KbExtractField {
     sb.append("    unit: ").append(toIndentedString(unit)).append("\n");
     sb.append("    terms: ").append(toIndentedString(terms)).append("\n");
     sb.append("    avoid: ").append(toIndentedString(avoid)).append("\n");
+    sb.append("    headings: ").append(toIndentedString(headings)).append("\n");
     sb.append("    guide: ").append(toIndentedString(guide)).append("\n");
     sb.append("    sameAs: ").append(toIndentedString(sameAs)).append("\n");
     sb.append("}");
@@ -679,6 +718,15 @@ public class KbExtractField {
         joiner.add(String.format(java.util.Locale.ROOT, "%savoid%s%s=%s", prefix, suffix,
             "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
             ApiClient.urlEncode(ApiClient.valueToString(getAvoid().get(i)))));
+      }
+    }
+
+    // add `headings` to the URL query string
+    if (getHeadings() != null) {
+      for (int i = 0; i < getHeadings().size(); i++) {
+        joiner.add(String.format(java.util.Locale.ROOT, "%sheadings%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getHeadings().get(i)))));
       }
     }
 

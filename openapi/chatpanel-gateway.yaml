@@ -3289,6 +3289,8 @@ paths:
         returned. A quote that stands is evidence, not proof: check what matters.
         A number the documents state as a rule in words ("85% of the base", "the average of its neighbours")
         is never put among the values: it comes back in `rules`, cited the same way (gateway 0.261.0+).
+        Asked for a case (a district, a plan, a model), the parts of the documents written for others only are
+        set aside first and named in `reach`; a value that holds on a condition says it in `when` (0.262.0+).
         A field nothing answered is looked for again where the model points (`seek`); `more: true` says
         its passages ran out while they were still giving values.
         With no `model` the answer is the map — the passages where each field is answered, no model
@@ -6777,6 +6779,7 @@ components:
         core: { type: boolean, description: "One of the few to read first." }
         terms: { type: array, maxItems: 24, items: { type: string }, description: "The words documents use for it: searched." }
         avoid: { type: array, maxItems: 12, items: { type: string }, description: "What it is mistaken for: told to the model, never searched." }
+        headings: { type: array, maxItems: 12, items: { type: string }, x-chatpanel-since: '0.262.0', description: "The headings documents usually set it out under: told to whoever chooses among titles." }
         guide: { type: string, maxLength: 4000 }
         sameAs: { type: string, description: "The id of the field it repeats." }
     KbCatalogChoice:
@@ -7532,6 +7535,7 @@ components:
         unit: { type: string }
         terms: { type: array, maxItems: 24, items: { type: string }, description: "Other words documents use for it: the first 15 are searched." }
         avoid: { type: array, maxItems: 12, items: { type: string }, x-chatpanel-since: '0.259.0', description: "What it is mistaken for: told to the model, never searched." }
+        headings: { type: array, maxItems: 12, items: { type: string }, x-chatpanel-since: '0.262.0', description: "The headings documents usually set it out under: told to whoever chooses among titles." }
         guide: { type: string, maxLength: 8000, x-chatpanel-since: '0.259.0', description: "How to read it, in plain words: told to the model." }
         sameAs: { type: string, description: "The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+)." }
     KbKnownValue:
@@ -7587,7 +7591,7 @@ components:
       type: object
       description: "What to look for: `schema`, `fields` or `catalog`, one of them; with none, the catalog kept with the base (gateway 0.259.0+)."
       properties:
-        schema: { type: object, additionalProperties: true, description: "Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too." }
+        schema: { type: object, additionalProperties: true, description: "Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it), `x-headings` (the headings it is usually set out under) and `x-same-as` (the path of the field it repeats) are read too." }
         fields: { type: array, maxItems: 5000, items: { $ref: '#/components/schemas/KbExtractField' } }
         catalog: { $ref: '#/components/schemas/KbCatalog', x-chatpanel-since: '0.259.0' }
         groups: { type: array, items: { type: string }, x-chatpanel-since: '0.259.0', description: "From a catalog: only the fields of these groups." }
@@ -7645,6 +7649,8 @@ components:
         cases: { type: array, items: { type: string }, x-chatpanel-since: '0.219.0', description: "With `cases` asked: which of them it is for, read by code from its words, its table's caption and heading, or its place. Empty: it names none." }
         casesBy: { type: string, enum: [place, column], x-chatpanel-since: '0.219.0', description: "How `cases` is known where its words name none: `place`, the part of the document it is printed in; `column`, the column or table of the case it was read from (gateway 0.260.0+)." }
         times: { type: number, x-chatpanel-since: '0.261.0', description: "The line's own label counts in multiples (\"Thousands of Sq. Ft.\"): `value` is the figure as printed, times this." }
+        printed: { type: string, x-chatpanel-since: '0.262.0', description: "The amount as printed, where the words give it in another unit of the field's kind (\"42 inches\" for 3.5 feet): `value` is in the field's own." }
+        when: { type: string, x-chatpanel-since: '0.262.0', description: "The part of the documents it stands in holds for the case only on this condition (an overlay, a program): what must be true, in a few words." }
         quote: { type: string }
         group: { type: string, description: "With an order of authority: the step it came from (gateway 0.207.0+)." }
         differs: { type: boolean, description: "An earlier step states something else for the same case (gateway 0.207.0+)." }
@@ -7708,8 +7714,24 @@ components:
           type: object
           description: "Counts only, no content: fields by state, values refused by reason, calls and time. With `filters.asOf`, `undated` names the documents relied on whose first day nobody stated. With `cases`, `casesLeft` names those time ran out on, field by field. `alike` pairs fields defined in the same words that are not declared `sameAs`."
           additionalProperties: true
+        reach: { $ref: '#/components/schemas/KbReach' }
         next: { type: array, items: { type: string }, description: "The fields not reached, for the next call's `only`." }
         model: { type: string }
+    KbReach:
+      type: object
+      required: [others, sometimes]
+      x-chatpanel-since: '0.262.0'
+      description: "With `cases` and a `model`: which parts of the documents the cases are under, settled from their titles before anything is looked up."
+      properties:
+        others: { type: array, items: { $ref: '#/components/schemas/KbReachPart' }, description: "Parts set out for other cases only: not searched, and no value is taken from them." }
+        sometimes: { type: array, items: { $ref: '#/components/schemas/KbReachPart' }, description: "Parts that hold on a condition: a value from one carries it in `when`." }
+    KbReachPart:
+      type: object
+      required: [doc, path]
+      properties:
+        doc: { type: string }
+        path: { type: string, description: "The headings it stands under, joined by ` › `." }
+        when: { type: string }
     KbExtractFrame:
       type: object
       required: [type]
@@ -7723,6 +7745,7 @@ components:
           oneOf: [{ type: string }, { $ref: '#/components/schemas/KbExtractResult' }]
         step: { type: object, additionalProperties: true, description: "`stage` (search, read, propose, confirm, seek) and what it was given and passed on; with `steps: text`, the `prompt` too." }
         report: { type: object, additionalProperties: true, description: "On `done`." }
+        reach: { $ref: '#/components/schemas/KbReach' }
         next: { type: array, items: { type: string }, description: "On `done`: the fields not reached." }
         model: { type: string }
         error: { type: object, additionalProperties: true, description: "On `error`: `message`." }

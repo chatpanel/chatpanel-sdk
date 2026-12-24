@@ -308,6 +308,8 @@ namespace ChatPanel.Sdk.Client
             _jsonOptions.Converters.Add(new KbPolicyResponseJsonConverter());
             _jsonOptions.Converters.Add(new KbPreferGroupJsonConverter());
             _jsonOptions.Converters.Add(new KbPreferGroupOneOfJsonConverter());
+            _jsonOptions.Converters.Add(new KbReachJsonConverter());
+            _jsonOptions.Converters.Add(new KbReachPartJsonConverter());
             _jsonOptions.Converters.Add(new KbRecordCountsJsonConverter());
             _jsonOptions.Converters.Add(new KbResearchRequestJsonConverter());
             _jsonOptions.Converters.Add(new KbResearchResponseJsonConverter());

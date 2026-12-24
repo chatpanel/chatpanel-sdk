@@ -47,6 +47,9 @@ pub struct KbCatalogField {
     /// What it is mistaken for: told to the model, never searched.
     #[serde(rename = "avoid", skip_serializing_if = "Option::is_none")]
     pub avoid: Option<Vec<String>>,
+    /// The headings documents usually set it out under: told to whoever chooses among titles.
+    #[serde(rename = "headings", skip_serializing_if = "Option::is_none")]
+    pub headings: Option<Vec<String>>,
     #[serde(rename = "guide", skip_serializing_if = "Option::is_none")]
     pub guide: Option<String>,
     /// The id of the field it repeats.
@@ -71,6 +74,7 @@ impl KbCatalogField {
             core: None,
             terms: None,
             avoid: None,
+            headings: None,
             guide: None,
             same_as: None,
         }

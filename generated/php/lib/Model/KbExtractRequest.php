@@ -499,7 +499,7 @@ class KbExtractRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets schema
      *
-     * @param array<string,mixed>|null $schema Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too.
+     * @param array<string,mixed>|null $schema Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it), `x-headings` (the headings it is usually set out under) and `x-same-as` (the path of the field it repeats) are read too.
      *
      * @return self
      */

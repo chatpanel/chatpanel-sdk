@@ -40,6 +40,8 @@ type KbCatalogField struct {
 	Terms []string `json:"terms,omitempty"`
 	// What it is mistaken for: told to the model, never searched.
 	Avoid []string `json:"avoid,omitempty"`
+	// The headings documents usually set it out under: told to whoever chooses among titles.
+	Headings []string `json:"headings,omitempty"`
 	Guide *string `json:"guide,omitempty"`
 	// The id of the field it repeats.
 	SameAs *string `json:"sameAs,omitempty"`
@@ -510,6 +512,38 @@ func (o *KbCatalogField) SetAvoid(v []string) {
 	o.Avoid = v
 }
 
+// GetHeadings returns the Headings field value if set, zero value otherwise.
+func (o *KbCatalogField) GetHeadings() []string {
+	if o == nil || IsNil(o.Headings) {
+		var ret []string
+		return ret
+	}
+	return o.Headings
+}
+
+// GetHeadingsOk returns a tuple with the Headings field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *KbCatalogField) GetHeadingsOk() ([]string, bool) {
+	if o == nil || IsNil(o.Headings) {
+		return nil, false
+	}
+	return o.Headings, true
+}
+
+// HasHeadings returns a boolean if a field has been set.
+func (o *KbCatalogField) HasHeadings() bool {
+	if o != nil && !IsNil(o.Headings) {
+		return true
+	}
+
+	return false
+}
+
+// SetHeadings gets a reference to the given []string and assigns it to the Headings field.
+func (o *KbCatalogField) SetHeadings(v []string) {
+	o.Headings = v
+}
+
 // GetGuide returns the Guide field value if set, zero value otherwise.
 func (o *KbCatalogField) GetGuide() string {
 	if o == nil || IsNil(o.Guide) {
@@ -624,6 +658,9 @@ func (o KbCatalogField) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Avoid) {
 		toSerialize["avoid"] = o.Avoid
 	}
+	if !IsNil(o.Headings) {
+		toSerialize["headings"] = o.Headings
+	}
 	if !IsNil(o.Guide) {
 		toSerialize["guide"] = o.Guide
 	}
@@ -687,6 +724,7 @@ func (o *KbCatalogField) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "core")
 		delete(additionalProperties, "terms")
 		delete(additionalProperties, "avoid")
+		delete(additionalProperties, "headings")
 		delete(additionalProperties, "guide")
 		delete(additionalProperties, "sameAs")
 		o.AdditionalProperties = additionalProperties

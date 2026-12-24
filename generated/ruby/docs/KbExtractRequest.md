@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **schema** | **Hash&lt;String, Object&gt;** | Any JSON Schema; its leaves are the fields, each &#x60;id&#x60; its path (&#x60;fees[].amount&#x60;). &#x60;x-unit&#x60;, &#x60;x-terms&#x60; (the words documents use), &#x60;x-avoid&#x60; (what it is mistaken for), &#x60;x-guide&#x60; (how to read it) and &#x60;x-same-as&#x60; (the path of the field it repeats) are read too. | [optional] |
+| **schema** | **Hash&lt;String, Object&gt;** | Any JSON Schema; its leaves are the fields, each &#x60;id&#x60; its path (&#x60;fees[].amount&#x60;). &#x60;x-unit&#x60;, &#x60;x-terms&#x60; (the words documents use), &#x60;x-avoid&#x60; (what it is mistaken for), &#x60;x-guide&#x60; (how to read it), &#x60;x-headings&#x60; (the headings it is usually set out under) and &#x60;x-same-as&#x60; (the path of the field it repeats) are read too. | [optional] |
 | **fields** | [**Array&lt;KbExtractField&gt;**](KbExtractField.md) |  | [optional] |
 | **catalog** | [**KbCatalog**](KbCatalog.md) |  | [optional] |
 | **groups** | **Array&lt;String&gt;** | From a catalog: only the fields of these groups. | [optional] |

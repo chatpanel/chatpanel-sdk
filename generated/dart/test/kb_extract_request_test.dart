@@ -7,7 +7,7 @@ void main() {
   // TODO add properties to the builder and call build()
 
   group(KbExtractRequest, () {
-    // Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too.
+    // Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it), `x-headings` (the headings it is usually set out under) and `x-same-as` (the path of the field it repeats) are read too.
     // BuiltMap<String, JsonObject> schema
     test('to test the property `schema`', () async {
       // TODO

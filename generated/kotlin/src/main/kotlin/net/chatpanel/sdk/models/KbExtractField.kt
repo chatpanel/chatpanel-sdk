@@ -42,6 +42,7 @@ import com.squareup.moshi.JsonClass
  * @param unit 
  * @param terms Other words documents use for it: the first 15 are searched.
  * @param avoid What it is mistaken for: told to the model, never searched.
+ * @param headings The headings documents usually set it out under: told to whoever chooses among titles.
  * @param guide How to read it, in plain words: told to the model.
  * @param sameAs The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+).
  */
@@ -90,6 +91,10 @@ data class KbExtractField (
     /* What it is mistaken for: told to the model, never searched. */
     @Json(name = "avoid")
     val avoid: kotlin.collections.List<kotlin.String>? = null,
+
+    /* The headings documents usually set it out under: told to whoever chooses among titles. */
+    @Json(name = "headings")
+    val headings: kotlin.collections.List<kotlin.String>? = null,
 
     /* How to read it, in plain words: told to the model. */
     @Json(name = "guide")

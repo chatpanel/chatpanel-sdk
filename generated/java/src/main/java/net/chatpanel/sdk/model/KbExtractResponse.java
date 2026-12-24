@@ -30,6 +30,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.chatpanel.sdk.model.KbExtractResult;
+import net.chatpanel.sdk.model.KbReach;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -40,6 +41,7 @@ import net.chatpanel.sdk.ApiClient;
 @JsonPropertyOrder({
   KbExtractResponse.JSON_PROPERTY_FIELDS,
   KbExtractResponse.JSON_PROPERTY_REPORT,
+  KbExtractResponse.JSON_PROPERTY_REACH,
   KbExtractResponse.JSON_PROPERTY_NEXT,
   KbExtractResponse.JSON_PROPERTY_MODEL
 })
@@ -52,6 +54,10 @@ public class KbExtractResponse {
   public static final String JSON_PROPERTY_REPORT = "report";
   @jakarta.annotation.Nonnull
   private Map<String, Object> report = new HashMap<>();
+
+  public static final String JSON_PROPERTY_REACH = "reach";
+  @jakarta.annotation.Nullable
+  private KbReach reach;
 
   public static final String JSON_PROPERTY_NEXT = "next";
   @jakarta.annotation.Nonnull
@@ -128,6 +134,30 @@ public class KbExtractResponse {
   }
 
 
+  public KbExtractResponse reach(@jakarta.annotation.Nullable KbReach reach) {
+    this.reach = reach;
+    return this;
+  }
+
+  /**
+   * Get reach
+   * @return reach
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_REACH, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public KbReach getReach() {
+    return reach;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_REACH, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setReach(@jakarta.annotation.Nullable KbReach reach) {
+    this.reach = reach;
+  }
+
+
   public KbExtractResponse next(@jakarta.annotation.Nonnull List<String> next) {
     this.next = next;
     return this;
@@ -198,13 +228,14 @@ public class KbExtractResponse {
     KbExtractResponse kbExtractResponse = (KbExtractResponse) o;
     return Objects.equals(this.fields, kbExtractResponse.fields) &&
         Objects.equals(this.report, kbExtractResponse.report) &&
+        Objects.equals(this.reach, kbExtractResponse.reach) &&
         Objects.equals(this.next, kbExtractResponse.next) &&
         Objects.equals(this.model, kbExtractResponse.model);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(fields, report, next, model);
+    return Objects.hash(fields, report, reach, next, model);
   }
 
   @Override
@@ -213,6 +244,7 @@ public class KbExtractResponse {
     sb.append("class KbExtractResponse {\n");
     sb.append("    fields: ").append(toIndentedString(fields)).append("\n");
     sb.append("    report: ").append(toIndentedString(report)).append("\n");
+    sb.append("    reach: ").append(toIndentedString(reach)).append("\n");
     sb.append("    next: ").append(toIndentedString(next)).append("\n");
     sb.append("    model: ").append(toIndentedString(model)).append("\n");
     sb.append("}");
@@ -276,6 +308,11 @@ public class KbExtractResponse {
             "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, _key, containerSuffix),
             getReport().get(_key), ApiClient.urlEncode(ApiClient.valueToString(getReport().get(_key)))));
       }
+    }
+
+    // add `reach` to the URL query string
+    if (getReach() != null) {
+      joiner.add(getReach().toUrlQueryString(prefix + "reach" + suffix));
     }
 
     // add `next` to the URL query string

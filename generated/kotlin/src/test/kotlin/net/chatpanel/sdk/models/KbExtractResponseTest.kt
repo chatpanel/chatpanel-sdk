@@ -28,6 +28,7 @@ import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.KbExtractResponse
 import net.chatpanel.sdk.models.KbExtractResult
+import net.chatpanel.sdk.models.KbReach
 
 class KbExtractResponseTest : ShouldSpec() {
     init {
@@ -50,6 +51,12 @@ class KbExtractResponseTest : ShouldSpec() {
         should("test next") {
             // uncomment below to test the property
             //modelInstance.next shouldBe ("TODO")
+        }
+
+        // to test the property `reach`
+        should("test reach") {
+            // uncomment below to test the property
+            //modelInstance.reach shouldBe ("TODO")
         }
 
         // to test the property `model`

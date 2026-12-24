@@ -53,6 +53,7 @@ import net.chatpanel.sdk.ApiClient;
   KbCatalogField.JSON_PROPERTY_CORE,
   KbCatalogField.JSON_PROPERTY_TERMS,
   KbCatalogField.JSON_PROPERTY_AVOID,
+  KbCatalogField.JSON_PROPERTY_HEADINGS,
   KbCatalogField.JSON_PROPERTY_GUIDE,
   KbCatalogField.JSON_PROPERTY_SAME_AS
 })
@@ -156,6 +157,10 @@ public class KbCatalogField {
   public static final String JSON_PROPERTY_AVOID = "avoid";
   @jakarta.annotation.Nullable
   private List<String> avoid = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_HEADINGS = "headings";
+  @jakarta.annotation.Nullable
+  private List<String> headings = new ArrayList<>();
 
   public static final String JSON_PROPERTY_GUIDE = "guide";
   @jakarta.annotation.Nullable
@@ -536,6 +541,38 @@ public class KbCatalogField {
   }
 
 
+  public KbCatalogField headings(@jakarta.annotation.Nullable List<String> headings) {
+    this.headings = headings;
+    return this;
+  }
+
+  public KbCatalogField addHeadingsItem(String headingsItem) {
+    if (this.headings == null) {
+      this.headings = new ArrayList<>();
+    }
+    this.headings.add(headingsItem);
+    return this;
+  }
+
+  /**
+   * The headings documents usually set it out under: told to whoever chooses among titles.
+   * @return headings
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_HEADINGS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getHeadings() {
+    return headings;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_HEADINGS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setHeadings(@jakarta.annotation.Nullable List<String> headings) {
+    this.headings = headings;
+  }
+
+
   public KbCatalogField guide(@jakarta.annotation.Nullable String guide) {
     this.guide = guide;
     return this;
@@ -610,13 +647,14 @@ public class KbCatalogField {
         Objects.equals(this.core, kbCatalogField.core) &&
         Objects.equals(this.terms, kbCatalogField.terms) &&
         Objects.equals(this.avoid, kbCatalogField.avoid) &&
+        Objects.equals(this.headings, kbCatalogField.headings) &&
         Objects.equals(this.guide, kbCatalogField.guide) &&
         Objects.equals(this.sameAs, kbCatalogField.sameAs);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, title, meaning, group, type, unit, values, means, many, min, max, core, terms, avoid, guide, sameAs);
+    return Objects.hash(id, title, meaning, group, type, unit, values, means, many, min, max, core, terms, avoid, headings, guide, sameAs);
   }
 
   @Override
@@ -637,6 +675,7 @@ public class KbCatalogField {
     sb.append("    core: ").append(toIndentedString(core)).append("\n");
     sb.append("    terms: ").append(toIndentedString(terms)).append("\n");
     sb.append("    avoid: ").append(toIndentedString(avoid)).append("\n");
+    sb.append("    headings: ").append(toIndentedString(headings)).append("\n");
     sb.append("    guide: ").append(toIndentedString(guide)).append("\n");
     sb.append("    sameAs: ").append(toIndentedString(sameAs)).append("\n");
     sb.append("}");
@@ -767,6 +806,15 @@ public class KbCatalogField {
         joiner.add(String.format(java.util.Locale.ROOT, "%savoid%s%s=%s", prefix, suffix,
             "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
             ApiClient.urlEncode(ApiClient.valueToString(getAvoid().get(i)))));
+      }
+    }
+
+    // add `headings` to the URL query string
+    if (getHeadings() != null) {
+      for (int i = 0; i < getHeadings().size(); i++) {
+        joiner.add(String.format(java.util.Locale.ROOT, "%sheadings%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getHeadings().get(i)))));
       }
     }
 

@@ -23,6 +23,7 @@ type KbExtractResponse struct {
 	Fields []KbExtractResult `json:"fields"`
 	// Counts only, no content: fields by state, values refused by reason, calls and time. With `filters.asOf`, `undated` names the documents relied on whose first day nobody stated. With `cases`, `casesLeft` names those time ran out on, field by field. `alike` pairs fields defined in the same words that are not declared `sameAs`.
 	Report map[string]interface{} `json:"report"`
+	Reach *KbReach `json:"reach,omitempty"`
 	// The fields not reached, for the next call's `only`.
 	Next []string `json:"next"`
 	Model *string `json:"model,omitempty"`
@@ -99,6 +100,38 @@ func (o *KbExtractResponse) SetReport(v map[string]interface{}) {
 	o.Report = v
 }
 
+// GetReach returns the Reach field value if set, zero value otherwise.
+func (o *KbExtractResponse) GetReach() KbReach {
+	if o == nil || IsNil(o.Reach) {
+		var ret KbReach
+		return ret
+	}
+	return *o.Reach
+}
+
+// GetReachOk returns a tuple with the Reach field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *KbExtractResponse) GetReachOk() (*KbReach, bool) {
+	if o == nil || IsNil(o.Reach) {
+		return nil, false
+	}
+	return o.Reach, true
+}
+
+// HasReach returns a boolean if a field has been set.
+func (o *KbExtractResponse) HasReach() bool {
+	if o != nil && !IsNil(o.Reach) {
+		return true
+	}
+
+	return false
+}
+
+// SetReach gets a reference to the given KbReach and assigns it to the Reach field.
+func (o *KbExtractResponse) SetReach(v KbReach) {
+	o.Reach = &v
+}
+
 // GetNext returns the Next field value
 func (o *KbExtractResponse) GetNext() []string {
 	if o == nil {
@@ -167,6 +200,9 @@ func (o KbExtractResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["fields"] = o.Fields
 	toSerialize["report"] = o.Report
+	if !IsNil(o.Reach) {
+		toSerialize["reach"] = o.Reach
+	}
 	toSerialize["next"] = o.Next
 	if !IsNil(o.Model) {
 		toSerialize["model"] = o.Model
@@ -218,6 +254,7 @@ func (o *KbExtractResponse) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "fields")
 		delete(additionalProperties, "report")
+		delete(additionalProperties, "reach")
 		delete(additionalProperties, "next")
 		delete(additionalProperties, "model")
 		o.AdditionalProperties = additionalProperties

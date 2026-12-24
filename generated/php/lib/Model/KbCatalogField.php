@@ -71,6 +71,7 @@ class KbCatalogField implements ModelInterface, ArrayAccess, \JsonSerializable
         'core' => 'bool',
         'terms' => 'string[]',
         'avoid' => 'string[]',
+        'headings' => 'string[]',
         'guide' => 'string',
         'same_as' => 'string'
     ];
@@ -97,6 +98,7 @@ class KbCatalogField implements ModelInterface, ArrayAccess, \JsonSerializable
         'core' => null,
         'terms' => null,
         'avoid' => null,
+        'headings' => null,
         'guide' => null,
         'same_as' => null
     ];
@@ -121,6 +123,7 @@ class KbCatalogField implements ModelInterface, ArrayAccess, \JsonSerializable
         'core' => false,
         'terms' => false,
         'avoid' => false,
+        'headings' => false,
         'guide' => false,
         'same_as' => false
     ];
@@ -225,6 +228,7 @@ class KbCatalogField implements ModelInterface, ArrayAccess, \JsonSerializable
         'core' => 'core',
         'terms' => 'terms',
         'avoid' => 'avoid',
+        'headings' => 'headings',
         'guide' => 'guide',
         'same_as' => 'sameAs'
     ];
@@ -249,6 +253,7 @@ class KbCatalogField implements ModelInterface, ArrayAccess, \JsonSerializable
         'core' => 'setCore',
         'terms' => 'setTerms',
         'avoid' => 'setAvoid',
+        'headings' => 'setHeadings',
         'guide' => 'setGuide',
         'same_as' => 'setSameAs'
     ];
@@ -273,6 +278,7 @@ class KbCatalogField implements ModelInterface, ArrayAccess, \JsonSerializable
         'core' => 'getCore',
         'terms' => 'getTerms',
         'avoid' => 'getAvoid',
+        'headings' => 'getHeadings',
         'guide' => 'getGuide',
         'same_as' => 'getSameAs'
     ];
@@ -371,6 +377,7 @@ class KbCatalogField implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('core', $data ?? [], null);
         $this->setIfExists('terms', $data ?? [], null);
         $this->setIfExists('avoid', $data ?? [], null);
+        $this->setIfExists('headings', $data ?? [], null);
         $this->setIfExists('guide', $data ?? [], null);
         $this->setIfExists('same_as', $data ?? [], null);
     }
@@ -424,6 +431,10 @@ class KbCatalogField implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if (!is_null($this->container['avoid']) && (count($this->container['avoid']) > 12)) {
             $invalidProperties[] = "invalid value for 'avoid', number of items must be less than or equal to 12.";
+        }
+
+        if (!is_null($this->container['headings']) && (count($this->container['headings']) > 12)) {
+            $invalidProperties[] = "invalid value for 'headings', number of items must be less than or equal to 12.";
         }
 
         if (!is_null($this->container['guide']) && (mb_strlen($this->container['guide']) > 4000)) {
@@ -839,6 +850,36 @@ class KbCatalogField implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('invalid value for $avoid when calling KbCatalogField., number of items must be less than or equal to 12.');
         }
         $this->container['avoid'] = $avoid;
+
+        return $this;
+    }
+
+    /**
+     * Gets headings
+     *
+     * @return string[]|null
+     */
+    public function getHeadings()
+    {
+        return $this->container['headings'];
+    }
+
+    /**
+     * Sets headings
+     *
+     * @param string[]|null $headings The headings documents usually set it out under: told to whoever chooses among titles.
+     *
+     * @return self
+     */
+    public function setHeadings($headings)
+    {
+        if (is_null($headings)) {
+            throw new \InvalidArgumentException('non-nullable headings cannot be null');
+        }
+        if ((count($headings) > 12)) {
+            throw new \InvalidArgumentException('invalid value for $headings when calling KbCatalogField., number of items must be less than or equal to 12.');
+        }
+        $this->container['headings'] = $headings;
 
         return $this;
     }

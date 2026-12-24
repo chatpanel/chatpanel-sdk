@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**schema** | Option<**std::collections::HashMap<String, serde_json::Value>**> | Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too. | [optional]
+**schema** | Option<**std::collections::HashMap<String, serde_json::Value>**> | Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it), `x-headings` (the headings it is usually set out under) and `x-same-as` (the path of the field it repeats) are read too. | [optional]
 **fields** | Option<[**Vec<models::KbExtractField>**](KbExtractField.md)> |  | [optional]
 **catalog** | Option<[**models::KbCatalog**](KbCatalog.md)> |  | [optional]
 **groups** | Option<**Vec<String>**> | From a catalog: only the fields of these groups. | [optional]

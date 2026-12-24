@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **field** | [**KbExtractFrameField**](KbExtractFrameField.md) |  | [optional] 
 **step** | **[String: JSONValue?]** | &#x60;stage&#x60; (search, read, propose, confirm, seek) and what it was given and passed on; with &#x60;steps: text&#x60;, the &#x60;prompt&#x60; too. | [optional] 
 **report** | **[String: JSONValue?]** | On &#x60;done&#x60;. | [optional] 
+**reach** | [**KbReach**](KbReach.md) |  | [optional] 
 **next** | **[String]** | On &#x60;done&#x60;: the fields not reached. | [optional] 
 **model** | **String** |  | [optional] 
 **error** | **[String: JSONValue?]** | On &#x60;error&#x60;: &#x60;message&#x60;. | [optional] 

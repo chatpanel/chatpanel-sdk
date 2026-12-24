@@ -19,7 +19,7 @@ part 'kb_extract_request.g.dart';
 /// What to look for: `schema`, `fields` or `catalog`, one of them; with none, the catalog kept with the base (gateway 0.259.0+).
 ///
 /// Properties:
-/// * [schema] - Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too.
+/// * [schema] - Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it), `x-headings` (the headings it is usually set out under) and `x-same-as` (the path of the field it repeats) are read too.
 /// * [fields] 
 /// * [catalog] 
 /// * [groups] - From a catalog: only the fields of these groups.
@@ -42,7 +42,7 @@ part 'kb_extract_request.g.dart';
 /// * [parallel] 
 @BuiltValue()
 abstract class KbExtractRequest implements Built<KbExtractRequest, KbExtractRequestBuilder> {
-  /// Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too.
+  /// Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it), `x-headings` (the headings it is usually set out under) and `x-same-as` (the path of the field it repeats) are read too.
   @BuiltValueField(wireName: r'schema')
   BuiltMap<String, JsonObject?>? get schema;
 

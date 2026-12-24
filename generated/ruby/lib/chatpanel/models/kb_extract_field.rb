@@ -45,6 +45,9 @@ module ChatPanel
     # What it is mistaken for: told to the model, never searched.
     attr_accessor :avoid
 
+    # The headings documents usually set it out under: told to whoever chooses among titles.
+    attr_accessor :headings
+
     # How to read it, in plain words: told to the model.
     attr_accessor :guide
 
@@ -88,6 +91,7 @@ module ChatPanel
         :'unit' => :'unit',
         :'terms' => :'terms',
         :'avoid' => :'avoid',
+        :'headings' => :'headings',
         :'guide' => :'guide',
         :'same_as' => :'sameAs'
       }
@@ -118,6 +122,7 @@ module ChatPanel
         :'unit' => :'String',
         :'terms' => :'Array<String>',
         :'avoid' => :'Array<String>',
+        :'headings' => :'Array<String>',
         :'guide' => :'String',
         :'same_as' => :'String'
       }
@@ -205,6 +210,12 @@ module ChatPanel
         end
       end
 
+      if attributes.key?(:'headings')
+        if (value = attributes[:'headings']).is_a?(Array)
+          self.headings = value
+        end
+      end
+
       if attributes.key?(:'guide')
         self.guide = attributes[:'guide']
       end
@@ -235,6 +246,10 @@ module ChatPanel
         invalid_properties.push('invalid value for "avoid", number of items must be less than or equal to 12.')
       end
 
+      if !@headings.nil? && @headings.length > 12
+        invalid_properties.push('invalid value for "headings", number of items must be less than or equal to 12.')
+      end
+
       if !@guide.nil? && @guide.to_s.length > 8000
         invalid_properties.push('invalid value for "guide", the character length must be smaller than or equal to 8000.')
       end
@@ -252,6 +267,7 @@ module ChatPanel
       return false unless type_validator.valid?(@type)
       return false if !@terms.nil? && @terms.length > 24
       return false if !@avoid.nil? && @avoid.length > 12
+      return false if !@headings.nil? && @headings.length > 12
       return false if !@guide.nil? && @guide.to_s.length > 8000
       true
     end
@@ -309,6 +325,20 @@ module ChatPanel
     end
 
     # Custom attribute writer method with validation
+    # @param [Object] headings Value to be assigned
+    def headings=(headings)
+      if headings.nil?
+        fail ArgumentError, 'headings cannot be nil'
+      end
+
+      if headings.length > 12
+        fail ArgumentError, 'invalid value for "headings", number of items must be less than or equal to 12.'
+      end
+
+      @headings = headings
+    end
+
+    # Custom attribute writer method with validation
     # @param [Object] guide Value to be assigned
     def guide=(guide)
       if guide.nil?
@@ -339,6 +369,7 @@ module ChatPanel
           unit == o.unit &&
           terms == o.terms &&
           avoid == o.avoid &&
+          headings == o.headings &&
           guide == o.guide &&
           same_as == o.same_as
     end
@@ -352,7 +383,7 @@ module ChatPanel
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, title, description, section, type, values, many, min, max, unit, terms, avoid, guide, same_as].hash
+      [id, title, description, section, type, values, many, min, max, unit, terms, avoid, headings, guide, same_as].hash
     end
 
     # Builds the object from hash

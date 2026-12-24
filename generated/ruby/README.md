@@ -603,6 +603,8 @@ Class | Method | HTTP request | Description
  - [ChatPanel::KbPolicyResponse](docs/KbPolicyResponse.md)
  - [ChatPanel::KbPreferGroup](docs/KbPreferGroup.md)
  - [ChatPanel::KbPreferGroupOneOf](docs/KbPreferGroupOneOf.md)
+ - [ChatPanel::KbReach](docs/KbReach.md)
+ - [ChatPanel::KbReachPart](docs/KbReachPart.md)
  - [ChatPanel::KbRecordCounts](docs/KbRecordCounts.md)
  - [ChatPanel::KbResearchRequest](docs/KbResearchRequest.md)
  - [ChatPanel::KbResearchResponse](docs/KbResearchResponse.md)

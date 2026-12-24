@@ -16,6 +16,7 @@
 | **unit** | **String** |  | [optional] |
 | **terms** | **Array&lt;String&gt;** | Other words documents use for it: the first 15 are searched. | [optional] |
 | **avoid** | **Array&lt;String&gt;** | What it is mistaken for: told to the model, never searched. | [optional] |
+| **headings** | **Array&lt;String&gt;** | The headings documents usually set it out under: told to whoever chooses among titles. | [optional] |
 | **guide** | **String** | How to read it, in plain words: told to the model. | [optional] |
 | **same_as** | **String** | The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+). | [optional] |
 
@@ -37,6 +38,7 @@ instance = ChatPanel::KbExtractField.new(
   unit: null,
   terms: null,
   avoid: null,
+  headings: null,
   guide: null,
   same_as: null
 )

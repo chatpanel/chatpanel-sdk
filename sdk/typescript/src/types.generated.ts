@@ -1079,6 +1079,8 @@ export interface KbCatalogField {
   terms?: Array<string>;
   /** What it is mistaken for: told to the model, never searched. */
   avoid?: Array<string>;
+  /** The headings documents usually set it out under: told to whoever chooses among titles. */
+  headings?: Array<string>;
   guide?: string;
   /** The id of the field it repeats. */
   sameAs?: string;
@@ -1993,6 +1995,8 @@ export interface KbExtractField {
   terms?: Array<string>;
   /** What it is mistaken for: told to the model, never searched. */
   avoid?: Array<string>;
+  /** The headings documents usually set it out under: told to whoever chooses among titles. */
+  headings?: Array<string>;
   /** How to read it, in plain words: told to the model. */
   guide?: string;
   /** The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+). */
@@ -2054,7 +2058,7 @@ export interface KbExtractCase {
 
 /** What to look for: `schema`, `fields` or `catalog`, one of them; with none, the catalog kept with the base (gateway 0.259.0+). */
 export interface KbExtractRequest {
-  /** Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too. */
+  /** Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it), `x-headings` (the headings it is usually set out under) and `x-same-as` (the path of the field it repeats) are read too. */
   schema?: {
     [key: string]: unknown;
   };
@@ -2129,6 +2133,10 @@ export interface KbExtractValue {
   casesBy?: "place" | "column";
   /** The line's own label counts in multiples ("Thousands of Sq. Ft."): `value` is the figure as printed, times this. */
   times?: number;
+  /** The amount as printed, where the words give it in another unit of the field's kind ("42 inches" for 3.5 feet): `value` is in the field's own. */
+  printed?: string;
+  /** The part of the documents it stands in holds for the case only on this condition (an overlay, a program): what must be true, in a few words. */
+  when?: string;
   quote: string;
   /** With an order of authority: the step it came from (gateway 0.207.0+). */
   group?: string;
@@ -2201,9 +2209,25 @@ export interface KbExtractResponse {
   report: {
     [key: string]: unknown;
   };
+  reach?: KbReach;
   /** The fields not reached, for the next call's `only`. */
   next: Array<string>;
   model?: string;
+}
+
+/** With `cases` and a `model`: which parts of the documents the cases are under, settled from their titles before anything is looked up. */
+export interface KbReach {
+  /** Parts set out for other cases only: not searched, and no value is taken from them. */
+  others: Array<KbReachPart>;
+  /** Parts that hold on a condition: a value from one carries it in `when`. */
+  sometimes: Array<KbReachPart>;
+}
+
+export interface KbReachPart {
+  doc: string;
+  /** The headings it stands under, joined by ` › `. */
+  path: string;
+  when?: string;
 }
 
 /** One frame of a streamed extraction. */
@@ -2223,6 +2247,7 @@ export interface KbExtractFrame {
   report?: {
     [key: string]: unknown;
   };
+  reach?: KbReach;
   /** On `done`: the fields not reached. */
   next?: Array<string>;
   model?: string;

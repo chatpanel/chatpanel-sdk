@@ -134,6 +134,15 @@ class KbExtractFrameTest extends TestCase
     }
 
     /**
+     * Test attribute "reach"
+     */
+    public function testPropertyReach()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "next"
      */
     public function testPropertyNext()

@@ -24,6 +24,7 @@
 package net.chatpanel.sdk.models
 
 import net.chatpanel.sdk.models.KbExtractFrameField
+import net.chatpanel.sdk.models.KbReach
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -37,6 +38,7 @@ import com.squareup.moshi.JsonClass
  * @param `field` 
  * @param step `stage` (search, read, propose, confirm, seek) and what it was given and passed on; with `steps: text`, the `prompt` too.
  * @param report On `done`.
+ * @param reach 
  * @param next On `done`: the fields not reached.
  * @param model 
  * @param error On `error`: `message`.
@@ -66,6 +68,9 @@ data class KbExtractFrame (
     /* On `done`. */
     @Json(name = "report")
     val report: kotlin.collections.Map<kotlin.String, kotlin.Any?>? = null,
+
+    @Json(name = "reach")
+    val reach: KbReach? = null,
 
     /* On `done`: the fields not reached. */
     @Json(name = "next")

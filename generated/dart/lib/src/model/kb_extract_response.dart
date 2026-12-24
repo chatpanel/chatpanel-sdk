@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
 import 'package:chatpanel/src/model/kb_extract_result.dart';
+import 'package:chatpanel/src/model/kb_reach.dart';
 import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -16,6 +17,7 @@ part 'kb_extract_response.g.dart';
 /// Properties:
 /// * [fields] 
 /// * [report] - Counts only, no content: fields by state, values refused by reason, calls and time. With `filters.asOf`, `undated` names the documents relied on whose first day nobody stated. With `cases`, `casesLeft` names those time ran out on, field by field. `alike` pairs fields defined in the same words that are not declared `sameAs`.
+/// * [reach] 
 /// * [next] - The fields not reached, for the next call's `only`.
 /// * [model] 
 @BuiltValue()
@@ -26,6 +28,9 @@ abstract class KbExtractResponse implements Built<KbExtractResponse, KbExtractRe
   /// Counts only, no content: fields by state, values refused by reason, calls and time. With `filters.asOf`, `undated` names the documents relied on whose first day nobody stated. With `cases`, `casesLeft` names those time ran out on, field by field. `alike` pairs fields defined in the same words that are not declared `sameAs`.
   @BuiltValueField(wireName: r'report')
   BuiltMap<String, JsonObject?> get report;
+
+  @BuiltValueField(wireName: r'reach')
+  KbReach? get reach;
 
   /// The fields not reached, for the next call's `only`.
   @BuiltValueField(wireName: r'next')
@@ -67,6 +72,13 @@ class _$KbExtractResponseSerializer implements PrimitiveSerializer<KbExtractResp
       object.report,
       specifiedType: const FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
     );
+    if (object.reach != null) {
+      yield r'reach';
+      yield serializers.serialize(
+        object.reach,
+        specifiedType: const FullType(KbReach),
+      );
+    }
     yield r'next';
     yield serializers.serialize(
       object.next,
@@ -115,6 +127,14 @@ class _$KbExtractResponseSerializer implements PrimitiveSerializer<KbExtractResp
             specifiedType: const FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
           ) as BuiltMap<String, JsonObject?>;
           result.report.replace(valueDes);
+          break;
+        case r'reach':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(KbReach),
+          ) as KbReach?;
+          if (valueDes == null) continue;
+          result.reach.replace(valueDes);
           break;
         case r'next':
           final valueDes = serializers.deserialize(

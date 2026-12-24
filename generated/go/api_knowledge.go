@@ -166,6 +166,8 @@ answer is `not_stated`, never a guess, and two values for one case are a `confli
 returned. A quote that stands is evidence, not proof: check what matters.
 A number the documents state as a rule in words ("85% of the base", "the average of its neighbours")
 is never put among the values: it comes back in `rules`, cited the same way (gateway 0.261.0+).
+Asked for a case (a district, a plan, a model), the parts of the documents written for others only are
+set aside first and named in `reach`; a value that holds on a condition says it in `when` (0.262.0+).
 A field nothing answered is looked for again where the model points (`seek`); `more: true` says
 its passages ran out while they were still giving values.
 With no `model` the answer is the map — the passages where each field is answered, no model
@@ -1755,6 +1757,8 @@ answer is `not_stated`, never a guess, and two values for one case are a `confli
 returned. A quote that stands is evidence, not proof: check what matters.
 A number the documents state as a rule in words ("85% of the base", "the average of its neighbours")
 is never put among the values: it comes back in `rules`, cited the same way (gateway 0.261.0+).
+Asked for a case (a district, a plan, a model), the parts of the documents written for others only are
+set aside first and named in `reach`; a value that holds on a condition says it in `when` (0.262.0+).
 A field nothing answered is looked for again where the model points (`seek`); `more: true` says
 its passages ran out while they were still giving values.
 With no `model` the answer is the map — the passages where each field is answered, no model

@@ -64,6 +64,7 @@ class KbExtractFrame implements ModelInterface, ArrayAccess, \JsonSerializable
         'field' => '\ChatPanelSdk\Model\KbExtractFrameField',
         'step' => 'array<string,mixed>',
         'report' => 'array<string,mixed>',
+        'reach' => '\ChatPanelSdk\Model\KbReach',
         'next' => 'string[]',
         'model' => 'string',
         'error' => 'array<string,mixed>'
@@ -83,6 +84,7 @@ class KbExtractFrame implements ModelInterface, ArrayAccess, \JsonSerializable
         'field' => null,
         'step' => null,
         'report' => null,
+        'reach' => null,
         'next' => null,
         'model' => null,
         'error' => null
@@ -100,6 +102,7 @@ class KbExtractFrame implements ModelInterface, ArrayAccess, \JsonSerializable
         'field' => false,
         'step' => false,
         'report' => false,
+        'reach' => false,
         'next' => false,
         'model' => false,
         'error' => false
@@ -197,6 +200,7 @@ class KbExtractFrame implements ModelInterface, ArrayAccess, \JsonSerializable
         'field' => 'field',
         'step' => 'step',
         'report' => 'report',
+        'reach' => 'reach',
         'next' => 'next',
         'model' => 'model',
         'error' => 'error'
@@ -214,6 +218,7 @@ class KbExtractFrame implements ModelInterface, ArrayAccess, \JsonSerializable
         'field' => 'setField',
         'step' => 'setStep',
         'report' => 'setReport',
+        'reach' => 'setReach',
         'next' => 'setNext',
         'model' => 'setModel',
         'error' => 'setError'
@@ -231,6 +236,7 @@ class KbExtractFrame implements ModelInterface, ArrayAccess, \JsonSerializable
         'field' => 'getField',
         'step' => 'getStep',
         'report' => 'getReport',
+        'reach' => 'getReach',
         'next' => 'getNext',
         'model' => 'getModel',
         'error' => 'getError'
@@ -333,6 +339,7 @@ class KbExtractFrame implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('field', $data ?? [], null);
         $this->setIfExists('step', $data ?? [], null);
         $this->setIfExists('report', $data ?? [], null);
+        $this->setIfExists('reach', $data ?? [], null);
         $this->setIfExists('next', $data ?? [], null);
         $this->setIfExists('model', $data ?? [], null);
         $this->setIfExists('error', $data ?? [], null);
@@ -579,6 +586,33 @@ class KbExtractFrame implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable report cannot be null');
         }
         $this->container['report'] = $report;
+
+        return $this;
+    }
+
+    /**
+     * Gets reach
+     *
+     * @return \ChatPanelSdk\Model\KbReach|null
+     */
+    public function getReach()
+    {
+        return $this->container['reach'];
+    }
+
+    /**
+     * Sets reach
+     *
+     * @param \ChatPanelSdk\Model\KbReach|null $reach reach
+     *
+     * @return self
+     */
+    public function setReach($reach)
+    {
+        if (is_null($reach)) {
+            throw new \InvalidArgumentException('non-nullable reach cannot be null');
+        }
+        $this->container['reach'] = $reach;
 
         return $this;
     }

@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **core** | **Bool** | One of the few to read first. | [optional] 
 **terms** | **[String]** | The words documents use for it: searched. | [optional] 
 **avoid** | **[String]** | What it is mistaken for: told to the model, never searched. | [optional] 
+**headings** | **[String]** | The headings documents usually set it out under: told to whoever chooses among titles. | [optional] 
 **guide** | **String** |  | [optional] 
 **sameAs** | **String** | The id of the field it repeats. | [optional] 
 

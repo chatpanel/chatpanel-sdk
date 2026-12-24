@@ -24,6 +24,7 @@ part 'kb_extract_field.g.dart';
 /// * [unit] 
 /// * [terms] - Other words documents use for it: the first 15 are searched.
 /// * [avoid] - What it is mistaken for: told to the model, never searched.
+/// * [headings] - The headings documents usually set it out under: told to whoever chooses among titles.
 /// * [guide] - How to read it, in plain words: told to the model.
 /// * [sameAs] - The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+).
 @BuiltValue()
@@ -70,6 +71,10 @@ abstract class KbExtractField implements Built<KbExtractField, KbExtractFieldBui
   /// What it is mistaken for: told to the model, never searched.
   @BuiltValueField(wireName: r'avoid')
   BuiltList<String>? get avoid;
+
+  /// The headings documents usually set it out under: told to whoever chooses among titles.
+  @BuiltValueField(wireName: r'headings')
+  BuiltList<String>? get headings;
 
   /// How to read it, in plain words: told to the model.
   @BuiltValueField(wireName: r'guide')
@@ -183,6 +188,13 @@ class _$KbExtractFieldSerializer implements PrimitiveSerializer<KbExtractField> 
       yield r'avoid';
       yield serializers.serialize(
         object.avoid,
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
+      );
+    }
+    if (object.headings != null) {
+      yield r'headings';
+      yield serializers.serialize(
+        object.headings,
         specifiedType: const FullType(BuiltList, [FullType(String)]),
       );
     }
@@ -317,6 +329,14 @@ class _$KbExtractFieldSerializer implements PrimitiveSerializer<KbExtractField> 
           ) as BuiltList<String>?;
           if (valueDes == null) continue;
           result.avoid.replace(valueDes);
+          break;
+        case r'headings':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
+          result.headings.replace(valueDes);
           break;
         case r'guide':
           final valueDes = serializers.deserialize(

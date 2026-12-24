@@ -19,7 +19,7 @@ var _ MappedNullable = &KbExtractRequest{}
 
 // KbExtractRequest What to look for: `schema`, `fields` or `catalog`, one of them; with none, the catalog kept with the base (gateway 0.259.0+).
 type KbExtractRequest struct {
-	// Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too.
+	// Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it), `x-headings` (the headings it is usually set out under) and `x-same-as` (the path of the field it repeats) are read too.
 	Schema map[string]interface{} `json:"schema,omitempty"`
 	Fields []KbExtractField `json:"fields,omitempty"`
 	Catalog *KbCatalog `json:"catalog,omitempty"`

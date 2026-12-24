@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **core** | **bool** | One of the few to read first. | [optional] 
 **terms** | **BuiltList&lt;String&gt;** | The words documents use for it: searched. | [optional] 
 **avoid** | **BuiltList&lt;String&gt;** | What it is mistaken for: told to the model, never searched. | [optional] 
+**headings** | **BuiltList&lt;String&gt;** | The headings documents usually set it out under: told to whoever chooses among titles. | [optional] 
 **guide** | **String** |  | [optional] 
 **sameAs** | **String** | The id of the field it repeats. | [optional] 
 

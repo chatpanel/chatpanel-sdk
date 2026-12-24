@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **Field** | [**KbExtractFrameField**](KbExtractFrameField.md) |  | [optional] 
 **Step** | **Dictionary&lt;string, Object&gt;** | &#x60;stage&#x60; (search, read, propose, confirm, seek) and what it was given and passed on; with &#x60;steps: text&#x60;, the &#x60;prompt&#x60; too. | [optional] 
 **Report** | **Dictionary&lt;string, Object&gt;** | On &#x60;done&#x60;. | [optional] 
+**Reach** | [**KbReach**](KbReach.md) |  | [optional] 
 **Next** | **List&lt;string&gt;** | On &#x60;done&#x60;: the fields not reached. | [optional] 
 **Model** | **string** |  | [optional] 
 **Error** | **Dictionary&lt;string, Object&gt;** | On &#x60;error&#x60;: &#x60;message&#x60;. | [optional] 

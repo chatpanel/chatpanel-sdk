@@ -304,6 +304,8 @@ export 'package:chatpanel/src/model/kb_policy.dart';
 export 'package:chatpanel/src/model/kb_policy_response.dart';
 export 'package:chatpanel/src/model/kb_prefer_group.dart';
 export 'package:chatpanel/src/model/kb_prefer_group_one_of.dart';
+export 'package:chatpanel/src/model/kb_reach.dart';
+export 'package:chatpanel/src/model/kb_reach_part.dart';
 export 'package:chatpanel/src/model/kb_record_counts.dart';
 export 'package:chatpanel/src/model/kb_research_request.dart';
 export 'package:chatpanel/src/model/kb_research_response.dart';

@@ -91,6 +91,22 @@ class KbExtractValueTest {
     }
 
     /**
+     * Test the property 'printed'
+     */
+    @Test
+    void printedTest() {
+        // TODO: test printed
+    }
+
+    /**
+     * Test the property 'when'
+     */
+    @Test
+    void whenTest() {
+        // TODO: test when
+    }
+
+    /**
      * Test the property 'quote'
      */
     @Test

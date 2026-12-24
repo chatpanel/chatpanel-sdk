@@ -31,6 +31,10 @@ type KbExtractValue struct {
 	CasesBy *string `json:"casesBy,omitempty"`
 	// The line's own label counts in multiples (\"Thousands of Sq. Ft.\"): `value` is the figure as printed, times this.
 	Times *float32 `json:"times,omitempty"`
+	// The amount as printed, where the words give it in another unit of the field's kind (\"42 inches\" for 3.5 feet): `value` is in the field's own.
+	Printed *string `json:"printed,omitempty"`
+	// The part of the documents it stands in holds for the case only on this condition (an overlay, a program): what must be true, in a few words.
+	When *string `json:"when,omitempty"`
 	Quote string `json:"quote"`
 	// With an order of authority: the step it came from (gateway 0.207.0+).
 	Group *string `json:"group,omitempty"`
@@ -256,6 +260,70 @@ func (o *KbExtractValue) HasTimes() bool {
 // SetTimes gets a reference to the given float32 and assigns it to the Times field.
 func (o *KbExtractValue) SetTimes(v float32) {
 	o.Times = &v
+}
+
+// GetPrinted returns the Printed field value if set, zero value otherwise.
+func (o *KbExtractValue) GetPrinted() string {
+	if o == nil || IsNil(o.Printed) {
+		var ret string
+		return ret
+	}
+	return *o.Printed
+}
+
+// GetPrintedOk returns a tuple with the Printed field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *KbExtractValue) GetPrintedOk() (*string, bool) {
+	if o == nil || IsNil(o.Printed) {
+		return nil, false
+	}
+	return o.Printed, true
+}
+
+// HasPrinted returns a boolean if a field has been set.
+func (o *KbExtractValue) HasPrinted() bool {
+	if o != nil && !IsNil(o.Printed) {
+		return true
+	}
+
+	return false
+}
+
+// SetPrinted gets a reference to the given string and assigns it to the Printed field.
+func (o *KbExtractValue) SetPrinted(v string) {
+	o.Printed = &v
+}
+
+// GetWhen returns the When field value if set, zero value otherwise.
+func (o *KbExtractValue) GetWhen() string {
+	if o == nil || IsNil(o.When) {
+		var ret string
+		return ret
+	}
+	return *o.When
+}
+
+// GetWhenOk returns a tuple with the When field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *KbExtractValue) GetWhenOk() (*string, bool) {
+	if o == nil || IsNil(o.When) {
+		return nil, false
+	}
+	return o.When, true
+}
+
+// HasWhen returns a boolean if a field has been set.
+func (o *KbExtractValue) HasWhen() bool {
+	if o != nil && !IsNil(o.When) {
+		return true
+	}
+
+	return false
+}
+
+// SetWhen gets a reference to the given string and assigns it to the When field.
+func (o *KbExtractValue) SetWhen(v string) {
+	o.When = &v
 }
 
 // GetQuote returns the Quote field value
@@ -598,6 +666,12 @@ func (o KbExtractValue) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Times) {
 		toSerialize["times"] = o.Times
 	}
+	if !IsNil(o.Printed) {
+		toSerialize["printed"] = o.Printed
+	}
+	if !IsNil(o.When) {
+		toSerialize["when"] = o.When
+	}
 	toSerialize["quote"] = o.Quote
 	if !IsNil(o.Group) {
 		toSerialize["group"] = o.Group
@@ -676,6 +750,8 @@ func (o *KbExtractValue) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "cases")
 		delete(additionalProperties, "casesBy")
 		delete(additionalProperties, "times")
+		delete(additionalProperties, "printed")
+		delete(additionalProperties, "when")
 		delete(additionalProperties, "quote")
 		delete(additionalProperties, "group")
 		delete(additionalProperties, "differs")

@@ -30,6 +30,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.chatpanel.sdk.model.KbExtractFrameField;
+import net.chatpanel.sdk.model.KbReach;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -44,6 +45,7 @@ import net.chatpanel.sdk.ApiClient;
   KbExtractFrame.JSON_PROPERTY_FIELD,
   KbExtractFrame.JSON_PROPERTY_STEP,
   KbExtractFrame.JSON_PROPERTY_REPORT,
+  KbExtractFrame.JSON_PROPERTY_REACH,
   KbExtractFrame.JSON_PROPERTY_NEXT,
   KbExtractFrame.JSON_PROPERTY_MODEL,
   KbExtractFrame.JSON_PROPERTY_ERROR
@@ -147,6 +149,10 @@ public class KbExtractFrame {
   public static final String JSON_PROPERTY_REPORT = "report";
   @jakarta.annotation.Nullable
   private Map<String, Object> report = new HashMap<>();
+
+  public static final String JSON_PROPERTY_REACH = "reach";
+  @jakarta.annotation.Nullable
+  private KbReach reach;
 
   public static final String JSON_PROPERTY_NEXT = "next";
   @jakarta.annotation.Nullable
@@ -323,6 +329,30 @@ public class KbExtractFrame {
   }
 
 
+  public KbExtractFrame reach(@jakarta.annotation.Nullable KbReach reach) {
+    this.reach = reach;
+    return this;
+  }
+
+  /**
+   * Get reach
+   * @return reach
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_REACH, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public KbReach getReach() {
+    return reach;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_REACH, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setReach(@jakarta.annotation.Nullable KbReach reach) {
+    this.reach = reach;
+  }
+
+
   public KbExtractFrame next(@jakarta.annotation.Nullable List<String> next) {
     this.next = next;
     return this;
@@ -429,6 +459,7 @@ public class KbExtractFrame {
         Objects.equals(this.field, kbExtractFrame.field) &&
         Objects.equals(this.step, kbExtractFrame.step) &&
         Objects.equals(this.report, kbExtractFrame.report) &&
+        Objects.equals(this.reach, kbExtractFrame.reach) &&
         Objects.equals(this.next, kbExtractFrame.next) &&
         Objects.equals(this.model, kbExtractFrame.model) &&
         Objects.equals(this.error, kbExtractFrame.error);
@@ -436,7 +467,7 @@ public class KbExtractFrame {
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, at, title, field, step, report, next, model, error);
+    return Objects.hash(type, at, title, field, step, report, reach, next, model, error);
   }
 
   @Override
@@ -449,6 +480,7 @@ public class KbExtractFrame {
     sb.append("    field: ").append(toIndentedString(field)).append("\n");
     sb.append("    step: ").append(toIndentedString(step)).append("\n");
     sb.append("    report: ").append(toIndentedString(report)).append("\n");
+    sb.append("    reach: ").append(toIndentedString(reach)).append("\n");
     sb.append("    next: ").append(toIndentedString(next)).append("\n");
     sb.append("    model: ").append(toIndentedString(model)).append("\n");
     sb.append("    error: ").append(toIndentedString(error)).append("\n");
@@ -532,6 +564,11 @@ public class KbExtractFrame {
             "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, _key, containerSuffix),
             getReport().get(_key), ApiClient.urlEncode(ApiClient.valueToString(getReport().get(_key)))));
       }
+    }
+
+    // add `reach` to the URL query string
+    if (getReach() != null) {
+      joiner.add(getReach().toUrlQueryString(prefix + "reach" + suffix));
     }
 
     // add `next` to the URL query string

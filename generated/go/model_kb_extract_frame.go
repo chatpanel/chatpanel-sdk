@@ -30,6 +30,7 @@ type KbExtractFrame struct {
 	Step map[string]*interface{} `json:"step,omitempty"`
 	// On `done`.
 	Report map[string]*interface{} `json:"report,omitempty"`
+	Reach *KbReach `json:"reach,omitempty"`
 	// On `done`: the fields not reached.
 	Next []string `json:"next,omitempty"`
 	Model *string `json:"model,omitempty"`
@@ -242,6 +243,38 @@ func (o *KbExtractFrame) SetReport(v map[string]*interface{}) {
 	o.Report = v
 }
 
+// GetReach returns the Reach field value if set, zero value otherwise.
+func (o *KbExtractFrame) GetReach() KbReach {
+	if o == nil || IsNil(o.Reach) {
+		var ret KbReach
+		return ret
+	}
+	return *o.Reach
+}
+
+// GetReachOk returns a tuple with the Reach field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *KbExtractFrame) GetReachOk() (*KbReach, bool) {
+	if o == nil || IsNil(o.Reach) {
+		return nil, false
+	}
+	return o.Reach, true
+}
+
+// HasReach returns a boolean if a field has been set.
+func (o *KbExtractFrame) HasReach() bool {
+	if o != nil && !IsNil(o.Reach) {
+		return true
+	}
+
+	return false
+}
+
+// SetReach gets a reference to the given KbReach and assigns it to the Reach field.
+func (o *KbExtractFrame) SetReach(v KbReach) {
+	o.Reach = &v
+}
+
 // GetNext returns the Next field value if set, zero value otherwise.
 func (o *KbExtractFrame) GetNext() []string {
 	if o == nil || IsNil(o.Next) {
@@ -364,6 +397,9 @@ func (o KbExtractFrame) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Report) {
 		toSerialize["report"] = o.Report
 	}
+	if !IsNil(o.Reach) {
+		toSerialize["reach"] = o.Reach
+	}
 	if !IsNil(o.Next) {
 		toSerialize["next"] = o.Next
 	}
@@ -422,6 +458,7 @@ func (o *KbExtractFrame) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "field")
 		delete(additionalProperties, "step")
 		delete(additionalProperties, "report")
+		delete(additionalProperties, "reach")
 		delete(additionalProperties, "next")
 		delete(additionalProperties, "model")
 		delete(additionalProperties, "error")

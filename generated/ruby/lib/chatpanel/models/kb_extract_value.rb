@@ -32,6 +32,12 @@ module ChatPanel
     # The line's own label counts in multiples (\"Thousands of Sq. Ft.\"): `value` is the figure as printed, times this.
     attr_accessor :times
 
+    # The amount as printed, where the words give it in another unit of the field's kind (\"42 inches\" for 3.5 feet): `value` is in the field's own.
+    attr_accessor :printed
+
+    # The part of the documents it stands in holds for the case only on this condition (an overlay, a program): what must be true, in a few words.
+    attr_accessor :_when
+
     attr_accessor :quote
 
     # With an order of authority: the step it came from (gateway 0.207.0+).
@@ -90,6 +96,8 @@ module ChatPanel
         :'cases' => :'cases',
         :'cases_by' => :'casesBy',
         :'times' => :'times',
+        :'printed' => :'printed',
+        :'_when' => :'when',
         :'quote' => :'quote',
         :'group' => :'group',
         :'differs' => :'differs',
@@ -122,6 +130,8 @@ module ChatPanel
         :'cases' => :'Array<String>',
         :'cases_by' => :'String',
         :'times' => :'Float',
+        :'printed' => :'String',
+        :'_when' => :'String',
         :'quote' => :'String',
         :'group' => :'String',
         :'differs' => :'Boolean',
@@ -184,6 +194,14 @@ module ChatPanel
 
       if attributes.key?(:'times')
         self.times = attributes[:'times']
+      end
+
+      if attributes.key?(:'printed')
+        self.printed = attributes[:'printed']
+      end
+
+      if attributes.key?(:'_when')
+        self._when = attributes[:'_when']
       end
 
       if attributes.key?(:'quote')
@@ -282,6 +300,8 @@ module ChatPanel
           cases == o.cases &&
           cases_by == o.cases_by &&
           times == o.times &&
+          printed == o.printed &&
+          _when == o._when &&
           quote == o.quote &&
           group == o.group &&
           differs == o.differs &&
@@ -303,7 +323,7 @@ module ChatPanel
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [value, unit, applies_to, cases, cases_by, times, quote, group, differs, columns, cite, doubt, via, confirmed, why, is].hash
+      [value, unit, applies_to, cases, cases_by, times, printed, _when, quote, group, differs, columns, cite, doubt, via, confirmed, why, is].hash
     end
 
     # Builds the object from hash

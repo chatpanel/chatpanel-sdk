@@ -44,6 +44,8 @@ import net.chatpanel.sdk.ApiClient;
   KbExtractValue.JSON_PROPERTY_CASES,
   KbExtractValue.JSON_PROPERTY_CASES_BY,
   KbExtractValue.JSON_PROPERTY_TIMES,
+  KbExtractValue.JSON_PROPERTY_PRINTED,
+  KbExtractValue.JSON_PROPERTY_WHEN,
   KbExtractValue.JSON_PROPERTY_QUOTE,
   KbExtractValue.JSON_PROPERTY_GROUP,
   KbExtractValue.JSON_PROPERTY_DIFFERS,
@@ -115,6 +117,14 @@ public class KbExtractValue {
   public static final String JSON_PROPERTY_TIMES = "times";
   @jakarta.annotation.Nullable
   private BigDecimal times;
+
+  public static final String JSON_PROPERTY_PRINTED = "printed";
+  @jakarta.annotation.Nullable
+  private String printed;
+
+  public static final String JSON_PROPERTY_WHEN = "when";
+  @jakarta.annotation.Nullable
+  private String when;
 
   public static final String JSON_PROPERTY_QUOTE = "quote";
   @jakarta.annotation.Nonnull
@@ -308,6 +318,54 @@ public class KbExtractValue {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setTimes(@jakarta.annotation.Nullable BigDecimal times) {
     this.times = times;
+  }
+
+
+  public KbExtractValue printed(@jakarta.annotation.Nullable String printed) {
+    this.printed = printed;
+    return this;
+  }
+
+  /**
+   * The amount as printed, where the words give it in another unit of the field&#39;s kind (\&quot;42 inches\&quot; for 3.5 feet): &#x60;value&#x60; is in the field&#39;s own.
+   * @return printed
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_PRINTED, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getPrinted() {
+    return printed;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_PRINTED, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setPrinted(@jakarta.annotation.Nullable String printed) {
+    this.printed = printed;
+  }
+
+
+  public KbExtractValue when(@jakarta.annotation.Nullable String when) {
+    this.when = when;
+    return this;
+  }
+
+  /**
+   * The part of the documents it stands in holds for the case only on this condition (an overlay, a program): what must be true, in a few words.
+   * @return when
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_WHEN, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getWhen() {
+    return when;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_WHEN, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setWhen(@jakarta.annotation.Nullable String when) {
+    this.when = when;
   }
 
 
@@ -569,6 +627,8 @@ public class KbExtractValue {
         Objects.equals(this.cases, kbExtractValue.cases) &&
         Objects.equals(this.casesBy, kbExtractValue.casesBy) &&
         Objects.equals(this.times, kbExtractValue.times) &&
+        Objects.equals(this.printed, kbExtractValue.printed) &&
+        Objects.equals(this.when, kbExtractValue.when) &&
         Objects.equals(this.quote, kbExtractValue.quote) &&
         Objects.equals(this.group, kbExtractValue.group) &&
         Objects.equals(this.differs, kbExtractValue.differs) &&
@@ -583,7 +643,7 @@ public class KbExtractValue {
 
   @Override
   public int hashCode() {
-    return Objects.hash(value, unit, appliesTo, cases, casesBy, times, quote, group, differs, columns, cite, doubt, via, confirmed, why, is);
+    return Objects.hash(value, unit, appliesTo, cases, casesBy, times, printed, when, quote, group, differs, columns, cite, doubt, via, confirmed, why, is);
   }
 
   @Override
@@ -596,6 +656,8 @@ public class KbExtractValue {
     sb.append("    cases: ").append(toIndentedString(cases)).append("\n");
     sb.append("    casesBy: ").append(toIndentedString(casesBy)).append("\n");
     sb.append("    times: ").append(toIndentedString(times)).append("\n");
+    sb.append("    printed: ").append(toIndentedString(printed)).append("\n");
+    sb.append("    when: ").append(toIndentedString(when)).append("\n");
     sb.append("    quote: ").append(toIndentedString(quote)).append("\n");
     sb.append("    group: ").append(toIndentedString(group)).append("\n");
     sb.append("    differs: ").append(toIndentedString(differs)).append("\n");
@@ -682,6 +744,16 @@ public class KbExtractValue {
     // add `times` to the URL query string
     if (getTimes() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%stimes%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTimes()))));
+    }
+
+    // add `printed` to the URL query string
+    if (getPrinted() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sprinted%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getPrinted()))));
+    }
+
+    // add `when` to the URL query string
+    if (getWhen() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%swhen%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getWhen()))));
     }
 
     // add `quote` to the URL query string

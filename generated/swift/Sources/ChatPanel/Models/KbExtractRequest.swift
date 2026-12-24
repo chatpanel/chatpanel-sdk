@@ -20,7 +20,7 @@ public struct KbExtractRequest: Sendable, Codable, Hashable {
     public static let followRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 4, exclusiveMaximum: false, multipleOf: nil)
     public static let refWordsRule = ArrayRule(minItems: nil, maxItems: 30, uniqueItems: false)
     public static let parallelRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 4, exclusiveMaximum: false, multipleOf: nil)
-    /** Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too. */
+    /** Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it), `x-headings` (the headings it is usually set out under) and `x-same-as` (the path of the field it repeats) are read too. */
     public var schema: [String: JSONValue]?
     public var fields: [KbExtractField]?
     public var catalog: KbCatalog?

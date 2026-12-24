@@ -28,6 +28,7 @@ import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.KbExtractFrame
 import net.chatpanel.sdk.models.KbExtractFrameField
+import net.chatpanel.sdk.models.KbReach
 
 class KbExtractFrameTest : ShouldSpec() {
     init {
@@ -68,6 +69,12 @@ class KbExtractFrameTest : ShouldSpec() {
         should("test report") {
             // uncomment below to test the property
             //modelInstance.report shouldBe ("TODO")
+        }
+
+        // to test the property `reach`
+        should("test reach") {
+            // uncomment below to test the property
+            //modelInstance.reach shouldBe ("TODO")
         }
 
         // to test the property `next` - On `done`: the fields not reached.

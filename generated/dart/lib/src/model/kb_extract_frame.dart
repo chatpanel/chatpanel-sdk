@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
+import 'package:chatpanel/src/model/kb_reach.dart';
 import 'package:chatpanel/src/model/kb_extract_frame_field.dart';
 import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
@@ -20,6 +21,7 @@ part 'kb_extract_frame.g.dart';
 /// * [field] 
 /// * [step] - `stage` (search, read, propose, confirm, seek) and what it was given and passed on; with `steps: text`, the `prompt` too.
 /// * [report] - On `done`.
+/// * [reach] 
 /// * [next] - On `done`: the fields not reached.
 /// * [model] 
 /// * [error] - On `error`: `message`.
@@ -48,6 +50,9 @@ abstract class KbExtractFrame implements Built<KbExtractFrame, KbExtractFrameBui
   /// On `done`.
   @BuiltValueField(wireName: r'report')
   BuiltMap<String, JsonObject?>? get report;
+
+  @BuiltValueField(wireName: r'reach')
+  KbReach? get reach;
 
   /// On `done`: the fields not reached.
   @BuiltValueField(wireName: r'next')
@@ -121,6 +126,13 @@ class _$KbExtractFrameSerializer implements PrimitiveSerializer<KbExtractFrame> 
       yield serializers.serialize(
         object.report,
         specifiedType: const FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
+      );
+    }
+    if (object.reach != null) {
+      yield r'reach';
+      yield serializers.serialize(
+        object.reach,
+        specifiedType: const FullType(KbReach),
       );
     }
     if (object.next != null) {
@@ -213,6 +225,14 @@ class _$KbExtractFrameSerializer implements PrimitiveSerializer<KbExtractFrame> 
           ) as BuiltMap<String, JsonObject?>?;
           if (valueDes == null) continue;
           result.report.replace(valueDes);
+          break;
+        case r'reach':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(KbReach),
+          ) as KbReach?;
+          if (valueDes == null) continue;
+          result.reach.replace(valueDes);
           break;
         case r'next':
           final valueDes = serializers.deserialize(

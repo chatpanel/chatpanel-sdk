@@ -30,6 +30,8 @@ pub struct KbExtractFrame {
     /// On `done`.
     #[serde(rename = "report", skip_serializing_if = "Option::is_none")]
     pub report: Option<std::collections::HashMap<String, serde_json::Value>>,
+    #[serde(rename = "reach", skip_serializing_if = "Option::is_none")]
+    pub reach: Option<Box<models::KbReach>>,
     /// On `done`: the fields not reached.
     #[serde(rename = "next", skip_serializing_if = "Option::is_none")]
     pub next: Option<Vec<String>>,
@@ -50,6 +52,7 @@ impl KbExtractFrame {
             field: None,
             step: None,
             report: None,
+            reach: None,
             next: None,
             model: None,
             error: None,

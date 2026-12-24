@@ -684,6 +684,7 @@ class KbCatalogField(TypedDict, total=False):
     core: NotRequired[bool]  # One of the few to read first.
     terms: NotRequired[List[str]]  # The words documents use for it: searched.
     avoid: NotRequired[List[str]]  # What it is mistaken for: told to the model, never searched.
+    headings: NotRequired[List[str]]  # The headings documents usually set it out under: told to whoever chooses among titles.
     guide: NotRequired[str]
     sameAs: NotRequired[str]  # The id of the field it repeats.
 
@@ -1297,6 +1298,7 @@ class KbExtractField(TypedDict, total=False):
     unit: NotRequired[str]
     terms: NotRequired[List[str]]  # Other words documents use for it: the first 15 are searched.
     avoid: NotRequired[List[str]]  # What it is mistaken for: told to the model, never searched.
+    headings: NotRequired[List[str]]  # The headings documents usually set it out under: told to whoever chooses among titles.
     guide: NotRequired[str]  # How to read it, in plain words: told to the model.
     sameAs: NotRequired[str]  # The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+).
 
@@ -1333,7 +1335,7 @@ class KbExtractCase(TypedDict, total=False):
 
 class KbExtractRequest(TypedDict, total=False):
     """What to look for: `schema`, `fields` or `catalog`, one of them; with none, the catalog kept with the base (gateway 0.259.0+)."""
-    schema: NotRequired[Dict[str, Any]]  # Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too.
+    schema: NotRequired[Dict[str, Any]]  # Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it), `x-headings` (the headings it is usually set out under) and `x-same-as` (the path of the field it repeats) are read too.
     fields: NotRequired[List["KbExtractField"]]
     catalog: NotRequired["KbCatalog"]
     groups: NotRequired[List[str]]  # From a catalog: only the fields of these groups.
@@ -1381,6 +1383,8 @@ KbExtractValue = TypedDict("KbExtractValue", {
     "cases": NotRequired[List[str]],  # With `cases` asked: which of them it is for, read by code from its words, its table's caption and heading, or its place. Empty: it names none.
     "casesBy": NotRequired[Literal["place", "column"]],  # How `cases` is known where its words name none: `place`, the part of the document it is printed in; `column`, the column or table of the case it was read from (gateway 0.260.0+).
     "times": NotRequired[float],  # The line's own label counts in multiples ("Thousands of Sq. Ft."): `value` is the figure as printed, times this.
+    "printed": NotRequired[str],  # The amount as printed, where the words give it in another unit of the field's kind ("42 inches" for 3.5 feet): `value` is in the field's own.
+    "when": NotRequired[str],  # The part of the documents it stands in holds for the case only on this condition (an overlay, a program): what must be true, in a few words.
     "quote": str,
     "group": NotRequired[str],  # With an order of authority: the step it came from (gateway 0.207.0+).
     "differs": NotRequired[bool],  # An earlier step states something else for the same case (gateway 0.207.0+).
@@ -1416,8 +1420,22 @@ class KbExtractResponse(TypedDict, total=False):
     """KbExtractResponse"""
     fields: List["KbExtractResult"]
     report: Dict[str, Any]  # Counts only, no content: fields by state, values refused by reason, calls and time. With `filters.asOf`, `undated` names the documents relied on whose first day nobody stated. With `cases`, `casesLeft` names those time ran out on, field by field. `alike` pairs fields defined in the same words that are not declared `sameAs`.
+    reach: NotRequired["KbReach"]
     next: List[str]  # The fields not reached, for the next call's `only`.
     model: NotRequired[str]
+
+
+class KbReach(TypedDict, total=False):
+    """With `cases` and a `model`: which parts of the documents the cases are under, settled from their titles before anything is looked up."""
+    others: List["KbReachPart"]  # Parts set out for other cases only: not searched, and no value is taken from them.
+    sometimes: List["KbReachPart"]  # Parts that hold on a condition: a value from one carries it in `when`.
+
+
+class KbReachPart(TypedDict, total=False):
+    """KbReachPart"""
+    doc: str
+    path: str  # The headings it stands under, joined by ` › `.
+    when: NotRequired[str]
 
 
 class KbExtractFrame(TypedDict, total=False):
@@ -1428,6 +1446,7 @@ class KbExtractFrame(TypedDict, total=False):
     field: NotRequired[Union[str, "KbExtractResult"]]  # On a `step`, the field's id; on a `field`, the field as `fields` would hold it.
     step: NotRequired[Dict[str, Any]]  # `stage` (search, read, propose, confirm, seek) and what it was given and passed on; with `steps: text`, the `prompt` too.
     report: NotRequired[Dict[str, Any]]  # On `done`.
+    reach: NotRequired["KbReach"]
     next: NotRequired[List[str]]  # On `done`: the fields not reached.
     model: NotRequired[str]
     error: NotRequired[Dict[str, Any]]  # On `error`: `message`.

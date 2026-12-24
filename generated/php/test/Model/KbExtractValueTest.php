@@ -134,6 +134,24 @@ class KbExtractValueTest extends TestCase
     }
 
     /**
+     * Test attribute "printed"
+     */
+    public function testPropertyPrinted()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "when"
+     */
+    public function testPropertyWhen()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "quote"
      */
     public function testPropertyQuote()

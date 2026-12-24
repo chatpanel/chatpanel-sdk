@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Fields** | [**[]KbExtractResult**](KbExtractResult.md) |  | 
 **Report** | **map[string]interface{}** | Counts only, no content: fields by state, values refused by reason, calls and time. With &#x60;filters.asOf&#x60;, &#x60;undated&#x60; names the documents relied on whose first day nobody stated. With &#x60;cases&#x60;, &#x60;casesLeft&#x60; names those time ran out on, field by field. &#x60;alike&#x60; pairs fields defined in the same words that are not declared &#x60;sameAs&#x60;. | 
+**Reach** | Pointer to [**KbReach**](KbReach.md) |  | [optional] 
 **Next** | **[]string** | The fields not reached, for the next call&#39;s &#x60;only&#x60;. | 
 **Model** | Pointer to **string** |  | [optional] 
 
@@ -67,6 +68,31 @@ and a boolean to check if the value has been set.
 
 SetReport sets Report field to given value.
 
+
+### GetReach
+
+`func (o *KbExtractResponse) GetReach() KbReach`
+
+GetReach returns the Reach field if non-nil, zero value otherwise.
+
+### GetReachOk
+
+`func (o *KbExtractResponse) GetReachOk() (*KbReach, bool)`
+
+GetReachOk returns a tuple with the Reach field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReach
+
+`func (o *KbExtractResponse) SetReach(v KbReach)`
+
+SetReach sets Reach field to given value.
+
+### HasReach
+
+`func (o *KbExtractResponse) HasReach() bool`
+
+HasReach returns a boolean if a field has been set.
 
 ### GetNext
 

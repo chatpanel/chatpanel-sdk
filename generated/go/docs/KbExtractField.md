@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **Unit** | Pointer to **string** |  | [optional] 
 **Terms** | Pointer to **[]string** | Other words documents use for it: the first 15 are searched. | [optional] 
 **Avoid** | Pointer to **[]string** | What it is mistaken for: told to the model, never searched. | [optional] 
+**Headings** | Pointer to **[]string** | The headings documents usually set it out under: told to whoever chooses among titles. | [optional] 
 **Guide** | Pointer to **string** | How to read it, in plain words: told to the model. | [optional] 
 **SameAs** | Pointer to **string** | The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+). | [optional] 
 
@@ -332,6 +333,31 @@ SetAvoid sets Avoid field to given value.
 `func (o *KbExtractField) HasAvoid() bool`
 
 HasAvoid returns a boolean if a field has been set.
+
+### GetHeadings
+
+`func (o *KbExtractField) GetHeadings() []string`
+
+GetHeadings returns the Headings field if non-nil, zero value otherwise.
+
+### GetHeadingsOk
+
+`func (o *KbExtractField) GetHeadingsOk() (*[]string, bool)`
+
+GetHeadingsOk returns a tuple with the Headings field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHeadings
+
+`func (o *KbExtractField) SetHeadings(v []string)`
+
+SetHeadings sets Headings field to given value.
+
+### HasHeadings
+
+`func (o *KbExtractField) HasHeadings() bool`
+
+HasHeadings returns a boolean if a field has been set.
 
 ### GetGuide
 

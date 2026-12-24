@@ -8,7 +8,7 @@ import 'package:chatpanel/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**schema** | [**BuiltMap&lt;String, JsonObject&gt;**](JsonObject.md) | Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too. | [optional] 
+**schema** | [**BuiltMap&lt;String, JsonObject&gt;**](JsonObject.md) | Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it), `x-headings` (the headings it is usually set out under) and `x-same-as` (the path of the field it repeats) are read too. | [optional] 
 **fields** | [**BuiltList&lt;KbExtractField&gt;**](KbExtractField.md) |  | [optional] 
 **catalog** | [**KbCatalog**](KbCatalog.md) |  | [optional] 
 **groups** | **BuiltList&lt;String&gt;** | From a catalog: only the fields of these groups. | [optional] 

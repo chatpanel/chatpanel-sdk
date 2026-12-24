@@ -20,6 +20,8 @@ module ChatPanel
     # Counts only, no content: fields by state, values refused by reason, calls and time. With `filters.asOf`, `undated` names the documents relied on whose first day nobody stated. With `cases`, `casesLeft` names those time ran out on, field by field. `alike` pairs fields defined in the same words that are not declared `sameAs`.
     attr_accessor :report
 
+    attr_accessor :reach
+
     # The fields not reached, for the next call's `only`.
     attr_accessor :_next
 
@@ -30,6 +32,7 @@ module ChatPanel
       {
         :'fields' => :'fields',
         :'report' => :'report',
+        :'reach' => :'reach',
         :'_next' => :'next',
         :'model' => :'model'
       }
@@ -50,6 +53,7 @@ module ChatPanel
       {
         :'fields' => :'Array<KbExtractResult>',
         :'report' => :'Hash<String, Object>',
+        :'reach' => :'KbReach',
         :'_next' => :'Array<String>',
         :'model' => :'String'
       }
@@ -91,6 +95,10 @@ module ChatPanel
         end
       else
         self.report = nil
+      end
+
+      if attributes.key?(:'reach')
+        self.reach = attributes[:'reach']
       end
 
       if attributes.key?(:'_next')
@@ -173,6 +181,7 @@ module ChatPanel
       self.class == o.class &&
           fields == o.fields &&
           report == o.report &&
+          reach == o.reach &&
           _next == o._next &&
           model == o.model
     end
@@ -186,7 +195,7 @@ module ChatPanel
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [fields, report, _next, model].hash
+      [fields, report, reach, _next, model].hash
     end
 
     # Builds the object from hash

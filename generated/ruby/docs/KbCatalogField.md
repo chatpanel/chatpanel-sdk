@@ -18,6 +18,7 @@
 | **core** | **Boolean** | One of the few to read first. | [optional] |
 | **terms** | **Array&lt;String&gt;** | The words documents use for it: searched. | [optional] |
 | **avoid** | **Array&lt;String&gt;** | What it is mistaken for: told to the model, never searched. | [optional] |
+| **headings** | **Array&lt;String&gt;** | The headings documents usually set it out under: told to whoever chooses among titles. | [optional] |
 | **guide** | **String** |  | [optional] |
 | **same_as** | **String** | The id of the field it repeats. | [optional] |
 
@@ -41,6 +42,7 @@ instance = ChatPanel::KbCatalogField.new(
   core: null,
   terms: null,
   avoid: null,
+  headings: null,
   guide: null,
   same_as: null
 )

@@ -30,19 +30,21 @@ public struct KbExtractFrame: Sendable, Codable, Hashable {
     public var step: [String: JSONValue?]?
     /** On `done`. */
     public var report: [String: JSONValue?]?
+    public var reach: KbReach?
     /** On `done`: the fields not reached. */
     public var next: [String]?
     public var model: String?
     /** On `error`: `message`. */
     public var error: [String: JSONValue?]?
 
-    public init(type: ModelType, at: At? = nil, title: String? = nil, field: KbExtractFrameField? = nil, step: [String: JSONValue?]? = nil, report: [String: JSONValue?]? = nil, next: [String]? = nil, model: String? = nil, error: [String: JSONValue?]? = nil) {
+    public init(type: ModelType, at: At? = nil, title: String? = nil, field: KbExtractFrameField? = nil, step: [String: JSONValue?]? = nil, report: [String: JSONValue?]? = nil, reach: KbReach? = nil, next: [String]? = nil, model: String? = nil, error: [String: JSONValue?]? = nil) {
         self.type = type
         self.at = at
         self.title = title
         self.field = field
         self.step = step
         self.report = report
+        self.reach = reach
         self.next = next
         self.model = model
         self.error = error
@@ -55,6 +57,7 @@ public struct KbExtractFrame: Sendable, Codable, Hashable {
         case field
         case step
         case report
+        case reach
         case next
         case model
         case error
@@ -70,6 +73,7 @@ public struct KbExtractFrame: Sendable, Codable, Hashable {
         try container.encodeIfPresent(field, forKey: .field)
         try container.encodeIfPresent(step, forKey: .step)
         try container.encodeIfPresent(report, forKey: .report)
+        try container.encodeIfPresent(reach, forKey: .reach)
         try container.encodeIfPresent(next, forKey: .next)
         try container.encodeIfPresent(model, forKey: .model)
         try container.encodeIfPresent(error, forKey: .error)

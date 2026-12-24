@@ -30,6 +30,12 @@ pub struct KbExtractValue {
     /// The line's own label counts in multiples (\"Thousands of Sq. Ft.\"): `value` is the figure as printed, times this.
     #[serde(rename = "times", skip_serializing_if = "Option::is_none")]
     pub times: Option<f64>,
+    /// The amount as printed, where the words give it in another unit of the field's kind (\"42 inches\" for 3.5 feet): `value` is in the field's own.
+    #[serde(rename = "printed", skip_serializing_if = "Option::is_none")]
+    pub printed: Option<String>,
+    /// The part of the documents it stands in holds for the case only on this condition (an overlay, a program): what must be true, in a few words.
+    #[serde(rename = "when", skip_serializing_if = "Option::is_none")]
+    pub when: Option<String>,
     #[serde(rename = "quote")]
     pub quote: String,
     /// With an order of authority: the step it came from (gateway 0.207.0+).
@@ -68,6 +74,8 @@ impl KbExtractValue {
             cases: None,
             cases_by: None,
             times: None,
+            printed: None,
+            when: None,
             quote,
             group: None,
             differs: None,

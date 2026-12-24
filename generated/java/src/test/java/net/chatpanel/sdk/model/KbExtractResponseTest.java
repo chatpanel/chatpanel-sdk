@@ -24,6 +24,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.chatpanel.sdk.model.KbExtractResult;
+import net.chatpanel.sdk.model.KbReach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -56,6 +57,14 @@ class KbExtractResponseTest {
     @Test
     void reportTest() {
         // TODO: test report
+    }
+
+    /**
+     * Test the property 'reach'
+     */
+    @Test
+    void reachTest() {
+        // TODO: test reach
     }
 
     /**

@@ -21,6 +21,8 @@ part 'kb_extract_value.g.dart';
 /// * [cases] - With `cases` asked: which of them it is for, read by code from its words, its table's caption and heading, or its place. Empty: it names none.
 /// * [casesBy] - How `cases` is known where its words name none: `place`, the part of the document it is printed in; `column`, the column or table of the case it was read from (gateway 0.260.0+).
 /// * [times] - The line's own label counts in multiples (\"Thousands of Sq. Ft.\"): `value` is the figure as printed, times this.
+/// * [printed] - The amount as printed, where the words give it in another unit of the field's kind (\"42 inches\" for 3.5 feet): `value` is in the field's own.
+/// * [when_] - The part of the documents it stands in holds for the case only on this condition (an overlay, a program): what must be true, in a few words.
 /// * [quote] 
 /// * [group] - With an order of authority: the step it came from (gateway 0.207.0+).
 /// * [differs] - An earlier step states something else for the same case (gateway 0.207.0+).
@@ -56,6 +58,14 @@ abstract class KbExtractValue implements Built<KbExtractValue, KbExtractValueBui
   /// The line's own label counts in multiples (\"Thousands of Sq. Ft.\"): `value` is the figure as printed, times this.
   @BuiltValueField(wireName: r'times')
   num? get times;
+
+  /// The amount as printed, where the words give it in another unit of the field's kind (\"42 inches\" for 3.5 feet): `value` is in the field's own.
+  @BuiltValueField(wireName: r'printed')
+  String? get printed;
+
+  /// The part of the documents it stands in holds for the case only on this condition (an overlay, a program): what must be true, in a few words.
+  @BuiltValueField(wireName: r'when')
+  String? get when_;
 
   @BuiltValueField(wireName: r'quote')
   String get quote;
@@ -155,6 +165,20 @@ class _$KbExtractValueSerializer implements PrimitiveSerializer<KbExtractValue> 
       yield serializers.serialize(
         object.times,
         specifiedType: const FullType(num),
+      );
+    }
+    if (object.printed != null) {
+      yield r'printed';
+      yield serializers.serialize(
+        object.printed,
+        specifiedType: const FullType(String),
+      );
+    }
+    if (object.when_ != null) {
+      yield r'when';
+      yield serializers.serialize(
+        object.when_,
+        specifiedType: const FullType(String),
       );
     }
     yield r'quote';
@@ -295,6 +319,22 @@ class _$KbExtractValueSerializer implements PrimitiveSerializer<KbExtractValue> 
           ) as num?;
           if (valueDes == null) continue;
           result.times = valueDes;
+          break;
+        case r'printed':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.printed = valueDes;
+          break;
+        case r'when':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.when_ = valueDes;
           break;
         case r'quote':
           final valueDes = serializers.deserialize(

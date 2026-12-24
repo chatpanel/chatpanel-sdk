@@ -156,6 +156,14 @@ class KbCatalogFieldTest {
     }
 
     /**
+     * Test the property 'headings'
+     */
+    @Test
+    void headingsTest() {
+        // TODO: test headings
+    }
+
+    /**
      * Test the property 'guide'
      */
     @Test

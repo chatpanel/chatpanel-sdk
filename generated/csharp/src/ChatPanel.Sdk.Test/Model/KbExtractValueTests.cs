@@ -117,6 +117,24 @@ namespace ChatPanel.Sdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Printed'
+        /// </summary>
+        [Fact]
+        public void PrintedTest()
+        {
+            // TODO unit test for the property 'Printed'
+        }
+
+        /// <summary>
+        /// Test the property 'When'
+        /// </summary>
+        [Fact]
+        public void WhenTest()
+        {
+            // TODO unit test for the property 'When'
+        }
+
+        /// <summary>
         /// Test the property 'Group'
         /// </summary>
         [Fact]

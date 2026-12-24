@@ -43,6 +43,9 @@ pub struct KbExtractField {
     /// What it is mistaken for: told to the model, never searched.
     #[serde(rename = "avoid", skip_serializing_if = "Option::is_none")]
     pub avoid: Option<Vec<String>>,
+    /// The headings documents usually set it out under: told to whoever chooses among titles.
+    #[serde(rename = "headings", skip_serializing_if = "Option::is_none")]
+    pub headings: Option<Vec<String>>,
     /// How to read it, in plain words: told to the model.
     #[serde(rename = "guide", skip_serializing_if = "Option::is_none")]
     pub guide: Option<String>,
@@ -66,6 +69,7 @@ impl KbExtractField {
             unit: None,
             terms: None,
             avoid: None,
+            headings: None,
             guide: None,
             same_as: None,
         }

@@ -118,6 +118,12 @@ class KbCatalogFieldTest : ShouldSpec() {
             //modelInstance.avoid shouldBe ("TODO")
         }
 
+        // to test the property `headings` - The headings documents usually set it out under: told to whoever chooses among titles.
+        should("test headings") {
+            // uncomment below to test the property
+            //modelInstance.headings shouldBe ("TODO")
+        }
+
         // to test the property `guide`
         should("test guide") {
             // uncomment below to test the property

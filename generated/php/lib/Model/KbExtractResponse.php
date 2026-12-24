@@ -59,6 +59,7 @@ class KbExtractResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $openAPITypes = [
         'fields' => '\ChatPanelSdk\Model\KbExtractResult[]',
         'report' => 'array<string,mixed>',
+        'reach' => '\ChatPanelSdk\Model\KbReach',
         'next' => 'string[]',
         'model' => 'string'
     ];
@@ -73,6 +74,7 @@ class KbExtractResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $openAPIFormats = [
         'fields' => null,
         'report' => null,
+        'reach' => null,
         'next' => null,
         'model' => null
     ];
@@ -85,6 +87,7 @@ class KbExtractResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static array $openAPINullables = [
         'fields' => false,
         'report' => false,
+        'reach' => false,
         'next' => false,
         'model' => false
     ];
@@ -177,6 +180,7 @@ class KbExtractResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $attributeMap = [
         'fields' => 'fields',
         'report' => 'report',
+        'reach' => 'reach',
         'next' => 'next',
         'model' => 'model'
     ];
@@ -189,6 +193,7 @@ class KbExtractResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $setters = [
         'fields' => 'setFields',
         'report' => 'setReport',
+        'reach' => 'setReach',
         'next' => 'setNext',
         'model' => 'setModel'
     ];
@@ -201,6 +206,7 @@ class KbExtractResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     protected static $getters = [
         'fields' => 'getFields',
         'report' => 'getReport',
+        'reach' => 'getReach',
         'next' => 'getNext',
         'model' => 'getModel'
     ];
@@ -264,6 +270,7 @@ class KbExtractResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
     {
         $this->setIfExists('fields', $data ?? [], null);
         $this->setIfExists('report', $data ?? [], null);
+        $this->setIfExists('reach', $data ?? [], null);
         $this->setIfExists('next', $data ?? [], null);
         $this->setIfExists('model', $data ?? [], null);
     }
@@ -369,6 +376,33 @@ class KbExtractResponse implements ModelInterface, ArrayAccess, \JsonSerializabl
             throw new \InvalidArgumentException('non-nullable report cannot be null');
         }
         $this->container['report'] = $report;
+
+        return $this;
+    }
+
+    /**
+     * Gets reach
+     *
+     * @return \ChatPanelSdk\Model\KbReach|null
+     */
+    public function getReach()
+    {
+        return $this->container['reach'];
+    }
+
+    /**
+     * Sets reach
+     *
+     * @param \ChatPanelSdk\Model\KbReach|null $reach reach
+     *
+     * @return self
+     */
+    public function setReach($reach)
+    {
+        if (is_null($reach)) {
+            throw new \InvalidArgumentException('non-nullable reach cannot be null');
+        }
+        $this->container['reach'] = $reach;
 
         return $this;
     }

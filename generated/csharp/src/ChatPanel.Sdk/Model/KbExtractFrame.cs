@@ -39,11 +39,12 @@ namespace ChatPanel.Sdk.Model
         /// <param name="field">field</param>
         /// <param name="step">&#x60;stage&#x60; (search, read, propose, confirm, seek) and what it was given and passed on; with &#x60;steps: text&#x60;, the &#x60;prompt&#x60; too.</param>
         /// <param name="report">On &#x60;done&#x60;.</param>
+        /// <param name="reach">reach</param>
         /// <param name="next">On &#x60;done&#x60;: the fields not reached.</param>
         /// <param name="model">model</param>
         /// <param name="error">On &#x60;error&#x60;: &#x60;message&#x60;.</param>
         [JsonConstructor]
-        public KbExtractFrame(TypeEnum type, Option<AtEnum?> at = default, Option<string?> title = default, Option<KbExtractFrameField?> field = default, Option<Dictionary<string, Object>?> step = default, Option<Dictionary<string, Object>?> report = default, Option<List<string>?> next = default, Option<string?> model = default, Option<Dictionary<string, Object>?> error = default)
+        public KbExtractFrame(TypeEnum type, Option<AtEnum?> at = default, Option<string?> title = default, Option<KbExtractFrameField?> field = default, Option<Dictionary<string, Object>?> step = default, Option<Dictionary<string, Object>?> report = default, Option<KbReach?> reach = default, Option<List<string>?> next = default, Option<string?> model = default, Option<Dictionary<string, Object>?> error = default)
         {
             Type = type;
             AtOption = at;
@@ -51,6 +52,7 @@ namespace ChatPanel.Sdk.Model
             FieldOption = field;
             StepOption = step;
             ReportOption = report;
+            ReachOption = reach;
             NextOption = next;
             ModelOption = model;
             ErrorOption = error;
@@ -296,6 +298,19 @@ namespace ChatPanel.Sdk.Model
         public Dictionary<string, Object>? Report { get { return this.ReportOption.Value; } set { this.ReportOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of Reach
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<KbReach?> ReachOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets Reach
+        /// </summary>
+        [JsonPropertyName("reach")]
+        public KbReach? Reach { get { return this.ReachOption.Value; } set { this.ReachOption = new(value); } }
+
+        /// <summary>
         /// Used to track the state of Next
         /// </summary>
         [JsonIgnore]
@@ -350,6 +365,7 @@ namespace ChatPanel.Sdk.Model
             sb.Append("  Field: ").Append(Field).Append("\n");
             sb.Append("  Step: ").Append(Step).Append("\n");
             sb.Append("  Report: ").Append(Report).Append("\n");
+            sb.Append("  Reach: ").Append(Reach).Append("\n");
             sb.Append("  Next: ").Append(Next).Append("\n");
             sb.Append("  Model: ").Append(Model).Append("\n");
             sb.Append("  Error: ").Append(Error).Append("\n");
@@ -406,6 +422,7 @@ namespace ChatPanel.Sdk.Model
             Option<KbExtractFrameField?> field = default;
             Option<Dictionary<string, Object>?> step = default;
             Option<Dictionary<string, Object>?> report = default;
+            Option<KbReach?> reach = default;
             Option<List<string>?> next = default;
             Option<string?> model = default;
             Option<Dictionary<string, Object>?> error = default;
@@ -457,6 +474,9 @@ namespace ChatPanel.Sdk.Model
                         case "report":
                             report = new Option<Dictionary<string, Object>?>(JsonSerializer.Deserialize<Dictionary<string, Object>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
+                        case "reach":
+                            reach = new Option<KbReach?>(JsonSerializer.Deserialize<KbReach>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
                         case "next":
                             next = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
@@ -493,6 +513,9 @@ namespace ChatPanel.Sdk.Model
             if (report.IsSet && report.Value == null)
                 throw new ArgumentNullException(nameof(report), "Property is not nullable for class KbExtractFrame.");
 
+            if (reach.IsSet && reach.Value == null)
+                throw new ArgumentNullException(nameof(reach), "Property is not nullable for class KbExtractFrame.");
+
             if (next.IsSet && next.Value == null)
                 throw new ArgumentNullException(nameof(next), "Property is not nullable for class KbExtractFrame.");
 
@@ -502,7 +525,7 @@ namespace ChatPanel.Sdk.Model
             if (error.IsSet && error.Value == null)
                 throw new ArgumentNullException(nameof(error), "Property is not nullable for class KbExtractFrame.");
 
-            return new KbExtractFrame(type.Value!.Value!, at, title, field, step, report, next, model, error);
+            return new KbExtractFrame(type.Value!.Value!, at, title, field, step, report, reach, next, model, error);
         }
 
         /// <summary>
@@ -541,6 +564,9 @@ namespace ChatPanel.Sdk.Model
             if (kbExtractFrame.ReportOption.IsSet && kbExtractFrame.Report == null)
                 throw new ArgumentNullException(nameof(kbExtractFrame.Report), "Property is required for class KbExtractFrame.");
 
+            if (kbExtractFrame.ReachOption.IsSet && kbExtractFrame.Reach == null)
+                throw new ArgumentNullException(nameof(kbExtractFrame.Reach), "Property is required for class KbExtractFrame.");
+
             if (kbExtractFrame.NextOption.IsSet && kbExtractFrame.Next == null)
                 throw new ArgumentNullException(nameof(kbExtractFrame.Next), "Property is required for class KbExtractFrame.");
 
@@ -571,6 +597,11 @@ namespace ChatPanel.Sdk.Model
             {
                 writer.WritePropertyName("report");
                 JsonSerializer.Serialize(writer, kbExtractFrame.Report, jsonSerializerOptions);
+            }
+            if (kbExtractFrame.ReachOption.IsSet)
+            {
+                writer.WritePropertyName("reach");
+                JsonSerializer.Serialize(writer, kbExtractFrame.Reach, jsonSerializerOptions);
             }
             if (kbExtractFrame.NextOption.IsSet)
             {

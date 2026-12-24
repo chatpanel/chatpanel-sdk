@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **Core** | Pointer to **bool** | One of the few to read first. | [optional] 
 **Terms** | Pointer to **[]string** | The words documents use for it: searched. | [optional] 
 **Avoid** | Pointer to **[]string** | What it is mistaken for: told to the model, never searched. | [optional] 
+**Headings** | Pointer to **[]string** | The headings documents usually set it out under: told to whoever chooses among titles. | [optional] 
 **Guide** | Pointer to **string** |  | [optional] 
 **SameAs** | Pointer to **string** | The id of the field it repeats. | [optional] 
 
@@ -384,6 +385,31 @@ SetAvoid sets Avoid field to given value.
 `func (o *KbCatalogField) HasAvoid() bool`
 
 HasAvoid returns a boolean if a field has been set.
+
+### GetHeadings
+
+`func (o *KbCatalogField) GetHeadings() []string`
+
+GetHeadings returns the Headings field if non-nil, zero value otherwise.
+
+### GetHeadingsOk
+
+`func (o *KbCatalogField) GetHeadingsOk() (*[]string, bool)`
+
+GetHeadingsOk returns a tuple with the Headings field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHeadings
+
+`func (o *KbCatalogField) SetHeadings(v []string)`
+
+SetHeadings sets Headings field to given value.
+
+### HasHeadings
+
+`func (o *KbCatalogField) HasHeadings() bool`
+
+HasHeadings returns a boolean if a field has been set.
 
 ### GetGuide
 

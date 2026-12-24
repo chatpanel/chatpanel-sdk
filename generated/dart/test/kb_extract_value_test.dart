@@ -42,6 +42,18 @@ void main() {
       // TODO
     });
 
+    // The amount as printed, where the words give it in another unit of the field's kind (\"42 inches\" for 3.5 feet): `value` is in the field's own.
+    // String printed
+    test('to test the property `printed`', () async {
+      // TODO
+    });
+
+    // The part of the documents it stands in holds for the case only on this condition (an overlay, a program): what must be true, in a few words.
+    // String when_
+    test('to test the property `when_`', () async {
+      // TODO
+    });
+
     // String quote
     test('to test the property `quote`', () async {
       // TODO

@@ -12,13 +12,15 @@ public struct KbExtractResponse: Sendable, Codable, Hashable {
     public var fields: [KbExtractResult]
     /** Counts only, no content: fields by state, values refused by reason, calls and time. With `filters.asOf`, `undated` names the documents relied on whose first day nobody stated. With `cases`, `casesLeft` names those time ran out on, field by field. `alike` pairs fields defined in the same words that are not declared `sameAs`. */
     public var report: [String: JSONValue]
+    public var reach: KbReach?
     /** The fields not reached, for the next call's `only`. */
     public var next: [String]
     public var model: String?
 
-    public init(fields: [KbExtractResult], report: [String: JSONValue], next: [String], model: String? = nil) {
+    public init(fields: [KbExtractResult], report: [String: JSONValue], reach: KbReach? = nil, next: [String], model: String? = nil) {
         self.fields = fields
         self.report = report
+        self.reach = reach
         self.next = next
         self.model = model
     }
@@ -26,6 +28,7 @@ public struct KbExtractResponse: Sendable, Codable, Hashable {
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case fields
         case report
+        case reach
         case next
         case model
     }
@@ -36,6 +39,7 @@ public struct KbExtractResponse: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(fields, forKey: .fields)
         try container.encode(report, forKey: .report)
+        try container.encodeIfPresent(reach, forKey: .reach)
         try container.encode(next, forKey: .next)
         try container.encodeIfPresent(model, forKey: .model)
     }

@@ -81,6 +81,15 @@ namespace ChatPanel.Sdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Reach'
+        /// </summary>
+        [Fact]
+        public void ReachTest()
+        {
+            // TODO unit test for the property 'Reach'
+        }
+
+        /// <summary>
         /// Test the property 'Model'
         /// </summary>
         [Fact]

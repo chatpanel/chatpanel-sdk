@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Field** | Pointer to [**KbExtractFrameField**](KbExtractFrameField.md) |  | [optional] 
 **Step** | Pointer to **map[string]interface{}** | &#x60;stage&#x60; (search, read, propose, confirm, seek) and what it was given and passed on; with &#x60;steps: text&#x60;, the &#x60;prompt&#x60; too. | [optional] 
 **Report** | Pointer to **map[string]interface{}** | On &#x60;done&#x60;. | [optional] 
+**Reach** | Pointer to [**KbReach**](KbReach.md) |  | [optional] 
 **Next** | Pointer to **[]string** | On &#x60;done&#x60;: the fields not reached. | [optional] 
 **Model** | Pointer to **string** |  | [optional] 
 **Error** | Pointer to **map[string]interface{}** | On &#x60;error&#x60;: &#x60;message&#x60;. | [optional] 
@@ -177,6 +178,31 @@ SetReport sets Report field to given value.
 `func (o *KbExtractFrame) HasReport() bool`
 
 HasReport returns a boolean if a field has been set.
+
+### GetReach
+
+`func (o *KbExtractFrame) GetReach() KbReach`
+
+GetReach returns the Reach field if non-nil, zero value otherwise.
+
+### GetReachOk
+
+`func (o *KbExtractFrame) GetReachOk() (*KbReach, bool)`
+
+GetReachOk returns a tuple with the Reach field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReach
+
+`func (o *KbExtractFrame) SetReach(v KbReach)`
+
+SetReach sets Reach field to given value.
+
+### HasReach
+
+`func (o *KbExtractFrame) HasReach() bool`
+
+HasReach returns a boolean if a field has been set.
 
 ### GetNext
 

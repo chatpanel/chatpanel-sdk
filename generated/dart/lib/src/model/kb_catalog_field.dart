@@ -27,6 +27,7 @@ part 'kb_catalog_field.g.dart';
 /// * [core] - One of the few to read first.
 /// * [terms] - The words documents use for it: searched.
 /// * [avoid] - What it is mistaken for: told to the model, never searched.
+/// * [headings] - The headings documents usually set it out under: told to whoever chooses among titles.
 /// * [guide] 
 /// * [sameAs] - The id of the field it repeats.
 @BuiltValue()
@@ -79,6 +80,10 @@ abstract class KbCatalogField implements Built<KbCatalogField, KbCatalogFieldBui
   /// What it is mistaken for: told to the model, never searched.
   @BuiltValueField(wireName: r'avoid')
   BuiltList<String>? get avoid;
+
+  /// The headings documents usually set it out under: told to whoever chooses among titles.
+  @BuiltValueField(wireName: r'headings')
+  BuiltList<String>? get headings;
 
   @BuiltValueField(wireName: r'guide')
   String? get guide;
@@ -204,6 +209,13 @@ class _$KbCatalogFieldSerializer implements PrimitiveSerializer<KbCatalogField> 
       yield r'avoid';
       yield serializers.serialize(
         object.avoid,
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
+      );
+    }
+    if (object.headings != null) {
+      yield r'headings';
+      yield serializers.serialize(
+        object.headings,
         specifiedType: const FullType(BuiltList, [FullType(String)]),
       );
     }
@@ -354,6 +366,14 @@ class _$KbCatalogFieldSerializer implements PrimitiveSerializer<KbCatalogField> 
           ) as BuiltList<String>?;
           if (valueDes == null) continue;
           result.avoid.replace(valueDes);
+          break;
+        case r'headings':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
+          result.headings.replace(valueDes);
           break;
         case r'guide':
           final valueDes = serializers.deserialize(

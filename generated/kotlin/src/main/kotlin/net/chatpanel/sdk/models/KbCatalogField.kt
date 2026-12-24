@@ -45,6 +45,7 @@ import com.squareup.moshi.JsonClass
  * @param core One of the few to read first.
  * @param terms The words documents use for it: searched.
  * @param avoid What it is mistaken for: told to the model, never searched.
+ * @param headings The headings documents usually set it out under: told to whoever chooses among titles.
  * @param guide 
  * @param sameAs The id of the field it repeats.
  */
@@ -99,6 +100,10 @@ data class KbCatalogField (
     /* What it is mistaken for: told to the model, never searched. */
     @Json(name = "avoid")
     val avoid: kotlin.collections.List<kotlin.String>? = null,
+
+    /* The headings documents usually set it out under: told to whoever chooses among titles. */
+    @Json(name = "headings")
+    val headings: kotlin.collections.List<kotlin.String>? = null,
 
     @Json(name = "guide")
     val guide: kotlin.String? = null,
