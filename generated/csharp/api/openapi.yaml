@@ -5418,6 +5418,97 @@ paths:
       - knowledge
       x-chatpanel-auth: token
       x-chatpanel-since: 0.155.0
+  /v1/kb/{id}/sight:
+    get:
+      description: |
+        A PDF's pages with a table the reader is not sure of (`doubts` on a document) are shown to a model that sees, in the
+        background, and read again with both readings.
+      operationId: knowledge.sight
+      parameters:
+      - description: The base id.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KbSightResponse"
+          description: Who looks at them now.
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/Error"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: "Which model looks at a base's pages, and how many still wait for it."
+      tags:
+      - knowledge
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.270.0
+    parameters:
+    - description: The base id.
+      explode: false
+      in: path
+      name: id
+      required: true
+      schema:
+        pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+        type: string
+      style: simple
+    post:
+      description: |
+        `auto`, the default, is a model on this machine that sees, shown doubtful tables only. A model named by its id is shown
+        the base's scanned pages too (`offPicture`), and writes them out whole; what the gateway's own OCR read is held against it.
+        A page cannot be redacted: a model that runs outside this machine and network is refused (400 `leaves_machine`)
+        unless `cloud` is true, and the word holds for this base alone. `off` shows them to nobody.
+      operationId: knowledge.setSight
+      parameters:
+      - description: The base id.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/KbSight"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KbSightResponse"
+          description: Who looks at them after the change.
+        "400":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/Error"
+        "409":
+          $ref: "#/components/responses/Error"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: Name the model that looks at a base's pages.
+      tags:
+      - knowledge
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.270.0
   /v1/kb/{id}/name:
     parameters:
     - description: The base id.
@@ -11162,6 +11253,43 @@ components:
       - text
       x-chatpanel-since: 0.155.0
       nullable: true
+    KbSight:
+      example:
+        model: model
+        cloud: false
+      properties:
+        model:
+          description: "`auto`, `off`, or the id of a model that can look at a page."
+          maxLength: 200
+          type: string
+        cloud:
+          default: false
+          description: "Allow a model that runs outside this machine and network:\
+            \ the page is sent to it as it is."
+          type: boolean
+      required:
+      - model
+      x-chatpanel-since: 0.270.0
+    KbSightResponse:
+      example:
+        sight:
+          model: model
+          cloud: false
+        by: by
+        waiting: 0
+      properties:
+        sight:
+          $ref: "#/components/schemas/KbSight"
+        by:
+          description: The model that would be asked now; '' when none can.
+          type: string
+        waiting:
+          description: Pages still to be shown to it.
+          type: integer
+      required:
+      - by
+      - sight
+      - waiting
     KbInstructionsRequest:
       example:
         text: text
@@ -12554,15 +12682,25 @@ components:
             doubts:
             - 1
             - 1
+            offPicture:
+            - 4
+            - 4
+            seenPages:
+            - page: 5
+              shared: 9.965781217890562
+              witness: 9
+            - page: 5
+              shared: 9.965781217890562
+              witness: 9
             pictures: ""
-            chunks: 4
+            chunks: 6
             type: type
             source:
               kind: file
               path: path
               url: url
               name: name
-            addedAt: 5
+            addedAt: 8
             work: work
             checkedAt: 9
             validFrom: 2000-01-23
@@ -12616,15 +12754,25 @@ components:
             doubts:
             - 1
             - 1
+            offPicture:
+            - 4
+            - 4
+            seenPages:
+            - page: 5
+              shared: 9.965781217890562
+              witness: 9
+            - page: 5
+              shared: 9.965781217890562
+              witness: 9
             pictures: ""
-            chunks: 4
+            chunks: 6
             type: type
             source:
               kind: file
               path: path
               url: url
               name: name
-            addedAt: 5
+            addedAt: 8
             work: work
             checkedAt: 9
             validFrom: 2000-01-23
@@ -12652,7 +12800,7 @@ components:
             meeting: 4
             note: 7
             chat: 1
-          bytes: 9
+          bytes: 6
           dir: dir
       properties:
         changed:
@@ -13662,15 +13810,25 @@ components:
         doubts:
         - 1
         - 1
+        offPicture:
+        - 4
+        - 4
+        seenPages:
+        - page: 5
+          shared: 9.965781217890562
+          witness: 9
+        - page: 5
+          shared: 9.965781217890562
+          witness: 9
         pictures: ""
-        chunks: 4
+        chunks: 6
         type: type
         source:
           kind: file
           path: path
           url: url
           name: name
-        addedAt: 5
+        addedAt: 8
         work: work
         checkedAt: 9
         validFrom: 2000-01-23
@@ -13723,11 +13881,26 @@ components:
             \ on this machine that sees is shown them when one can answer, in the\
             \ background, and the document is read again with both readings: a table\
             \ is laid out as the model saw it only where every figure is printed on\
-            \ the page."
+            \ the page. Who that model is: knowledge.setSight."
           items:
             type: integer
           type: array
           x-chatpanel-since: 0.268.0
+          default: null
+        offPicture:
+          description: "Pages whose words were read off a picture: a scan, or a page\
+            \ whose text layer is not words."
+          items:
+            type: integer
+          type: array
+          x-chatpanel-since: 0.270.0
+          default: null
+        seenPages:
+          description: "Of them, those written out by the model the base names."
+          items:
+            $ref: "#/components/schemas/KbDocument_seenPages_inner"
+          type: array
+          x-chatpanel-since: 0.270.0
           default: null
         pictures:
           allOf:
@@ -13879,15 +14052,25 @@ components:
           doubts:
           - 1
           - 1
+          offPicture:
+          - 4
+          - 4
+          seenPages:
+          - page: 5
+            shared: 9.965781217890562
+            witness: 9
+          - page: 5
+            shared: 9.965781217890562
+            witness: 9
           pictures: ""
-          chunks: 4
+          chunks: 6
           type: type
           source:
             kind: file
             path: path
             url: url
             name: name
-          addedAt: 5
+          addedAt: 8
           work: work
           checkedAt: 9
           validFrom: 2000-01-23
@@ -13941,15 +14124,25 @@ components:
           doubts:
           - 1
           - 1
+          offPicture:
+          - 4
+          - 4
+          seenPages:
+          - page: 5
+            shared: 9.965781217890562
+            witness: 9
+          - page: 5
+            shared: 9.965781217890562
+            witness: 9
           pictures: ""
-          chunks: 4
+          chunks: 6
           type: type
           source:
             kind: file
             path: path
             url: url
             name: name
-          addedAt: 5
+          addedAt: 8
           work: work
           checkedAt: 9
           validFrom: 2000-01-23
@@ -13977,7 +14170,7 @@ components:
           meeting: 4
           note: 7
           chat: 1
-        bytes: 9
+        bytes: 6
         dir: dir
       properties:
         id:
@@ -14154,15 +14347,25 @@ components:
             doubts:
             - 1
             - 1
+            offPicture:
+            - 4
+            - 4
+            seenPages:
+            - page: 5
+              shared: 9.965781217890562
+              witness: 9
+            - page: 5
+              shared: 9.965781217890562
+              witness: 9
             pictures: ""
-            chunks: 4
+            chunks: 6
             type: type
             source:
               kind: file
               path: path
               url: url
               name: name
-            addedAt: 5
+            addedAt: 8
             work: work
             checkedAt: 9
             validFrom: 2000-01-23
@@ -14216,15 +14419,25 @@ components:
             doubts:
             - 1
             - 1
+            offPicture:
+            - 4
+            - 4
+            seenPages:
+            - page: 5
+              shared: 9.965781217890562
+              witness: 9
+            - page: 5
+              shared: 9.965781217890562
+              witness: 9
             pictures: ""
-            chunks: 4
+            chunks: 6
             type: type
             source:
               kind: file
               path: path
               url: url
               name: name
-            addedAt: 5
+            addedAt: 8
             work: work
             checkedAt: 9
             validFrom: 2000-01-23
@@ -14252,7 +14465,7 @@ components:
             meeting: 4
             note: 7
             chat: 1
-          bytes: 9
+          bytes: 6
           dir: dir
         existed: true
         ok: true
@@ -14298,15 +14511,25 @@ components:
           doubts:
           - 1
           - 1
+          offPicture:
+          - 4
+          - 4
+          seenPages:
+          - page: 5
+            shared: 9.965781217890562
+            witness: 9
+          - page: 5
+            shared: 9.965781217890562
+            witness: 9
           pictures: ""
-          chunks: 4
+          chunks: 6
           type: type
           source:
             kind: file
             path: path
             url: url
             name: name
-          addedAt: 5
+          addedAt: 8
           work: work
           checkedAt: 9
           validFrom: 2000-01-23
@@ -14360,15 +14583,25 @@ components:
           doubts:
           - 1
           - 1
+          offPicture:
+          - 4
+          - 4
+          seenPages:
+          - page: 5
+            shared: 9.965781217890562
+            witness: 9
+          - page: 5
+            shared: 9.965781217890562
+            witness: 9
           pictures: ""
-          chunks: 4
+          chunks: 6
           type: type
           source:
             kind: file
             path: path
             url: url
             name: name
-          addedAt: 5
+          addedAt: 8
           work: work
           checkedAt: 9
           validFrom: 2000-01-23
@@ -14925,15 +15158,25 @@ components:
             doubts:
             - 1
             - 1
+            offPicture:
+            - 4
+            - 4
+            seenPages:
+            - page: 5
+              shared: 9.965781217890562
+              witness: 9
+            - page: 5
+              shared: 9.965781217890562
+              witness: 9
             pictures: ""
-            chunks: 4
+            chunks: 6
             type: type
             source:
               kind: file
               path: path
               url: url
               name: name
-            addedAt: 5
+            addedAt: 8
             work: work
             checkedAt: 9
             validFrom: 2000-01-23
@@ -14987,15 +15230,25 @@ components:
             doubts:
             - 1
             - 1
+            offPicture:
+            - 4
+            - 4
+            seenPages:
+            - page: 5
+              shared: 9.965781217890562
+              witness: 9
+            - page: 5
+              shared: 9.965781217890562
+              witness: 9
             pictures: ""
-            chunks: 4
+            chunks: 6
             type: type
             source:
               kind: file
               path: path
               url: url
               name: name
-            addedAt: 5
+            addedAt: 8
             work: work
             checkedAt: 9
             validFrom: 2000-01-23
@@ -15023,7 +15276,7 @@ components:
             meeting: 4
             note: 7
             chat: 1
-          bytes: 9
+          bytes: 6
           dir: dir
         ms: 5.962133916683182
       properties:
@@ -31582,6 +31835,26 @@ components:
         default: null
       - description: comma separated
         type: string
+    KbDocument_seenPages_inner:
+      example:
+        page: 5
+        shared: 9.965781217890562
+        witness: 9
+      properties:
+        page:
+          type: integer
+        shared:
+          description: "Of the words OCR read there, the share the model's page has\
+            \ too (0 to 1)."
+          type: number
+        witness:
+          description: "How many words OCR read. With few, nothing speaks for or against\
+            \ the page."
+          type: integer
+      required:
+      - page
+      - shared
+      - witness
     KbDocument_source:
       example:
         kind: file

@@ -58,6 +58,8 @@ import net.chatpanel.sdk.model.KbScore;
 import net.chatpanel.sdk.model.KbScoreRequest;
 import net.chatpanel.sdk.model.KbSearchRequest;
 import net.chatpanel.sdk.model.KbSearchResponse;
+import net.chatpanel.sdk.model.KbSight;
+import net.chatpanel.sdk.model.KbSightResponse;
 import net.chatpanel.sdk.model.KbStatusResponse;
 import net.chatpanel.sdk.model.KbVersions;
 import net.chatpanel.sdk.model.KbWholeGraph;
@@ -687,6 +689,41 @@ public class KnowledgeApiTest {
         KbPolicy kbPolicy = null;
         KbPolicyResponse response = 
         api.knowledgeSetPolicy(id, kbPolicy);
+        
+        // TODO: test validations
+    }
+    
+    /**
+     * Name the model that looks at a base&#39;s pages.
+     *
+     * &#x60;auto&#x60;, the default, is a model on this machine that sees, shown doubtful tables only. A model named by its id is shown the base&#39;s scanned pages too (&#x60;offPicture&#x60;), and writes them out whole; what the gateway&#39;s own OCR read is held against it. A page cannot be redacted: a model that runs outside this machine and network is refused (400 &#x60;leaves_machine&#x60;) unless &#x60;cloud&#x60; is true, and the word holds for this base alone. &#x60;off&#x60; shows them to nobody. 
+     *
+     * @throws ApiException
+     *          if the Api call fails
+     */
+    @Test
+    public void knowledgeSetSightTest() throws ApiException {
+        String id = null;
+        KbSight kbSight = null;
+        KbSightResponse response = 
+        api.knowledgeSetSight(id, kbSight);
+        
+        // TODO: test validations
+    }
+    
+    /**
+     * Which model looks at a base&#39;s pages, and how many still wait for it.
+     *
+     * A PDF&#39;s pages with a table the reader is not sure of (&#x60;doubts&#x60; on a document) are shown to a model that sees, in the background, and read again with both readings. 
+     *
+     * @throws ApiException
+     *          if the Api call fails
+     */
+    @Test
+    public void knowledgeSightTest() throws ApiException {
+        String id = null;
+        KbSightResponse response = 
+        api.knowledgeSight(id);
         
         // TODO: test validations
     }

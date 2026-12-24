@@ -31,8 +31,14 @@ module ChatPanel
 
     attr_accessor :guides
 
-    # Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page.
+    # Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page. Who that model is: knowledge.setSight.
     attr_accessor :doubts
+
+    # Pages whose words were read off a picture: a scan, or a page whose text layer is not words.
+    attr_accessor :off_picture
+
+    # Of them, those written out by the model the base names.
+    attr_accessor :seen_pages
 
     attr_accessor :pictures
 
@@ -86,6 +92,8 @@ module ChatPanel
         :'tables' => :'tables',
         :'guides' => :'guides',
         :'doubts' => :'doubts',
+        :'off_picture' => :'offPicture',
+        :'seen_pages' => :'seenPages',
         :'pictures' => :'pictures',
         :'chunks' => :'chunks',
         :'type' => :'type',
@@ -126,6 +134,8 @@ module ChatPanel
         :'tables' => :'KbDocumentTables',
         :'guides' => :'Array<KbGuide>',
         :'doubts' => :'Array<Integer>',
+        :'off_picture' => :'Array<Integer>',
+        :'seen_pages' => :'Array<KbDocumentSeenPagesInner>',
         :'pictures' => :'KbDocumentPictures',
         :'chunks' => :'Integer',
         :'type' => :'String',
@@ -206,6 +216,18 @@ module ChatPanel
       if attributes.key?(:'doubts')
         if (value = attributes[:'doubts']).is_a?(Array)
           self.doubts = value
+        end
+      end
+
+      if attributes.key?(:'off_picture')
+        if (value = attributes[:'off_picture']).is_a?(Array)
+          self.off_picture = value
+        end
+      end
+
+      if attributes.key?(:'seen_pages')
+        if (value = attributes[:'seen_pages']).is_a?(Array)
+          self.seen_pages = value
         end
       end
 
@@ -404,6 +426,8 @@ module ChatPanel
           tables == o.tables &&
           guides == o.guides &&
           doubts == o.doubts &&
+          off_picture == o.off_picture &&
+          seen_pages == o.seen_pages &&
           pictures == o.pictures &&
           chunks == o.chunks &&
           type == o.type &&
@@ -431,7 +455,7 @@ module ChatPanel
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, title, pages, unread, only, tables, guides, doubts, pictures, chunks, type, source, added_at, work, checked_at, valid_from, valid_to, tags, proposed, basis, official, excluded, standing, past].hash
+      [id, title, pages, unread, only, tables, guides, doubts, off_picture, seen_pages, pictures, chunks, type, source, added_at, work, checked_at, valid_from, valid_to, tags, proposed, basis, official, excluded, standing, past].hash
     end
 
     # Builds the object from hash

@@ -3746,6 +3746,54 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/Error' }
         '409': { $ref: '#/components/responses/Error' }
+  /v1/kb/{id}/sight:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' }, description: The base id. }
+    get:
+      operationId: knowledge.sight
+      tags: [knowledge]
+      summary: Which model looks at a base's pages, and how many still wait for it.
+      description: |
+        A PDF's pages with a table the reader is not sure of (`doubts` on a document) are shown to a model that sees, in the
+        background, and read again with both readings.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.270.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      responses:
+        '200':
+          description: Who looks at them now.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KbSightResponse' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+    post:
+      operationId: knowledge.setSight
+      tags: [knowledge]
+      summary: Name the model that looks at a base's pages.
+      description: |
+        `auto`, the default, is a model on this machine that sees, shown doubtful tables only. A model named by its id is shown
+        the base's scanned pages too (`offPicture`), and writes them out whole; what the gateway's own OCR read is held against it.
+        A page cannot be redacted: a model that runs outside this machine and network is refused (400 `leaves_machine`)
+        unless `cloud` is true, and the word holds for this base alone. `off` shows them to nobody.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.270.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/KbSight' }
+      responses:
+        '200':
+          description: Who looks at them after the change.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KbSightResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
   /v1/kb/{id}/name:
     parameters:
       - { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' }, description: The base id. }
@@ -6680,6 +6728,20 @@ components:
         text: { type: string, maxLength: 4000 }
         personal: { type: string, enum: [allow, off], description: "`off`: a person's own instructions are not sent with this base." }
         at: { type: integer, format: int64, description: When they were last set (ms since the epoch). }
+    KbSight:
+      type: object
+      required: [model]
+      x-chatpanel-since: '0.270.0'
+      properties:
+        model: { type: string, maxLength: 200, description: "`auto`, `off`, or the id of a model that can look at a page." }
+        cloud: { type: boolean, default: false, description: "Allow a model that runs outside this machine and network: the page is sent to it as it is." }
+    KbSightResponse:
+      type: object
+      required: [sight, by, waiting]
+      properties:
+        sight: { $ref: '#/components/schemas/KbSight' }
+        by: { type: string, description: "The model that would be asked now; '' when none can." }
+        waiting: { type: integer, description: Pages still to be shown to it. }
     KbInstructionsRequest:
       type: object
       properties:
@@ -7106,7 +7168,23 @@ components:
           type: array
           items: { type: integer }
           x-chatpanel-since: '0.268.0'
-          description: "Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page."
+          description: "Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page. Who that model is: knowledge.setSight."
+        offPicture:
+          type: array
+          items: { type: integer }
+          x-chatpanel-since: '0.270.0'
+          description: "Pages whose words were read off a picture: a scan, or a page whose text layer is not words."
+        seenPages:
+          type: array
+          x-chatpanel-since: '0.270.0'
+          description: "Of them, those written out by the model the base names."
+          items:
+            type: object
+            required: [page, shared, witness]
+            properties:
+              page: { type: integer }
+              shared: { type: number, description: "Of the words OCR read there, the share the model's page has too (0 to 1)." }
+              witness: { type: integer, description: "How many words OCR read. With few, nothing speaks for or against the page." }
         pictures: { $ref: '#/components/schemas/KbDocumentPictures', x-chatpanel-since: '0.217.0' }
         chunks: { type: integer, description: "Passages." }
         type: { type: string }

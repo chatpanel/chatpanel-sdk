@@ -38,6 +38,8 @@ Method | HTTP request | Description
 [**knowledge_set_catalog**](KnowledgeApi.md#knowledge_set_catalog) | **POST** /v1/kb/{id}/catalog | Keep a field catalog with the base; an empty object clears it.
 [**knowledge_set_instructions**](KnowledgeApi.md#knowledge_set_instructions) | **POST** /v1/kb/{id}/instructions | Set a base's instructions — the administrator's act (this gateway's token).
 [**knowledge_set_policy**](KnowledgeApi.md#knowledge_set_policy) | **POST** /v1/kb/{id}/policy | Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it.
+[**knowledge_set_sight**](KnowledgeApi.md#knowledge_set_sight) | **POST** /v1/kb/{id}/sight | Name the model that looks at a base's pages.
+[**knowledge_sight**](KnowledgeApi.md#knowledge_sight) | **GET** /v1/kb/{id}/sight | Which model looks at a base's pages, and how many still wait for it.
 [**knowledge_status**](KnowledgeApi.md#knowledge_status) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections.
 [**knowledge_sync**](KnowledgeApi.md#knowledge_sync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone.
 [**knowledge_versions**](KnowledgeApi.md#knowledge_versions) | **GET** /v1/kb/{id}/versions | The documents that are published again and again, each with its versions and which one holds.
@@ -1057,6 +1059,67 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## knowledge_set_sight
+
+> models::KbSightResponse knowledge_set_sight(id, kb_sight)
+Name the model that looks at a base's pages.
+
+`auto`, the default, is a model on this machine that sees, shown doubtful tables only. A model named by its id is shown the base's scanned pages too (`offPicture`), and writes them out whole; what the gateway's own OCR read is held against it. A page cannot be redacted: a model that runs outside this machine and network is refused (400 `leaves_machine`) unless `cloud` is true, and the word holds for this base alone. `off` shows them to nobody. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** | The base id. | [required] |
+**kb_sight** | [**KbSight**](KbSight.md) |  | [required] |
+
+### Return type
+
+[**models::KbSightResponse**](KbSightResponse.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## knowledge_sight
+
+> models::KbSightResponse knowledge_sight(id)
+Which model looks at a base's pages, and how many still wait for it.
+
+A PDF's pages with a table the reader is not sure of (`doubts` on a document) are shown to a model that sees, in the background, and read again with both readings. 
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**id** | **String** | The base id. | [required] |
+
+### Return type
+
+[**models::KbSightResponse**](KbSightResponse.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

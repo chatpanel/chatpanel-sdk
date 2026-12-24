@@ -38,6 +38,8 @@ Method | HTTP request | Description
 [**knowledgeSetCatalog**](KnowledgeAPI.md#knowledgesetcatalog) | **POST** /v1/kb/{id}/catalog | Keep a field catalog with the base; an empty object clears it.
 [**knowledgeSetInstructions**](KnowledgeAPI.md#knowledgesetinstructions) | **POST** /v1/kb/{id}/instructions | Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token).
 [**knowledgeSetPolicy**](KnowledgeAPI.md#knowledgesetpolicy) | **POST** /v1/kb/{id}/policy | Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it.
+[**knowledgeSetSight**](KnowledgeAPI.md#knowledgesetsight) | **POST** /v1/kb/{id}/sight | Name the model that looks at a base&#39;s pages.
+[**knowledgeSight**](KnowledgeAPI.md#knowledgesight) | **GET** /v1/kb/{id}/sight | Which model looks at a base&#39;s pages, and how many still wait for it.
 [**knowledgeStatus**](KnowledgeAPI.md#knowledgestatus) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections.
 [**knowledgeSync**](KnowledgeAPI.md#knowledgesync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone.
 [**knowledgeVersions**](KnowledgeAPI.md#knowledgeversions) | **GET** /v1/kb/{id}/versions | The documents that are published again and again, each with its versions and which one holds.
@@ -1766,6 +1768,108 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **knowledgeSetSight**
+```swift
+    open class func knowledgeSetSight(id: String, kbSight: KbSight, completion: @escaping (_ data: KbSightResponse?, _ error: Error?) -> Void)
+```
+
+Name the model that looks at a base's pages.
+
+`auto`, the default, is a model on this machine that sees, shown doubtful tables only. A model named by its id is shown the base's scanned pages too (`offPicture`), and writes them out whole; what the gateway's own OCR read is held against it. A page cannot be redacted: a model that runs outside this machine and network is refused (400 `leaves_machine`) unless `cloud` is true, and the word holds for this base alone. `off` shows them to nobody. 
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ChatPanel
+
+let id = "id_example" // String | The base id.
+let kbSight = KbSight(model: "model_example", cloud: false) // KbSight | 
+
+// Name the model that looks at a base's pages.
+KnowledgeAPI.knowledgeSetSight(id: id, kbSight: kbSight) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** | The base id. | 
+ **kbSight** | [**KbSight**](KbSight.md) |  | 
+
+### Return type
+
+[**KbSightResponse**](KbSightResponse.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **knowledgeSight**
+```swift
+    open class func knowledgeSight(id: String, completion: @escaping (_ data: KbSightResponse?, _ error: Error?) -> Void)
+```
+
+Which model looks at a base's pages, and how many still wait for it.
+
+A PDF's pages with a table the reader is not sure of (`doubts` on a document) are shown to a model that sees, in the background, and read again with both readings. 
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ChatPanel
+
+let id = "id_example" // String | The base id.
+
+// Which model looks at a base's pages, and how many still wait for it.
+KnowledgeAPI.knowledgeSight(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** | The base id. | 
+
+### Return type
+
+[**KbSightResponse**](KbSightResponse.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

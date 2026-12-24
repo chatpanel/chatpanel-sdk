@@ -281,6 +281,24 @@ void main() {
       // TODO
     });
 
+    // Name the model that looks at a base's pages.
+    //
+    // `auto`, the default, is a model on this machine that sees, shown doubtful tables only. A model named by its id is shown the base's scanned pages too (`offPicture`), and writes them out whole; what the gateway's own OCR read is held against it. A page cannot be redacted: a model that runs outside this machine and network is refused (400 `leaves_machine`) unless `cloud` is true, and the word holds for this base alone. `off` shows them to nobody. 
+    //
+    //Future<KbSightResponse> knowledgeSetSight(String id, KbSight kbSight) async
+    test('test knowledgeSetSight', () async {
+      // TODO
+    });
+
+    // Which model looks at a base's pages, and how many still wait for it.
+    //
+    // A PDF's pages with a table the reader is not sure of (`doubts` on a document) are shown to a model that sees, in the background, and read again with both readings. 
+    //
+    //Future<KbSightResponse> knowledgeSight(String id) async
+    test('test knowledgeSight', () async {
+      // TODO
+    });
+
     // What a base holds — its documents, passages, notes, vectors, entities and connections.
     //
     //Future<KbStatusResponse> knowledgeStatus(String id) async

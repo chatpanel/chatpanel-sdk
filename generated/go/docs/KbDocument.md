@@ -11,7 +11,9 @@ Name | Type | Description | Notes
 **Only** | Pointer to **string** | The pages that were read, when only some were asked for. | [optional] 
 **Tables** | Pointer to [**KbDocumentTables**](KbDocumentTables.md) |  | [optional] 
 **Guides** | Pointer to [**[]KbGuide**](KbGuide.md) |  | [optional] 
-**Doubts** | Pointer to **[]int32** | Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page. | [optional] 
+**Doubts** | Pointer to **[]int32** | Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page. Who that model is: knowledge.setSight. | [optional] 
+**OffPicture** | Pointer to **[]int32** | Pages whose words were read off a picture: a scan, or a page whose text layer is not words. | [optional] 
+**SeenPages** | Pointer to [**[]KbDocumentSeenPagesInner**](KbDocumentSeenPagesInner.md) | Of them, those written out by the model the base names. | [optional] 
 **Pictures** | Pointer to [**KbDocumentPictures**](KbDocumentPictures.md) |  | [optional] 
 **Chunks** | **int32** | Passages. | 
 **Type** | Pointer to **string** |  | [optional] 
@@ -232,6 +234,56 @@ SetDoubts sets Doubts field to given value.
 `func (o *KbDocument) HasDoubts() bool`
 
 HasDoubts returns a boolean if a field has been set.
+
+### GetOffPicture
+
+`func (o *KbDocument) GetOffPicture() []int32`
+
+GetOffPicture returns the OffPicture field if non-nil, zero value otherwise.
+
+### GetOffPictureOk
+
+`func (o *KbDocument) GetOffPictureOk() (*[]int32, bool)`
+
+GetOffPictureOk returns a tuple with the OffPicture field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOffPicture
+
+`func (o *KbDocument) SetOffPicture(v []int32)`
+
+SetOffPicture sets OffPicture field to given value.
+
+### HasOffPicture
+
+`func (o *KbDocument) HasOffPicture() bool`
+
+HasOffPicture returns a boolean if a field has been set.
+
+### GetSeenPages
+
+`func (o *KbDocument) GetSeenPages() []KbDocumentSeenPagesInner`
+
+GetSeenPages returns the SeenPages field if non-nil, zero value otherwise.
+
+### GetSeenPagesOk
+
+`func (o *KbDocument) GetSeenPagesOk() (*[]KbDocumentSeenPagesInner, bool)`
+
+GetSeenPagesOk returns a tuple with the SeenPages field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSeenPages
+
+`func (o *KbDocument) SetSeenPages(v []KbDocumentSeenPagesInner)`
+
+SetSeenPages sets SeenPages field to given value.
+
+### HasSeenPages
+
+`func (o *KbDocument) HasSeenPages() bool`
+
+HasSeenPages returns a boolean if a field has been set.
 
 ### GetPictures
 

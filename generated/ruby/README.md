@@ -234,6 +234,8 @@ Class | Method | HTTP request | Description
 *ChatPanel::KnowledgeApi* | [**knowledge_set_catalog**](docs/KnowledgeApi.md#knowledge_set_catalog) | **POST** /v1/kb/{id}/catalog | Keep a field catalog with the base; an empty object clears it.
 *ChatPanel::KnowledgeApi* | [**knowledge_set_instructions**](docs/KnowledgeApi.md#knowledge_set_instructions) | **POST** /v1/kb/{id}/instructions | Set a base's instructions — the administrator's act (this gateway's token).
 *ChatPanel::KnowledgeApi* | [**knowledge_set_policy**](docs/KnowledgeApi.md#knowledge_set_policy) | **POST** /v1/kb/{id}/policy | Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it.
+*ChatPanel::KnowledgeApi* | [**knowledge_set_sight**](docs/KnowledgeApi.md#knowledge_set_sight) | **POST** /v1/kb/{id}/sight | Name the model that looks at a base's pages.
+*ChatPanel::KnowledgeApi* | [**knowledge_sight**](docs/KnowledgeApi.md#knowledge_sight) | **GET** /v1/kb/{id}/sight | Which model looks at a base's pages, and how many still wait for it.
 *ChatPanel::KnowledgeApi* | [**knowledge_status**](docs/KnowledgeApi.md#knowledge_status) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections.
 *ChatPanel::KnowledgeApi* | [**knowledge_sync**](docs/KnowledgeApi.md#knowledge_sync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone.
 *ChatPanel::KnowledgeApi* | [**knowledge_versions**](docs/KnowledgeApi.md#knowledge_versions) | **GET** /v1/kb/{id}/versions | The documents that are published again and again, each with its versions and which one holds.
@@ -543,6 +545,7 @@ Class | Method | HTTP request | Description
  - [ChatPanel::KbCreateRequest](docs/KbCreateRequest.md)
  - [ChatPanel::KbDocument](docs/KbDocument.md)
  - [ChatPanel::KbDocumentPictures](docs/KbDocumentPictures.md)
+ - [ChatPanel::KbDocumentSeenPagesInner](docs/KbDocumentSeenPagesInner.md)
  - [ChatPanel::KbDocumentSource](docs/KbDocumentSource.md)
  - [ChatPanel::KbDocumentTables](docs/KbDocumentTables.md)
  - [ChatPanel::KbDocuments](docs/KbDocuments.md)
@@ -626,6 +629,8 @@ Class | Method | HTTP request | Description
  - [ChatPanel::KbSearchRequest](docs/KbSearchRequest.md)
  - [ChatPanel::KbSearchResponse](docs/KbSearchResponse.md)
  - [ChatPanel::KbSearchResponseLanes](docs/KbSearchResponseLanes.md)
+ - [ChatPanel::KbSight](docs/KbSight.md)
+ - [ChatPanel::KbSightResponse](docs/KbSightResponse.md)
  - [ChatPanel::KbStanding](docs/KbStanding.md)
  - [ChatPanel::KbStatement](docs/KbStatement.md)
  - [ChatPanel::KbStatementNumbers](docs/KbStatementNumbers.md)

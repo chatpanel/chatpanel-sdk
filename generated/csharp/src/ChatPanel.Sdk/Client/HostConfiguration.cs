@@ -248,6 +248,7 @@ namespace ChatPanel.Sdk.Client
             _jsonOptions.Converters.Add(new KbCreateRequestJsonConverter());
             _jsonOptions.Converters.Add(new KbDocumentJsonConverter());
             _jsonOptions.Converters.Add(new KbDocumentPicturesJsonConverter());
+            _jsonOptions.Converters.Add(new KbDocumentSeenPagesInnerJsonConverter());
             _jsonOptions.Converters.Add(new KbDocumentSourceJsonConverter());
             _jsonOptions.Converters.Add(new KbDocumentTablesJsonConverter());
             _jsonOptions.Converters.Add(new KbDocumentsJsonConverter());
@@ -331,6 +332,8 @@ namespace ChatPanel.Sdk.Client
             _jsonOptions.Converters.Add(new KbSearchRequestJsonConverter());
             _jsonOptions.Converters.Add(new KbSearchResponseJsonConverter());
             _jsonOptions.Converters.Add(new KbSearchResponseLanesJsonConverter());
+            _jsonOptions.Converters.Add(new KbSightJsonConverter());
+            _jsonOptions.Converters.Add(new KbSightResponseJsonConverter());
             _jsonOptions.Converters.Add(new KbStandingJsonConverter());
             _jsonOptions.Converters.Add(new KbStatementJsonConverter());
             _jsonOptions.Converters.Add(new KbStatementNumbersJsonConverter());

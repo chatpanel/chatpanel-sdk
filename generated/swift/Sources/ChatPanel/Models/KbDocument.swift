@@ -20,8 +20,12 @@ public struct KbDocument: Sendable, Codable, Hashable {
     public var only: String?
     public var tables: KbDocumentTables?
     public var guides: [KbGuide]?
-    /** Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page. */
+    /** Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page. Who that model is: knowledge.setSight. */
     public var doubts: [Int]?
+    /** Pages whose words were read off a picture: a scan, or a page whose text layer is not words. */
+    public var offPicture: [Int]?
+    /** Of them, those written out by the model the base names. */
+    public var seenPages: [KbDocumentSeenPagesInner]?
     public var pictures: KbDocumentPictures?
     /** Passages. */
     public var chunks: Int
@@ -48,7 +52,7 @@ public struct KbDocument: Sendable, Codable, Hashable {
     /** Another version holds now, or it has ended: kept, and left out of a search that does not ask for it. */
     public var past: Bool?
 
-    public init(id: String, title: String, pages: Int, unread: Int? = nil, only: String? = nil, tables: KbDocumentTables? = nil, guides: [KbGuide]? = nil, doubts: [Int]? = nil, pictures: KbDocumentPictures? = nil, chunks: Int, type: String? = nil, source: KbDocumentSource? = nil, addedAt: Int64? = nil, work: String? = nil, checkedAt: Int64? = nil, validFrom: Date? = nil, validTo: Date? = nil, tags: [String]? = nil, proposed: Bool? = nil, basis: String? = nil, official: String? = nil, excluded: Bool? = nil, standing: KbStanding? = nil, past: Bool? = nil) {
+    public init(id: String, title: String, pages: Int, unread: Int? = nil, only: String? = nil, tables: KbDocumentTables? = nil, guides: [KbGuide]? = nil, doubts: [Int]? = nil, offPicture: [Int]? = nil, seenPages: [KbDocumentSeenPagesInner]? = nil, pictures: KbDocumentPictures? = nil, chunks: Int, type: String? = nil, source: KbDocumentSource? = nil, addedAt: Int64? = nil, work: String? = nil, checkedAt: Int64? = nil, validFrom: Date? = nil, validTo: Date? = nil, tags: [String]? = nil, proposed: Bool? = nil, basis: String? = nil, official: String? = nil, excluded: Bool? = nil, standing: KbStanding? = nil, past: Bool? = nil) {
         self.id = id
         self.title = title
         self.pages = pages
@@ -57,6 +61,8 @@ public struct KbDocument: Sendable, Codable, Hashable {
         self.tables = tables
         self.guides = guides
         self.doubts = doubts
+        self.offPicture = offPicture
+        self.seenPages = seenPages
         self.pictures = pictures
         self.chunks = chunks
         self.type = type
@@ -84,6 +90,8 @@ public struct KbDocument: Sendable, Codable, Hashable {
         case tables
         case guides
         case doubts
+        case offPicture
+        case seenPages
         case pictures
         case chunks
         case type
@@ -114,6 +122,8 @@ public struct KbDocument: Sendable, Codable, Hashable {
         try container.encodeIfPresent(tables, forKey: .tables)
         try container.encodeIfPresent(guides, forKey: .guides)
         try container.encodeIfPresent(doubts, forKey: .doubts)
+        try container.encodeIfPresent(offPicture, forKey: .offPicture)
+        try container.encodeIfPresent(seenPages, forKey: .seenPages)
         try container.encodeIfPresent(pictures, forKey: .pictures)
         try container.encode(chunks, forKey: .chunks)
         try container.encodeIfPresent(type, forKey: .type)

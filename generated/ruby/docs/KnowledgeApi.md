@@ -38,6 +38,8 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledge_set_catalog**](KnowledgeApi.md#knowledge_set_catalog) | **POST** /v1/kb/{id}/catalog | Keep a field catalog with the base; an empty object clears it. |
 | [**knowledge_set_instructions**](KnowledgeApi.md#knowledge_set_instructions) | **POST** /v1/kb/{id}/instructions | Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token). |
 | [**knowledge_set_policy**](KnowledgeApi.md#knowledge_set_policy) | **POST** /v1/kb/{id}/policy | Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it. |
+| [**knowledge_set_sight**](KnowledgeApi.md#knowledge_set_sight) | **POST** /v1/kb/{id}/sight | Name the model that looks at a base&#39;s pages. |
+| [**knowledge_sight**](KnowledgeApi.md#knowledge_sight) | **GET** /v1/kb/{id}/sight | Which model looks at a base&#39;s pages, and how many still wait for it. |
 | [**knowledge_status**](KnowledgeApi.md#knowledge_status) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections. |
 | [**knowledge_sync**](KnowledgeApi.md#knowledge_sync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone. |
 | [**knowledge_versions**](KnowledgeApi.md#knowledge_versions) | **GET** /v1/kb/{id}/versions | The documents that are published again and again, each with its versions and which one holds. |
@@ -2482,6 +2484,156 @@ end
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## knowledge_set_sight
+
+> <KbSightResponse> knowledge_set_sight(id, kb_sight)
+
+Name the model that looks at a base's pages.
+
+`auto`, the default, is a model on this machine that sees, shown doubtful tables only. A model named by its id is shown the base's scanned pages too (`offPicture`), and writes them out whole; what the gateway's own OCR read is held against it. A page cannot be redacted: a model that runs outside this machine and network is refused (400 `leaves_machine`) unless `cloud` is true, and the word holds for this base alone. `off` shows them to nobody. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::KnowledgeApi.new
+id = 'id_example' # String | The base id.
+kb_sight = ChatPanel::KbSight.new({model: 'model_example'}) # KbSight | 
+
+begin
+  # Name the model that looks at a base's pages.
+  result = api_instance.knowledge_set_sight(id, kb_sight)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_set_sight: #{e}"
+end
+```
+
+#### Using the knowledge_set_sight_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<KbSightResponse>, Integer, Hash)> knowledge_set_sight_with_http_info(id, kb_sight)
+
+```ruby
+begin
+  # Name the model that looks at a base's pages.
+  data, status_code, headers = api_instance.knowledge_set_sight_with_http_info(id, kb_sight)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <KbSightResponse>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_set_sight_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** | The base id. |  |
+| **kb_sight** | [**KbSight**](KbSight.md) |  |  |
+
+### Return type
+
+[**KbSightResponse**](KbSightResponse.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## knowledge_sight
+
+> <KbSightResponse> knowledge_sight(id)
+
+Which model looks at a base's pages, and how many still wait for it.
+
+A PDF's pages with a table the reader is not sure of (`doubts` on a document) are shown to a model that sees, in the background, and read again with both readings. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::KnowledgeApi.new
+id = 'id_example' # String | The base id.
+
+begin
+  # Which model looks at a base's pages, and how many still wait for it.
+  result = api_instance.knowledge_sight(id)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_sight: #{e}"
+end
+```
+
+#### Using the knowledge_sight_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<KbSightResponse>, Integer, Hash)> knowledge_sight_with_http_info(id)
+
+```ruby
+begin
+  # Which model looks at a base's pages, and how many still wait for it.
+  data, status_code, headers = api_instance.knowledge_sight_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <KbSightResponse>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_sight_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** | The base id. |  |
+
+### Return type
+
+[**KbSightResponse**](KbSightResponse.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 

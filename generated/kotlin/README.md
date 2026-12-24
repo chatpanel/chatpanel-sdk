@@ -191,6 +191,8 @@ All URIs are relative to *http://127.0.0.1:4320*
 | *KnowledgeApi* | [**knowledgeSetCatalog**](docs/KnowledgeApi.md#knowledgesetcatalog) | **POST** /v1/kb/{id}/catalog | Keep a field catalog with the base; an empty object clears it. |
 | *KnowledgeApi* | [**knowledgeSetInstructions**](docs/KnowledgeApi.md#knowledgesetinstructions) | **POST** /v1/kb/{id}/instructions | Set a base's instructions — the administrator's act (this gateway's token). |
 | *KnowledgeApi* | [**knowledgeSetPolicy**](docs/KnowledgeApi.md#knowledgesetpolicy) | **POST** /v1/kb/{id}/policy | Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it. |
+| *KnowledgeApi* | [**knowledgeSetSight**](docs/KnowledgeApi.md#knowledgesetsight) | **POST** /v1/kb/{id}/sight | Name the model that looks at a base's pages. |
+| *KnowledgeApi* | [**knowledgeSight**](docs/KnowledgeApi.md#knowledgesight) | **GET** /v1/kb/{id}/sight | Which model looks at a base's pages, and how many still wait for it. |
 | *KnowledgeApi* | [**knowledgeStatus**](docs/KnowledgeApi.md#knowledgestatus) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections. |
 | *KnowledgeApi* | [**knowledgeSync**](docs/KnowledgeApi.md#knowledgesync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone. |
 | *KnowledgeApi* | [**knowledgeVersions**](docs/KnowledgeApi.md#knowledgeversions) | **GET** /v1/kb/{id}/versions | The documents that are published again and again, each with its versions and which one holds. |
@@ -501,6 +503,7 @@ All URIs are relative to *http://127.0.0.1:4320*
  - [net.chatpanel.sdk.models.KbCreateRequest](docs/KbCreateRequest.md)
  - [net.chatpanel.sdk.models.KbDocument](docs/KbDocument.md)
  - [net.chatpanel.sdk.models.KbDocumentPictures](docs/KbDocumentPictures.md)
+ - [net.chatpanel.sdk.models.KbDocumentSeenPagesInner](docs/KbDocumentSeenPagesInner.md)
  - [net.chatpanel.sdk.models.KbDocumentSource](docs/KbDocumentSource.md)
  - [net.chatpanel.sdk.models.KbDocumentTables](docs/KbDocumentTables.md)
  - [net.chatpanel.sdk.models.KbDocuments](docs/KbDocuments.md)
@@ -584,6 +587,8 @@ All URIs are relative to *http://127.0.0.1:4320*
  - [net.chatpanel.sdk.models.KbSearchRequest](docs/KbSearchRequest.md)
  - [net.chatpanel.sdk.models.KbSearchResponse](docs/KbSearchResponse.md)
  - [net.chatpanel.sdk.models.KbSearchResponseLanes](docs/KbSearchResponseLanes.md)
+ - [net.chatpanel.sdk.models.KbSight](docs/KbSight.md)
+ - [net.chatpanel.sdk.models.KbSightResponse](docs/KbSightResponse.md)
  - [net.chatpanel.sdk.models.KbStanding](docs/KbStanding.md)
  - [net.chatpanel.sdk.models.KbStatement](docs/KbStatement.md)
  - [net.chatpanel.sdk.models.KbStatementNumbers](docs/KbStatementNumbers.md)

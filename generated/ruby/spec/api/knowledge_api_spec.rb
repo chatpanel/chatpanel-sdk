@@ -453,6 +453,31 @@ describe 'KnowledgeApi' do
     end
   end
 
+  # unit tests for knowledge_set_sight
+  # Name the model that looks at a base&#39;s pages.
+  # &#x60;auto&#x60;, the default, is a model on this machine that sees, shown doubtful tables only. A model named by its id is shown the base&#39;s scanned pages too (&#x60;offPicture&#x60;), and writes them out whole; what the gateway&#39;s own OCR read is held against it. A page cannot be redacted: a model that runs outside this machine and network is refused (400 &#x60;leaves_machine&#x60;) unless &#x60;cloud&#x60; is true, and the word holds for this base alone. &#x60;off&#x60; shows them to nobody. 
+  # @param id The base id.
+  # @param kb_sight 
+  # @param [Hash] opts the optional parameters
+  # @return [KbSightResponse]
+  describe 'knowledge_set_sight test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for knowledge_sight
+  # Which model looks at a base&#39;s pages, and how many still wait for it.
+  # A PDF&#39;s pages with a table the reader is not sure of (&#x60;doubts&#x60; on a document) are shown to a model that sees, in the background, and read again with both readings. 
+  # @param id The base id.
+  # @param [Hash] opts the optional parameters
+  # @return [KbSightResponse]
+  describe 'knowledge_sight test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   # unit tests for knowledge_status
   # What a base holds — its documents, passages, notes, vectors, entities and connections.
   # @param id The base id.

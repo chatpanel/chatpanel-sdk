@@ -176,6 +176,12 @@ class KnowledgeApi
         'knowledgeSetPolicy' => [
             'application/json',
         ],
+        'knowledgeSetSight' => [
+            'application/json',
+        ],
+        'knowledgeSight' => [
+            'application/json',
+        ],
         'knowledgeStatus' => [
             'application/json',
         ],
@@ -11419,6 +11425,681 @@ class KnowledgeApi
         $query = ObjectSerializer::buildQuery($queryParams);
         return new Request(
             'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation knowledgeSetSight
+     *
+     * Name the model that looks at a base&#39;s pages.
+     *
+     * @param  string $id The base id. (required)
+     * @param  \ChatPanelSdk\Model\KbSight $kb_sight kb_sight (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['knowledgeSetSight'] to see the possible values for this operation
+     *
+     * @throws \ChatPanelSdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \ChatPanelSdk\Model\KbSightResponse|\ChatPanelSdk\Model\ErrorResponse|\ChatPanelSdk\Model\ErrorResponse|\ChatPanelSdk\Model\ErrorResponse|\ChatPanelSdk\Model\ErrorResponse
+     */
+    public function knowledgeSetSight($id, $kb_sight, string $contentType = self::contentTypes['knowledgeSetSight'][0])
+    {
+        list($response) = $this->knowledgeSetSightWithHttpInfo($id, $kb_sight, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation knowledgeSetSightWithHttpInfo
+     *
+     * Name the model that looks at a base&#39;s pages.
+     *
+     * @param  string $id The base id. (required)
+     * @param  \ChatPanelSdk\Model\KbSight $kb_sight (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['knowledgeSetSight'] to see the possible values for this operation
+     *
+     * @throws \ChatPanelSdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \ChatPanelSdk\Model\KbSightResponse|\ChatPanelSdk\Model\ErrorResponse|\ChatPanelSdk\Model\ErrorResponse|\ChatPanelSdk\Model\ErrorResponse|\ChatPanelSdk\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function knowledgeSetSightWithHttpInfo($id, $kb_sight, string $contentType = self::contentTypes['knowledgeSetSight'][0])
+    {
+        $request = $this->knowledgeSetSightRequest($id, $kb_sight, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\ChatPanelSdk\Model\KbSightResponse',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\ChatPanelSdk\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\ChatPanelSdk\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\ChatPanelSdk\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\ChatPanelSdk\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\ChatPanelSdk\Model\KbSightResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ChatPanelSdk\Model\KbSightResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ChatPanelSdk\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ChatPanelSdk\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ChatPanelSdk\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ChatPanelSdk\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation knowledgeSetSightAsync
+     *
+     * Name the model that looks at a base&#39;s pages.
+     *
+     * @param  string $id The base id. (required)
+     * @param  \ChatPanelSdk\Model\KbSight $kb_sight (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['knowledgeSetSight'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function knowledgeSetSightAsync($id, $kb_sight, string $contentType = self::contentTypes['knowledgeSetSight'][0])
+    {
+        return $this->knowledgeSetSightAsyncWithHttpInfo($id, $kb_sight, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation knowledgeSetSightAsyncWithHttpInfo
+     *
+     * Name the model that looks at a base&#39;s pages.
+     *
+     * @param  string $id The base id. (required)
+     * @param  \ChatPanelSdk\Model\KbSight $kb_sight (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['knowledgeSetSight'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function knowledgeSetSightAsyncWithHttpInfo($id, $kb_sight, string $contentType = self::contentTypes['knowledgeSetSight'][0])
+    {
+        $returnType = '\ChatPanelSdk\Model\KbSightResponse';
+        $request = $this->knowledgeSetSightRequest($id, $kb_sight, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'knowledgeSetSight'
+     *
+     * @param  string $id The base id. (required)
+     * @param  \ChatPanelSdk\Model\KbSight $kb_sight (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['knowledgeSetSight'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function knowledgeSetSightRequest($id, $kb_sight, string $contentType = self::contentTypes['knowledgeSetSight'][0])
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling knowledgeSetSight'
+            );
+        }
+        if (!preg_match("/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/", $id)) {
+            throw new \InvalidArgumentException("invalid value for \"id\" when calling KnowledgeApi.knowledgeSetSight, must conform to the pattern /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.");
+        }
+        
+        // verify the required parameter 'kb_sight' is set
+        if ($kb_sight === null || (is_array($kb_sight) && count($kb_sight) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $kb_sight when calling knowledgeSetSight'
+            );
+        }
+
+
+        $resourcePath = '/v1/kb/{id}/sight';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($kb_sight)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($kb_sight), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $kb_sight;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('X-ChatPanel-Token');
+        if ($apiKey !== null) {
+            $headers['X-ChatPanel-Token'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation knowledgeSight
+     *
+     * Which model looks at a base&#39;s pages, and how many still wait for it.
+     *
+     * @param  string $id The base id. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['knowledgeSight'] to see the possible values for this operation
+     *
+     * @throws \ChatPanelSdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \ChatPanelSdk\Model\KbSightResponse|\ChatPanelSdk\Model\ErrorResponse|\ChatPanelSdk\Model\ErrorResponse
+     */
+    public function knowledgeSight($id, string $contentType = self::contentTypes['knowledgeSight'][0])
+    {
+        list($response) = $this->knowledgeSightWithHttpInfo($id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation knowledgeSightWithHttpInfo
+     *
+     * Which model looks at a base&#39;s pages, and how many still wait for it.
+     *
+     * @param  string $id The base id. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['knowledgeSight'] to see the possible values for this operation
+     *
+     * @throws \ChatPanelSdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \ChatPanelSdk\Model\KbSightResponse|\ChatPanelSdk\Model\ErrorResponse|\ChatPanelSdk\Model\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function knowledgeSightWithHttpInfo($id, string $contentType = self::contentTypes['knowledgeSight'][0])
+    {
+        $request = $this->knowledgeSightRequest($id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\ChatPanelSdk\Model\KbSightResponse',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\ChatPanelSdk\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\ChatPanelSdk\Model\ErrorResponse',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\ChatPanelSdk\Model\KbSightResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ChatPanelSdk\Model\KbSightResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ChatPanelSdk\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ChatPanelSdk\Model\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation knowledgeSightAsync
+     *
+     * Which model looks at a base&#39;s pages, and how many still wait for it.
+     *
+     * @param  string $id The base id. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['knowledgeSight'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function knowledgeSightAsync($id, string $contentType = self::contentTypes['knowledgeSight'][0])
+    {
+        return $this->knowledgeSightAsyncWithHttpInfo($id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation knowledgeSightAsyncWithHttpInfo
+     *
+     * Which model looks at a base&#39;s pages, and how many still wait for it.
+     *
+     * @param  string $id The base id. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['knowledgeSight'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function knowledgeSightAsyncWithHttpInfo($id, string $contentType = self::contentTypes['knowledgeSight'][0])
+    {
+        $returnType = '\ChatPanelSdk\Model\KbSightResponse';
+        $request = $this->knowledgeSightRequest($id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'knowledgeSight'
+     *
+     * @param  string $id The base id. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['knowledgeSight'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function knowledgeSightRequest($id, string $contentType = self::contentTypes['knowledgeSight'][0])
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling knowledgeSight'
+            );
+        }
+        if (!preg_match("/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/", $id)) {
+            throw new \InvalidArgumentException("invalid value for \"id\" when calling KnowledgeApi.knowledgeSight, must conform to the pattern /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.");
+        }
+        
+
+        $resourcePath = '/v1/kb/{id}/sight';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('X-ChatPanel-Token');
+        if ($apiKey !== null) {
+            $headers['X-ChatPanel-Token'] = $apiKey;
+        }
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

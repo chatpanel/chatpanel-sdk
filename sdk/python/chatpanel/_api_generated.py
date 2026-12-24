@@ -150,6 +150,8 @@ OPERATIONS: Dict[str, Operation] = {
     "knowledge.setAccess": Operation(id="knowledge.setAccess", method="POST", path="/v1/kb/{id}/access", auth="token", since="0.101.1", stream=None, path_params=("id",), query_params=()),
     "knowledge.instructions": Operation(id="knowledge.instructions", method="GET", path="/v1/kb/{id}/instructions", auth="open", since="0.155.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.setInstructions": Operation(id="knowledge.setInstructions", method="POST", path="/v1/kb/{id}/instructions", auth="token", since="0.155.0", stream=None, path_params=("id",), query_params=()),
+    "knowledge.sight": Operation(id="knowledge.sight", method="GET", path="/v1/kb/{id}/sight", auth="token", since="0.270.0", stream=None, path_params=("id",), query_params=()),
+    "knowledge.setSight": Operation(id="knowledge.setSight", method="POST", path="/v1/kb/{id}/sight", auth="token", since="0.270.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.rename": Operation(id="knowledge.rename", method="POST", path="/v1/kb/{id}/name", auth="token", since="0.170.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.embed": Operation(id="knowledge.embed", method="POST", path="/v1/kb/{id}/embed", auth="open", since="0.101.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.sync": Operation(id="knowledge.sync", method="POST", path="/v1/kb/{id}/sync", auth="token", since="0.142.0", stream=None, path_params=("id",), query_params=()),
@@ -957,6 +959,14 @@ class KnowledgeApi:
     def set_instructions(self, id: str, body: "T.KbInstructionsRequest", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbInstructionsResponse":
         """Set a base's instructions — the administrator's act (this gateway's token). Either part may be sent alone: `text` ('' clears it, at most 4000 characters) and `personal` (`allow`, the default, or `off` — a person's own instructions are then not sent with this base). A member of a hosted gateway cannot change them. A team base copied from its bucket answers 409 `read_only`: its builder sets them. — Requires the gateway token. Gateway 0.155.0+."""
         return self._rt.request(OPERATIONS["knowledge.setInstructions"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def sight(self, id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbSightResponse":
+        """Which model looks at a base's pages, and how many still wait for it. A PDF's pages with a table the reader is not sure of (`doubts` on a document) are shown to a model that sees, in the background, and read again with both readings. — Requires the gateway token. Gateway 0.270.0+."""
+        return self._rt.request(OPERATIONS["knowledge.sight"], path={"id": id}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def set_sight(self, id: str, body: "T.KbSight", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbSightResponse":
+        """Name the model that looks at a base's pages. `auto`, the default, is a model on this machine that sees, shown doubtful tables only. A model named by its id is shown the base's scanned pages too (`offPicture`), and writes them out whole; what the gateway's own OCR read is held against it. A page cannot be redacted: a model that runs outside this machine and network is refused (400 `leaves_machine`) unless `cloud` is true, and the word holds for this base alone. `off` shows them to nobody. — Requires the gateway token. Gateway 0.270.0+."""
+        return self._rt.request(OPERATIONS["knowledge.setSight"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
 
     def rename(self, id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbStatusResponse":
         """Rename a base — the owner's act (this gateway's token). The name is what a person calls the base (`@name` in a chat); a base made from an uploaded file starts with the file's name. Whitespace is collapsed; 1–120 characters. The id never changes, so binders, chats and agent grants keep pointing at the base. A team base answers 409 `read_only`: its name is its bucket's. — Requires the gateway token. Gateway 0.170.0+."""

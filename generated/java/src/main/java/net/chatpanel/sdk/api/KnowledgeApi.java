@@ -62,6 +62,8 @@ import net.chatpanel.sdk.model.KbScore;
 import net.chatpanel.sdk.model.KbScoreRequest;
 import net.chatpanel.sdk.model.KbSearchRequest;
 import net.chatpanel.sdk.model.KbSearchResponse;
+import net.chatpanel.sdk.model.KbSight;
+import net.chatpanel.sdk.model.KbSightResponse;
 import net.chatpanel.sdk.model.KbStatusResponse;
 import net.chatpanel.sdk.model.KbVersions;
 import net.chatpanel.sdk.model.KbWholeGraph;
@@ -4608,6 +4610,256 @@ public class KnowledgeApi {
     } catch (IOException e) {
       throw new ApiException(e);
     }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Name the model that looks at a base&#39;s pages.
+   * &#x60;auto&#x60;, the default, is a model on this machine that sees, shown doubtful tables only. A model named by its id is shown the base&#39;s scanned pages too (&#x60;offPicture&#x60;), and writes them out whole; what the gateway&#39;s own OCR read is held against it. A page cannot be redacted: a model that runs outside this machine and network is refused (400 &#x60;leaves_machine&#x60;) unless &#x60;cloud&#x60; is true, and the word holds for this base alone. &#x60;off&#x60; shows them to nobody. 
+   * @param id The base id. (required)
+   * @param kbSight  (required)
+   * @return KbSightResponse
+   * @throws ApiException if fails to make API call
+   */
+  public KbSightResponse knowledgeSetSight(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull KbSight kbSight) throws ApiException {
+    return knowledgeSetSight(id, kbSight, null);
+  }
+
+  /**
+   * Name the model that looks at a base&#39;s pages.
+   * &#x60;auto&#x60;, the default, is a model on this machine that sees, shown doubtful tables only. A model named by its id is shown the base&#39;s scanned pages too (&#x60;offPicture&#x60;), and writes them out whole; what the gateway&#39;s own OCR read is held against it. A page cannot be redacted: a model that runs outside this machine and network is refused (400 &#x60;leaves_machine&#x60;) unless &#x60;cloud&#x60; is true, and the word holds for this base alone. &#x60;off&#x60; shows them to nobody. 
+   * @param id The base id. (required)
+   * @param kbSight  (required)
+   * @param headers Optional headers to include in the request
+   * @return KbSightResponse
+   * @throws ApiException if fails to make API call
+   */
+  public KbSightResponse knowledgeSetSight(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull KbSight kbSight, Map<String, String> headers) throws ApiException {
+    ApiResponse<KbSightResponse> localVarResponse = knowledgeSetSightWithHttpInfo(id, kbSight, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Name the model that looks at a base&#39;s pages.
+   * &#x60;auto&#x60;, the default, is a model on this machine that sees, shown doubtful tables only. A model named by its id is shown the base&#39;s scanned pages too (&#x60;offPicture&#x60;), and writes them out whole; what the gateway&#39;s own OCR read is held against it. A page cannot be redacted: a model that runs outside this machine and network is refused (400 &#x60;leaves_machine&#x60;) unless &#x60;cloud&#x60; is true, and the word holds for this base alone. &#x60;off&#x60; shows them to nobody. 
+   * @param id The base id. (required)
+   * @param kbSight  (required)
+   * @return ApiResponse&lt;KbSightResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<KbSightResponse> knowledgeSetSightWithHttpInfo(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull KbSight kbSight) throws ApiException {
+    return knowledgeSetSightWithHttpInfo(id, kbSight, null);
+  }
+
+  /**
+   * Name the model that looks at a base&#39;s pages.
+   * &#x60;auto&#x60;, the default, is a model on this machine that sees, shown doubtful tables only. A model named by its id is shown the base&#39;s scanned pages too (&#x60;offPicture&#x60;), and writes them out whole; what the gateway&#39;s own OCR read is held against it. A page cannot be redacted: a model that runs outside this machine and network is refused (400 &#x60;leaves_machine&#x60;) unless &#x60;cloud&#x60; is true, and the word holds for this base alone. &#x60;off&#x60; shows them to nobody. 
+   * @param id The base id. (required)
+   * @param kbSight  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;KbSightResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<KbSightResponse> knowledgeSetSightWithHttpInfo(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull KbSight kbSight, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = knowledgeSetSightRequestBuilder(id, kbSight, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("knowledgeSetSight", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<KbSightResponse>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        KbSightResponse responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<KbSightResponse>() {});
+        
+
+        return new ApiResponse<KbSightResponse>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder knowledgeSetSightRequestBuilder(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull KbSight kbSight, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling knowledgeSetSight");
+    }
+    // verify the required parameter 'kbSight' is set
+    if (kbSight == null) {
+      throw new ApiException(400, "Missing the required parameter 'kbSight' when calling knowledgeSetSight");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/v1/kb/{id}/sight"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(kbSight);
+      localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Which model looks at a base&#39;s pages, and how many still wait for it.
+   * A PDF&#39;s pages with a table the reader is not sure of (&#x60;doubts&#x60; on a document) are shown to a model that sees, in the background, and read again with both readings. 
+   * @param id The base id. (required)
+   * @return KbSightResponse
+   * @throws ApiException if fails to make API call
+   */
+  public KbSightResponse knowledgeSight(@jakarta.annotation.Nonnull String id) throws ApiException {
+    return knowledgeSight(id, null);
+  }
+
+  /**
+   * Which model looks at a base&#39;s pages, and how many still wait for it.
+   * A PDF&#39;s pages with a table the reader is not sure of (&#x60;doubts&#x60; on a document) are shown to a model that sees, in the background, and read again with both readings. 
+   * @param id The base id. (required)
+   * @param headers Optional headers to include in the request
+   * @return KbSightResponse
+   * @throws ApiException if fails to make API call
+   */
+  public KbSightResponse knowledgeSight(@jakarta.annotation.Nonnull String id, Map<String, String> headers) throws ApiException {
+    ApiResponse<KbSightResponse> localVarResponse = knowledgeSightWithHttpInfo(id, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Which model looks at a base&#39;s pages, and how many still wait for it.
+   * A PDF&#39;s pages with a table the reader is not sure of (&#x60;doubts&#x60; on a document) are shown to a model that sees, in the background, and read again with both readings. 
+   * @param id The base id. (required)
+   * @return ApiResponse&lt;KbSightResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<KbSightResponse> knowledgeSightWithHttpInfo(@jakarta.annotation.Nonnull String id) throws ApiException {
+    return knowledgeSightWithHttpInfo(id, null);
+  }
+
+  /**
+   * Which model looks at a base&#39;s pages, and how many still wait for it.
+   * A PDF&#39;s pages with a table the reader is not sure of (&#x60;doubts&#x60; on a document) are shown to a model that sees, in the background, and read again with both readings. 
+   * @param id The base id. (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;KbSightResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<KbSightResponse> knowledgeSightWithHttpInfo(@jakarta.annotation.Nonnull String id, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = knowledgeSightRequestBuilder(id, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("knowledgeSight", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<KbSightResponse>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        KbSightResponse responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<KbSightResponse>() {});
+        
+
+        return new ApiResponse<KbSightResponse>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder knowledgeSightRequestBuilder(@jakarta.annotation.Nonnull String id, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling knowledgeSight");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/v1/kb/{id}/sight"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }

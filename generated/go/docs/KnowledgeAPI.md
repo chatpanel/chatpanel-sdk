@@ -38,6 +38,8 @@ Method | HTTP request | Description
 [**KnowledgeSetCatalog**](KnowledgeAPI.md#KnowledgeSetCatalog) | **Post** /v1/kb/{id}/catalog | Keep a field catalog with the base; an empty object clears it.
 [**KnowledgeSetInstructions**](KnowledgeAPI.md#KnowledgeSetInstructions) | **Post** /v1/kb/{id}/instructions | Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token).
 [**KnowledgeSetPolicy**](KnowledgeAPI.md#KnowledgeSetPolicy) | **Post** /v1/kb/{id}/policy | Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it.
+[**KnowledgeSetSight**](KnowledgeAPI.md#KnowledgeSetSight) | **Post** /v1/kb/{id}/sight | Name the model that looks at a base&#39;s pages.
+[**KnowledgeSight**](KnowledgeAPI.md#KnowledgeSight) | **Get** /v1/kb/{id}/sight | Which model looks at a base&#39;s pages, and how many still wait for it.
 [**KnowledgeStatus**](KnowledgeAPI.md#KnowledgeStatus) | **Get** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections.
 [**KnowledgeSync**](KnowledgeAPI.md#KnowledgeSync) | **Post** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone.
 [**KnowledgeVersions**](KnowledgeAPI.md#KnowledgeVersions) | **Get** /v1/kb/{id}/versions | The documents that are published again and again, each with its versions and which one holds.
@@ -2440,6 +2442,148 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## KnowledgeSetSight
+
+> KbSightResponse KnowledgeSetSight(ctx, id).KbSight(kbSight).Execute()
+
+Name the model that looks at a base's pages.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	id := "id_example" // string | The base id.
+	kbSight := *openapiclient.NewKbSight("Model_example") // KbSight | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.KnowledgeAPI.KnowledgeSetSight(context.Background(), id).KbSight(kbSight).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `KnowledgeAPI.KnowledgeSetSight``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `KnowledgeSetSight`: KbSightResponse
+	fmt.Fprintf(os.Stdout, "Response from `KnowledgeAPI.KnowledgeSetSight`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | The base id. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiKnowledgeSetSightRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **kbSight** | [**KbSight**](KbSight.md) |  | 
+
+### Return type
+
+[**KbSightResponse**](KbSightResponse.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## KnowledgeSight
+
+> KbSightResponse KnowledgeSight(ctx, id).Execute()
+
+Which model looks at a base's pages, and how many still wait for it.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	id := "id_example" // string | The base id.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.KnowledgeAPI.KnowledgeSight(context.Background(), id).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `KnowledgeAPI.KnowledgeSight``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `KnowledgeSight`: KbSightResponse
+	fmt.Fprintf(os.Stdout, "Response from `KnowledgeAPI.KnowledgeSight`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | The base id. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiKnowledgeSightRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**KbSightResponse**](KbSightResponse.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

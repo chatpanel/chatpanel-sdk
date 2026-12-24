@@ -219,6 +219,7 @@ import 'package:chatpanel/src/model/kb_changes_schema_changed_inner.dart';
 import 'package:chatpanel/src/model/kb_create_request.dart';
 import 'package:chatpanel/src/model/kb_document.dart';
 import 'package:chatpanel/src/model/kb_document_pictures.dart';
+import 'package:chatpanel/src/model/kb_document_seen_pages_inner.dart';
 import 'package:chatpanel/src/model/kb_document_source.dart';
 import 'package:chatpanel/src/model/kb_document_tables.dart';
 import 'package:chatpanel/src/model/kb_documents.dart';
@@ -302,6 +303,8 @@ import 'package:chatpanel/src/model/kb_score_rows_inner.dart';
 import 'package:chatpanel/src/model/kb_search_request.dart';
 import 'package:chatpanel/src/model/kb_search_response.dart';
 import 'package:chatpanel/src/model/kb_search_response_lanes.dart';
+import 'package:chatpanel/src/model/kb_sight.dart';
+import 'package:chatpanel/src/model/kb_sight_response.dart';
 import 'package:chatpanel/src/model/kb_standing.dart';
 import 'package:chatpanel/src/model/kb_statement.dart';
 import 'package:chatpanel/src/model/kb_statement_numbers.dart';
@@ -731,6 +734,7 @@ part 'serializers.g.dart';
   KbCreateRequest,
   KbDocument,
   KbDocumentPictures,
+  KbDocumentSeenPagesInner,
   KbDocumentSource,
   KbDocumentTables,
   KbDocuments,
@@ -814,6 +818,8 @@ part 'serializers.g.dart';
   KbSearchRequest,
   KbSearchResponse,
   KbSearchResponseLanes,
+  KbSight,
+  KbSightResponse,
   KbStanding,
   KbStatement,
   KbStatementNumbers,
@@ -1055,6 +1061,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ResearchResponseReadInnerSpeakersInner)]),
         () => ListBuilder<ResearchResponseReadInnerSpeakersInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbDocumentSeenPagesInner)]),
+        () => ListBuilder<KbDocumentSeenPagesInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbWordCount)]),

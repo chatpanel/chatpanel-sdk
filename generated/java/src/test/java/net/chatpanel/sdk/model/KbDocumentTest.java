@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import net.chatpanel.sdk.model.KbDocumentPictures;
+import net.chatpanel.sdk.model.KbDocumentSeenPagesInner;
 import net.chatpanel.sdk.model.KbDocumentSource;
 import net.chatpanel.sdk.model.KbDocumentTables;
 import net.chatpanel.sdk.model.KbGuide;
@@ -107,6 +108,22 @@ class KbDocumentTest {
     @Test
     void doubtsTest() {
         // TODO: test doubts
+    }
+
+    /**
+     * Test the property 'offPicture'
+     */
+    @Test
+    void offPictureTest() {
+        // TODO: test offPicture
+    }
+
+    /**
+     * Test the property 'seenPages'
+     */
+    @Test
+    void seenPagesTest() {
+        // TODO: test seenPages
     }
 
     /**

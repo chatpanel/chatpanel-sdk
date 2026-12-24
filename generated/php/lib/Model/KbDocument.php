@@ -65,6 +65,8 @@ class KbDocument implements ModelInterface, ArrayAccess, \JsonSerializable
         'tables' => '\ChatPanelSdk\Model\KbDocumentTables',
         'guides' => '\ChatPanelSdk\Model\KbGuide[]',
         'doubts' => 'int[]',
+        'off_picture' => 'int[]',
+        'seen_pages' => '\ChatPanelSdk\Model\KbDocumentSeenPagesInner[]',
         'pictures' => '\ChatPanelSdk\Model\KbDocumentPictures',
         'chunks' => 'int',
         'type' => 'string',
@@ -99,6 +101,8 @@ class KbDocument implements ModelInterface, ArrayAccess, \JsonSerializable
         'tables' => null,
         'guides' => null,
         'doubts' => null,
+        'off_picture' => null,
+        'seen_pages' => null,
         'pictures' => null,
         'chunks' => null,
         'type' => null,
@@ -131,6 +135,8 @@ class KbDocument implements ModelInterface, ArrayAccess, \JsonSerializable
         'tables' => false,
         'guides' => false,
         'doubts' => false,
+        'off_picture' => false,
+        'seen_pages' => false,
         'pictures' => false,
         'chunks' => false,
         'type' => false,
@@ -243,6 +249,8 @@ class KbDocument implements ModelInterface, ArrayAccess, \JsonSerializable
         'tables' => 'tables',
         'guides' => 'guides',
         'doubts' => 'doubts',
+        'off_picture' => 'offPicture',
+        'seen_pages' => 'seenPages',
         'pictures' => 'pictures',
         'chunks' => 'chunks',
         'type' => 'type',
@@ -275,6 +283,8 @@ class KbDocument implements ModelInterface, ArrayAccess, \JsonSerializable
         'tables' => 'setTables',
         'guides' => 'setGuides',
         'doubts' => 'setDoubts',
+        'off_picture' => 'setOffPicture',
+        'seen_pages' => 'setSeenPages',
         'pictures' => 'setPictures',
         'chunks' => 'setChunks',
         'type' => 'setType',
@@ -307,6 +317,8 @@ class KbDocument implements ModelInterface, ArrayAccess, \JsonSerializable
         'tables' => 'getTables',
         'guides' => 'getGuides',
         'doubts' => 'getDoubts',
+        'off_picture' => 'getOffPicture',
+        'seen_pages' => 'getSeenPages',
         'pictures' => 'getPictures',
         'chunks' => 'getChunks',
         'type' => 'getType',
@@ -390,6 +402,8 @@ class KbDocument implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('tables', $data ?? [], null);
         $this->setIfExists('guides', $data ?? [], null);
         $this->setIfExists('doubts', $data ?? [], null);
+        $this->setIfExists('off_picture', $data ?? [], null);
+        $this->setIfExists('seen_pages', $data ?? [], null);
         $this->setIfExists('pictures', $data ?? [], null);
         $this->setIfExists('chunks', $data ?? [], null);
         $this->setIfExists('type', $data ?? [], null);
@@ -672,7 +686,7 @@ class KbDocument implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets doubts
      *
-     * @param int[]|null $doubts Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page.
+     * @param int[]|null $doubts Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page. Who that model is: knowledge.setSight.
      *
      * @return self
      */
@@ -682,6 +696,60 @@ class KbDocument implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable doubts cannot be null');
         }
         $this->container['doubts'] = $doubts;
+
+        return $this;
+    }
+
+    /**
+     * Gets off_picture
+     *
+     * @return int[]|null
+     */
+    public function getOffPicture()
+    {
+        return $this->container['off_picture'];
+    }
+
+    /**
+     * Sets off_picture
+     *
+     * @param int[]|null $off_picture Pages whose words were read off a picture: a scan, or a page whose text layer is not words.
+     *
+     * @return self
+     */
+    public function setOffPicture($off_picture)
+    {
+        if (is_null($off_picture)) {
+            throw new \InvalidArgumentException('non-nullable off_picture cannot be null');
+        }
+        $this->container['off_picture'] = $off_picture;
+
+        return $this;
+    }
+
+    /**
+     * Gets seen_pages
+     *
+     * @return \ChatPanelSdk\Model\KbDocumentSeenPagesInner[]|null
+     */
+    public function getSeenPages()
+    {
+        return $this->container['seen_pages'];
+    }
+
+    /**
+     * Sets seen_pages
+     *
+     * @param \ChatPanelSdk\Model\KbDocumentSeenPagesInner[]|null $seen_pages Of them, those written out by the model the base names.
+     *
+     * @return self
+     */
+    public function setSeenPages($seen_pages)
+    {
+        if (is_null($seen_pages)) {
+            throw new \InvalidArgumentException('non-nullable seen_pages cannot be null');
+        }
+        $this->container['seen_pages'] = $seen_pages;
 
         return $this;
     }

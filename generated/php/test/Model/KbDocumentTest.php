@@ -152,6 +152,24 @@ class KbDocumentTest extends TestCase
     }
 
     /**
+     * Test attribute "off_picture"
+     */
+    public function testPropertyOffPicture()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "seen_pages"
+     */
+    public function testPropertySeenPages()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "pictures"
      */
     public function testPropertyPictures()

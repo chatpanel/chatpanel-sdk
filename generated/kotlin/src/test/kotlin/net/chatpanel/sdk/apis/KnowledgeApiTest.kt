@@ -71,6 +71,8 @@ import net.chatpanel.sdk.models.KbScore
 import net.chatpanel.sdk.models.KbScoreRequest
 import net.chatpanel.sdk.models.KbSearchRequest
 import net.chatpanel.sdk.models.KbSearchResponse
+import net.chatpanel.sdk.models.KbSight
+import net.chatpanel.sdk.models.KbSightResponse
 import net.chatpanel.sdk.models.KbStatusResponse
 import net.chatpanel.sdk.models.KbVersions
 import net.chatpanel.sdk.models.KbWholeGraph
@@ -381,6 +383,23 @@ class KnowledgeApiTest : ShouldSpec() {
             //val id : kotlin.String = id_example // kotlin.String | The base id.
             //val kbPolicy : KbPolicy =  // KbPolicy | 
             //val result : KbPolicyResponse = apiInstance.knowledgeSetPolicy(id, kbPolicy)
+            //result shouldBe ("TODO")
+        }
+
+        // to test knowledgeSetSight
+        should("test knowledgeSetSight") {
+            // uncomment below to test knowledgeSetSight
+            //val id : kotlin.String = id_example // kotlin.String | The base id.
+            //val kbSight : KbSight =  // KbSight | 
+            //val result : KbSightResponse = apiInstance.knowledgeSetSight(id, kbSight)
+            //result shouldBe ("TODO")
+        }
+
+        // to test knowledgeSight
+        should("test knowledgeSight") {
+            // uncomment below to test knowledgeSight
+            //val id : kotlin.String = id_example // kotlin.String | The base id.
+            //val result : KbSightResponse = apiInstance.knowledgeSight(id)
             //result shouldBe ("TODO")
         }
 

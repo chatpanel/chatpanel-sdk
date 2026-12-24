@@ -29,6 +29,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import net.chatpanel.sdk.model.KbDocumentPictures;
+import net.chatpanel.sdk.model.KbDocumentSeenPagesInner;
 import net.chatpanel.sdk.model.KbDocumentSource;
 import net.chatpanel.sdk.model.KbDocumentTables;
 import net.chatpanel.sdk.model.KbGuide;
@@ -49,6 +50,8 @@ import net.chatpanel.sdk.ApiClient;
   KbDocument.JSON_PROPERTY_TABLES,
   KbDocument.JSON_PROPERTY_GUIDES,
   KbDocument.JSON_PROPERTY_DOUBTS,
+  KbDocument.JSON_PROPERTY_OFF_PICTURE,
+  KbDocument.JSON_PROPERTY_SEEN_PAGES,
   KbDocument.JSON_PROPERTY_PICTURES,
   KbDocument.JSON_PROPERTY_CHUNKS,
   KbDocument.JSON_PROPERTY_TYPE,
@@ -99,6 +102,14 @@ public class KbDocument {
   public static final String JSON_PROPERTY_DOUBTS = "doubts";
   @jakarta.annotation.Nullable
   private List<Integer> doubts = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_OFF_PICTURE = "offPicture";
+  @jakarta.annotation.Nullable
+  private List<Integer> offPicture = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_SEEN_PAGES = "seenPages";
+  @jakarta.annotation.Nullable
+  private List<KbDocumentSeenPagesInner> seenPages = new ArrayList<>();
 
   public static final String JSON_PROPERTY_PICTURES = "pictures";
   @jakarta.annotation.Nullable
@@ -357,7 +368,7 @@ public class KbDocument {
   }
 
   /**
-   * Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page.
+   * Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page. Who that model is: knowledge.setSight.
    * @return doubts
    */
   @jakarta.annotation.Nullable
@@ -372,6 +383,70 @@ public class KbDocument {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setDoubts(@jakarta.annotation.Nullable List<Integer> doubts) {
     this.doubts = doubts;
+  }
+
+
+  public KbDocument offPicture(@jakarta.annotation.Nullable List<Integer> offPicture) {
+    this.offPicture = offPicture;
+    return this;
+  }
+
+  public KbDocument addOffPictureItem(Integer offPictureItem) {
+    if (this.offPicture == null) {
+      this.offPicture = new ArrayList<>();
+    }
+    this.offPicture.add(offPictureItem);
+    return this;
+  }
+
+  /**
+   * Pages whose words were read off a picture: a scan, or a page whose text layer is not words.
+   * @return offPicture
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_OFF_PICTURE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<Integer> getOffPicture() {
+    return offPicture;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_OFF_PICTURE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setOffPicture(@jakarta.annotation.Nullable List<Integer> offPicture) {
+    this.offPicture = offPicture;
+  }
+
+
+  public KbDocument seenPages(@jakarta.annotation.Nullable List<KbDocumentSeenPagesInner> seenPages) {
+    this.seenPages = seenPages;
+    return this;
+  }
+
+  public KbDocument addSeenPagesItem(KbDocumentSeenPagesInner seenPagesItem) {
+    if (this.seenPages == null) {
+      this.seenPages = new ArrayList<>();
+    }
+    this.seenPages.add(seenPagesItem);
+    return this;
+  }
+
+  /**
+   * Of them, those written out by the model the base names.
+   * @return seenPages
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SEEN_PAGES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<KbDocumentSeenPagesInner> getSeenPages() {
+    return seenPages;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SEEN_PAGES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSeenPages(@jakarta.annotation.Nullable List<KbDocumentSeenPagesInner> seenPages) {
+    this.seenPages = seenPages;
   }
 
 
@@ -787,6 +862,8 @@ public class KbDocument {
         Objects.equals(this.tables, kbDocument.tables) &&
         Objects.equals(this.guides, kbDocument.guides) &&
         Objects.equals(this.doubts, kbDocument.doubts) &&
+        Objects.equals(this.offPicture, kbDocument.offPicture) &&
+        Objects.equals(this.seenPages, kbDocument.seenPages) &&
         Objects.equals(this.pictures, kbDocument.pictures) &&
         Objects.equals(this.chunks, kbDocument.chunks) &&
         Objects.equals(this.type, kbDocument.type) &&
@@ -807,7 +884,7 @@ public class KbDocument {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, title, pages, unread, only, tables, guides, doubts, pictures, chunks, type, source, addedAt, work, checkedAt, validFrom, validTo, tags, proposed, basis, official, excluded, standing, past);
+    return Objects.hash(id, title, pages, unread, only, tables, guides, doubts, offPicture, seenPages, pictures, chunks, type, source, addedAt, work, checkedAt, validFrom, validTo, tags, proposed, basis, official, excluded, standing, past);
   }
 
   @Override
@@ -822,6 +899,8 @@ public class KbDocument {
     sb.append("    tables: ").append(toIndentedString(tables)).append("\n");
     sb.append("    guides: ").append(toIndentedString(guides)).append("\n");
     sb.append("    doubts: ").append(toIndentedString(doubts)).append("\n");
+    sb.append("    offPicture: ").append(toIndentedString(offPicture)).append("\n");
+    sb.append("    seenPages: ").append(toIndentedString(seenPages)).append("\n");
     sb.append("    pictures: ").append(toIndentedString(pictures)).append("\n");
     sb.append("    chunks: ").append(toIndentedString(chunks)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
@@ -928,6 +1007,25 @@ public class KbDocument {
         joiner.add(String.format(java.util.Locale.ROOT, "%sdoubts%s%s=%s", prefix, suffix,
             "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
             ApiClient.urlEncode(ApiClient.valueToString(getDoubts().get(i)))));
+      }
+    }
+
+    // add `offPicture` to the URL query string
+    if (getOffPicture() != null) {
+      for (int i = 0; i < getOffPicture().size(); i++) {
+        joiner.add(String.format(java.util.Locale.ROOT, "%soffPicture%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getOffPicture().get(i)))));
+      }
+    }
+
+    // add `seenPages` to the URL query string
+    if (getSeenPages() != null) {
+      for (int i = 0; i < getSeenPages().size(); i++) {
+        if (getSeenPages().get(i) != null) {
+          joiner.add(getSeenPages().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%sseenPages%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
+        }
       }
     }
 

@@ -225,6 +225,8 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgeSetCatalog**](docs/Api/KnowledgeApi.md#knowledgesetcatalog) | **POST** /v1/kb/{id}/catalog | Keep a field catalog with the base; an empty object clears it.
 *KnowledgeApi* | [**knowledgeSetInstructions**](docs/Api/KnowledgeApi.md#knowledgesetinstructions) | **POST** /v1/kb/{id}/instructions | Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token).
 *KnowledgeApi* | [**knowledgeSetPolicy**](docs/Api/KnowledgeApi.md#knowledgesetpolicy) | **POST** /v1/kb/{id}/policy | Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it.
+*KnowledgeApi* | [**knowledgeSetSight**](docs/Api/KnowledgeApi.md#knowledgesetsight) | **POST** /v1/kb/{id}/sight | Name the model that looks at a base&#39;s pages.
+*KnowledgeApi* | [**knowledgeSight**](docs/Api/KnowledgeApi.md#knowledgesight) | **GET** /v1/kb/{id}/sight | Which model looks at a base&#39;s pages, and how many still wait for it.
 *KnowledgeApi* | [**knowledgeStatus**](docs/Api/KnowledgeApi.md#knowledgestatus) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections.
 *KnowledgeApi* | [**knowledgeSync**](docs/Api/KnowledgeApi.md#knowledgesync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone.
 *KnowledgeApi* | [**knowledgeVersions**](docs/Api/KnowledgeApi.md#knowledgeversions) | **GET** /v1/kb/{id}/versions | The documents that are published again and again, each with its versions and which one holds.
@@ -533,6 +535,7 @@ Class | Method | HTTP request | Description
 - [KbCreateRequest](docs/Model/KbCreateRequest.md)
 - [KbDocument](docs/Model/KbDocument.md)
 - [KbDocumentPictures](docs/Model/KbDocumentPictures.md)
+- [KbDocumentSeenPagesInner](docs/Model/KbDocumentSeenPagesInner.md)
 - [KbDocumentSource](docs/Model/KbDocumentSource.md)
 - [KbDocumentTables](docs/Model/KbDocumentTables.md)
 - [KbDocuments](docs/Model/KbDocuments.md)
@@ -616,6 +619,8 @@ Class | Method | HTTP request | Description
 - [KbSearchRequest](docs/Model/KbSearchRequest.md)
 - [KbSearchResponse](docs/Model/KbSearchResponse.md)
 - [KbSearchResponseLanes](docs/Model/KbSearchResponseLanes.md)
+- [KbSight](docs/Model/KbSight.md)
+- [KbSightResponse](docs/Model/KbSightResponse.md)
 - [KbStanding](docs/Model/KbStanding.md)
 - [KbStatement](docs/Model/KbStatement.md)
 - [KbStatementNumbers](docs/Model/KbStatementNumbers.md)

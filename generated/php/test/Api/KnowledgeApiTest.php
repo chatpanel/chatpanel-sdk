@@ -480,6 +480,30 @@ class KnowledgeApiTest extends TestCase
     }
 
     /**
+     * Test case for knowledgeSetSight
+     *
+     * Name the model that looks at a base's pages..
+     *
+     */
+    public function testKnowledgeSetSight()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for knowledgeSight
+     *
+     * Which model looks at a base's pages, and how many still wait for it..
+     *
+     */
+    public function testKnowledgeSight()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for knowledgeStatus
      *
      * What a base holds — its documents, passages, notes, vectors, entities and connections..

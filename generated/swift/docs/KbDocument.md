@@ -10,7 +10,9 @@ Name | Type | Description | Notes
 **only** | **String** | The pages that were read, when only some were asked for. | [optional] 
 **tables** | [**KbDocumentTables**](KbDocumentTables.md) |  | [optional] 
 **guides** | [KbGuide] |  | [optional] 
-**doubts** | **[Int]** | Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page. | [optional] 
+**doubts** | **[Int]** | Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page. Who that model is: knowledge.setSight. | [optional] 
+**offPicture** | **[Int]** | Pages whose words were read off a picture: a scan, or a page whose text layer is not words. | [optional] 
+**seenPages** | [KbDocumentSeenPagesInner] | Of them, those written out by the model the base names. | [optional] 
 **pictures** | [**KbDocumentPictures**](KbDocumentPictures.md) |  | [optional] 
 **chunks** | **Int** | Passages. | 
 **type** | **String** |  | [optional] 

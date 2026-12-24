@@ -488,6 +488,31 @@ namespace ChatPanel.Sdk.Test.Api
         }
 
         /// <summary>
+        /// Test KnowledgeSetSight
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task KnowledgeSetSightAsyncTest()
+        {
+            string id = default!;
+            KbSight kbSight = default!;
+            var response = await _instance.KnowledgeSetSightAsync(id, kbSight);
+            var model = response.Ok();
+            Assert.IsType<ChatPanel.Sdk.Model.KbSightResponse>(model);
+        }
+
+        /// <summary>
+        /// Test KnowledgeSight
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task KnowledgeSightAsyncTest()
+        {
+            string id = default!;
+            var response = await _instance.KnowledgeSightAsync(id);
+            var model = response.Ok();
+            Assert.IsType<ChatPanel.Sdk.Model.KbSightResponse>(model);
+        }
+
+        /// <summary>
         /// Test KnowledgeStatus
         /// </summary>
         [Fact (Skip = "not implemented")]

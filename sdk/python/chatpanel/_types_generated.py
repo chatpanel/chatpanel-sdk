@@ -613,6 +613,19 @@ class KbInstructions(TypedDict, total=False):
     at: NotRequired[int]  # When they were last set (ms since the epoch).
 
 
+class KbSight(TypedDict, total=False):
+    """KbSight"""
+    model: str  # `auto`, `off`, or the id of a model that can look at a page.
+    cloud: NotRequired[bool]  # Allow a model that runs outside this machine and network: the page is sent to it as it is.
+
+
+class KbSightResponse(TypedDict, total=False):
+    """KbSightResponse"""
+    sight: "KbSight"
+    by: str  # The model that would be asked now; '' when none can.
+    waiting: int  # Pages still to be shown to it.
+
+
 class KbInstructionsRequest(TypedDict, total=False):
     """KbInstructionsRequest"""
     text: NotRequired[str]  # '' clears them.
@@ -942,7 +955,9 @@ class KbDocument(TypedDict, total=False):
     only: NotRequired[str]  # The pages that were read, when only some were asked for.
     tables: NotRequired["KbDocumentTables"]
     guides: NotRequired[List["KbGuide"]]
-    doubts: NotRequired[List[int]]  # Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page.
+    doubts: NotRequired[List[int]]  # Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page. Who that model is: knowledge.setSight.
+    offPicture: NotRequired[List[int]]  # Pages whose words were read off a picture: a scan, or a page whose text layer is not words.
+    seenPages: NotRequired[List[Dict[str, Any]]]  # Of them, those written out by the model the base names.
     pictures: NotRequired["KbDocumentPictures"]
     chunks: int  # Passages.
     type: NotRequired[str]

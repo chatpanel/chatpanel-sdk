@@ -29,8 +29,12 @@ type KbDocument struct {
 	Only *string `json:"only,omitempty"`
 	Tables *KbDocumentTables `json:"tables,omitempty"`
 	Guides []KbGuide `json:"guides,omitempty"`
-	// Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page.
+	// Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page. Who that model is: knowledge.setSight.
 	Doubts []int32 `json:"doubts,omitempty"`
+	// Pages whose words were read off a picture: a scan, or a page whose text layer is not words.
+	OffPicture []int32 `json:"offPicture,omitempty"`
+	// Of them, those written out by the model the base names.
+	SeenPages []KbDocumentSeenPagesInner `json:"seenPages,omitempty"`
 	Pictures *KbDocumentPictures `json:"pictures,omitempty"`
 	// Passages.
 	Chunks int32 `json:"chunks"`
@@ -312,6 +316,70 @@ func (o *KbDocument) HasDoubts() bool {
 // SetDoubts gets a reference to the given []int32 and assigns it to the Doubts field.
 func (o *KbDocument) SetDoubts(v []int32) {
 	o.Doubts = v
+}
+
+// GetOffPicture returns the OffPicture field value if set, zero value otherwise.
+func (o *KbDocument) GetOffPicture() []int32 {
+	if o == nil || IsNil(o.OffPicture) {
+		var ret []int32
+		return ret
+	}
+	return o.OffPicture
+}
+
+// GetOffPictureOk returns a tuple with the OffPicture field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *KbDocument) GetOffPictureOk() ([]int32, bool) {
+	if o == nil || IsNil(o.OffPicture) {
+		return nil, false
+	}
+	return o.OffPicture, true
+}
+
+// HasOffPicture returns a boolean if a field has been set.
+func (o *KbDocument) HasOffPicture() bool {
+	if o != nil && !IsNil(o.OffPicture) {
+		return true
+	}
+
+	return false
+}
+
+// SetOffPicture gets a reference to the given []int32 and assigns it to the OffPicture field.
+func (o *KbDocument) SetOffPicture(v []int32) {
+	o.OffPicture = v
+}
+
+// GetSeenPages returns the SeenPages field value if set, zero value otherwise.
+func (o *KbDocument) GetSeenPages() []KbDocumentSeenPagesInner {
+	if o == nil || IsNil(o.SeenPages) {
+		var ret []KbDocumentSeenPagesInner
+		return ret
+	}
+	return o.SeenPages
+}
+
+// GetSeenPagesOk returns a tuple with the SeenPages field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *KbDocument) GetSeenPagesOk() ([]KbDocumentSeenPagesInner, bool) {
+	if o == nil || IsNil(o.SeenPages) {
+		return nil, false
+	}
+	return o.SeenPages, true
+}
+
+// HasSeenPages returns a boolean if a field has been set.
+func (o *KbDocument) HasSeenPages() bool {
+	if o != nil && !IsNil(o.SeenPages) {
+		return true
+	}
+
+	return false
+}
+
+// SetSeenPages gets a reference to the given []KbDocumentSeenPagesInner and assigns it to the SeenPages field.
+func (o *KbDocument) SetSeenPages(v []KbDocumentSeenPagesInner) {
+	o.SeenPages = v
 }
 
 // GetPictures returns the Pictures field value if set, zero value otherwise.
@@ -846,6 +914,12 @@ func (o KbDocument) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Doubts) {
 		toSerialize["doubts"] = o.Doubts
 	}
+	if !IsNil(o.OffPicture) {
+		toSerialize["offPicture"] = o.OffPicture
+	}
+	if !IsNil(o.SeenPages) {
+		toSerialize["seenPages"] = o.SeenPages
+	}
 	if !IsNil(o.Pictures) {
 		toSerialize["pictures"] = o.Pictures
 	}
@@ -946,6 +1020,8 @@ func (o *KbDocument) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "tables")
 		delete(additionalProperties, "guides")
 		delete(additionalProperties, "doubts")
+		delete(additionalProperties, "offPicture")
+		delete(additionalProperties, "seenPages")
 		delete(additionalProperties, "pictures")
 		delete(additionalProperties, "chunks")
 		delete(additionalProperties, "type")

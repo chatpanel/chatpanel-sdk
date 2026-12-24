@@ -2582,6 +2582,153 @@ module ChatPanel
       return data, status_code, headers
     end
 
+    # Name the model that looks at a base's pages.
+    # `auto`, the default, is a model on this machine that sees, shown doubtful tables only. A model named by its id is shown the base's scanned pages too (`offPicture`), and writes them out whole; what the gateway's own OCR read is held against it. A page cannot be redacted: a model that runs outside this machine and network is refused (400 `leaves_machine`) unless `cloud` is true, and the word holds for this base alone. `off` shows them to nobody. 
+    # @param id [String] The base id.
+    # @param kb_sight [KbSight] 
+    # @param [Hash] opts the optional parameters
+    # @return [KbSightResponse]
+    def knowledge_set_sight(id, kb_sight, opts = {})
+      data, _status_code, _headers = knowledge_set_sight_with_http_info(id, kb_sight, opts)
+      data
+    end
+
+    # Name the model that looks at a base&#39;s pages.
+    # &#x60;auto&#x60;, the default, is a model on this machine that sees, shown doubtful tables only. A model named by its id is shown the base&#39;s scanned pages too (&#x60;offPicture&#x60;), and writes them out whole; what the gateway&#39;s own OCR read is held against it. A page cannot be redacted: a model that runs outside this machine and network is refused (400 &#x60;leaves_machine&#x60;) unless &#x60;cloud&#x60; is true, and the word holds for this base alone. &#x60;off&#x60; shows them to nobody. 
+    # @param id [String] The base id.
+    # @param kb_sight [KbSight] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(KbSightResponse, Integer, Hash)>] KbSightResponse data, response status code and response headers
+    def knowledge_set_sight_with_http_info(id, kb_sight, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: KnowledgeApi.knowledge_set_sight ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling KnowledgeApi.knowledge_set_sight"
+      end
+      pattern = Regexp.new(/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/)
+      if @api_client.config.client_side_validation && id !~ pattern
+        fail ArgumentError, "invalid value for 'id' when calling KnowledgeApi.knowledge_set_sight, must conform to the pattern #{pattern}."
+      end
+
+      # verify the required parameter 'kb_sight' is set
+      if @api_client.config.client_side_validation && kb_sight.nil?
+        fail ArgumentError, "Missing the required parameter 'kb_sight' when calling KnowledgeApi.knowledge_set_sight"
+      end
+      # resource path
+      local_var_path = '/v1/kb/{id}/sight'.sub('{id}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(kb_sight)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'KbSightResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['tokenHeader', 'gatewayToken']
+
+      new_options = opts.merge(
+        :operation => :"KnowledgeApi.knowledge_set_sight",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: KnowledgeApi#knowledge_set_sight\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Which model looks at a base's pages, and how many still wait for it.
+    # A PDF's pages with a table the reader is not sure of (`doubts` on a document) are shown to a model that sees, in the background, and read again with both readings. 
+    # @param id [String] The base id.
+    # @param [Hash] opts the optional parameters
+    # @return [KbSightResponse]
+    def knowledge_sight(id, opts = {})
+      data, _status_code, _headers = knowledge_sight_with_http_info(id, opts)
+      data
+    end
+
+    # Which model looks at a base&#39;s pages, and how many still wait for it.
+    # A PDF&#39;s pages with a table the reader is not sure of (&#x60;doubts&#x60; on a document) are shown to a model that sees, in the background, and read again with both readings. 
+    # @param id [String] The base id.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(KbSightResponse, Integer, Hash)>] KbSightResponse data, response status code and response headers
+    def knowledge_sight_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: KnowledgeApi.knowledge_sight ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling KnowledgeApi.knowledge_sight"
+      end
+      pattern = Regexp.new(/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/)
+      if @api_client.config.client_side_validation && id !~ pattern
+        fail ArgumentError, "invalid value for 'id' when calling KnowledgeApi.knowledge_sight, must conform to the pattern #{pattern}."
+      end
+
+      # resource path
+      local_var_path = '/v1/kb/{id}/sight'.sub('{id}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'KbSightResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['tokenHeader', 'gatewayToken']
+
+      new_options = opts.merge(
+        :operation => :"KnowledgeApi.knowledge_sight",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: KnowledgeApi#knowledge_sight\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # What a base holds — its documents, passages, notes, vectors, entities and connections.
     # @param id [String] The base id.
     # @param [Hash] opts the optional parameters

@@ -41,7 +41,9 @@ namespace ChatPanel.Sdk.Model
         /// <param name="only">The pages that were read, when only some were asked for.</param>
         /// <param name="tables">tables</param>
         /// <param name="guides">guides</param>
-        /// <param name="doubts">Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page.</param>
+        /// <param name="doubts">Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page. Who that model is: knowledge.setSight.</param>
+        /// <param name="offPicture">Pages whose words were read off a picture: a scan, or a page whose text layer is not words.</param>
+        /// <param name="seenPages">Of them, those written out by the model the base names.</param>
         /// <param name="pictures">pictures</param>
         /// <param name="type">type</param>
         /// <param name="source">source</param>
@@ -58,7 +60,7 @@ namespace ChatPanel.Sdk.Model
         /// <param name="standing">standing</param>
         /// <param name="past">Another version holds now, or it has ended: kept, and left out of a search that does not ask for it.</param>
         [JsonConstructor]
-        public KbDocument(string id, string title, int pages, int chunks, Option<int?> unread = default, Option<string?> only = default, Option<KbDocumentTables?> tables = default, Option<List<KbGuide>?> guides = default, Option<List<int>?> doubts = default, Option<KbDocumentPictures?> pictures = default, Option<string?> type = default, Option<KbDocumentSource?> source = default, Option<long?> addedAt = default, Option<string?> work = default, Option<long?> checkedAt = default, Option<DateOnly?> validFrom = default, Option<DateOnly?> validTo = default, Option<List<string>?> tags = default, Option<bool?> proposed = default, Option<string?> basis = default, Option<string?> official = default, Option<bool?> excluded = default, Option<KbStanding?> standing = default, Option<bool?> past = default)
+        public KbDocument(string id, string title, int pages, int chunks, Option<int?> unread = default, Option<string?> only = default, Option<KbDocumentTables?> tables = default, Option<List<KbGuide>?> guides = default, Option<List<int>?> doubts = default, Option<List<int>?> offPicture = default, Option<List<KbDocumentSeenPagesInner>?> seenPages = default, Option<KbDocumentPictures?> pictures = default, Option<string?> type = default, Option<KbDocumentSource?> source = default, Option<long?> addedAt = default, Option<string?> work = default, Option<long?> checkedAt = default, Option<DateOnly?> validFrom = default, Option<DateOnly?> validTo = default, Option<List<string>?> tags = default, Option<bool?> proposed = default, Option<string?> basis = default, Option<string?> official = default, Option<bool?> excluded = default, Option<KbStanding?> standing = default, Option<bool?> past = default)
         {
             Id = id;
             Title = title;
@@ -69,6 +71,8 @@ namespace ChatPanel.Sdk.Model
             TablesOption = tables;
             GuidesOption = guides;
             DoubtsOption = doubts;
+            OffPictureOption = offPicture;
+            SeenPagesOption = seenPages;
             PicturesOption = pictures;
             TypeOption = type;
             SourceOption = source;
@@ -176,11 +180,39 @@ namespace ChatPanel.Sdk.Model
         public Option<List<int>?> DoubtsOption { get; private set; }
 
         /// <summary>
-        /// Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page.
+        /// Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page. Who that model is: knowledge.setSight.
         /// </summary>
-        /// <value>Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page.</value>
+        /// <value>Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page. Who that model is: knowledge.setSight.</value>
         [JsonPropertyName("doubts")]
         public List<int>? Doubts { get { return this.DoubtsOption.Value; } set { this.DoubtsOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of OffPicture
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<int>?> OffPictureOption { get; private set; }
+
+        /// <summary>
+        /// Pages whose words were read off a picture: a scan, or a page whose text layer is not words.
+        /// </summary>
+        /// <value>Pages whose words were read off a picture: a scan, or a page whose text layer is not words.</value>
+        [JsonPropertyName("offPicture")]
+        public List<int>? OffPicture { get { return this.OffPictureOption.Value; } set { this.OffPictureOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of SeenPages
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<KbDocumentSeenPagesInner>?> SeenPagesOption { get; private set; }
+
+        /// <summary>
+        /// Of them, those written out by the model the base names.
+        /// </summary>
+        /// <value>Of them, those written out by the model the base names.</value>
+        [JsonPropertyName("seenPages")]
+        public List<KbDocumentSeenPagesInner>? SeenPages { get { return this.SeenPagesOption.Value; } set { this.SeenPagesOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of Pictures
@@ -402,6 +434,8 @@ namespace ChatPanel.Sdk.Model
             sb.Append("  Tables: ").Append(Tables).Append("\n");
             sb.Append("  Guides: ").Append(Guides).Append("\n");
             sb.Append("  Doubts: ").Append(Doubts).Append("\n");
+            sb.Append("  OffPicture: ").Append(OffPicture).Append("\n");
+            sb.Append("  SeenPages: ").Append(SeenPages).Append("\n");
             sb.Append("  Pictures: ").Append(Pictures).Append("\n");
             sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("  Source: ").Append(Source).Append("\n");
@@ -489,6 +523,8 @@ namespace ChatPanel.Sdk.Model
             Option<KbDocumentTables?> tables = default;
             Option<List<KbGuide>?> guides = default;
             Option<List<int>?> doubts = default;
+            Option<List<int>?> offPicture = default;
+            Option<List<KbDocumentSeenPagesInner>?> seenPages = default;
             Option<KbDocumentPictures?> pictures = default;
             Option<string?> type = default;
             Option<KbDocumentSource?> source = default;
@@ -546,6 +582,12 @@ namespace ChatPanel.Sdk.Model
                             break;
                         case "doubts":
                             doubts = new Option<List<int>?>(JsonSerializer.Deserialize<List<int>>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "offPicture":
+                            offPicture = new Option<List<int>?>(JsonSerializer.Deserialize<List<int>>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "seenPages":
+                            seenPages = new Option<List<KbDocumentSeenPagesInner>?>(JsonSerializer.Deserialize<List<KbDocumentSeenPagesInner>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "pictures":
                             pictures = new Option<KbDocumentPictures?>(JsonSerializer.Deserialize<KbDocumentPictures>(ref utf8JsonReader, jsonSerializerOptions)!);
@@ -637,6 +679,12 @@ namespace ChatPanel.Sdk.Model
             if (doubts.IsSet && doubts.Value == null)
                 throw new ArgumentNullException(nameof(doubts), "Property is not nullable for class KbDocument.");
 
+            if (offPicture.IsSet && offPicture.Value == null)
+                throw new ArgumentNullException(nameof(offPicture), "Property is not nullable for class KbDocument.");
+
+            if (seenPages.IsSet && seenPages.Value == null)
+                throw new ArgumentNullException(nameof(seenPages), "Property is not nullable for class KbDocument.");
+
             if (pictures.IsSet && pictures.Value == null)
                 throw new ArgumentNullException(nameof(pictures), "Property is not nullable for class KbDocument.");
 
@@ -682,7 +730,7 @@ namespace ChatPanel.Sdk.Model
             if (past.IsSet && past.Value == null)
                 throw new ArgumentNullException(nameof(past), "Property is not nullable for class KbDocument.");
 
-            return new KbDocument(id.Value!, title.Value!, pages.Value!.Value!, chunks.Value!.Value!, unread, only, tables, guides, doubts, pictures, type, source, addedAt, work, checkedAt, validFrom, validTo, tags, proposed, basis, official, excluded, standing, past);
+            return new KbDocument(id.Value!, title.Value!, pages.Value!.Value!, chunks.Value!.Value!, unread, only, tables, guides, doubts, offPicture, seenPages, pictures, type, source, addedAt, work, checkedAt, validFrom, validTo, tags, proposed, basis, official, excluded, standing, past);
         }
 
         /// <summary>
@@ -726,6 +774,12 @@ namespace ChatPanel.Sdk.Model
 
             if (kbDocument.DoubtsOption.IsSet && kbDocument.Doubts == null)
                 throw new ArgumentNullException(nameof(kbDocument.Doubts), "Property is required for class KbDocument.");
+
+            if (kbDocument.OffPictureOption.IsSet && kbDocument.OffPicture == null)
+                throw new ArgumentNullException(nameof(kbDocument.OffPicture), "Property is required for class KbDocument.");
+
+            if (kbDocument.SeenPagesOption.IsSet && kbDocument.SeenPages == null)
+                throw new ArgumentNullException(nameof(kbDocument.SeenPages), "Property is required for class KbDocument.");
 
             if (kbDocument.PicturesOption.IsSet && kbDocument.Pictures == null)
                 throw new ArgumentNullException(nameof(kbDocument.Pictures), "Property is required for class KbDocument.");
@@ -779,6 +833,16 @@ namespace ChatPanel.Sdk.Model
             {
                 writer.WritePropertyName("doubts");
                 JsonSerializer.Serialize(writer, kbDocument.Doubts, jsonSerializerOptions);
+            }
+            if (kbDocument.OffPictureOption.IsSet)
+            {
+                writer.WritePropertyName("offPicture");
+                JsonSerializer.Serialize(writer, kbDocument.OffPicture, jsonSerializerOptions);
+            }
+            if (kbDocument.SeenPagesOption.IsSet)
+            {
+                writer.WritePropertyName("seenPages");
+                JsonSerializer.Serialize(writer, kbDocument.SeenPages, jsonSerializerOptions);
             }
             if (kbDocument.PicturesOption.IsSet)
             {

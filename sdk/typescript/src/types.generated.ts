@@ -980,6 +980,21 @@ export interface KbInstructions {
   at?: number;
 }
 
+export interface KbSight {
+  /** `auto`, `off`, or the id of a model that can look at a page. */
+  model: string;
+  /** Allow a model that runs outside this machine and network: the page is sent to it as it is. */
+  cloud?: boolean;
+}
+
+export interface KbSightResponse {
+  sight: KbSight;
+  /** The model that would be asked now; '' when none can. */
+  by: string;
+  /** Pages still to be shown to it. */
+  waiting: number;
+}
+
 export interface KbInstructionsRequest {
   /** '' clears them. */
   text?: string;
@@ -1485,8 +1500,18 @@ export interface KbDocument {
   only?: string;
   tables?: KbDocumentTables;
   guides?: Array<KbGuide>;
-  /** Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page. */
+  /** Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page. Who that model is: knowledge.setSight. */
   doubts?: Array<number>;
+  /** Pages whose words were read off a picture: a scan, or a page whose text layer is not words. */
+  offPicture?: Array<number>;
+  /** Of them, those written out by the model the base names. */
+  seenPages?: Array<{
+    page: number;
+    /** Of the words OCR read there, the share the model's page has too (0 to 1). */
+    shared: number;
+    /** How many words OCR read. With few, nothing speaks for or against the page. */
+    witness: number;
+  }>;
   pictures?: KbDocumentPictures;
   /** Passages. */
   chunks: number;

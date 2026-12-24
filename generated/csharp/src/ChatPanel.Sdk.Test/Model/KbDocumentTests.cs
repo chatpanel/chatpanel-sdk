@@ -135,6 +135,24 @@ namespace ChatPanel.Sdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'OffPicture'
+        /// </summary>
+        [Fact]
+        public void OffPictureTest()
+        {
+            // TODO unit test for the property 'OffPicture'
+        }
+
+        /// <summary>
+        /// Test the property 'SeenPages'
+        /// </summary>
+        [Fact]
+        public void SeenPagesTest()
+        {
+            // TODO unit test for the property 'SeenPages'
+        }
+
+        /// <summary>
         /// Test the property 'Pictures'
         /// </summary>
         [Fact]

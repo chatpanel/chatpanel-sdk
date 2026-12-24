@@ -28,6 +28,7 @@ import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.KbDocument
 import net.chatpanel.sdk.models.KbDocumentPictures
+import net.chatpanel.sdk.models.KbDocumentSeenPagesInner
 import net.chatpanel.sdk.models.KbDocumentSource
 import net.chatpanel.sdk.models.KbDocumentTables
 import net.chatpanel.sdk.models.KbGuide
@@ -86,10 +87,22 @@ class KbDocumentTest : ShouldSpec() {
             //modelInstance.guides shouldBe ("TODO")
         }
 
-        // to test the property `doubts` - Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page.
+        // to test the property `doubts` - Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page. Who that model is: knowledge.setSight.
         should("test doubts") {
             // uncomment below to test the property
             //modelInstance.doubts shouldBe ("TODO")
+        }
+
+        // to test the property `offPicture` - Pages whose words were read off a picture: a scan, or a page whose text layer is not words.
+        should("test offPicture") {
+            // uncomment below to test the property
+            //modelInstance.offPicture shouldBe ("TODO")
+        }
+
+        // to test the property `seenPages` - Of them, those written out by the model the base names.
+        should("test seenPages") {
+            // uncomment below to test the property
+            //modelInstance.seenPages shouldBe ("TODO")
         }
 
         // to test the property `pictures`

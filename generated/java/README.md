@@ -369,6 +369,10 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgeSetInstructionsWithHttpInfo**](docs/KnowledgeApi.md#knowledgeSetInstructionsWithHttpInfo) | **POST** /v1/kb/{id}/instructions | Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token).
 *KnowledgeApi* | [**knowledgeSetPolicy**](docs/KnowledgeApi.md#knowledgeSetPolicy) | **POST** /v1/kb/{id}/policy | Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it.
 *KnowledgeApi* | [**knowledgeSetPolicyWithHttpInfo**](docs/KnowledgeApi.md#knowledgeSetPolicyWithHttpInfo) | **POST** /v1/kb/{id}/policy | Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it.
+*KnowledgeApi* | [**knowledgeSetSight**](docs/KnowledgeApi.md#knowledgeSetSight) | **POST** /v1/kb/{id}/sight | Name the model that looks at a base&#39;s pages.
+*KnowledgeApi* | [**knowledgeSetSightWithHttpInfo**](docs/KnowledgeApi.md#knowledgeSetSightWithHttpInfo) | **POST** /v1/kb/{id}/sight | Name the model that looks at a base&#39;s pages.
+*KnowledgeApi* | [**knowledgeSight**](docs/KnowledgeApi.md#knowledgeSight) | **GET** /v1/kb/{id}/sight | Which model looks at a base&#39;s pages, and how many still wait for it.
+*KnowledgeApi* | [**knowledgeSightWithHttpInfo**](docs/KnowledgeApi.md#knowledgeSightWithHttpInfo) | **GET** /v1/kb/{id}/sight | Which model looks at a base&#39;s pages, and how many still wait for it.
 *KnowledgeApi* | [**knowledgeStatus**](docs/KnowledgeApi.md#knowledgeStatus) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections.
 *KnowledgeApi* | [**knowledgeStatusWithHttpInfo**](docs/KnowledgeApi.md#knowledgeStatusWithHttpInfo) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections.
 *KnowledgeApi* | [**knowledgeSync**](docs/KnowledgeApi.md#knowledgeSync) | **POST** /v1/kb/{id}/sync | Keep a folder in a base — read only what is new or changed, drop what is gone.
@@ -778,6 +782,7 @@ Class | Method | HTTP request | Description
  - [KbCreateRequest](docs/KbCreateRequest.md)
  - [KbDocument](docs/KbDocument.md)
  - [KbDocumentPictures](docs/KbDocumentPictures.md)
+ - [KbDocumentSeenPagesInner](docs/KbDocumentSeenPagesInner.md)
  - [KbDocumentSource](docs/KbDocumentSource.md)
  - [KbDocumentTables](docs/KbDocumentTables.md)
  - [KbDocuments](docs/KbDocuments.md)
@@ -861,6 +866,8 @@ Class | Method | HTTP request | Description
  - [KbSearchRequest](docs/KbSearchRequest.md)
  - [KbSearchResponse](docs/KbSearchResponse.md)
  - [KbSearchResponseLanes](docs/KbSearchResponseLanes.md)
+ - [KbSight](docs/KbSight.md)
+ - [KbSightResponse](docs/KbSightResponse.md)
  - [KbStanding](docs/KbStanding.md)
  - [KbStatement](docs/KbStatement.md)
  - [KbStatementNumbers](docs/KbStatementNumbers.md)

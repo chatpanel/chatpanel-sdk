@@ -150,6 +150,8 @@ export const OPERATIONS = {
   "knowledge.setAccess": { id: "knowledge.setAccess", method: "POST", path: "/v1/kb/{id}/access", auth: "token", since: "0.101.1", stream: null, pathParams: ["id"], queryParams: [] },
   "knowledge.instructions": { id: "knowledge.instructions", method: "GET", path: "/v1/kb/{id}/instructions", auth: "open", since: "0.155.0", stream: null, pathParams: ["id"], queryParams: [] },
   "knowledge.setInstructions": { id: "knowledge.setInstructions", method: "POST", path: "/v1/kb/{id}/instructions", auth: "token", since: "0.155.0", stream: null, pathParams: ["id"], queryParams: [] },
+  "knowledge.sight": { id: "knowledge.sight", method: "GET", path: "/v1/kb/{id}/sight", auth: "token", since: "0.270.0", stream: null, pathParams: ["id"], queryParams: [] },
+  "knowledge.setSight": { id: "knowledge.setSight", method: "POST", path: "/v1/kb/{id}/sight", auth: "token", since: "0.270.0", stream: null, pathParams: ["id"], queryParams: [] },
   "knowledge.rename": { id: "knowledge.rename", method: "POST", path: "/v1/kb/{id}/name", auth: "token", since: "0.170.0", stream: null, pathParams: ["id"], queryParams: [] },
   "knowledge.embed": { id: "knowledge.embed", method: "POST", path: "/v1/kb/{id}/embed", auth: "open", since: "0.101.0", stream: null, pathParams: ["id"], queryParams: [] },
   "knowledge.sync": { id: "knowledge.sync", method: "POST", path: "/v1/kb/{id}/sync", auth: "token", since: "0.142.0", stream: null, pathParams: ["id"], queryParams: [] },
@@ -1311,6 +1313,14 @@ export class KnowledgeApi {
   /** Set a base's instructions — the administrator's act (this gateway's token). Either part may be sent alone: `text` ('' clears it, at most 4000 characters) and `personal` (`allow`, the default, or `off` — a person's own instructions are then not sent with this base). A member of a hosted gateway cannot change them. A team base copied from its bucket answers 409 `read_only`: its builder sets them. — Requires the gateway token. Gateway 0.155.0+. */
   setInstructions(id: string, body: T.KbInstructionsRequest, opts?: RequestOptions): Promise<T.KbInstructionsResponse> {
     return this.rt.request(OPERATIONS["knowledge.setInstructions"], { path: { id }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Which model looks at a base's pages, and how many still wait for it. A PDF's pages with a table the reader is not sure of (`doubts` on a document) are shown to a model that sees, in the background, and read again with both readings. — Requires the gateway token. Gateway 0.270.0+. */
+  sight(id: string, opts?: RequestOptions): Promise<T.KbSightResponse> {
+    return this.rt.request(OPERATIONS["knowledge.sight"], { path: { id }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Name the model that looks at a base's pages. `auto`, the default, is a model on this machine that sees, shown doubtful tables only. A model named by its id is shown the base's scanned pages too (`offPicture`), and writes them out whole; what the gateway's own OCR read is held against it. A page cannot be redacted: a model that runs outside this machine and network is refused (400 `leaves_machine`) unless `cloud` is true, and the word holds for this base alone. `off` shows them to nobody. — Requires the gateway token. Gateway 0.270.0+. */
+  setSight(id: string, body: T.KbSight, opts?: RequestOptions): Promise<T.KbSightResponse> {
+    return this.rt.request(OPERATIONS["knowledge.setSight"], { path: { id }, query: undefined, headers: opts?.headers, body: body, opts });
   }
   /** Rename a base — the owner's act (this gateway's token). The name is what a person calls the base (`@name` in a chat); a base made from an uploaded file starts with the file's name. Whitespace is collapsed; 1–120 characters. The id never changes, so binders, chats and agent grants keep pointing at the base. A team base answers 409 `read_only`: its name is its bucket's. — Requires the gateway token. Gateway 0.170.0+. */
   rename(id: string, body: {

@@ -4,6 +4,7 @@
 
 // ignore_for_file: unused_element
 import 'package:chatpanel/src/model/kb_document_pictures.dart';
+import 'package:chatpanel/src/model/kb_document_seen_pages_inner.dart';
 import 'package:chatpanel/src/model/kb_document_tables.dart';
 import 'package:chatpanel/src/model/kb_standing.dart';
 import 'package:built_collection/built_collection.dart';
@@ -25,7 +26,9 @@ part 'kb_document.g.dart';
 /// * [only] - The pages that were read, when only some were asked for.
 /// * [tables] 
 /// * [guides] 
-/// * [doubts] - Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page.
+/// * [doubts] - Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page. Who that model is: knowledge.setSight.
+/// * [offPicture] - Pages whose words were read off a picture: a scan, or a page whose text layer is not words.
+/// * [seenPages] - Of them, those written out by the model the base names.
 /// * [pictures] 
 /// * [chunks] - Passages.
 /// * [type] 
@@ -67,9 +70,17 @@ abstract class KbDocument implements Built<KbDocument, KbDocumentBuilder> {
   @BuiltValueField(wireName: r'guides')
   BuiltList<KbGuide>? get guides;
 
-  /// Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page.
+  /// Pages of a PDF with a table the reader is not sure of. A model on this machine that sees is shown them when one can answer, in the background, and the document is read again with both readings: a table is laid out as the model saw it only where every figure is printed on the page. Who that model is: knowledge.setSight.
   @BuiltValueField(wireName: r'doubts')
   BuiltList<int>? get doubts;
+
+  /// Pages whose words were read off a picture: a scan, or a page whose text layer is not words.
+  @BuiltValueField(wireName: r'offPicture')
+  BuiltList<int>? get offPicture;
+
+  /// Of them, those written out by the model the base names.
+  @BuiltValueField(wireName: r'seenPages')
+  BuiltList<KbDocumentSeenPagesInner>? get seenPages;
 
   @BuiltValueField(wireName: r'pictures')
   KbDocumentPictures? get pictures;
@@ -199,6 +210,20 @@ class _$KbDocumentSerializer implements PrimitiveSerializer<KbDocument> {
       yield serializers.serialize(
         object.doubts,
         specifiedType: const FullType(BuiltList, [FullType(int)]),
+      );
+    }
+    if (object.offPicture != null) {
+      yield r'offPicture';
+      yield serializers.serialize(
+        object.offPicture,
+        specifiedType: const FullType(BuiltList, [FullType(int)]),
+      );
+    }
+    if (object.seenPages != null) {
+      yield r'seenPages';
+      yield serializers.serialize(
+        object.seenPages,
+        specifiedType: const FullType(BuiltList, [FullType(KbDocumentSeenPagesInner)]),
       );
     }
     if (object.pictures != null) {
@@ -394,6 +419,22 @@ class _$KbDocumentSerializer implements PrimitiveSerializer<KbDocument> {
           ) as BuiltList<int>?;
           if (valueDes == null) continue;
           result.doubts.replace(valueDes);
+          break;
+        case r'offPicture':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(int)]),
+          ) as BuiltList<int>?;
+          if (valueDes == null) continue;
+          result.offPicture.replace(valueDes);
+          break;
+        case r'seenPages':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(KbDocumentSeenPagesInner)]),
+          ) as BuiltList<KbDocumentSeenPagesInner>?;
+          if (valueDes == null) continue;
+          result.seenPages.replace(valueDes);
           break;
         case r'pictures':
           final valueDes = serializers.deserialize(
