@@ -11,6 +11,7 @@ public struct KbExtractValue: Sendable, Codable, Hashable {
 
     public enum CasesBy: String, Sendable, Codable, CaseIterable {
         case place = "place"
+        case column = "column"
     }
     /** Typed as the field is; as written, when rejected. */
     public var value: JSONValue?
@@ -19,8 +20,10 @@ public struct KbExtractValue: Sendable, Codable, Hashable {
     public var appliesTo: String?
     /** With `cases` asked: which of them it is for, read by code from its words, its table's caption and heading, or its place. Empty: it names none. */
     public var cases: [String]?
-    /** Its words name no case: `cases` are those of the place it is printed in. */
+    /** How `cases` is known where its words name none: `place`, the part of the document it is printed in; `column`, the column or table of the case it was read from (gateway 0.260.0+). */
     public var casesBy: CasesBy?
+    /** The line's own label counts in multiples (\"Thousands of Sq. Ft.\"): `value` is the figure as printed, times this. */
+    public var times: Double?
     public var quote: String
     /** With an order of authority: the step it came from (gateway 0.207.0+). */
     public var group: String?
@@ -39,12 +42,13 @@ public struct KbExtractValue: Sendable, Codable, Hashable {
     /** On one refused by the second look: what the quote is about. */
     public var _is: String?
 
-    public init(value: JSONValue?, unit: String? = nil, appliesTo: String? = nil, cases: [String]? = nil, casesBy: CasesBy? = nil, quote: String, group: String? = nil, differs: Bool? = nil, columns: String? = nil, cite: KbExtractCite? = nil, doubt: String? = nil, via: KbExtractValueVia? = nil, confirmed: Bool? = nil, why: String? = nil, _is: String? = nil) {
+    public init(value: JSONValue?, unit: String? = nil, appliesTo: String? = nil, cases: [String]? = nil, casesBy: CasesBy? = nil, times: Double? = nil, quote: String, group: String? = nil, differs: Bool? = nil, columns: String? = nil, cite: KbExtractCite? = nil, doubt: String? = nil, via: KbExtractValueVia? = nil, confirmed: Bool? = nil, why: String? = nil, _is: String? = nil) {
         self.value = value
         self.unit = unit
         self.appliesTo = appliesTo
         self.cases = cases
         self.casesBy = casesBy
+        self.times = times
         self.quote = quote
         self.group = group
         self.differs = differs
@@ -63,6 +67,7 @@ public struct KbExtractValue: Sendable, Codable, Hashable {
         case appliesTo
         case cases
         case casesBy
+        case times
         case quote
         case group
         case differs
@@ -84,6 +89,7 @@ public struct KbExtractValue: Sendable, Codable, Hashable {
         try container.encodeIfPresent(appliesTo, forKey: .appliesTo)
         try container.encodeIfPresent(cases, forKey: .cases)
         try container.encodeIfPresent(casesBy, forKey: .casesBy)
+        try container.encodeIfPresent(times, forKey: .times)
         try container.encode(quote, forKey: .quote)
         try container.encodeIfPresent(group, forKey: .group)
         try container.encodeIfPresent(differs, forKey: .differs)

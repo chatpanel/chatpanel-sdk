@@ -6,8 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** |  | 
 **title** | **String** |  | 
-**state** | **State** |  (enum: found, conflict, not_stated, no_evidence, not_reached, error, evidence, weak) | 
+**state** | **State** | `rule`: no number is stated, and `rules` says how it is set (gateway 0.261.0+). (enum: found, conflict, rule, not_stated, no_evidence, not_reached, error, evidence, weak) | 
 **values** | [**Vec<models::KbExtractValue>**](KbExtractValue.md) |  | 
+**rules** | Option<[**Vec<models::KbExtractValue>**](KbExtractValue.md)> | For a number: what the documents state in words in its place, each quoted and cited; `value` is those words. | [optional]
 **rejected** | [**Vec<models::KbExtractValue>**](KbExtractValue.md) |  | 
 **passages** | [**Vec<models::KbExtractCite>**](KbExtractCite.md) |  | 
 **error** | Option<**String**> |  | [optional]

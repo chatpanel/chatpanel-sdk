@@ -50,7 +50,7 @@ class KbExtractResultTest : ShouldSpec() {
             //modelInstance.title shouldBe ("TODO")
         }
 
-        // to test the property `state`
+        // to test the property `state` - `rule`: no number is stated, and `rules` says how it is set (gateway 0.261.0+).
         should("test state") {
             // uncomment below to test the property
             //modelInstance.state shouldBe ("TODO")
@@ -78,6 +78,12 @@ class KbExtractResultTest : ShouldSpec() {
         should("test trace") {
             // uncomment below to test the property
             //modelInstance.trace shouldBe ("TODO")
+        }
+
+        // to test the property `rules` - For a number: what the documents state in words in its place, each quoted and cited; `value` is those words.
+        should("test rules") {
+            // uncomment below to test the property
+            //modelInstance.rules shouldBe ("TODO")
         }
 
         // to test the property `error`

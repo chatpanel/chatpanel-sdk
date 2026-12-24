@@ -35,18 +35,19 @@ namespace ChatPanel.Sdk.Model
         /// </summary>
         /// <param name="id">id</param>
         /// <param name="title">title</param>
-        /// <param name="state">state</param>
+        /// <param name="state">&#x60;rule&#x60;: no number is stated, and &#x60;rules&#x60; says how it is set (gateway 0.261.0+).</param>
         /// <param name="values">values</param>
         /// <param name="rejected">rejected</param>
         /// <param name="passages">passages</param>
         /// <param name="trace">trace</param>
+        /// <param name="rules">For a number: what the documents state in words in its place, each quoted and cited; &#x60;value&#x60; is those words.</param>
         /// <param name="error">error</param>
         /// <param name="sameAs">Answered by this field&#39;s lookup.</param>
         /// <param name="needs">needs</param>
         /// <param name="cases">With &#x60;cases&#x60; asked: each by its state. &#x60;general&#x60;: no value of its own, and one that is limited to no case.</param>
         /// <param name="more">Its passages or its time ran out while they were still giving values: there may be more than these.</param>
         [JsonConstructor]
-        public KbExtractResult(string id, string title, StateEnum state, List<KbExtractValue> values, List<KbExtractValue> rejected, List<KbExtractCite> passages, KbExtractResultTrace trace, Option<string?> error = default, Option<string?> sameAs = default, Option<List<KbNeed>?> needs = default, Option<List<KbExtractResultCasesInner>?> cases = default, Option<bool?> more = default)
+        public KbExtractResult(string id, string title, StateEnum state, List<KbExtractValue> values, List<KbExtractValue> rejected, List<KbExtractCite> passages, KbExtractResultTrace trace, Option<List<KbExtractValue>?> rules = default, Option<string?> error = default, Option<string?> sameAs = default, Option<List<KbNeed>?> needs = default, Option<List<KbExtractResultCasesInner>?> cases = default, Option<bool?> more = default)
         {
             Id = id;
             Title = title;
@@ -55,6 +56,7 @@ namespace ChatPanel.Sdk.Model
             Rejected = rejected;
             Passages = passages;
             Trace = trace;
+            RulesOption = rules;
             ErrorOption = error;
             SameAsOption = sameAs;
             NeedsOption = needs;
@@ -66,8 +68,9 @@ namespace ChatPanel.Sdk.Model
         partial void OnCreated();
 
         /// <summary>
-        /// Defines State
+        /// &#x60;rule&#x60;: no number is stated, and &#x60;rules&#x60; says how it is set (gateway 0.261.0+).
         /// </summary>
+        /// <value>&#x60;rule&#x60;: no number is stated, and &#x60;rules&#x60; says how it is set (gateway 0.261.0+).</value>
         public enum StateEnum
         {
             /// <summary>
@@ -81,34 +84,39 @@ namespace ChatPanel.Sdk.Model
             Conflict = 2,
 
             /// <summary>
+            /// Enum Rule for value: rule
+            /// </summary>
+            Rule = 3,
+
+            /// <summary>
             /// Enum NotStated for value: not_stated
             /// </summary>
-            NotStated = 3,
+            NotStated = 4,
 
             /// <summary>
             /// Enum NoEvidence for value: no_evidence
             /// </summary>
-            NoEvidence = 4,
+            NoEvidence = 5,
 
             /// <summary>
             /// Enum NotReached for value: not_reached
             /// </summary>
-            NotReached = 5,
+            NotReached = 6,
 
             /// <summary>
             /// Enum Error for value: error
             /// </summary>
-            Error = 6,
+            Error = 7,
 
             /// <summary>
             /// Enum Evidence for value: evidence
             /// </summary>
-            Evidence = 7,
+            Evidence = 8,
 
             /// <summary>
             /// Enum Weak for value: weak
             /// </summary>
-            Weak = 8
+            Weak = 9
         }
 
         /// <summary>
@@ -124,6 +132,9 @@ namespace ChatPanel.Sdk.Model
 
             if (value.Equals("conflict"))
                 return StateEnum.Conflict;
+
+            if (value.Equals("rule"))
+                return StateEnum.Rule;
 
             if (value.Equals("not_stated"))
                 return StateEnum.NotStated;
@@ -158,6 +169,9 @@ namespace ChatPanel.Sdk.Model
 
             if (value.Equals("conflict"))
                 return StateEnum.Conflict;
+
+            if (value.Equals("rule"))
+                return StateEnum.Rule;
 
             if (value.Equals("not_stated"))
                 return StateEnum.NotStated;
@@ -194,6 +208,9 @@ namespace ChatPanel.Sdk.Model
             if (value == StateEnum.Conflict)
                 return "conflict";
 
+            if (value == StateEnum.Rule)
+                return "rule";
+
             if (value == StateEnum.NotStated)
                 return "not_stated";
 
@@ -216,8 +233,9 @@ namespace ChatPanel.Sdk.Model
         }
 
         /// <summary>
-        /// Gets or Sets State
+        /// &#x60;rule&#x60;: no number is stated, and &#x60;rules&#x60; says how it is set (gateway 0.261.0+).
         /// </summary>
+        /// <value>&#x60;rule&#x60;: no number is stated, and &#x60;rules&#x60; says how it is set (gateway 0.261.0+).</value>
         [JsonPropertyName("state")]
         public StateEnum State { get; set; }
 
@@ -256,6 +274,20 @@ namespace ChatPanel.Sdk.Model
         /// </summary>
         [JsonPropertyName("trace")]
         public KbExtractResultTrace Trace { get; set; }
+
+        /// <summary>
+        /// Used to track the state of Rules
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<KbExtractValue>?> RulesOption { get; private set; }
+
+        /// <summary>
+        /// For a number: what the documents state in words in its place, each quoted and cited; &#x60;value&#x60; is those words.
+        /// </summary>
+        /// <value>For a number: what the documents state in words in its place, each quoted and cited; &#x60;value&#x60; is those words.</value>
+        [JsonPropertyName("rules")]
+        public List<KbExtractValue>? Rules { get { return this.RulesOption.Value; } set { this.RulesOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of Error
@@ -340,6 +372,7 @@ namespace ChatPanel.Sdk.Model
             sb.Append("  Rejected: ").Append(Rejected).Append("\n");
             sb.Append("  Passages: ").Append(Passages).Append("\n");
             sb.Append("  Trace: ").Append(Trace).Append("\n");
+            sb.Append("  Rules: ").Append(Rules).Append("\n");
             sb.Append("  Error: ").Append(Error).Append("\n");
             sb.Append("  SameAs: ").Append(SameAs).Append("\n");
             sb.Append("  Needs: ").Append(Needs).Append("\n");
@@ -399,6 +432,7 @@ namespace ChatPanel.Sdk.Model
             Option<List<KbExtractValue>?> rejected = default;
             Option<List<KbExtractCite>?> passages = default;
             Option<KbExtractResultTrace?> trace = default;
+            Option<List<KbExtractValue>?> rules = default;
             Option<string?> error = default;
             Option<string?> sameAs = default;
             Option<List<KbNeed>?> needs = default;
@@ -447,6 +481,9 @@ namespace ChatPanel.Sdk.Model
                             break;
                         case "trace":
                             trace = new Option<KbExtractResultTrace?>(JsonSerializer.Deserialize<KbExtractResultTrace>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "rules":
+                            rules = new Option<List<KbExtractValue>?>(JsonSerializer.Deserialize<List<KbExtractValue>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "error":
                             error = new Option<string?>(utf8JsonReader.GetString()!);
@@ -511,6 +548,9 @@ namespace ChatPanel.Sdk.Model
             if (trace.IsSet && trace.Value == null)
                 throw new ArgumentNullException(nameof(trace), "Property is not nullable for class KbExtractResult.");
 
+            if (rules.IsSet && rules.Value == null)
+                throw new ArgumentNullException(nameof(rules), "Property is not nullable for class KbExtractResult.");
+
             if (error.IsSet && error.Value == null)
                 throw new ArgumentNullException(nameof(error), "Property is not nullable for class KbExtractResult.");
 
@@ -526,7 +566,7 @@ namespace ChatPanel.Sdk.Model
             if (more.IsSet && more.Value == null)
                 throw new ArgumentNullException(nameof(more), "Property is not nullable for class KbExtractResult.");
 
-            return new KbExtractResult(id.Value!, title.Value!, state.Value!.Value!, values.Value!, rejected.Value!, passages.Value!, trace.Value!, error, sameAs, needs, cases, more);
+            return new KbExtractResult(id.Value!, title.Value!, state.Value!.Value!, values.Value!, rejected.Value!, passages.Value!, trace.Value!, rules, error, sameAs, needs, cases, more);
         }
 
         /// <summary>
@@ -571,6 +611,9 @@ namespace ChatPanel.Sdk.Model
             if (kbExtractResult.Trace == null)
                 throw new ArgumentNullException(nameof(kbExtractResult.Trace), "Property is required for class KbExtractResult.");
 
+            if (kbExtractResult.RulesOption.IsSet && kbExtractResult.Rules == null)
+                throw new ArgumentNullException(nameof(kbExtractResult.Rules), "Property is required for class KbExtractResult.");
+
             if (kbExtractResult.ErrorOption.IsSet && kbExtractResult.Error == null)
                 throw new ArgumentNullException(nameof(kbExtractResult.Error), "Property is required for class KbExtractResult.");
 
@@ -597,6 +640,11 @@ namespace ChatPanel.Sdk.Model
             JsonSerializer.Serialize(writer, kbExtractResult.Passages, jsonSerializerOptions);
             writer.WritePropertyName("trace");
             JsonSerializer.Serialize(writer, kbExtractResult.Trace, jsonSerializerOptions);
+            if (kbExtractResult.RulesOption.IsSet)
+            {
+                writer.WritePropertyName("rules");
+                JsonSerializer.Serialize(writer, kbExtractResult.Rules, jsonSerializerOptions);
+            }
             if (kbExtractResult.ErrorOption.IsSet)
                 writer.WriteString("error", kbExtractResult.Error);
 

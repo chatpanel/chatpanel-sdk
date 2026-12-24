@@ -12,6 +12,7 @@ public struct KbExtractResult: Sendable, Codable, Hashable {
     public enum State: String, Sendable, Codable, CaseIterable {
         case found = "found"
         case conflict = "conflict"
+        case rule = "rule"
         case notStated = "not_stated"
         case noEvidence = "no_evidence"
         case notReached = "not_reached"
@@ -21,8 +22,11 @@ public struct KbExtractResult: Sendable, Codable, Hashable {
     }
     public var id: String
     public var title: String
+    /** `rule`: no number is stated, and `rules` says how it is set (gateway 0.261.0+). */
     public var state: State
     public var values: [KbExtractValue]
+    /** For a number: what the documents state in words in its place, each quoted and cited; `value` is those words. */
+    public var rules: [KbExtractValue]?
     public var rejected: [KbExtractValue]
     public var passages: [KbExtractCite]
     public var error: String?
@@ -35,11 +39,12 @@ public struct KbExtractResult: Sendable, Codable, Hashable {
     public var more: Bool?
     public var trace: KbExtractResultTrace
 
-    public init(id: String, title: String, state: State, values: [KbExtractValue], rejected: [KbExtractValue], passages: [KbExtractCite], error: String? = nil, sameAs: String? = nil, needs: [KbNeed]? = nil, cases: [KbExtractResultCasesInner]? = nil, more: Bool? = nil, trace: KbExtractResultTrace) {
+    public init(id: String, title: String, state: State, values: [KbExtractValue], rules: [KbExtractValue]? = nil, rejected: [KbExtractValue], passages: [KbExtractCite], error: String? = nil, sameAs: String? = nil, needs: [KbNeed]? = nil, cases: [KbExtractResultCasesInner]? = nil, more: Bool? = nil, trace: KbExtractResultTrace) {
         self.id = id
         self.title = title
         self.state = state
         self.values = values
+        self.rules = rules
         self.rejected = rejected
         self.passages = passages
         self.error = error
@@ -55,6 +60,7 @@ public struct KbExtractResult: Sendable, Codable, Hashable {
         case title
         case state
         case values
+        case rules
         case rejected
         case passages
         case error
@@ -73,6 +79,7 @@ public struct KbExtractResult: Sendable, Codable, Hashable {
         try container.encode(title, forKey: .title)
         try container.encode(state, forKey: .state)
         try container.encode(values, forKey: .values)
+        try container.encodeIfPresent(rules, forKey: .rules)
         try container.encode(rejected, forKey: .rejected)
         try container.encode(passages, forKey: .passages)
         try container.encodeIfPresent(error, forKey: .error)

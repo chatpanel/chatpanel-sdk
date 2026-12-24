@@ -27,8 +27,10 @@ type KbExtractValue struct {
 	AppliesTo *string `json:"appliesTo,omitempty"`
 	// With `cases` asked: which of them it is for, read by code from its words, its table's caption and heading, or its place. Empty: it names none.
 	Cases []string `json:"cases,omitempty"`
-	// Its words name no case: `cases` are those of the place it is printed in.
+	// How `cases` is known where its words name none: `place`, the part of the document it is printed in; `column`, the column or table of the case it was read from (gateway 0.260.0+).
 	CasesBy *string `json:"casesBy,omitempty"`
+	// The line's own label counts in multiples (\"Thousands of Sq. Ft.\"): `value` is the figure as printed, times this.
+	Times *float32 `json:"times,omitempty"`
 	Quote string `json:"quote"`
 	// With an order of authority: the step it came from (gateway 0.207.0+).
 	Group *string `json:"group,omitempty"`
@@ -222,6 +224,38 @@ func (o *KbExtractValue) HasCasesBy() bool {
 // SetCasesBy gets a reference to the given string and assigns it to the CasesBy field.
 func (o *KbExtractValue) SetCasesBy(v string) {
 	o.CasesBy = &v
+}
+
+// GetTimes returns the Times field value if set, zero value otherwise.
+func (o *KbExtractValue) GetTimes() float32 {
+	if o == nil || IsNil(o.Times) {
+		var ret float32
+		return ret
+	}
+	return *o.Times
+}
+
+// GetTimesOk returns a tuple with the Times field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *KbExtractValue) GetTimesOk() (*float32, bool) {
+	if o == nil || IsNil(o.Times) {
+		return nil, false
+	}
+	return o.Times, true
+}
+
+// HasTimes returns a boolean if a field has been set.
+func (o *KbExtractValue) HasTimes() bool {
+	if o != nil && !IsNil(o.Times) {
+		return true
+	}
+
+	return false
+}
+
+// SetTimes gets a reference to the given float32 and assigns it to the Times field.
+func (o *KbExtractValue) SetTimes(v float32) {
+	o.Times = &v
 }
 
 // GetQuote returns the Quote field value
@@ -561,6 +595,9 @@ func (o KbExtractValue) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CasesBy) {
 		toSerialize["casesBy"] = o.CasesBy
 	}
+	if !IsNil(o.Times) {
+		toSerialize["times"] = o.Times
+	}
 	toSerialize["quote"] = o.Quote
 	if !IsNil(o.Group) {
 		toSerialize["group"] = o.Group
@@ -638,6 +675,7 @@ func (o *KbExtractValue) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "appliesTo")
 		delete(additionalProperties, "cases")
 		delete(additionalProperties, "casesBy")
+		delete(additionalProperties, "times")
 		delete(additionalProperties, "quote")
 		delete(additionalProperties, "group")
 		delete(additionalProperties, "differs")

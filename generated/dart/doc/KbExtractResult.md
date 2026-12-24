@@ -10,8 +10,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** |  | 
 **title** | **String** |  | 
-**state** | **String** |  | 
+**state** | **String** | `rule`: no number is stated, and `rules` says how it is set (gateway 0.261.0+). | 
 **values** | [**BuiltList&lt;KbExtractValue&gt;**](KbExtractValue.md) |  | 
+**rules** | [**BuiltList&lt;KbExtractValue&gt;**](KbExtractValue.md) | For a number: what the documents state in words in its place, each quoted and cited; `value` is those words. | [optional] 
 **rejected** | [**BuiltList&lt;KbExtractValue&gt;**](KbExtractValue.md) |  | 
 **passages** | [**BuiltList&lt;KbExtractCite&gt;**](KbExtractCite.md) |  | 
 **error** | **String** |  | [optional] 

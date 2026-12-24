@@ -13,7 +13,7 @@
 ## Enum: state
 | Name | Value |
 | ---- | ----- |
-| state | found, general, not_stated, not_reached, error, evidence, weak, no_evidence |
+| state | found, general, rule, not_stated, not_reached, error, evidence, weak, no_evidence |
 
 
 

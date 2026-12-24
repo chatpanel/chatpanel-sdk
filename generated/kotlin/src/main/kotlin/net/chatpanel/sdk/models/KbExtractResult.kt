@@ -37,11 +37,12 @@ import com.squareup.moshi.JsonClass
  *
  * @param id 
  * @param title 
- * @param state 
+ * @param state `rule`: no number is stated, and `rules` says how it is set (gateway 0.261.0+).
  * @param propertyValues 
  * @param rejected 
  * @param passages 
  * @param trace 
+ * @param rules For a number: what the documents state in words in its place, each quoted and cited; `value` is those words.
  * @param error 
  * @param sameAs Answered by this field's lookup.
  * @param needs 
@@ -58,6 +59,7 @@ data class KbExtractResult (
     @Json(name = "title")
     val title: kotlin.String,
 
+    /* `rule`: no number is stated, and `rules` says how it is set (gateway 0.261.0+). */
     @Json(name = "state")
     val state: KbExtractResult.State,
 
@@ -72,6 +74,10 @@ data class KbExtractResult (
 
     @Json(name = "trace")
     val trace: KbExtractResultTrace,
+
+    /* For a number: what the documents state in words in its place, each quoted and cited; `value` is those words. */
+    @Json(name = "rules")
+    val rules: kotlin.collections.List<KbExtractValue>? = null,
 
     @Json(name = "error")
     val error: kotlin.String? = null,
@@ -94,14 +100,15 @@ data class KbExtractResult (
 ) {
 
     /**
-     * 
+     * `rule`: no number is stated, and `rules` says how it is set (gateway 0.261.0+).
      *
-     * Values: found,conflict,not_stated,no_evidence,not_reached,error,evidence,weak
+     * Values: found,conflict,rule,not_stated,no_evidence,not_reached,error,evidence,weak
      */
     @JsonClass(generateAdapter = false)
     enum class State(val value: kotlin.String) {
         @Json(name = "found") found("found"),
         @Json(name = "conflict") conflict("conflict"),
+        @Json(name = "rule") rule("rule"),
         @Json(name = "not_stated") not_stated("not_stated"),
         @Json(name = "no_evidence") no_evidence("no_evidence"),
         @Json(name = "not_reached") not_reached("not_reached"),

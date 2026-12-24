@@ -78,6 +78,14 @@ class KbExtractFrameFieldTest {
     }
 
     /**
+     * Test the property 'rules'
+     */
+    @Test
+    void rulesTest() {
+        // TODO: test rules
+    }
+
+    /**
      * Test the property 'rejected'
      */
     @Test

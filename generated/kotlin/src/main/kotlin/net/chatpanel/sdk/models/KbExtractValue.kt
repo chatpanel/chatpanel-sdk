@@ -37,7 +37,8 @@ import com.squareup.moshi.JsonClass
  * @param unit 
  * @param appliesTo The case it is limited to, in the document's words.
  * @param cases With `cases` asked: which of them it is for, read by code from its words, its table's caption and heading, or its place. Empty: it names none.
- * @param casesBy Its words name no case: `cases` are those of the place it is printed in.
+ * @param casesBy How `cases` is known where its words name none: `place`, the part of the document it is printed in; `column`, the column or table of the case it was read from (gateway 0.260.0+).
+ * @param times The line's own label counts in multiples (\"Thousands of Sq. Ft.\"): `value` is the figure as printed, times this.
  * @param group With an order of authority: the step it came from (gateway 0.207.0+).
  * @param differs An earlier step states something else for the same case (gateway 0.207.0+).
  * @param columns When the quote is a row of a table: the headings of its columns (gateway 0.203.2+).
@@ -70,9 +71,13 @@ data class KbExtractValue (
     @Json(name = "cases")
     val cases: kotlin.collections.List<kotlin.String>? = null,
 
-    /* Its words name no case: `cases` are those of the place it is printed in. */
+    /* How `cases` is known where its words name none: `place`, the part of the document it is printed in; `column`, the column or table of the case it was read from (gateway 0.260.0+). */
     @Json(name = "casesBy")
     val casesBy: KbExtractValue.CasesBy? = null,
+
+    /* The line's own label counts in multiples (\"Thousands of Sq. Ft.\"): `value` is the figure as printed, times this. */
+    @Json(name = "times")
+    val times: java.math.BigDecimal? = null,
 
     /* With an order of authority: the step it came from (gateway 0.207.0+). */
     @Json(name = "group")
@@ -111,13 +116,14 @@ data class KbExtractValue (
 ) {
 
     /**
-     * Its words name no case: `cases` are those of the place it is printed in.
+     * How `cases` is known where its words name none: `place`, the part of the document it is printed in; `column`, the column or table of the case it was read from (gateway 0.260.0+).
      *
-     * Values: place
+     * Values: place,column
      */
     @JsonClass(generateAdapter = false)
     enum class CasesBy(val value: kotlin.String) {
-        @Json(name = "place") place("place");
+        @Json(name = "place") place("place"),
+        @Json(name = "column") column("column");
     }
 
 }

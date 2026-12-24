@@ -5,8 +5,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **String** |  | 
 **title** | **String** |  | 
-**state** | **String** |  | 
+**state** | **String** | &#x60;rule&#x60;: no number is stated, and &#x60;rules&#x60; says how it is set (gateway 0.261.0+). | 
 **values** | [KbExtractValue] |  | 
+**rules** | [KbExtractValue] | For a number: what the documents state in words in its place, each quoted and cited; &#x60;value&#x60; is those words. | [optional] 
 **rejected** | [KbExtractValue] |  | 
 **passages** | [KbExtractCite] |  | 
 **error** | **String** |  | [optional] 

@@ -30,9 +30,15 @@ void main() {
       // TODO
     });
 
-    // Its words name no case: `cases` are those of the place it is printed in.
+    // How `cases` is known where its words name none: `place`, the part of the document it is printed in; `column`, the column or table of the case it was read from (gateway 0.260.0+).
     // String casesBy
     test('to test the property `casesBy`', () async {
+      // TODO
+    });
+
+    // The line's own label counts in multiples (\"Thousands of Sq. Ft.\"): `value` is the figure as printed, times this.
+    // num times
+    test('to test the property `times`', () async {
       // TODO
     });
 

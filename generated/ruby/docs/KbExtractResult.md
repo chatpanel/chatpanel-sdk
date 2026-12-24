@@ -6,8 +6,9 @@
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** |  |  |
 | **title** | **String** |  |  |
-| **state** | **String** |  |  |
+| **state** | **String** | &#x60;rule&#x60;: no number is stated, and &#x60;rules&#x60; says how it is set (gateway 0.261.0+). |  |
 | **values** | [**Array&lt;KbExtractValue&gt;**](KbExtractValue.md) |  |  |
+| **rules** | [**Array&lt;KbExtractValue&gt;**](KbExtractValue.md) | For a number: what the documents state in words in its place, each quoted and cited; &#x60;value&#x60; is those words. | [optional] |
 | **rejected** | [**Array&lt;KbExtractValue&gt;**](KbExtractValue.md) |  |  |
 | **passages** | [**Array&lt;KbExtractCite&gt;**](KbExtractCite.md) |  |  |
 | **error** | **String** |  | [optional] |
@@ -27,6 +28,7 @@ instance = ChatPanel::KbExtractResult.new(
   title: null,
   state: null,
   values: null,
+  rules: null,
   rejected: null,
   passages: null,
   error: null,

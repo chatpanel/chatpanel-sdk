@@ -24,9 +24,12 @@ pub struct KbExtractValue {
     /// With `cases` asked: which of them it is for, read by code from its words, its table's caption and heading, or its place. Empty: it names none.
     #[serde(rename = "cases", skip_serializing_if = "Option::is_none")]
     pub cases: Option<Vec<String>>,
-    /// Its words name no case: `cases` are those of the place it is printed in.
+    /// How `cases` is known where its words name none: `place`, the part of the document it is printed in; `column`, the column or table of the case it was read from (gateway 0.260.0+).
     #[serde(rename = "casesBy", skip_serializing_if = "Option::is_none")]
     pub cases_by: Option<CasesBy>,
+    /// The line's own label counts in multiples (\"Thousands of Sq. Ft.\"): `value` is the figure as printed, times this.
+    #[serde(rename = "times", skip_serializing_if = "Option::is_none")]
+    pub times: Option<f64>,
     #[serde(rename = "quote")]
     pub quote: String,
     /// With an order of authority: the step it came from (gateway 0.207.0+).
@@ -64,6 +67,7 @@ impl KbExtractValue {
             applies_to: None,
             cases: None,
             cases_by: None,
+            times: None,
             quote,
             group: None,
             differs: None,
@@ -77,11 +81,13 @@ impl KbExtractValue {
         }
     }
 }
-/// Its words name no case: `cases` are those of the place it is printed in.
+/// How `cases` is known where its words name none: `place`, the part of the document it is printed in; `column`, the column or table of the case it was read from (gateway 0.260.0+).
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum CasesBy {
     #[serde(rename = "place")]
     Place,
+    #[serde(rename = "column")]
+    Column,
 }
 
 impl Default for CasesBy {

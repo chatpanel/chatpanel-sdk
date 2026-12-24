@@ -61,6 +61,7 @@ class KbExtractResult implements ModelInterface, ArrayAccess, \JsonSerializable
         'title' => 'string',
         'state' => 'string',
         'values' => '\ChatPanelSdk\Model\KbExtractValue[]',
+        'rules' => '\ChatPanelSdk\Model\KbExtractValue[]',
         'rejected' => '\ChatPanelSdk\Model\KbExtractValue[]',
         'passages' => '\ChatPanelSdk\Model\KbExtractCite[]',
         'error' => 'string',
@@ -83,6 +84,7 @@ class KbExtractResult implements ModelInterface, ArrayAccess, \JsonSerializable
         'title' => null,
         'state' => null,
         'values' => null,
+        'rules' => null,
         'rejected' => null,
         'passages' => null,
         'error' => null,
@@ -103,6 +105,7 @@ class KbExtractResult implements ModelInterface, ArrayAccess, \JsonSerializable
         'title' => false,
         'state' => false,
         'values' => false,
+        'rules' => false,
         'rejected' => false,
         'passages' => false,
         'error' => false,
@@ -203,6 +206,7 @@ class KbExtractResult implements ModelInterface, ArrayAccess, \JsonSerializable
         'title' => 'title',
         'state' => 'state',
         'values' => 'values',
+        'rules' => 'rules',
         'rejected' => 'rejected',
         'passages' => 'passages',
         'error' => 'error',
@@ -223,6 +227,7 @@ class KbExtractResult implements ModelInterface, ArrayAccess, \JsonSerializable
         'title' => 'setTitle',
         'state' => 'setState',
         'values' => 'setValues',
+        'rules' => 'setRules',
         'rejected' => 'setRejected',
         'passages' => 'setPassages',
         'error' => 'setError',
@@ -243,6 +248,7 @@ class KbExtractResult implements ModelInterface, ArrayAccess, \JsonSerializable
         'title' => 'getTitle',
         'state' => 'getState',
         'values' => 'getValues',
+        'rules' => 'getRules',
         'rejected' => 'getRejected',
         'passages' => 'getPassages',
         'error' => 'getError',
@@ -296,6 +302,7 @@ class KbExtractResult implements ModelInterface, ArrayAccess, \JsonSerializable
 
     public const STATE_FOUND = 'found';
     public const STATE_CONFLICT = 'conflict';
+    public const STATE_RULE = 'rule';
     public const STATE_NOT_STATED = 'not_stated';
     public const STATE_NO_EVIDENCE = 'no_evidence';
     public const STATE_NOT_REACHED = 'not_reached';
@@ -313,6 +320,7 @@ class KbExtractResult implements ModelInterface, ArrayAccess, \JsonSerializable
         return [
             self::STATE_FOUND,
             self::STATE_CONFLICT,
+            self::STATE_RULE,
             self::STATE_NOT_STATED,
             self::STATE_NO_EVIDENCE,
             self::STATE_NOT_REACHED,
@@ -341,6 +349,7 @@ class KbExtractResult implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('title', $data ?? [], null);
         $this->setIfExists('state', $data ?? [], null);
         $this->setIfExists('values', $data ?? [], null);
+        $this->setIfExists('rules', $data ?? [], null);
         $this->setIfExists('rejected', $data ?? [], null);
         $this->setIfExists('passages', $data ?? [], null);
         $this->setIfExists('error', $data ?? [], null);
@@ -490,7 +499,7 @@ class KbExtractResult implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets state
      *
-     * @param string $state state
+     * @param string $state `rule`: no number is stated, and `rules` says how it is set (gateway 0.261.0+).
      *
      * @return self
      */
@@ -537,6 +546,33 @@ class KbExtractResult implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable values cannot be null');
         }
         $this->container['values'] = $values;
+
+        return $this;
+    }
+
+    /**
+     * Gets rules
+     *
+     * @return \ChatPanelSdk\Model\KbExtractValue[]|null
+     */
+    public function getRules()
+    {
+        return $this->container['rules'];
+    }
+
+    /**
+     * Sets rules
+     *
+     * @param \ChatPanelSdk\Model\KbExtractValue[]|null $rules For a number: what the documents state in words in its place, each quoted and cited; `value` is those words.
+     *
+     * @return self
+     */
+    public function setRules($rules)
+    {
+        if (is_null($rules)) {
+            throw new \InvalidArgumentException('non-nullable rules cannot be null');
+        }
+        $this->container['rules'] = $rules;
 
         return $this;
     }

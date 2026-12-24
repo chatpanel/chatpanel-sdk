@@ -63,34 +63,39 @@ namespace ChatPanel.Sdk.Model
             General = 2,
 
             /// <summary>
+            /// Enum Rule for value: rule
+            /// </summary>
+            Rule = 3,
+
+            /// <summary>
             /// Enum NotStated for value: not_stated
             /// </summary>
-            NotStated = 3,
+            NotStated = 4,
 
             /// <summary>
             /// Enum NotReached for value: not_reached
             /// </summary>
-            NotReached = 4,
+            NotReached = 5,
 
             /// <summary>
             /// Enum Error for value: error
             /// </summary>
-            Error = 5,
+            Error = 6,
 
             /// <summary>
             /// Enum Evidence for value: evidence
             /// </summary>
-            Evidence = 6,
+            Evidence = 7,
 
             /// <summary>
             /// Enum Weak for value: weak
             /// </summary>
-            Weak = 7,
+            Weak = 8,
 
             /// <summary>
             /// Enum NoEvidence for value: no_evidence
             /// </summary>
-            NoEvidence = 8
+            NoEvidence = 9
         }
 
         /// <summary>
@@ -106,6 +111,9 @@ namespace ChatPanel.Sdk.Model
 
             if (value.Equals("general"))
                 return StateEnum.General;
+
+            if (value.Equals("rule"))
+                return StateEnum.Rule;
 
             if (value.Equals("not_stated"))
                 return StateEnum.NotStated;
@@ -141,6 +149,9 @@ namespace ChatPanel.Sdk.Model
             if (value.Equals("general"))
                 return StateEnum.General;
 
+            if (value.Equals("rule"))
+                return StateEnum.Rule;
+
             if (value.Equals("not_stated"))
                 return StateEnum.NotStated;
 
@@ -175,6 +186,9 @@ namespace ChatPanel.Sdk.Model
 
             if (value == StateEnum.General)
                 return "general";
+
+            if (value == StateEnum.Rule)
+                return "rule";
 
             if (value == StateEnum.NotStated)
                 return "not_stated";

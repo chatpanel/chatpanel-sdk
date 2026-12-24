@@ -38,6 +38,8 @@ pub enum State {
     Found,
     #[serde(rename = "general")]
     General,
+    #[serde(rename = "rule")]
+    Rule,
     #[serde(rename = "not_stated")]
     NotStated,
     #[serde(rename = "not_reached")]

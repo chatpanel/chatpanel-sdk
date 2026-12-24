@@ -4809,6 +4809,8 @@ paths:
         `rejected` with the reason. Every field ends in one `state`; a field the documents do not
         answer is `not_stated`, never a guess, and two values for one case are a `conflict`, both
         returned. A quote that stands is evidence, not proof: check what matters.
+        A number the documents state as a rule in words ("85% of the base", "the average of its neighbours")
+        is never put among the values: it comes back in `rules`, cited the same way (gateway 0.261.0+).
         A field nothing answered is looked for again where the model points (`seek`); `more: true` says
         its passages ran out while they were still giving values.
         With no `model` the answer is the map — the passages where each field is answered, no model
@@ -16704,6 +16706,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -16713,7 +16716,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -16722,7 +16725,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -16737,6 +16740,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -16746,7 +16750,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -16755,7 +16759,76 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
+            doubt: doubt
+            via:
+              ref: ref
+              from: from
+            confirmed: true
+            why: why
+            is: is
+          rules:
+          - value: ""
+            unit: unit
+            appliesTo: appliesTo
+            cases:
+            - cases
+            - cases
+            casesBy: place
+            times: 0.8008281904610115
+            quote: quote
+            group: group
+            differs: true
+            columns: columns
+            cite:
+              passage: passage
+              kb: kb
+              doc: doc
+              title: title
+              page: 6
+              label: label
+              section: section
+              cite: cite
+              url: url
+              k: k
+              past: true
+              form: form
+              table: ""
+              cover: 1.4658129805029452
+            doubt: doubt
+            via:
+              ref: ref
+              from: from
+            confirmed: true
+            why: why
+            is: is
+          - value: ""
+            unit: unit
+            appliesTo: appliesTo
+            cases:
+            - cases
+            - cases
+            casesBy: place
+            times: 0.8008281904610115
+            quote: quote
+            group: group
+            differs: true
+            columns: columns
+            cite:
+              passage: passage
+              kb: kb
+              doc: doc
+              title: title
+              page: 6
+              label: label
+              section: section
+              cite: cite
+              url: url
+              k: k
+              past: true
+              form: form
+              table: ""
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -16771,6 +16844,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -16780,7 +16854,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -16789,7 +16863,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -16804,6 +16878,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -16813,7 +16888,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -16822,7 +16897,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -16835,7 +16910,7 @@ components:
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -16844,12 +16919,12 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           - passage: passage
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -16858,7 +16933,7 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           error: error
           sameAs: sameAs
           needs:
@@ -16901,7 +16976,7 @@ components:
             read:
             - read
             - read
-            rounds: 1
+            rounds: 5
             seeks:
             - key: ""
             - key: ""
@@ -16909,8 +16984,8 @@ components:
             - key: ""
             - key: ""
             calls: 5
-            searchMs: 5.637376656633329
-            modelMs: 2.3021358869347655
+            searchMs: 2.3021358869347655
+            modelMs: 7.061401241503109
             lost: lost
         - id: id
           title: title
@@ -16923,6 +16998,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -16932,7 +17008,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -16941,7 +17017,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -16956,6 +17032,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -16965,7 +17042,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -16974,7 +17051,76 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
+            doubt: doubt
+            via:
+              ref: ref
+              from: from
+            confirmed: true
+            why: why
+            is: is
+          rules:
+          - value: ""
+            unit: unit
+            appliesTo: appliesTo
+            cases:
+            - cases
+            - cases
+            casesBy: place
+            times: 0.8008281904610115
+            quote: quote
+            group: group
+            differs: true
+            columns: columns
+            cite:
+              passage: passage
+              kb: kb
+              doc: doc
+              title: title
+              page: 6
+              label: label
+              section: section
+              cite: cite
+              url: url
+              k: k
+              past: true
+              form: form
+              table: ""
+              cover: 1.4658129805029452
+            doubt: doubt
+            via:
+              ref: ref
+              from: from
+            confirmed: true
+            why: why
+            is: is
+          - value: ""
+            unit: unit
+            appliesTo: appliesTo
+            cases:
+            - cases
+            - cases
+            casesBy: place
+            times: 0.8008281904610115
+            quote: quote
+            group: group
+            differs: true
+            columns: columns
+            cite:
+              passage: passage
+              kb: kb
+              doc: doc
+              title: title
+              page: 6
+              label: label
+              section: section
+              cite: cite
+              url: url
+              k: k
+              past: true
+              form: form
+              table: ""
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -16990,6 +17136,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -16999,7 +17146,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -17008,7 +17155,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -17023,6 +17170,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -17032,7 +17180,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -17041,7 +17189,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -17054,7 +17202,7 @@ components:
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -17063,12 +17211,12 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           - passage: passage
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -17077,7 +17225,7 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           error: error
           sameAs: sameAs
           needs:
@@ -17120,7 +17268,7 @@ components:
             read:
             - read
             - read
-            rounds: 1
+            rounds: 5
             seeks:
             - key: ""
             - key: ""
@@ -17128,8 +17276,8 @@ components:
             - key: ""
             - key: ""
             calls: 5
-            searchMs: 5.637376656633329
-            modelMs: 2.3021358869347655
+            searchMs: 2.3021358869347655
+            modelMs: 7.061401241503109
             lost: lost
         - id: id
           title: title
@@ -17142,6 +17290,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -17151,7 +17300,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -17160,7 +17309,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -17175,6 +17324,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -17184,7 +17334,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -17193,7 +17343,76 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
+            doubt: doubt
+            via:
+              ref: ref
+              from: from
+            confirmed: true
+            why: why
+            is: is
+          rules:
+          - value: ""
+            unit: unit
+            appliesTo: appliesTo
+            cases:
+            - cases
+            - cases
+            casesBy: place
+            times: 0.8008281904610115
+            quote: quote
+            group: group
+            differs: true
+            columns: columns
+            cite:
+              passage: passage
+              kb: kb
+              doc: doc
+              title: title
+              page: 6
+              label: label
+              section: section
+              cite: cite
+              url: url
+              k: k
+              past: true
+              form: form
+              table: ""
+              cover: 1.4658129805029452
+            doubt: doubt
+            via:
+              ref: ref
+              from: from
+            confirmed: true
+            why: why
+            is: is
+          - value: ""
+            unit: unit
+            appliesTo: appliesTo
+            cases:
+            - cases
+            - cases
+            casesBy: place
+            times: 0.8008281904610115
+            quote: quote
+            group: group
+            differs: true
+            columns: columns
+            cite:
+              passage: passage
+              kb: kb
+              doc: doc
+              title: title
+              page: 6
+              label: label
+              section: section
+              cite: cite
+              url: url
+              k: k
+              past: true
+              form: form
+              table: ""
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -17209,6 +17428,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -17218,7 +17438,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -17227,7 +17447,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -17242,6 +17462,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -17251,7 +17472,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -17260,7 +17481,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -17273,7 +17494,7 @@ components:
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -17282,12 +17503,12 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           - passage: passage
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -17296,7 +17517,7 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           error: error
           sameAs: sameAs
           needs:
@@ -17339,7 +17560,7 @@ components:
             read:
             - read
             - read
-            rounds: 1
+            rounds: 5
             seeks:
             - key: ""
             - key: ""
@@ -17347,8 +17568,8 @@ components:
             - key: ""
             - key: ""
             calls: 5
-            searchMs: 5.637376656633329
-            modelMs: 2.3021358869347655
+            searchMs: 2.3021358869347655
+            modelMs: 7.061401241503109
             lost: lost
         - id: id
           title: title
@@ -17361,6 +17582,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -17370,7 +17592,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -17379,7 +17601,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -17394,6 +17616,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -17403,7 +17626,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -17412,7 +17635,76 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
+            doubt: doubt
+            via:
+              ref: ref
+              from: from
+            confirmed: true
+            why: why
+            is: is
+          rules:
+          - value: ""
+            unit: unit
+            appliesTo: appliesTo
+            cases:
+            - cases
+            - cases
+            casesBy: place
+            times: 0.8008281904610115
+            quote: quote
+            group: group
+            differs: true
+            columns: columns
+            cite:
+              passage: passage
+              kb: kb
+              doc: doc
+              title: title
+              page: 6
+              label: label
+              section: section
+              cite: cite
+              url: url
+              k: k
+              past: true
+              form: form
+              table: ""
+              cover: 1.4658129805029452
+            doubt: doubt
+            via:
+              ref: ref
+              from: from
+            confirmed: true
+            why: why
+            is: is
+          - value: ""
+            unit: unit
+            appliesTo: appliesTo
+            cases:
+            - cases
+            - cases
+            casesBy: place
+            times: 0.8008281904610115
+            quote: quote
+            group: group
+            differs: true
+            columns: columns
+            cite:
+              passage: passage
+              kb: kb
+              doc: doc
+              title: title
+              page: 6
+              label: label
+              section: section
+              cite: cite
+              url: url
+              k: k
+              past: true
+              form: form
+              table: ""
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -17428,6 +17720,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -17437,7 +17730,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -17446,7 +17739,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -17461,6 +17754,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -17470,7 +17764,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -17479,7 +17773,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -17492,7 +17786,7 @@ components:
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -17501,12 +17795,12 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           - passage: passage
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -17515,7 +17809,7 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           error: error
           sameAs: sameAs
           needs:
@@ -17558,7 +17852,7 @@ components:
             read:
             - read
             - read
-            rounds: 1
+            rounds: 5
             seeks:
             - key: ""
             - key: ""
@@ -17566,8 +17860,8 @@ components:
             - key: ""
             - key: ""
             calls: 5
-            searchMs: 5.637376656633329
-            modelMs: 2.3021358869347655
+            searchMs: 2.3021358869347655
+            modelMs: 7.061401241503109
             lost: lost
         - id: id
           title: title
@@ -17580,6 +17874,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -17589,7 +17884,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -17598,7 +17893,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -17613,6 +17908,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -17622,7 +17918,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -17631,7 +17927,76 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
+            doubt: doubt
+            via:
+              ref: ref
+              from: from
+            confirmed: true
+            why: why
+            is: is
+          rules:
+          - value: ""
+            unit: unit
+            appliesTo: appliesTo
+            cases:
+            - cases
+            - cases
+            casesBy: place
+            times: 0.8008281904610115
+            quote: quote
+            group: group
+            differs: true
+            columns: columns
+            cite:
+              passage: passage
+              kb: kb
+              doc: doc
+              title: title
+              page: 6
+              label: label
+              section: section
+              cite: cite
+              url: url
+              k: k
+              past: true
+              form: form
+              table: ""
+              cover: 1.4658129805029452
+            doubt: doubt
+            via:
+              ref: ref
+              from: from
+            confirmed: true
+            why: why
+            is: is
+          - value: ""
+            unit: unit
+            appliesTo: appliesTo
+            cases:
+            - cases
+            - cases
+            casesBy: place
+            times: 0.8008281904610115
+            quote: quote
+            group: group
+            differs: true
+            columns: columns
+            cite:
+              passage: passage
+              kb: kb
+              doc: doc
+              title: title
+              page: 6
+              label: label
+              section: section
+              cite: cite
+              url: url
+              k: k
+              past: true
+              form: form
+              table: ""
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -17647,6 +18012,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -17656,7 +18022,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -17665,7 +18031,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -17680,6 +18046,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -17689,7 +18056,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -17698,7 +18065,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -17711,7 +18078,7 @@ components:
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -17720,12 +18087,12 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           - passage: passage
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -17734,7 +18101,7 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           error: error
           sameAs: sameAs
           needs:
@@ -17777,7 +18144,7 @@ components:
             read:
             - read
             - read
-            rounds: 1
+            rounds: 5
             seeks:
             - key: ""
             - key: ""
@@ -17785,8 +18152,8 @@ components:
             - key: ""
             - key: ""
             calls: 5
-            searchMs: 5.637376656633329
-            modelMs: 2.3021358869347655
+            searchMs: 2.3021358869347655
+            modelMs: 7.061401241503109
             lost: lost
         before:
           rows:
@@ -18254,7 +18621,7 @@ components:
         kb: kb
         doc: doc
         title: title
-        page: 0
+        page: 6
         label: label
         section: section
         cite: cite
@@ -18263,7 +18630,7 @@ components:
         past: true
         form: form
         table: ""
-        cover: 6.027456183070403
+        cover: 1.4658129805029452
       properties:
         passage:
           type: string
@@ -18313,6 +18680,7 @@ components:
         - cases
         - cases
         casesBy: place
+        times: 0.8008281904610115
         quote: quote
         group: group
         differs: true
@@ -18322,7 +18690,7 @@ components:
           kb: kb
           doc: doc
           title: title
-          page: 0
+          page: 6
           label: label
           section: section
           cite: cite
@@ -18331,7 +18699,7 @@ components:
           past: true
           form: form
           table: ""
-          cover: 6.027456183070403
+          cover: 1.4658129805029452
         doubt: doubt
         via:
           ref: ref
@@ -18357,12 +18725,19 @@ components:
           x-chatpanel-since: 0.219.0
           default: null
         casesBy:
-          description: "Its words name no case: `cases` are those of the place it\
-            \ is printed in."
+          description: "How `cases` is known where its words name none: `place`, the\
+            \ part of the document it is printed in; `column`, the column or table\
+            \ of the case it was read from (gateway 0.260.0+)."
           enum:
           - place
+          - column
           type: string
           x-chatpanel-since: 0.219.0
+        times:
+          description: "The line's own label counts in multiples (\"Thousands of Sq.\
+            \ Ft.\"): `value` is the figure as printed, times this."
+          type: number
+          x-chatpanel-since: 0.261.0
         quote:
           type: string
         group:
@@ -18411,6 +18786,7 @@ components:
           - cases
           - cases
           casesBy: place
+          times: 0.8008281904610115
           quote: quote
           group: group
           differs: true
@@ -18420,7 +18796,7 @@ components:
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -18429,7 +18805,7 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           doubt: doubt
           via:
             ref: ref
@@ -18444,6 +18820,7 @@ components:
           - cases
           - cases
           casesBy: place
+          times: 0.8008281904610115
           quote: quote
           group: group
           differs: true
@@ -18453,7 +18830,7 @@ components:
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -18462,7 +18839,76 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
+          doubt: doubt
+          via:
+            ref: ref
+            from: from
+          confirmed: true
+          why: why
+          is: is
+        rules:
+        - value: ""
+          unit: unit
+          appliesTo: appliesTo
+          cases:
+          - cases
+          - cases
+          casesBy: place
+          times: 0.8008281904610115
+          quote: quote
+          group: group
+          differs: true
+          columns: columns
+          cite:
+            passage: passage
+            kb: kb
+            doc: doc
+            title: title
+            page: 6
+            label: label
+            section: section
+            cite: cite
+            url: url
+            k: k
+            past: true
+            form: form
+            table: ""
+            cover: 1.4658129805029452
+          doubt: doubt
+          via:
+            ref: ref
+            from: from
+          confirmed: true
+          why: why
+          is: is
+        - value: ""
+          unit: unit
+          appliesTo: appliesTo
+          cases:
+          - cases
+          - cases
+          casesBy: place
+          times: 0.8008281904610115
+          quote: quote
+          group: group
+          differs: true
+          columns: columns
+          cite:
+            passage: passage
+            kb: kb
+            doc: doc
+            title: title
+            page: 6
+            label: label
+            section: section
+            cite: cite
+            url: url
+            k: k
+            past: true
+            form: form
+            table: ""
+            cover: 1.4658129805029452
           doubt: doubt
           via:
             ref: ref
@@ -18478,6 +18924,7 @@ components:
           - cases
           - cases
           casesBy: place
+          times: 0.8008281904610115
           quote: quote
           group: group
           differs: true
@@ -18487,7 +18934,7 @@ components:
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -18496,7 +18943,7 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           doubt: doubt
           via:
             ref: ref
@@ -18511,6 +18958,7 @@ components:
           - cases
           - cases
           casesBy: place
+          times: 0.8008281904610115
           quote: quote
           group: group
           differs: true
@@ -18520,7 +18968,7 @@ components:
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -18529,7 +18977,7 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           doubt: doubt
           via:
             ref: ref
@@ -18542,7 +18990,7 @@ components:
           kb: kb
           doc: doc
           title: title
-          page: 0
+          page: 6
           label: label
           section: section
           cite: cite
@@ -18551,12 +18999,12 @@ components:
           past: true
           form: form
           table: ""
-          cover: 6.027456183070403
+          cover: 1.4658129805029452
         - passage: passage
           kb: kb
           doc: doc
           title: title
-          page: 0
+          page: 6
           label: label
           section: section
           cite: cite
@@ -18565,7 +19013,7 @@ components:
           past: true
           form: form
           table: ""
-          cover: 6.027456183070403
+          cover: 1.4658129805029452
         error: error
         sameAs: sameAs
         needs:
@@ -18608,7 +19056,7 @@ components:
           read:
           - read
           - read
-          rounds: 1
+          rounds: 5
           seeks:
           - key: ""
           - key: ""
@@ -18616,8 +19064,8 @@ components:
           - key: ""
           - key: ""
           calls: 5
-          searchMs: 5.637376656633329
-          modelMs: 2.3021358869347655
+          searchMs: 2.3021358869347655
+          modelMs: 7.061401241503109
           lost: lost
       properties:
         id:
@@ -18625,9 +19073,12 @@ components:
         title:
           type: string
         state:
+          description: "`rule`: no number is stated, and `rules` says how it is set\
+            \ (gateway 0.261.0+)."
           enum:
           - found
           - conflict
+          - rule
           - not_stated
           - no_evidence
           - not_reached
@@ -18639,6 +19090,14 @@ components:
           items:
             $ref: "#/components/schemas/KbExtractValue"
           type: array
+          default: null
+        rules:
+          description: "For a number: what the documents state in words in its place,\
+            \ each quoted and cited; `value` is those words."
+          items:
+            $ref: "#/components/schemas/KbExtractValue"
+          type: array
+          x-chatpanel-since: 0.261.0
           default: null
         rejected:
           items:
@@ -18696,6 +19155,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -18705,7 +19165,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -18714,7 +19174,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -18729,6 +19189,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -18738,7 +19199,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -18747,7 +19208,76 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
+            doubt: doubt
+            via:
+              ref: ref
+              from: from
+            confirmed: true
+            why: why
+            is: is
+          rules:
+          - value: ""
+            unit: unit
+            appliesTo: appliesTo
+            cases:
+            - cases
+            - cases
+            casesBy: place
+            times: 0.8008281904610115
+            quote: quote
+            group: group
+            differs: true
+            columns: columns
+            cite:
+              passage: passage
+              kb: kb
+              doc: doc
+              title: title
+              page: 6
+              label: label
+              section: section
+              cite: cite
+              url: url
+              k: k
+              past: true
+              form: form
+              table: ""
+              cover: 1.4658129805029452
+            doubt: doubt
+            via:
+              ref: ref
+              from: from
+            confirmed: true
+            why: why
+            is: is
+          - value: ""
+            unit: unit
+            appliesTo: appliesTo
+            cases:
+            - cases
+            - cases
+            casesBy: place
+            times: 0.8008281904610115
+            quote: quote
+            group: group
+            differs: true
+            columns: columns
+            cite:
+              passage: passage
+              kb: kb
+              doc: doc
+              title: title
+              page: 6
+              label: label
+              section: section
+              cite: cite
+              url: url
+              k: k
+              past: true
+              form: form
+              table: ""
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -18763,6 +19293,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -18772,7 +19303,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -18781,7 +19312,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -18796,6 +19327,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -18805,7 +19337,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -18814,7 +19346,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -18827,7 +19359,7 @@ components:
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -18836,12 +19368,12 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           - passage: passage
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -18850,7 +19382,7 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           error: error
           sameAs: sameAs
           needs:
@@ -18893,7 +19425,7 @@ components:
             read:
             - read
             - read
-            rounds: 1
+            rounds: 5
             seeks:
             - key: ""
             - key: ""
@@ -18901,8 +19433,8 @@ components:
             - key: ""
             - key: ""
             calls: 5
-            searchMs: 5.637376656633329
-            modelMs: 2.3021358869347655
+            searchMs: 2.3021358869347655
+            modelMs: 7.061401241503109
             lost: lost
         - id: id
           title: title
@@ -18915,6 +19447,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -18924,7 +19457,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -18933,7 +19466,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -18948,6 +19481,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -18957,7 +19491,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -18966,7 +19500,76 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
+            doubt: doubt
+            via:
+              ref: ref
+              from: from
+            confirmed: true
+            why: why
+            is: is
+          rules:
+          - value: ""
+            unit: unit
+            appliesTo: appliesTo
+            cases:
+            - cases
+            - cases
+            casesBy: place
+            times: 0.8008281904610115
+            quote: quote
+            group: group
+            differs: true
+            columns: columns
+            cite:
+              passage: passage
+              kb: kb
+              doc: doc
+              title: title
+              page: 6
+              label: label
+              section: section
+              cite: cite
+              url: url
+              k: k
+              past: true
+              form: form
+              table: ""
+              cover: 1.4658129805029452
+            doubt: doubt
+            via:
+              ref: ref
+              from: from
+            confirmed: true
+            why: why
+            is: is
+          - value: ""
+            unit: unit
+            appliesTo: appliesTo
+            cases:
+            - cases
+            - cases
+            casesBy: place
+            times: 0.8008281904610115
+            quote: quote
+            group: group
+            differs: true
+            columns: columns
+            cite:
+              passage: passage
+              kb: kb
+              doc: doc
+              title: title
+              page: 6
+              label: label
+              section: section
+              cite: cite
+              url: url
+              k: k
+              past: true
+              form: form
+              table: ""
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -18982,6 +19585,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -18991,7 +19595,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -19000,7 +19604,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -19015,6 +19619,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -19024,7 +19629,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -19033,7 +19638,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -19046,7 +19651,7 @@ components:
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -19055,12 +19660,12 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           - passage: passage
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -19069,7 +19674,7 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           error: error
           sameAs: sameAs
           needs:
@@ -19112,7 +19717,7 @@ components:
             read:
             - read
             - read
-            rounds: 1
+            rounds: 5
             seeks:
             - key: ""
             - key: ""
@@ -19120,8 +19725,8 @@ components:
             - key: ""
             - key: ""
             calls: 5
-            searchMs: 5.637376656633329
-            modelMs: 2.3021358869347655
+            searchMs: 2.3021358869347655
+            modelMs: 7.061401241503109
             lost: lost
         report:
           key: ""
@@ -19450,6 +20055,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -19459,7 +20065,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -19468,7 +20074,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -19483,6 +20089,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -19492,7 +20099,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -19501,7 +20108,76 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
+            doubt: doubt
+            via:
+              ref: ref
+              from: from
+            confirmed: true
+            why: why
+            is: is
+          rules:
+          - value: ""
+            unit: unit
+            appliesTo: appliesTo
+            cases:
+            - cases
+            - cases
+            casesBy: place
+            times: 0.8008281904610115
+            quote: quote
+            group: group
+            differs: true
+            columns: columns
+            cite:
+              passage: passage
+              kb: kb
+              doc: doc
+              title: title
+              page: 6
+              label: label
+              section: section
+              cite: cite
+              url: url
+              k: k
+              past: true
+              form: form
+              table: ""
+              cover: 1.4658129805029452
+            doubt: doubt
+            via:
+              ref: ref
+              from: from
+            confirmed: true
+            why: why
+            is: is
+          - value: ""
+            unit: unit
+            appliesTo: appliesTo
+            cases:
+            - cases
+            - cases
+            casesBy: place
+            times: 0.8008281904610115
+            quote: quote
+            group: group
+            differs: true
+            columns: columns
+            cite:
+              passage: passage
+              kb: kb
+              doc: doc
+              title: title
+              page: 6
+              label: label
+              section: section
+              cite: cite
+              url: url
+              k: k
+              past: true
+              form: form
+              table: ""
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -19517,6 +20193,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -19526,7 +20203,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -19535,7 +20212,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -19550,6 +20227,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -19559,7 +20237,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -19568,7 +20246,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -19581,7 +20259,7 @@ components:
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -19590,12 +20268,12 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           - passage: passage
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -19604,7 +20282,7 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           error: error
           sameAs: sameAs
           needs:
@@ -19647,7 +20325,7 @@ components:
             read:
             - read
             - read
-            rounds: 1
+            rounds: 5
             seeks:
             - key: ""
             - key: ""
@@ -19655,8 +20333,8 @@ components:
             - key: ""
             - key: ""
             calls: 5
-            searchMs: 5.637376656633329
-            modelMs: 2.3021358869347655
+            searchMs: 2.3021358869347655
+            modelMs: 7.061401241503109
             lost: lost
         - id: id
           title: title
@@ -19669,6 +20347,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -19678,7 +20357,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -19687,7 +20366,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -19702,6 +20381,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -19711,7 +20391,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -19720,7 +20400,76 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
+            doubt: doubt
+            via:
+              ref: ref
+              from: from
+            confirmed: true
+            why: why
+            is: is
+          rules:
+          - value: ""
+            unit: unit
+            appliesTo: appliesTo
+            cases:
+            - cases
+            - cases
+            casesBy: place
+            times: 0.8008281904610115
+            quote: quote
+            group: group
+            differs: true
+            columns: columns
+            cite:
+              passage: passage
+              kb: kb
+              doc: doc
+              title: title
+              page: 6
+              label: label
+              section: section
+              cite: cite
+              url: url
+              k: k
+              past: true
+              form: form
+              table: ""
+              cover: 1.4658129805029452
+            doubt: doubt
+            via:
+              ref: ref
+              from: from
+            confirmed: true
+            why: why
+            is: is
+          - value: ""
+            unit: unit
+            appliesTo: appliesTo
+            cases:
+            - cases
+            - cases
+            casesBy: place
+            times: 0.8008281904610115
+            quote: quote
+            group: group
+            differs: true
+            columns: columns
+            cite:
+              passage: passage
+              kb: kb
+              doc: doc
+              title: title
+              page: 6
+              label: label
+              section: section
+              cite: cite
+              url: url
+              k: k
+              past: true
+              form: form
+              table: ""
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -19736,6 +20485,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -19745,7 +20495,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -19754,7 +20504,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -19769,6 +20519,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -19778,7 +20529,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -19787,7 +20538,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -19800,7 +20551,7 @@ components:
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -19809,12 +20560,12 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           - passage: passage
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -19823,7 +20574,7 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           error: error
           sameAs: sameAs
           needs:
@@ -19866,7 +20617,7 @@ components:
             read:
             - read
             - read
-            rounds: 1
+            rounds: 5
             seeks:
             - key: ""
             - key: ""
@@ -19874,8 +20625,8 @@ components:
             - key: ""
             - key: ""
             calls: 5
-            searchMs: 5.637376656633329
-            modelMs: 2.3021358869347655
+            searchMs: 2.3021358869347655
+            modelMs: 7.061401241503109
             lost: lost
       properties:
         schema:
@@ -20178,6 +20929,7 @@ components:
               - cases
               - cases
               casesBy: place
+              times: 0.8008281904610115
               quote: quote
               group: group
               differs: true
@@ -20187,7 +20939,7 @@ components:
                 kb: kb
                 doc: doc
                 title: title
-                page: 0
+                page: 6
                 label: label
                 section: section
                 cite: cite
@@ -20196,7 +20948,7 @@ components:
                 past: true
                 form: form
                 table: ""
-                cover: 6.027456183070403
+                cover: 1.4658129805029452
               doubt: doubt
               via:
                 ref: ref
@@ -20211,6 +20963,7 @@ components:
               - cases
               - cases
               casesBy: place
+              times: 0.8008281904610115
               quote: quote
               group: group
               differs: true
@@ -20220,7 +20973,7 @@ components:
                 kb: kb
                 doc: doc
                 title: title
-                page: 0
+                page: 6
                 label: label
                 section: section
                 cite: cite
@@ -20229,7 +20982,76 @@ components:
                 past: true
                 form: form
                 table: ""
-                cover: 6.027456183070403
+                cover: 1.4658129805029452
+              doubt: doubt
+              via:
+                ref: ref
+                from: from
+              confirmed: true
+              why: why
+              is: is
+            rules:
+            - value: ""
+              unit: unit
+              appliesTo: appliesTo
+              cases:
+              - cases
+              - cases
+              casesBy: place
+              times: 0.8008281904610115
+              quote: quote
+              group: group
+              differs: true
+              columns: columns
+              cite:
+                passage: passage
+                kb: kb
+                doc: doc
+                title: title
+                page: 6
+                label: label
+                section: section
+                cite: cite
+                url: url
+                k: k
+                past: true
+                form: form
+                table: ""
+                cover: 1.4658129805029452
+              doubt: doubt
+              via:
+                ref: ref
+                from: from
+              confirmed: true
+              why: why
+              is: is
+            - value: ""
+              unit: unit
+              appliesTo: appliesTo
+              cases:
+              - cases
+              - cases
+              casesBy: place
+              times: 0.8008281904610115
+              quote: quote
+              group: group
+              differs: true
+              columns: columns
+              cite:
+                passage: passage
+                kb: kb
+                doc: doc
+                title: title
+                page: 6
+                label: label
+                section: section
+                cite: cite
+                url: url
+                k: k
+                past: true
+                form: form
+                table: ""
+                cover: 1.4658129805029452
               doubt: doubt
               via:
                 ref: ref
@@ -20245,6 +21067,7 @@ components:
               - cases
               - cases
               casesBy: place
+              times: 0.8008281904610115
               quote: quote
               group: group
               differs: true
@@ -20254,7 +21077,7 @@ components:
                 kb: kb
                 doc: doc
                 title: title
-                page: 0
+                page: 6
                 label: label
                 section: section
                 cite: cite
@@ -20263,7 +21086,7 @@ components:
                 past: true
                 form: form
                 table: ""
-                cover: 6.027456183070403
+                cover: 1.4658129805029452
               doubt: doubt
               via:
                 ref: ref
@@ -20278,6 +21101,7 @@ components:
               - cases
               - cases
               casesBy: place
+              times: 0.8008281904610115
               quote: quote
               group: group
               differs: true
@@ -20287,7 +21111,7 @@ components:
                 kb: kb
                 doc: doc
                 title: title
-                page: 0
+                page: 6
                 label: label
                 section: section
                 cite: cite
@@ -20296,7 +21120,7 @@ components:
                 past: true
                 form: form
                 table: ""
-                cover: 6.027456183070403
+                cover: 1.4658129805029452
               doubt: doubt
               via:
                 ref: ref
@@ -20309,7 +21133,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -20318,12 +21142,12 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             - passage: passage
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -20332,7 +21156,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             error: error
             sameAs: sameAs
             needs:
@@ -20375,7 +21199,7 @@ components:
               read:
               - read
               - read
-              rounds: 1
+              rounds: 5
               seeks:
               - key: ""
               - key: ""
@@ -20383,8 +21207,8 @@ components:
               - key: ""
               - key: ""
               calls: 5
-              searchMs: 5.637376656633329
-              modelMs: 2.3021358869347655
+              searchMs: 2.3021358869347655
+              modelMs: 7.061401241503109
               lost: lost
           - id: id
             title: title
@@ -20397,6 +21221,7 @@ components:
               - cases
               - cases
               casesBy: place
+              times: 0.8008281904610115
               quote: quote
               group: group
               differs: true
@@ -20406,7 +21231,7 @@ components:
                 kb: kb
                 doc: doc
                 title: title
-                page: 0
+                page: 6
                 label: label
                 section: section
                 cite: cite
@@ -20415,7 +21240,7 @@ components:
                 past: true
                 form: form
                 table: ""
-                cover: 6.027456183070403
+                cover: 1.4658129805029452
               doubt: doubt
               via:
                 ref: ref
@@ -20430,6 +21255,7 @@ components:
               - cases
               - cases
               casesBy: place
+              times: 0.8008281904610115
               quote: quote
               group: group
               differs: true
@@ -20439,7 +21265,7 @@ components:
                 kb: kb
                 doc: doc
                 title: title
-                page: 0
+                page: 6
                 label: label
                 section: section
                 cite: cite
@@ -20448,7 +21274,76 @@ components:
                 past: true
                 form: form
                 table: ""
-                cover: 6.027456183070403
+                cover: 1.4658129805029452
+              doubt: doubt
+              via:
+                ref: ref
+                from: from
+              confirmed: true
+              why: why
+              is: is
+            rules:
+            - value: ""
+              unit: unit
+              appliesTo: appliesTo
+              cases:
+              - cases
+              - cases
+              casesBy: place
+              times: 0.8008281904610115
+              quote: quote
+              group: group
+              differs: true
+              columns: columns
+              cite:
+                passage: passage
+                kb: kb
+                doc: doc
+                title: title
+                page: 6
+                label: label
+                section: section
+                cite: cite
+                url: url
+                k: k
+                past: true
+                form: form
+                table: ""
+                cover: 1.4658129805029452
+              doubt: doubt
+              via:
+                ref: ref
+                from: from
+              confirmed: true
+              why: why
+              is: is
+            - value: ""
+              unit: unit
+              appliesTo: appliesTo
+              cases:
+              - cases
+              - cases
+              casesBy: place
+              times: 0.8008281904610115
+              quote: quote
+              group: group
+              differs: true
+              columns: columns
+              cite:
+                passage: passage
+                kb: kb
+                doc: doc
+                title: title
+                page: 6
+                label: label
+                section: section
+                cite: cite
+                url: url
+                k: k
+                past: true
+                form: form
+                table: ""
+                cover: 1.4658129805029452
               doubt: doubt
               via:
                 ref: ref
@@ -20464,6 +21359,7 @@ components:
               - cases
               - cases
               casesBy: place
+              times: 0.8008281904610115
               quote: quote
               group: group
               differs: true
@@ -20473,7 +21369,7 @@ components:
                 kb: kb
                 doc: doc
                 title: title
-                page: 0
+                page: 6
                 label: label
                 section: section
                 cite: cite
@@ -20482,7 +21378,7 @@ components:
                 past: true
                 form: form
                 table: ""
-                cover: 6.027456183070403
+                cover: 1.4658129805029452
               doubt: doubt
               via:
                 ref: ref
@@ -20497,6 +21393,7 @@ components:
               - cases
               - cases
               casesBy: place
+              times: 0.8008281904610115
               quote: quote
               group: group
               differs: true
@@ -20506,7 +21403,7 @@ components:
                 kb: kb
                 doc: doc
                 title: title
-                page: 0
+                page: 6
                 label: label
                 section: section
                 cite: cite
@@ -20515,7 +21412,7 @@ components:
                 past: true
                 form: form
                 table: ""
-                cover: 6.027456183070403
+                cover: 1.4658129805029452
               doubt: doubt
               via:
                 ref: ref
@@ -20528,7 +21425,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -20537,12 +21434,12 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             - passage: passage
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -20551,7 +21448,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             error: error
             sameAs: sameAs
             needs:
@@ -20594,7 +21491,7 @@ components:
               read:
               - read
               - read
-              rounds: 1
+              rounds: 5
               seeks:
               - key: ""
               - key: ""
@@ -20602,8 +21499,8 @@ components:
               - key: ""
               - key: ""
               calls: 5
-              searchMs: 5.637376656633329
-              modelMs: 2.3021358869347655
+              searchMs: 2.3021358869347655
+              modelMs: 7.061401241503109
               lost: lost
         answers:
         - id: id
@@ -20617,6 +21514,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -20626,7 +21524,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -20635,7 +21533,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -20650,6 +21548,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -20659,7 +21558,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -20668,7 +21567,76 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
+            doubt: doubt
+            via:
+              ref: ref
+              from: from
+            confirmed: true
+            why: why
+            is: is
+          rules:
+          - value: ""
+            unit: unit
+            appliesTo: appliesTo
+            cases:
+            - cases
+            - cases
+            casesBy: place
+            times: 0.8008281904610115
+            quote: quote
+            group: group
+            differs: true
+            columns: columns
+            cite:
+              passage: passage
+              kb: kb
+              doc: doc
+              title: title
+              page: 6
+              label: label
+              section: section
+              cite: cite
+              url: url
+              k: k
+              past: true
+              form: form
+              table: ""
+              cover: 1.4658129805029452
+            doubt: doubt
+            via:
+              ref: ref
+              from: from
+            confirmed: true
+            why: why
+            is: is
+          - value: ""
+            unit: unit
+            appliesTo: appliesTo
+            cases:
+            - cases
+            - cases
+            casesBy: place
+            times: 0.8008281904610115
+            quote: quote
+            group: group
+            differs: true
+            columns: columns
+            cite:
+              passage: passage
+              kb: kb
+              doc: doc
+              title: title
+              page: 6
+              label: label
+              section: section
+              cite: cite
+              url: url
+              k: k
+              past: true
+              form: form
+              table: ""
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -20684,6 +21652,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -20693,7 +21662,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -20702,7 +21671,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -20717,6 +21686,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -20726,7 +21696,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -20735,7 +21705,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -20748,7 +21718,7 @@ components:
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -20757,12 +21727,12 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           - passage: passage
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -20771,7 +21741,7 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           error: error
           sameAs: sameAs
           needs:
@@ -20814,7 +21784,7 @@ components:
             read:
             - read
             - read
-            rounds: 1
+            rounds: 5
             seeks:
             - key: ""
             - key: ""
@@ -20822,8 +21792,8 @@ components:
             - key: ""
             - key: ""
             calls: 5
-            searchMs: 5.637376656633329
-            modelMs: 2.3021358869347655
+            searchMs: 2.3021358869347655
+            modelMs: 7.061401241503109
             lost: lost
         - id: id
           title: title
@@ -20836,6 +21806,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -20845,7 +21816,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -20854,7 +21825,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -20869,6 +21840,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -20878,7 +21850,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -20887,7 +21859,76 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
+            doubt: doubt
+            via:
+              ref: ref
+              from: from
+            confirmed: true
+            why: why
+            is: is
+          rules:
+          - value: ""
+            unit: unit
+            appliesTo: appliesTo
+            cases:
+            - cases
+            - cases
+            casesBy: place
+            times: 0.8008281904610115
+            quote: quote
+            group: group
+            differs: true
+            columns: columns
+            cite:
+              passage: passage
+              kb: kb
+              doc: doc
+              title: title
+              page: 6
+              label: label
+              section: section
+              cite: cite
+              url: url
+              k: k
+              past: true
+              form: form
+              table: ""
+              cover: 1.4658129805029452
+            doubt: doubt
+            via:
+              ref: ref
+              from: from
+            confirmed: true
+            why: why
+            is: is
+          - value: ""
+            unit: unit
+            appliesTo: appliesTo
+            cases:
+            - cases
+            - cases
+            casesBy: place
+            times: 0.8008281904610115
+            quote: quote
+            group: group
+            differs: true
+            columns: columns
+            cite:
+              passage: passage
+              kb: kb
+              doc: doc
+              title: title
+              page: 6
+              label: label
+              section: section
+              cite: cite
+              url: url
+              k: k
+              past: true
+              form: form
+              table: ""
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -20903,6 +21944,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -20912,7 +21954,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -20921,7 +21963,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -20936,6 +21978,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -20945,7 +21988,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -20954,7 +21997,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -20967,7 +22010,7 @@ components:
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -20976,12 +22019,12 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           - passage: passage
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -20990,7 +22033,7 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           error: error
           sameAs: sameAs
           needs:
@@ -21033,7 +22076,7 @@ components:
             read:
             - read
             - read
-            rounds: 1
+            rounds: 5
             seeks:
             - key: ""
             - key: ""
@@ -21041,8 +22084,8 @@ components:
             - key: ""
             - key: ""
             calls: 5
-            searchMs: 5.637376656633329
-            modelMs: 2.3021358869347655
+            searchMs: 2.3021358869347655
+            modelMs: 7.061401241503109
             lost: lost
       properties:
         since:
@@ -21352,6 +22395,7 @@ components:
               - cases
               - cases
               casesBy: place
+              times: 0.8008281904610115
               quote: quote
               group: group
               differs: true
@@ -21361,7 +22405,7 @@ components:
                 kb: kb
                 doc: doc
                 title: title
-                page: 0
+                page: 6
                 label: label
                 section: section
                 cite: cite
@@ -21370,7 +22414,7 @@ components:
                 past: true
                 form: form
                 table: ""
-                cover: 6.027456183070403
+                cover: 1.4658129805029452
               doubt: doubt
               via:
                 ref: ref
@@ -21385,6 +22429,7 @@ components:
               - cases
               - cases
               casesBy: place
+              times: 0.8008281904610115
               quote: quote
               group: group
               differs: true
@@ -21394,7 +22439,7 @@ components:
                 kb: kb
                 doc: doc
                 title: title
-                page: 0
+                page: 6
                 label: label
                 section: section
                 cite: cite
@@ -21403,7 +22448,7 @@ components:
                 past: true
                 form: form
                 table: ""
-                cover: 6.027456183070403
+                cover: 1.4658129805029452
               doubt: doubt
               via:
                 ref: ref
@@ -21419,6 +22464,7 @@ components:
               - cases
               - cases
               casesBy: place
+              times: 0.8008281904610115
               quote: quote
               group: group
               differs: true
@@ -21428,7 +22474,7 @@ components:
                 kb: kb
                 doc: doc
                 title: title
-                page: 0
+                page: 6
                 label: label
                 section: section
                 cite: cite
@@ -21437,7 +22483,7 @@ components:
                 past: true
                 form: form
                 table: ""
-                cover: 6.027456183070403
+                cover: 1.4658129805029452
               doubt: doubt
               via:
                 ref: ref
@@ -21452,6 +22498,7 @@ components:
               - cases
               - cases
               casesBy: place
+              times: 0.8008281904610115
               quote: quote
               group: group
               differs: true
@@ -21461,7 +22508,7 @@ components:
                 kb: kb
                 doc: doc
                 title: title
-                page: 0
+                page: 6
                 label: label
                 section: section
                 cite: cite
@@ -21470,7 +22517,7 @@ components:
                 past: true
                 form: form
                 table: ""
-                cover: 6.027456183070403
+                cover: 1.4658129805029452
               doubt: doubt
               via:
                 ref: ref
@@ -21488,6 +22535,7 @@ components:
               - cases
               - cases
               casesBy: place
+              times: 0.8008281904610115
               quote: quote
               group: group
               differs: true
@@ -21497,7 +22545,7 @@ components:
                 kb: kb
                 doc: doc
                 title: title
-                page: 0
+                page: 6
                 label: label
                 section: section
                 cite: cite
@@ -21506,7 +22554,7 @@ components:
                 past: true
                 form: form
                 table: ""
-                cover: 6.027456183070403
+                cover: 1.4658129805029452
               doubt: doubt
               via:
                 ref: ref
@@ -21521,6 +22569,7 @@ components:
               - cases
               - cases
               casesBy: place
+              times: 0.8008281904610115
               quote: quote
               group: group
               differs: true
@@ -21530,7 +22579,7 @@ components:
                 kb: kb
                 doc: doc
                 title: title
-                page: 0
+                page: 6
                 label: label
                 section: section
                 cite: cite
@@ -21539,7 +22588,7 @@ components:
                 past: true
                 form: form
                 table: ""
-                cover: 6.027456183070403
+                cover: 1.4658129805029452
               doubt: doubt
               via:
                 ref: ref
@@ -21555,6 +22604,7 @@ components:
               - cases
               - cases
               casesBy: place
+              times: 0.8008281904610115
               quote: quote
               group: group
               differs: true
@@ -21564,7 +22614,7 @@ components:
                 kb: kb
                 doc: doc
                 title: title
-                page: 0
+                page: 6
                 label: label
                 section: section
                 cite: cite
@@ -21573,7 +22623,7 @@ components:
                 past: true
                 form: form
                 table: ""
-                cover: 6.027456183070403
+                cover: 1.4658129805029452
               doubt: doubt
               via:
                 ref: ref
@@ -21588,6 +22638,7 @@ components:
               - cases
               - cases
               casesBy: place
+              times: 0.8008281904610115
               quote: quote
               group: group
               differs: true
@@ -21597,7 +22648,7 @@ components:
                 kb: kb
                 doc: doc
                 title: title
-                page: 0
+                page: 6
                 label: label
                 section: section
                 cite: cite
@@ -21606,7 +22657,7 @@ components:
                 past: true
                 form: form
                 table: ""
-                cover: 6.027456183070403
+                cover: 1.4658129805029452
               doubt: doubt
               via:
                 ref: ref
@@ -21625,6 +22676,7 @@ components:
               - cases
               - cases
               casesBy: place
+              times: 0.8008281904610115
               quote: quote
               group: group
               differs: true
@@ -21634,7 +22686,7 @@ components:
                 kb: kb
                 doc: doc
                 title: title
-                page: 0
+                page: 6
                 label: label
                 section: section
                 cite: cite
@@ -21643,7 +22695,7 @@ components:
                 past: true
                 form: form
                 table: ""
-                cover: 6.027456183070403
+                cover: 1.4658129805029452
               doubt: doubt
               via:
                 ref: ref
@@ -21658,6 +22710,7 @@ components:
               - cases
               - cases
               casesBy: place
+              times: 0.8008281904610115
               quote: quote
               group: group
               differs: true
@@ -21667,7 +22720,7 @@ components:
                 kb: kb
                 doc: doc
                 title: title
-                page: 0
+                page: 6
                 label: label
                 section: section
                 cite: cite
@@ -21676,7 +22729,7 @@ components:
                 past: true
                 form: form
                 table: ""
-                cover: 6.027456183070403
+                cover: 1.4658129805029452
               doubt: doubt
               via:
                 ref: ref
@@ -21692,6 +22745,7 @@ components:
               - cases
               - cases
               casesBy: place
+              times: 0.8008281904610115
               quote: quote
               group: group
               differs: true
@@ -21701,7 +22755,7 @@ components:
                 kb: kb
                 doc: doc
                 title: title
-                page: 0
+                page: 6
                 label: label
                 section: section
                 cite: cite
@@ -21710,7 +22764,7 @@ components:
                 past: true
                 form: form
                 table: ""
-                cover: 6.027456183070403
+                cover: 1.4658129805029452
               doubt: doubt
               via:
                 ref: ref
@@ -21725,6 +22779,7 @@ components:
               - cases
               - cases
               casesBy: place
+              times: 0.8008281904610115
               quote: quote
               group: group
               differs: true
@@ -21734,7 +22789,7 @@ components:
                 kb: kb
                 doc: doc
                 title: title
-                page: 0
+                page: 6
                 label: label
                 section: section
                 cite: cite
@@ -21743,7 +22798,7 @@ components:
                 past: true
                 form: form
                 table: ""
-                cover: 6.027456183070403
+                cover: 1.4658129805029452
               doubt: doubt
               via:
                 ref: ref
@@ -21761,6 +22816,7 @@ components:
               - cases
               - cases
               casesBy: place
+              times: 0.8008281904610115
               quote: quote
               group: group
               differs: true
@@ -21770,7 +22826,7 @@ components:
                 kb: kb
                 doc: doc
                 title: title
-                page: 0
+                page: 6
                 label: label
                 section: section
                 cite: cite
@@ -21779,7 +22835,7 @@ components:
                 past: true
                 form: form
                 table: ""
-                cover: 6.027456183070403
+                cover: 1.4658129805029452
               doubt: doubt
               via:
                 ref: ref
@@ -21794,6 +22850,7 @@ components:
               - cases
               - cases
               casesBy: place
+              times: 0.8008281904610115
               quote: quote
               group: group
               differs: true
@@ -21803,7 +22860,7 @@ components:
                 kb: kb
                 doc: doc
                 title: title
-                page: 0
+                page: 6
                 label: label
                 section: section
                 cite: cite
@@ -21812,7 +22869,7 @@ components:
                 past: true
                 form: form
                 table: ""
-                cover: 6.027456183070403
+                cover: 1.4658129805029452
               doubt: doubt
               via:
                 ref: ref
@@ -21828,6 +22885,7 @@ components:
               - cases
               - cases
               casesBy: place
+              times: 0.8008281904610115
               quote: quote
               group: group
               differs: true
@@ -21837,7 +22895,7 @@ components:
                 kb: kb
                 doc: doc
                 title: title
-                page: 0
+                page: 6
                 label: label
                 section: section
                 cite: cite
@@ -21846,7 +22904,7 @@ components:
                 past: true
                 form: form
                 table: ""
-                cover: 6.027456183070403
+                cover: 1.4658129805029452
               doubt: doubt
               via:
                 ref: ref
@@ -21861,6 +22919,7 @@ components:
               - cases
               - cases
               casesBy: place
+              times: 0.8008281904610115
               quote: quote
               group: group
               differs: true
@@ -21870,7 +22929,7 @@ components:
                 kb: kb
                 doc: doc
                 title: title
-                page: 0
+                page: 6
                 label: label
                 section: section
                 cite: cite
@@ -21879,7 +22938,7 @@ components:
                 past: true
                 form: form
                 table: ""
-                cover: 6.027456183070403
+                cover: 1.4658129805029452
               doubt: doubt
               via:
                 ref: ref
@@ -30839,6 +31898,7 @@ components:
           enum:
           - found
           - general
+          - rule
           - not_stated
           - not_reached
           - error
@@ -30867,7 +31927,7 @@ components:
         read:
         - read
         - read
-        rounds: 1
+        rounds: 5
         seeks:
         - key: ""
         - key: ""
@@ -30875,8 +31935,8 @@ components:
         - key: ""
         - key: ""
         calls: 5
-        searchMs: 5.637376656633329
-        modelMs: 2.3021358869347655
+        searchMs: 2.3021358869347655
+        modelMs: 7.061401241503109
         lost: lost
       properties:
         queries:
@@ -31263,6 +32323,7 @@ components:
           - cases
           - cases
           casesBy: place
+          times: 0.8008281904610115
           quote: quote
           group: group
           differs: true
@@ -31272,7 +32333,7 @@ components:
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -31281,7 +32342,7 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           doubt: doubt
           via:
             ref: ref
@@ -31296,6 +32357,7 @@ components:
           - cases
           - cases
           casesBy: place
+          times: 0.8008281904610115
           quote: quote
           group: group
           differs: true
@@ -31305,7 +32367,7 @@ components:
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -31314,7 +32376,7 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           doubt: doubt
           via:
             ref: ref
@@ -31330,6 +32392,7 @@ components:
           - cases
           - cases
           casesBy: place
+          times: 0.8008281904610115
           quote: quote
           group: group
           differs: true
@@ -31339,7 +32402,7 @@ components:
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -31348,7 +32411,7 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           doubt: doubt
           via:
             ref: ref
@@ -31363,6 +32426,7 @@ components:
           - cases
           - cases
           casesBy: place
+          times: 0.8008281904610115
           quote: quote
           group: group
           differs: true
@@ -31372,7 +32436,7 @@ components:
             kb: kb
             doc: doc
             title: title
-            page: 0
+            page: 6
             label: label
             section: section
             cite: cite
@@ -31381,7 +32445,7 @@ components:
             past: true
             form: form
             table: ""
-            cover: 6.027456183070403
+            cover: 1.4658129805029452
           doubt: doubt
           via:
             ref: ref
@@ -31420,6 +32484,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -31429,7 +32494,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -31438,7 +32503,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -31453,6 +32518,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -31462,7 +32528,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -31471,7 +32537,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -31487,6 +32553,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -31496,7 +32563,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -31505,7 +32572,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -31520,6 +32587,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -31529,7 +32597,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -31538,7 +32606,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -31556,6 +32624,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -31565,7 +32634,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -31574,7 +32643,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -31589,6 +32658,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -31598,7 +32668,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -31607,7 +32677,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -31623,6 +32693,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -31632,7 +32703,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -31641,7 +32712,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -31656,6 +32727,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -31665,7 +32737,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -31674,7 +32746,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -31693,6 +32765,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -31702,7 +32775,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -31711,7 +32784,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -31726,6 +32799,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -31735,7 +32809,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -31744,7 +32818,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -31760,6 +32834,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -31769,7 +32844,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -31778,7 +32853,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -31793,6 +32868,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -31802,7 +32878,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -31811,7 +32887,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -31829,6 +32905,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -31838,7 +32915,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -31847,7 +32924,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -31862,6 +32939,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -31871,7 +32949,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -31880,7 +32958,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -31896,6 +32974,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -31905,7 +32984,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -31914,7 +32993,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref
@@ -31929,6 +33008,7 @@ components:
             - cases
             - cases
             casesBy: place
+            times: 0.8008281904610115
             quote: quote
             group: group
             differs: true
@@ -31938,7 +33018,7 @@ components:
               kb: kb
               doc: doc
               title: title
-              page: 0
+              page: 6
               label: label
               section: section
               cite: cite
@@ -31947,7 +33027,7 @@ components:
               past: true
               form: form
               table: ""
-              cover: 6.027456183070403
+              cover: 1.4658129805029452
             doubt: doubt
             via:
               ref: ref

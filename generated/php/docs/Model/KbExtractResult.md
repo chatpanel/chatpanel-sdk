@@ -6,8 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **string** |  |
 **title** | **string** |  |
-**state** | **string** |  |
+**state** | **string** | &#x60;rule&#x60;: no number is stated, and &#x60;rules&#x60; says how it is set (gateway 0.261.0+). |
 **values** | [**\ChatPanelSdk\Model\KbExtractValue[]**](KbExtractValue.md) |  |
+**rules** | [**\ChatPanelSdk\Model\KbExtractValue[]**](KbExtractValue.md) | For a number: what the documents state in words in its place, each quoted and cited; &#x60;value&#x60; is those words. | [optional]
 **rejected** | [**\ChatPanelSdk\Model\KbExtractValue[]**](KbExtractValue.md) |  |
 **passages** | [**\ChatPanelSdk\Model\KbExtractCite[]**](KbExtractCite.md) |  |
 **error** | **string** |  | [optional]

@@ -1379,7 +1379,8 @@ KbExtractValue = TypedDict("KbExtractValue", {
     "unit": NotRequired[str],
     "appliesTo": NotRequired[str],  # The case it is limited to, in the document's words.
     "cases": NotRequired[List[str]],  # With `cases` asked: which of them it is for, read by code from its words, its table's caption and heading, or its place. Empty: it names none.
-    "casesBy": NotRequired[Literal["place"]],  # Its words name no case: `cases` are those of the place it is printed in.
+    "casesBy": NotRequired[Literal["place", "column"]],  # How `cases` is known where its words name none: `place`, the part of the document it is printed in; `column`, the column or table of the case it was read from (gateway 0.260.0+).
+    "times": NotRequired[float],  # The line's own label counts in multiples ("Thousands of Sq. Ft."): `value` is the figure as printed, times this.
     "quote": str,
     "group": NotRequired[str],  # With an order of authority: the step it came from (gateway 0.207.0+).
     "differs": NotRequired[bool],  # An earlier step states something else for the same case (gateway 0.207.0+).
@@ -1398,8 +1399,9 @@ class KbExtractResult(TypedDict, total=False):
     """KbExtractResult"""
     id: str
     title: str
-    state: Literal["found", "conflict", "not_stated", "no_evidence", "not_reached", "error", "evidence", "weak"]
+    state: Literal["found", "conflict", "rule", "not_stated", "no_evidence", "not_reached", "error", "evidence", "weak"]  # `rule`: no number is stated, and `rules` says how it is set (gateway 0.261.0+).
     values: List["KbExtractValue"]
+    rules: NotRequired[List["KbExtractValue"]]  # For a number: what the documents state in words in its place, each quoted and cited; `value` is those words.
     rejected: List["KbExtractValue"]
     passages: List["KbExtractCite"]
     error: NotRequired[str]

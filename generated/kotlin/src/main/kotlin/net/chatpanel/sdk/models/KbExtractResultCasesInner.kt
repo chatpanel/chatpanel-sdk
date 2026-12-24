@@ -53,12 +53,13 @@ data class KbExtractResultCasesInner (
     /**
      * 
      *
-     * Values: found,general,not_stated,not_reached,error,evidence,weak,no_evidence
+     * Values: found,general,rule,not_stated,not_reached,error,evidence,weak,no_evidence
      */
     @JsonClass(generateAdapter = false)
     enum class State(val value: kotlin.String) {
         @Json(name = "found") found("found"),
         @Json(name = "general") general("general"),
+        @Json(name = "rule") rule("rule"),
         @Json(name = "not_stated") not_stated("not_stated"),
         @Json(name = "not_reached") not_reached("not_reached"),
         @Json(name = "error") error("error"),

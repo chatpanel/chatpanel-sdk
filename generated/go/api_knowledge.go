@@ -164,6 +164,8 @@ A second look then asks whether the quote is about the field at all. What fails 
 `rejected` with the reason. Every field ends in one `state`; a field the documents do not
 answer is `not_stated`, never a guess, and two values for one case are a `conflict`, both
 returned. A quote that stands is evidence, not proof: check what matters.
+A number the documents state as a rule in words ("85% of the base", "the average of its neighbours")
+is never put among the values: it comes back in `rules`, cited the same way (gateway 0.261.0+).
 A field nothing answered is looked for again where the model points (`seek`); `more: true` says
 its passages ran out while they were still giving values.
 With no `model` the answer is the map — the passages where each field is answered, no model
@@ -1751,6 +1753,8 @@ A second look then asks whether the quote is about the field at all. What fails 
 `rejected` with the reason. Every field ends in one `state`; a field the documents do not
 answer is `not_stated`, never a guess, and two values for one case are a `conflict`, both
 returned. A quote that stands is evidence, not proof: check what matters.
+A number the documents state as a rule in words ("85% of the base", "the average of its neighbours")
+is never put among the values: it comes back in `rules`, cited the same way (gateway 0.261.0+).
 A field nothing answered is looked for again where the model points (`seek`); `more: true` says
 its passages ran out while they were still giving values.
 With no `model` the answer is the map — the passages where each field is answered, no model

@@ -135,7 +135,7 @@ module ChatPanel
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @_case.nil?
       return false if @state.nil?
-      state_validator = EnumAttributeValidator.new('String', ["found", "general", "not_stated", "not_reached", "error", "evidence", "weak", "no_evidence"])
+      state_validator = EnumAttributeValidator.new('String', ["found", "general", "rule", "not_stated", "not_reached", "error", "evidence", "weak", "no_evidence"])
       return false unless state_validator.valid?(@state)
       true
     end
@@ -153,7 +153,7 @@ module ChatPanel
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] state Object to be assigned
     def state=(state)
-      validator = EnumAttributeValidator.new('String', ["found", "general", "not_stated", "not_reached", "error", "evidence", "weak", "no_evidence"])
+      validator = EnumAttributeValidator.new('String', ["found", "general", "rule", "not_stated", "not_reached", "error", "evidence", "weak", "no_evidence"])
       unless validator.valid?(state)
         fail ArgumentError, "invalid value for \"state\", must be one of #{validator.allowable_values}."
       end

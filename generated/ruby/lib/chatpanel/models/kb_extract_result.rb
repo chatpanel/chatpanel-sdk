@@ -19,9 +19,13 @@ module ChatPanel
 
     attr_accessor :title
 
+    # `rule`: no number is stated, and `rules` says how it is set (gateway 0.261.0+).
     attr_accessor :state
 
     attr_accessor :values
+
+    # For a number: what the documents state in words in its place, each quoted and cited; `value` is those words.
+    attr_accessor :rules
 
     attr_accessor :rejected
 
@@ -71,6 +75,7 @@ module ChatPanel
         :'title' => :'title',
         :'state' => :'state',
         :'values' => :'values',
+        :'rules' => :'rules',
         :'rejected' => :'rejected',
         :'passages' => :'passages',
         :'error' => :'error',
@@ -99,6 +104,7 @@ module ChatPanel
         :'title' => :'String',
         :'state' => :'String',
         :'values' => :'Array<KbExtractValue>',
+        :'rules' => :'Array<KbExtractValue>',
         :'rejected' => :'Array<KbExtractValue>',
         :'passages' => :'Array<KbExtractCite>',
         :'error' => :'String',
@@ -156,6 +162,12 @@ module ChatPanel
         end
       else
         self.values = nil
+      end
+
+      if attributes.key?(:'rules')
+        if (value = attributes[:'rules']).is_a?(Array)
+          self.rules = value
+        end
       end
 
       if attributes.key?(:'rejected')
@@ -248,7 +260,7 @@ module ChatPanel
       return false if @id.nil?
       return false if @title.nil?
       return false if @state.nil?
-      state_validator = EnumAttributeValidator.new('String', ["found", "conflict", "not_stated", "no_evidence", "not_reached", "error", "evidence", "weak"])
+      state_validator = EnumAttributeValidator.new('String', ["found", "conflict", "rule", "not_stated", "no_evidence", "not_reached", "error", "evidence", "weak"])
       return false unless state_validator.valid?(@state)
       return false if @values.nil?
       return false if @rejected.nil?
@@ -280,7 +292,7 @@ module ChatPanel
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] state Object to be assigned
     def state=(state)
-      validator = EnumAttributeValidator.new('String', ["found", "conflict", "not_stated", "no_evidence", "not_reached", "error", "evidence", "weak"])
+      validator = EnumAttributeValidator.new('String', ["found", "conflict", "rule", "not_stated", "no_evidence", "not_reached", "error", "evidence", "weak"])
       unless validator.valid?(state)
         fail ArgumentError, "invalid value for \"state\", must be one of #{validator.allowable_values}."
       end
@@ -336,6 +348,7 @@ module ChatPanel
           title == o.title &&
           state == o.state &&
           values == o.values &&
+          rules == o.rules &&
           rejected == o.rejected &&
           passages == o.passages &&
           error == o.error &&
@@ -355,7 +368,7 @@ module ChatPanel
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, title, state, values, rejected, passages, error, same_as, needs, cases, more, trace].hash
+      [id, title, state, values, rules, rejected, passages, error, same_as, needs, cases, more, trace].hash
     end
 
     # Builds the object from hash

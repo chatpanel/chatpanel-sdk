@@ -26,8 +26,11 @@ module ChatPanel
     # With `cases` asked: which of them it is for, read by code from its words, its table's caption and heading, or its place. Empty: it names none.
     attr_accessor :cases
 
-    # Its words name no case: `cases` are those of the place it is printed in.
+    # How `cases` is known where its words name none: `place`, the part of the document it is printed in; `column`, the column or table of the case it was read from (gateway 0.260.0+).
     attr_accessor :cases_by
+
+    # The line's own label counts in multiples (\"Thousands of Sq. Ft.\"): `value` is the figure as printed, times this.
+    attr_accessor :times
 
     attr_accessor :quote
 
@@ -86,6 +89,7 @@ module ChatPanel
         :'applies_to' => :'appliesTo',
         :'cases' => :'cases',
         :'cases_by' => :'casesBy',
+        :'times' => :'times',
         :'quote' => :'quote',
         :'group' => :'group',
         :'differs' => :'differs',
@@ -117,6 +121,7 @@ module ChatPanel
         :'applies_to' => :'String',
         :'cases' => :'Array<String>',
         :'cases_by' => :'String',
+        :'times' => :'Float',
         :'quote' => :'String',
         :'group' => :'String',
         :'differs' => :'Boolean',
@@ -175,6 +180,10 @@ module ChatPanel
 
       if attributes.key?(:'cases_by')
         self.cases_by = attributes[:'cases_by']
+      end
+
+      if attributes.key?(:'times')
+        self.times = attributes[:'times']
       end
 
       if attributes.key?(:'quote')
@@ -236,7 +245,7 @@ module ChatPanel
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
-      cases_by_validator = EnumAttributeValidator.new('String', ["place"])
+      cases_by_validator = EnumAttributeValidator.new('String', ["place", "column"])
       return false unless cases_by_validator.valid?(@cases_by)
       return false if @quote.nil?
       true
@@ -245,7 +254,7 @@ module ChatPanel
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] cases_by Object to be assigned
     def cases_by=(cases_by)
-      validator = EnumAttributeValidator.new('String', ["place"])
+      validator = EnumAttributeValidator.new('String', ["place", "column"])
       unless validator.valid?(cases_by)
         fail ArgumentError, "invalid value for \"cases_by\", must be one of #{validator.allowable_values}."
       end
@@ -272,6 +281,7 @@ module ChatPanel
           applies_to == o.applies_to &&
           cases == o.cases &&
           cases_by == o.cases_by &&
+          times == o.times &&
           quote == o.quote &&
           group == o.group &&
           differs == o.differs &&
@@ -293,7 +303,7 @@ module ChatPanel
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [value, unit, applies_to, cases, cases_by, quote, group, differs, columns, cite, doubt, via, confirmed, why, is].hash
+      [value, unit, applies_to, cases, cases_by, times, quote, group, differs, columns, cite, doubt, via, confirmed, why, is].hash
     end
 
     # Builds the object from hash

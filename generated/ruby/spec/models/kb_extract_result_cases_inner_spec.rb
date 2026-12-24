@@ -36,7 +36,7 @@ describe ChatPanel::KbExtractResultCasesInner do
   describe 'test attribute "state"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
-      # validator = Petstore::EnumTest::EnumAttributeValidator.new('String', ["found", "general", "not_stated", "not_reached", "error", "evidence", "weak", "no_evidence"])
+      # validator = Petstore::EnumTest::EnumAttributeValidator.new('String', ["found", "general", "rule", "not_stated", "not_reached", "error", "evidence", "weak", "no_evidence"])
       # validator.allowable_values.each do |value|
       #   expect { instance.state = value }.not_to raise_error
       # end

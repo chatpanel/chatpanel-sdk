@@ -2125,8 +2125,10 @@ export interface KbExtractValue {
   appliesTo?: string;
   /** With `cases` asked: which of them it is for, read by code from its words, its table's caption and heading, or its place. Empty: it names none. */
   cases?: Array<string>;
-  /** Its words name no case: `cases` are those of the place it is printed in. */
-  casesBy?: "place";
+  /** How `cases` is known where its words name none: `place`, the part of the document it is printed in; `column`, the column or table of the case it was read from (gateway 0.260.0+). */
+  casesBy?: "place" | "column";
+  /** The line's own label counts in multiples ("Thousands of Sq. Ft."): `value` is the figure as printed, times this. */
+  times?: number;
   quote: string;
   /** With an order of authority: the step it came from (gateway 0.207.0+). */
   group?: string;
@@ -2153,8 +2155,11 @@ export interface KbExtractValue {
 export interface KbExtractResult {
   id: string;
   title: string;
-  state: "found" | "conflict" | "not_stated" | "no_evidence" | "not_reached" | "error" | "evidence" | "weak";
+  /** `rule`: no number is stated, and `rules` says how it is set (gateway 0.261.0+). */
+  state: "found" | "conflict" | "rule" | "not_stated" | "no_evidence" | "not_reached" | "error" | "evidence" | "weak";
   values: Array<KbExtractValue>;
+  /** For a number: what the documents state in words in its place, each quoted and cited; `value` is those words. */
+  rules?: Array<KbExtractValue>;
   rejected: Array<KbExtractValue>;
   passages: Array<KbExtractCite>;
   error?: string;
@@ -2164,7 +2169,7 @@ export interface KbExtractResult {
   /** With `cases` asked: each by its state. `general`: no value of its own, and one that is limited to no case. */
   cases?: Array<{
     case: string;
-    state: "found" | "general" | "not_stated" | "not_reached" | "error" | "evidence" | "weak" | "no_evidence";
+    state: "found" | "general" | "rule" | "not_stated" | "not_reached" | "error" | "evidence" | "weak" | "no_evidence";
     /** With no `model`: the passages that name this case and answer the field. Empty with `general`: only rules for all cases were found. */
     passages?: Array<string>;
   }>;

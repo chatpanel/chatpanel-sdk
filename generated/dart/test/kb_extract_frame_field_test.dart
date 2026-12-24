@@ -17,6 +17,7 @@ void main() {
       // TODO
     });
 
+    // `rule`: no number is stated, and `rules` says how it is set (gateway 0.261.0+).
     // String state
     test('to test the property `state`', () async {
       // TODO
@@ -24,6 +25,12 @@ void main() {
 
     // BuiltList<KbExtractValue> values
     test('to test the property `values`', () async {
+      // TODO
+    });
+
+    // For a number: what the documents state in words in its place, each quoted and cited; `value` is those words.
+    // BuiltList<KbExtractValue> rules
+    test('to test the property `rules`', () async {
       // TODO
     });
 

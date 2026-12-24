@@ -22,8 +22,11 @@ var _ MappedNullable = &KbExtractResult{}
 type KbExtractResult struct {
 	Id string `json:"id"`
 	Title string `json:"title"`
+	// `rule`: no number is stated, and `rules` says how it is set (gateway 0.261.0+).
 	State string `json:"state"`
 	Values []KbExtractValue `json:"values"`
+	// For a number: what the documents state in words in its place, each quoted and cited; `value` is those words.
+	Rules []KbExtractValue `json:"rules,omitempty"`
 	Rejected []KbExtractValue `json:"rejected"`
 	Passages []KbExtractCite `json:"passages"`
 	Error *string `json:"error,omitempty"`
@@ -158,6 +161,38 @@ func (o *KbExtractResult) GetValuesOk() ([]KbExtractValue, bool) {
 // SetValues sets field value
 func (o *KbExtractResult) SetValues(v []KbExtractValue) {
 	o.Values = v
+}
+
+// GetRules returns the Rules field value if set, zero value otherwise.
+func (o *KbExtractResult) GetRules() []KbExtractValue {
+	if o == nil || IsNil(o.Rules) {
+		var ret []KbExtractValue
+		return ret
+	}
+	return o.Rules
+}
+
+// GetRulesOk returns a tuple with the Rules field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *KbExtractResult) GetRulesOk() ([]KbExtractValue, bool) {
+	if o == nil || IsNil(o.Rules) {
+		return nil, false
+	}
+	return o.Rules, true
+}
+
+// HasRules returns a boolean if a field has been set.
+func (o *KbExtractResult) HasRules() bool {
+	if o != nil && !IsNil(o.Rules) {
+		return true
+	}
+
+	return false
+}
+
+// SetRules gets a reference to the given []KbExtractValue and assigns it to the Rules field.
+func (o *KbExtractResult) SetRules(v []KbExtractValue) {
+	o.Rules = v
 }
 
 // GetRejected returns the Rejected field value
@@ -406,6 +441,9 @@ func (o KbExtractResult) ToMap() (map[string]interface{}, error) {
 	toSerialize["title"] = o.Title
 	toSerialize["state"] = o.State
 	toSerialize["values"] = o.Values
+	if !IsNil(o.Rules) {
+		toSerialize["rules"] = o.Rules
+	}
 	toSerialize["rejected"] = o.Rejected
 	toSerialize["passages"] = o.Passages
 	if !IsNil(o.Error) {
@@ -477,6 +515,7 @@ func (o *KbExtractResult) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "title")
 		delete(additionalProperties, "state")
 		delete(additionalProperties, "values")
+		delete(additionalProperties, "rules")
 		delete(additionalProperties, "rejected")
 		delete(additionalProperties, "passages")
 		delete(additionalProperties, "error")

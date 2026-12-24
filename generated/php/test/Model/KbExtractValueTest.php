@@ -125,6 +125,15 @@ class KbExtractValueTest extends TestCase
     }
 
     /**
+     * Test attribute "times"
+     */
+    public function testPropertyTimes()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "quote"
      */
     public function testPropertyQuote()

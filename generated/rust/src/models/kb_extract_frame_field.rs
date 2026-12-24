@@ -25,13 +25,15 @@ impl Default for KbExtractFrameField {
         Self::String(Default::default())
     }
 }
-/// 
+/// `rule`: no number is stated, and `rules` says how it is set (gateway 0.261.0+).
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum State {
     #[serde(rename = "found")]
     Found,
     #[serde(rename = "conflict")]
     Conflict,
+    #[serde(rename = "rule")]
+    Rule,
     #[serde(rename = "not_stated")]
     NotStated,
     #[serde(rename = "no_evidence")]

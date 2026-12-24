@@ -12,6 +12,7 @@ public struct KbExtractResultCasesInner: Sendable, Codable, Hashable {
     public enum State: String, Sendable, Codable, CaseIterable {
         case found = "found"
         case general = "general"
+        case rule = "rule"
         case notStated = "not_stated"
         case notReached = "not_reached"
         case error = "error"

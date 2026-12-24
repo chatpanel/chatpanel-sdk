@@ -116,6 +116,15 @@ class KbExtractResultTest extends TestCase
     }
 
     /**
+     * Test attribute "rules"
+     */
+    public function testPropertyRules()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "rejected"
      */
     public function testPropertyRejected()

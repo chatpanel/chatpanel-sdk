@@ -62,6 +62,7 @@ class KbExtractValue implements ModelInterface, ArrayAccess, \JsonSerializable
         'applies_to' => 'string',
         'cases' => 'string[]',
         'cases_by' => 'string',
+        'times' => 'float',
         'quote' => 'string',
         'group' => 'string',
         'differs' => 'bool',
@@ -87,6 +88,7 @@ class KbExtractValue implements ModelInterface, ArrayAccess, \JsonSerializable
         'applies_to' => null,
         'cases' => null,
         'cases_by' => null,
+        'times' => null,
         'quote' => null,
         'group' => null,
         'differs' => null,
@@ -110,6 +112,7 @@ class KbExtractValue implements ModelInterface, ArrayAccess, \JsonSerializable
         'applies_to' => false,
         'cases' => false,
         'cases_by' => false,
+        'times' => false,
         'quote' => false,
         'group' => false,
         'differs' => false,
@@ -213,6 +216,7 @@ class KbExtractValue implements ModelInterface, ArrayAccess, \JsonSerializable
         'applies_to' => 'appliesTo',
         'cases' => 'cases',
         'cases_by' => 'casesBy',
+        'times' => 'times',
         'quote' => 'quote',
         'group' => 'group',
         'differs' => 'differs',
@@ -236,6 +240,7 @@ class KbExtractValue implements ModelInterface, ArrayAccess, \JsonSerializable
         'applies_to' => 'setAppliesTo',
         'cases' => 'setCases',
         'cases_by' => 'setCasesBy',
+        'times' => 'setTimes',
         'quote' => 'setQuote',
         'group' => 'setGroup',
         'differs' => 'setDiffers',
@@ -259,6 +264,7 @@ class KbExtractValue implements ModelInterface, ArrayAccess, \JsonSerializable
         'applies_to' => 'getAppliesTo',
         'cases' => 'getCases',
         'cases_by' => 'getCasesBy',
+        'times' => 'getTimes',
         'quote' => 'getQuote',
         'group' => 'getGroup',
         'differs' => 'getDiffers',
@@ -313,6 +319,7 @@ class KbExtractValue implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     public const CASES_BY_PLACE = 'place';
+    public const CASES_BY_COLUMN = 'column';
 
     /**
      * Gets allowable values of the enum
@@ -323,6 +330,7 @@ class KbExtractValue implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         return [
             self::CASES_BY_PLACE,
+            self::CASES_BY_COLUMN,
         ];
     }
 
@@ -346,6 +354,7 @@ class KbExtractValue implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('applies_to', $data ?? [], null);
         $this->setIfExists('cases', $data ?? [], null);
         $this->setIfExists('cases_by', $data ?? [], null);
+        $this->setIfExists('times', $data ?? [], null);
         $this->setIfExists('quote', $data ?? [], null);
         $this->setIfExists('group', $data ?? [], null);
         $this->setIfExists('differs', $data ?? [], null);
@@ -543,7 +552,7 @@ class KbExtractValue implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets cases_by
      *
-     * @param string|null $cases_by Its words name no case: `cases` are those of the place it is printed in.
+     * @param string|null $cases_by How `cases` is known where its words name none: `place`, the part of the document it is printed in; `column`, the column or table of the case it was read from (gateway 0.260.0+).
      *
      * @return self
      */
@@ -563,6 +572,33 @@ class KbExtractValue implements ModelInterface, ArrayAccess, \JsonSerializable
             );
         }
         $this->container['cases_by'] = $cases_by;
+
+        return $this;
+    }
+
+    /**
+     * Gets times
+     *
+     * @return float|null
+     */
+    public function getTimes()
+    {
+        return $this->container['times'];
+    }
+
+    /**
+     * Sets times
+     *
+     * @param float|null $times The line's own label counts in multiples (\"Thousands of Sq. Ft.\"): `value` is the figure as printed, times this.
+     *
+     * @return self
+     */
+    public function setTimes($times)
+    {
+        if (is_null($times)) {
+            throw new \InvalidArgumentException('non-nullable times cannot be null');
+        }
+        $this->container['times'] = $times;
 
         return $this;
     }

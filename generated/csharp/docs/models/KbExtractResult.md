@@ -6,11 +6,12 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** |  | 
 **Title** | **string** |  | 
-**State** | **string** |  | 
+**State** | **string** | &#x60;rule&#x60;: no number is stated, and &#x60;rules&#x60; says how it is set (gateway 0.261.0+). | 
 **Values** | [**List&lt;KbExtractValue&gt;**](KbExtractValue.md) |  | 
 **Rejected** | [**List&lt;KbExtractValue&gt;**](KbExtractValue.md) |  | 
 **Passages** | [**List&lt;KbExtractCite&gt;**](KbExtractCite.md) |  | 
 **Trace** | [**KbExtractResultTrace**](KbExtractResultTrace.md) |  | 
+**Rules** | [**List&lt;KbExtractValue&gt;**](KbExtractValue.md) | For a number: what the documents state in words in its place, each quoted and cited; &#x60;value&#x60; is those words. | [optional] 
 **Error** | **string** |  | [optional] 
 **SameAs** | **string** | Answered by this field&#39;s lookup. | [optional] 
 **Needs** | [**List&lt;KbNeed&gt;**](KbNeed.md) |  | [optional] 

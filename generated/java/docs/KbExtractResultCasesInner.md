@@ -19,6 +19,7 @@
 |---- | -----|
 | FOUND | &quot;found&quot; |
 | GENERAL | &quot;general&quot; |
+| RULE | &quot;rule&quot; |
 | NOT_STATED | &quot;not_stated&quot; |
 | NOT_REACHED | &quot;not_reached&quot; |
 | ERROR | &quot;error&quot; |

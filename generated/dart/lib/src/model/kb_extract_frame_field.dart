@@ -22,8 +22,9 @@ part 'kb_extract_frame_field.g.dart';
 /// Properties:
 /// * [id] 
 /// * [title] 
-/// * [state] 
+/// * [state] - `rule`: no number is stated, and `rules` says how it is set (gateway 0.261.0+).
 /// * [values] 
+/// * [rules] - For a number: what the documents state in words in its place, each quoted and cited; `value` is those words.
 /// * [rejected] 
 /// * [passages] 
 /// * [error] 
@@ -88,12 +89,15 @@ class _$KbExtractFrameFieldSerializer implements PrimitiveSerializer<KbExtractFr
 }
 
 
+/// `rule`: no number is stated, and `rules` says how it is set (gateway 0.261.0+).
 class KbExtractFrameFieldStateEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'found')
   static const KbExtractFrameFieldStateEnum found = _$kbExtractFrameFieldStateEnum_found;
   @BuiltValueEnumConst(wireName: r'conflict')
   static const KbExtractFrameFieldStateEnum conflict = _$kbExtractFrameFieldStateEnum_conflict;
+  @BuiltValueEnumConst(wireName: r'rule')
+  static const KbExtractFrameFieldStateEnum rule = _$kbExtractFrameFieldStateEnum_rule;
   @BuiltValueEnumConst(wireName: r'not_stated')
   static const KbExtractFrameFieldStateEnum notStated = _$kbExtractFrameFieldStateEnum_notStated;
   @BuiltValueEnumConst(wireName: r'no_evidence')

@@ -44,6 +44,7 @@ import net.chatpanel.sdk.ApiClient;
   KbExtractResult.JSON_PROPERTY_TITLE,
   KbExtractResult.JSON_PROPERTY_STATE,
   KbExtractResult.JSON_PROPERTY_VALUES,
+  KbExtractResult.JSON_PROPERTY_RULES,
   KbExtractResult.JSON_PROPERTY_REJECTED,
   KbExtractResult.JSON_PROPERTY_PASSAGES,
   KbExtractResult.JSON_PROPERTY_ERROR,
@@ -64,12 +65,14 @@ public class KbExtractResult {
   private String title;
 
   /**
-   * Gets or Sets state
+   * &#x60;rule&#x60;: no number is stated, and &#x60;rules&#x60; says how it is set (gateway 0.261.0+).
    */
   public enum StateEnum {
     FOUND(String.valueOf("found")),
     
     CONFLICT(String.valueOf("conflict")),
+    
+    RULE(String.valueOf("rule")),
     
     NOT_STATED(String.valueOf("not_stated")),
     
@@ -117,6 +120,10 @@ public class KbExtractResult {
   public static final String JSON_PROPERTY_VALUES = "values";
   @jakarta.annotation.Nonnull
   private List<KbExtractValue> values = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_RULES = "rules";
+  @jakarta.annotation.Nullable
+  private List<KbExtractValue> rules = new ArrayList<>();
 
   public static final String JSON_PROPERTY_REJECTED = "rejected";
   @jakarta.annotation.Nonnull
@@ -207,7 +214,7 @@ public class KbExtractResult {
   }
 
   /**
-   * Get state
+   * &#x60;rule&#x60;: no number is stated, and &#x60;rules&#x60; says how it is set (gateway 0.261.0+).
    * @return state
    */
   @jakarta.annotation.Nonnull
@@ -254,6 +261,38 @@ public class KbExtractResult {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setValues(@jakarta.annotation.Nonnull List<KbExtractValue> values) {
     this.values = values;
+  }
+
+
+  public KbExtractResult rules(@jakarta.annotation.Nullable List<KbExtractValue> rules) {
+    this.rules = rules;
+    return this;
+  }
+
+  public KbExtractResult addRulesItem(KbExtractValue rulesItem) {
+    if (this.rules == null) {
+      this.rules = new ArrayList<>();
+    }
+    this.rules.add(rulesItem);
+    return this;
+  }
+
+  /**
+   * For a number: what the documents state in words in its place, each quoted and cited; &#x60;value&#x60; is those words.
+   * @return rules
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_RULES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<KbExtractValue> getRules() {
+    return rules;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_RULES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setRules(@jakarta.annotation.Nullable List<KbExtractValue> rules) {
+    this.rules = rules;
   }
 
 
@@ -497,6 +536,7 @@ public class KbExtractResult {
         Objects.equals(this.title, kbExtractResult.title) &&
         Objects.equals(this.state, kbExtractResult.state) &&
         Objects.equals(this.values, kbExtractResult.values) &&
+        Objects.equals(this.rules, kbExtractResult.rules) &&
         Objects.equals(this.rejected, kbExtractResult.rejected) &&
         Objects.equals(this.passages, kbExtractResult.passages) &&
         Objects.equals(this.error, kbExtractResult.error) &&
@@ -509,7 +549,7 @@ public class KbExtractResult {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, title, state, values, rejected, passages, error, sameAs, needs, cases, more, trace);
+    return Objects.hash(id, title, state, values, rules, rejected, passages, error, sameAs, needs, cases, more, trace);
   }
 
   @Override
@@ -520,6 +560,7 @@ public class KbExtractResult {
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    state: ").append(toIndentedString(state)).append("\n");
     sb.append("    values: ").append(toIndentedString(values)).append("\n");
+    sb.append("    rules: ").append(toIndentedString(rules)).append("\n");
     sb.append("    rejected: ").append(toIndentedString(rejected)).append("\n");
     sb.append("    passages: ").append(toIndentedString(passages)).append("\n");
     sb.append("    error: ").append(toIndentedString(error)).append("\n");
@@ -592,6 +633,16 @@ public class KbExtractResult {
       for (int i = 0; i < getValues().size(); i++) {
         if (getValues().get(i) != null) {
           joiner.add(getValues().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%svalues%s%s", prefix, suffix,
+          "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
+        }
+      }
+    }
+
+    // add `rules` to the URL query string
+    if (getRules() != null) {
+      for (int i = 0; i < getRules().size(); i++) {
+        if (getRules().get(i) != null) {
+          joiner.add(getRules().get(i).toUrlQueryString(String.format(java.util.Locale.ROOT, "%srules%s%s", prefix, suffix,
           "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }

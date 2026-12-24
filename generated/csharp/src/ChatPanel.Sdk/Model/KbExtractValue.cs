@@ -38,7 +38,8 @@ namespace ChatPanel.Sdk.Model
         /// <param name="unit">unit</param>
         /// <param name="appliesTo">The case it is limited to, in the document&#39;s words.</param>
         /// <param name="cases">With &#x60;cases&#x60; asked: which of them it is for, read by code from its words, its table&#39;s caption and heading, or its place. Empty: it names none.</param>
-        /// <param name="casesBy">Its words name no case: &#x60;cases&#x60; are those of the place it is printed in.</param>
+        /// <param name="casesBy">How &#x60;cases&#x60; is known where its words name none: &#x60;place&#x60;, the part of the document it is printed in; &#x60;column&#x60;, the column or table of the case it was read from (gateway 0.260.0+).</param>
+        /// <param name="times">The line&#39;s own label counts in multiples (\&quot;Thousands of Sq. Ft.\&quot;): &#x60;value&#x60; is the figure as printed, times this.</param>
         /// <param name="group">With an order of authority: the step it came from (gateway 0.207.0+).</param>
         /// <param name="differs">An earlier step states something else for the same case (gateway 0.207.0+).</param>
         /// <param name="columns">When the quote is a row of a table: the headings of its columns (gateway 0.203.2+).</param>
@@ -49,7 +50,7 @@ namespace ChatPanel.Sdk.Model
         /// <param name="why">On a rejected value: the check it failed.</param>
         /// <param name="is">On one refused by the second look: what the quote is about.</param>
         [JsonConstructor]
-        public KbExtractValue(string quote, Object? value = default, Option<string?> unit = default, Option<string?> appliesTo = default, Option<List<string>?> cases = default, Option<CasesByEnum?> casesBy = default, Option<string?> group = default, Option<bool?> differs = default, Option<string?> columns = default, Option<KbExtractCite?> cite = default, Option<string?> doubt = default, Option<KbExtractValueVia?> via = default, Option<bool?> confirmed = default, Option<string?> why = default, Option<string?> @is = default)
+        public KbExtractValue(string quote, Object? value = default, Option<string?> unit = default, Option<string?> appliesTo = default, Option<List<string>?> cases = default, Option<CasesByEnum?> casesBy = default, Option<decimal?> times = default, Option<string?> group = default, Option<bool?> differs = default, Option<string?> columns = default, Option<KbExtractCite?> cite = default, Option<string?> doubt = default, Option<KbExtractValueVia?> via = default, Option<bool?> confirmed = default, Option<string?> why = default, Option<string?> @is = default)
         {
             Quote = quote;
             Value = value;
@@ -57,6 +58,7 @@ namespace ChatPanel.Sdk.Model
             AppliesToOption = appliesTo;
             CasesOption = cases;
             CasesByOption = casesBy;
+            TimesOption = times;
             GroupOption = group;
             DiffersOption = differs;
             ColumnsOption = columns;
@@ -72,15 +74,20 @@ namespace ChatPanel.Sdk.Model
         partial void OnCreated();
 
         /// <summary>
-        /// Its words name no case: &#x60;cases&#x60; are those of the place it is printed in.
+        /// How &#x60;cases&#x60; is known where its words name none: &#x60;place&#x60;, the part of the document it is printed in; &#x60;column&#x60;, the column or table of the case it was read from (gateway 0.260.0+).
         /// </summary>
-        /// <value>Its words name no case: &#x60;cases&#x60; are those of the place it is printed in.</value>
+        /// <value>How &#x60;cases&#x60; is known where its words name none: &#x60;place&#x60;, the part of the document it is printed in; &#x60;column&#x60;, the column or table of the case it was read from (gateway 0.260.0+).</value>
         public enum CasesByEnum
         {
             /// <summary>
             /// Enum Place for value: place
             /// </summary>
-            Place = 1
+            Place = 1,
+
+            /// <summary>
+            /// Enum Column for value: column
+            /// </summary>
+            Column = 2
         }
 
         /// <summary>
@@ -94,6 +101,9 @@ namespace ChatPanel.Sdk.Model
             if (value.Equals("place"))
                 return CasesByEnum.Place;
 
+            if (value.Equals("column"))
+                return CasesByEnum.Column;
+
             throw new NotImplementedException($"Could not convert value to type CasesByEnum: '{value}'");
         }
 
@@ -106,6 +116,9 @@ namespace ChatPanel.Sdk.Model
         {
             if (value.Equals("place"))
                 return CasesByEnum.Place;
+
+            if (value.Equals("column"))
+                return CasesByEnum.Column;
 
             return null;
         }
@@ -121,6 +134,9 @@ namespace ChatPanel.Sdk.Model
             if (value == CasesByEnum.Place)
                 return "place";
 
+            if (value == CasesByEnum.Column)
+                return "column";
+
             throw new NotImplementedException($"Value could not be handled: '{value}'");
         }
 
@@ -132,9 +148,9 @@ namespace ChatPanel.Sdk.Model
         public Option<CasesByEnum?> CasesByOption { get; private set; }
 
         /// <summary>
-        /// Its words name no case: &#x60;cases&#x60; are those of the place it is printed in.
+        /// How &#x60;cases&#x60; is known where its words name none: &#x60;place&#x60;, the part of the document it is printed in; &#x60;column&#x60;, the column or table of the case it was read from (gateway 0.260.0+).
         /// </summary>
-        /// <value>Its words name no case: &#x60;cases&#x60; are those of the place it is printed in.</value>
+        /// <value>How &#x60;cases&#x60; is known where its words name none: &#x60;place&#x60;, the part of the document it is printed in; &#x60;column&#x60;, the column or table of the case it was read from (gateway 0.260.0+).</value>
         [JsonPropertyName("casesBy")]
         public CasesByEnum? CasesBy { get { return this.CasesByOption.Value; } set { this.CasesByOption = new(value); } }
 
@@ -191,6 +207,20 @@ namespace ChatPanel.Sdk.Model
         /// <value>With &#x60;cases&#x60; asked: which of them it is for, read by code from its words, its table&#39;s caption and heading, or its place. Empty: it names none.</value>
         [JsonPropertyName("cases")]
         public List<string>? Cases { get { return this.CasesOption.Value; } set { this.CasesOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of Times
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<decimal?> TimesOption { get; private set; }
+
+        /// <summary>
+        /// The line&#39;s own label counts in multiples (\&quot;Thousands of Sq. Ft.\&quot;): &#x60;value&#x60; is the figure as printed, times this.
+        /// </summary>
+        /// <value>The line&#39;s own label counts in multiples (\&quot;Thousands of Sq. Ft.\&quot;): &#x60;value&#x60; is the figure as printed, times this.</value>
+        [JsonPropertyName("times")]
+        public decimal? Times { get { return this.TimesOption.Value; } set { this.TimesOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of Group
@@ -330,6 +360,7 @@ namespace ChatPanel.Sdk.Model
             sb.Append("  AppliesTo: ").Append(AppliesTo).Append("\n");
             sb.Append("  Cases: ").Append(Cases).Append("\n");
             sb.Append("  CasesBy: ").Append(CasesBy).Append("\n");
+            sb.Append("  Times: ").Append(Times).Append("\n");
             sb.Append("  Group: ").Append(Group).Append("\n");
             sb.Append("  Differs: ").Append(Differs).Append("\n");
             sb.Append("  Columns: ").Append(Columns).Append("\n");
@@ -392,6 +423,7 @@ namespace ChatPanel.Sdk.Model
             Option<string?> appliesTo = default;
             Option<List<string>?> cases = default;
             Option<KbExtractValue.CasesByEnum?> casesBy = default;
+            Option<decimal?> times = default;
             Option<string?> group = default;
             Option<bool?> differs = default;
             Option<string?> columns = default;
@@ -441,6 +473,9 @@ namespace ChatPanel.Sdk.Model
                                     throw new JsonException();
                                 casesBy = new Option<KbExtractValue.CasesByEnum?>(casesByValue);
                             }
+                            break;
+                        case "times":
+                            times = new Option<decimal?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (decimal?)null : utf8JsonReader.GetDecimal());
                             break;
                         case "group":
                             group = new Option<string?>(utf8JsonReader.GetString()!);
@@ -496,6 +531,9 @@ namespace ChatPanel.Sdk.Model
             if (casesBy.IsSet && casesBy.Value == null)
                 throw new ArgumentNullException(nameof(casesBy), "Property is not nullable for class KbExtractValue.");
 
+            if (times.IsSet && times.Value == null)
+                throw new ArgumentNullException(nameof(times), "Property is not nullable for class KbExtractValue.");
+
             if (group.IsSet && group.Value == null)
                 throw new ArgumentNullException(nameof(group), "Property is not nullable for class KbExtractValue.");
 
@@ -523,7 +561,7 @@ namespace ChatPanel.Sdk.Model
             if (varIs.IsSet && varIs.Value == null)
                 throw new ArgumentNullException(nameof(varIs), "Property is not nullable for class KbExtractValue.");
 
-            return new KbExtractValue(quote.Value!, value.Value!, unit, appliesTo, cases, casesBy, group, differs, columns, cite, doubt, via, confirmed, why, varIs);
+            return new KbExtractValue(quote.Value!, value.Value!, unit, appliesTo, cases, casesBy, times, group, differs, columns, cite, doubt, via, confirmed, why, varIs);
         }
 
         /// <summary>
@@ -605,6 +643,9 @@ namespace ChatPanel.Sdk.Model
             }
             var casesByRawValue = KbExtractValue.CasesByEnumToJsonValue(kbExtractValue.CasesByOption.Value!.Value);
             writer.WriteString("casesBy", casesByRawValue);
+            if (kbExtractValue.TimesOption.IsSet)
+                writer.WriteNumber("times", kbExtractValue.TimesOption.Value!.Value);
+
             if (kbExtractValue.GroupOption.IsSet)
                 writer.WriteString("group", kbExtractValue.Group);
 

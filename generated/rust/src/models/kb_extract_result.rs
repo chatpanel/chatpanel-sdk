@@ -17,10 +17,14 @@ pub struct KbExtractResult {
     pub id: String,
     #[serde(rename = "title")]
     pub title: String,
+    /// `rule`: no number is stated, and `rules` says how it is set (gateway 0.261.0+).
     #[serde(rename = "state")]
     pub state: State,
     #[serde(rename = "values")]
     pub values: Vec<models::KbExtractValue>,
+    /// For a number: what the documents state in words in its place, each quoted and cited; `value` is those words.
+    #[serde(rename = "rules", skip_serializing_if = "Option::is_none")]
+    pub rules: Option<Vec<models::KbExtractValue>>,
     #[serde(rename = "rejected")]
     pub rejected: Vec<models::KbExtractValue>,
     #[serde(rename = "passages")]
@@ -49,6 +53,7 @@ impl KbExtractResult {
             title,
             state,
             values,
+            rules: None,
             rejected,
             passages,
             error: None,
@@ -60,13 +65,15 @@ impl KbExtractResult {
         }
     }
 }
-/// 
+/// `rule`: no number is stated, and `rules` says how it is set (gateway 0.261.0+).
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum State {
     #[serde(rename = "found")]
     Found,
     #[serde(rename = "conflict")]
     Conflict,
+    #[serde(rename = "rule")]
+    Rule,
     #[serde(rename = "not_stated")]
     NotStated,
     #[serde(rename = "no_evidence")]

@@ -8,7 +8,8 @@ Name | Type | Description | Notes
 **unit** | Option<**String**> |  | [optional]
 **applies_to** | Option<**String**> | The case it is limited to, in the document's words. | [optional]
 **cases** | Option<**Vec<String>**> | With `cases` asked: which of them it is for, read by code from its words, its table's caption and heading, or its place. Empty: it names none. | [optional]
-**cases_by** | Option<**CasesBy**> | Its words name no case: `cases` are those of the place it is printed in. (enum: place) | [optional]
+**cases_by** | Option<**CasesBy**> | How `cases` is known where its words name none: `place`, the part of the document it is printed in; `column`, the column or table of the case it was read from (gateway 0.260.0+). (enum: place, column) | [optional]
+**times** | Option<**f64**> | The line's own label counts in multiples (\"Thousands of Sq. Ft.\"): `value` is the figure as printed, times this. | [optional]
 **quote** | **String** |  | 
 **group** | Option<**String**> | With an order of authority: the step it came from (gateway 0.207.0+). | [optional]
 **differs** | Option<**bool**> | An earlier step states something else for the same case (gateway 0.207.0+). | [optional]

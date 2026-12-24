@@ -22,7 +22,7 @@ abstract class KbExtractResultCasesInner implements Built<KbExtractResultCasesIn
 
   @BuiltValueField(wireName: r'state')
   KbExtractResultCasesInnerStateEnum get state;
-  // enum stateEnum {  found,  general,  not_stated,  not_reached,  error,  evidence,  weak,  no_evidence,  };
+  // enum stateEnum {  found,  general,  rule,  not_stated,  not_reached,  error,  evidence,  weak,  no_evidence,  };
 
   /// With no `model`: the passages that name this case and answer the field. Empty with `general`: only rules for all cases were found.
   @BuiltValueField(wireName: r'passages')
@@ -149,6 +149,8 @@ class KbExtractResultCasesInnerStateEnum extends EnumClass {
   static const KbExtractResultCasesInnerStateEnum found = _$kbExtractResultCasesInnerStateEnum_found;
   @BuiltValueEnumConst(wireName: r'general')
   static const KbExtractResultCasesInnerStateEnum general = _$kbExtractResultCasesInnerStateEnum_general;
+  @BuiltValueEnumConst(wireName: r'rule')
+  static const KbExtractResultCasesInnerStateEnum rule = _$kbExtractResultCasesInnerStateEnum_rule;
   @BuiltValueEnumConst(wireName: r'not_stated')
   static const KbExtractResultCasesInnerStateEnum notStated = _$kbExtractResultCasesInnerStateEnum_notStated;
   @BuiltValueEnumConst(wireName: r'not_reached')

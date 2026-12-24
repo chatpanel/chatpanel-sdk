@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -42,6 +43,7 @@ import net.chatpanel.sdk.ApiClient;
   KbExtractValue.JSON_PROPERTY_APPLIES_TO,
   KbExtractValue.JSON_PROPERTY_CASES,
   KbExtractValue.JSON_PROPERTY_CASES_BY,
+  KbExtractValue.JSON_PROPERTY_TIMES,
   KbExtractValue.JSON_PROPERTY_QUOTE,
   KbExtractValue.JSON_PROPERTY_GROUP,
   KbExtractValue.JSON_PROPERTY_DIFFERS,
@@ -72,10 +74,12 @@ public class KbExtractValue {
   private List<String> cases = new ArrayList<>();
 
   /**
-   * Its words name no case: &#x60;cases&#x60; are those of the place it is printed in.
+   * How &#x60;cases&#x60; is known where its words name none: &#x60;place&#x60;, the part of the document it is printed in; &#x60;column&#x60;, the column or table of the case it was read from (gateway 0.260.0+).
    */
   public enum CasesByEnum {
-    PLACE(String.valueOf("place"));
+    PLACE(String.valueOf("place")),
+    
+    COLUMN(String.valueOf("column"));
 
     private String value;
 
@@ -107,6 +111,10 @@ public class KbExtractValue {
   public static final String JSON_PROPERTY_CASES_BY = "casesBy";
   @jakarta.annotation.Nullable
   private CasesByEnum casesBy;
+
+  public static final String JSON_PROPERTY_TIMES = "times";
+  @jakarta.annotation.Nullable
+  private BigDecimal times;
 
   public static final String JSON_PROPERTY_QUOTE = "quote";
   @jakarta.annotation.Nonnull
@@ -261,7 +269,7 @@ public class KbExtractValue {
   }
 
   /**
-   * Its words name no case: &#x60;cases&#x60; are those of the place it is printed in.
+   * How &#x60;cases&#x60; is known where its words name none: &#x60;place&#x60;, the part of the document it is printed in; &#x60;column&#x60;, the column or table of the case it was read from (gateway 0.260.0+).
    * @return casesBy
    */
   @jakarta.annotation.Nullable
@@ -276,6 +284,30 @@ public class KbExtractValue {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setCasesBy(@jakarta.annotation.Nullable CasesByEnum casesBy) {
     this.casesBy = casesBy;
+  }
+
+
+  public KbExtractValue times(@jakarta.annotation.Nullable BigDecimal times) {
+    this.times = times;
+    return this;
+  }
+
+  /**
+   * The line&#39;s own label counts in multiples (\&quot;Thousands of Sq. Ft.\&quot;): &#x60;value&#x60; is the figure as printed, times this.
+   * @return times
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_TIMES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public BigDecimal getTimes() {
+    return times;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_TIMES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setTimes(@jakarta.annotation.Nullable BigDecimal times) {
+    this.times = times;
   }
 
 
@@ -536,6 +568,7 @@ public class KbExtractValue {
         Objects.equals(this.appliesTo, kbExtractValue.appliesTo) &&
         Objects.equals(this.cases, kbExtractValue.cases) &&
         Objects.equals(this.casesBy, kbExtractValue.casesBy) &&
+        Objects.equals(this.times, kbExtractValue.times) &&
         Objects.equals(this.quote, kbExtractValue.quote) &&
         Objects.equals(this.group, kbExtractValue.group) &&
         Objects.equals(this.differs, kbExtractValue.differs) &&
@@ -550,7 +583,7 @@ public class KbExtractValue {
 
   @Override
   public int hashCode() {
-    return Objects.hash(value, unit, appliesTo, cases, casesBy, quote, group, differs, columns, cite, doubt, via, confirmed, why, is);
+    return Objects.hash(value, unit, appliesTo, cases, casesBy, times, quote, group, differs, columns, cite, doubt, via, confirmed, why, is);
   }
 
   @Override
@@ -562,6 +595,7 @@ public class KbExtractValue {
     sb.append("    appliesTo: ").append(toIndentedString(appliesTo)).append("\n");
     sb.append("    cases: ").append(toIndentedString(cases)).append("\n");
     sb.append("    casesBy: ").append(toIndentedString(casesBy)).append("\n");
+    sb.append("    times: ").append(toIndentedString(times)).append("\n");
     sb.append("    quote: ").append(toIndentedString(quote)).append("\n");
     sb.append("    group: ").append(toIndentedString(group)).append("\n");
     sb.append("    differs: ").append(toIndentedString(differs)).append("\n");
@@ -643,6 +677,11 @@ public class KbExtractValue {
     // add `casesBy` to the URL query string
     if (getCasesBy() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%scasesBy%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCasesBy()))));
+    }
+
+    // add `times` to the URL query string
+    if (getTimes() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%stimes%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTimes()))));
     }
 
     // add `quote` to the URL query string

@@ -54,10 +54,16 @@ describe ChatPanel::KbExtractValue do
   describe 'test attribute "cases_by"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
-      # validator = Petstore::EnumTest::EnumAttributeValidator.new('String', ["place"])
+      # validator = Petstore::EnumTest::EnumAttributeValidator.new('String', ["place", "column"])
       # validator.allowable_values.each do |value|
       #   expect { instance.cases_by = value }.not_to raise_error
       # end
+    end
+  end
+
+  describe 'test attribute "times"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end
   end
 

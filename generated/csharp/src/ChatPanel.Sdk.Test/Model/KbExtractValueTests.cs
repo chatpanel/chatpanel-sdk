@@ -108,6 +108,15 @@ namespace ChatPanel.Sdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Times'
+        /// </summary>
+        [Fact]
+        public void TimesTest()
+        {
+            // TODO unit test for the property 'Times'
+        }
+
+        /// <summary>
         /// Test the property 'Group'
         /// </summary>
         [Fact]

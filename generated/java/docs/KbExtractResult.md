@@ -9,8 +9,9 @@
 |------------ | ------------- | ------------- | -------------|
 |**id** | **String** |  |  |
 |**title** | **String** |  |  |
-|**state** | [**StateEnum**](#StateEnum) |  |  |
+|**state** | [**StateEnum**](#StateEnum) | &#x60;rule&#x60;: no number is stated, and &#x60;rules&#x60; says how it is set (gateway 0.261.0+). |  |
 |**values** | [**List&lt;KbExtractValue&gt;**](KbExtractValue.md) |  |  |
+|**rules** | [**List&lt;KbExtractValue&gt;**](KbExtractValue.md) | For a number: what the documents state in words in its place, each quoted and cited; &#x60;value&#x60; is those words. |  [optional] |
 |**rejected** | [**List&lt;KbExtractValue&gt;**](KbExtractValue.md) |  |  |
 |**passages** | [**List&lt;KbExtractCite&gt;**](KbExtractCite.md) |  |  |
 |**error** | **String** |  |  [optional] |
@@ -28,6 +29,7 @@
 |---- | -----|
 | FOUND | &quot;found&quot; |
 | CONFLICT | &quot;conflict&quot; |
+| RULE | &quot;rule&quot; |
 | NOT_STATED | &quot;not_stated&quot; |
 | NO_EVIDENCE | &quot;no_evidence&quot; |
 | NOT_REACHED | &quot;not_reached&quot; |

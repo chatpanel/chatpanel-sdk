@@ -117,6 +117,15 @@ namespace ChatPanel.Sdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Rules'
+        /// </summary>
+        [Fact]
+        public void RulesTest()
+        {
+            // TODO unit test for the property 'Rules'
+        }
+
+        /// <summary>
         /// Test the property 'Error'
         /// </summary>
         [Fact]

@@ -19,7 +19,8 @@ part 'kb_extract_value.g.dart';
 /// * [unit] 
 /// * [appliesTo] - The case it is limited to, in the document's words.
 /// * [cases] - With `cases` asked: which of them it is for, read by code from its words, its table's caption and heading, or its place. Empty: it names none.
-/// * [casesBy] - Its words name no case: `cases` are those of the place it is printed in.
+/// * [casesBy] - How `cases` is known where its words name none: `place`, the part of the document it is printed in; `column`, the column or table of the case it was read from (gateway 0.260.0+).
+/// * [times] - The line's own label counts in multiples (\"Thousands of Sq. Ft.\"): `value` is the figure as printed, times this.
 /// * [quote] 
 /// * [group] - With an order of authority: the step it came from (gateway 0.207.0+).
 /// * [differs] - An earlier step states something else for the same case (gateway 0.207.0+).
@@ -47,10 +48,14 @@ abstract class KbExtractValue implements Built<KbExtractValue, KbExtractValueBui
   @BuiltValueField(wireName: r'cases')
   BuiltList<String>? get cases;
 
-  /// Its words name no case: `cases` are those of the place it is printed in.
+  /// How `cases` is known where its words name none: `place`, the part of the document it is printed in; `column`, the column or table of the case it was read from (gateway 0.260.0+).
   @BuiltValueField(wireName: r'casesBy')
   KbExtractValueCasesByEnum? get casesBy;
-  // enum casesByEnum {  place,  };
+  // enum casesByEnum {  place,  column,  };
+
+  /// The line's own label counts in multiples (\"Thousands of Sq. Ft.\"): `value` is the figure as printed, times this.
+  @BuiltValueField(wireName: r'times')
+  num? get times;
 
   @BuiltValueField(wireName: r'quote')
   String get quote;
@@ -143,6 +148,13 @@ class _$KbExtractValueSerializer implements PrimitiveSerializer<KbExtractValue> 
       yield serializers.serialize(
         object.casesBy,
         specifiedType: const FullType(KbExtractValueCasesByEnum),
+      );
+    }
+    if (object.times != null) {
+      yield r'times';
+      yield serializers.serialize(
+        object.times,
+        specifiedType: const FullType(num),
       );
     }
     yield r'quote';
@@ -276,6 +288,14 @@ class _$KbExtractValueSerializer implements PrimitiveSerializer<KbExtractValue> 
           if (valueDes == null) continue;
           result.casesBy = valueDes;
           break;
+        case r'times':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(num),
+          ) as num?;
+          if (valueDes == null) continue;
+          result.times = valueDes;
+          break;
         case r'quote':
           final valueDes = serializers.deserialize(
             value,
@@ -385,11 +405,13 @@ class _$KbExtractValueSerializer implements PrimitiveSerializer<KbExtractValue> 
 }
 
 
-/// Its words name no case: `cases` are those of the place it is printed in.
+/// How `cases` is known where its words name none: `place`, the part of the document it is printed in; `column`, the column or table of the case it was read from (gateway 0.260.0+).
 class KbExtractValueCasesByEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'place')
   static const KbExtractValueCasesByEnum place = _$kbExtractValueCasesByEnum_place;
+  @BuiltValueEnumConst(wireName: r'column')
+  static const KbExtractValueCasesByEnum column = _$kbExtractValueCasesByEnum_column;
 
   static Serializer<KbExtractValueCasesByEnum> get serializer => _$kbExtractValueCasesByEnumSerializer;
 

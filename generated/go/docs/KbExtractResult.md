@@ -6,8 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** |  | 
 **Title** | **string** |  | 
-**State** | **string** |  | 
+**State** | **string** | &#x60;rule&#x60;: no number is stated, and &#x60;rules&#x60; says how it is set (gateway 0.261.0+). | 
 **Values** | [**[]KbExtractValue**](KbExtractValue.md) |  | 
+**Rules** | Pointer to [**[]KbExtractValue**](KbExtractValue.md) | For a number: what the documents state in words in its place, each quoted and cited; &#x60;value&#x60; is those words. | [optional] 
 **Rejected** | [**[]KbExtractValue**](KbExtractValue.md) |  | 
 **Passages** | [**[]KbExtractCite**](KbExtractCite.md) |  | 
 **Error** | Pointer to **string** |  | [optional] 
@@ -115,6 +116,31 @@ and a boolean to check if the value has been set.
 
 SetValues sets Values field to given value.
 
+
+### GetRules
+
+`func (o *KbExtractResult) GetRules() []KbExtractValue`
+
+GetRules returns the Rules field if non-nil, zero value otherwise.
+
+### GetRulesOk
+
+`func (o *KbExtractResult) GetRulesOk() (*[]KbExtractValue, bool)`
+
+GetRulesOk returns a tuple with the Rules field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRules
+
+`func (o *KbExtractResult) SetRules(v []KbExtractValue)`
+
+SetRules sets Rules field to given value.
+
+### HasRules
+
+`func (o *KbExtractResult) HasRules() bool`
+
+HasRules returns a boolean if a field has been set.
 
 ### GetRejected
 

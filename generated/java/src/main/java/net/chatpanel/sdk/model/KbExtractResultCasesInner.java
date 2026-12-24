@@ -53,6 +53,8 @@ public class KbExtractResultCasesInner {
     
     GENERAL(String.valueOf("general")),
     
+    RULE(String.valueOf("rule")),
+    
     NOT_STATED(String.valueOf("not_stated")),
     
     NOT_REACHED(String.valueOf("not_reached")),

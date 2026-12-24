@@ -242,6 +242,7 @@ class KbExtractResultCasesInner implements ModelInterface, ArrayAccess, \JsonSer
 
     public const STATE_FOUND = 'found';
     public const STATE_GENERAL = 'general';
+    public const STATE_RULE = 'rule';
     public const STATE_NOT_STATED = 'not_stated';
     public const STATE_NOT_REACHED = 'not_reached';
     public const STATE_ERROR = 'error';
@@ -259,6 +260,7 @@ class KbExtractResultCasesInner implements ModelInterface, ArrayAccess, \JsonSer
         return [
             self::STATE_FOUND,
             self::STATE_GENERAL,
+            self::STATE_RULE,
             self::STATE_NOT_STATED,
             self::STATE_NOT_REACHED,
             self::STATE_ERROR,

@@ -19,8 +19,9 @@ part 'kb_extract_result.g.dart';
 /// Properties:
 /// * [id] 
 /// * [title] 
-/// * [state] 
+/// * [state] - `rule`: no number is stated, and `rules` says how it is set (gateway 0.261.0+).
 /// * [values] 
+/// * [rules] - For a number: what the documents state in words in its place, each quoted and cited; `value` is those words.
 /// * [rejected] 
 /// * [passages] 
 /// * [error] 
@@ -37,12 +38,17 @@ abstract class KbExtractResult implements Built<KbExtractResult, KbExtractResult
   @BuiltValueField(wireName: r'title')
   String get title;
 
+  /// `rule`: no number is stated, and `rules` says how it is set (gateway 0.261.0+).
   @BuiltValueField(wireName: r'state')
   KbExtractResultStateEnum get state;
-  // enum stateEnum {  found,  conflict,  not_stated,  no_evidence,  not_reached,  error,  evidence,  weak,  };
+  // enum stateEnum {  found,  conflict,  rule,  not_stated,  no_evidence,  not_reached,  error,  evidence,  weak,  };
 
   @BuiltValueField(wireName: r'values')
   BuiltList<KbExtractValue> get values;
+
+  /// For a number: what the documents state in words in its place, each quoted and cited; `value` is those words.
+  @BuiltValueField(wireName: r'rules')
+  BuiltList<KbExtractValue>? get rules;
 
   @BuiltValueField(wireName: r'rejected')
   BuiltList<KbExtractValue> get rejected;
@@ -114,6 +120,13 @@ class _$KbExtractResultSerializer implements PrimitiveSerializer<KbExtractResult
       object.values,
       specifiedType: const FullType(BuiltList, [FullType(KbExtractValue)]),
     );
+    if (object.rules != null) {
+      yield r'rules';
+      yield serializers.serialize(
+        object.rules,
+        specifiedType: const FullType(BuiltList, [FullType(KbExtractValue)]),
+      );
+    }
     yield r'rejected';
     yield serializers.serialize(
       object.rejected,
@@ -215,6 +228,14 @@ class _$KbExtractResultSerializer implements PrimitiveSerializer<KbExtractResult
           ) as BuiltList<KbExtractValue>;
           result.values.replace(valueDes);
           break;
+        case r'rules':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(KbExtractValue)]),
+          ) as BuiltList<KbExtractValue>?;
+          if (valueDes == null) continue;
+          result.rules.replace(valueDes);
+          break;
         case r'rejected':
           final valueDes = serializers.deserialize(
             value,
@@ -306,12 +327,15 @@ class _$KbExtractResultSerializer implements PrimitiveSerializer<KbExtractResult
 }
 
 
+/// `rule`: no number is stated, and `rules` says how it is set (gateway 0.261.0+).
 class KbExtractResultStateEnum extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'found')
   static const KbExtractResultStateEnum found = _$kbExtractResultStateEnum_found;
   @BuiltValueEnumConst(wireName: r'conflict')
   static const KbExtractResultStateEnum conflict = _$kbExtractResultStateEnum_conflict;
+  @BuiltValueEnumConst(wireName: r'rule')
+  static const KbExtractResultStateEnum rule = _$kbExtractResultStateEnum_rule;
   @BuiltValueEnumConst(wireName: r'not_stated')
   static const KbExtractResultStateEnum notStated = _$kbExtractResultStateEnum_notStated;
   @BuiltValueEnumConst(wireName: r'no_evidence')
