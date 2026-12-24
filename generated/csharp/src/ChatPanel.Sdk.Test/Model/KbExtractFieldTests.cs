@@ -153,6 +153,24 @@ namespace ChatPanel.Sdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Avoid'
+        /// </summary>
+        [Fact]
+        public void AvoidTest()
+        {
+            // TODO unit test for the property 'Avoid'
+        }
+
+        /// <summary>
+        /// Test the property 'Guide'
+        /// </summary>
+        [Fact]
+        public void GuideTest()
+        {
+            // TODO unit test for the property 'Guide'
+        }
+
+        /// <summary>
         /// Test the property 'SameAs'
         /// </summary>
         [Fact]

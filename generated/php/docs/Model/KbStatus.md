@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **access** | [**\ChatPanelSdk\Model\KbAccess**](KbAccess.md) |  | [optional]
 **instructions** | [**\ChatPanelSdk\Model\KbInstructions**](KbInstructions.md) |  | [optional]
 **policy** | [**\ChatPanelSdk\Model\KbPolicy**](KbPolicy.md) |  | [optional]
+**catalog** | [**\ChatPanelSdk\Model\KbCatalogSummary**](KbCatalogSummary.md) |  | [optional]
 **can_instruct** | **bool** | May this caller set the base&#39;s instructions (GET /v1/kb/{id} only). | [optional]
 **documents** | [**\ChatPanelSdk\Model\KbDocument[]**](KbDocument.md) |  |
 **records** | [**\ChatPanelSdk\Model\KbRecordCounts**](KbRecordCounts.md) |  | [optional]

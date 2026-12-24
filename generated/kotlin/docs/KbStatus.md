@@ -25,6 +25,7 @@
 | **access** | [**KbAccess**](KbAccess.md) |  |  [optional] |
 | **instructions** | [**KbInstructions**](KbInstructions.md) |  |  [optional] |
 | **policy** | [**KbPolicy**](KbPolicy.md) |  |  [optional] |
+| **catalog** | [**KbCatalogSummary**](KbCatalogSummary.md) |  |  [optional] |
 | **canInstruct** | **kotlin.Boolean** | May this caller set the base&#39;s instructions (GET /v1/kb/{id} only). |  [optional] |
 | **records** | [**KbRecordCounts**](KbRecordCounts.md) |  |  [optional] |
 | **bytes** | **kotlin.Long** | On disk. |  [optional] |

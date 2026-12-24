@@ -47,6 +47,8 @@ import net.chatpanel.sdk.ApiClient;
   KbExtractField.JSON_PROPERTY_MAX,
   KbExtractField.JSON_PROPERTY_UNIT,
   KbExtractField.JSON_PROPERTY_TERMS,
+  KbExtractField.JSON_PROPERTY_AVOID,
+  KbExtractField.JSON_PROPERTY_GUIDE,
   KbExtractField.JSON_PROPERTY_SAME_AS
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.25.0")
@@ -137,6 +139,14 @@ public class KbExtractField {
   public static final String JSON_PROPERTY_TERMS = "terms";
   @jakarta.annotation.Nullable
   private List<String> terms = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_AVOID = "avoid";
+  @jakarta.annotation.Nullable
+  private List<String> avoid = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_GUIDE = "guide";
+  @jakarta.annotation.Nullable
+  private String guide;
 
   public static final String JSON_PROPERTY_SAME_AS = "sameAs";
   @jakarta.annotation.Nullable
@@ -407,7 +417,7 @@ public class KbExtractField {
   }
 
   /**
-   * Other words documents use for it.
+   * Other words documents use for it: the first 15 are searched.
    * @return terms
    */
   @jakarta.annotation.Nullable
@@ -422,6 +432,62 @@ public class KbExtractField {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setTerms(@jakarta.annotation.Nullable List<String> terms) {
     this.terms = terms;
+  }
+
+
+  public KbExtractField avoid(@jakarta.annotation.Nullable List<String> avoid) {
+    this.avoid = avoid;
+    return this;
+  }
+
+  public KbExtractField addAvoidItem(String avoidItem) {
+    if (this.avoid == null) {
+      this.avoid = new ArrayList<>();
+    }
+    this.avoid.add(avoidItem);
+    return this;
+  }
+
+  /**
+   * What it is mistaken for: told to the model, never searched.
+   * @return avoid
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_AVOID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getAvoid() {
+    return avoid;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_AVOID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAvoid(@jakarta.annotation.Nullable List<String> avoid) {
+    this.avoid = avoid;
+  }
+
+
+  public KbExtractField guide(@jakarta.annotation.Nullable String guide) {
+    this.guide = guide;
+    return this;
+  }
+
+  /**
+   * How to read it, in plain words: told to the model.
+   * @return guide
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_GUIDE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getGuide() {
+    return guide;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_GUIDE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setGuide(@jakarta.annotation.Nullable String guide) {
+    this.guide = guide;
   }
 
 
@@ -472,12 +538,14 @@ public class KbExtractField {
         Objects.equals(this.max, kbExtractField.max) &&
         Objects.equals(this.unit, kbExtractField.unit) &&
         Objects.equals(this.terms, kbExtractField.terms) &&
+        Objects.equals(this.avoid, kbExtractField.avoid) &&
+        Objects.equals(this.guide, kbExtractField.guide) &&
         Objects.equals(this.sameAs, kbExtractField.sameAs);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, title, description, section, type, values, many, min, max, unit, terms, sameAs);
+    return Objects.hash(id, title, description, section, type, values, many, min, max, unit, terms, avoid, guide, sameAs);
   }
 
   @Override
@@ -495,6 +563,8 @@ public class KbExtractField {
     sb.append("    max: ").append(toIndentedString(max)).append("\n");
     sb.append("    unit: ").append(toIndentedString(unit)).append("\n");
     sb.append("    terms: ").append(toIndentedString(terms)).append("\n");
+    sb.append("    avoid: ").append(toIndentedString(avoid)).append("\n");
+    sb.append("    guide: ").append(toIndentedString(guide)).append("\n");
     sb.append("    sameAs: ").append(toIndentedString(sameAs)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -601,6 +671,20 @@ public class KbExtractField {
             "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
             ApiClient.urlEncode(ApiClient.valueToString(getTerms().get(i)))));
       }
+    }
+
+    // add `avoid` to the URL query string
+    if (getAvoid() != null) {
+      for (int i = 0; i < getAvoid().size(); i++) {
+        joiner.add(String.format(java.util.Locale.ROOT, "%savoid%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getAvoid().get(i)))));
+      }
+    }
+
+    // add `guide` to the URL query string
+    if (getGuide() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%sguide%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getGuide()))));
     }
 
     // add `sameAs` to the URL query string

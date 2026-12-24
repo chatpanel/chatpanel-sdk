@@ -18,7 +18,9 @@ public struct KbExtractField: Sendable, Codable, Hashable {
         case date = "date"
     }
     public static let idRule = StringRule(minLength: nil, maxLength: 300, pattern: nil)
-    public static let termsRule = ArrayRule(minItems: nil, maxItems: 12, uniqueItems: false)
+    public static let termsRule = ArrayRule(minItems: nil, maxItems: 24, uniqueItems: false)
+    public static let avoidRule = ArrayRule(minItems: nil, maxItems: 12, uniqueItems: false)
+    public static let guideRule = StringRule(minLength: nil, maxLength: 8000, pattern: nil)
     public var id: String
     /** What the field is called; the id's words when absent. */
     public var title: String?
@@ -33,12 +35,16 @@ public struct KbExtractField: Sendable, Codable, Hashable {
     public var min: Double?
     public var max: Double?
     public var unit: String?
-    /** Other words documents use for it. */
+    /** Other words documents use for it: the first 15 are searched. */
     public var terms: [String]?
+    /** What it is mistaken for: told to the model, never searched. */
+    public var avoid: [String]?
+    /** How to read it, in plain words: told to the model. */
+    public var guide: String?
     /** The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+). */
     public var sameAs: String?
 
-    public init(id: String, title: String? = nil, description: String? = nil, section: String? = nil, type: ModelType? = .string, values: [String]? = nil, many: Bool? = false, min: Double? = nil, max: Double? = nil, unit: String? = nil, terms: [String]? = nil, sameAs: String? = nil) {
+    public init(id: String, title: String? = nil, description: String? = nil, section: String? = nil, type: ModelType? = .string, values: [String]? = nil, many: Bool? = false, min: Double? = nil, max: Double? = nil, unit: String? = nil, terms: [String]? = nil, avoid: [String]? = nil, guide: String? = nil, sameAs: String? = nil) {
         self.id = id
         self.title = title
         self.description = description
@@ -50,6 +56,8 @@ public struct KbExtractField: Sendable, Codable, Hashable {
         self.max = max
         self.unit = unit
         self.terms = terms
+        self.avoid = avoid
+        self.guide = guide
         self.sameAs = sameAs
     }
 
@@ -65,6 +73,8 @@ public struct KbExtractField: Sendable, Codable, Hashable {
         case max
         case unit
         case terms
+        case avoid
+        case guide
         case sameAs
     }
 
@@ -83,6 +93,8 @@ public struct KbExtractField: Sendable, Codable, Hashable {
         try container.encodeIfPresent(max, forKey: .max)
         try container.encodeIfPresent(unit, forKey: .unit)
         try container.encodeIfPresent(terms, forKey: .terms)
+        try container.encodeIfPresent(avoid, forKey: .avoid)
+        try container.encodeIfPresent(guide, forKey: .guide)
         try container.encodeIfPresent(sameAs, forKey: .sameAs)
     }
 }

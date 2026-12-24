@@ -20,6 +20,8 @@ import net.chatpanel.sdk.model.KbAccessResponse;
 import net.chatpanel.sdk.model.KbAddRequest;
 import net.chatpanel.sdk.model.KbAddResponse;
 import net.chatpanel.sdk.model.KbAddRunning;
+import net.chatpanel.sdk.model.KbCatalog;
+import net.chatpanel.sdk.model.KbCatalogResponse;
 import net.chatpanel.sdk.model.KbChanges;
 import net.chatpanel.sdk.model.KbChangesRequest;
 import net.chatpanel.sdk.model.KbCreateRequest;
@@ -113,6 +115,23 @@ public class KnowledgeApiTest {
         KbAddRequest kbAddRequest = null;
         KbAddResponse response = 
         api.knowledgeAdd(id, kbAddRequest);
+        
+        // TODO: test validations
+    }
+    
+    /**
+     * The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
+     *
+     * 
+     *
+     * @throws ApiException
+     *          if the Api call fails
+     */
+    @Test
+    public void knowledgeCatalogTest() throws ApiException {
+        String id = null;
+        KbCatalogResponse response = 
+        api.knowledgeCatalog(id);
         
         // TODO: test validations
     }
@@ -614,6 +633,24 @@ public class KnowledgeApiTest {
         KbAccessRequest kbAccessRequest = null;
         KbAccessResponse response = 
         api.knowledgeSetAccess(id, kbAccessRequest);
+        
+        // TODO: test validations
+    }
+    
+    /**
+     * Keep a field catalog with the base; an empty object clears it.
+     *
+     * Write once what the documents are read for. &#x60;knowledge.extract&#x60; then needs no field list: it picks from the catalog by &#x60;groups&#x60;, &#x60;roles&#x60;, &#x60;core&#x60; or &#x60;only&#x60;. A search whose question names a field is searched in the words documents use for it too. &#x60;guide&#x60; is how to read, in plain words - a skill&#39;s instructions - for the whole catalog, a group or one field. 
+     *
+     * @throws ApiException
+     *          if the Api call fails
+     */
+    @Test
+    public void knowledgeSetCatalogTest() throws ApiException {
+        String id = null;
+        KbCatalog kbCatalog = null;
+        KbCatalogResponse response = 
+        api.knowledgeSetCatalog(id, kbCatalog);
         
         // TODO: test validations
     }

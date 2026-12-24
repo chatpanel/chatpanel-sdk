@@ -70,5 +70,14 @@ namespace ChatPanel.Sdk.Test.Model
         {
             // TODO unit test for the property 'State'
         }
+
+        /// <summary>
+        /// Test the property 'Passages'
+        /// </summary>
+        [Fact]
+        public void PassagesTest()
+        {
+            // TODO unit test for the property 'Passages'
+        }
     }
 }

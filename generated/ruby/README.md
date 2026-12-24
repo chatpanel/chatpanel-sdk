@@ -202,6 +202,7 @@ Class | Method | HTTP request | Description
 *ChatPanel::HistoryApi* | [**history_stream**](docs/HistoryApi.md#history_stream) | **GET** /v1/history/stream | Live record changes — `hello` once, then a `records` event per change.
 *ChatPanel::KnowledgeApi* | [**knowledge_access**](docs/KnowledgeApi.md#knowledge_access) | **GET** /v1/kb/{id}/access | Who may use a base — every agent, or the ones named.
 *ChatPanel::KnowledgeApi* | [**knowledge_add**](docs/KnowledgeApi.md#knowledge_add) | **POST** /v1/kb/{id}/documents | Add a document — bytes, a path on this machine, a URL, or text — and index it.
+*ChatPanel::KnowledgeApi* | [**knowledge_catalog**](docs/KnowledgeApi.md#knowledge_catalog) | **GET** /v1/kb/{id}/catalog | The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
 *ChatPanel::KnowledgeApi* | [**knowledge_changes**](docs/KnowledgeApi.md#knowledge_changes) | **POST** /v1/kb/{id}/changes | What is new in a base since a day — the statements that changed — and which fields to ask again.
 *ChatPanel::KnowledgeApi* | [**knowledge_create**](docs/KnowledgeApi.md#knowledge_create) | **POST** /v1/kb | Create a knowledge base (or return the one with that id).
 *ChatPanel::KnowledgeApi* | [**knowledge_delete**](docs/KnowledgeApi.md#knowledge_delete) | **DELETE** /v1/kb/{id} | Delete a base and its folder.
@@ -230,6 +231,7 @@ Class | Method | HTTP request | Description
 *ChatPanel::KnowledgeApi* | [**knowledge_score**](docs/KnowledgeApi.md#knowledge_score) | **POST** /v1/kb/{id}/score | Score an extraction against known answers, and name the stage that lost each one.
 *ChatPanel::KnowledgeApi* | [**knowledge_search**](docs/KnowledgeApi.md#knowledge_search) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation.
 *ChatPanel::KnowledgeApi* | [**knowledge_set_access**](docs/KnowledgeApi.md#knowledge_set_access) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner's act.
+*ChatPanel::KnowledgeApi* | [**knowledge_set_catalog**](docs/KnowledgeApi.md#knowledge_set_catalog) | **POST** /v1/kb/{id}/catalog | Keep a field catalog with the base; an empty object clears it.
 *ChatPanel::KnowledgeApi* | [**knowledge_set_instructions**](docs/KnowledgeApi.md#knowledge_set_instructions) | **POST** /v1/kb/{id}/instructions | Set a base's instructions — the administrator's act (this gateway's token).
 *ChatPanel::KnowledgeApi* | [**knowledge_set_policy**](docs/KnowledgeApi.md#knowledge_set_policy) | **POST** /v1/kb/{id}/policy | Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it.
 *ChatPanel::KnowledgeApi* | [**knowledge_status**](docs/KnowledgeApi.md#knowledge_status) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections.
@@ -520,6 +522,13 @@ Class | Method | HTTP request | Description
  - [ChatPanel::KbCardTeam](docs/KbCardTeam.md)
  - [ChatPanel::KbCardTeamFreshness](docs/KbCardTeamFreshness.md)
  - [ChatPanel::KbCardTypesInner](docs/KbCardTypesInner.md)
+ - [ChatPanel::KbCatalog](docs/KbCatalog.md)
+ - [ChatPanel::KbCatalogChoice](docs/KbCatalogChoice.md)
+ - [ChatPanel::KbCatalogField](docs/KbCatalogField.md)
+ - [ChatPanel::KbCatalogFieldValuesInner](docs/KbCatalogFieldValuesInner.md)
+ - [ChatPanel::KbCatalogGroup](docs/KbCatalogGroup.md)
+ - [ChatPanel::KbCatalogResponse](docs/KbCatalogResponse.md)
+ - [ChatPanel::KbCatalogSummary](docs/KbCatalogSummary.md)
  - [ChatPanel::KbCellCite](docs/KbCellCite.md)
  - [ChatPanel::KbChanges](docs/KbChanges.md)
  - [ChatPanel::KbChangesAnswers](docs/KbChangesAnswers.md)

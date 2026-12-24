@@ -5,6 +5,7 @@
 // ignore_for_file: unused_element
 import 'package:built_collection/built_collection.dart';
 import 'package:chatpanel/src/model/kb_policy.dart';
+import 'package:chatpanel/src/model/kb_catalog_summary.dart';
 import 'package:chatpanel/src/model/kb_access.dart';
 import 'package:chatpanel/src/model/kb_document.dart';
 import 'package:chatpanel/src/model/kb_instructions.dart';
@@ -37,6 +38,7 @@ part 'kb_status.g.dart';
 /// * [access] 
 /// * [instructions] 
 /// * [policy] 
+/// * [catalog] 
 /// * [canInstruct] - May this caller set the base's instructions (GET /v1/kb/{id} only).
 /// * [documents] 
 /// * [records] 
@@ -108,6 +110,9 @@ abstract class KbStatus implements Built<KbStatus, KbStatusBuilder> {
 
   @BuiltValueField(wireName: r'policy')
   KbPolicy? get policy;
+
+  @BuiltValueField(wireName: r'catalog')
+  KbCatalogSummary? get catalog;
 
   /// May this caller set the base's instructions (GET /v1/kb/{id} only).
   @BuiltValueField(wireName: r'canInstruct')
@@ -272,6 +277,13 @@ class _$KbStatusSerializer implements PrimitiveSerializer<KbStatus> {
       yield serializers.serialize(
         object.policy,
         specifiedType: const FullType(KbPolicy),
+      );
+    }
+    if (object.catalog != null) {
+      yield r'catalog';
+      yield serializers.serialize(
+        object.catalog,
+        specifiedType: const FullType(KbCatalogSummary),
       );
     }
     if (object.canInstruct != null) {
@@ -481,6 +493,14 @@ class _$KbStatusSerializer implements PrimitiveSerializer<KbStatus> {
           ) as KbPolicy?;
           if (valueDes == null) continue;
           result.policy.replace(valueDes);
+          break;
+        case r'catalog':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(KbCatalogSummary),
+          ) as KbCatalogSummary?;
+          if (valueDes == null) continue;
+          result.catalog.replace(valueDes);
           break;
         case r'canInstruct':
           final valueDes = serializers.deserialize(

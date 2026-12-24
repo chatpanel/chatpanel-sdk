@@ -22,6 +22,8 @@ var _ MappedNullable = &KbExtractResultCasesInner{}
 type KbExtractResultCasesInner struct {
 	Case string `json:"case"`
 	State string `json:"state"`
+	// With no `model`: the passages that name this case and answer the field. Empty with `general`: only rules for all cases were found.
+	Passages []string `json:"passages,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -94,6 +96,38 @@ func (o *KbExtractResultCasesInner) SetState(v string) {
 	o.State = v
 }
 
+// GetPassages returns the Passages field value if set, zero value otherwise.
+func (o *KbExtractResultCasesInner) GetPassages() []string {
+	if o == nil || IsNil(o.Passages) {
+		var ret []string
+		return ret
+	}
+	return o.Passages
+}
+
+// GetPassagesOk returns a tuple with the Passages field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *KbExtractResultCasesInner) GetPassagesOk() ([]string, bool) {
+	if o == nil || IsNil(o.Passages) {
+		return nil, false
+	}
+	return o.Passages, true
+}
+
+// HasPassages returns a boolean if a field has been set.
+func (o *KbExtractResultCasesInner) HasPassages() bool {
+	if o != nil && !IsNil(o.Passages) {
+		return true
+	}
+
+	return false
+}
+
+// SetPassages gets a reference to the given []string and assigns it to the Passages field.
+func (o *KbExtractResultCasesInner) SetPassages(v []string) {
+	o.Passages = v
+}
+
 func (o KbExtractResultCasesInner) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -106,6 +140,9 @@ func (o KbExtractResultCasesInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["case"] = o.Case
 	toSerialize["state"] = o.State
+	if !IsNil(o.Passages) {
+		toSerialize["passages"] = o.Passages
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -152,6 +189,7 @@ func (o *KbExtractResultCasesInner) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "case")
 		delete(additionalProperties, "state")
+		delete(additionalProperties, "passages")
 		o.AdditionalProperties = additionalProperties
 	}
 

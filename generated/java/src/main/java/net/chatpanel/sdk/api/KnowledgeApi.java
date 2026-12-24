@@ -24,6 +24,8 @@ import net.chatpanel.sdk.model.KbAccessResponse;
 import net.chatpanel.sdk.model.KbAddRequest;
 import net.chatpanel.sdk.model.KbAddResponse;
 import net.chatpanel.sdk.model.KbAddRunning;
+import net.chatpanel.sdk.model.KbCatalog;
+import net.chatpanel.sdk.model.KbCatalogResponse;
 import net.chatpanel.sdk.model.KbChanges;
 import net.chatpanel.sdk.model.KbChangesRequest;
 import net.chatpanel.sdk.model.KbCreateRequest;
@@ -455,6 +457,124 @@ public class KnowledgeApi {
     } catch (IOException e) {
       throw new ApiException(e);
     }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
+   * 
+   * @param id The base id. (required)
+   * @return KbCatalogResponse
+   * @throws ApiException if fails to make API call
+   */
+  public KbCatalogResponse knowledgeCatalog(@jakarta.annotation.Nonnull String id) throws ApiException {
+    return knowledgeCatalog(id, null);
+  }
+
+  /**
+   * The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
+   * 
+   * @param id The base id. (required)
+   * @param headers Optional headers to include in the request
+   * @return KbCatalogResponse
+   * @throws ApiException if fails to make API call
+   */
+  public KbCatalogResponse knowledgeCatalog(@jakarta.annotation.Nonnull String id, Map<String, String> headers) throws ApiException {
+    ApiResponse<KbCatalogResponse> localVarResponse = knowledgeCatalogWithHttpInfo(id, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
+   * 
+   * @param id The base id. (required)
+   * @return ApiResponse&lt;KbCatalogResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<KbCatalogResponse> knowledgeCatalogWithHttpInfo(@jakarta.annotation.Nonnull String id) throws ApiException {
+    return knowledgeCatalogWithHttpInfo(id, null);
+  }
+
+  /**
+   * The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
+   * 
+   * @param id The base id. (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;KbCatalogResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<KbCatalogResponse> knowledgeCatalogWithHttpInfo(@jakarta.annotation.Nonnull String id, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = knowledgeCatalogRequestBuilder(id, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("knowledgeCatalog", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<KbCatalogResponse>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        KbCatalogResponse responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<KbCatalogResponse>() {});
+        
+
+        return new ApiResponse<KbCatalogResponse>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder knowledgeCatalogRequestBuilder(@jakarta.annotation.Nonnull String id, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling knowledgeCatalog");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/v1/kb/{id}/catalog"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }
@@ -4088,6 +4208,138 @@ public class KnowledgeApi {
 
     try {
       byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(kbAccessRequest);
+      localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Keep a field catalog with the base; an empty object clears it.
+   * Write once what the documents are read for. &#x60;knowledge.extract&#x60; then needs no field list: it picks from the catalog by &#x60;groups&#x60;, &#x60;roles&#x60;, &#x60;core&#x60; or &#x60;only&#x60;. A search whose question names a field is searched in the words documents use for it too. &#x60;guide&#x60; is how to read, in plain words - a skill&#39;s instructions - for the whole catalog, a group or one field. 
+   * @param id The base id. (required)
+   * @param kbCatalog  (required)
+   * @return KbCatalogResponse
+   * @throws ApiException if fails to make API call
+   */
+  public KbCatalogResponse knowledgeSetCatalog(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull KbCatalog kbCatalog) throws ApiException {
+    return knowledgeSetCatalog(id, kbCatalog, null);
+  }
+
+  /**
+   * Keep a field catalog with the base; an empty object clears it.
+   * Write once what the documents are read for. &#x60;knowledge.extract&#x60; then needs no field list: it picks from the catalog by &#x60;groups&#x60;, &#x60;roles&#x60;, &#x60;core&#x60; or &#x60;only&#x60;. A search whose question names a field is searched in the words documents use for it too. &#x60;guide&#x60; is how to read, in plain words - a skill&#39;s instructions - for the whole catalog, a group or one field. 
+   * @param id The base id. (required)
+   * @param kbCatalog  (required)
+   * @param headers Optional headers to include in the request
+   * @return KbCatalogResponse
+   * @throws ApiException if fails to make API call
+   */
+  public KbCatalogResponse knowledgeSetCatalog(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull KbCatalog kbCatalog, Map<String, String> headers) throws ApiException {
+    ApiResponse<KbCatalogResponse> localVarResponse = knowledgeSetCatalogWithHttpInfo(id, kbCatalog, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Keep a field catalog with the base; an empty object clears it.
+   * Write once what the documents are read for. &#x60;knowledge.extract&#x60; then needs no field list: it picks from the catalog by &#x60;groups&#x60;, &#x60;roles&#x60;, &#x60;core&#x60; or &#x60;only&#x60;. A search whose question names a field is searched in the words documents use for it too. &#x60;guide&#x60; is how to read, in plain words - a skill&#39;s instructions - for the whole catalog, a group or one field. 
+   * @param id The base id. (required)
+   * @param kbCatalog  (required)
+   * @return ApiResponse&lt;KbCatalogResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<KbCatalogResponse> knowledgeSetCatalogWithHttpInfo(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull KbCatalog kbCatalog) throws ApiException {
+    return knowledgeSetCatalogWithHttpInfo(id, kbCatalog, null);
+  }
+
+  /**
+   * Keep a field catalog with the base; an empty object clears it.
+   * Write once what the documents are read for. &#x60;knowledge.extract&#x60; then needs no field list: it picks from the catalog by &#x60;groups&#x60;, &#x60;roles&#x60;, &#x60;core&#x60; or &#x60;only&#x60;. A search whose question names a field is searched in the words documents use for it too. &#x60;guide&#x60; is how to read, in plain words - a skill&#39;s instructions - for the whole catalog, a group or one field. 
+   * @param id The base id. (required)
+   * @param kbCatalog  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;KbCatalogResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<KbCatalogResponse> knowledgeSetCatalogWithHttpInfo(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull KbCatalog kbCatalog, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = knowledgeSetCatalogRequestBuilder(id, kbCatalog, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("knowledgeSetCatalog", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<KbCatalogResponse>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        KbCatalogResponse responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<KbCatalogResponse>() {});
+        
+
+        return new ApiResponse<KbCatalogResponse>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder knowledgeSetCatalogRequestBuilder(@jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull KbCatalog kbCatalog, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'id' is set
+    if (id == null) {
+      throw new ApiException(400, "Missing the required parameter 'id' when calling knowledgeSetCatalog");
+    }
+    // verify the required parameter 'kbCatalog' is set
+    if (kbCatalog == null) {
+      throw new ApiException(400, "Missing the required parameter 'kbCatalog' when calling knowledgeSetCatalog");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/v1/kb/{id}/catalog"
+        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(kbCatalog);
       localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
     } catch (IOException e) {
       throw new ApiException(e);

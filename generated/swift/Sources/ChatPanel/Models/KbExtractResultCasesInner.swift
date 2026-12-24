@@ -21,15 +21,19 @@ public struct KbExtractResultCasesInner: Sendable, Codable, Hashable {
     }
     public var _case: String
     public var state: State
+    /** With no `model`: the passages that name this case and answer the field. Empty with `general`: only rules for all cases were found. */
+    public var passages: [String]?
 
-    public init(_case: String, state: State) {
+    public init(_case: String, state: State, passages: [String]? = nil) {
         self._case = _case
         self.state = state
+        self.passages = passages
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case _case = "case"
         case state
+        case passages
     }
 
     // Encodable protocol methods
@@ -38,6 +42,7 @@ public struct KbExtractResultCasesInner: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(_case, forKey: ._case)
         try container.encode(state, forKey: .state)
+        try container.encodeIfPresent(passages, forKey: .passages)
     }
 }
 

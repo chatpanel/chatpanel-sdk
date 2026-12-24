@@ -37,6 +37,7 @@ public struct KbStatus: Sendable, Codable, Hashable {
     public var access: KbAccess?
     public var instructions: KbInstructions?
     public var policy: KbPolicy?
+    public var catalog: KbCatalogSummary?
     /** May this caller set the base's instructions (GET /v1/kb/{id} only). */
     public var canInstruct: Bool?
     public var documents: [KbDocument]
@@ -46,7 +47,7 @@ public struct KbStatus: Sendable, Codable, Hashable {
     /** The folder on disk — to a caller with the token only. */
     public var dir: String?
 
-    public init(id: String, name: String, v: Int? = nil, createdAt: Int64? = nil, updatedAt: Int64? = nil, docs: Int, chunks: Int, notes: Int, proposed: Int? = nil, readBefore: Int? = nil, vectors: Int, model: String? = nil, dims: Int? = nil, embed: Embed? = nil, entities: Int, edges: Int, reach: String? = nil, access: KbAccess? = nil, instructions: KbInstructions? = nil, policy: KbPolicy? = nil, canInstruct: Bool? = nil, documents: [KbDocument], records: KbRecordCounts? = nil, bytes: Int64? = nil, dir: String? = nil) {
+    public init(id: String, name: String, v: Int? = nil, createdAt: Int64? = nil, updatedAt: Int64? = nil, docs: Int, chunks: Int, notes: Int, proposed: Int? = nil, readBefore: Int? = nil, vectors: Int, model: String? = nil, dims: Int? = nil, embed: Embed? = nil, entities: Int, edges: Int, reach: String? = nil, access: KbAccess? = nil, instructions: KbInstructions? = nil, policy: KbPolicy? = nil, catalog: KbCatalogSummary? = nil, canInstruct: Bool? = nil, documents: [KbDocument], records: KbRecordCounts? = nil, bytes: Int64? = nil, dir: String? = nil) {
         self.id = id
         self.name = name
         self.v = v
@@ -67,6 +68,7 @@ public struct KbStatus: Sendable, Codable, Hashable {
         self.access = access
         self.instructions = instructions
         self.policy = policy
+        self.catalog = catalog
         self.canInstruct = canInstruct
         self.documents = documents
         self.records = records
@@ -95,6 +97,7 @@ public struct KbStatus: Sendable, Codable, Hashable {
         case access
         case instructions
         case policy
+        case catalog
         case canInstruct
         case documents
         case records
@@ -126,6 +129,7 @@ public struct KbStatus: Sendable, Codable, Hashable {
         try container.encodeIfPresent(access, forKey: .access)
         try container.encodeIfPresent(instructions, forKey: .instructions)
         try container.encodeIfPresent(policy, forKey: .policy)
+        try container.encodeIfPresent(catalog, forKey: .catalog)
         try container.encodeIfPresent(canInstruct, forKey: .canInstruct)
         try container.encode(documents, forKey: .documents)
         try container.encodeIfPresent(records, forKey: .records)

@@ -14,7 +14,9 @@ Name | Type | Description | Notes
 **Min** | Pointer to **float32** |  | [optional] 
 **Max** | Pointer to **float32** |  | [optional] 
 **Unit** | Pointer to **string** |  | [optional] 
-**Terms** | Pointer to **[]string** | Other words documents use for it. | [optional] 
+**Terms** | Pointer to **[]string** | Other words documents use for it: the first 15 are searched. | [optional] 
+**Avoid** | Pointer to **[]string** | What it is mistaken for: told to the model, never searched. | [optional] 
+**Guide** | Pointer to **string** | How to read it, in plain words: told to the model. | [optional] 
 **SameAs** | Pointer to **string** | The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+). | [optional] 
 
 ## Methods
@@ -305,6 +307,56 @@ SetTerms sets Terms field to given value.
 `func (o *KbExtractField) HasTerms() bool`
 
 HasTerms returns a boolean if a field has been set.
+
+### GetAvoid
+
+`func (o *KbExtractField) GetAvoid() []string`
+
+GetAvoid returns the Avoid field if non-nil, zero value otherwise.
+
+### GetAvoidOk
+
+`func (o *KbExtractField) GetAvoidOk() (*[]string, bool)`
+
+GetAvoidOk returns a tuple with the Avoid field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAvoid
+
+`func (o *KbExtractField) SetAvoid(v []string)`
+
+SetAvoid sets Avoid field to given value.
+
+### HasAvoid
+
+`func (o *KbExtractField) HasAvoid() bool`
+
+HasAvoid returns a boolean if a field has been set.
+
+### GetGuide
+
+`func (o *KbExtractField) GetGuide() string`
+
+GetGuide returns the Guide field if non-nil, zero value otherwise.
+
+### GetGuideOk
+
+`func (o *KbExtractField) GetGuideOk() (*string, bool)`
+
+GetGuideOk returns a tuple with the Guide field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetGuide
+
+`func (o *KbExtractField) SetGuide(v string)`
+
+SetGuide sets Guide field to given value.
+
+### HasGuide
+
+`func (o *KbExtractField) HasGuide() bool`
+
+HasGuide returns a boolean if a field has been set.
 
 ### GetSameAs
 

@@ -56,6 +56,17 @@ describe 'KnowledgeApi' do
     end
   end
 
+  # unit tests for knowledge_catalog
+  # The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
+  # @param id The base id.
+  # @param [Hash] opts the optional parameters
+  # @return [KbCatalogResponse]
+  describe 'knowledge_catalog test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   # unit tests for knowledge_changes
   # What is new in a base since a day — the statements that changed — and which fields to ask again.
   # Compared by code, no model: each document added &#x60;since&#x60; against the version before it (reworded statements with the numbers that moved, new ones, gone ones). With the schema as it is now and the last run (&#x60;before&#x60;), &#x60;plan&#x60; names the fields to ask again and why — a new field, one asked differently, one whose source no longer holds, one the new text speaks of — and those to keep; &#x60;schema&#x60; compares the two schemas. With &#x60;answers&#x60;, a new run, it also says what the two runs disagree on. 
@@ -399,6 +410,19 @@ describe 'KnowledgeApi' do
   # @param [Hash] opts the optional parameters
   # @return [KbAccessResponse]
   describe 'knowledge_set_access test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for knowledge_set_catalog
+  # Keep a field catalog with the base; an empty object clears it.
+  # Write once what the documents are read for. &#x60;knowledge.extract&#x60; then needs no field list: it picks from the catalog by &#x60;groups&#x60;, &#x60;roles&#x60;, &#x60;core&#x60; or &#x60;only&#x60;. A search whose question names a field is searched in the words documents use for it too. &#x60;guide&#x60; is how to read, in plain words - a skill&#39;s instructions - for the whole catalog, a group or one field. 
+  # @param id The base id.
+  # @param kb_catalog 
+  # @param [Hash] opts the optional parameters
+  # @return [KbCatalogResponse]
+  describe 'knowledge_set_catalog test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end

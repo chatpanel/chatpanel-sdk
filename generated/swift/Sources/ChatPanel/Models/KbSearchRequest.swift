@@ -12,7 +12,8 @@ public struct KbSearchRequest: Sendable, Codable, Hashable {
     public static let queryRule = StringRule(minLength: nil, maxLength: 2000, pattern: nil)
     public static let limitRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 50, exclusiveMaximum: false, multipleOf: nil)
     public static let hopsRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 2, exclusiveMaximum: false, multipleOf: nil)
-    public static let queriesRule = ArrayRule(minItems: nil, maxItems: 6, uniqueItems: false)
+    public static let queriesRule = ArrayRule(minItems: nil, maxItems: 16, uniqueItems: false)
+    public static let aboutRule = ArrayRule(minItems: nil, maxItems: 8, uniqueItems: false)
     public static let countRule = ArrayRule(minItems: nil, maxItems: 60, uniqueItems: false)
     public static let budgetMsRule = NumericRule<Double>(minimum: 0, exclusiveMinimum: false, maximum: nil, exclusiveMaximum: false, multipleOf: nil)
     public static let preferRule = ArrayRule(minItems: nil, maxItems: 10, uniqueItems: false)
@@ -22,8 +23,10 @@ public struct KbSearchRequest: Sendable, Codable, Hashable {
     public var hops: Int? = 1
     /** Only these documents. */
     public var docs: [String]?
-    /** The caller's own phrasings, searched too. */
+    /** The caller's own phrasings, searched too (a gateway before 0.259.0 reads the first 6). */
     public var queries: [String]?
+    /** Only passages that name one of these - a model, a plan, a part number - by itself, in a range (`C-4 through C-9`) or as its family. */
+    public var about: [String]?
     /** `false`: skip the reranker. */
     public var rerank: Bool? = true
     /** Give each table passage its `table`, cell by cell, to draw it. `GET …/passages/{pid}` always has it. */
@@ -37,12 +40,13 @@ public struct KbSearchRequest: Sendable, Codable, Hashable {
     /** Record ids never to answer with (`chat:…`) — the conversation that is asking. */
     public var exclude: [String]?
 
-    public init(query: String, limit: Int? = 10, hops: Int? = 1, docs: [String]? = nil, queries: [String]? = nil, rerank: Bool? = true, tables: Bool? = false, count: [String]? = nil, budgetMs: Double? = nil, filters: KbFilters? = nil, prefer: [KbPreferGroup]? = nil, exclude: [String]? = nil) {
+    public init(query: String, limit: Int? = 10, hops: Int? = 1, docs: [String]? = nil, queries: [String]? = nil, about: [String]? = nil, rerank: Bool? = true, tables: Bool? = false, count: [String]? = nil, budgetMs: Double? = nil, filters: KbFilters? = nil, prefer: [KbPreferGroup]? = nil, exclude: [String]? = nil) {
         self.query = query
         self.limit = limit
         self.hops = hops
         self.docs = docs
         self.queries = queries
+        self.about = about
         self.rerank = rerank
         self.tables = tables
         self.count = count
@@ -58,6 +62,7 @@ public struct KbSearchRequest: Sendable, Codable, Hashable {
         case hops
         case docs
         case queries
+        case about
         case rerank
         case tables
         case count
@@ -76,6 +81,7 @@ public struct KbSearchRequest: Sendable, Codable, Hashable {
         try container.encodeIfPresent(hops, forKey: .hops)
         try container.encodeIfPresent(docs, forKey: .docs)
         try container.encodeIfPresent(queries, forKey: .queries)
+        try container.encodeIfPresent(about, forKey: .about)
         try container.encodeIfPresent(rerank, forKey: .rerank)
         try container.encodeIfPresent(tables, forKey: .tables)
         try container.encodeIfPresent(count, forKey: .count)

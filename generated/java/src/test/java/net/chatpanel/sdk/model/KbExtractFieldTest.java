@@ -129,6 +129,22 @@ class KbExtractFieldTest {
     }
 
     /**
+     * Test the property 'avoid'
+     */
+    @Test
+    void avoidTest() {
+        // TODO: test avoid
+    }
+
+    /**
+     * Test the property 'guide'
+     */
+    @Test
+    void guideTest() {
+        // TODO: test guide
+    }
+
+    /**
      * Test the property 'sameAs'
      */
     @Test

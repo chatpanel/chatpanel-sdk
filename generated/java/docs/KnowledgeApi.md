@@ -8,6 +8,8 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledgeAccessWithHttpInfo**](KnowledgeApi.md#knowledgeAccessWithHttpInfo) | **GET** /v1/kb/{id}/access | Who may use a base — every agent, or the ones named. |
 | [**knowledgeAdd**](KnowledgeApi.md#knowledgeAdd) | **POST** /v1/kb/{id}/documents | Add a document — bytes, a path on this machine, a URL, or text — and index it. |
 | [**knowledgeAddWithHttpInfo**](KnowledgeApi.md#knowledgeAddWithHttpInfo) | **POST** /v1/kb/{id}/documents | Add a document — bytes, a path on this machine, a URL, or text — and index it. |
+| [**knowledgeCatalog**](KnowledgeApi.md#knowledgeCatalog) | **GET** /v1/kb/{id}/catalog | The facts this base is read for - its fields, the words documents use for each, what each is mistaken for. |
+| [**knowledgeCatalogWithHttpInfo**](KnowledgeApi.md#knowledgeCatalogWithHttpInfo) | **GET** /v1/kb/{id}/catalog | The facts this base is read for - its fields, the words documents use for each, what each is mistaken for. |
 | [**knowledgeChanges**](KnowledgeApi.md#knowledgeChanges) | **POST** /v1/kb/{id}/changes | What is new in a base since a day — the statements that changed — and which fields to ask again. |
 | [**knowledgeChangesWithHttpInfo**](KnowledgeApi.md#knowledgeChangesWithHttpInfo) | **POST** /v1/kb/{id}/changes | What is new in a base since a day — the statements that changed — and which fields to ask again. |
 | [**knowledgeCreate**](KnowledgeApi.md#knowledgeCreate) | **POST** /v1/kb | Create a knowledge base (or return the one with that id). |
@@ -64,6 +66,8 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledgeSearchWithHttpInfo**](KnowledgeApi.md#knowledgeSearchWithHttpInfo) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation. |
 | [**knowledgeSetAccess**](KnowledgeApi.md#knowledgeSetAccess) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act. |
 | [**knowledgeSetAccessWithHttpInfo**](KnowledgeApi.md#knowledgeSetAccessWithHttpInfo) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act. |
+| [**knowledgeSetCatalog**](KnowledgeApi.md#knowledgeSetCatalog) | **POST** /v1/kb/{id}/catalog | Keep a field catalog with the base; an empty object clears it. |
+| [**knowledgeSetCatalogWithHttpInfo**](KnowledgeApi.md#knowledgeSetCatalogWithHttpInfo) | **POST** /v1/kb/{id}/catalog | Keep a field catalog with the base; an empty object clears it. |
 | [**knowledgeSetInstructions**](KnowledgeApi.md#knowledgeSetInstructions) | **POST** /v1/kb/{id}/instructions | Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token). |
 | [**knowledgeSetInstructionsWithHttpInfo**](KnowledgeApi.md#knowledgeSetInstructionsWithHttpInfo) | **POST** /v1/kb/{id}/instructions | Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token). |
 | [**knowledgeSetPolicy**](KnowledgeApi.md#knowledgeSetPolicy) | **POST** /v1/kb/{id}/policy | Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it. |
@@ -381,6 +385,148 @@ ApiResponse<[**KbAddResponse**](KbAddResponse.md)>
 | **413** | Over the 64 MB limit (&#x60;too_large&#x60;). |  -  |
 | **415** | Not a document (&#x60;unsupported&#x60;). |  -  |
 | **502** | The URL could not be read (&#x60;read_failed&#x60;). |  -  |
+
+
+## knowledgeCatalog
+
+> KbCatalogResponse knowledgeCatalog(id)
+
+The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.KnowledgeApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        KnowledgeApi apiInstance = new KnowledgeApi(defaultClient);
+        String id = "id_example"; // String | The base id.
+        try {
+            KbCatalogResponse result = apiInstance.knowledgeCatalog(id);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling KnowledgeApi#knowledgeCatalog");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**| The base id. | |
+
+### Return type
+
+[**KbCatalogResponse**](KbCatalogResponse.md)
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The catalog; null when none is kept. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+
+## knowledgeCatalogWithHttpInfo
+
+> ApiResponse<KbCatalogResponse> knowledgeCatalogWithHttpInfo(id)
+
+The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.KnowledgeApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        KnowledgeApi apiInstance = new KnowledgeApi(defaultClient);
+        String id = "id_example"; // String | The base id.
+        try {
+            ApiResponse<KbCatalogResponse> response = apiInstance.knowledgeCatalogWithHttpInfo(id);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling KnowledgeApi#knowledgeCatalog");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**| The base id. | |
+
+### Return type
+
+ApiResponse<[**KbCatalogResponse**](KbCatalogResponse.md)>
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The catalog; null when none is kept. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
 
 
 ## knowledgeChanges
@@ -4664,6 +4810,172 @@ ApiResponse<[**KbAccessResponse**](KbAccessResponse.md)>
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The grant after. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+
+
+## knowledgeSetCatalog
+
+> KbCatalogResponse knowledgeSetCatalog(id, kbCatalog)
+
+Keep a field catalog with the base; an empty object clears it.
+
+Write once what the documents are read for. &#x60;knowledge.extract&#x60; then needs no field list: it picks from the catalog by &#x60;groups&#x60;, &#x60;roles&#x60;, &#x60;core&#x60; or &#x60;only&#x60;. A search whose question names a field is searched in the words documents use for it too. &#x60;guide&#x60; is how to read, in plain words - a skill&#39;s instructions - for the whole catalog, a group or one field. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.KnowledgeApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        KnowledgeApi apiInstance = new KnowledgeApi(defaultClient);
+        String id = "id_example"; // String | The base id.
+        KbCatalog kbCatalog = new KbCatalog(); // KbCatalog | 
+        try {
+            KbCatalogResponse result = apiInstance.knowledgeSetCatalog(id, kbCatalog);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling KnowledgeApi#knowledgeSetCatalog");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**| The base id. | |
+| **kbCatalog** | [**KbCatalog**](KbCatalog.md)|  | |
+
+### Return type
+
+[**KbCatalogResponse**](KbCatalogResponse.md)
+
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The catalog as it is kept. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **403** | The caller lacks the token this route needs. |  -  |
+| **404** | An error, in the gateway&#39;s words. |  -  |
+
+## knowledgeSetCatalogWithHttpInfo
+
+> ApiResponse<KbCatalogResponse> knowledgeSetCatalogWithHttpInfo(id, kbCatalog)
+
+Keep a field catalog with the base; an empty object clears it.
+
+Write once what the documents are read for. &#x60;knowledge.extract&#x60; then needs no field list: it picks from the catalog by &#x60;groups&#x60;, &#x60;roles&#x60;, &#x60;core&#x60; or &#x60;only&#x60;. A search whose question names a field is searched in the words documents use for it too. &#x60;guide&#x60; is how to read, in plain words - a skill&#39;s instructions - for the whole catalog, a group or one field. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.KnowledgeApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure API key authorization: tokenHeader
+        ApiKeyAuth tokenHeader = (ApiKeyAuth) defaultClient.getAuthentication("tokenHeader");
+        tokenHeader.setApiKey("YOUR API KEY");
+        // Uncomment the following line to set a prefix for the API key, e.g. "Token" (defaults to null)
+        //tokenHeader.setApiKeyPrefix("Token");
+
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        KnowledgeApi apiInstance = new KnowledgeApi(defaultClient);
+        String id = "id_example"; // String | The base id.
+        KbCatalog kbCatalog = new KbCatalog(); // KbCatalog | 
+        try {
+            ApiResponse<KbCatalogResponse> response = apiInstance.knowledgeSetCatalogWithHttpInfo(id, kbCatalog);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling KnowledgeApi#knowledgeSetCatalog");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**| The base id. | |
+| **kbCatalog** | [**KbCatalog**](KbCatalog.md)|  | |
+
+### Return type
+
+ApiResponse<[**KbCatalogResponse**](KbCatalogResponse.md)>
+
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The catalog as it is kept. |  -  |
 | **400** | An error, in the gateway&#39;s words. |  -  |
 | **403** | The caller lacks the token this route needs. |  -  |
 | **404** | An error, in the gateway&#39;s words. |  -  |

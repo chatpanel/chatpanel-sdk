@@ -23,9 +23,12 @@ pub struct KbSearchRequest {
     /// Only these documents.
     #[serde(rename = "docs", skip_serializing_if = "Option::is_none")]
     pub docs: Option<Vec<String>>,
-    /// The caller's own phrasings, searched too.
+    /// The caller's own phrasings, searched too (a gateway before 0.259.0 reads the first 6).
     #[serde(rename = "queries", skip_serializing_if = "Option::is_none")]
     pub queries: Option<Vec<String>>,
+    /// Only passages that name one of these - a model, a plan, a part number - by itself, in a range (`C-4 through C-9`) or as its family.
+    #[serde(rename = "about", skip_serializing_if = "Option::is_none")]
+    pub about: Option<Vec<String>>,
     /// `false`: skip the reranker.
     #[serde(rename = "rerank", skip_serializing_if = "Option::is_none")]
     pub rerank: Option<bool>,
@@ -55,6 +58,7 @@ impl KbSearchRequest {
             hops: None,
             docs: None,
             queries: None,
+            about: None,
             rerank: None,
             tables: None,
             count: None,

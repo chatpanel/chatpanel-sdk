@@ -179,6 +179,24 @@ class KbExtractFieldTest extends TestCase
     }
 
     /**
+     * Test attribute "avoid"
+     */
+    public function testPropertyAvoid()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "guide"
+     */
+    public function testPropertyGuide()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "same_as"
      */
     public function testPropertySameAs()

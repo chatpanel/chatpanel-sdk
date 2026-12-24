@@ -6,6 +6,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | ------ | ------------ | ----------- |
 | [**knowledge_access**](KnowledgeApi.md#knowledge_access) | **GET** /v1/kb/{id}/access | Who may use a base — every agent, or the ones named. |
 | [**knowledge_add**](KnowledgeApi.md#knowledge_add) | **POST** /v1/kb/{id}/documents | Add a document — bytes, a path on this machine, a URL, or text — and index it. |
+| [**knowledge_catalog**](KnowledgeApi.md#knowledge_catalog) | **GET** /v1/kb/{id}/catalog | The facts this base is read for - its fields, the words documents use for each, what each is mistaken for. |
 | [**knowledge_changes**](KnowledgeApi.md#knowledge_changes) | **POST** /v1/kb/{id}/changes | What is new in a base since a day — the statements that changed — and which fields to ask again. |
 | [**knowledge_create**](KnowledgeApi.md#knowledge_create) | **POST** /v1/kb | Create a knowledge base (or return the one with that id). |
 | [**knowledge_delete**](KnowledgeApi.md#knowledge_delete) | **DELETE** /v1/kb/{id} | Delete a base and its folder. |
@@ -34,6 +35,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledge_score**](KnowledgeApi.md#knowledge_score) | **POST** /v1/kb/{id}/score | Score an extraction against known answers, and name the stage that lost each one. |
 | [**knowledge_search**](KnowledgeApi.md#knowledge_search) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation. |
 | [**knowledge_set_access**](KnowledgeApi.md#knowledge_set_access) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act. |
+| [**knowledge_set_catalog**](KnowledgeApi.md#knowledge_set_catalog) | **POST** /v1/kb/{id}/catalog | Keep a field catalog with the base; an empty object clears it. |
 | [**knowledge_set_instructions**](KnowledgeApi.md#knowledge_set_instructions) | **POST** /v1/kb/{id}/instructions | Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token). |
 | [**knowledge_set_policy**](KnowledgeApi.md#knowledge_set_policy) | **POST** /v1/kb/{id}/policy | Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it. |
 | [**knowledge_status**](KnowledgeApi.md#knowledge_status) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections. |
@@ -177,6 +179,73 @@ end
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## knowledge_catalog
+
+> <KbCatalogResponse> knowledge_catalog(id)
+
+The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::KnowledgeApi.new
+id = 'id_example' # String | The base id.
+
+begin
+  # The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
+  result = api_instance.knowledge_catalog(id)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_catalog: #{e}"
+end
+```
+
+#### Using the knowledge_catalog_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<KbCatalogResponse>, Integer, Hash)> knowledge_catalog_with_http_info(id)
+
+```ruby
+begin
+  # The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
+  data, status_code, headers = api_instance.knowledge_catalog_with_http_info(id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <KbCatalogResponse>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_catalog_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** | The base id. |  |
+
+### Return type
+
+[**KbCatalogResponse**](KbCatalogResponse.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 
@@ -2179,6 +2248,82 @@ end
 ### Return type
 
 [**KbAccessResponse**](KbAccessResponse.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## knowledge_set_catalog
+
+> <KbCatalogResponse> knowledge_set_catalog(id, kb_catalog)
+
+Keep a field catalog with the base; an empty object clears it.
+
+Write once what the documents are read for. `knowledge.extract` then needs no field list: it picks from the catalog by `groups`, `roles`, `core` or `only`. A search whose question names a field is searched in the words documents use for it too. `guide` is how to read, in plain words - a skill's instructions - for the whole catalog, a group or one field. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure API key authorization: tokenHeader
+  config.api_key['X-ChatPanel-Token'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['X-ChatPanel-Token'] = 'Bearer'
+
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::KnowledgeApi.new
+id = 'id_example' # String | The base id.
+kb_catalog = ChatPanel::KbCatalog.new # KbCatalog | 
+
+begin
+  # Keep a field catalog with the base; an empty object clears it.
+  result = api_instance.knowledge_set_catalog(id, kb_catalog)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_set_catalog: #{e}"
+end
+```
+
+#### Using the knowledge_set_catalog_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<KbCatalogResponse>, Integer, Hash)> knowledge_set_catalog_with_http_info(id, kb_catalog)
+
+```ruby
+begin
+  # Keep a field catalog with the base; an empty object clears it.
+  data, status_code, headers = api_instance.knowledge_set_catalog_with_http_info(id, kb_catalog)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <KbCatalogResponse>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling KnowledgeApi->knowledge_set_catalog_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **id** | **String** | The base id. |  |
+| **kb_catalog** | [**KbCatalog**](KbCatalog.md) |  |  |
+
+### Return type
+
+[**KbCatalogResponse**](KbCatalogResponse.md)
 
 ### Authorization
 

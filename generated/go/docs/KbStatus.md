@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **Access** | Pointer to [**KbAccess**](KbAccess.md) |  | [optional] 
 **Instructions** | Pointer to [**KbInstructions**](KbInstructions.md) |  | [optional] 
 **Policy** | Pointer to [**KbPolicy**](KbPolicy.md) |  | [optional] 
+**Catalog** | Pointer to [**KbCatalogSummary**](KbCatalogSummary.md) |  | [optional] 
 **CanInstruct** | Pointer to **bool** | May this caller set the base&#39;s instructions (GET /v1/kb/{id} only). | [optional] 
 **Documents** | [**[]KbDocument**](KbDocument.md) |  | 
 **Records** | Pointer to [**KbRecordCounts**](KbRecordCounts.md) |  | [optional] 
@@ -508,6 +509,31 @@ SetPolicy sets Policy field to given value.
 `func (o *KbStatus) HasPolicy() bool`
 
 HasPolicy returns a boolean if a field has been set.
+
+### GetCatalog
+
+`func (o *KbStatus) GetCatalog() KbCatalogSummary`
+
+GetCatalog returns the Catalog field if non-nil, zero value otherwise.
+
+### GetCatalogOk
+
+`func (o *KbStatus) GetCatalogOk() (*KbCatalogSummary, bool)`
+
+GetCatalogOk returns a tuple with the Catalog field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCatalog
+
+`func (o *KbStatus) SetCatalog(v KbCatalogSummary)`
+
+SetCatalog sets Catalog field to given value.
+
+### HasCatalog
+
+`func (o *KbStatus) HasCatalog() bool`
+
+HasCatalog returns a boolean if a field has been set.
 
 ### GetCanInstruct
 

@@ -96,6 +96,18 @@ class KnowledgeApiTest extends TestCase
     }
 
     /**
+     * Test case for knowledgeCatalog
+     *
+     * The facts this base is read for - its fields, the words documents use for each, what each is mistaken for..
+     *
+     */
+    public function testKnowledgeCatalog()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for knowledgeChanges
      *
      * What is new in a base since a day — the statements that changed — and which fields to ask again..
@@ -426,6 +438,18 @@ class KnowledgeApiTest extends TestCase
      *
      */
     public function testKnowledgeSetAccess()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for knowledgeSetCatalog
+     *
+     * Keep a field catalog with the base; an empty object clears it..
+     *
+     */
+    public function testKnowledgeSetCatalog()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

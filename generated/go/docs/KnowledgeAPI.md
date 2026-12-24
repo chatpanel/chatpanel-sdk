@@ -6,6 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**KnowledgeAccess**](KnowledgeAPI.md#KnowledgeAccess) | **Get** /v1/kb/{id}/access | Who may use a base — every agent, or the ones named.
 [**KnowledgeAdd**](KnowledgeAPI.md#KnowledgeAdd) | **Post** /v1/kb/{id}/documents | Add a document — bytes, a path on this machine, a URL, or text — and index it.
+[**KnowledgeCatalog**](KnowledgeAPI.md#KnowledgeCatalog) | **Get** /v1/kb/{id}/catalog | The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
 [**KnowledgeChanges**](KnowledgeAPI.md#KnowledgeChanges) | **Post** /v1/kb/{id}/changes | What is new in a base since a day — the statements that changed — and which fields to ask again.
 [**KnowledgeCreate**](KnowledgeAPI.md#KnowledgeCreate) | **Post** /v1/kb | Create a knowledge base (or return the one with that id).
 [**KnowledgeDelete**](KnowledgeAPI.md#KnowledgeDelete) | **Delete** /v1/kb/{id} | Delete a base and its folder.
@@ -34,6 +35,7 @@ Method | HTTP request | Description
 [**KnowledgeScore**](KnowledgeAPI.md#KnowledgeScore) | **Post** /v1/kb/{id}/score | Score an extraction against known answers, and name the stage that lost each one.
 [**KnowledgeSearch**](KnowledgeAPI.md#KnowledgeSearch) | **Post** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation.
 [**KnowledgeSetAccess**](KnowledgeAPI.md#KnowledgeSetAccess) | **Post** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act.
+[**KnowledgeSetCatalog**](KnowledgeAPI.md#KnowledgeSetCatalog) | **Post** /v1/kb/{id}/catalog | Keep a field catalog with the base; an empty object clears it.
 [**KnowledgeSetInstructions**](KnowledgeAPI.md#KnowledgeSetInstructions) | **Post** /v1/kb/{id}/instructions | Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token).
 [**KnowledgeSetPolicy**](KnowledgeAPI.md#KnowledgeSetPolicy) | **Post** /v1/kb/{id}/policy | Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it.
 [**KnowledgeStatus**](KnowledgeAPI.md#KnowledgeStatus) | **Get** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections.
@@ -176,6 +178,74 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## KnowledgeCatalog
+
+> KbCatalogResponse KnowledgeCatalog(ctx, id).Execute()
+
+The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	id := "id_example" // string | The base id.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.KnowledgeAPI.KnowledgeCatalog(context.Background(), id).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `KnowledgeAPI.KnowledgeCatalog``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `KnowledgeCatalog`: KbCatalogResponse
+	fmt.Fprintf(os.Stdout, "Response from `KnowledgeAPI.KnowledgeCatalog`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | The base id. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiKnowledgeCatalogRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**KbCatalogResponse**](KbCatalogResponse.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -2148,6 +2218,78 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**KbAccessResponse**](KbAccessResponse.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## KnowledgeSetCatalog
+
+> KbCatalogResponse KnowledgeSetCatalog(ctx, id).KbCatalog(kbCatalog).Execute()
+
+Keep a field catalog with the base; an empty object clears it.
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/chatpanel/chatpanel-sdk"
+)
+
+func main() {
+	id := "id_example" // string | The base id.
+	kbCatalog := *openapiclient.NewKbCatalog() // KbCatalog | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.KnowledgeAPI.KnowledgeSetCatalog(context.Background(), id).KbCatalog(kbCatalog).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `KnowledgeAPI.KnowledgeSetCatalog``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `KnowledgeSetCatalog`: KbCatalogResponse
+	fmt.Fprintf(os.Stdout, "Response from `KnowledgeAPI.KnowledgeSetCatalog`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | The base id. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiKnowledgeSetCatalogRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **kbCatalog** | [**KbCatalog**](KbCatalog.md) |  | 
+
+### Return type
+
+[**KbCatalogResponse**](KbCatalogResponse.md)
 
 ### Authorization
 

@@ -7,7 +7,7 @@
 
 import Foundation
 
-/** &#x60;schema&#x60; or &#x60;fields&#x60;, one of them. */
+/** What to look for: &#x60;schema&#x60;, &#x60;fields&#x60; or &#x60;catalog&#x60;, one of them; with none, the catalog kept with the base (gateway 0.259.0+). */
 public struct KbExtractRequest: Sendable, Codable, Hashable {
 
     public static let fieldsRule = ArrayRule(minItems: nil, maxItems: 5000, uniqueItems: false)
@@ -20,9 +20,16 @@ public struct KbExtractRequest: Sendable, Codable, Hashable {
     public static let followRule = NumericRule<Int>(minimum: 0, exclusiveMinimum: false, maximum: 4, exclusiveMaximum: false, multipleOf: nil)
     public static let refWordsRule = ArrayRule(minItems: nil, maxItems: 30, uniqueItems: false)
     public static let parallelRule = NumericRule<Int>(minimum: 1, exclusiveMinimum: false, maximum: 4, exclusiveMaximum: false, multipleOf: nil)
-    /** Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use) and `x-same-as` (the path of the field it repeats) are read too. */
+    /** Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too. */
     public var schema: [String: JSONValue]?
     public var fields: [KbExtractField]?
+    public var catalog: KbCatalog?
+    /** From a catalog: only the fields of these groups. */
+    public var groups: [String]?
+    /** From a catalog: only the fields these roles read. */
+    public var roles: [String]?
+    /** From a catalog: only the ones marked `core`. */
+    public var core: Bool? = false
     /** Only these: an id and everything under it, a pattern (`*.amount`), or a section's title (gateway 0.204.0+). A name that is no field is an error, never an empty run. */
     public var only: [String]?
     /** What every field is wanted for — plans, regions, models: a name, or `{ id, names, places }` where the documents write one several ways or set it out in a part of its own. Each is answered by itself (gateway 0.204.0+). */
@@ -51,9 +58,13 @@ public struct KbExtractRequest: Sendable, Codable, Hashable {
     public var refWords: [String]?
     public var parallel: Int? = 1
 
-    public init(schema: [String: JSONValue]? = nil, fields: [KbExtractField]? = nil, only: [String]? = nil, cases: [KbExtractRequestCasesInner]? = nil, scope: String? = nil, model: String? = nil, steps: KbExtractRequestSteps? = nil, stream: Bool? = false, checkModel: String? = nil, docs: [String]? = nil, filters: KbFilters? = nil, prefer: [KbPreferGroup]? = nil, passages: Int? = 5, seek: Int? = 2, follow: Int? = 2, refWords: [String]? = nil, parallel: Int? = 1) {
+    public init(schema: [String: JSONValue]? = nil, fields: [KbExtractField]? = nil, catalog: KbCatalog? = nil, groups: [String]? = nil, roles: [String]? = nil, core: Bool? = false, only: [String]? = nil, cases: [KbExtractRequestCasesInner]? = nil, scope: String? = nil, model: String? = nil, steps: KbExtractRequestSteps? = nil, stream: Bool? = false, checkModel: String? = nil, docs: [String]? = nil, filters: KbFilters? = nil, prefer: [KbPreferGroup]? = nil, passages: Int? = 5, seek: Int? = 2, follow: Int? = 2, refWords: [String]? = nil, parallel: Int? = 1) {
         self.schema = schema
         self.fields = fields
+        self.catalog = catalog
+        self.groups = groups
+        self.roles = roles
+        self.core = core
         self.only = only
         self.cases = cases
         self.scope = scope
@@ -74,6 +85,10 @@ public struct KbExtractRequest: Sendable, Codable, Hashable {
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case schema
         case fields
+        case catalog
+        case groups
+        case roles
+        case core
         case only
         case cases
         case scope
@@ -97,6 +112,10 @@ public struct KbExtractRequest: Sendable, Codable, Hashable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(schema, forKey: .schema)
         try container.encodeIfPresent(fields, forKey: .fields)
+        try container.encodeIfPresent(catalog, forKey: .catalog)
+        try container.encodeIfPresent(groups, forKey: .groups)
+        try container.encodeIfPresent(roles, forKey: .roles)
+        try container.encodeIfPresent(core, forKey: .core)
         try container.encodeIfPresent(only, forKey: .only)
         try container.encodeIfPresent(cases, forKey: .cases)
         try container.encodeIfPresent(scope, forKey: .scope)

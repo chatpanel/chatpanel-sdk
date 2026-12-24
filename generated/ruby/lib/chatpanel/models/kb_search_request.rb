@@ -25,8 +25,11 @@ module ChatPanel
     # Only these documents.
     attr_accessor :docs
 
-    # The caller's own phrasings, searched too.
+    # The caller's own phrasings, searched too (a gateway before 0.259.0 reads the first 6).
     attr_accessor :queries
+
+    # Only passages that name one of these - a model, a plan, a part number - by itself, in a range (`C-4 through C-9`) or as its family.
+    attr_accessor :about
 
     # `false`: skip the reranker.
     attr_accessor :rerank
@@ -55,6 +58,7 @@ module ChatPanel
         :'hops' => :'hops',
         :'docs' => :'docs',
         :'queries' => :'queries',
+        :'about' => :'about',
         :'rerank' => :'rerank',
         :'tables' => :'tables',
         :'count' => :'count',
@@ -83,6 +87,7 @@ module ChatPanel
         :'hops' => :'Integer',
         :'docs' => :'Array<String>',
         :'queries' => :'Array<String>',
+        :'about' => :'Array<String>',
         :'rerank' => :'Boolean',
         :'tables' => :'Boolean',
         :'count' => :'Array<String>',
@@ -142,6 +147,12 @@ module ChatPanel
       if attributes.key?(:'queries')
         if (value = attributes[:'queries']).is_a?(Array)
           self.queries = value
+        end
+      end
+
+      if attributes.key?(:'about')
+        if (value = attributes[:'about']).is_a?(Array)
+          self.about = value
         end
       end
 
@@ -213,8 +224,12 @@ module ChatPanel
         invalid_properties.push('invalid value for "hops", must be greater than or equal to 0.')
       end
 
-      if !@queries.nil? && @queries.length > 6
-        invalid_properties.push('invalid value for "queries", number of items must be less than or equal to 6.')
+      if !@queries.nil? && @queries.length > 16
+        invalid_properties.push('invalid value for "queries", number of items must be less than or equal to 16.')
+      end
+
+      if !@about.nil? && @about.length > 8
+        invalid_properties.push('invalid value for "about", number of items must be less than or equal to 8.')
       end
 
       if !@count.nil? && @count.length > 60
@@ -242,7 +257,8 @@ module ChatPanel
       return false if !@limit.nil? && @limit < 1
       return false if !@hops.nil? && @hops > 2
       return false if !@hops.nil? && @hops < 0
-      return false if !@queries.nil? && @queries.length > 6
+      return false if !@queries.nil? && @queries.length > 16
+      return false if !@about.nil? && @about.length > 8
       return false if !@count.nil? && @count.length > 60
       return false if !@budget_ms.nil? && @budget_ms < 0
       return false if !@prefer.nil? && @prefer.length > 10
@@ -306,11 +322,25 @@ module ChatPanel
         fail ArgumentError, 'queries cannot be nil'
       end
 
-      if queries.length > 6
-        fail ArgumentError, 'invalid value for "queries", number of items must be less than or equal to 6.'
+      if queries.length > 16
+        fail ArgumentError, 'invalid value for "queries", number of items must be less than or equal to 16.'
       end
 
       @queries = queries
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] about Value to be assigned
+    def about=(about)
+      if about.nil?
+        fail ArgumentError, 'about cannot be nil'
+      end
+
+      if about.length > 8
+        fail ArgumentError, 'invalid value for "about", number of items must be less than or equal to 8.'
+      end
+
+      @about = about
     end
 
     # Custom attribute writer method with validation
@@ -365,6 +395,7 @@ module ChatPanel
           hops == o.hops &&
           docs == o.docs &&
           queries == o.queries &&
+          about == o.about &&
           rerank == o.rerank &&
           tables == o.tables &&
           count == o.count &&
@@ -383,7 +414,7 @@ module ChatPanel
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [query, limit, hops, docs, queries, rerank, tables, count, budget_ms, filters, prefer, exclude].hash
+      [query, limit, hops, docs, queries, about, rerank, tables, count, budget_ms, filters, prefer, exclude].hash
     end
 
     # Builds the object from hash

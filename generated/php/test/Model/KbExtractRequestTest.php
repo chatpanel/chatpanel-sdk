@@ -34,7 +34,7 @@ use PHPUnit\Framework\TestCase;
  * KbExtractRequestTest Class Doc Comment
  *
  * @category    Class
- * @description &#x60;schema&#x60; or &#x60;fields&#x60;, one of them.
+ * @description What to look for: &#x60;schema&#x60;, &#x60;fields&#x60; or &#x60;catalog&#x60;, one of them; with none, the catalog kept with the base (gateway 0.259.0+).
  * @package     ChatPanelSdk
  * @author      OpenAPI Generator team
  * @link        https://openapi-generator.tech
@@ -92,6 +92,42 @@ class KbExtractRequestTest extends TestCase
      * Test attribute "fields"
      */
     public function testPropertyFields()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "catalog"
+     */
+    public function testPropertyCatalog()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "groups"
+     */
+    public function testPropertyGroups()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "roles"
+     */
+    public function testPropertyRoles()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "core"
+     */
+    public function testPropertyCore()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

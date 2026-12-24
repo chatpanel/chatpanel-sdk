@@ -93,10 +93,22 @@ class KbExtractFieldTest : ShouldSpec() {
             //modelInstance.unit shouldBe ("TODO")
         }
 
-        // to test the property `terms` - Other words documents use for it.
+        // to test the property `terms` - Other words documents use for it: the first 15 are searched.
         should("test terms") {
             // uncomment below to test the property
             //modelInstance.terms shouldBe ("TODO")
+        }
+
+        // to test the property `avoid` - What it is mistaken for: told to the model, never searched.
+        should("test avoid") {
+            // uncomment below to test the property
+            //modelInstance.avoid shouldBe ("TODO")
+        }
+
+        // to test the property `guide` - How to read it, in plain words: told to the model.
+        should("test guide") {
+            // uncomment below to test the property
+            //modelInstance.guide shouldBe ("TODO")
         }
 
         // to test the property `sameAs` - The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+).

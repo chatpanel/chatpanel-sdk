@@ -32,6 +32,7 @@ import com.squareup.moshi.JsonClass
  *
  * @param case 
  * @param state 
+ * @param passages With no `model`: the passages that name this case and answer the field. Empty with `general`: only rules for all cases were found.
  */
 
 
@@ -41,7 +42,11 @@ data class KbExtractResultCasesInner (
     val case: kotlin.String,
 
     @Json(name = "state")
-    val state: KbExtractResultCasesInner.State
+    val state: KbExtractResultCasesInner.State,
+
+    /* With no `model`: the passages that name this case and answer the field. Empty with `general`: only rules for all cases were found. */
+    @Json(name = "passages")
+    val passages: kotlin.collections.List<kotlin.String>? = null
 
 ) {
 

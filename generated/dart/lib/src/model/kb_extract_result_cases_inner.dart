@@ -14,6 +14,7 @@ part 'kb_extract_result_cases_inner.g.dart';
 /// Properties:
 /// * [case_] 
 /// * [state] 
+/// * [passages] - With no `model`: the passages that name this case and answer the field. Empty with `general`: only rules for all cases were found.
 @BuiltValue()
 abstract class KbExtractResultCasesInner implements Built<KbExtractResultCasesInner, KbExtractResultCasesInnerBuilder> {
   @BuiltValueField(wireName: r'case')
@@ -22,6 +23,10 @@ abstract class KbExtractResultCasesInner implements Built<KbExtractResultCasesIn
   @BuiltValueField(wireName: r'state')
   KbExtractResultCasesInnerStateEnum get state;
   // enum stateEnum {  found,  general,  not_stated,  not_reached,  error,  evidence,  weak,  no_evidence,  };
+
+  /// With no `model`: the passages that name this case and answer the field. Empty with `general`: only rules for all cases were found.
+  @BuiltValueField(wireName: r'passages')
+  BuiltList<String>? get passages;
 
   KbExtractResultCasesInner._();
 
@@ -56,6 +61,13 @@ class _$KbExtractResultCasesInnerSerializer implements PrimitiveSerializer<KbExt
       object.state,
       specifiedType: const FullType(KbExtractResultCasesInnerStateEnum),
     );
+    if (object.passages != null) {
+      yield r'passages';
+      yield serializers.serialize(
+        object.passages,
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
+      );
+    }
   }
 
   @override
@@ -92,6 +104,14 @@ class _$KbExtractResultCasesInnerSerializer implements PrimitiveSerializer<KbExt
             specifiedType: const FullType(KbExtractResultCasesInnerStateEnum),
           ) as KbExtractResultCasesInnerStateEnum;
           result.state = valueDes;
+          break;
+        case r'passages':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
+          result.passages.replace(valueDes);
           break;
         default:
           unhandled.add(key);

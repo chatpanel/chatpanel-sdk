@@ -24,6 +24,7 @@
 | **access** | [**KbAccess**](KbAccess.md) |  | [optional] |
 | **instructions** | [**KbInstructions**](KbInstructions.md) |  | [optional] |
 | **policy** | [**KbPolicy**](KbPolicy.md) |  | [optional] |
+| **catalog** | [**KbCatalogSummary**](KbCatalogSummary.md) |  | [optional] |
 | **can_instruct** | **Boolean** | May this caller set the base&#39;s instructions (GET /v1/kb/{id} only). | [optional] |
 | **documents** | [**Array&lt;KbDocument&gt;**](KbDocument.md) |  |  |
 | **records** | [**KbRecordCounts**](KbRecordCounts.md) |  | [optional] |
@@ -56,6 +57,7 @@ instance = ChatPanel::KbStatus.new(
   access: null,
   instructions: null,
   policy: null,
+  catalog: null,
   can_instruct: null,
   documents: null,
   records: null,

@@ -11,14 +11,25 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// KbExtractRequest : `schema` or `fields`, one of them.
+/// KbExtractRequest : What to look for: `schema`, `fields` or `catalog`, one of them; with none, the catalog kept with the base (gateway 0.259.0+).
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct KbExtractRequest {
-    /// Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use) and `x-same-as` (the path of the field it repeats) are read too.
+    /// Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too.
     #[serde(rename = "schema", skip_serializing_if = "Option::is_none")]
     pub schema: Option<std::collections::HashMap<String, serde_json::Value>>,
     #[serde(rename = "fields", skip_serializing_if = "Option::is_none")]
     pub fields: Option<Vec<models::KbExtractField>>,
+    #[serde(rename = "catalog", skip_serializing_if = "Option::is_none")]
+    pub catalog: Option<Box<models::KbCatalog>>,
+    /// From a catalog: only the fields of these groups.
+    #[serde(rename = "groups", skip_serializing_if = "Option::is_none")]
+    pub groups: Option<Vec<String>>,
+    /// From a catalog: only the fields these roles read.
+    #[serde(rename = "roles", skip_serializing_if = "Option::is_none")]
+    pub roles: Option<Vec<String>>,
+    /// From a catalog: only the ones marked `core`.
+    #[serde(rename = "core", skip_serializing_if = "Option::is_none")]
+    pub core: Option<bool>,
     /// Only these: an id and everything under it, a pattern (`*.amount`), or a section's title (gateway 0.204.0+). A name that is no field is an error, never an empty run.
     #[serde(rename = "only", skip_serializing_if = "Option::is_none")]
     pub only: Option<Vec<String>>,
@@ -64,11 +75,15 @@ pub struct KbExtractRequest {
 }
 
 impl KbExtractRequest {
-    /// `schema` or `fields`, one of them.
+    /// What to look for: `schema`, `fields` or `catalog`, one of them; with none, the catalog kept with the base (gateway 0.259.0+).
     pub fn new() -> KbExtractRequest {
         KbExtractRequest {
             schema: None,
             fields: None,
+            catalog: None,
+            groups: None,
+            roles: None,
+            core: None,
             only: None,
             cases: None,
             scope: None,

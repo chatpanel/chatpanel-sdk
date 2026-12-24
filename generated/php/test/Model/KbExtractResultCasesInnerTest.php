@@ -96,4 +96,13 @@ class KbExtractResultCasesInnerTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "passages"
+     */
+    public function testPropertyPassages()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

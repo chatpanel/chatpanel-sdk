@@ -140,6 +140,7 @@ Class | Method | HTTP request | Description
 *HistoryApi* | [**history_stream**](docs/HistoryApi.md#history_stream) | **GET** /v1/history/stream | Live record changes — `hello` once, then a `records` event per change.
 *KnowledgeApi* | [**knowledge_access**](docs/KnowledgeApi.md#knowledge_access) | **GET** /v1/kb/{id}/access | Who may use a base — every agent, or the ones named.
 *KnowledgeApi* | [**knowledge_add**](docs/KnowledgeApi.md#knowledge_add) | **POST** /v1/kb/{id}/documents | Add a document — bytes, a path on this machine, a URL, or text — and index it.
+*KnowledgeApi* | [**knowledge_catalog**](docs/KnowledgeApi.md#knowledge_catalog) | **GET** /v1/kb/{id}/catalog | The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
 *KnowledgeApi* | [**knowledge_changes**](docs/KnowledgeApi.md#knowledge_changes) | **POST** /v1/kb/{id}/changes | What is new in a base since a day — the statements that changed — and which fields to ask again.
 *KnowledgeApi* | [**knowledge_create**](docs/KnowledgeApi.md#knowledge_create) | **POST** /v1/kb | Create a knowledge base (or return the one with that id).
 *KnowledgeApi* | [**knowledge_delete**](docs/KnowledgeApi.md#knowledge_delete) | **DELETE** /v1/kb/{id} | Delete a base and its folder.
@@ -168,6 +169,7 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledge_score**](docs/KnowledgeApi.md#knowledge_score) | **POST** /v1/kb/{id}/score | Score an extraction against known answers, and name the stage that lost each one.
 *KnowledgeApi* | [**knowledge_search**](docs/KnowledgeApi.md#knowledge_search) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation.
 *KnowledgeApi* | [**knowledge_set_access**](docs/KnowledgeApi.md#knowledge_set_access) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner's act.
+*KnowledgeApi* | [**knowledge_set_catalog**](docs/KnowledgeApi.md#knowledge_set_catalog) | **POST** /v1/kb/{id}/catalog | Keep a field catalog with the base; an empty object clears it.
 *KnowledgeApi* | [**knowledge_set_instructions**](docs/KnowledgeApi.md#knowledge_set_instructions) | **POST** /v1/kb/{id}/instructions | Set a base's instructions — the administrator's act (this gateway's token).
 *KnowledgeApi* | [**knowledge_set_policy**](docs/KnowledgeApi.md#knowledge_set_policy) | **POST** /v1/kb/{id}/policy | Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it.
 *KnowledgeApi* | [**knowledge_status**](docs/KnowledgeApi.md#knowledge_status) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections.
@@ -458,6 +460,13 @@ Class | Method | HTTP request | Description
  - [KbCardTeam](docs/KbCardTeam.md)
  - [KbCardTeamFreshness](docs/KbCardTeamFreshness.md)
  - [KbCardTypesInner](docs/KbCardTypesInner.md)
+ - [KbCatalog](docs/KbCatalog.md)
+ - [KbCatalogChoice](docs/KbCatalogChoice.md)
+ - [KbCatalogField](docs/KbCatalogField.md)
+ - [KbCatalogFieldValuesInner](docs/KbCatalogFieldValuesInner.md)
+ - [KbCatalogGroup](docs/KbCatalogGroup.md)
+ - [KbCatalogResponse](docs/KbCatalogResponse.md)
+ - [KbCatalogSummary](docs/KbCatalogSummary.md)
  - [KbCellCite](docs/KbCellCite.md)
  - [KbChanges](docs/KbChanges.md)
  - [KbChangesAnswers](docs/KbChangesAnswers.md)

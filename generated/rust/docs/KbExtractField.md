@@ -14,7 +14,9 @@ Name | Type | Description | Notes
 **min** | Option<**f64**> |  | [optional]
 **max** | Option<**f64**> |  | [optional]
 **unit** | Option<**String**> |  | [optional]
-**terms** | Option<**Vec<String>**> | Other words documents use for it. | [optional]
+**terms** | Option<**Vec<String>**> | Other words documents use for it: the first 15 are searched. | [optional]
+**avoid** | Option<**Vec<String>**> | What it is mistaken for: told to the model, never searched. | [optional]
+**guide** | Option<**String**> | How to read it, in plain words: told to the model. | [optional]
 **same_as** | Option<**String**> | The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+). | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

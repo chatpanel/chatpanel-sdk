@@ -19,6 +19,9 @@ module ChatPanel
 
     attr_accessor :state
 
+    # With no `model`: the passages that name this case and answer the field. Empty with `general`: only rules for all cases were found.
+    attr_accessor :passages
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -45,7 +48,8 @@ module ChatPanel
     def self.attribute_map
       {
         :'_case' => :'case',
-        :'state' => :'state'
+        :'state' => :'state',
+        :'passages' => :'passages'
       }
     end
 
@@ -63,7 +67,8 @@ module ChatPanel
     def self.openapi_types
       {
         :'_case' => :'String',
-        :'state' => :'String'
+        :'state' => :'String',
+        :'passages' => :'Array<String>'
       }
     end
 
@@ -99,6 +104,12 @@ module ChatPanel
         self.state = attributes[:'state']
       else
         self.state = nil
+      end
+
+      if attributes.key?(:'passages')
+        if (value = attributes[:'passages']).is_a?(Array)
+          self.passages = value
+        end
       end
     end
 
@@ -155,7 +166,8 @@ module ChatPanel
       return true if self.equal?(o)
       self.class == o.class &&
           _case == o._case &&
-          state == o.state
+          state == o.state &&
+          passages == o.passages
     end
 
     # @see the `==` method
@@ -167,7 +179,7 @@ module ChatPanel
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [_case, state].hash
+      [_case, state, passages].hash
     end
 
     # Builds the object from hash

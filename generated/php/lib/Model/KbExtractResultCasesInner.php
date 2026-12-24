@@ -58,7 +58,8 @@ class KbExtractResultCasesInner implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static $openAPITypes = [
         'case' => 'string',
-        'state' => 'string'
+        'state' => 'string',
+        'passages' => 'string[]'
     ];
 
     /**
@@ -70,7 +71,8 @@ class KbExtractResultCasesInner implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static $openAPIFormats = [
         'case' => null,
-        'state' => null
+        'state' => null,
+        'passages' => null
     ];
 
     /**
@@ -80,7 +82,8 @@ class KbExtractResultCasesInner implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static array $openAPINullables = [
         'case' => false,
-        'state' => false
+        'state' => false,
+        'passages' => false
     ];
 
     /**
@@ -170,7 +173,8 @@ class KbExtractResultCasesInner implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static $attributeMap = [
         'case' => 'case',
-        'state' => 'state'
+        'state' => 'state',
+        'passages' => 'passages'
     ];
 
     /**
@@ -180,7 +184,8 @@ class KbExtractResultCasesInner implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static $setters = [
         'case' => 'setCase',
-        'state' => 'setState'
+        'state' => 'setState',
+        'passages' => 'setPassages'
     ];
 
     /**
@@ -190,7 +195,8 @@ class KbExtractResultCasesInner implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static $getters = [
         'case' => 'getCase',
-        'state' => 'getState'
+        'state' => 'getState',
+        'passages' => 'getPassages'
     ];
 
     /**
@@ -279,6 +285,7 @@ class KbExtractResultCasesInner implements ModelInterface, ArrayAccess, \JsonSer
     {
         $this->setIfExists('case', $data ?? [], null);
         $this->setIfExists('state', $data ?? [], null);
+        $this->setIfExists('passages', $data ?? [], null);
     }
 
     /**
@@ -398,6 +405,33 @@ class KbExtractResultCasesInner implements ModelInterface, ArrayAccess, \JsonSer
             );
         }
         $this->container['state'] = $state;
+
+        return $this;
+    }
+
+    /**
+     * Gets passages
+     *
+     * @return string[]|null
+     */
+    public function getPassages()
+    {
+        return $this->container['passages'];
+    }
+
+    /**
+     * Sets passages
+     *
+     * @param string[]|null $passages With no `model`: the passages that name this case and answer the field. Empty with `general`: only rules for all cases were found.
+     *
+     * @return self
+     */
+    public function setPassages($passages)
+    {
+        if (is_null($passages)) {
+            throw new \InvalidArgumentException('non-nullable passages cannot be null');
+        }
+        $this->container['passages'] = $passages;
 
         return $this;
     }

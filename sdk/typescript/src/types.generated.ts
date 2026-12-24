@@ -1035,6 +1035,74 @@ export interface KbPolicy {
   prefer?: Array<KbPreferGroup>;
 }
 
+/** The facts a base is read for. A key not named here is dropped. An empty object clears the catalog. */
+export interface KbCatalog {
+  id?: string;
+  version?: string;
+  title?: string;
+  /** How to read these documents, told to the model with every field. */
+  guide?: string;
+  groups?: Array<KbCatalogGroup>;
+  fields?: Array<KbCatalogField>;
+}
+
+export interface KbCatalogGroup {
+  id: string;
+  title?: string;
+  /** Who reads these fields. */
+  role?: string;
+  roleTitle?: string;
+  /** How to read this group's fields. */
+  guide?: string;
+}
+
+export interface KbCatalogField {
+  /** Its own within the group; where groups share it, an extraction calls it `group/id`. */
+  id: string;
+  title?: string;
+  meaning?: string;
+  group?: string;
+  type?: "string" | "number" | "integer" | "boolean" | "enum" | "date";
+  unit?: string;
+  /** The choices of an `enum`: words, or `{ value, meaning }`. */
+  values?: Array<string | KbCatalogChoice>;
+  /** As returned: what each choice stands for. */
+  means?: {
+    [key: string]: string;
+  };
+  many?: boolean;
+  min?: number;
+  max?: number;
+  /** One of the few to read first. */
+  core?: boolean;
+  /** The words documents use for it: searched. */
+  terms?: Array<string>;
+  /** What it is mistaken for: told to the model, never searched. */
+  avoid?: Array<string>;
+  guide?: string;
+  /** The id of the field it repeats. */
+  sameAs?: string;
+}
+
+export interface KbCatalogChoice {
+  value: string;
+  meaning?: string;
+}
+
+export interface KbCatalogResponse {
+  catalog: KbCatalog | null;
+}
+
+/** The catalog a base keeps, counted. */
+export interface KbCatalogSummary {
+  id?: string;
+  version?: string;
+  title: string;
+  groups: number;
+  fields: number;
+  core: number;
+}
+
 export interface KbPolicyResponse {
   policy: KbPolicy | null;
 }
@@ -1472,6 +1540,7 @@ export interface KbStatus {
   access?: KbAccess;
   instructions?: KbInstructions;
   policy?: KbPolicy;
+  catalog?: KbCatalogSummary;
   /** May this caller set the base's instructions (GET /v1/kb/{id} only). */
   canInstruct?: boolean;
   documents: Array<KbDocument>;
@@ -1837,8 +1906,10 @@ export interface KbSearchRequest {
   hops?: number;
   /** Only these documents. */
   docs?: Array<string>;
-  /** The caller's own phrasings, searched too. */
+  /** The caller's own phrasings, searched too (a gateway before 0.259.0 reads the first 6). */
   queries?: Array<string>;
+  /** Only passages that name one of these - a model, a plan, a part number - by itself, in a range (`C-4 through C-9`) or as its family. */
+  about?: Array<string>;
   /** `false`: skip the reranker. */
   rerank?: boolean;
   /** Give each table passage its `table`, cell by cell, to draw it. `GET …/passages/{pid}` always has it. */
@@ -1918,8 +1989,12 @@ export interface KbExtractField {
   min?: number;
   max?: number;
   unit?: string;
-  /** Other words documents use for it. */
+  /** Other words documents use for it: the first 15 are searched. */
   terms?: Array<string>;
+  /** What it is mistaken for: told to the model, never searched. */
+  avoid?: Array<string>;
+  /** How to read it, in plain words: told to the model. */
+  guide?: string;
   /** The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+). */
   sameAs?: string;
 }
@@ -1977,13 +2052,20 @@ export interface KbExtractCase {
   places?: Array<string>;
 }
 
-/** `schema` or `fields`, one of them. */
+/** What to look for: `schema`, `fields` or `catalog`, one of them; with none, the catalog kept with the base (gateway 0.259.0+). */
 export interface KbExtractRequest {
-  /** Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use) and `x-same-as` (the path of the field it repeats) are read too. */
+  /** Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too. */
   schema?: {
     [key: string]: unknown;
   };
   fields?: Array<KbExtractField>;
+  catalog?: KbCatalog;
+  /** From a catalog: only the fields of these groups. */
+  groups?: Array<string>;
+  /** From a catalog: only the fields these roles read. */
+  roles?: Array<string>;
+  /** From a catalog: only the ones marked `core`. */
+  core?: boolean;
   /** Only these: an id and everything under it, a pattern (`*.amount`), or a section's title (gateway 0.204.0+). A name that is no field is an error, never an empty run. */
   only?: Array<string>;
   /** What every field is wanted for — plans, regions, models: a name, or `{ id, names, places }` where the documents write one several ways or set it out in a part of its own. Each is answered by itself (gateway 0.204.0+). */
@@ -2083,6 +2165,8 @@ export interface KbExtractResult {
   cases?: Array<{
     case: string;
     state: "found" | "general" | "not_stated" | "not_reached" | "error" | "evidence" | "weak" | "no_evidence";
+    /** With no `model`: the passages that name this case and answer the field. Empty with `general`: only rules for all cases were found. */
+    passages?: Array<string>;
   }>;
   /** Its passages or its time ran out while they were still giving values: there may be more than these. */
   more?: boolean;

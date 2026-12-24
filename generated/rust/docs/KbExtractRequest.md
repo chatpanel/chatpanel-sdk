@@ -4,8 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**schema** | Option<**std::collections::HashMap<String, serde_json::Value>**> | Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use) and `x-same-as` (the path of the field it repeats) are read too. | [optional]
+**schema** | Option<**std::collections::HashMap<String, serde_json::Value>**> | Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too. | [optional]
 **fields** | Option<[**Vec<models::KbExtractField>**](KbExtractField.md)> |  | [optional]
+**catalog** | Option<[**models::KbCatalog**](KbCatalog.md)> |  | [optional]
+**groups** | Option<**Vec<String>**> | From a catalog: only the fields of these groups. | [optional]
+**roles** | Option<**Vec<String>**> | From a catalog: only the fields these roles read. | [optional]
+**core** | Option<**bool**> | From a catalog: only the ones marked `core`. | [optional][default to false]
 **only** | Option<**Vec<String>**> | Only these: an id and everything under it, a pattern (`*.amount`), or a section's title (gateway 0.204.0+). A name that is no field is an error, never an empty run. | [optional]
 **cases** | Option<[**Vec<models::KbExtractRequestCasesInner>**](KbExtractRequestCasesInner.md)> | What every field is wanted for — plans, regions, models: a name, or `{ id, names, places }` where the documents write one several ways or set it out in a part of its own. Each is answered by itself (gateway 0.204.0+). | [optional]
 **scope** | Option<**String**> | What every field is about, in the documents' words — searched, and told to the model. | [optional]

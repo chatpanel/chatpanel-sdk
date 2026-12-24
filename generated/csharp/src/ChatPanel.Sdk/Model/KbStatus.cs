@@ -54,12 +54,13 @@ namespace ChatPanel.Sdk.Model
         /// <param name="access">access</param>
         /// <param name="instructions">instructions</param>
         /// <param name="policy">policy</param>
+        /// <param name="catalog">catalog</param>
         /// <param name="canInstruct">May this caller set the base&#39;s instructions (GET /v1/kb/{id} only).</param>
         /// <param name="records">records</param>
         /// <param name="bytes">On disk.</param>
         /// <param name="dir">The folder on disk — to a caller with the token only.</param>
         [JsonConstructor]
-        public KbStatus(string id, string name, int docs, int chunks, int notes, int vectors, int entities, int edges, List<KbDocument> documents, Option<int?> v = default, Option<long?> createdAt = default, Option<long?> updatedAt = default, Option<int?> proposed = default, Option<int?> readBefore = default, Option<string?> model = default, Option<int?> dims = default, Option<EmbedEnum?> embed = default, Option<string?> reach = default, Option<KbAccess?> access = default, Option<KbInstructions?> instructions = default, Option<KbPolicy?> policy = default, Option<bool?> canInstruct = default, Option<KbRecordCounts?> records = default, Option<long?> bytes = default, Option<string?> dir = default)
+        public KbStatus(string id, string name, int docs, int chunks, int notes, int vectors, int entities, int edges, List<KbDocument> documents, Option<int?> v = default, Option<long?> createdAt = default, Option<long?> updatedAt = default, Option<int?> proposed = default, Option<int?> readBefore = default, Option<string?> model = default, Option<int?> dims = default, Option<EmbedEnum?> embed = default, Option<string?> reach = default, Option<KbAccess?> access = default, Option<KbInstructions?> instructions = default, Option<KbPolicy?> policy = default, Option<KbCatalogSummary?> catalog = default, Option<bool?> canInstruct = default, Option<KbRecordCounts?> records = default, Option<long?> bytes = default, Option<string?> dir = default)
         {
             Id = id;
             Name = name;
@@ -82,6 +83,7 @@ namespace ChatPanel.Sdk.Model
             AccessOption = access;
             InstructionsOption = instructions;
             PolicyOption = policy;
+            CatalogOption = catalog;
             CanInstructOption = canInstruct;
             RecordsOption = records;
             BytesOption = bytes;
@@ -372,6 +374,19 @@ namespace ChatPanel.Sdk.Model
         public KbPolicy? Policy { get { return this.PolicyOption.Value; } set { this.PolicyOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of Catalog
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<KbCatalogSummary?> CatalogOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets Catalog
+        /// </summary>
+        [JsonPropertyName("catalog")]
+        public KbCatalogSummary? Catalog { get { return this.CatalogOption.Value; } set { this.CatalogOption = new(value); } }
+
+        /// <summary>
         /// Used to track the state of CanInstruct
         /// </summary>
         [JsonIgnore]
@@ -455,6 +470,7 @@ namespace ChatPanel.Sdk.Model
             sb.Append("  Access: ").Append(Access).Append("\n");
             sb.Append("  Instructions: ").Append(Instructions).Append("\n");
             sb.Append("  Policy: ").Append(Policy).Append("\n");
+            sb.Append("  Catalog: ").Append(Catalog).Append("\n");
             sb.Append("  CanInstruct: ").Append(CanInstruct).Append("\n");
             sb.Append("  Records: ").Append(Records).Append("\n");
             sb.Append("  Bytes: ").Append(Bytes).Append("\n");
@@ -527,6 +543,7 @@ namespace ChatPanel.Sdk.Model
             Option<KbAccess?> access = default;
             Option<KbInstructions?> instructions = default;
             Option<KbPolicy?> policy = default;
+            Option<KbCatalogSummary?> catalog = default;
             Option<bool?> canInstruct = default;
             Option<KbRecordCounts?> records = default;
             Option<long?> bytes = default;
@@ -616,6 +633,9 @@ namespace ChatPanel.Sdk.Model
                             break;
                         case "policy":
                             policy = new Option<KbPolicy?>(JsonSerializer.Deserialize<KbPolicy>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "catalog":
+                            catalog = new Option<KbCatalogSummary?>(JsonSerializer.Deserialize<KbCatalogSummary>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "canInstruct":
                             canInstruct = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
@@ -725,6 +745,9 @@ namespace ChatPanel.Sdk.Model
             if (policy.IsSet && policy.Value == null)
                 throw new ArgumentNullException(nameof(policy), "Property is not nullable for class KbStatus.");
 
+            if (catalog.IsSet && catalog.Value == null)
+                throw new ArgumentNullException(nameof(catalog), "Property is not nullable for class KbStatus.");
+
             if (canInstruct.IsSet && canInstruct.Value == null)
                 throw new ArgumentNullException(nameof(canInstruct), "Property is not nullable for class KbStatus.");
 
@@ -737,7 +760,7 @@ namespace ChatPanel.Sdk.Model
             if (dir.IsSet && dir.Value == null)
                 throw new ArgumentNullException(nameof(dir), "Property is not nullable for class KbStatus.");
 
-            return new KbStatus(id.Value!, name.Value!, docs.Value!.Value!, chunks.Value!.Value!, notes.Value!.Value!, vectors.Value!.Value!, entities.Value!.Value!, edges.Value!.Value!, documents.Value!, v, createdAt, updatedAt, proposed, readBefore, model, dims, embed, reach, access, instructions, policy, canInstruct, records, bytes, dir);
+            return new KbStatus(id.Value!, name.Value!, docs.Value!.Value!, chunks.Value!.Value!, notes.Value!.Value!, vectors.Value!.Value!, entities.Value!.Value!, edges.Value!.Value!, documents.Value!, v, createdAt, updatedAt, proposed, readBefore, model, dims, embed, reach, access, instructions, policy, catalog, canInstruct, records, bytes, dir);
         }
 
         /// <summary>
@@ -787,6 +810,9 @@ namespace ChatPanel.Sdk.Model
 
             if (kbStatus.PolicyOption.IsSet && kbStatus.Policy == null)
                 throw new ArgumentNullException(nameof(kbStatus.Policy), "Property is required for class KbStatus.");
+
+            if (kbStatus.CatalogOption.IsSet && kbStatus.Catalog == null)
+                throw new ArgumentNullException(nameof(kbStatus.Catalog), "Property is required for class KbStatus.");
 
             if (kbStatus.RecordsOption.IsSet && kbStatus.Records == null)
                 throw new ArgumentNullException(nameof(kbStatus.Records), "Property is required for class KbStatus.");
@@ -852,6 +878,11 @@ namespace ChatPanel.Sdk.Model
             {
                 writer.WritePropertyName("policy");
                 JsonSerializer.Serialize(writer, kbStatus.Policy, jsonSerializerOptions);
+            }
+            if (kbStatus.CatalogOption.IsSet)
+            {
+                writer.WritePropertyName("catalog");
+                JsonSerializer.Serialize(writer, kbStatus.Catalog, jsonSerializerOptions);
             }
             if (kbStatus.CanInstructOption.IsSet)
                 writer.WriteBoolean("canInstruct", kbStatus.CanInstructOption.Value!.Value);

@@ -44,6 +44,7 @@ type KbStatus struct {
 	Access *KbAccess `json:"access,omitempty"`
 	Instructions *KbInstructions `json:"instructions,omitempty"`
 	Policy *KbPolicy `json:"policy,omitempty"`
+	Catalog *KbCatalogSummary `json:"catalog,omitempty"`
 	// May this caller set the base's instructions (GET /v1/kb/{id} only).
 	CanInstruct *bool `json:"canInstruct,omitempty"`
 	Documents []KbDocument `json:"documents"`
@@ -659,6 +660,38 @@ func (o *KbStatus) SetPolicy(v KbPolicy) {
 	o.Policy = &v
 }
 
+// GetCatalog returns the Catalog field value if set, zero value otherwise.
+func (o *KbStatus) GetCatalog() KbCatalogSummary {
+	if o == nil || IsNil(o.Catalog) {
+		var ret KbCatalogSummary
+		return ret
+	}
+	return *o.Catalog
+}
+
+// GetCatalogOk returns a tuple with the Catalog field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *KbStatus) GetCatalogOk() (*KbCatalogSummary, bool) {
+	if o == nil || IsNil(o.Catalog) {
+		return nil, false
+	}
+	return o.Catalog, true
+}
+
+// HasCatalog returns a boolean if a field has been set.
+func (o *KbStatus) HasCatalog() bool {
+	if o != nil && !IsNil(o.Catalog) {
+		return true
+	}
+
+	return false
+}
+
+// SetCatalog gets a reference to the given KbCatalogSummary and assigns it to the Catalog field.
+func (o *KbStatus) SetCatalog(v KbCatalogSummary) {
+	o.Catalog = &v
+}
+
 // GetCanInstruct returns the CanInstruct field value if set, zero value otherwise.
 func (o *KbStatus) GetCanInstruct() bool {
 	if o == nil || IsNil(o.CanInstruct) {
@@ -865,6 +898,9 @@ func (o KbStatus) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Policy) {
 		toSerialize["policy"] = o.Policy
 	}
+	if !IsNil(o.Catalog) {
+		toSerialize["catalog"] = o.Catalog
+	}
 	if !IsNil(o.CanInstruct) {
 		toSerialize["canInstruct"] = o.CanInstruct
 	}
@@ -949,6 +985,7 @@ func (o *KbStatus) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "access")
 		delete(additionalProperties, "instructions")
 		delete(additionalProperties, "policy")
+		delete(additionalProperties, "catalog")
 		delete(additionalProperties, "canInstruct")
 		delete(additionalProperties, "documents")
 		delete(additionalProperties, "records")

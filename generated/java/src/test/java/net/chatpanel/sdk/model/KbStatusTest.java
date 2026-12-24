@@ -22,6 +22,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import net.chatpanel.sdk.model.KbAccess;
+import net.chatpanel.sdk.model.KbCatalogSummary;
 import net.chatpanel.sdk.model.KbDocument;
 import net.chatpanel.sdk.model.KbInstructions;
 import net.chatpanel.sdk.model.KbPolicy;
@@ -202,6 +203,14 @@ class KbStatusTest {
     @Test
     void policyTest() {
         // TODO: test policy
+    }
+
+    /**
+     * Test the property 'catalog'
+     */
+    @Test
+    void catalogTest() {
+        // TODO: test catalog
     }
 
     /**

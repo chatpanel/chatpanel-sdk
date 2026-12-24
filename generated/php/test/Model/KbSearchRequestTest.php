@@ -125,6 +125,15 @@ class KbSearchRequestTest extends TestCase
     }
 
     /**
+     * Test attribute "about"
+     */
+    public function testPropertyAbout()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "rerank"
      */
     public function testPropertyRerank()

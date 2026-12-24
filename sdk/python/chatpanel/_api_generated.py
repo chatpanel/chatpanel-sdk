@@ -139,6 +139,8 @@ OPERATIONS: Dict[str, Operation] = {
     "knowledge.mark": Operation(id="knowledge.mark", method="POST", path="/v1/kb/{id}/marks", auth="token", since="0.207.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.policy": Operation(id="knowledge.policy", method="GET", path="/v1/kb/{id}/policy", auth="open", since="0.207.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.setPolicy": Operation(id="knowledge.setPolicy", method="POST", path="/v1/kb/{id}/policy", auth="token", since="0.207.0", stream=None, path_params=("id",), query_params=()),
+    "knowledge.catalog": Operation(id="knowledge.catalog", method="GET", path="/v1/kb/{id}/catalog", auth="open", since="0.259.0", stream=None, path_params=("id",), query_params=()),
+    "knowledge.setCatalog": Operation(id="knowledge.setCatalog", method="POST", path="/v1/kb/{id}/catalog", auth="token", since="0.259.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.wholeGraph": Operation(id="knowledge.wholeGraph", method="GET", path="/v1/kb/{id}/graph", auth="open", since="0.147.0", stream=None, path_params=("id",), query_params=("limit",)),
     "knowledge.graph": Operation(id="knowledge.graph", method="POST", path="/v1/kb/{id}/graph", auth="open", since="0.101.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.notes": Operation(id="knowledge.notes", method="GET", path="/v1/kb/{id}/notes", auth="open", since="0.101.0", stream=None, path_params=("id",), query_params=()),
@@ -911,6 +913,14 @@ class KnowledgeApi:
     def set_policy(self, id: str, body: "T.KbPolicy", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbPolicyResponse":
         """Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it. — Requires the gateway token. Gateway 0.207.0+."""
         return self._rt.request(OPERATIONS["knowledge.setPolicy"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def catalog(self, id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbCatalogResponse":
+        """The facts this base is read for - its fields, the words documents use for each, what each is mistaken for. — Gateway 0.259.0+."""
+        return self._rt.request(OPERATIONS["knowledge.catalog"], path={"id": id}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def set_catalog(self, id: str, body: "T.KbCatalog", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbCatalogResponse":
+        """Keep a field catalog with the base; an empty object clears it. Write once what the documents are read for. `knowledge.extract` then needs no field list: it picks from the catalog by `groups`, `roles`, `core` or `only`. A search whose question names a field is searched in the words documents use for it too. `guide` is how to read, in plain words - a skill's instructions - for the whole catalog, a group or one field. — Requires the gateway token. Gateway 0.259.0+."""
+        return self._rt.request(OPERATIONS["knowledge.setCatalog"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
 
     def whole_graph(self, id: str, query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbWholeGraph":
         """The whole graph for a map — documents, sections, topics, notes and the top entities, the edges among them, the communities. The Library (`chap-library`, gateway 0.184.0) answers with everything it holds: the names its videos and the person's meetings, notes and chats share, and each of those things as an `items` row `near` the names it says. The person's records are there only for a caller who may read `/v1/history`; anyone else gets the videos. — Gateway 0.147.0+."""

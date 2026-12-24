@@ -35,7 +35,7 @@ use \ChatPanelSdk\ObjectSerializer;
  * KbExtractRequest Class Doc Comment
  *
  * @category Class
- * @description &#x60;schema&#x60; or &#x60;fields&#x60;, one of them.
+ * @description What to look for: &#x60;schema&#x60;, &#x60;fields&#x60; or &#x60;catalog&#x60;, one of them; with none, the catalog kept with the base (gateway 0.259.0+).
  * @package  ChatPanelSdk
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -60,6 +60,10 @@ class KbExtractRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'schema' => 'array<string,mixed>',
         'fields' => '\ChatPanelSdk\Model\KbExtractField[]',
+        'catalog' => '\ChatPanelSdk\Model\KbCatalog',
+        'groups' => 'string[]',
+        'roles' => 'string[]',
+        'core' => 'bool',
         'only' => 'string[]',
         'cases' => '\ChatPanelSdk\Model\KbExtractRequestCasesInner[]',
         'scope' => 'string',
@@ -87,6 +91,10 @@ class KbExtractRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'schema' => null,
         'fields' => null,
+        'catalog' => null,
+        'groups' => null,
+        'roles' => null,
+        'core' => null,
         'only' => null,
         'cases' => null,
         'scope' => null,
@@ -112,6 +120,10 @@ class KbExtractRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'schema' => false,
         'fields' => false,
+        'catalog' => false,
+        'groups' => false,
+        'roles' => false,
+        'core' => false,
         'only' => false,
         'cases' => false,
         'scope' => false,
@@ -217,6 +229,10 @@ class KbExtractRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'schema' => 'schema',
         'fields' => 'fields',
+        'catalog' => 'catalog',
+        'groups' => 'groups',
+        'roles' => 'roles',
+        'core' => 'core',
         'only' => 'only',
         'cases' => 'cases',
         'scope' => 'scope',
@@ -242,6 +258,10 @@ class KbExtractRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'schema' => 'setSchema',
         'fields' => 'setFields',
+        'catalog' => 'setCatalog',
+        'groups' => 'setGroups',
+        'roles' => 'setRoles',
+        'core' => 'setCore',
         'only' => 'setOnly',
         'cases' => 'setCases',
         'scope' => 'setScope',
@@ -267,6 +287,10 @@ class KbExtractRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'schema' => 'getSchema',
         'fields' => 'getFields',
+        'catalog' => 'getCatalog',
+        'groups' => 'getGroups',
+        'roles' => 'getRoles',
+        'core' => 'getCore',
         'only' => 'getOnly',
         'cases' => 'getCases',
         'scope' => 'getScope',
@@ -343,6 +367,10 @@ class KbExtractRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('schema', $data ?? [], null);
         $this->setIfExists('fields', $data ?? [], null);
+        $this->setIfExists('catalog', $data ?? [], null);
+        $this->setIfExists('groups', $data ?? [], null);
+        $this->setIfExists('roles', $data ?? [], null);
+        $this->setIfExists('core', $data ?? [], false);
         $this->setIfExists('only', $data ?? [], null);
         $this->setIfExists('cases', $data ?? [], null);
         $this->setIfExists('scope', $data ?? [], null);
@@ -471,7 +499,7 @@ class KbExtractRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets schema
      *
-     * @param array<string,mixed>|null $schema Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use) and `x-same-as` (the path of the field it repeats) are read too.
+     * @param array<string,mixed>|null $schema Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too.
      *
      * @return self
      */
@@ -511,6 +539,114 @@ class KbExtractRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('invalid value for $fields when calling KbExtractRequest., number of items must be less than or equal to 5000.');
         }
         $this->container['fields'] = $fields;
+
+        return $this;
+    }
+
+    /**
+     * Gets catalog
+     *
+     * @return \ChatPanelSdk\Model\KbCatalog|null
+     */
+    public function getCatalog()
+    {
+        return $this->container['catalog'];
+    }
+
+    /**
+     * Sets catalog
+     *
+     * @param \ChatPanelSdk\Model\KbCatalog|null $catalog catalog
+     *
+     * @return self
+     */
+    public function setCatalog($catalog)
+    {
+        if (is_null($catalog)) {
+            throw new \InvalidArgumentException('non-nullable catalog cannot be null');
+        }
+        $this->container['catalog'] = $catalog;
+
+        return $this;
+    }
+
+    /**
+     * Gets groups
+     *
+     * @return string[]|null
+     */
+    public function getGroups()
+    {
+        return $this->container['groups'];
+    }
+
+    /**
+     * Sets groups
+     *
+     * @param string[]|null $groups From a catalog: only the fields of these groups.
+     *
+     * @return self
+     */
+    public function setGroups($groups)
+    {
+        if (is_null($groups)) {
+            throw new \InvalidArgumentException('non-nullable groups cannot be null');
+        }
+        $this->container['groups'] = $groups;
+
+        return $this;
+    }
+
+    /**
+     * Gets roles
+     *
+     * @return string[]|null
+     */
+    public function getRoles()
+    {
+        return $this->container['roles'];
+    }
+
+    /**
+     * Sets roles
+     *
+     * @param string[]|null $roles From a catalog: only the fields these roles read.
+     *
+     * @return self
+     */
+    public function setRoles($roles)
+    {
+        if (is_null($roles)) {
+            throw new \InvalidArgumentException('non-nullable roles cannot be null');
+        }
+        $this->container['roles'] = $roles;
+
+        return $this;
+    }
+
+    /**
+     * Gets core
+     *
+     * @return bool|null
+     */
+    public function getCore()
+    {
+        return $this->container['core'];
+    }
+
+    /**
+     * Sets core
+     *
+     * @param bool|null $core From a catalog: only the ones marked `core`.
+     *
+     * @return self
+     */
+    public function setCore($core)
+    {
+        if (is_null($core)) {
+            throw new \InvalidArgumentException('non-nullable core cannot be null');
+        }
+        $this->container['core'] = $core;
 
         return $this;
     }

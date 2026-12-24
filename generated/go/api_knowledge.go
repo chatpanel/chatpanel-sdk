@@ -64,6 +64,19 @@ the embedder's model is on disk (`embedded` says how many); the report is rewrit
 	KnowledgeAddExecute(r ApiKnowledgeAddRequest) (*KbAddResponse, *http.Response, error)
 
 	/*
+	KnowledgeCatalog The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The base id.
+	@return ApiKnowledgeCatalogRequest
+	*/
+	KnowledgeCatalog(ctx context.Context, id string) ApiKnowledgeCatalogRequest
+
+	// KnowledgeCatalogExecute executes the request
+	//  @return KbCatalogResponse
+	KnowledgeCatalogExecute(r ApiKnowledgeCatalogRequest) (*KbCatalogResponse, *http.Response, error)
+
+	/*
 	KnowledgeChanges What is new in a base since a day — the statements that changed — and which fields to ask again.
 
 	Compared by code, no model: each document added `since` against the version before it (reworded
@@ -548,6 +561,25 @@ or names it. `GET /v1/kb` lists only those; a base not granted reads as 404 to t
 	KnowledgeSetAccessExecute(r ApiKnowledgeSetAccessRequest) (*KbAccessResponse, *http.Response, error)
 
 	/*
+	KnowledgeSetCatalog Keep a field catalog with the base; an empty object clears it.
+
+	Write once what the documents are read for. `knowledge.extract` then needs no field list: it
+picks from the catalog by `groups`, `roles`, `core` or `only`. A search whose question names a
+field is searched in the words documents use for it too. `guide` is how to read, in plain
+words - a skill's instructions - for the whole catalog, a group or one field.
+
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The base id.
+	@return ApiKnowledgeSetCatalogRequest
+	*/
+	KnowledgeSetCatalog(ctx context.Context, id string) ApiKnowledgeSetCatalogRequest
+
+	// KnowledgeSetCatalogExecute executes the request
+	//  @return KbCatalogResponse
+	KnowledgeSetCatalogExecute(r ApiKnowledgeSetCatalogRequest) (*KbCatalogResponse, *http.Response, error)
+
+	/*
 	KnowledgeSetInstructions Set a base's instructions — the administrator's act (this gateway's token).
 
 	Either part may be sent alone: `text` ('' clears it, at most 4000 characters) and `personal` (`allow`, the
@@ -927,6 +959,117 @@ func (a *KnowledgeAPIService) KnowledgeAddExecute(r ApiKnowledgeAddRequest) (*Kb
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 502 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiKnowledgeCatalogRequest struct {
+	ctx context.Context
+	ApiService KnowledgeAPI
+	id string
+}
+
+func (r ApiKnowledgeCatalogRequest) Execute() (*KbCatalogResponse, *http.Response, error) {
+	return r.ApiService.KnowledgeCatalogExecute(r)
+}
+
+/*
+KnowledgeCatalog The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id The base id.
+ @return ApiKnowledgeCatalogRequest
+*/
+func (a *KnowledgeAPIService) KnowledgeCatalog(ctx context.Context, id string) ApiKnowledgeCatalogRequest {
+	return ApiKnowledgeCatalogRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return KbCatalogResponse
+func (a *KnowledgeAPIService) KnowledgeCatalogExecute(r ApiKnowledgeCatalogRequest) (*KbCatalogResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *KbCatalogResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "KnowledgeAPIService.KnowledgeCatalog")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/kb/{id}/catalog"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
 			var v ErrorResponse
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -4752,6 +4895,170 @@ func (a *KnowledgeAPIService) KnowledgeSetAccessExecute(r ApiKnowledgeSetAccessR
 	}
 	// body params
 	localVarPostBody = r.kbAccessRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["tokenHeader"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["X-ChatPanel-Token"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiKnowledgeSetCatalogRequest struct {
+	ctx context.Context
+	ApiService KnowledgeAPI
+	id string
+	kbCatalog *KbCatalog
+}
+
+func (r ApiKnowledgeSetCatalogRequest) KbCatalog(kbCatalog KbCatalog) ApiKnowledgeSetCatalogRequest {
+	r.kbCatalog = &kbCatalog
+	return r
+}
+
+func (r ApiKnowledgeSetCatalogRequest) Execute() (*KbCatalogResponse, *http.Response, error) {
+	return r.ApiService.KnowledgeSetCatalogExecute(r)
+}
+
+/*
+KnowledgeSetCatalog Keep a field catalog with the base; an empty object clears it.
+
+Write once what the documents are read for. `knowledge.extract` then needs no field list: it
+picks from the catalog by `groups`, `roles`, `core` or `only`. A search whose question names a
+field is searched in the words documents use for it too. `guide` is how to read, in plain
+words - a skill's instructions - for the whole catalog, a group or one field.
+
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id The base id.
+ @return ApiKnowledgeSetCatalogRequest
+*/
+func (a *KnowledgeAPIService) KnowledgeSetCatalog(ctx context.Context, id string) ApiKnowledgeSetCatalogRequest {
+	return ApiKnowledgeSetCatalogRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return KbCatalogResponse
+func (a *KnowledgeAPIService) KnowledgeSetCatalogExecute(r ApiKnowledgeSetCatalogRequest) (*KbCatalogResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *KbCatalogResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "KnowledgeAPIService.KnowledgeSetCatalog")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/kb/{id}/catalog"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.kbCatalog == nil {
+		return localVarReturnValue, nil, reportError("kbCatalog is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.kbCatalog
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

@@ -254,6 +254,8 @@ namespace ChatPanel.Sdk.Client
                 return KbCardHealthInner.SeverityEnumToJsonValue(kbCardHealthInnerSeverityEnum);
             if (obj is KbCardTeamFreshness.StateEnum kbCardTeamFreshnessStateEnum)
                 return KbCardTeamFreshness.StateEnumToJsonValue(kbCardTeamFreshnessStateEnum);
+            if (obj is KbCatalogField.TypeEnum kbCatalogFieldTypeEnum)
+                return KbCatalogField.TypeEnumToJsonValue(kbCatalogFieldTypeEnum);
             if (obj is KbCellCite.HowEnum kbCellCiteHowEnum)
                 return KbCellCite.HowEnumToJsonValue(kbCellCiteHowEnum);
             if (obj is KbChangesDocumentsInner.IsEnum kbChangesDocumentsInnerIsEnum)

@@ -72,6 +72,42 @@ namespace ChatPanel.Sdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Catalog'
+        /// </summary>
+        [Fact]
+        public void CatalogTest()
+        {
+            // TODO unit test for the property 'Catalog'
+        }
+
+        /// <summary>
+        /// Test the property 'Groups'
+        /// </summary>
+        [Fact]
+        public void GroupsTest()
+        {
+            // TODO unit test for the property 'Groups'
+        }
+
+        /// <summary>
+        /// Test the property 'Roles'
+        /// </summary>
+        [Fact]
+        public void RolesTest()
+        {
+            // TODO unit test for the property 'Roles'
+        }
+
+        /// <summary>
+        /// Test the property 'Core'
+        /// </summary>
+        [Fact]
+        public void CoreTest()
+        {
+            // TODO unit test for the property 'Core'
+        }
+
+        /// <summary>
         /// Test the property 'Only'
         /// </summary>
         [Fact]

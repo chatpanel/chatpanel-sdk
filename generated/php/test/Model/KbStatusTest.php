@@ -260,6 +260,15 @@ class KbStatusTest extends TestCase
     }
 
     /**
+     * Test attribute "catalog"
+     */
+    public function testPropertyCatalog()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "can_instruct"
      */
     public function testPropertyCanInstruct()

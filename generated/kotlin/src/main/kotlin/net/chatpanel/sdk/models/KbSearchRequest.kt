@@ -36,7 +36,8 @@ import com.squareup.moshi.JsonClass
  * @param limit 
  * @param hops Graph expansion of the best hits; 0 = off.
  * @param docs Only these documents.
- * @param queries The caller's own phrasings, searched too.
+ * @param queries The caller's own phrasings, searched too (a gateway before 0.259.0 reads the first 6).
+ * @param about Only passages that name one of these - a model, a plan, a part number - by itself, in a range (`C-4 through C-9`) or as its family.
  * @param rerank `false`: skip the reranker.
  * @param tables Give each table passage its `table`, cell by cell, to draw it. `GET …/passages/{pid}` always has it.
  * @param count Words to count in every passage, not only the best. One with a capital or a figure is matched as written, any other in either case.
@@ -63,9 +64,13 @@ data class KbSearchRequest (
     @Json(name = "docs")
     val docs: kotlin.collections.List<kotlin.String>? = null,
 
-    /* The caller's own phrasings, searched too. */
+    /* The caller's own phrasings, searched too (a gateway before 0.259.0 reads the first 6). */
     @Json(name = "queries")
     val queries: kotlin.collections.List<kotlin.String>? = null,
+
+    /* Only passages that name one of these - a model, a plan, a part number - by itself, in a range (`C-4 through C-9`) or as its family. */
+    @Json(name = "about")
+    val about: kotlin.collections.List<kotlin.String>? = null,
 
     /* `false`: skip the reranker. */
     @Json(name = "rerank")

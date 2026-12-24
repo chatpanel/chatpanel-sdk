@@ -43,6 +43,7 @@ import net.chatpanel.sdk.ApiClient;
   KbSearchRequest.JSON_PROPERTY_HOPS,
   KbSearchRequest.JSON_PROPERTY_DOCS,
   KbSearchRequest.JSON_PROPERTY_QUERIES,
+  KbSearchRequest.JSON_PROPERTY_ABOUT,
   KbSearchRequest.JSON_PROPERTY_RERANK,
   KbSearchRequest.JSON_PROPERTY_TABLES,
   KbSearchRequest.JSON_PROPERTY_COUNT,
@@ -72,6 +73,10 @@ public class KbSearchRequest {
   public static final String JSON_PROPERTY_QUERIES = "queries";
   @jakarta.annotation.Nullable
   private List<String> queries = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_ABOUT = "about";
+  @jakarta.annotation.Nullable
+  private List<String> about = new ArrayList<>();
 
   public static final String JSON_PROPERTY_RERANK = "rerank";
   @jakarta.annotation.Nullable
@@ -226,7 +231,7 @@ public class KbSearchRequest {
   }
 
   /**
-   * The caller&#39;s own phrasings, searched too.
+   * The caller&#39;s own phrasings, searched too (a gateway before 0.259.0 reads the first 6).
    * @return queries
    */
   @jakarta.annotation.Nullable
@@ -241,6 +246,38 @@ public class KbSearchRequest {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setQueries(@jakarta.annotation.Nullable List<String> queries) {
     this.queries = queries;
+  }
+
+
+  public KbSearchRequest about(@jakarta.annotation.Nullable List<String> about) {
+    this.about = about;
+    return this;
+  }
+
+  public KbSearchRequest addAboutItem(String aboutItem) {
+    if (this.about == null) {
+      this.about = new ArrayList<>();
+    }
+    this.about.add(aboutItem);
+    return this;
+  }
+
+  /**
+   * Only passages that name one of these - a model, a plan, a part number - by itself, in a range (&#x60;C-4 through C-9&#x60;) or as its family.
+   * @return about
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_ABOUT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getAbout() {
+    return about;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_ABOUT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAbout(@jakarta.annotation.Nullable List<String> about) {
+    this.about = about;
   }
 
 
@@ -454,6 +491,7 @@ public class KbSearchRequest {
         Objects.equals(this.hops, kbSearchRequest.hops) &&
         Objects.equals(this.docs, kbSearchRequest.docs) &&
         Objects.equals(this.queries, kbSearchRequest.queries) &&
+        Objects.equals(this.about, kbSearchRequest.about) &&
         Objects.equals(this.rerank, kbSearchRequest.rerank) &&
         Objects.equals(this.tables, kbSearchRequest.tables) &&
         Objects.equals(this.count, kbSearchRequest.count) &&
@@ -465,7 +503,7 @@ public class KbSearchRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(query, limit, hops, docs, queries, rerank, tables, count, budgetMs, filters, prefer, exclude);
+    return Objects.hash(query, limit, hops, docs, queries, about, rerank, tables, count, budgetMs, filters, prefer, exclude);
   }
 
   @Override
@@ -477,6 +515,7 @@ public class KbSearchRequest {
     sb.append("    hops: ").append(toIndentedString(hops)).append("\n");
     sb.append("    docs: ").append(toIndentedString(docs)).append("\n");
     sb.append("    queries: ").append(toIndentedString(queries)).append("\n");
+    sb.append("    about: ").append(toIndentedString(about)).append("\n");
     sb.append("    rerank: ").append(toIndentedString(rerank)).append("\n");
     sb.append("    tables: ").append(toIndentedString(tables)).append("\n");
     sb.append("    count: ").append(toIndentedString(count)).append("\n");
@@ -558,6 +597,15 @@ public class KbSearchRequest {
         joiner.add(String.format(java.util.Locale.ROOT, "%squeries%s%s=%s", prefix, suffix,
             "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
             ApiClient.urlEncode(ApiClient.valueToString(getQueries().get(i)))));
+      }
+    }
+
+    // add `about` to the URL query string
+    if (getAbout() != null) {
+      for (int i = 0; i < getAbout().size(); i++) {
+        joiner.add(String.format(java.util.Locale.ROOT, "%sabout%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getAbout().get(i)))));
       }
     }
 

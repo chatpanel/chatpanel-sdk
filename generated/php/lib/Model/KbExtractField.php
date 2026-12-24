@@ -68,6 +68,8 @@ class KbExtractField implements ModelInterface, ArrayAccess, \JsonSerializable
         'max' => 'float',
         'unit' => 'string',
         'terms' => 'string[]',
+        'avoid' => 'string[]',
+        'guide' => 'string',
         'same_as' => 'string'
     ];
 
@@ -90,6 +92,8 @@ class KbExtractField implements ModelInterface, ArrayAccess, \JsonSerializable
         'max' => null,
         'unit' => null,
         'terms' => null,
+        'avoid' => null,
+        'guide' => null,
         'same_as' => null
     ];
 
@@ -110,6 +114,8 @@ class KbExtractField implements ModelInterface, ArrayAccess, \JsonSerializable
         'max' => false,
         'unit' => false,
         'terms' => false,
+        'avoid' => false,
+        'guide' => false,
         'same_as' => false
     ];
 
@@ -210,6 +216,8 @@ class KbExtractField implements ModelInterface, ArrayAccess, \JsonSerializable
         'max' => 'max',
         'unit' => 'unit',
         'terms' => 'terms',
+        'avoid' => 'avoid',
+        'guide' => 'guide',
         'same_as' => 'sameAs'
     ];
 
@@ -230,6 +238,8 @@ class KbExtractField implements ModelInterface, ArrayAccess, \JsonSerializable
         'max' => 'setMax',
         'unit' => 'setUnit',
         'terms' => 'setTerms',
+        'avoid' => 'setAvoid',
+        'guide' => 'setGuide',
         'same_as' => 'setSameAs'
     ];
 
@@ -250,6 +260,8 @@ class KbExtractField implements ModelInterface, ArrayAccess, \JsonSerializable
         'max' => 'getMax',
         'unit' => 'getUnit',
         'terms' => 'getTerms',
+        'avoid' => 'getAvoid',
+        'guide' => 'getGuide',
         'same_as' => 'getSameAs'
     ];
 
@@ -344,6 +356,8 @@ class KbExtractField implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('max', $data ?? [], null);
         $this->setIfExists('unit', $data ?? [], null);
         $this->setIfExists('terms', $data ?? [], null);
+        $this->setIfExists('avoid', $data ?? [], null);
+        $this->setIfExists('guide', $data ?? [], null);
         $this->setIfExists('same_as', $data ?? [], null);
     }
 
@@ -390,8 +404,16 @@ class KbExtractField implements ModelInterface, ArrayAccess, \JsonSerializable
             );
         }
 
-        if (!is_null($this->container['terms']) && (count($this->container['terms']) > 12)) {
-            $invalidProperties[] = "invalid value for 'terms', number of items must be less than or equal to 12.";
+        if (!is_null($this->container['terms']) && (count($this->container['terms']) > 24)) {
+            $invalidProperties[] = "invalid value for 'terms', number of items must be less than or equal to 24.";
+        }
+
+        if (!is_null($this->container['avoid']) && (count($this->container['avoid']) > 12)) {
+            $invalidProperties[] = "invalid value for 'avoid', number of items must be less than or equal to 12.";
+        }
+
+        if (!is_null($this->container['guide']) && (mb_strlen($this->container['guide']) > 8000)) {
+            $invalidProperties[] = "invalid value for 'guide', the character length must be smaller than or equal to 8000.";
         }
 
         return $invalidProperties;
@@ -706,7 +728,7 @@ class KbExtractField implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets terms
      *
-     * @param string[]|null $terms Other words documents use for it.
+     * @param string[]|null $terms Other words documents use for it: the first 15 are searched.
      *
      * @return self
      */
@@ -715,10 +737,71 @@ class KbExtractField implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($terms)) {
             throw new \InvalidArgumentException('non-nullable terms cannot be null');
         }
-        if ((count($terms) > 12)) {
-            throw new \InvalidArgumentException('invalid value for $terms when calling KbExtractField., number of items must be less than or equal to 12.');
+        if ((count($terms) > 24)) {
+            throw new \InvalidArgumentException('invalid value for $terms when calling KbExtractField., number of items must be less than or equal to 24.');
         }
         $this->container['terms'] = $terms;
+
+        return $this;
+    }
+
+    /**
+     * Gets avoid
+     *
+     * @return string[]|null
+     */
+    public function getAvoid()
+    {
+        return $this->container['avoid'];
+    }
+
+    /**
+     * Sets avoid
+     *
+     * @param string[]|null $avoid What it is mistaken for: told to the model, never searched.
+     *
+     * @return self
+     */
+    public function setAvoid($avoid)
+    {
+        if (is_null($avoid)) {
+            throw new \InvalidArgumentException('non-nullable avoid cannot be null');
+        }
+        if ((count($avoid) > 12)) {
+            throw new \InvalidArgumentException('invalid value for $avoid when calling KbExtractField., number of items must be less than or equal to 12.');
+        }
+        $this->container['avoid'] = $avoid;
+
+        return $this;
+    }
+
+    /**
+     * Gets guide
+     *
+     * @return string|null
+     */
+    public function getGuide()
+    {
+        return $this->container['guide'];
+    }
+
+    /**
+     * Sets guide
+     *
+     * @param string|null $guide How to read it, in plain words: told to the model.
+     *
+     * @return self
+     */
+    public function setGuide($guide)
+    {
+        if (is_null($guide)) {
+            throw new \InvalidArgumentException('non-nullable guide cannot be null');
+        }
+        if ((mb_strlen($guide) > 8000)) {
+            throw new \InvalidArgumentException('invalid length for $guide when calling KbExtractField., must be smaller than or equal to 8000.');
+        }
+
+        $this->container['guide'] = $guide;
 
         return $this;
     }

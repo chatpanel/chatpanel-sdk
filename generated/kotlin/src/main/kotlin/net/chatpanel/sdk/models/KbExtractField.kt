@@ -40,7 +40,9 @@ import com.squareup.moshi.JsonClass
  * @param min 
  * @param max 
  * @param unit 
- * @param terms Other words documents use for it.
+ * @param terms Other words documents use for it: the first 15 are searched.
+ * @param avoid What it is mistaken for: told to the model, never searched.
+ * @param guide How to read it, in plain words: told to the model.
  * @param sameAs The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+).
  */
 
@@ -81,9 +83,17 @@ data class KbExtractField (
     @Json(name = "unit")
     val unit: kotlin.String? = null,
 
-    /* Other words documents use for it. */
+    /* Other words documents use for it: the first 15 are searched. */
     @Json(name = "terms")
     val terms: kotlin.collections.List<kotlin.String>? = null,
+
+    /* What it is mistaken for: told to the model, never searched. */
+    @Json(name = "avoid")
+    val avoid: kotlin.collections.List<kotlin.String>? = null,
+
+    /* How to read it, in plain words: told to the model. */
+    @Json(name = "guide")
+    val guide: kotlin.String? = null,
 
     /* The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+). */
     @Json(name = "sameAs")

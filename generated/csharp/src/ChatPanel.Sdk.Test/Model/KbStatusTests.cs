@@ -243,6 +243,15 @@ namespace ChatPanel.Sdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'Catalog'
+        /// </summary>
+        [Fact]
+        public void CatalogTest()
+        {
+            // TODO unit test for the property 'Catalog'
+        }
+
+        /// <summary>
         /// Test the property 'CanInstruct'
         /// </summary>
         [Fact]

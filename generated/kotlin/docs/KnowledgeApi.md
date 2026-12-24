@@ -6,6 +6,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | ------------- | ------------- | ------------- |
 | [**knowledgeAccess**](KnowledgeApi.md#knowledgeAccess) | **GET** /v1/kb/{id}/access | Who may use a base — every agent, or the ones named. |
 | [**knowledgeAdd**](KnowledgeApi.md#knowledgeAdd) | **POST** /v1/kb/{id}/documents | Add a document — bytes, a path on this machine, a URL, or text — and index it. |
+| [**knowledgeCatalog**](KnowledgeApi.md#knowledgeCatalog) | **GET** /v1/kb/{id}/catalog | The facts this base is read for - its fields, the words documents use for each, what each is mistaken for. |
 | [**knowledgeChanges**](KnowledgeApi.md#knowledgeChanges) | **POST** /v1/kb/{id}/changes | What is new in a base since a day — the statements that changed — and which fields to ask again. |
 | [**knowledgeCreate**](KnowledgeApi.md#knowledgeCreate) | **POST** /v1/kb | Create a knowledge base (or return the one with that id). |
 | [**knowledgeDelete**](KnowledgeApi.md#knowledgeDelete) | **DELETE** /v1/kb/{id} | Delete a base and its folder. |
@@ -34,6 +35,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**knowledgeScore**](KnowledgeApi.md#knowledgeScore) | **POST** /v1/kb/{id}/score | Score an extraction against known answers, and name the stage that lost each one. |
 | [**knowledgeSearch**](KnowledgeApi.md#knowledgeSearch) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation. |
 | [**knowledgeSetAccess**](KnowledgeApi.md#knowledgeSetAccess) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act. |
+| [**knowledgeSetCatalog**](KnowledgeApi.md#knowledgeSetCatalog) | **POST** /v1/kb/{id}/catalog | Keep a field catalog with the base; an empty object clears it. |
 | [**knowledgeSetInstructions**](KnowledgeApi.md#knowledgeSetInstructions) | **POST** /v1/kb/{id}/instructions | Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token). |
 | [**knowledgeSetPolicy**](KnowledgeApi.md#knowledgeSetPolicy) | **POST** /v1/kb/{id}/policy | Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it. |
 | [**knowledgeStatus**](KnowledgeApi.md#knowledgeStatus) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections. |
@@ -148,6 +150,58 @@ apiInstance.accessTokenProvider = { "" }
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a id="knowledgeCatalog"></a>
+# **knowledgeCatalog**
+> KbCatalogResponse knowledgeCatalog(id)
+
+The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = KnowledgeApi()
+val id : kotlin.String = id_example // kotlin.String | The base id.
+try {
+    val result : KbCatalogResponse = apiInstance.knowledgeCatalog(id)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling KnowledgeApi#knowledgeCatalog")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling KnowledgeApi#knowledgeCatalog")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **kotlin.String**| The base id. | |
+
+### Return type
+
+[**KbCatalogResponse**](KbCatalogResponse.md)
+
+### Authorization
+
+
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 <a id="knowledgeChanges"></a>
@@ -1689,6 +1743,65 @@ try {
 ### Return type
 
 [**KbAccessResponse**](KbAccessResponse.md)
+
+### Authorization
+
+
+Configure tokenHeader:
+    ApiClient.apiKey["X-ChatPanel-Token"] = ""
+    ApiClient.apiKeyPrefix["X-ChatPanel-Token"] = ""
+Configure gatewayToken statically:
+```kotlin
+ApiClient.accessToken = ""
+```
+Configure gatewayToken dynamically:
+```kotlin
+apiInstance.accessTokenProvider = { "" }
+```
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+<a id="knowledgeSetCatalog"></a>
+# **knowledgeSetCatalog**
+> KbCatalogResponse knowledgeSetCatalog(id, kbCatalog)
+
+Keep a field catalog with the base; an empty object clears it.
+
+Write once what the documents are read for. &#x60;knowledge.extract&#x60; then needs no field list: it picks from the catalog by &#x60;groups&#x60;, &#x60;roles&#x60;, &#x60;core&#x60; or &#x60;only&#x60;. A search whose question names a field is searched in the words documents use for it too. &#x60;guide&#x60; is how to read, in plain words - a skill&#39;s instructions - for the whole catalog, a group or one field. 
+
+### Example
+```kotlin
+// Import classes:
+//import net.chatpanel.sdk.infrastructure.*
+//import net.chatpanel.sdk.models.*
+
+val apiInstance = KnowledgeApi()
+val id : kotlin.String = id_example // kotlin.String | The base id.
+val kbCatalog : KbCatalog =  // KbCatalog | 
+try {
+    val result : KbCatalogResponse = apiInstance.knowledgeSetCatalog(id, kbCatalog)
+    println(result)
+} catch (e: ClientException) {
+    println("4xx response calling KnowledgeApi#knowledgeSetCatalog")
+    e.printStackTrace()
+} catch (e: ServerException) {
+    println("5xx response calling KnowledgeApi#knowledgeSetCatalog")
+    e.printStackTrace()
+}
+```
+
+### Parameters
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **kotlin.String**| The base id. | |
+| **kbCatalog** | [**KbCatalog**](KbCatalog.md)|  | |
+
+### Return type
+
+[**KbCatalogResponse**](KbCatalogResponse.md)
 
 ### Authorization
 

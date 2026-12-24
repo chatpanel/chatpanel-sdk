@@ -28,6 +28,7 @@ import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.KbStatus
 import net.chatpanel.sdk.models.KbAccess
+import net.chatpanel.sdk.models.KbCatalogSummary
 import net.chatpanel.sdk.models.KbDocument
 import net.chatpanel.sdk.models.KbInstructions
 import net.chatpanel.sdk.models.KbPolicy
@@ -162,6 +163,12 @@ class KbStatusTest : ShouldSpec() {
         should("test policy") {
             // uncomment below to test the property
             //modelInstance.policy shouldBe ("TODO")
+        }
+
+        // to test the property `catalog`
+        should("test catalog") {
+            // uncomment below to test the property
+            //modelInstance.catalog shouldBe ("TODO")
         }
 
         // to test the property `canInstruct` - May this caller set the base's instructions (GET /v1/kb/{id} only).

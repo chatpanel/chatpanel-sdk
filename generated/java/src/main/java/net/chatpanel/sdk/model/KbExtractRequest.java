@@ -29,6 +29,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import net.chatpanel.sdk.model.KbCatalog;
 import net.chatpanel.sdk.model.KbExtractField;
 import net.chatpanel.sdk.model.KbExtractRequestCasesInner;
 import net.chatpanel.sdk.model.KbExtractRequestSteps;
@@ -39,11 +40,15 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 import net.chatpanel.sdk.ApiClient;
 /**
- * &#x60;schema&#x60; or &#x60;fields&#x60;, one of them.
+ * What to look for: &#x60;schema&#x60;, &#x60;fields&#x60; or &#x60;catalog&#x60;, one of them; with none, the catalog kept with the base (gateway 0.259.0+).
  */
 @JsonPropertyOrder({
   KbExtractRequest.JSON_PROPERTY_SCHEMA,
   KbExtractRequest.JSON_PROPERTY_FIELDS,
+  KbExtractRequest.JSON_PROPERTY_CATALOG,
+  KbExtractRequest.JSON_PROPERTY_GROUPS,
+  KbExtractRequest.JSON_PROPERTY_ROLES,
+  KbExtractRequest.JSON_PROPERTY_CORE,
   KbExtractRequest.JSON_PROPERTY_ONLY,
   KbExtractRequest.JSON_PROPERTY_CASES,
   KbExtractRequest.JSON_PROPERTY_SCOPE,
@@ -69,6 +74,22 @@ public class KbExtractRequest {
   public static final String JSON_PROPERTY_FIELDS = "fields";
   @jakarta.annotation.Nullable
   private List<KbExtractField> fields = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_CATALOG = "catalog";
+  @jakarta.annotation.Nullable
+  private KbCatalog catalog;
+
+  public static final String JSON_PROPERTY_GROUPS = "groups";
+  @jakarta.annotation.Nullable
+  private List<String> groups = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_ROLES = "roles";
+  @jakarta.annotation.Nullable
+  private List<String> roles = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_CORE = "core";
+  @jakarta.annotation.Nullable
+  private Boolean core = false;
 
   public static final String JSON_PROPERTY_ONLY = "only";
   @jakarta.annotation.Nullable
@@ -147,7 +168,7 @@ public class KbExtractRequest {
   }
 
   /**
-   * Any JSON Schema; its leaves are the fields, each &#x60;id&#x60; its path (&#x60;fees[].amount&#x60;). &#x60;x-unit&#x60;, &#x60;x-terms&#x60; (the words documents use) and &#x60;x-same-as&#x60; (the path of the field it repeats) are read too.
+   * Any JSON Schema; its leaves are the fields, each &#x60;id&#x60; its path (&#x60;fees[].amount&#x60;). &#x60;x-unit&#x60;, &#x60;x-terms&#x60; (the words documents use), &#x60;x-avoid&#x60; (what it is mistaken for), &#x60;x-guide&#x60; (how to read it) and &#x60;x-same-as&#x60; (the path of the field it repeats) are read too.
    * @return schema
    */
   @jakarta.annotation.Nullable
@@ -194,6 +215,118 @@ public class KbExtractRequest {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setFields(@jakarta.annotation.Nullable List<KbExtractField> fields) {
     this.fields = fields;
+  }
+
+
+  public KbExtractRequest catalog(@jakarta.annotation.Nullable KbCatalog catalog) {
+    this.catalog = catalog;
+    return this;
+  }
+
+  /**
+   * Get catalog
+   * @return catalog
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_CATALOG, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public KbCatalog getCatalog() {
+    return catalog;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_CATALOG, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setCatalog(@jakarta.annotation.Nullable KbCatalog catalog) {
+    this.catalog = catalog;
+  }
+
+
+  public KbExtractRequest groups(@jakarta.annotation.Nullable List<String> groups) {
+    this.groups = groups;
+    return this;
+  }
+
+  public KbExtractRequest addGroupsItem(String groupsItem) {
+    if (this.groups == null) {
+      this.groups = new ArrayList<>();
+    }
+    this.groups.add(groupsItem);
+    return this;
+  }
+
+  /**
+   * From a catalog: only the fields of these groups.
+   * @return groups
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_GROUPS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getGroups() {
+    return groups;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_GROUPS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setGroups(@jakarta.annotation.Nullable List<String> groups) {
+    this.groups = groups;
+  }
+
+
+  public KbExtractRequest roles(@jakarta.annotation.Nullable List<String> roles) {
+    this.roles = roles;
+    return this;
+  }
+
+  public KbExtractRequest addRolesItem(String rolesItem) {
+    if (this.roles == null) {
+      this.roles = new ArrayList<>();
+    }
+    this.roles.add(rolesItem);
+    return this;
+  }
+
+  /**
+   * From a catalog: only the fields these roles read.
+   * @return roles
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_ROLES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getRoles() {
+    return roles;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_ROLES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setRoles(@jakarta.annotation.Nullable List<String> roles) {
+    this.roles = roles;
+  }
+
+
+  public KbExtractRequest core(@jakarta.annotation.Nullable Boolean core) {
+    this.core = core;
+    return this;
+  }
+
+  /**
+   * From a catalog: only the ones marked &#x60;core&#x60;.
+   * @return core
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_CORE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getCore() {
+    return core;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_CORE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setCore(@jakarta.annotation.Nullable Boolean core) {
+    this.core = core;
   }
 
 
@@ -619,6 +752,10 @@ public class KbExtractRequest {
     KbExtractRequest kbExtractRequest = (KbExtractRequest) o;
     return Objects.equals(this.schema, kbExtractRequest.schema) &&
         Objects.equals(this.fields, kbExtractRequest.fields) &&
+        Objects.equals(this.catalog, kbExtractRequest.catalog) &&
+        Objects.equals(this.groups, kbExtractRequest.groups) &&
+        Objects.equals(this.roles, kbExtractRequest.roles) &&
+        Objects.equals(this.core, kbExtractRequest.core) &&
         Objects.equals(this.only, kbExtractRequest.only) &&
         Objects.equals(this.cases, kbExtractRequest.cases) &&
         Objects.equals(this.scope, kbExtractRequest.scope) &&
@@ -638,7 +775,7 @@ public class KbExtractRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(schema, fields, only, cases, scope, model, steps, stream, checkModel, docs, filters, prefer, passages, seek, follow, refWords, parallel);
+    return Objects.hash(schema, fields, catalog, groups, roles, core, only, cases, scope, model, steps, stream, checkModel, docs, filters, prefer, passages, seek, follow, refWords, parallel);
   }
 
   @Override
@@ -647,6 +784,10 @@ public class KbExtractRequest {
     sb.append("class KbExtractRequest {\n");
     sb.append("    schema: ").append(toIndentedString(schema)).append("\n");
     sb.append("    fields: ").append(toIndentedString(fields)).append("\n");
+    sb.append("    catalog: ").append(toIndentedString(catalog)).append("\n");
+    sb.append("    groups: ").append(toIndentedString(groups)).append("\n");
+    sb.append("    roles: ").append(toIndentedString(roles)).append("\n");
+    sb.append("    core: ").append(toIndentedString(core)).append("\n");
     sb.append("    only: ").append(toIndentedString(only)).append("\n");
     sb.append("    cases: ").append(toIndentedString(cases)).append("\n");
     sb.append("    scope: ").append(toIndentedString(scope)).append("\n");
@@ -723,6 +864,34 @@ public class KbExtractRequest {
           "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix))));
         }
       }
+    }
+
+    // add `catalog` to the URL query string
+    if (getCatalog() != null) {
+      joiner.add(getCatalog().toUrlQueryString(prefix + "catalog" + suffix));
+    }
+
+    // add `groups` to the URL query string
+    if (getGroups() != null) {
+      for (int i = 0; i < getGroups().size(); i++) {
+        joiner.add(String.format(java.util.Locale.ROOT, "%sgroups%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getGroups().get(i)))));
+      }
+    }
+
+    // add `roles` to the URL query string
+    if (getRoles() != null) {
+      for (int i = 0; i < getRoles().size(); i++) {
+        joiner.add(String.format(java.util.Locale.ROOT, "%sroles%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getRoles().get(i)))));
+      }
+    }
+
+    // add `core` to the URL query string
+    if (getCore() != null) {
+      joiner.add(String.format(java.util.Locale.ROOT, "%score%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getCore()))));
     }
 
     // add `only` to the URL query string

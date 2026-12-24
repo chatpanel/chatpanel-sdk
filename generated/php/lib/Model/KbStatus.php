@@ -77,6 +77,7 @@ class KbStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         'access' => '\ChatPanelSdk\Model\KbAccess',
         'instructions' => '\ChatPanelSdk\Model\KbInstructions',
         'policy' => '\ChatPanelSdk\Model\KbPolicy',
+        'catalog' => '\ChatPanelSdk\Model\KbCatalogSummary',
         'can_instruct' => 'bool',
         'documents' => '\ChatPanelSdk\Model\KbDocument[]',
         'records' => '\ChatPanelSdk\Model\KbRecordCounts',
@@ -112,6 +113,7 @@ class KbStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         'access' => null,
         'instructions' => null,
         'policy' => null,
+        'catalog' => null,
         'can_instruct' => null,
         'documents' => null,
         'records' => null,
@@ -145,6 +147,7 @@ class KbStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         'access' => false,
         'instructions' => false,
         'policy' => false,
+        'catalog' => false,
         'can_instruct' => false,
         'documents' => false,
         'records' => false,
@@ -258,6 +261,7 @@ class KbStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         'access' => 'access',
         'instructions' => 'instructions',
         'policy' => 'policy',
+        'catalog' => 'catalog',
         'can_instruct' => 'canInstruct',
         'documents' => 'documents',
         'records' => 'records',
@@ -291,6 +295,7 @@ class KbStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         'access' => 'setAccess',
         'instructions' => 'setInstructions',
         'policy' => 'setPolicy',
+        'catalog' => 'setCatalog',
         'can_instruct' => 'setCanInstruct',
         'documents' => 'setDocuments',
         'records' => 'setRecords',
@@ -324,6 +329,7 @@ class KbStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         'access' => 'getAccess',
         'instructions' => 'getInstructions',
         'policy' => 'getPolicy',
+        'catalog' => 'getCatalog',
         'can_instruct' => 'getCanInstruct',
         'documents' => 'getDocuments',
         'records' => 'getRecords',
@@ -423,6 +429,7 @@ class KbStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('access', $data ?? [], null);
         $this->setIfExists('instructions', $data ?? [], null);
         $this->setIfExists('policy', $data ?? [], null);
+        $this->setIfExists('catalog', $data ?? [], null);
         $this->setIfExists('can_instruct', $data ?? [], null);
         $this->setIfExists('documents', $data ?? [], null);
         $this->setIfExists('records', $data ?? [], null);
@@ -1054,6 +1061,33 @@ class KbStatus implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable policy cannot be null');
         }
         $this->container['policy'] = $policy;
+
+        return $this;
+    }
+
+    /**
+     * Gets catalog
+     *
+     * @return \ChatPanelSdk\Model\KbCatalogSummary|null
+     */
+    public function getCatalog()
+    {
+        return $this->container['catalog'];
+    }
+
+    /**
+     * Sets catalog
+     *
+     * @param \ChatPanelSdk\Model\KbCatalogSummary|null $catalog catalog
+     *
+     * @return self
+     */
+    public function setCatalog($catalog)
+    {
+        if (is_null($catalog)) {
+            throw new \InvalidArgumentException('non-nullable catalog cannot be null');
+        }
+        $this->container['catalog'] = $catalog;
 
         return $this;
     }

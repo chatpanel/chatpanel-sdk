@@ -111,6 +111,11 @@ void main() {
       // TODO
     });
 
+    // KbCatalogSummary catalog
+    test('to test the property `catalog`', () async {
+      // TODO
+    });
+
     // May this caller set the base's instructions (GET /v1/kb/{id} only).
     // bool canInstruct
     test('to test the property `canInstruct`', () async {

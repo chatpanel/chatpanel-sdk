@@ -35,11 +35,13 @@ namespace ChatPanel.Sdk.Model
         /// </summary>
         /// <param name="case">case</param>
         /// <param name="state">state</param>
+        /// <param name="passages">With no &#x60;model&#x60;: the passages that name this case and answer the field. Empty with &#x60;general&#x60;: only rules for all cases were found.</param>
         [JsonConstructor]
-        public KbExtractResultCasesInner(string @case, StateEnum state)
+        public KbExtractResultCasesInner(string @case, StateEnum state, Option<List<string>?> passages = default)
         {
             Case = @case;
             State = state;
+            PassagesOption = passages;
             OnCreated();
         }
 
@@ -208,6 +210,20 @@ namespace ChatPanel.Sdk.Model
         public string Case { get; set; }
 
         /// <summary>
+        /// Used to track the state of Passages
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<string>?> PassagesOption { get; private set; }
+
+        /// <summary>
+        /// With no &#x60;model&#x60;: the passages that name this case and answer the field. Empty with &#x60;general&#x60;: only rules for all cases were found.
+        /// </summary>
+        /// <value>With no &#x60;model&#x60;: the passages that name this case and answer the field. Empty with &#x60;general&#x60;: only rules for all cases were found.</value>
+        [JsonPropertyName("passages")]
+        public List<string>? Passages { get { return this.PassagesOption.Value; } set { this.PassagesOption = new(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -217,6 +233,7 @@ namespace ChatPanel.Sdk.Model
             sb.Append("class KbExtractResultCasesInner {\n");
             sb.Append("  Case: ").Append(Case).Append("\n");
             sb.Append("  State: ").Append(State).Append("\n");
+            sb.Append("  Passages: ").Append(Passages).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -266,6 +283,7 @@ namespace ChatPanel.Sdk.Model
 
             Option<string?> varCase = default;
             Option<KbExtractResultCasesInner.StateEnum?> state = default;
+            Option<List<string>?> passages = default;
 
             while (utf8JsonReader.Read())
             {
@@ -295,6 +313,9 @@ namespace ChatPanel.Sdk.Model
                                 state = new Option<KbExtractResultCasesInner.StateEnum?>(stateValue);
                             }
                             break;
+                        case "passages":
+                            passages = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
                         default:
                             break;
                     }
@@ -313,7 +334,10 @@ namespace ChatPanel.Sdk.Model
             if (state.IsSet && state.Value == null)
                 throw new ArgumentNullException(nameof(state), "Property is not nullable for class KbExtractResultCasesInner.");
 
-            return new KbExtractResultCasesInner(varCase.Value!, state.Value!.Value!);
+            if (passages.IsSet && passages.Value == null)
+                throw new ArgumentNullException(nameof(passages), "Property is not nullable for class KbExtractResultCasesInner.");
+
+            return new KbExtractResultCasesInner(varCase.Value!, state.Value!.Value!, passages);
         }
 
         /// <summary>
@@ -343,10 +367,18 @@ namespace ChatPanel.Sdk.Model
             if (kbExtractResultCasesInner.Case == null)
                 throw new ArgumentNullException(nameof(kbExtractResultCasesInner.Case), "Property is required for class KbExtractResultCasesInner.");
 
+            if (kbExtractResultCasesInner.PassagesOption.IsSet && kbExtractResultCasesInner.Passages == null)
+                throw new ArgumentNullException(nameof(kbExtractResultCasesInner.Passages), "Property is required for class KbExtractResultCasesInner.");
+
             writer.WriteString("case", kbExtractResultCasesInner.Case);
 
             var stateRawValue = KbExtractResultCasesInner.StateEnumToJsonValue(kbExtractResultCasesInner.State);
             writer.WriteString("state", stateRawValue);
+            if (kbExtractResultCasesInner.PassagesOption.IsSet)
+            {
+                writer.WritePropertyName("passages");
+                JsonSerializer.Serialize(writer, kbExtractResultCasesInner.Passages, jsonSerializerOptions);
+            }
         }
     }
 }

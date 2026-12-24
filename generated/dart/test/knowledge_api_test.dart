@@ -23,6 +23,13 @@ void main() {
       // TODO
     });
 
+    // The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
+    //
+    //Future<KbCatalogResponse> knowledgeCatalog(String id) async
+    test('test knowledgeCatalog', () async {
+      // TODO
+    });
+
     // What is new in a base since a day — the statements that changed — and which fields to ask again.
     //
     // Compared by code, no model: each document added `since` against the version before it (reworded statements with the numbers that moved, new ones, gone ones). With the schema as it is now and the last run (`before`), `plan` names the fields to ask again and why — a new field, one asked differently, one whose source no longer holds, one the new text speaks of — and those to keep; `schema` compares the two schemas. With `answers`, a new run, it also says what the two runs disagree on. 
@@ -246,6 +253,15 @@ void main() {
     //
     //Future<KbAccessResponse> knowledgeSetAccess(String id, KbAccessRequest kbAccessRequest) async
     test('test knowledgeSetAccess', () async {
+      // TODO
+    });
+
+    // Keep a field catalog with the base; an empty object clears it.
+    //
+    // Write once what the documents are read for. `knowledge.extract` then needs no field list: it picks from the catalog by `groups`, `roles`, `core` or `only`. A search whose question names a field is searched in the words documents use for it too. `guide` is how to read, in plain words - a skill's instructions - for the whole catalog, a group or one field. 
+    //
+    //Future<KbCatalogResponse> knowledgeSetCatalog(String id, KbCatalog kbCatalog) async
+    test('test knowledgeSetCatalog', () async {
       // TODO
     });
 

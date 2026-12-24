@@ -649,6 +649,66 @@ class KbPolicy(TypedDict, total=False):
     prefer: NotRequired[List["KbPreferGroup"]]  # The order of authority, the first step the most authoritative.
 
 
+class KbCatalog(TypedDict, total=False):
+    """The facts a base is read for. A key not named here is dropped. An empty object clears the catalog."""
+    id: NotRequired[str]
+    version: NotRequired[str]
+    title: NotRequired[str]
+    guide: NotRequired[str]  # How to read these documents, told to the model with every field.
+    groups: NotRequired[List["KbCatalogGroup"]]
+    fields: NotRequired[List["KbCatalogField"]]
+
+
+class KbCatalogGroup(TypedDict, total=False):
+    """KbCatalogGroup"""
+    id: str
+    title: NotRequired[str]
+    role: NotRequired[str]  # Who reads these fields.
+    roleTitle: NotRequired[str]
+    guide: NotRequired[str]  # How to read this group's fields.
+
+
+class KbCatalogField(TypedDict, total=False):
+    """KbCatalogField"""
+    id: str  # Its own within the group; where groups share it, an extraction calls it `group/id`.
+    title: NotRequired[str]
+    meaning: NotRequired[str]
+    group: NotRequired[str]
+    type: NotRequired[Literal["string", "number", "integer", "boolean", "enum", "date"]]
+    unit: NotRequired[str]
+    values: NotRequired[List[Union[str, "KbCatalogChoice"]]]  # The choices of an `enum`: words, or `{ value, meaning }`.
+    means: NotRequired[Dict[str, str]]  # As returned: what each choice stands for.
+    many: NotRequired[bool]
+    min: NotRequired[float]
+    max: NotRequired[float]
+    core: NotRequired[bool]  # One of the few to read first.
+    terms: NotRequired[List[str]]  # The words documents use for it: searched.
+    avoid: NotRequired[List[str]]  # What it is mistaken for: told to the model, never searched.
+    guide: NotRequired[str]
+    sameAs: NotRequired[str]  # The id of the field it repeats.
+
+
+class KbCatalogChoice(TypedDict, total=False):
+    """KbCatalogChoice"""
+    value: str
+    meaning: NotRequired[str]
+
+
+class KbCatalogResponse(TypedDict, total=False):
+    """KbCatalogResponse"""
+    catalog: Union["KbCatalog", None]
+
+
+class KbCatalogSummary(TypedDict, total=False):
+    """The catalog a base keeps, counted."""
+    id: NotRequired[str]
+    version: NotRequired[str]
+    title: str
+    groups: int
+    fields: int
+    core: int
+
+
 class KbPolicyResponse(TypedDict, total=False):
     """KbPolicyResponse"""
     policy: Union["KbPolicy", None]
@@ -921,6 +981,7 @@ class KbStatus(TypedDict, total=False):
     access: NotRequired["KbAccess"]
     instructions: NotRequired["KbInstructions"]
     policy: NotRequired["KbPolicy"]
+    catalog: NotRequired["KbCatalogSummary"]
     canInstruct: NotRequired[bool]  # May this caller set the base's instructions (GET /v1/kb/{id} only).
     documents: List["KbDocument"]
     records: NotRequired["KbRecordCounts"]
@@ -1182,7 +1243,8 @@ class KbSearchRequest(TypedDict, total=False):
     limit: NotRequired[int]
     hops: NotRequired[int]  # Graph expansion of the best hits; 0 = off.
     docs: NotRequired[List[str]]  # Only these documents.
-    queries: NotRequired[List[str]]  # The caller's own phrasings, searched too.
+    queries: NotRequired[List[str]]  # The caller's own phrasings, searched too (a gateway before 0.259.0 reads the first 6).
+    about: NotRequired[List[str]]  # Only passages that name one of these - a model, a plan, a part number - by itself, in a range (`C-4 through C-9`) or as its family.
     rerank: NotRequired[bool]  # `false`: skip the reranker.
     tables: NotRequired[bool]  # Give each table passage its `table`, cell by cell, to draw it. `GET …/passages/{pid}` always has it.
     count: NotRequired[List[str]]  # Words to count in every passage, not only the best. One with a capital or a figure is matched as written, any other in either case.
@@ -1233,7 +1295,9 @@ class KbExtractField(TypedDict, total=False):
     min: NotRequired[float]
     max: NotRequired[float]
     unit: NotRequired[str]
-    terms: NotRequired[List[str]]  # Other words documents use for it.
+    terms: NotRequired[List[str]]  # Other words documents use for it: the first 15 are searched.
+    avoid: NotRequired[List[str]]  # What it is mistaken for: told to the model, never searched.
+    guide: NotRequired[str]  # How to read it, in plain words: told to the model.
     sameAs: NotRequired[str]  # The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+).
 
 
@@ -1268,9 +1332,13 @@ class KbExtractCase(TypedDict, total=False):
 
 
 class KbExtractRequest(TypedDict, total=False):
-    """`schema` or `fields`, one of them."""
-    schema: NotRequired[Dict[str, Any]]  # Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use) and `x-same-as` (the path of the field it repeats) are read too.
+    """What to look for: `schema`, `fields` or `catalog`, one of them; with none, the catalog kept with the base (gateway 0.259.0+)."""
+    schema: NotRequired[Dict[str, Any]]  # Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too.
     fields: NotRequired[List["KbExtractField"]]
+    catalog: NotRequired["KbCatalog"]
+    groups: NotRequired[List[str]]  # From a catalog: only the fields of these groups.
+    roles: NotRequired[List[str]]  # From a catalog: only the fields these roles read.
+    core: NotRequired[bool]  # From a catalog: only the ones marked `core`.
     only: NotRequired[List[str]]  # Only these: an id and everything under it, a pattern (`*.amount`), or a section's title (gateway 0.204.0+). A name that is no field is an error, never an empty run.
     cases: NotRequired[List[Union[str, "KbExtractCase"]]]  # What every field is wanted for — plans, regions, models: a name, or `{ id, names, places }` where the documents write one several ways or set it out in a part of its own. Each is answered by itself (gateway 0.204.0+).
     scope: NotRequired[str]  # What every field is about, in the documents' words — searched, and told to the model.

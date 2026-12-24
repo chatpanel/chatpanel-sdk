@@ -14,12 +14,23 @@ require 'date'
 require 'time'
 
 module ChatPanel
-  # `schema` or `fields`, one of them.
+  # What to look for: `schema`, `fields` or `catalog`, one of them; with none, the catalog kept with the base (gateway 0.259.0+).
   class KbExtractRequest < ApiModelBase
-    # Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use) and `x-same-as` (the path of the field it repeats) are read too.
+    # Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too.
     attr_accessor :schema
 
     attr_accessor :fields
+
+    attr_accessor :catalog
+
+    # From a catalog: only the fields of these groups.
+    attr_accessor :groups
+
+    # From a catalog: only the fields these roles read.
+    attr_accessor :roles
+
+    # From a catalog: only the ones marked `core`.
+    attr_accessor :core
 
     # Only these: an id and everything under it, a pattern (`*.amount`), or a section's title (gateway 0.204.0+). A name that is no field is an error, never an empty run.
     attr_accessor :only
@@ -68,6 +79,10 @@ module ChatPanel
       {
         :'schema' => :'schema',
         :'fields' => :'fields',
+        :'catalog' => :'catalog',
+        :'groups' => :'groups',
+        :'roles' => :'roles',
+        :'core' => :'core',
         :'only' => :'only',
         :'cases' => :'cases',
         :'scope' => :'scope',
@@ -101,6 +116,10 @@ module ChatPanel
       {
         :'schema' => :'Hash<String, Object>',
         :'fields' => :'Array<KbExtractField>',
+        :'catalog' => :'KbCatalog',
+        :'groups' => :'Array<String>',
+        :'roles' => :'Array<String>',
+        :'core' => :'Boolean',
         :'only' => :'Array<String>',
         :'cases' => :'Array<KbExtractRequestCasesInner>',
         :'scope' => :'String',
@@ -151,6 +170,28 @@ module ChatPanel
         if (value = attributes[:'fields']).is_a?(Array)
           self.fields = value
         end
+      end
+
+      if attributes.key?(:'catalog')
+        self.catalog = attributes[:'catalog']
+      end
+
+      if attributes.key?(:'groups')
+        if (value = attributes[:'groups']).is_a?(Array)
+          self.groups = value
+        end
+      end
+
+      if attributes.key?(:'roles')
+        if (value = attributes[:'roles']).is_a?(Array)
+          self.roles = value
+        end
+      end
+
+      if attributes.key?(:'core')
+        self.core = attributes[:'core']
+      else
+        self.core = false
       end
 
       if attributes.key?(:'only')
@@ -482,6 +523,10 @@ module ChatPanel
       self.class == o.class &&
           schema == o.schema &&
           fields == o.fields &&
+          catalog == o.catalog &&
+          groups == o.groups &&
+          roles == o.roles &&
+          core == o.core &&
           only == o.only &&
           cases == o.cases &&
           scope == o.scope &&
@@ -508,7 +553,7 @@ module ChatPanel
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [schema, fields, only, cases, scope, model, steps, stream, check_model, docs, filters, prefer, passages, seek, follow, ref_words, parallel].hash
+      [schema, fields, catalog, groups, roles, core, only, cases, scope, model, steps, stream, check_model, docs, filters, prefer, passages, seek, follow, ref_words, parallel].hash
     end
 
     # Builds the object from hash

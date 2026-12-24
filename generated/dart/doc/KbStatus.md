@@ -28,6 +28,7 @@ Name | Type | Description | Notes
 **access** | [**KbAccess**](KbAccess.md) |  | [optional] 
 **instructions** | [**KbInstructions**](KbInstructions.md) |  | [optional] 
 **policy** | [**KbPolicy**](KbPolicy.md) |  | [optional] 
+**catalog** | [**KbCatalogSummary**](KbCatalogSummary.md) |  | [optional] 
 **canInstruct** | **bool** | May this caller set the base's instructions (GET /v1/kb/{id} only). | [optional] 
 **documents** | [**BuiltList&lt;KbDocument&gt;**](KbDocument.md) |  | 
 **records** | [**KbRecordCounts**](KbRecordCounts.md) |  | [optional] 

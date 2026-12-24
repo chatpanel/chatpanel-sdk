@@ -17,6 +17,9 @@ pub struct KbExtractResultCasesInner {
     pub case: String,
     #[serde(rename = "state")]
     pub state: State,
+    /// With no `model`: the passages that name this case and answer the field. Empty with `general`: only rules for all cases were found.
+    #[serde(rename = "passages", skip_serializing_if = "Option::is_none")]
+    pub passages: Option<Vec<String>>,
 }
 
 impl KbExtractResultCasesInner {
@@ -24,6 +27,7 @@ impl KbExtractResultCasesInner {
         KbExtractResultCasesInner {
             case,
             state,
+            passages: None,
         }
     }
 }

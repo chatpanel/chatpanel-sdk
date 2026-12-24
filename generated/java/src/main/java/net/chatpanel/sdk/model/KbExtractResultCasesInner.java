@@ -24,7 +24,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 
@@ -34,7 +36,8 @@ import net.chatpanel.sdk.ApiClient;
  */
 @JsonPropertyOrder({
   KbExtractResultCasesInner.JSON_PROPERTY_CASE,
-  KbExtractResultCasesInner.JSON_PROPERTY_STATE
+  KbExtractResultCasesInner.JSON_PROPERTY_STATE,
+  KbExtractResultCasesInner.JSON_PROPERTY_PASSAGES
 })
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.25.0")
 public class KbExtractResultCasesInner {
@@ -93,6 +96,10 @@ public class KbExtractResultCasesInner {
   @jakarta.annotation.Nonnull
   private StateEnum state;
 
+  public static final String JSON_PROPERTY_PASSAGES = "passages";
+  @jakarta.annotation.Nullable
+  private List<String> passages = new ArrayList<>();
+
   public KbExtractResultCasesInner() { 
   }
 
@@ -144,6 +151,38 @@ public class KbExtractResultCasesInner {
   }
 
 
+  public KbExtractResultCasesInner passages(@jakarta.annotation.Nullable List<String> passages) {
+    this.passages = passages;
+    return this;
+  }
+
+  public KbExtractResultCasesInner addPassagesItem(String passagesItem) {
+    if (this.passages == null) {
+      this.passages = new ArrayList<>();
+    }
+    this.passages.add(passagesItem);
+    return this;
+  }
+
+  /**
+   * With no &#x60;model&#x60;: the passages that name this case and answer the field. Empty with &#x60;general&#x60;: only rules for all cases were found.
+   * @return passages
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_PASSAGES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public List<String> getPassages() {
+    return passages;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_PASSAGES, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setPassages(@jakarta.annotation.Nullable List<String> passages) {
+    this.passages = passages;
+  }
+
+
   /**
    * Return true if this KbExtractResult_cases_inner object is equal to o.
    */
@@ -157,12 +196,13 @@ public class KbExtractResultCasesInner {
     }
     KbExtractResultCasesInner kbExtractResultCasesInner = (KbExtractResultCasesInner) o;
     return Objects.equals(this._case, kbExtractResultCasesInner._case) &&
-        Objects.equals(this.state, kbExtractResultCasesInner.state);
+        Objects.equals(this.state, kbExtractResultCasesInner.state) &&
+        Objects.equals(this.passages, kbExtractResultCasesInner.passages);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(_case, state);
+    return Objects.hash(_case, state, passages);
   }
 
   @Override
@@ -171,6 +211,7 @@ public class KbExtractResultCasesInner {
     sb.append("class KbExtractResultCasesInner {\n");
     sb.append("    _case: ").append(toIndentedString(_case)).append("\n");
     sb.append("    state: ").append(toIndentedString(state)).append("\n");
+    sb.append("    passages: ").append(toIndentedString(passages)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -223,6 +264,15 @@ public class KbExtractResultCasesInner {
     // add `state` to the URL query string
     if (getState() != null) {
       joiner.add(String.format(java.util.Locale.ROOT, "%sstate%s=%s", prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getState()))));
+    }
+
+    // add `passages` to the URL query string
+    if (getPassages() != null) {
+      for (int i = 0; i < getPassages().size(); i++) {
+        joiner.add(String.format(java.util.Locale.ROOT, "%spassages%s%s=%s", prefix, suffix,
+            "".equals(suffix) ? "" : String.format(java.util.Locale.ROOT, "%s%d%s", containerPrefix, i, containerSuffix),
+            ApiClient.urlEncode(ApiClient.valueToString(getPassages().get(i)))));
+      }
     }
 
     return joiner.toString();

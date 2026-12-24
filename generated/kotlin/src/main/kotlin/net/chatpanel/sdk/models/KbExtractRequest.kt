@@ -23,6 +23,7 @@
 
 package net.chatpanel.sdk.models
 
+import net.chatpanel.sdk.models.KbCatalog
 import net.chatpanel.sdk.models.KbExtractField
 import net.chatpanel.sdk.models.KbExtractRequestCasesInner
 import net.chatpanel.sdk.models.KbExtractRequestSteps
@@ -33,10 +34,14 @@ import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
 
 /**
- * `schema` or `fields`, one of them.
+ * What to look for: `schema`, `fields` or `catalog`, one of them; with none, the catalog kept with the base (gateway 0.259.0+).
  *
- * @param schema Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use) and `x-same-as` (the path of the field it repeats) are read too.
+ * @param schema Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too.
  * @param fields 
+ * @param catalog 
+ * @param groups From a catalog: only the fields of these groups.
+ * @param roles From a catalog: only the fields these roles read.
+ * @param core From a catalog: only the ones marked `core`.
  * @param only Only these: an id and everything under it, a pattern (`*.amount`), or a section's title (gateway 0.204.0+). A name that is no field is an error, never an empty run.
  * @param cases What every field is wanted for — plans, regions, models: a name, or `{ id, names, places }` where the documents write one several ways or set it out in a part of its own. Each is answered by itself (gateway 0.204.0+).
  * @param scope What every field is about, in the documents' words — searched, and told to the model.
@@ -57,12 +62,27 @@ import com.squareup.moshi.JsonClass
 
 data class KbExtractRequest (
 
-    /* Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use) and `x-same-as` (the path of the field it repeats) are read too. */
+    /* Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too. */
     @Json(name = "schema")
     val schema: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
 
     @Json(name = "fields")
     val fields: kotlin.collections.List<KbExtractField>? = null,
+
+    @Json(name = "catalog")
+    val catalog: KbCatalog? = null,
+
+    /* From a catalog: only the fields of these groups. */
+    @Json(name = "groups")
+    val groups: kotlin.collections.List<kotlin.String>? = null,
+
+    /* From a catalog: only the fields these roles read. */
+    @Json(name = "roles")
+    val roles: kotlin.collections.List<kotlin.String>? = null,
+
+    /* From a catalog: only the ones marked `core`. */
+    @Json(name = "core")
+    val core: kotlin.Boolean? = false,
 
     /* Only these: an id and everything under it, a pattern (`*.amount`), or a section's title (gateway 0.204.0+). A name that is no field is an error, never an empty run. */
     @Json(name = "only")

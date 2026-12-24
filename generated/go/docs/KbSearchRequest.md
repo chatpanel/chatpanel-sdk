@@ -8,7 +8,8 @@ Name | Type | Description | Notes
 **Limit** | Pointer to **int32** |  | [optional] [default to 10]
 **Hops** | Pointer to **int32** | Graph expansion of the best hits; 0 &#x3D; off. | [optional] [default to 1]
 **Docs** | Pointer to **[]string** | Only these documents. | [optional] 
-**Queries** | Pointer to **[]string** | The caller&#39;s own phrasings, searched too. | [optional] 
+**Queries** | Pointer to **[]string** | The caller&#39;s own phrasings, searched too (a gateway before 0.259.0 reads the first 6). | [optional] 
+**About** | Pointer to **[]string** | Only passages that name one of these - a model, a plan, a part number - by itself, in a range (&#x60;C-4 through C-9&#x60;) or as its family. | [optional] 
 **Rerank** | Pointer to **bool** | &#x60;false&#x60;: skip the reranker. | [optional] [default to true]
 **Tables** | Pointer to **bool** | Give each table passage its &#x60;table&#x60;, cell by cell, to draw it. &#x60;GET …/passages/{pid}&#x60; always has it. | [optional] [default to false]
 **Count** | Pointer to **[]string** | Words to count in every passage, not only the best. One with a capital or a figure is matched as written, any other in either case. | [optional] 
@@ -155,6 +156,31 @@ SetQueries sets Queries field to given value.
 `func (o *KbSearchRequest) HasQueries() bool`
 
 HasQueries returns a boolean if a field has been set.
+
+### GetAbout
+
+`func (o *KbSearchRequest) GetAbout() []string`
+
+GetAbout returns the About field if non-nil, zero value otherwise.
+
+### GetAboutOk
+
+`func (o *KbSearchRequest) GetAboutOk() (*[]string, bool)`
+
+GetAboutOk returns a tuple with the About field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAbout
+
+`func (o *KbSearchRequest) SetAbout(v []string)`
+
+SetAbout sets About field to given value.
+
+### HasAbout
+
+`func (o *KbSearchRequest) HasAbout() bool`
+
+HasAbout returns a boolean if a field has been set.
 
 ### GetRerank
 

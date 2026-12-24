@@ -17,11 +17,18 @@ import (
 // checks if the KbExtractRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &KbExtractRequest{}
 
-// KbExtractRequest `schema` or `fields`, one of them.
+// KbExtractRequest What to look for: `schema`, `fields` or `catalog`, one of them; with none, the catalog kept with the base (gateway 0.259.0+).
 type KbExtractRequest struct {
-	// Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use) and `x-same-as` (the path of the field it repeats) are read too.
+	// Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too.
 	Schema map[string]interface{} `json:"schema,omitempty"`
 	Fields []KbExtractField `json:"fields,omitempty"`
+	Catalog *KbCatalog `json:"catalog,omitempty"`
+	// From a catalog: only the fields of these groups.
+	Groups []string `json:"groups,omitempty"`
+	// From a catalog: only the fields these roles read.
+	Roles []string `json:"roles,omitempty"`
+	// From a catalog: only the ones marked `core`.
+	Core *bool `json:"core,omitempty"`
 	// Only these: an id and everything under it, a pattern (`*.amount`), or a section's title (gateway 0.204.0+). A name that is no field is an error, never an empty run.
 	Only []string `json:"only,omitempty"`
 	// What every field is wanted for — plans, regions, models: a name, or `{ id, names, places }` where the documents write one several ways or set it out in a part of its own. Each is answered by itself (gateway 0.204.0+).
@@ -60,6 +67,8 @@ type _KbExtractRequest KbExtractRequest
 // will change when the set of required properties is changed
 func NewKbExtractRequest() *KbExtractRequest {
 	this := KbExtractRequest{}
+	var core bool = false
+	this.Core = &core
 	var stream bool = false
 	this.Stream = &stream
 	var passages int32 = 5
@@ -78,6 +87,8 @@ func NewKbExtractRequest() *KbExtractRequest {
 // but it doesn't guarantee that properties required by API are set
 func NewKbExtractRequestWithDefaults() *KbExtractRequest {
 	this := KbExtractRequest{}
+	var core bool = false
+	this.Core = &core
 	var stream bool = false
 	this.Stream = &stream
 	var passages int32 = 5
@@ -153,6 +164,134 @@ func (o *KbExtractRequest) HasFields() bool {
 // SetFields gets a reference to the given []KbExtractField and assigns it to the Fields field.
 func (o *KbExtractRequest) SetFields(v []KbExtractField) {
 	o.Fields = v
+}
+
+// GetCatalog returns the Catalog field value if set, zero value otherwise.
+func (o *KbExtractRequest) GetCatalog() KbCatalog {
+	if o == nil || IsNil(o.Catalog) {
+		var ret KbCatalog
+		return ret
+	}
+	return *o.Catalog
+}
+
+// GetCatalogOk returns a tuple with the Catalog field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *KbExtractRequest) GetCatalogOk() (*KbCatalog, bool) {
+	if o == nil || IsNil(o.Catalog) {
+		return nil, false
+	}
+	return o.Catalog, true
+}
+
+// HasCatalog returns a boolean if a field has been set.
+func (o *KbExtractRequest) HasCatalog() bool {
+	if o != nil && !IsNil(o.Catalog) {
+		return true
+	}
+
+	return false
+}
+
+// SetCatalog gets a reference to the given KbCatalog and assigns it to the Catalog field.
+func (o *KbExtractRequest) SetCatalog(v KbCatalog) {
+	o.Catalog = &v
+}
+
+// GetGroups returns the Groups field value if set, zero value otherwise.
+func (o *KbExtractRequest) GetGroups() []string {
+	if o == nil || IsNil(o.Groups) {
+		var ret []string
+		return ret
+	}
+	return o.Groups
+}
+
+// GetGroupsOk returns a tuple with the Groups field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *KbExtractRequest) GetGroupsOk() ([]string, bool) {
+	if o == nil || IsNil(o.Groups) {
+		return nil, false
+	}
+	return o.Groups, true
+}
+
+// HasGroups returns a boolean if a field has been set.
+func (o *KbExtractRequest) HasGroups() bool {
+	if o != nil && !IsNil(o.Groups) {
+		return true
+	}
+
+	return false
+}
+
+// SetGroups gets a reference to the given []string and assigns it to the Groups field.
+func (o *KbExtractRequest) SetGroups(v []string) {
+	o.Groups = v
+}
+
+// GetRoles returns the Roles field value if set, zero value otherwise.
+func (o *KbExtractRequest) GetRoles() []string {
+	if o == nil || IsNil(o.Roles) {
+		var ret []string
+		return ret
+	}
+	return o.Roles
+}
+
+// GetRolesOk returns a tuple with the Roles field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *KbExtractRequest) GetRolesOk() ([]string, bool) {
+	if o == nil || IsNil(o.Roles) {
+		return nil, false
+	}
+	return o.Roles, true
+}
+
+// HasRoles returns a boolean if a field has been set.
+func (o *KbExtractRequest) HasRoles() bool {
+	if o != nil && !IsNil(o.Roles) {
+		return true
+	}
+
+	return false
+}
+
+// SetRoles gets a reference to the given []string and assigns it to the Roles field.
+func (o *KbExtractRequest) SetRoles(v []string) {
+	o.Roles = v
+}
+
+// GetCore returns the Core field value if set, zero value otherwise.
+func (o *KbExtractRequest) GetCore() bool {
+	if o == nil || IsNil(o.Core) {
+		var ret bool
+		return ret
+	}
+	return *o.Core
+}
+
+// GetCoreOk returns a tuple with the Core field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *KbExtractRequest) GetCoreOk() (*bool, bool) {
+	if o == nil || IsNil(o.Core) {
+		return nil, false
+	}
+	return o.Core, true
+}
+
+// HasCore returns a boolean if a field has been set.
+func (o *KbExtractRequest) HasCore() bool {
+	if o != nil && !IsNil(o.Core) {
+		return true
+	}
+
+	return false
+}
+
+// SetCore gets a reference to the given bool and assigns it to the Core field.
+func (o *KbExtractRequest) SetCore(v bool) {
+	o.Core = &v
 }
 
 // GetOnly returns the Only field value if set, zero value otherwise.
@@ -651,6 +790,18 @@ func (o KbExtractRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Fields) {
 		toSerialize["fields"] = o.Fields
 	}
+	if !IsNil(o.Catalog) {
+		toSerialize["catalog"] = o.Catalog
+	}
+	if !IsNil(o.Groups) {
+		toSerialize["groups"] = o.Groups
+	}
+	if !IsNil(o.Roles) {
+		toSerialize["roles"] = o.Roles
+	}
+	if !IsNil(o.Core) {
+		toSerialize["core"] = o.Core
+	}
 	if !IsNil(o.Only) {
 		toSerialize["only"] = o.Only
 	}
@@ -720,6 +871,10 @@ func (o *KbExtractRequest) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "schema")
 		delete(additionalProperties, "fields")
+		delete(additionalProperties, "catalog")
+		delete(additionalProperties, "groups")
+		delete(additionalProperties, "roles")
+		delete(additionalProperties, "core")
 		delete(additionalProperties, "only")
 		delete(additionalProperties, "cases")
 		delete(additionalProperties, "scope")

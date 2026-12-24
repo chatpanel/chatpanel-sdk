@@ -83,6 +83,14 @@ class KbSearchRequestTest {
     }
 
     /**
+     * Test the property 'about'
+     */
+    @Test
+    void aboutTest() {
+        // TODO: test about
+    }
+
+    /**
      * Test the property 'rerank'
      */
     @Test

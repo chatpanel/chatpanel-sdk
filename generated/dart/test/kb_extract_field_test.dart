@@ -61,9 +61,21 @@ void main() {
       // TODO
     });
 
-    // Other words documents use for it.
+    // Other words documents use for it: the first 15 are searched.
     // BuiltList<String> terms
     test('to test the property `terms`', () async {
+      // TODO
+    });
+
+    // What it is mistaken for: told to the model, never searched.
+    // BuiltList<String> avoid
+    test('to test the property `avoid`', () async {
+      // TODO
+    });
+
+    // How to read it, in plain words: told to the model.
+    // String guide
+    test('to test the property `guide`', () async {
       // TODO
     });
 

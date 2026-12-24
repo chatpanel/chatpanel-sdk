@@ -99,6 +99,15 @@ namespace ChatPanel.Sdk.Test.Model
         }
 
         /// <summary>
+        /// Test the property 'About'
+        /// </summary>
+        [Fact]
+        public void AboutTest()
+        {
+            // TODO unit test for the property 'About'
+        }
+
+        /// <summary>
         /// Test the property 'Rerank'
         /// </summary>
         [Fact]

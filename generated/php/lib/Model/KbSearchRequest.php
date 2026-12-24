@@ -62,6 +62,7 @@ class KbSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'hops' => 'int',
         'docs' => 'string[]',
         'queries' => 'string[]',
+        'about' => 'string[]',
         'rerank' => 'bool',
         'tables' => 'bool',
         'count' => 'string[]',
@@ -84,6 +85,7 @@ class KbSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'hops' => null,
         'docs' => null,
         'queries' => null,
+        'about' => null,
         'rerank' => null,
         'tables' => null,
         'count' => null,
@@ -104,6 +106,7 @@ class KbSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'hops' => false,
         'docs' => false,
         'queries' => false,
+        'about' => false,
         'rerank' => false,
         'tables' => false,
         'count' => false,
@@ -204,6 +207,7 @@ class KbSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'hops' => 'hops',
         'docs' => 'docs',
         'queries' => 'queries',
+        'about' => 'about',
         'rerank' => 'rerank',
         'tables' => 'tables',
         'count' => 'count',
@@ -224,6 +228,7 @@ class KbSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'hops' => 'setHops',
         'docs' => 'setDocs',
         'queries' => 'setQueries',
+        'about' => 'setAbout',
         'rerank' => 'setRerank',
         'tables' => 'setTables',
         'count' => 'setCount',
@@ -244,6 +249,7 @@ class KbSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         'hops' => 'getHops',
         'docs' => 'getDocs',
         'queries' => 'getQueries',
+        'about' => 'getAbout',
         'rerank' => 'getRerank',
         'tables' => 'getTables',
         'count' => 'getCount',
@@ -315,6 +321,7 @@ class KbSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('hops', $data ?? [], 1);
         $this->setIfExists('docs', $data ?? [], null);
         $this->setIfExists('queries', $data ?? [], null);
+        $this->setIfExists('about', $data ?? [], null);
         $this->setIfExists('rerank', $data ?? [], true);
         $this->setIfExists('tables', $data ?? [], false);
         $this->setIfExists('count', $data ?? [], null);
@@ -374,8 +381,12 @@ class KbSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = "invalid value for 'hops', must be bigger than or equal to 0.";
         }
 
-        if (!is_null($this->container['queries']) && (count($this->container['queries']) > 6)) {
-            $invalidProperties[] = "invalid value for 'queries', number of items must be less than or equal to 6.";
+        if (!is_null($this->container['queries']) && (count($this->container['queries']) > 16)) {
+            $invalidProperties[] = "invalid value for 'queries', number of items must be less than or equal to 16.";
+        }
+
+        if (!is_null($this->container['about']) && (count($this->container['about']) > 8)) {
+            $invalidProperties[] = "invalid value for 'about', number of items must be less than or equal to 8.";
         }
 
         if (!is_null($this->container['count']) && (count($this->container['count']) > 60)) {
@@ -544,7 +555,7 @@ class KbSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets queries
      *
-     * @param string[]|null $queries The caller's own phrasings, searched too.
+     * @param string[]|null $queries The caller's own phrasings, searched too (a gateway before 0.259.0 reads the first 6).
      *
      * @return self
      */
@@ -553,10 +564,40 @@ class KbSearchRequest implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($queries)) {
             throw new \InvalidArgumentException('non-nullable queries cannot be null');
         }
-        if ((count($queries) > 6)) {
-            throw new \InvalidArgumentException('invalid value for $queries when calling KbSearchRequest., number of items must be less than or equal to 6.');
+        if ((count($queries) > 16)) {
+            throw new \InvalidArgumentException('invalid value for $queries when calling KbSearchRequest., number of items must be less than or equal to 16.');
         }
         $this->container['queries'] = $queries;
+
+        return $this;
+    }
+
+    /**
+     * Gets about
+     *
+     * @return string[]|null
+     */
+    public function getAbout()
+    {
+        return $this->container['about'];
+    }
+
+    /**
+     * Sets about
+     *
+     * @param string[]|null $about Only passages that name one of these - a model, a plan, a part number - by itself, in a range (`C-4 through C-9`) or as its family.
+     *
+     * @return self
+     */
+    public function setAbout($about)
+    {
+        if (is_null($about)) {
+            throw new \InvalidArgumentException('non-nullable about cannot be null');
+        }
+        if ((count($about) > 8)) {
+            throw new \InvalidArgumentException('invalid value for $about when calling KbSearchRequest., number of items must be less than or equal to 8.');
+        }
+        $this->container['about'] = $about;
 
         return $this;
     }

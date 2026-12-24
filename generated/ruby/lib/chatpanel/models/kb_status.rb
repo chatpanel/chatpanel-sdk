@@ -59,6 +59,8 @@ module ChatPanel
 
     attr_accessor :policy
 
+    attr_accessor :catalog
+
     # May this caller set the base's instructions (GET /v1/kb/{id} only).
     attr_accessor :can_instruct
 
@@ -117,6 +119,7 @@ module ChatPanel
         :'access' => :'access',
         :'instructions' => :'instructions',
         :'policy' => :'policy',
+        :'catalog' => :'catalog',
         :'can_instruct' => :'canInstruct',
         :'documents' => :'documents',
         :'records' => :'records',
@@ -158,6 +161,7 @@ module ChatPanel
         :'access' => :'KbAccess',
         :'instructions' => :'KbInstructions',
         :'policy' => :'KbPolicy',
+        :'catalog' => :'KbCatalogSummary',
         :'can_instruct' => :'Boolean',
         :'documents' => :'Array<KbDocument>',
         :'records' => :'KbRecordCounts',
@@ -282,6 +286,10 @@ module ChatPanel
 
       if attributes.key?(:'policy')
         self.policy = attributes[:'policy']
+      end
+
+      if attributes.key?(:'catalog')
+        self.catalog = attributes[:'catalog']
       end
 
       if attributes.key?(:'can_instruct')
@@ -496,6 +504,7 @@ module ChatPanel
           access == o.access &&
           instructions == o.instructions &&
           policy == o.policy &&
+          catalog == o.catalog &&
           can_instruct == o.can_instruct &&
           documents == o.documents &&
           records == o.records &&
@@ -512,7 +521,7 @@ module ChatPanel
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, v, created_at, updated_at, docs, chunks, notes, proposed, read_before, vectors, model, dims, embed, entities, edges, reach, access, instructions, policy, can_instruct, documents, records, bytes, dir].hash
+      [id, name, v, created_at, updated_at, docs, chunks, notes, proposed, read_before, vectors, model, dims, embed, entities, edges, reach, access, instructions, policy, catalog, can_instruct, documents, records, bytes, dir].hash
     end
 
     # Builds the object from hash

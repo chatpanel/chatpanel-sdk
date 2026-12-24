@@ -26,15 +26,19 @@ using ChatPanel.Sdk.Client;
 namespace ChatPanel.Sdk.Model
 {
     /// <summary>
-    /// &#x60;schema&#x60; or &#x60;fields&#x60;, one of them.
+    /// What to look for: &#x60;schema&#x60;, &#x60;fields&#x60; or &#x60;catalog&#x60;, one of them; with none, the catalog kept with the base (gateway 0.259.0+).
     /// </summary>
     public partial class KbExtractRequest : IValidatableObject
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="KbExtractRequest" /> class.
         /// </summary>
-        /// <param name="schema">Any JSON Schema; its leaves are the fields, each &#x60;id&#x60; its path (&#x60;fees[].amount&#x60;). &#x60;x-unit&#x60;, &#x60;x-terms&#x60; (the words documents use) and &#x60;x-same-as&#x60; (the path of the field it repeats) are read too.</param>
+        /// <param name="schema">Any JSON Schema; its leaves are the fields, each &#x60;id&#x60; its path (&#x60;fees[].amount&#x60;). &#x60;x-unit&#x60;, &#x60;x-terms&#x60; (the words documents use), &#x60;x-avoid&#x60; (what it is mistaken for), &#x60;x-guide&#x60; (how to read it) and &#x60;x-same-as&#x60; (the path of the field it repeats) are read too.</param>
         /// <param name="fields">fields</param>
+        /// <param name="catalog">catalog</param>
+        /// <param name="groups">From a catalog: only the fields of these groups.</param>
+        /// <param name="roles">From a catalog: only the fields these roles read.</param>
+        /// <param name="core">From a catalog: only the ones marked &#x60;core&#x60;. (default to false)</param>
         /// <param name="only">Only these: an id and everything under it, a pattern (&#x60;*.amount&#x60;), or a section&#39;s title (gateway 0.204.0+). A name that is no field is an error, never an empty run.</param>
         /// <param name="cases">What every field is wanted for — plans, regions, models: a name, or &#x60;{ id, names, places }&#x60; where the documents write one several ways or set it out in a part of its own. Each is answered by itself (gateway 0.204.0+).</param>
         /// <param name="scope">What every field is about, in the documents&#39; words — searched, and told to the model.</param>
@@ -51,10 +55,14 @@ namespace ChatPanel.Sdk.Model
         /// <param name="refWords">More kinds of document these texts name by number, as they write them: &#x60;Technical Memo&#x60;.</param>
         /// <param name="parallel">parallel (default to 1)</param>
         [JsonConstructor]
-        public KbExtractRequest(Option<Dictionary<string, Object>?> schema = default, Option<List<KbExtractField>?> fields = default, Option<List<string>?> only = default, Option<List<KbExtractRequestCasesInner>?> cases = default, Option<string?> scope = default, Option<string?> model = default, Option<KbExtractRequestSteps?> steps = default, Option<bool?> stream = default, Option<string?> checkModel = default, Option<List<string>?> docs = default, Option<KbFilters?> filters = default, Option<List<KbPreferGroup>?> prefer = default, Option<int?> passages = default, Option<int?> seek = default, Option<int?> follow = default, Option<List<string>?> refWords = default, Option<int?> parallel = default)
+        public KbExtractRequest(Option<Dictionary<string, Object>?> schema = default, Option<List<KbExtractField>?> fields = default, Option<KbCatalog?> catalog = default, Option<List<string>?> groups = default, Option<List<string>?> roles = default, Option<bool?> core = default, Option<List<string>?> only = default, Option<List<KbExtractRequestCasesInner>?> cases = default, Option<string?> scope = default, Option<string?> model = default, Option<KbExtractRequestSteps?> steps = default, Option<bool?> stream = default, Option<string?> checkModel = default, Option<List<string>?> docs = default, Option<KbFilters?> filters = default, Option<List<KbPreferGroup>?> prefer = default, Option<int?> passages = default, Option<int?> seek = default, Option<int?> follow = default, Option<List<string>?> refWords = default, Option<int?> parallel = default)
         {
             SchemaOption = schema;
             FieldsOption = fields;
+            CatalogOption = catalog;
+            GroupsOption = groups;
+            RolesOption = roles;
+            CoreOption = core;
             OnlyOption = only;
             CasesOption = cases;
             ScopeOption = scope;
@@ -83,9 +91,9 @@ namespace ChatPanel.Sdk.Model
         public Option<Dictionary<string, Object>?> SchemaOption { get; private set; }
 
         /// <summary>
-        /// Any JSON Schema; its leaves are the fields, each &#x60;id&#x60; its path (&#x60;fees[].amount&#x60;). &#x60;x-unit&#x60;, &#x60;x-terms&#x60; (the words documents use) and &#x60;x-same-as&#x60; (the path of the field it repeats) are read too.
+        /// Any JSON Schema; its leaves are the fields, each &#x60;id&#x60; its path (&#x60;fees[].amount&#x60;). &#x60;x-unit&#x60;, &#x60;x-terms&#x60; (the words documents use), &#x60;x-avoid&#x60; (what it is mistaken for), &#x60;x-guide&#x60; (how to read it) and &#x60;x-same-as&#x60; (the path of the field it repeats) are read too.
         /// </summary>
-        /// <value>Any JSON Schema; its leaves are the fields, each &#x60;id&#x60; its path (&#x60;fees[].amount&#x60;). &#x60;x-unit&#x60;, &#x60;x-terms&#x60; (the words documents use) and &#x60;x-same-as&#x60; (the path of the field it repeats) are read too.</value>
+        /// <value>Any JSON Schema; its leaves are the fields, each &#x60;id&#x60; its path (&#x60;fees[].amount&#x60;). &#x60;x-unit&#x60;, &#x60;x-terms&#x60; (the words documents use), &#x60;x-avoid&#x60; (what it is mistaken for), &#x60;x-guide&#x60; (how to read it) and &#x60;x-same-as&#x60; (the path of the field it repeats) are read too.</value>
         [JsonPropertyName("schema")]
         public Dictionary<string, Object>? Schema { get { return this.SchemaOption.Value; } set { this.SchemaOption = new(value); } }
 
@@ -101,6 +109,61 @@ namespace ChatPanel.Sdk.Model
         /// </summary>
         [JsonPropertyName("fields")]
         public List<KbExtractField>? Fields { get { return this.FieldsOption.Value; } set { this.FieldsOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of Catalog
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<KbCatalog?> CatalogOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets Catalog
+        /// </summary>
+        [JsonPropertyName("catalog")]
+        public KbCatalog? Catalog { get { return this.CatalogOption.Value; } set { this.CatalogOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of Groups
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<string>?> GroupsOption { get; private set; }
+
+        /// <summary>
+        /// From a catalog: only the fields of these groups.
+        /// </summary>
+        /// <value>From a catalog: only the fields of these groups.</value>
+        [JsonPropertyName("groups")]
+        public List<string>? Groups { get { return this.GroupsOption.Value; } set { this.GroupsOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of Roles
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<string>?> RolesOption { get; private set; }
+
+        /// <summary>
+        /// From a catalog: only the fields these roles read.
+        /// </summary>
+        /// <value>From a catalog: only the fields these roles read.</value>
+        [JsonPropertyName("roles")]
+        public List<string>? Roles { get { return this.RolesOption.Value; } set { this.RolesOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of Core
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> CoreOption { get; private set; }
+
+        /// <summary>
+        /// From a catalog: only the ones marked &#x60;core&#x60;.
+        /// </summary>
+        /// <value>From a catalog: only the ones marked &#x60;core&#x60;.</value>
+        [JsonPropertyName("core")]
+        public bool? Core { get { return this.CoreOption.Value; } set { this.CoreOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of Only
@@ -319,6 +382,10 @@ namespace ChatPanel.Sdk.Model
             sb.Append("class KbExtractRequest {\n");
             sb.Append("  Schema: ").Append(Schema).Append("\n");
             sb.Append("  Fields: ").Append(Fields).Append("\n");
+            sb.Append("  Catalog: ").Append(Catalog).Append("\n");
+            sb.Append("  Groups: ").Append(Groups).Append("\n");
+            sb.Append("  Roles: ").Append(Roles).Append("\n");
+            sb.Append("  Core: ").Append(Core).Append("\n");
             sb.Append("  Only: ").Append(Only).Append("\n");
             sb.Append("  Cases: ").Append(Cases).Append("\n");
             sb.Append("  Scope: ").Append(Scope).Append("\n");
@@ -437,6 +504,10 @@ namespace ChatPanel.Sdk.Model
 
             Option<Dictionary<string, Object>?> schema = default;
             Option<List<KbExtractField>?> fields = default;
+            Option<KbCatalog?> catalog = default;
+            Option<List<string>?> groups = default;
+            Option<List<string>?> roles = default;
+            Option<bool?> core = default;
             Option<List<string>?> only = default;
             Option<List<KbExtractRequestCasesInner>?> cases = default;
             Option<string?> scope = default;
@@ -473,6 +544,18 @@ namespace ChatPanel.Sdk.Model
                             break;
                         case "fields":
                             fields = new Option<List<KbExtractField>?>(JsonSerializer.Deserialize<List<KbExtractField>>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "catalog":
+                            catalog = new Option<KbCatalog?>(JsonSerializer.Deserialize<KbCatalog>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "groups":
+                            groups = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "roles":
+                            roles = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "core":
+                            core = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
                         case "only":
                             only = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions)!);
@@ -531,6 +614,18 @@ namespace ChatPanel.Sdk.Model
             if (fields.IsSet && fields.Value == null)
                 throw new ArgumentNullException(nameof(fields), "Property is not nullable for class KbExtractRequest.");
 
+            if (catalog.IsSet && catalog.Value == null)
+                throw new ArgumentNullException(nameof(catalog), "Property is not nullable for class KbExtractRequest.");
+
+            if (groups.IsSet && groups.Value == null)
+                throw new ArgumentNullException(nameof(groups), "Property is not nullable for class KbExtractRequest.");
+
+            if (roles.IsSet && roles.Value == null)
+                throw new ArgumentNullException(nameof(roles), "Property is not nullable for class KbExtractRequest.");
+
+            if (core.IsSet && core.Value == null)
+                throw new ArgumentNullException(nameof(core), "Property is not nullable for class KbExtractRequest.");
+
             if (only.IsSet && only.Value == null)
                 throw new ArgumentNullException(nameof(only), "Property is not nullable for class KbExtractRequest.");
 
@@ -576,7 +671,7 @@ namespace ChatPanel.Sdk.Model
             if (parallel.IsSet && parallel.Value == null)
                 throw new ArgumentNullException(nameof(parallel), "Property is not nullable for class KbExtractRequest.");
 
-            return new KbExtractRequest(schema, fields, only, cases, scope, model, steps, stream, checkModel, docs, filters, prefer, passages, seek, follow, refWords, parallel);
+            return new KbExtractRequest(schema, fields, catalog, groups, roles, core, only, cases, scope, model, steps, stream, checkModel, docs, filters, prefer, passages, seek, follow, refWords, parallel);
         }
 
         /// <summary>
@@ -608,6 +703,15 @@ namespace ChatPanel.Sdk.Model
 
             if (kbExtractRequest.FieldsOption.IsSet && kbExtractRequest.Fields == null)
                 throw new ArgumentNullException(nameof(kbExtractRequest.Fields), "Property is required for class KbExtractRequest.");
+
+            if (kbExtractRequest.CatalogOption.IsSet && kbExtractRequest.Catalog == null)
+                throw new ArgumentNullException(nameof(kbExtractRequest.Catalog), "Property is required for class KbExtractRequest.");
+
+            if (kbExtractRequest.GroupsOption.IsSet && kbExtractRequest.Groups == null)
+                throw new ArgumentNullException(nameof(kbExtractRequest.Groups), "Property is required for class KbExtractRequest.");
+
+            if (kbExtractRequest.RolesOption.IsSet && kbExtractRequest.Roles == null)
+                throw new ArgumentNullException(nameof(kbExtractRequest.Roles), "Property is required for class KbExtractRequest.");
 
             if (kbExtractRequest.OnlyOption.IsSet && kbExtractRequest.Only == null)
                 throw new ArgumentNullException(nameof(kbExtractRequest.Only), "Property is required for class KbExtractRequest.");
@@ -649,6 +753,24 @@ namespace ChatPanel.Sdk.Model
                 writer.WritePropertyName("fields");
                 JsonSerializer.Serialize(writer, kbExtractRequest.Fields, jsonSerializerOptions);
             }
+            if (kbExtractRequest.CatalogOption.IsSet)
+            {
+                writer.WritePropertyName("catalog");
+                JsonSerializer.Serialize(writer, kbExtractRequest.Catalog, jsonSerializerOptions);
+            }
+            if (kbExtractRequest.GroupsOption.IsSet)
+            {
+                writer.WritePropertyName("groups");
+                JsonSerializer.Serialize(writer, kbExtractRequest.Groups, jsonSerializerOptions);
+            }
+            if (kbExtractRequest.RolesOption.IsSet)
+            {
+                writer.WritePropertyName("roles");
+                JsonSerializer.Serialize(writer, kbExtractRequest.Roles, jsonSerializerOptions);
+            }
+            if (kbExtractRequest.CoreOption.IsSet)
+                writer.WriteBoolean("core", kbExtractRequest.CoreOption.Value!.Value);
+
             if (kbExtractRequest.OnlyOption.IsSet)
             {
                 writer.WritePropertyName("only");

@@ -305,6 +305,8 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgeAccessWithHttpInfo**](docs/KnowledgeApi.md#knowledgeAccessWithHttpInfo) | **GET** /v1/kb/{id}/access | Who may use a base — every agent, or the ones named.
 *KnowledgeApi* | [**knowledgeAdd**](docs/KnowledgeApi.md#knowledgeAdd) | **POST** /v1/kb/{id}/documents | Add a document — bytes, a path on this machine, a URL, or text — and index it.
 *KnowledgeApi* | [**knowledgeAddWithHttpInfo**](docs/KnowledgeApi.md#knowledgeAddWithHttpInfo) | **POST** /v1/kb/{id}/documents | Add a document — bytes, a path on this machine, a URL, or text — and index it.
+*KnowledgeApi* | [**knowledgeCatalog**](docs/KnowledgeApi.md#knowledgeCatalog) | **GET** /v1/kb/{id}/catalog | The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
+*KnowledgeApi* | [**knowledgeCatalogWithHttpInfo**](docs/KnowledgeApi.md#knowledgeCatalogWithHttpInfo) | **GET** /v1/kb/{id}/catalog | The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
 *KnowledgeApi* | [**knowledgeChanges**](docs/KnowledgeApi.md#knowledgeChanges) | **POST** /v1/kb/{id}/changes | What is new in a base since a day — the statements that changed — and which fields to ask again.
 *KnowledgeApi* | [**knowledgeChangesWithHttpInfo**](docs/KnowledgeApi.md#knowledgeChangesWithHttpInfo) | **POST** /v1/kb/{id}/changes | What is new in a base since a day — the statements that changed — and which fields to ask again.
 *KnowledgeApi* | [**knowledgeCreate**](docs/KnowledgeApi.md#knowledgeCreate) | **POST** /v1/kb | Create a knowledge base (or return the one with that id).
@@ -361,6 +363,8 @@ Class | Method | HTTP request | Description
 *KnowledgeApi* | [**knowledgeSearchWithHttpInfo**](docs/KnowledgeApi.md#knowledgeSearchWithHttpInfo) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation.
 *KnowledgeApi* | [**knowledgeSetAccess**](docs/KnowledgeApi.md#knowledgeSetAccess) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act.
 *KnowledgeApi* | [**knowledgeSetAccessWithHttpInfo**](docs/KnowledgeApi.md#knowledgeSetAccessWithHttpInfo) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act.
+*KnowledgeApi* | [**knowledgeSetCatalog**](docs/KnowledgeApi.md#knowledgeSetCatalog) | **POST** /v1/kb/{id}/catalog | Keep a field catalog with the base; an empty object clears it.
+*KnowledgeApi* | [**knowledgeSetCatalogWithHttpInfo**](docs/KnowledgeApi.md#knowledgeSetCatalogWithHttpInfo) | **POST** /v1/kb/{id}/catalog | Keep a field catalog with the base; an empty object clears it.
 *KnowledgeApi* | [**knowledgeSetInstructions**](docs/KnowledgeApi.md#knowledgeSetInstructions) | **POST** /v1/kb/{id}/instructions | Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token).
 *KnowledgeApi* | [**knowledgeSetInstructionsWithHttpInfo**](docs/KnowledgeApi.md#knowledgeSetInstructionsWithHttpInfo) | **POST** /v1/kb/{id}/instructions | Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token).
 *KnowledgeApi* | [**knowledgeSetPolicy**](docs/KnowledgeApi.md#knowledgeSetPolicy) | **POST** /v1/kb/{id}/policy | Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it.
@@ -753,6 +757,13 @@ Class | Method | HTTP request | Description
  - [KbCardTeam](docs/KbCardTeam.md)
  - [KbCardTeamFreshness](docs/KbCardTeamFreshness.md)
  - [KbCardTypesInner](docs/KbCardTypesInner.md)
+ - [KbCatalog](docs/KbCatalog.md)
+ - [KbCatalogChoice](docs/KbCatalogChoice.md)
+ - [KbCatalogField](docs/KbCatalogField.md)
+ - [KbCatalogFieldValuesInner](docs/KbCatalogFieldValuesInner.md)
+ - [KbCatalogGroup](docs/KbCatalogGroup.md)
+ - [KbCatalogResponse](docs/KbCatalogResponse.md)
+ - [KbCatalogSummary](docs/KbCatalogSummary.md)
  - [KbCellCite](docs/KbCellCite.md)
  - [KbChanges](docs/KbChanges.md)
  - [KbChangesAnswers](docs/KbChangesAnswers.md)

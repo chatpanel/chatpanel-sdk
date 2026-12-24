@@ -26,8 +26,10 @@ type KbSearchRequest struct {
 	Hops *int32 `json:"hops,omitempty"`
 	// Only these documents.
 	Docs []string `json:"docs,omitempty"`
-	// The caller's own phrasings, searched too.
+	// The caller's own phrasings, searched too (a gateway before 0.259.0 reads the first 6).
 	Queries []string `json:"queries,omitempty"`
+	// Only passages that name one of these - a model, a plan, a part number - by itself, in a range (`C-4 through C-9`) or as its family.
+	About []string `json:"about,omitempty"`
 	// `false`: skip the reranker.
 	Rerank *bool `json:"rerank,omitempty"`
 	// Give each table passage its `table`, cell by cell, to draw it. `GET …/passages/{pid}` always has it.
@@ -229,6 +231,38 @@ func (o *KbSearchRequest) HasQueries() bool {
 // SetQueries gets a reference to the given []string and assigns it to the Queries field.
 func (o *KbSearchRequest) SetQueries(v []string) {
 	o.Queries = v
+}
+
+// GetAbout returns the About field value if set, zero value otherwise.
+func (o *KbSearchRequest) GetAbout() []string {
+	if o == nil || IsNil(o.About) {
+		var ret []string
+		return ret
+	}
+	return o.About
+}
+
+// GetAboutOk returns a tuple with the About field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *KbSearchRequest) GetAboutOk() ([]string, bool) {
+	if o == nil || IsNil(o.About) {
+		return nil, false
+	}
+	return o.About, true
+}
+
+// HasAbout returns a boolean if a field has been set.
+func (o *KbSearchRequest) HasAbout() bool {
+	if o != nil && !IsNil(o.About) {
+		return true
+	}
+
+	return false
+}
+
+// SetAbout gets a reference to the given []string and assigns it to the About field.
+func (o *KbSearchRequest) SetAbout(v []string) {
+	o.About = v
 }
 
 // GetRerank returns the Rerank field value if set, zero value otherwise.
@@ -478,6 +512,9 @@ func (o KbSearchRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Queries) {
 		toSerialize["queries"] = o.Queries
 	}
+	if !IsNil(o.About) {
+		toSerialize["about"] = o.About
+	}
 	if !IsNil(o.Rerank) {
 		toSerialize["rerank"] = o.Rerank
 	}
@@ -547,6 +584,7 @@ func (o *KbSearchRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "hops")
 		delete(additionalProperties, "docs")
 		delete(additionalProperties, "queries")
+		delete(additionalProperties, "about")
 		delete(additionalProperties, "rerank")
 		delete(additionalProperties, "tables")
 		delete(additionalProperties, "count")

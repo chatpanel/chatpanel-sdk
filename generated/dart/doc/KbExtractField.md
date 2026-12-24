@@ -18,7 +18,9 @@ Name | Type | Description | Notes
 **min** | **num** |  | [optional] 
 **max** | **num** |  | [optional] 
 **unit** | **String** |  | [optional] 
-**terms** | **BuiltList&lt;String&gt;** | Other words documents use for it. | [optional] 
+**terms** | **BuiltList&lt;String&gt;** | Other words documents use for it: the first 15 are searched. | [optional] 
+**avoid** | **BuiltList&lt;String&gt;** | What it is mistaken for: told to the model, never searched. | [optional] 
+**guide** | **String** | How to read it, in plain words: told to the model. | [optional] 
 **sameAs** | **String** | The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+). | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

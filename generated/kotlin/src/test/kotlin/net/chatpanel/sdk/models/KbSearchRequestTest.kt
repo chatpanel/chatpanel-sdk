@@ -59,10 +59,16 @@ class KbSearchRequestTest : ShouldSpec() {
             //modelInstance.docs shouldBe ("TODO")
         }
 
-        // to test the property `queries` - The caller's own phrasings, searched too.
+        // to test the property `queries` - The caller's own phrasings, searched too (a gateway before 0.259.0 reads the first 6).
         should("test queries") {
             // uncomment below to test the property
             //modelInstance.queries shouldBe ("TODO")
+        }
+
+        // to test the property `about` - Only passages that name one of these - a model, a plan, a part number - by itself, in a range (`C-4 through C-9`) or as its family.
+        should("test about") {
+            // uncomment below to test the property
+            //modelInstance.about shouldBe ("TODO")
         }
 
         // to test the property `rerank` - `false`: skip the reranker.

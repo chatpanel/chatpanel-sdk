@@ -4886,6 +4886,88 @@ paths:
       - knowledge
       x-chatpanel-auth: token
       x-chatpanel-since: 0.207.0
+  /v1/kb/{id}/catalog:
+    get:
+      operationId: knowledge.catalog
+      parameters:
+      - description: The base id.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KbCatalogResponse"
+          description: The catalog; null when none is kept.
+        "404":
+          $ref: "#/components/responses/Error"
+      summary: "The facts this base is read for - its fields, the words documents\
+        \ use for each, what each is mistaken for."
+      tags:
+      - knowledge
+      x-chatpanel-auth: open
+      x-chatpanel-since: 0.259.0
+    parameters:
+    - description: The base id.
+      explode: false
+      in: path
+      name: id
+      required: true
+      schema:
+        pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+        type: string
+      style: simple
+    post:
+      description: |
+        Write once what the documents are read for. `knowledge.extract` then needs no field list: it
+        picks from the catalog by `groups`, `roles`, `core` or `only`. A search whose question names a
+        field is searched in the words documents use for it too. `guide` is how to read, in plain
+        words - a skill's instructions - for the whole catalog, a group or one field.
+      operationId: knowledge.setCatalog
+      parameters:
+      - description: The base id.
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          pattern: "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/KbCatalog"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KbCatalogResponse"
+          description: The catalog as it is kept.
+        "400":
+          $ref: "#/components/responses/Error"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "404":
+          $ref: "#/components/responses/Error"
+      security:
+      - gatewayToken: []
+      - tokenHeader: []
+      summary: Keep a field catalog with the base; an empty object clears it.
+      tags:
+      - knowledge
+      x-chatpanel-auth: token
+      x-chatpanel-since: 0.259.0
   /v1/kb/{id}/graph:
     get:
       description: |
@@ -11610,6 +11692,368 @@ components:
           maxItems: 10
           type: array
           default: null
+    KbCatalog:
+      description: The facts a base is read for. A key not named here is dropped.
+        An empty object clears the catalog.
+      example:
+        id: id
+        version: version
+        title: title
+        guide: guide
+        groups:
+        - id: id
+          title: title
+          role: role
+          roleTitle: roleTitle
+          guide: guide
+        - id: id
+          title: title
+          role: role
+          roleTitle: roleTitle
+          guide: guide
+        - id: id
+          title: title
+          role: role
+          roleTitle: roleTitle
+          guide: guide
+        - id: id
+          title: title
+          role: role
+          roleTitle: roleTitle
+          guide: guide
+        - id: id
+          title: title
+          role: role
+          roleTitle: roleTitle
+          guide: guide
+        fields:
+        - id: id
+          title: title
+          meaning: meaning
+          group: group
+          type: string
+          unit: unit
+          values:
+          - KbCatalogField_values_inner
+          - KbCatalogField_values_inner
+          means:
+            key: means
+          many: true
+          min: 0.8008281904610115
+          max: 6.027456183070403
+          core: true
+          terms:
+          - terms
+          - terms
+          - terms
+          - terms
+          - terms
+          avoid:
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          guide: guide
+          sameAs: sameAs
+        - id: id
+          title: title
+          meaning: meaning
+          group: group
+          type: string
+          unit: unit
+          values:
+          - KbCatalogField_values_inner
+          - KbCatalogField_values_inner
+          means:
+            key: means
+          many: true
+          min: 0.8008281904610115
+          max: 6.027456183070403
+          core: true
+          terms:
+          - terms
+          - terms
+          - terms
+          - terms
+          - terms
+          avoid:
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          guide: guide
+          sameAs: sameAs
+        - id: id
+          title: title
+          meaning: meaning
+          group: group
+          type: string
+          unit: unit
+          values:
+          - KbCatalogField_values_inner
+          - KbCatalogField_values_inner
+          means:
+            key: means
+          many: true
+          min: 0.8008281904610115
+          max: 6.027456183070403
+          core: true
+          terms:
+          - terms
+          - terms
+          - terms
+          - terms
+          - terms
+          avoid:
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          guide: guide
+          sameAs: sameAs
+        - id: id
+          title: title
+          meaning: meaning
+          group: group
+          type: string
+          unit: unit
+          values:
+          - KbCatalogField_values_inner
+          - KbCatalogField_values_inner
+          means:
+            key: means
+          many: true
+          min: 0.8008281904610115
+          max: 6.027456183070403
+          core: true
+          terms:
+          - terms
+          - terms
+          - terms
+          - terms
+          - terms
+          avoid:
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          guide: guide
+          sameAs: sameAs
+        - id: id
+          title: title
+          meaning: meaning
+          group: group
+          type: string
+          unit: unit
+          values:
+          - KbCatalogField_values_inner
+          - KbCatalogField_values_inner
+          means:
+            key: means
+          many: true
+          min: 0.8008281904610115
+          max: 6.027456183070403
+          core: true
+          terms:
+          - terms
+          - terms
+          - terms
+          - terms
+          - terms
+          avoid:
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          guide: guide
+          sameAs: sameAs
+      properties:
+        id:
+          type: string
+        version:
+          type: string
+        title:
+          type: string
+        guide:
+          description: "How to read these documents, told to the model with every\
+            \ field."
+          maxLength: 4000
+          type: string
+        groups:
+          items:
+            $ref: "#/components/schemas/KbCatalogGroup"
+          maxItems: 1000
+          type: array
+          default: null
+        fields:
+          items:
+            $ref: "#/components/schemas/KbCatalogField"
+          maxItems: 5000
+          type: array
+          default: null
+    KbCatalogGroup:
+      example:
+        id: id
+        title: title
+        role: role
+        roleTitle: roleTitle
+        guide: guide
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        role:
+          description: Who reads these fields.
+          type: string
+        roleTitle:
+          type: string
+        guide:
+          description: How to read this group's fields.
+          maxLength: 4000
+          type: string
+      required:
+      - id
+    KbCatalogField:
+      example:
+        id: id
+        title: title
+        meaning: meaning
+        group: group
+        type: string
+        unit: unit
+        values:
+        - KbCatalogField_values_inner
+        - KbCatalogField_values_inner
+        means:
+          key: means
+        many: true
+        min: 0.8008281904610115
+        max: 6.027456183070403
+        core: true
+        terms:
+        - terms
+        - terms
+        - terms
+        - terms
+        - terms
+        avoid:
+        - avoid
+        - avoid
+        - avoid
+        - avoid
+        - avoid
+        guide: guide
+        sameAs: sameAs
+      properties:
+        id:
+          description: "Its own within the group; where groups share it, an extraction\
+            \ calls it `group/id`."
+          type: string
+        title:
+          type: string
+        meaning:
+          maxLength: 1200
+          type: string
+        group:
+          type: string
+        type:
+          default: string
+          enum:
+          - string
+          - number
+          - integer
+          - boolean
+          - enum
+          - date
+          type: string
+        unit:
+          type: string
+        values:
+          description: "The choices of an `enum`: words, or `{ value, meaning }`."
+          items:
+            $ref: "#/components/schemas/KbCatalogField_values_inner"
+          type: array
+          default: null
+        means:
+          additionalProperties:
+            type: string
+          description: "As returned: what each choice stands for."
+          type: object
+        many:
+          type: boolean
+        min:
+          type: number
+        max:
+          type: number
+        core:
+          description: One of the few to read first.
+          type: boolean
+        terms:
+          description: "The words documents use for it: searched."
+          items:
+            type: string
+          maxItems: 24
+          type: array
+          default: null
+        avoid:
+          description: "What it is mistaken for: told to the model, never searched."
+          items:
+            type: string
+          maxItems: 12
+          type: array
+          default: null
+        guide:
+          maxLength: 4000
+          type: string
+        sameAs:
+          description: The id of the field it repeats.
+          type: string
+      required:
+      - id
+    KbCatalogChoice:
+      properties:
+        value:
+          type: string
+        meaning:
+          type: string
+      required:
+      - value
+    KbCatalogResponse:
+      example:
+        catalog: ""
+      properties:
+        catalog:
+          allOf:
+          - $ref: "#/components/schemas/KbCatalog"
+          nullable: true
+      required:
+      - catalog
+    KbCatalogSummary:
+      description: "The catalog a base keeps, counted."
+      properties:
+        id:
+          type: string
+        version:
+          type: string
+        title:
+          type: string
+        groups:
+          type: integer
+        fields:
+          type: integer
+        core:
+          type: integer
+      required:
+      - core
+      - fields
+      - groups
+      - title
     KbPolicyResponse:
       example:
         policy: ""
@@ -12028,6 +12472,7 @@ components:
             - KbPreferGroup
             - KbPreferGroup
             - KbPreferGroup
+          catalog: ""
           canInstruct: true
           documents:
           - id: id
@@ -13332,6 +13777,7 @@ components:
           - KbPreferGroup
           - KbPreferGroup
           - KbPreferGroup
+        catalog: ""
         canInstruct: true
         documents:
         - id: id
@@ -13511,6 +13957,10 @@ components:
           $ref: "#/components/schemas/KbInstructions"
         policy:
           $ref: "#/components/schemas/KbPolicy"
+        catalog:
+          allOf:
+          - $ref: "#/components/schemas/KbCatalogSummary"
+          x-chatpanel-since: 0.259.0
         canInstruct:
           description: "May this caller set the base's instructions (GET /v1/kb/{id}\
             \ only)."
@@ -13596,6 +14046,7 @@ components:
             - KbPreferGroup
             - KbPreferGroup
             - KbPreferGroup
+          catalog: ""
           canInstruct: true
           documents:
           - id: id
@@ -14354,6 +14805,7 @@ components:
             - KbPreferGroup
             - KbPreferGroup
             - KbPreferGroup
+          catalog: ""
           canInstruct: true
           documents:
           - id: id
@@ -15064,6 +15516,12 @@ components:
         - queries
         - queries
         - queries
+        about:
+        - about
+        - about
+        - about
+        - about
+        - about
         rerank: true
         tables: false
         count:
@@ -15144,11 +15602,22 @@ components:
           type: array
           default: null
         queries:
-          description: "The caller's own phrasings, searched too."
+          description: "The caller's own phrasings, searched too (a gateway before\
+            \ 0.259.0 reads the first 6)."
           items:
             type: string
-          maxItems: 6
+          maxItems: 16
           type: array
+          default: null
+        about:
+          description: "Only passages that name one of these - a model, a plan, a\
+            \ part number - by itself, in a range (`C-4 through C-9`) or as its family."
+          items:
+            maxLength: 120
+            type: string
+          maxItems: 8
+          type: array
+          x-chatpanel-since: 0.259.0
           default: null
         rerank:
           default: true
@@ -15454,6 +15923,13 @@ components:
         - terms
         - terms
         - terms
+        avoid:
+        - avoid
+        - avoid
+        - avoid
+        - avoid
+        - avoid
+        guide: guide
         sameAs: sameAs
       properties:
         id:
@@ -15495,12 +15971,25 @@ components:
         unit:
           type: string
         terms:
-          description: Other words documents use for it.
+          description: "Other words documents use for it: the first 15 are searched."
+          items:
+            type: string
+          maxItems: 24
+          type: array
+          default: null
+        avoid:
+          description: "What it is mistaken for: told to the model, never searched."
           items:
             type: string
           maxItems: 12
           type: array
+          x-chatpanel-since: 0.259.0
           default: null
+        guide:
+          description: "How to read it, in plain words: told to the model."
+          maxLength: 8000
+          type: string
+          x-chatpanel-since: 0.259.0
         sameAs:
           description: "The id of the field it repeats: looked up once, answered for\
             \ both (gateway 0.201.0+)."
@@ -15840,8 +16329,14 @@ components:
           cases:
           - case: case
             state: found
+            passages:
+            - passages
+            - passages
           - case: case
             state: found
+            passages:
+            - passages
+            - passages
           more: true
           trace:
             queries:
@@ -16053,8 +16548,14 @@ components:
           cases:
           - case: case
             state: found
+            passages:
+            - passages
+            - passages
           - case: case
             state: found
+            passages:
+            - passages
+            - passages
           more: true
           trace:
             queries:
@@ -16266,8 +16767,14 @@ components:
           cases:
           - case: case
             state: found
+            passages:
+            - passages
+            - passages
           - case: case
             state: found
+            passages:
+            - passages
+            - passages
           more: true
           trace:
             queries:
@@ -16479,8 +16986,14 @@ components:
           cases:
           - case: case
             state: found
+            passages:
+            - passages
+            - passages
           - case: case
             state: found
+            passages:
+            - passages
+            - passages
           more: true
           trace:
             queries:
@@ -16692,8 +17205,14 @@ components:
           cases:
           - case: case
             state: found
+            passages:
+            - passages
+            - passages
           - case: case
             state: found
+            passages:
+            - passages
+            - passages
           more: true
           trace:
             queries:
@@ -16820,7 +17339,8 @@ components:
       required:
       - id
     KbExtractRequest:
-      description: "`schema` or `fields`, one of them."
+      description: "What to look for: `schema`, `fields` or `catalog`, one of them;\
+        \ with none, the catalog kept with the base (gateway 0.259.0+)."
       example:
         schema:
           key: ""
@@ -16843,6 +17363,13 @@ components:
           - terms
           - terms
           - terms
+          avoid:
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          guide: guide
           sameAs: sameAs
         - id: id
           title: title
@@ -16862,6 +17389,13 @@ components:
           - terms
           - terms
           - terms
+          avoid:
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          guide: guide
           sameAs: sameAs
         - id: id
           title: title
@@ -16881,6 +17415,13 @@ components:
           - terms
           - terms
           - terms
+          avoid:
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          guide: guide
           sameAs: sameAs
         - id: id
           title: title
@@ -16900,6 +17441,13 @@ components:
           - terms
           - terms
           - terms
+          avoid:
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          guide: guide
           sameAs: sameAs
         - id: id
           title: title
@@ -16919,7 +17467,22 @@ components:
           - terms
           - terms
           - terms
+          avoid:
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          guide: guide
           sameAs: sameAs
+        catalog: ""
+        groups:
+        - groups
+        - groups
+        roles:
+        - roles
+        - roles
+        core: false
         only:
         - only
         - only
@@ -17000,8 +17563,9 @@ components:
         schema:
           additionalProperties: true
           description: "Any JSON Schema; its leaves are the fields, each `id` its\
-            \ path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use)\
-            \ and `x-same-as` (the path of the field it repeats) are read too."
+            \ path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use),\
+            \ `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and\
+            \ `x-same-as` (the path of the field it repeats) are read too."
           type: object
         fields:
           items:
@@ -17009,6 +17573,29 @@ components:
           maxItems: 5000
           type: array
           default: null
+        catalog:
+          allOf:
+          - $ref: "#/components/schemas/KbCatalog"
+          x-chatpanel-since: 0.259.0
+        groups:
+          description: "From a catalog: only the fields of these groups."
+          items:
+            type: string
+          type: array
+          x-chatpanel-since: 0.259.0
+          default: null
+        roles:
+          description: "From a catalog: only the fields these roles read."
+          items:
+            type: string
+          type: array
+          x-chatpanel-since: 0.259.0
+          default: null
+        core:
+          default: false
+          description: "From a catalog: only the ones marked `core`."
+          type: boolean
+          x-chatpanel-since: 0.259.0
         only:
           description: "Only these: an id and everything under it, a pattern (`*.amount`),\
             \ or a section's title (gateway 0.204.0+). A name that is no field is\
@@ -17449,8 +18036,14 @@ components:
         cases:
         - case: case
           state: found
+          passages:
+          - passages
+          - passages
         - case: case
           state: found
+          passages:
+          - passages
+          - passages
         more: true
         trace:
           queries:
@@ -17728,8 +18321,14 @@ components:
           cases:
           - case: case
             state: found
+            passages:
+            - passages
+            - passages
           - case: case
             state: found
+            passages:
+            - passages
+            - passages
           more: true
           trace:
             queries:
@@ -17941,8 +18540,14 @@ components:
           cases:
           - case: case
             state: found
+            passages:
+            - passages
+            - passages
           - case: case
             state: found
+            passages:
+            - passages
+            - passages
           more: true
           trace:
             queries:
@@ -18165,6 +18770,13 @@ components:
           - terms
           - terms
           - terms
+          avoid:
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          guide: guide
           sameAs: sameAs
         - id: id
           title: title
@@ -18184,6 +18796,13 @@ components:
           - terms
           - terms
           - terms
+          avoid:
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          guide: guide
           sameAs: sameAs
         - id: id
           title: title
@@ -18203,6 +18822,13 @@ components:
           - terms
           - terms
           - terms
+          avoid:
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          guide: guide
           sameAs: sameAs
         - id: id
           title: title
@@ -18222,6 +18848,13 @@ components:
           - terms
           - terms
           - terms
+          avoid:
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          guide: guide
           sameAs: sameAs
         - id: id
           title: title
@@ -18241,6 +18874,13 @@ components:
           - terms
           - terms
           - terms
+          avoid:
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          guide: guide
           sameAs: sameAs
         answers:
         - id: id
@@ -18435,8 +19075,14 @@ components:
           cases:
           - case: case
             state: found
+            passages:
+            - passages
+            - passages
           - case: case
             state: found
+            passages:
+            - passages
+            - passages
           more: true
           trace:
             queries:
@@ -18648,8 +19294,14 @@ components:
           cases:
           - case: case
             state: found
+            passages:
+            - passages
+            - passages
           - case: case
             state: found
+            passages:
+            - passages
+            - passages
           more: true
           trace:
             queries:
@@ -18712,6 +19364,13 @@ components:
           - terms
           - terms
           - terms
+          avoid:
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          guide: guide
           sameAs: sameAs
         - id: id
           title: title
@@ -18731,6 +19390,13 @@ components:
           - terms
           - terms
           - terms
+          avoid:
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          guide: guide
           sameAs: sameAs
         - id: id
           title: title
@@ -18750,6 +19416,13 @@ components:
           - terms
           - terms
           - terms
+          avoid:
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          guide: guide
           sameAs: sameAs
         - id: id
           title: title
@@ -18769,6 +19442,13 @@ components:
           - terms
           - terms
           - terms
+          avoid:
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          guide: guide
           sameAs: sameAs
         - id: id
           title: title
@@ -18788,6 +19468,13 @@ components:
           - terms
           - terms
           - terms
+          avoid:
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          - avoid
+          guide: guide
           sameAs: sameAs
         before:
           schema:
@@ -18811,6 +19498,13 @@ components:
             - terms
             - terms
             - terms
+            avoid:
+            - avoid
+            - avoid
+            - avoid
+            - avoid
+            - avoid
+            guide: guide
             sameAs: sameAs
           - id: id
             title: title
@@ -18830,6 +19524,13 @@ components:
             - terms
             - terms
             - terms
+            avoid:
+            - avoid
+            - avoid
+            - avoid
+            - avoid
+            - avoid
+            guide: guide
             sameAs: sameAs
           - id: id
             title: title
@@ -18849,6 +19550,13 @@ components:
             - terms
             - terms
             - terms
+            avoid:
+            - avoid
+            - avoid
+            - avoid
+            - avoid
+            - avoid
+            guide: guide
             sameAs: sameAs
           - id: id
             title: title
@@ -18868,6 +19576,13 @@ components:
             - terms
             - terms
             - terms
+            avoid:
+            - avoid
+            - avoid
+            - avoid
+            - avoid
+            - avoid
+            guide: guide
             sameAs: sameAs
           - id: id
             title: title
@@ -18887,6 +19602,13 @@ components:
             - terms
             - terms
             - terms
+            avoid:
+            - avoid
+            - avoid
+            - avoid
+            - avoid
+            - avoid
+            guide: guide
             sameAs: sameAs
           answers:
           - id: id
@@ -19081,8 +19803,14 @@ components:
             cases:
             - case: case
               state: found
+              passages:
+              - passages
+              - passages
             - case: case
               state: found
+              passages:
+              - passages
+              - passages
             more: true
             trace:
               queries:
@@ -19294,8 +20022,14 @@ components:
             cases:
             - case: case
               state: found
+              passages:
+              - passages
+              - passages
             - case: case
               state: found
+              passages:
+              - passages
+              - passages
             more: true
             trace:
               queries:
@@ -19508,8 +20242,14 @@ components:
           cases:
           - case: case
             state: found
+            passages:
+            - passages
+            - passages
           - case: case
             state: found
+            passages:
+            - passages
+            - passages
           more: true
           trace:
             queries:
@@ -19721,8 +20461,14 @@ components:
           cases:
           - case: case
             state: found
+            passages:
+            - passages
+            - passages
           - case: case
             state: found
+            passages:
+            - passages
+            - passages
           more: true
           trace:
             queries:
@@ -28892,6 +29638,10 @@ components:
           type: boolean
       required:
       - tags
+    KbCatalogField_values_inner:
+      oneOf:
+      - type: string
+      - $ref: "#/components/schemas/KbCatalogChoice"
     KbCard_types_inner:
       example:
         type: type
@@ -29523,6 +30273,9 @@ components:
       example:
         case: case
         state: found
+        passages:
+        - passages
+        - passages
       properties:
         case:
           type: string
@@ -29537,6 +30290,14 @@ components:
           - weak
           - no_evidence
           type: string
+        passages:
+          description: "With no `model`: the passages that name this case and answer\
+            \ the field. Empty with `general`: only rules for all cases were found."
+          items:
+            type: string
+          type: array
+          x-chatpanel-since: 0.259.0
+          default: null
       required:
       - case
       - state

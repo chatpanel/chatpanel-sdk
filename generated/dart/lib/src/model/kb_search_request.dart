@@ -18,7 +18,8 @@ part 'kb_search_request.g.dart';
 /// * [limit] 
 /// * [hops] - Graph expansion of the best hits; 0 = off.
 /// * [docs] - Only these documents.
-/// * [queries] - The caller's own phrasings, searched too.
+/// * [queries] - The caller's own phrasings, searched too (a gateway before 0.259.0 reads the first 6).
+/// * [about] - Only passages that name one of these - a model, a plan, a part number - by itself, in a range (`C-4 through C-9`) or as its family.
 /// * [rerank] - `false`: skip the reranker.
 /// * [tables] - Give each table passage its `table`, cell by cell, to draw it. `GET …/passages/{pid}` always has it.
 /// * [count] - Words to count in every passage, not only the best. One with a capital or a figure is matched as written, any other in either case.
@@ -42,9 +43,13 @@ abstract class KbSearchRequest implements Built<KbSearchRequest, KbSearchRequest
   @BuiltValueField(wireName: r'docs')
   BuiltList<String>? get docs;
 
-  /// The caller's own phrasings, searched too.
+  /// The caller's own phrasings, searched too (a gateway before 0.259.0 reads the first 6).
   @BuiltValueField(wireName: r'queries')
   BuiltList<String>? get queries;
+
+  /// Only passages that name one of these - a model, a plan, a part number - by itself, in a range (`C-4 through C-9`) or as its family.
+  @BuiltValueField(wireName: r'about')
+  BuiltList<String>? get about;
 
   /// `false`: skip the reranker.
   @BuiltValueField(wireName: r'rerank')
@@ -129,6 +134,13 @@ class _$KbSearchRequestSerializer implements PrimitiveSerializer<KbSearchRequest
       yield r'queries';
       yield serializers.serialize(
         object.queries,
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
+      );
+    }
+    if (object.about != null) {
+      yield r'about';
+      yield serializers.serialize(
+        object.about,
         specifiedType: const FullType(BuiltList, [FullType(String)]),
       );
     }
@@ -242,6 +254,14 @@ class _$KbSearchRequestSerializer implements PrimitiveSerializer<KbSearchRequest
           ) as BuiltList<String>?;
           if (valueDes == null) continue;
           result.queries.replace(valueDes);
+          break;
+        case r'about':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
+          result.about.replace(valueDes);
           break;
         case r'rerank':
           final valueDes = serializers.deserialize(

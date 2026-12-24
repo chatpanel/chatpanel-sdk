@@ -34,8 +34,12 @@ type KbExtractField struct {
 	Min *float32 `json:"min,omitempty"`
 	Max *float32 `json:"max,omitempty"`
 	Unit *string `json:"unit,omitempty"`
-	// Other words documents use for it.
+	// Other words documents use for it: the first 15 are searched.
 	Terms []string `json:"terms,omitempty"`
+	// What it is mistaken for: told to the model, never searched.
+	Avoid []string `json:"avoid,omitempty"`
+	// How to read it, in plain words: told to the model.
+	Guide *string `json:"guide,omitempty"`
 	// The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+).
 	SameAs *string `json:"sameAs,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -413,6 +417,70 @@ func (o *KbExtractField) SetTerms(v []string) {
 	o.Terms = v
 }
 
+// GetAvoid returns the Avoid field value if set, zero value otherwise.
+func (o *KbExtractField) GetAvoid() []string {
+	if o == nil || IsNil(o.Avoid) {
+		var ret []string
+		return ret
+	}
+	return o.Avoid
+}
+
+// GetAvoidOk returns a tuple with the Avoid field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *KbExtractField) GetAvoidOk() ([]string, bool) {
+	if o == nil || IsNil(o.Avoid) {
+		return nil, false
+	}
+	return o.Avoid, true
+}
+
+// HasAvoid returns a boolean if a field has been set.
+func (o *KbExtractField) HasAvoid() bool {
+	if o != nil && !IsNil(o.Avoid) {
+		return true
+	}
+
+	return false
+}
+
+// SetAvoid gets a reference to the given []string and assigns it to the Avoid field.
+func (o *KbExtractField) SetAvoid(v []string) {
+	o.Avoid = v
+}
+
+// GetGuide returns the Guide field value if set, zero value otherwise.
+func (o *KbExtractField) GetGuide() string {
+	if o == nil || IsNil(o.Guide) {
+		var ret string
+		return ret
+	}
+	return *o.Guide
+}
+
+// GetGuideOk returns a tuple with the Guide field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *KbExtractField) GetGuideOk() (*string, bool) {
+	if o == nil || IsNil(o.Guide) {
+		return nil, false
+	}
+	return o.Guide, true
+}
+
+// HasGuide returns a boolean if a field has been set.
+func (o *KbExtractField) HasGuide() bool {
+	if o != nil && !IsNil(o.Guide) {
+		return true
+	}
+
+	return false
+}
+
+// SetGuide gets a reference to the given string and assigns it to the Guide field.
+func (o *KbExtractField) SetGuide(v string) {
+	o.Guide = &v
+}
+
 // GetSameAs returns the SameAs field value if set, zero value otherwise.
 func (o *KbExtractField) GetSameAs() string {
 	if o == nil || IsNil(o.SameAs) {
@@ -486,6 +554,12 @@ func (o KbExtractField) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Terms) {
 		toSerialize["terms"] = o.Terms
 	}
+	if !IsNil(o.Avoid) {
+		toSerialize["avoid"] = o.Avoid
+	}
+	if !IsNil(o.Guide) {
+		toSerialize["guide"] = o.Guide
+	}
 	if !IsNil(o.SameAs) {
 		toSerialize["sameAs"] = o.SameAs
 	}
@@ -543,6 +617,8 @@ func (o *KbExtractField) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "max")
 		delete(additionalProperties, "unit")
 		delete(additionalProperties, "terms")
+		delete(additionalProperties, "avoid")
+		delete(additionalProperties, "guide")
 		delete(additionalProperties, "sameAs")
 		o.AdditionalProperties = additionalProperties
 	}

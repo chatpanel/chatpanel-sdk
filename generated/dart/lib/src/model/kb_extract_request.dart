@@ -6,6 +6,7 @@
 import 'package:chatpanel/src/model/kb_prefer_group.dart';
 import 'package:chatpanel/src/model/kb_extract_request_steps.dart';
 import 'package:built_collection/built_collection.dart';
+import 'package:chatpanel/src/model/kb_catalog.dart';
 import 'package:chatpanel/src/model/kb_filters.dart';
 import 'package:chatpanel/src/model/kb_extract_field.dart';
 import 'package:built_value/json_object.dart';
@@ -15,11 +16,15 @@ import 'package:built_value/serializer.dart';
 
 part 'kb_extract_request.g.dart';
 
-/// `schema` or `fields`, one of them.
+/// What to look for: `schema`, `fields` or `catalog`, one of them; with none, the catalog kept with the base (gateway 0.259.0+).
 ///
 /// Properties:
-/// * [schema] - Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use) and `x-same-as` (the path of the field it repeats) are read too.
+/// * [schema] - Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too.
 /// * [fields] 
+/// * [catalog] 
+/// * [groups] - From a catalog: only the fields of these groups.
+/// * [roles] - From a catalog: only the fields these roles read.
+/// * [core] - From a catalog: only the ones marked `core`.
 /// * [only] - Only these: an id and everything under it, a pattern (`*.amount`), or a section's title (gateway 0.204.0+). A name that is no field is an error, never an empty run.
 /// * [cases] - What every field is wanted for — plans, regions, models: a name, or `{ id, names, places }` where the documents write one several ways or set it out in a part of its own. Each is answered by itself (gateway 0.204.0+).
 /// * [scope] - What every field is about, in the documents' words — searched, and told to the model.
@@ -37,12 +42,27 @@ part 'kb_extract_request.g.dart';
 /// * [parallel] 
 @BuiltValue()
 abstract class KbExtractRequest implements Built<KbExtractRequest, KbExtractRequestBuilder> {
-  /// Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use) and `x-same-as` (the path of the field it repeats) are read too.
+  /// Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too.
   @BuiltValueField(wireName: r'schema')
   BuiltMap<String, JsonObject?>? get schema;
 
   @BuiltValueField(wireName: r'fields')
   BuiltList<KbExtractField>? get fields;
+
+  @BuiltValueField(wireName: r'catalog')
+  KbCatalog? get catalog;
+
+  /// From a catalog: only the fields of these groups.
+  @BuiltValueField(wireName: r'groups')
+  BuiltList<String>? get groups;
+
+  /// From a catalog: only the fields these roles read.
+  @BuiltValueField(wireName: r'roles')
+  BuiltList<String>? get roles;
+
+  /// From a catalog: only the ones marked `core`.
+  @BuiltValueField(wireName: r'core')
+  bool? get core;
 
   /// Only these: an id and everything under it, a pattern (`*.amount`), or a section's title (gateway 0.204.0+). A name that is no field is an error, never an empty run.
   @BuiltValueField(wireName: r'only')
@@ -107,6 +127,7 @@ abstract class KbExtractRequest implements Built<KbExtractRequest, KbExtractRequ
 
   @BuiltValueHook(initializeBuilder: true)
   static void _defaults(KbExtractRequestBuilder b) => b
+      ..core = false
       ..stream = false
       ..passages = 5
       ..seek = 2
@@ -141,6 +162,34 @@ class _$KbExtractRequestSerializer implements PrimitiveSerializer<KbExtractReque
       yield serializers.serialize(
         object.fields,
         specifiedType: const FullType(BuiltList, [FullType(KbExtractField)]),
+      );
+    }
+    if (object.catalog != null) {
+      yield r'catalog';
+      yield serializers.serialize(
+        object.catalog,
+        specifiedType: const FullType(KbCatalog),
+      );
+    }
+    if (object.groups != null) {
+      yield r'groups';
+      yield serializers.serialize(
+        object.groups,
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
+      );
+    }
+    if (object.roles != null) {
+      yield r'roles';
+      yield serializers.serialize(
+        object.roles,
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
+      );
+    }
+    if (object.core != null) {
+      yield r'core';
+      yield serializers.serialize(
+        object.core,
+        specifiedType: const FullType(bool),
       );
     }
     if (object.only != null) {
@@ -286,6 +335,38 @@ class _$KbExtractRequestSerializer implements PrimitiveSerializer<KbExtractReque
           ) as BuiltList<KbExtractField>?;
           if (valueDes == null) continue;
           result.fields.replace(valueDes);
+          break;
+        case r'catalog':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(KbCatalog),
+          ) as KbCatalog?;
+          if (valueDes == null) continue;
+          result.catalog.replace(valueDes);
+          break;
+        case r'groups':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
+          result.groups.replace(valueDes);
+          break;
+        case r'roles':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
+          result.roles.replace(valueDes);
+          break;
+        case r'core':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.core = valueDes;
           break;
         case r'only':
           final valueDes = serializers.deserialize(

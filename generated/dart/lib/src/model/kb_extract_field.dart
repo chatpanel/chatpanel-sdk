@@ -22,7 +22,9 @@ part 'kb_extract_field.g.dart';
 /// * [min] 
 /// * [max] 
 /// * [unit] 
-/// * [terms] - Other words documents use for it.
+/// * [terms] - Other words documents use for it: the first 15 are searched.
+/// * [avoid] - What it is mistaken for: told to the model, never searched.
+/// * [guide] - How to read it, in plain words: told to the model.
 /// * [sameAs] - The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+).
 @BuiltValue()
 abstract class KbExtractField implements Built<KbExtractField, KbExtractFieldBuilder> {
@@ -61,9 +63,17 @@ abstract class KbExtractField implements Built<KbExtractField, KbExtractFieldBui
   @BuiltValueField(wireName: r'unit')
   String? get unit;
 
-  /// Other words documents use for it.
+  /// Other words documents use for it: the first 15 are searched.
   @BuiltValueField(wireName: r'terms')
   BuiltList<String>? get terms;
+
+  /// What it is mistaken for: told to the model, never searched.
+  @BuiltValueField(wireName: r'avoid')
+  BuiltList<String>? get avoid;
+
+  /// How to read it, in plain words: told to the model.
+  @BuiltValueField(wireName: r'guide')
+  String? get guide;
 
   /// The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+).
   @BuiltValueField(wireName: r'sameAs')
@@ -167,6 +177,20 @@ class _$KbExtractFieldSerializer implements PrimitiveSerializer<KbExtractField> 
       yield serializers.serialize(
         object.terms,
         specifiedType: const FullType(BuiltList, [FullType(String)]),
+      );
+    }
+    if (object.avoid != null) {
+      yield r'avoid';
+      yield serializers.serialize(
+        object.avoid,
+        specifiedType: const FullType(BuiltList, [FullType(String)]),
+      );
+    }
+    if (object.guide != null) {
+      yield r'guide';
+      yield serializers.serialize(
+        object.guide,
+        specifiedType: const FullType(String),
       );
     }
     if (object.sameAs != null) {
@@ -285,6 +309,22 @@ class _$KbExtractFieldSerializer implements PrimitiveSerializer<KbExtractField> 
           ) as BuiltList<String>?;
           if (valueDes == null) continue;
           result.terms.replace(valueDes);
+          break;
+        case r'avoid':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(String)]),
+          ) as BuiltList<String>?;
+          if (valueDes == null) continue;
+          result.avoid.replace(valueDes);
+          break;
+        case r'guide':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.guide = valueDes;
           break;
         case r'sameAs':
           final valueDes = serializers.deserialize(

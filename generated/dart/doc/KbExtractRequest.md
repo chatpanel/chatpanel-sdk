@@ -8,8 +8,12 @@ import 'package:chatpanel/api.dart';
 ## Properties
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**schema** | [**BuiltMap&lt;String, JsonObject&gt;**](JsonObject.md) | Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use) and `x-same-as` (the path of the field it repeats) are read too. | [optional] 
+**schema** | [**BuiltMap&lt;String, JsonObject&gt;**](JsonObject.md) | Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too. | [optional] 
 **fields** | [**BuiltList&lt;KbExtractField&gt;**](KbExtractField.md) |  | [optional] 
+**catalog** | [**KbCatalog**](KbCatalog.md) |  | [optional] 
+**groups** | **BuiltList&lt;String&gt;** | From a catalog: only the fields of these groups. | [optional] 
+**roles** | **BuiltList&lt;String&gt;** | From a catalog: only the fields these roles read. | [optional] 
+**core** | **bool** | From a catalog: only the ones marked `core`. | [optional] [default to false]
 **only** | **BuiltList&lt;String&gt;** | Only these: an id and everything under it, a pattern (`*.amount`), or a section's title (gateway 0.204.0+). A name that is no field is an error, never an empty run. | [optional] 
 **cases** | [**BuiltList&lt;KbExtractRequestCasesInner&gt;**](KbExtractRequestCasesInner.md) | What every field is wanted for — plans, regions, models: a name, or `{ id, names, places }` where the documents write one several ways or set it out in a part of its own. Each is answered by itself (gateway 0.204.0+). | [optional] 
 **scope** | **String** | What every field is about, in the documents' words — searched, and told to the model. | [optional] 

@@ -14,7 +14,9 @@
 | **min** | [**java.math.BigDecimal**](java.math.BigDecimal.md) |  |  [optional] |
 | **max** | [**java.math.BigDecimal**](java.math.BigDecimal.md) |  |  [optional] |
 | **unit** | **kotlin.String** |  |  [optional] |
-| **terms** | **kotlin.collections.List&lt;kotlin.String&gt;** | Other words documents use for it. |  [optional] |
+| **terms** | **kotlin.collections.List&lt;kotlin.String&gt;** | Other words documents use for it: the first 15 are searched. |  [optional] |
+| **avoid** | **kotlin.collections.List&lt;kotlin.String&gt;** | What it is mistaken for: told to the model, never searched. |  [optional] |
+| **guide** | **kotlin.String** | How to read it, in plain words: told to the model. |  [optional] |
 | **sameAs** | **kotlin.String** | The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+). |  [optional] |
 
 

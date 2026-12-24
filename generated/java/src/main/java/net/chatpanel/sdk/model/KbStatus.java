@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import net.chatpanel.sdk.model.KbAccess;
+import net.chatpanel.sdk.model.KbCatalogSummary;
 import net.chatpanel.sdk.model.KbDocument;
 import net.chatpanel.sdk.model.KbInstructions;
 import net.chatpanel.sdk.model.KbPolicy;
@@ -60,6 +61,7 @@ import net.chatpanel.sdk.ApiClient;
   KbStatus.JSON_PROPERTY_ACCESS,
   KbStatus.JSON_PROPERTY_INSTRUCTIONS,
   KbStatus.JSON_PROPERTY_POLICY,
+  KbStatus.JSON_PROPERTY_CATALOG,
   KbStatus.JSON_PROPERTY_CAN_INSTRUCT,
   KbStatus.JSON_PROPERTY_DOCUMENTS,
   KbStatus.JSON_PROPERTY_RECORDS,
@@ -182,6 +184,10 @@ public class KbStatus {
   public static final String JSON_PROPERTY_POLICY = "policy";
   @jakarta.annotation.Nullable
   private KbPolicy policy;
+
+  public static final String JSON_PROPERTY_CATALOG = "catalog";
+  @jakarta.annotation.Nullable
+  private KbCatalogSummary catalog;
 
   public static final String JSON_PROPERTY_CAN_INSTRUCT = "canInstruct";
   @jakarta.annotation.Nullable
@@ -686,6 +692,30 @@ public class KbStatus {
   }
 
 
+  public KbStatus catalog(@jakarta.annotation.Nullable KbCatalogSummary catalog) {
+    this.catalog = catalog;
+    return this;
+  }
+
+  /**
+   * Get catalog
+   * @return catalog
+   */
+  @jakarta.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_CATALOG, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public KbCatalogSummary getCatalog() {
+    return catalog;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_CATALOG, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setCatalog(@jakarta.annotation.Nullable KbCatalogSummary catalog) {
+    this.catalog = catalog;
+  }
+
+
   public KbStatus canInstruct(@jakarta.annotation.Nullable Boolean canInstruct) {
     this.canInstruct = canInstruct;
     return this;
@@ -846,6 +876,7 @@ public class KbStatus {
         Objects.equals(this.access, kbStatus.access) &&
         Objects.equals(this.instructions, kbStatus.instructions) &&
         Objects.equals(this.policy, kbStatus.policy) &&
+        Objects.equals(this.catalog, kbStatus.catalog) &&
         Objects.equals(this.canInstruct, kbStatus.canInstruct) &&
         Objects.equals(this.documents, kbStatus.documents) &&
         Objects.equals(this.records, kbStatus.records) &&
@@ -855,7 +886,7 @@ public class KbStatus {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, v, createdAt, updatedAt, docs, chunks, notes, proposed, readBefore, vectors, model, dims, embed, entities, edges, reach, access, instructions, policy, canInstruct, documents, records, bytes, dir);
+    return Objects.hash(id, name, v, createdAt, updatedAt, docs, chunks, notes, proposed, readBefore, vectors, model, dims, embed, entities, edges, reach, access, instructions, policy, catalog, canInstruct, documents, records, bytes, dir);
   }
 
   @Override
@@ -882,6 +913,7 @@ public class KbStatus {
     sb.append("    access: ").append(toIndentedString(access)).append("\n");
     sb.append("    instructions: ").append(toIndentedString(instructions)).append("\n");
     sb.append("    policy: ").append(toIndentedString(policy)).append("\n");
+    sb.append("    catalog: ").append(toIndentedString(catalog)).append("\n");
     sb.append("    canInstruct: ").append(toIndentedString(canInstruct)).append("\n");
     sb.append("    documents: ").append(toIndentedString(documents)).append("\n");
     sb.append("    records: ").append(toIndentedString(records)).append("\n");
@@ -1029,6 +1061,11 @@ public class KbStatus {
     // add `policy` to the URL query string
     if (getPolicy() != null) {
       joiner.add(getPolicy().toUrlQueryString(prefix + "policy" + suffix));
+    }
+
+    // add `catalog` to the URL query string
+    if (getCatalog() != null) {
+      joiner.add(getCatalog().toUrlQueryString(prefix + "catalog" + suffix));
     }
 
     // add `canInstruct` to the URL query string

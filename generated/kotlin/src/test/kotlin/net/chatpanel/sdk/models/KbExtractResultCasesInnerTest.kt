@@ -45,5 +45,11 @@ class KbExtractResultCasesInnerTest : ShouldSpec() {
             //modelInstance.state shouldBe ("TODO")
         }
 
+        // to test the property `passages` - With no `model`: the passages that name this case and answer the field. Empty with `general`: only rules for all cases were found.
+        should("test passages") {
+            // uncomment below to test the property
+            //modelInstance.passages shouldBe ("TODO")
+        }
+
     }
 }

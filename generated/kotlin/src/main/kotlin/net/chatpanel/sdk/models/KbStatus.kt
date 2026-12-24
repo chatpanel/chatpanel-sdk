@@ -24,6 +24,7 @@
 package net.chatpanel.sdk.models
 
 import net.chatpanel.sdk.models.KbAccess
+import net.chatpanel.sdk.models.KbCatalogSummary
 import net.chatpanel.sdk.models.KbDocument
 import net.chatpanel.sdk.models.KbInstructions
 import net.chatpanel.sdk.models.KbPolicy
@@ -56,6 +57,7 @@ import com.squareup.moshi.JsonClass
  * @param access 
  * @param instructions 
  * @param policy 
+ * @param catalog 
  * @param canInstruct May this caller set the base's instructions (GET /v1/kb/{id} only).
  * @param records 
  * @param bytes On disk.
@@ -131,6 +133,9 @@ data class KbStatus (
 
     @Json(name = "policy")
     val policy: KbPolicy? = null,
+
+    @Json(name = "catalog")
+    val catalog: KbCatalogSummary? = null,
 
     /* May this caller set the base's instructions (GET /v1/kb/{id} only). */
     @Json(name = "canInstruct")

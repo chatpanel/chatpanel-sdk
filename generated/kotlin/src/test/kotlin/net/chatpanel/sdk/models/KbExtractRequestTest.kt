@@ -27,6 +27,7 @@ import io.kotlintest.shouldBe
 import io.kotlintest.specs.ShouldSpec
 
 import net.chatpanel.sdk.models.KbExtractRequest
+import net.chatpanel.sdk.models.KbCatalog
 import net.chatpanel.sdk.models.KbExtractField
 import net.chatpanel.sdk.models.KbExtractRequestCasesInner
 import net.chatpanel.sdk.models.KbExtractRequestSteps
@@ -38,7 +39,7 @@ class KbExtractRequestTest : ShouldSpec() {
         // uncomment below to create an instance of KbExtractRequest
         //val modelInstance = KbExtractRequest()
 
-        // to test the property `schema` - Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use) and `x-same-as` (the path of the field it repeats) are read too.
+        // to test the property `schema` - Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too.
         should("test schema") {
             // uncomment below to test the property
             //modelInstance.schema shouldBe ("TODO")
@@ -48,6 +49,30 @@ class KbExtractRequestTest : ShouldSpec() {
         should("test fields") {
             // uncomment below to test the property
             //modelInstance.fields shouldBe ("TODO")
+        }
+
+        // to test the property `catalog`
+        should("test catalog") {
+            // uncomment below to test the property
+            //modelInstance.catalog shouldBe ("TODO")
+        }
+
+        // to test the property `groups` - From a catalog: only the fields of these groups.
+        should("test groups") {
+            // uncomment below to test the property
+            //modelInstance.groups shouldBe ("TODO")
+        }
+
+        // to test the property `roles` - From a catalog: only the fields these roles read.
+        should("test roles") {
+            // uncomment below to test the property
+            //modelInstance.roles shouldBe ("TODO")
+        }
+
+        // to test the property `core` - From a catalog: only the ones marked `core`.
+        should("test core") {
+            // uncomment below to test the property
+            //modelInstance.core shouldBe ("TODO")
         }
 
         // to test the property `only` - Only these: an id and everything under it, a pattern (`*.amount`), or a section's title (gateway 0.204.0+). A name that is no field is an error, never an empty run.

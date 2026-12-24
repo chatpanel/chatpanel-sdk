@@ -227,6 +227,13 @@ namespace ChatPanel.Sdk.Client
             _jsonOptions.Converters.Add(new KbCardTeamJsonConverter());
             _jsonOptions.Converters.Add(new KbCardTeamFreshnessJsonConverter());
             _jsonOptions.Converters.Add(new KbCardTypesInnerJsonConverter());
+            _jsonOptions.Converters.Add(new KbCatalogJsonConverter());
+            _jsonOptions.Converters.Add(new KbCatalogChoiceJsonConverter());
+            _jsonOptions.Converters.Add(new KbCatalogFieldJsonConverter());
+            _jsonOptions.Converters.Add(new KbCatalogFieldValuesInnerJsonConverter());
+            _jsonOptions.Converters.Add(new KbCatalogGroupJsonConverter());
+            _jsonOptions.Converters.Add(new KbCatalogResponseJsonConverter());
+            _jsonOptions.Converters.Add(new KbCatalogSummaryJsonConverter());
             _jsonOptions.Converters.Add(new KbCellCiteJsonConverter());
             _jsonOptions.Converters.Add(new KbChangesJsonConverter());
             _jsonOptions.Converters.Add(new KbChangesAnswersJsonConverter());

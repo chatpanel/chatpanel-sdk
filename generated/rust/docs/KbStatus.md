@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **access** | Option<[**models::KbAccess**](KbAccess.md)> |  | [optional]
 **instructions** | Option<[**models::KbInstructions**](KbInstructions.md)> |  | [optional]
 **policy** | Option<[**models::KbPolicy**](KbPolicy.md)> |  | [optional]
+**catalog** | Option<[**models::KbCatalogSummary**](KbCatalogSummary.md)> |  | [optional]
 **can_instruct** | Option<**bool**> | May this caller set the base's instructions (GET /v1/kb/{id} only). | [optional]
 **documents** | [**Vec<models::KbDocument>**](KbDocument.md) |  | 
 **records** | Option<[**models::KbRecordCounts**](KbRecordCounts.md)> |  | [optional]

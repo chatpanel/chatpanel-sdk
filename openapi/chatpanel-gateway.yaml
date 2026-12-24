@@ -3486,6 +3486,48 @@ paths:
         '400': { $ref: '#/components/responses/Error' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/Error' }
+  /v1/kb/{id}/catalog:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' }, description: The base id. }
+    get:
+      operationId: knowledge.catalog
+      tags: [knowledge]
+      summary: The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.259.0'
+      responses:
+        '200':
+          description: The catalog; null when none is kept.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KbCatalogResponse' }
+        '404': { $ref: '#/components/responses/Error' }
+    post:
+      operationId: knowledge.setCatalog
+      tags: [knowledge]
+      summary: Keep a field catalog with the base; an empty object clears it.
+      description: |
+        Write once what the documents are read for. `knowledge.extract` then needs no field list: it
+        picks from the catalog by `groups`, `roles`, `core` or `only`. A search whose question names a
+        field is searched in the words documents use for it too. `guide` is how to read, in plain
+        words - a skill's instructions - for the whole catalog, a group or one field.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.259.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/KbCatalog' }
+      responses:
+        '200':
+          description: The catalog as it is kept.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KbCatalogResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
   /v1/kb/{id}/graph:
     parameters:
       - { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' }, description: The base id. }
@@ -6690,6 +6732,74 @@ components:
         docs: { type: array, maxItems: 5000, items: { type: string } }
         notDocs: { type: array, maxItems: 5000, items: { type: string } }
         prefer: { type: array, maxItems: 10, items: { $ref: '#/components/schemas/KbPreferGroup' }, description: "The order of authority, the first step the most authoritative." }
+    KbCatalog:
+      type: object
+      description: "The facts a base is read for. A key not named here is dropped. An empty object clears the catalog."
+      properties:
+        id: { type: string }
+        version: { type: string }
+        title: { type: string }
+        guide: { type: string, maxLength: 4000, description: "How to read these documents, told to the model with every field." }
+        groups: { type: array, maxItems: 1000, items: { $ref: '#/components/schemas/KbCatalogGroup' } }
+        fields: { type: array, maxItems: 5000, items: { $ref: '#/components/schemas/KbCatalogField' } }
+    KbCatalogGroup:
+      type: object
+      required: [id]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        role: { type: string, description: "Who reads these fields." }
+        roleTitle: { type: string }
+        guide: { type: string, maxLength: 4000, description: "How to read this group's fields." }
+    KbCatalogField:
+      type: object
+      required: [id]
+      properties:
+        id: { type: string, description: "Its own within the group; where groups share it, an extraction calls it `group/id`." }
+        title: { type: string }
+        meaning: { type: string, maxLength: 1200 }
+        group: { type: string }
+        type: { type: string, enum: [string, number, integer, boolean, enum, date], default: string }
+        unit: { type: string }
+        values:
+          type: array
+          description: "The choices of an `enum`: words, or `{ value, meaning }`."
+          items:
+            oneOf:
+              - { type: string }
+              - { $ref: '#/components/schemas/KbCatalogChoice' }
+        means: { type: object, additionalProperties: { type: string }, description: "As returned: what each choice stands for." }
+        many: { type: boolean }
+        min: { type: number }
+        max: { type: number }
+        core: { type: boolean, description: "One of the few to read first." }
+        terms: { type: array, maxItems: 24, items: { type: string }, description: "The words documents use for it: searched." }
+        avoid: { type: array, maxItems: 12, items: { type: string }, description: "What it is mistaken for: told to the model, never searched." }
+        guide: { type: string, maxLength: 4000 }
+        sameAs: { type: string, description: "The id of the field it repeats." }
+    KbCatalogChoice:
+      type: object
+      required: [value]
+      properties:
+        value: { type: string }
+        meaning: { type: string }
+    KbCatalogResponse:
+      type: object
+      required: [catalog]
+      properties:
+        catalog:
+          oneOf: [{ $ref: '#/components/schemas/KbCatalog' }, { type: 'null' }]
+    KbCatalogSummary:
+      type: object
+      required: [title, groups, fields, core]
+      description: "The catalog a base keeps, counted."
+      properties:
+        id: { type: string }
+        version: { type: string }
+        title: { type: string }
+        groups: { type: integer }
+        fields: { type: integer }
+        core: { type: integer }
     KbPolicyResponse:
       type: object
       required: [policy]
@@ -7033,6 +7143,7 @@ components:
         access: { $ref: '#/components/schemas/KbAccess' }
         instructions: { $ref: '#/components/schemas/KbInstructions' }
         policy: { $ref: '#/components/schemas/KbPolicy' }
+        catalog: { $ref: '#/components/schemas/KbCatalogSummary', x-chatpanel-since: '0.259.0' }
         canInstruct: { type: boolean, description: "May this caller set the base's instructions (GET /v1/kb/{id} only)." }
         documents: { type: array, items: { $ref: '#/components/schemas/KbDocument' } }
         records: { $ref: '#/components/schemas/KbRecordCounts' }
@@ -7347,7 +7458,8 @@ components:
         limit: { type: integer, minimum: 1, maximum: 50, default: 10 }
         hops: { type: integer, minimum: 0, maximum: 2, default: 1, description: "Graph expansion of the best hits; 0 = off." }
         docs: { type: array, items: { type: string }, description: "Only these documents." }
-        queries: { type: array, items: { type: string }, maxItems: 6, description: "The caller's own phrasings, searched too." }
+        queries: { type: array, items: { type: string }, maxItems: 16, description: "The caller's own phrasings, searched too (a gateway before 0.259.0 reads the first 6)." }
+        about: { type: array, maxItems: 8, items: { type: string, maxLength: 120 }, x-chatpanel-since: '0.259.0', description: "Only passages that name one of these - a model, a plan, a part number - by itself, in a range (`C-4 through C-9`) or as its family." }
         rerank: { type: boolean, default: true, description: "`false`: skip the reranker." }
         tables: { type: boolean, default: false, x-chatpanel-since: '0.214.0', description: "Give each table passage its `table`, cell by cell, to draw it. `GET …/passages/{pid}` always has it." }
         count: { type: array, maxItems: 60, items: { type: string, maxLength: 80 }, x-chatpanel-since: '0.217.0', description: "Words to count in every passage, not only the best. One with a capital or a figure is matched as written, any other in either case." }
@@ -7416,7 +7528,9 @@ components:
         min: { type: number }
         max: { type: number }
         unit: { type: string }
-        terms: { type: array, maxItems: 12, items: { type: string }, description: "Other words documents use for it." }
+        terms: { type: array, maxItems: 24, items: { type: string }, description: "Other words documents use for it: the first 15 are searched." }
+        avoid: { type: array, maxItems: 12, items: { type: string }, x-chatpanel-since: '0.259.0', description: "What it is mistaken for: told to the model, never searched." }
+        guide: { type: string, maxLength: 8000, x-chatpanel-since: '0.259.0', description: "How to read it, in plain words: told to the model." }
         sameAs: { type: string, description: "The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+)." }
     KbKnownValue:
       type: object
@@ -7469,10 +7583,14 @@ components:
         places: { type: array, maxItems: 8, items: { type: string }, x-chatpanel-since: '0.219.0', description: "The parts of the documents that set it out: a chapter's or a section's number (`23.45`), or the words of a heading. It is looked for there, with the other cases of the same place, and a figure for it printed elsewhere does not end the search." }
     KbExtractRequest:
       type: object
-      description: "`schema` or `fields`, one of them."
+      description: "What to look for: `schema`, `fields` or `catalog`, one of them; with none, the catalog kept with the base (gateway 0.259.0+)."
       properties:
-        schema: { type: object, additionalProperties: true, description: "Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use) and `x-same-as` (the path of the field it repeats) are read too." }
+        schema: { type: object, additionalProperties: true, description: "Any JSON Schema; its leaves are the fields, each `id` its path (`fees[].amount`). `x-unit`, `x-terms` (the words documents use), `x-avoid` (what it is mistaken for), `x-guide` (how to read it) and `x-same-as` (the path of the field it repeats) are read too." }
         fields: { type: array, maxItems: 5000, items: { $ref: '#/components/schemas/KbExtractField' } }
+        catalog: { $ref: '#/components/schemas/KbCatalog', x-chatpanel-since: '0.259.0' }
+        groups: { type: array, items: { type: string }, x-chatpanel-since: '0.259.0', description: "From a catalog: only the fields of these groups." }
+        roles: { type: array, items: { type: string }, x-chatpanel-since: '0.259.0', description: "From a catalog: only the fields these roles read." }
+        core: { type: boolean, default: false, x-chatpanel-since: '0.259.0', description: "From a catalog: only the ones marked `core`." }
         only: { type: array, items: { type: string }, description: "Only these: an id and everything under it, a pattern (`*.amount`), or a section's title (gateway 0.204.0+). A name that is no field is an error, never an empty run." }
         cases:
           type: array
@@ -7562,6 +7680,7 @@ components:
             properties:
               case: { type: string }
               state: { type: string, enum: [found, general, not_stated, not_reached, error, evidence, weak, no_evidence] }
+              passages: { type: array, items: { type: string }, x-chatpanel-since: '0.259.0', description: "With no `model`: the passages that name this case and answer the field. Empty with `general`: only rules for all cases were found." }
         more: { type: boolean, description: "Its passages or its time ran out while they were still giving values: there may be more than these." }
         trace:
           type: object

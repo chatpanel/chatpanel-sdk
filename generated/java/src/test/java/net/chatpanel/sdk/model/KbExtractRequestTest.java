@@ -23,6 +23,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import net.chatpanel.sdk.model.KbCatalog;
 import net.chatpanel.sdk.model.KbExtractField;
 import net.chatpanel.sdk.model.KbExtractRequestCasesInner;
 import net.chatpanel.sdk.model.KbExtractRequestSteps;
@@ -60,6 +61,38 @@ class KbExtractRequestTest {
     @Test
     void fieldsTest() {
         // TODO: test fields
+    }
+
+    /**
+     * Test the property 'catalog'
+     */
+    @Test
+    void catalogTest() {
+        // TODO: test catalog
+    }
+
+    /**
+     * Test the property 'groups'
+     */
+    @Test
+    void groupsTest() {
+        // TODO: test groups
+    }
+
+    /**
+     * Test the property 'roles'
+     */
+    @Test
+    void rolesTest() {
+        // TODO: test roles
+    }
+
+    /**
+     * Test the property 'core'
+     */
+    @Test
+    void coreTest() {
+        // TODO: test core
     }
 
     /**

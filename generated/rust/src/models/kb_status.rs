@@ -57,6 +57,8 @@ pub struct KbStatus {
     pub instructions: Option<Box<models::KbInstructions>>,
     #[serde(rename = "policy", skip_serializing_if = "Option::is_none")]
     pub policy: Option<Box<models::KbPolicy>>,
+    #[serde(rename = "catalog", skip_serializing_if = "Option::is_none")]
+    pub catalog: Option<Box<models::KbCatalogSummary>>,
     /// May this caller set the base's instructions (GET /v1/kb/{id} only).
     #[serde(rename = "canInstruct", skip_serializing_if = "Option::is_none")]
     pub can_instruct: Option<bool>,
@@ -95,6 +97,7 @@ impl KbStatus {
             access: None,
             instructions: None,
             policy: None,
+            catalog: None,
             can_instruct: None,
             documents,
             records: None,

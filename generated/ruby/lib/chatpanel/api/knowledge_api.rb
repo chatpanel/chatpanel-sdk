@@ -164,6 +164,72 @@ module ChatPanel
       return data, status_code, headers
     end
 
+    # The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
+    # @param id [String] The base id.
+    # @param [Hash] opts the optional parameters
+    # @return [KbCatalogResponse]
+    def knowledge_catalog(id, opts = {})
+      data, _status_code, _headers = knowledge_catalog_with_http_info(id, opts)
+      data
+    end
+
+    # The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
+    # @param id [String] The base id.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(KbCatalogResponse, Integer, Hash)>] KbCatalogResponse data, response status code and response headers
+    def knowledge_catalog_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: KnowledgeApi.knowledge_catalog ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling KnowledgeApi.knowledge_catalog"
+      end
+      pattern = Regexp.new(/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/)
+      if @api_client.config.client_side_validation && id !~ pattern
+        fail ArgumentError, "invalid value for 'id' when calling KnowledgeApi.knowledge_catalog, must conform to the pattern #{pattern}."
+      end
+
+      # resource path
+      local_var_path = '/v1/kb/{id}/catalog'.sub('{id}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'KbCatalogResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['gatewayToken']
+
+      new_options = opts.merge(
+        :operation => :"KnowledgeApi.knowledge_catalog",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: KnowledgeApi#knowledge_catalog\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # What is new in a base since a day — the statements that changed — and which fields to ask again.
     # Compared by code, no model: each document added `since` against the version before it (reworded statements with the numbers that moved, new ones, gone ones). With the schema as it is now and the last run (`before`), `plan` names the fields to ask again and why — a new field, one asked differently, one whose source no longer holds, one the new text speaks of — and those to keep; `schema` compares the two schemas. With `answers`, a new run, it also says what the two runs disagree on. 
     # @param id [String] The base id.
@@ -2277,6 +2343,85 @@ module ChatPanel
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: KnowledgeApi#knowledge_set_access\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Keep a field catalog with the base; an empty object clears it.
+    # Write once what the documents are read for. `knowledge.extract` then needs no field list: it picks from the catalog by `groups`, `roles`, `core` or `only`. A search whose question names a field is searched in the words documents use for it too. `guide` is how to read, in plain words - a skill's instructions - for the whole catalog, a group or one field. 
+    # @param id [String] The base id.
+    # @param kb_catalog [KbCatalog] 
+    # @param [Hash] opts the optional parameters
+    # @return [KbCatalogResponse]
+    def knowledge_set_catalog(id, kb_catalog, opts = {})
+      data, _status_code, _headers = knowledge_set_catalog_with_http_info(id, kb_catalog, opts)
+      data
+    end
+
+    # Keep a field catalog with the base; an empty object clears it.
+    # Write once what the documents are read for. &#x60;knowledge.extract&#x60; then needs no field list: it picks from the catalog by &#x60;groups&#x60;, &#x60;roles&#x60;, &#x60;core&#x60; or &#x60;only&#x60;. A search whose question names a field is searched in the words documents use for it too. &#x60;guide&#x60; is how to read, in plain words - a skill&#39;s instructions - for the whole catalog, a group or one field. 
+    # @param id [String] The base id.
+    # @param kb_catalog [KbCatalog] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(KbCatalogResponse, Integer, Hash)>] KbCatalogResponse data, response status code and response headers
+    def knowledge_set_catalog_with_http_info(id, kb_catalog, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: KnowledgeApi.knowledge_set_catalog ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling KnowledgeApi.knowledge_set_catalog"
+      end
+      pattern = Regexp.new(/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/)
+      if @api_client.config.client_side_validation && id !~ pattern
+        fail ArgumentError, "invalid value for 'id' when calling KnowledgeApi.knowledge_set_catalog, must conform to the pattern #{pattern}."
+      end
+
+      # verify the required parameter 'kb_catalog' is set
+      if @api_client.config.client_side_validation && kb_catalog.nil?
+        fail ArgumentError, "Missing the required parameter 'kb_catalog' when calling KnowledgeApi.knowledge_set_catalog"
+      end
+      # resource path
+      local_var_path = '/v1/kb/{id}/catalog'.sub('{id}', CGI.escape(id.to_s))
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(kb_catalog)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'KbCatalogResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['tokenHeader', 'gatewayToken']
+
+      new_options = opts.merge(
+        :operation => :"KnowledgeApi.knowledge_set_catalog",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: KnowledgeApi#knowledge_set_catalog\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

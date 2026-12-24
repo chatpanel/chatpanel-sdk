@@ -76,6 +76,18 @@ namespace ChatPanel.Sdk.Test.Api
         }
 
         /// <summary>
+        /// Test KnowledgeCatalog
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task KnowledgeCatalogAsyncTest()
+        {
+            string id = default!;
+            var response = await _instance.KnowledgeCatalogAsync(id);
+            var model = response.Ok();
+            Assert.IsType<ChatPanel.Sdk.Model.KbCatalogResponse>(model);
+        }
+
+        /// <summary>
         /// Test KnowledgeChanges
         /// </summary>
         [Fact (Skip = "not implemented")]
@@ -434,6 +446,19 @@ namespace ChatPanel.Sdk.Test.Api
             var response = await _instance.KnowledgeSetAccessAsync(id, kbAccessRequest);
             var model = response.Ok();
             Assert.IsType<ChatPanel.Sdk.Model.KbAccessResponse>(model);
+        }
+
+        /// <summary>
+        /// Test KnowledgeSetCatalog
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task KnowledgeSetCatalogAsyncTest()
+        {
+            string id = default!;
+            KbCatalog kbCatalog = default!;
+            var response = await _instance.KnowledgeSetCatalogAsync(id, kbCatalog);
+            var model = response.Ok();
+            Assert.IsType<ChatPanel.Sdk.Model.KbCatalogResponse>(model);
         }
 
         /// <summary>

@@ -37,7 +37,8 @@ namespace ChatPanel.Sdk.Model
         /// <param name="limit">limit (default to 10)</param>
         /// <param name="hops">Graph expansion of the best hits; 0 &#x3D; off. (default to 1)</param>
         /// <param name="docs">Only these documents.</param>
-        /// <param name="queries">The caller&#39;s own phrasings, searched too.</param>
+        /// <param name="queries">The caller&#39;s own phrasings, searched too (a gateway before 0.259.0 reads the first 6).</param>
+        /// <param name="about">Only passages that name one of these - a model, a plan, a part number - by itself, in a range (&#x60;C-4 through C-9&#x60;) or as its family.</param>
         /// <param name="rerank">&#x60;false&#x60;: skip the reranker. (default to true)</param>
         /// <param name="tables">Give each table passage its &#x60;table&#x60;, cell by cell, to draw it. &#x60;GET …/passages/{pid}&#x60; always has it. (default to false)</param>
         /// <param name="count">Words to count in every passage, not only the best. One with a capital or a figure is matched as written, any other in either case.</param>
@@ -46,13 +47,14 @@ namespace ChatPanel.Sdk.Model
         /// <param name="prefer">The order of authority, over the base&#39;s own: each step down costs a passage a few places.</param>
         /// <param name="exclude">Record ids never to answer with (&#x60;chat:…&#x60;) — the conversation that is asking.</param>
         [JsonConstructor]
-        public KbSearchRequest(string query, Option<int?> limit = default, Option<int?> hops = default, Option<List<string>?> docs = default, Option<List<string>?> queries = default, Option<bool?> rerank = default, Option<bool?> tables = default, Option<List<string>?> count = default, Option<decimal?> budgetMs = default, Option<KbFilters?> filters = default, Option<List<KbPreferGroup>?> prefer = default, Option<List<string>?> exclude = default)
+        public KbSearchRequest(string query, Option<int?> limit = default, Option<int?> hops = default, Option<List<string>?> docs = default, Option<List<string>?> queries = default, Option<List<string>?> about = default, Option<bool?> rerank = default, Option<bool?> tables = default, Option<List<string>?> count = default, Option<decimal?> budgetMs = default, Option<KbFilters?> filters = default, Option<List<KbPreferGroup>?> prefer = default, Option<List<string>?> exclude = default)
         {
             Query = query;
             LimitOption = limit;
             HopsOption = hops;
             DocsOption = docs;
             QueriesOption = queries;
+            AboutOption = about;
             RerankOption = rerank;
             TablesOption = tables;
             CountOption = count;
@@ -120,11 +122,25 @@ namespace ChatPanel.Sdk.Model
         public Option<List<string>?> QueriesOption { get; private set; }
 
         /// <summary>
-        /// The caller&#39;s own phrasings, searched too.
+        /// The caller&#39;s own phrasings, searched too (a gateway before 0.259.0 reads the first 6).
         /// </summary>
-        /// <value>The caller&#39;s own phrasings, searched too.</value>
+        /// <value>The caller&#39;s own phrasings, searched too (a gateway before 0.259.0 reads the first 6).</value>
         [JsonPropertyName("queries")]
         public List<string>? Queries { get { return this.QueriesOption.Value; } set { this.QueriesOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of About
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<string>?> AboutOption { get; private set; }
+
+        /// <summary>
+        /// Only passages that name one of these - a model, a plan, a part number - by itself, in a range (&#x60;C-4 through C-9&#x60;) or as its family.
+        /// </summary>
+        /// <value>Only passages that name one of these - a model, a plan, a part number - by itself, in a range (&#x60;C-4 through C-9&#x60;) or as its family.</value>
+        [JsonPropertyName("about")]
+        public List<string>? About { get { return this.AboutOption.Value; } set { this.AboutOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of Rerank
@@ -235,6 +251,7 @@ namespace ChatPanel.Sdk.Model
             sb.Append("  Hops: ").Append(Hops).Append("\n");
             sb.Append("  Docs: ").Append(Docs).Append("\n");
             sb.Append("  Queries: ").Append(Queries).Append("\n");
+            sb.Append("  About: ").Append(About).Append("\n");
             sb.Append("  Rerank: ").Append(Rerank).Append("\n");
             sb.Append("  Tables: ").Append(Tables).Append("\n");
             sb.Append("  Count: ").Append(Count).Append("\n");
@@ -330,6 +347,7 @@ namespace ChatPanel.Sdk.Model
             Option<int?> hops = default;
             Option<List<string>?> docs = default;
             Option<List<string>?> queries = default;
+            Option<List<string>?> about = default;
             Option<bool?> rerank = default;
             Option<bool?> tables = default;
             Option<List<string>?> count = default;
@@ -367,6 +385,9 @@ namespace ChatPanel.Sdk.Model
                             break;
                         case "queries":
                             queries = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            break;
+                        case "about":
+                            about = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "rerank":
                             rerank = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
@@ -413,6 +434,9 @@ namespace ChatPanel.Sdk.Model
             if (queries.IsSet && queries.Value == null)
                 throw new ArgumentNullException(nameof(queries), "Property is not nullable for class KbSearchRequest.");
 
+            if (about.IsSet && about.Value == null)
+                throw new ArgumentNullException(nameof(about), "Property is not nullable for class KbSearchRequest.");
+
             if (rerank.IsSet && rerank.Value == null)
                 throw new ArgumentNullException(nameof(rerank), "Property is not nullable for class KbSearchRequest.");
 
@@ -434,7 +458,7 @@ namespace ChatPanel.Sdk.Model
             if (exclude.IsSet && exclude.Value == null)
                 throw new ArgumentNullException(nameof(exclude), "Property is not nullable for class KbSearchRequest.");
 
-            return new KbSearchRequest(query.Value!, limit, hops, docs, queries, rerank, tables, count, budgetMs, filters, prefer, exclude);
+            return new KbSearchRequest(query.Value!, limit, hops, docs, queries, about, rerank, tables, count, budgetMs, filters, prefer, exclude);
         }
 
         /// <summary>
@@ -470,6 +494,9 @@ namespace ChatPanel.Sdk.Model
             if (kbSearchRequest.QueriesOption.IsSet && kbSearchRequest.Queries == null)
                 throw new ArgumentNullException(nameof(kbSearchRequest.Queries), "Property is required for class KbSearchRequest.");
 
+            if (kbSearchRequest.AboutOption.IsSet && kbSearchRequest.About == null)
+                throw new ArgumentNullException(nameof(kbSearchRequest.About), "Property is required for class KbSearchRequest.");
+
             if (kbSearchRequest.CountOption.IsSet && kbSearchRequest.Count == null)
                 throw new ArgumentNullException(nameof(kbSearchRequest.Count), "Property is required for class KbSearchRequest.");
 
@@ -499,6 +526,11 @@ namespace ChatPanel.Sdk.Model
             {
                 writer.WritePropertyName("queries");
                 JsonSerializer.Serialize(writer, kbSearchRequest.Queries, jsonSerializerOptions);
+            }
+            if (kbSearchRequest.AboutOption.IsSet)
+            {
+                writer.WritePropertyName("about");
+                JsonSerializer.Serialize(writer, kbSearchRequest.About, jsonSerializerOptions);
             }
             if (kbSearchRequest.RerankOption.IsSet)
                 writer.WriteBoolean("rerank", kbSearchRequest.RerankOption.Value!.Value);

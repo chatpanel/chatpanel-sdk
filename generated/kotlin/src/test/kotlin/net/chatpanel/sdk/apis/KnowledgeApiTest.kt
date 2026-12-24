@@ -33,6 +33,8 @@ import net.chatpanel.sdk.models.KbAccessResponse
 import net.chatpanel.sdk.models.KbAddRequest
 import net.chatpanel.sdk.models.KbAddResponse
 import net.chatpanel.sdk.models.KbAddRunning
+import net.chatpanel.sdk.models.KbCatalog
+import net.chatpanel.sdk.models.KbCatalogResponse
 import net.chatpanel.sdk.models.KbChanges
 import net.chatpanel.sdk.models.KbChangesRequest
 import net.chatpanel.sdk.models.KbCreateRequest
@@ -95,6 +97,14 @@ class KnowledgeApiTest : ShouldSpec() {
             //val id : kotlin.String = id_example // kotlin.String | The base id.
             //val kbAddRequest : KbAddRequest =  // KbAddRequest | 
             //val result : KbAddResponse = apiInstance.knowledgeAdd(id, kbAddRequest)
+            //result shouldBe ("TODO")
+        }
+
+        // to test knowledgeCatalog
+        should("test knowledgeCatalog") {
+            // uncomment below to test knowledgeCatalog
+            //val id : kotlin.String = id_example // kotlin.String | The base id.
+            //val result : KbCatalogResponse = apiInstance.knowledgeCatalog(id)
             //result shouldBe ("TODO")
         }
 
@@ -344,6 +354,15 @@ class KnowledgeApiTest : ShouldSpec() {
             //val id : kotlin.String = id_example // kotlin.String | The base id.
             //val kbAccessRequest : KbAccessRequest =  // KbAccessRequest | 
             //val result : KbAccessResponse = apiInstance.knowledgeSetAccess(id, kbAccessRequest)
+            //result shouldBe ("TODO")
+        }
+
+        // to test knowledgeSetCatalog
+        should("test knowledgeSetCatalog") {
+            // uncomment below to test knowledgeSetCatalog
+            //val id : kotlin.String = id_example // kotlin.String | The base id.
+            //val kbCatalog : KbCatalog =  // KbCatalog | 
+            //val result : KbCatalogResponse = apiInstance.knowledgeSetCatalog(id, kbCatalog)
             //result shouldBe ("TODO")
         }
 

@@ -29,9 +29,15 @@ void main() {
       // TODO
     });
 
-    // The caller's own phrasings, searched too.
+    // The caller's own phrasings, searched too (a gateway before 0.259.0 reads the first 6).
     // BuiltList<String> queries
     test('to test the property `queries`', () async {
+      // TODO
+    });
+
+    // Only passages that name one of these - a model, a plan, a part number - by itself, in a range (`C-4 through C-9`) or as its family.
+    // BuiltList<String> about
+    test('to test the property `about`', () async {
       // TODO
     });
 

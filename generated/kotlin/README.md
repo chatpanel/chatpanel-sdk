@@ -159,6 +159,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | *HistoryApi* | [**historyStream**](docs/HistoryApi.md#historystream) | **GET** /v1/history/stream | Live record changes — `hello` once, then a `records` event per change. |
 | *KnowledgeApi* | [**knowledgeAccess**](docs/KnowledgeApi.md#knowledgeaccess) | **GET** /v1/kb/{id}/access | Who may use a base — every agent, or the ones named. |
 | *KnowledgeApi* | [**knowledgeAdd**](docs/KnowledgeApi.md#knowledgeadd) | **POST** /v1/kb/{id}/documents | Add a document — bytes, a path on this machine, a URL, or text — and index it. |
+| *KnowledgeApi* | [**knowledgeCatalog**](docs/KnowledgeApi.md#knowledgecatalog) | **GET** /v1/kb/{id}/catalog | The facts this base is read for - its fields, the words documents use for each, what each is mistaken for. |
 | *KnowledgeApi* | [**knowledgeChanges**](docs/KnowledgeApi.md#knowledgechanges) | **POST** /v1/kb/{id}/changes | What is new in a base since a day — the statements that changed — and which fields to ask again. |
 | *KnowledgeApi* | [**knowledgeCreate**](docs/KnowledgeApi.md#knowledgecreate) | **POST** /v1/kb | Create a knowledge base (or return the one with that id). |
 | *KnowledgeApi* | [**knowledgeDelete**](docs/KnowledgeApi.md#knowledgedelete) | **DELETE** /v1/kb/{id} | Delete a base and its folder. |
@@ -187,6 +188,7 @@ All URIs are relative to *http://127.0.0.1:4320*
 | *KnowledgeApi* | [**knowledgeScore**](docs/KnowledgeApi.md#knowledgescore) | **POST** /v1/kb/{id}/score | Score an extraction against known answers, and name the stage that lost each one. |
 | *KnowledgeApi* | [**knowledgeSearch**](docs/KnowledgeApi.md#knowledgesearch) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation. |
 | *KnowledgeApi* | [**knowledgeSetAccess**](docs/KnowledgeApi.md#knowledgesetaccess) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner's act. |
+| *KnowledgeApi* | [**knowledgeSetCatalog**](docs/KnowledgeApi.md#knowledgesetcatalog) | **POST** /v1/kb/{id}/catalog | Keep a field catalog with the base; an empty object clears it. |
 | *KnowledgeApi* | [**knowledgeSetInstructions**](docs/KnowledgeApi.md#knowledgesetinstructions) | **POST** /v1/kb/{id}/instructions | Set a base's instructions — the administrator's act (this gateway's token). |
 | *KnowledgeApi* | [**knowledgeSetPolicy**](docs/KnowledgeApi.md#knowledgesetpolicy) | **POST** /v1/kb/{id}/policy | Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it. |
 | *KnowledgeApi* | [**knowledgeStatus**](docs/KnowledgeApi.md#knowledgestatus) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections. |
@@ -478,6 +480,13 @@ All URIs are relative to *http://127.0.0.1:4320*
  - [net.chatpanel.sdk.models.KbCardTeam](docs/KbCardTeam.md)
  - [net.chatpanel.sdk.models.KbCardTeamFreshness](docs/KbCardTeamFreshness.md)
  - [net.chatpanel.sdk.models.KbCardTypesInner](docs/KbCardTypesInner.md)
+ - [net.chatpanel.sdk.models.KbCatalog](docs/KbCatalog.md)
+ - [net.chatpanel.sdk.models.KbCatalogChoice](docs/KbCatalogChoice.md)
+ - [net.chatpanel.sdk.models.KbCatalogField](docs/KbCatalogField.md)
+ - [net.chatpanel.sdk.models.KbCatalogFieldValuesInner](docs/KbCatalogFieldValuesInner.md)
+ - [net.chatpanel.sdk.models.KbCatalogGroup](docs/KbCatalogGroup.md)
+ - [net.chatpanel.sdk.models.KbCatalogResponse](docs/KbCatalogResponse.md)
+ - [net.chatpanel.sdk.models.KbCatalogSummary](docs/KbCatalogSummary.md)
  - [net.chatpanel.sdk.models.KbCellCite](docs/KbCellCite.md)
  - [net.chatpanel.sdk.models.KbChanges](docs/KbChanges.md)
  - [net.chatpanel.sdk.models.KbChangesAnswers](docs/KbChangesAnswers.md)

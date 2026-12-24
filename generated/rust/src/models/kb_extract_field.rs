@@ -37,9 +37,15 @@ pub struct KbExtractField {
     pub max: Option<f64>,
     #[serde(rename = "unit", skip_serializing_if = "Option::is_none")]
     pub unit: Option<String>,
-    /// Other words documents use for it.
+    /// Other words documents use for it: the first 15 are searched.
     #[serde(rename = "terms", skip_serializing_if = "Option::is_none")]
     pub terms: Option<Vec<String>>,
+    /// What it is mistaken for: told to the model, never searched.
+    #[serde(rename = "avoid", skip_serializing_if = "Option::is_none")]
+    pub avoid: Option<Vec<String>>,
+    /// How to read it, in plain words: told to the model.
+    #[serde(rename = "guide", skip_serializing_if = "Option::is_none")]
+    pub guide: Option<String>,
     /// The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+).
     #[serde(rename = "sameAs", skip_serializing_if = "Option::is_none")]
     pub same_as: Option<String>,
@@ -59,6 +65,8 @@ impl KbExtractField {
             max: None,
             unit: None,
             terms: None,
+            avoid: None,
+            guide: None,
             same_as: None,
         }
     }

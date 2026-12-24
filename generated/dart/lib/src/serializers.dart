@@ -198,6 +198,13 @@ import 'package:chatpanel/src/model/kb_card_strip_inner.dart';
 import 'package:chatpanel/src/model/kb_card_team.dart';
 import 'package:chatpanel/src/model/kb_card_team_freshness.dart';
 import 'package:chatpanel/src/model/kb_card_types_inner.dart';
+import 'package:chatpanel/src/model/kb_catalog.dart';
+import 'package:chatpanel/src/model/kb_catalog_choice.dart';
+import 'package:chatpanel/src/model/kb_catalog_field.dart';
+import 'package:chatpanel/src/model/kb_catalog_field_values_inner.dart';
+import 'package:chatpanel/src/model/kb_catalog_group.dart';
+import 'package:chatpanel/src/model/kb_catalog_response.dart';
+import 'package:chatpanel/src/model/kb_catalog_summary.dart';
 import 'package:chatpanel/src/model/kb_cell_cite.dart';
 import 'package:chatpanel/src/model/kb_changes.dart';
 import 'package:chatpanel/src/model/kb_changes_answers.dart';
@@ -701,6 +708,13 @@ part 'serializers.g.dart';
   KbCardTeam,
   KbCardTeamFreshness,
   KbCardTypesInner,
+  KbCatalog,
+  KbCatalogChoice,
+  KbCatalogField,
+  KbCatalogFieldValuesInner,
+  KbCatalogGroup,
+  KbCatalogResponse,
+  KbCatalogSummary,
   KbCellCite,
   KbChanges,
   KbChangesAnswers,
@@ -1055,6 +1069,10 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<TeamRun>(),
       )
       ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbCatalogField)]),
+        () => ListBuilder<KbCatalogField>(),
+      )
+      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbGuideMark)]),
         () => ListBuilder<KbGuideMark>(),
       )
@@ -1069,6 +1087,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbListKbsInner)]),
         () => ListBuilder<KbListKbsInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbCatalogFieldValuesInner)]),
+        () => ListBuilder<KbCatalogFieldValuesInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbStatement)]),
@@ -1481,6 +1503,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ContextsGet200ResponseItemsInner)]),
         () => ListBuilder<ContextsGet200ResponseItemsInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(KbCatalogGroup)]),
+        () => ListBuilder<KbCatalogGroup>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbCard)]),

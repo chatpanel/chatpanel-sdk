@@ -6,6 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**knowledgeAccess**](KnowledgeAPI.md#knowledgeaccess) | **GET** /v1/kb/{id}/access | Who may use a base — every agent, or the ones named.
 [**knowledgeAdd**](KnowledgeAPI.md#knowledgeadd) | **POST** /v1/kb/{id}/documents | Add a document — bytes, a path on this machine, a URL, or text — and index it.
+[**knowledgeCatalog**](KnowledgeAPI.md#knowledgecatalog) | **GET** /v1/kb/{id}/catalog | The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
 [**knowledgeChanges**](KnowledgeAPI.md#knowledgechanges) | **POST** /v1/kb/{id}/changes | What is new in a base since a day — the statements that changed — and which fields to ask again.
 [**knowledgeCreate**](KnowledgeAPI.md#knowledgecreate) | **POST** /v1/kb | Create a knowledge base (or return the one with that id).
 [**knowledgeDelete**](KnowledgeAPI.md#knowledgedelete) | **DELETE** /v1/kb/{id} | Delete a base and its folder.
@@ -34,6 +35,7 @@ Method | HTTP request | Description
 [**knowledgeScore**](KnowledgeAPI.md#knowledgescore) | **POST** /v1/kb/{id}/score | Score an extraction against known answers, and name the stage that lost each one.
 [**knowledgeSearch**](KnowledgeAPI.md#knowledgesearch) | **POST** /v1/kb/{id}/search | The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation.
 [**knowledgeSetAccess**](KnowledgeAPI.md#knowledgesetaccess) | **POST** /v1/kb/{id}/access | Grant a base to every agent or to the ones named — the owner&#39;s act.
+[**knowledgeSetCatalog**](KnowledgeAPI.md#knowledgesetcatalog) | **POST** /v1/kb/{id}/catalog | Keep a field catalog with the base; an empty object clears it.
 [**knowledgeSetInstructions**](KnowledgeAPI.md#knowledgesetinstructions) | **POST** /v1/kb/{id}/instructions | Set a base&#39;s instructions — the administrator&#39;s act (this gateway&#39;s token).
 [**knowledgeSetPolicy**](KnowledgeAPI.md#knowledgesetpolicy) | **POST** /v1/kb/{id}/policy | Set which documents every search, research and extraction of this base reads, and their order of authority; an empty object clears it.
 [**knowledgeStatus**](KnowledgeAPI.md#knowledgestatus) | **GET** /v1/kb/{id} | What a base holds — its documents, passages, notes, vectors, entities and connections.
@@ -142,6 +144,54 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **knowledgeCatalog**
+```swift
+    open class func knowledgeCatalog(id: String, completion: @escaping (_ data: KbCatalogResponse?, _ error: Error?) -> Void)
+```
+
+The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ChatPanel
+
+let id = "id_example" // String | The base id.
+
+// The facts this base is read for - its fields, the words documents use for each, what each is mistaken for.
+KnowledgeAPI.knowledgeCatalog(id: id) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** | The base id. | 
+
+### Return type
+
+[**KbCatalogResponse**](KbCatalogResponse.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **knowledgeChanges**
 ```swift
     open class func knowledgeChanges(id: String, kbChangesRequest: KbChangesRequest, completion: @escaping (_ data: KbChanges?, _ error: Error?) -> Void)
@@ -157,7 +207,7 @@ Compared by code, no model: each document added `since` against the version befo
 import ChatPanel
 
 let id = "id_example" // String | The base id.
-let kbChangesRequest = KbChangesRequest(since: KbChangesRequest_since(), docs: ["docs_example"], limit: 123, schema: "TODO", fields: [KbExtractField(id: "id_example", title: "title_example", description: "description_example", section: "section_example", type: "type_example", values: ["values_example"], many: false, min: 123, max: 123, unit: "unit_example", terms: ["terms_example"], sameAs: "sameAs_example")], before: KbRun(schema: "TODO", fields: [nil], answers: [KbExtractResult(id: "id_example", title: "title_example", state: "state_example", values: [KbExtractValue(value: 123, unit: "unit_example", appliesTo: "appliesTo_example", cases: ["cases_example"], casesBy: "casesBy_example", quote: "quote_example", group: "group_example", differs: false, columns: "columns_example", cite: KbExtractCite(passage: "passage_example", kb: "kb_example", doc: "doc_example", title: "title_example", page: 123, label: "label_example", section: "section_example", cite: "cite_example", url: "url_example", k: "k_example", past: false, form: "form_example", table: KbCellCite(id: "id_example", caption: "caption_example", how: "how_example", sure: false, why: ["why_example"], page: 123, box: [123], of: [123], part: [123], cell: KbTableCell(r: 123, c: 123, rs: 123, cs: 123, text: "text_example", _in: 123, box: [123]), row: ["row_example"], column: ["column_example"], notes: [KbTableNote(mark: "mark_example", text: "text_example", _true: "_true_example", states: false, page: 123, box: [123])], _true: ["TODO"]), cover: 123), doubt: "doubt_example", via: KbExtractValue_via(ref: "ref_example", from: "from_example"), confirmed: false, why: "why_example", _is: "_is_example")], rejected: [nil], passages: [nil], error: "error_example", sameAs: "sameAs_example", needs: [KbNeed(ref: "ref_example", kind: "kind_example", number: "number_example", key: "key_example", document: false, from: "from_example", why: "why_example", fields: ["fields_example"])], cases: [KbExtractResult_cases_inner(_case: "_case_example", state: "state_example")], more: false, trace: KbExtractResult_trace(queries: ["queries_example"], read: ["read_example"], rounds: 123, seeks: ["TODO"], follows: ["TODO"], calls: 123, searchMs: 123, modelMs: 123, lost: "lost_example"))]), answers: [nil]) // KbChangesRequest | 
+let kbChangesRequest = KbChangesRequest(since: KbChangesRequest_since(), docs: ["docs_example"], limit: 123, schema: "TODO", fields: [KbExtractField(id: "id_example", title: "title_example", description: "description_example", section: "section_example", type: "type_example", values: ["values_example"], many: false, min: 123, max: 123, unit: "unit_example", terms: ["terms_example"], avoid: ["avoid_example"], guide: "guide_example", sameAs: "sameAs_example")], before: KbRun(schema: "TODO", fields: [nil], answers: [KbExtractResult(id: "id_example", title: "title_example", state: "state_example", values: [KbExtractValue(value: 123, unit: "unit_example", appliesTo: "appliesTo_example", cases: ["cases_example"], casesBy: "casesBy_example", quote: "quote_example", group: "group_example", differs: false, columns: "columns_example", cite: KbExtractCite(passage: "passage_example", kb: "kb_example", doc: "doc_example", title: "title_example", page: 123, label: "label_example", section: "section_example", cite: "cite_example", url: "url_example", k: "k_example", past: false, form: "form_example", table: KbCellCite(id: "id_example", caption: "caption_example", how: "how_example", sure: false, why: ["why_example"], page: 123, box: [123], of: [123], part: [123], cell: KbTableCell(r: 123, c: 123, rs: 123, cs: 123, text: "text_example", _in: 123, box: [123]), row: ["row_example"], column: ["column_example"], notes: [KbTableNote(mark: "mark_example", text: "text_example", _true: "_true_example", states: false, page: 123, box: [123])], _true: ["TODO"]), cover: 123), doubt: "doubt_example", via: KbExtractValue_via(ref: "ref_example", from: "from_example"), confirmed: false, why: "why_example", _is: "_is_example")], rejected: [nil], passages: [nil], error: "error_example", sameAs: "sameAs_example", needs: [KbNeed(ref: "ref_example", kind: "kind_example", number: "number_example", key: "key_example", document: false, from: "from_example", why: "why_example", fields: ["fields_example"])], cases: [KbExtractResult_cases_inner(_case: "_case_example", state: "state_example", passages: ["passages_example"])], more: false, trace: KbExtractResult_trace(queries: ["queries_example"], read: ["read_example"], rounds: 123, seeks: ["TODO"], follows: ["TODO"], calls: 123, searchMs: 123, modelMs: 123, lost: "lost_example"))]), answers: [nil]) // KbChangesRequest | 
 
 // What is new in a base since a day — the statements that changed — and which fields to ask again.
 KnowledgeAPI.knowledgeChanges(id: id, kbChangesRequest: kbChangesRequest) { (response, error) in
@@ -405,7 +455,7 @@ Each field of the schema is searched, read by `model` (TOKEN-GATED: the reading 
 import ChatPanel
 
 let id = "id_example" // String | The base id.
-let kbExtractRequest = KbExtractRequest(schema: "TODO", fields: [KbExtractField(id: "id_example", title: "title_example", description: "description_example", section: "section_example", type: "type_example", values: ["values_example"], many: false, min: 123, max: 123, unit: "unit_example", terms: ["terms_example"], sameAs: "sameAs_example")], only: ["only_example"], cases: [KbExtractRequest_cases_inner(id: "id_example", names: ["names_example"], places: ["places_example"])], scope: "scope_example", model: "model_example", steps: KbExtractRequest_steps(), stream: false, checkModel: "checkModel_example", docs: ["docs_example"], filters: KbFilters(pages: [123], label: "label_example", section: "section_example", form: "form_example", types: ["types_example"], docs: ["docs_example"], notDocs: ["notDocs_example"], tags: ["tags_example"], notTags: ["notTags_example"], policy: "policy_example", asOf: Date(), versions: "versions_example"), prefer: [KbPreferGroup(tags: ["tags_example"], always: false)], passages: 123, seek: 123, follow: 123, refWords: ["refWords_example"], parallel: 123) // KbExtractRequest | 
+let kbExtractRequest = KbExtractRequest(schema: "TODO", fields: [KbExtractField(id: "id_example", title: "title_example", description: "description_example", section: "section_example", type: "type_example", values: ["values_example"], many: false, min: 123, max: 123, unit: "unit_example", terms: ["terms_example"], avoid: ["avoid_example"], guide: "guide_example", sameAs: "sameAs_example")], catalog: KbCatalog(id: "id_example", version: "version_example", title: "title_example", guide: "guide_example", groups: [KbCatalogGroup(id: "id_example", title: "title_example", role: "role_example", roleTitle: "roleTitle_example", guide: "guide_example")], fields: [KbCatalogField(id: "id_example", title: "title_example", meaning: "meaning_example", group: "group_example", type: "type_example", unit: "unit_example", values: [KbCatalogField_values_inner(value: "value_example", meaning: "meaning_example")], means: "TODO", many: false, min: 123, max: 123, core: false, terms: ["terms_example"], avoid: ["avoid_example"], guide: "guide_example", sameAs: "sameAs_example")]), groups: ["groups_example"], roles: ["roles_example"], core: false, only: ["only_example"], cases: [KbExtractRequest_cases_inner(id: "id_example", names: ["names_example"], places: ["places_example"])], scope: "scope_example", model: "model_example", steps: KbExtractRequest_steps(), stream: false, checkModel: "checkModel_example", docs: ["docs_example"], filters: KbFilters(pages: [123], label: "label_example", section: "section_example", form: "form_example", types: ["types_example"], docs: ["docs_example"], notDocs: ["notDocs_example"], tags: ["tags_example"], notTags: ["notTags_example"], policy: "policy_example", asOf: Date(), versions: "versions_example"), prefer: [KbPreferGroup(tags: ["tags_example"], always: false)], passages: 123, seek: 123, follow: 123, refWords: ["refWords_example"], parallel: 123) // KbExtractRequest | 
 
 // A JSON Schema filled from a base — every value with the words that state it and where they are.
 KnowledgeAPI.knowledgeExtract(id: id, kbExtractRequest: kbExtractRequest) { (response, error) in
@@ -1425,7 +1475,7 @@ By code, no model. Each known field is `right`, `partial`, `wrong`, `missed`, `i
 import ChatPanel
 
 let id = "id_example" // String | The base id.
-let kbScoreRequest = KbScoreRequest(known: [KbScoreRequest_known_inner(id: "id_example", values: [KbKnownValue(value: 123, appliesTo: "appliesTo_example", url: "url_example", doc: "doc_example", page: 123)], not: [nil])], fields: [KbExtractResult(id: "id_example", title: "title_example", state: "state_example", values: [KbExtractValue(value: 123, unit: "unit_example", appliesTo: "appliesTo_example", cases: ["cases_example"], casesBy: "casesBy_example", quote: "quote_example", group: "group_example", differs: false, columns: "columns_example", cite: KbExtractCite(passage: "passage_example", kb: "kb_example", doc: "doc_example", title: "title_example", page: 123, label: "label_example", section: "section_example", cite: "cite_example", url: "url_example", k: "k_example", past: false, form: "form_example", table: KbCellCite(id: "id_example", caption: "caption_example", how: "how_example", sure: false, why: ["why_example"], page: 123, box: [123], of: [123], part: [123], cell: KbTableCell(r: 123, c: 123, rs: 123, cs: 123, text: "text_example", _in: 123, box: [123]), row: ["row_example"], column: ["column_example"], notes: [KbTableNote(mark: "mark_example", text: "text_example", _true: "_true_example", states: false, page: 123, box: [123])], _true: ["TODO"]), cover: 123), doubt: "doubt_example", via: KbExtractValue_via(ref: "ref_example", from: "from_example"), confirmed: false, why: "why_example", _is: "_is_example")], rejected: [nil], passages: [nil], error: "error_example", sameAs: "sameAs_example", needs: [KbNeed(ref: "ref_example", kind: "kind_example", number: "number_example", key: "key_example", document: false, from: "from_example", why: "why_example", fields: ["fields_example"])], cases: [KbExtractResult_cases_inner(_case: "_case_example", state: "state_example")], more: false, trace: KbExtractResult_trace(queries: ["queries_example"], read: ["read_example"], rounds: 123, seeks: ["TODO"], follows: ["TODO"], calls: 123, searchMs: 123, modelMs: 123, lost: "lost_example"))], before: KbScore(rows: [KbScore_rows_inner(id: "id_example", result: "result_example", missing: ["TODO"], wrong: [123])], report: "TODO", change: "TODO")) // KbScoreRequest | 
+let kbScoreRequest = KbScoreRequest(known: [KbScoreRequest_known_inner(id: "id_example", values: [KbKnownValue(value: 123, appliesTo: "appliesTo_example", url: "url_example", doc: "doc_example", page: 123)], not: [nil])], fields: [KbExtractResult(id: "id_example", title: "title_example", state: "state_example", values: [KbExtractValue(value: 123, unit: "unit_example", appliesTo: "appliesTo_example", cases: ["cases_example"], casesBy: "casesBy_example", quote: "quote_example", group: "group_example", differs: false, columns: "columns_example", cite: KbExtractCite(passage: "passage_example", kb: "kb_example", doc: "doc_example", title: "title_example", page: 123, label: "label_example", section: "section_example", cite: "cite_example", url: "url_example", k: "k_example", past: false, form: "form_example", table: KbCellCite(id: "id_example", caption: "caption_example", how: "how_example", sure: false, why: ["why_example"], page: 123, box: [123], of: [123], part: [123], cell: KbTableCell(r: 123, c: 123, rs: 123, cs: 123, text: "text_example", _in: 123, box: [123]), row: ["row_example"], column: ["column_example"], notes: [KbTableNote(mark: "mark_example", text: "text_example", _true: "_true_example", states: false, page: 123, box: [123])], _true: ["TODO"]), cover: 123), doubt: "doubt_example", via: KbExtractValue_via(ref: "ref_example", from: "from_example"), confirmed: false, why: "why_example", _is: "_is_example")], rejected: [nil], passages: [nil], error: "error_example", sameAs: "sameAs_example", needs: [KbNeed(ref: "ref_example", kind: "kind_example", number: "number_example", key: "key_example", document: false, from: "from_example", why: "why_example", fields: ["fields_example"])], cases: [KbExtractResult_cases_inner(_case: "_case_example", state: "state_example", passages: ["passages_example"])], more: false, trace: KbExtractResult_trace(queries: ["queries_example"], read: ["read_example"], rounds: 123, seeks: ["TODO"], follows: ["TODO"], calls: 123, searchMs: 123, modelMs: 123, lost: "lost_example"))], before: KbScore(rows: [KbScore_rows_inner(id: "id_example", result: "result_example", missing: ["TODO"], wrong: [123])], report: "TODO", change: "TODO")) // KbScoreRequest | 
 
 // Score an extraction against known answers, and name the stage that lost each one.
 KnowledgeAPI.knowledgeScore(id: id, kbScoreRequest: kbScoreRequest) { (response, error) in
@@ -1477,7 +1527,7 @@ The words in up to four query shapes (BM25), the meaning when the base has vecto
 import ChatPanel
 
 let id = "id_example" // String | The base id.
-let kbSearchRequest = KbSearchRequest(query: "query_example", limit: 123, hops: 123, docs: ["docs_example"], queries: ["queries_example"], rerank: false, tables: false, count: ["count_example"], budgetMs: 123, filters: KbFilters(pages: [123], label: "label_example", section: "section_example", form: "form_example", types: ["types_example"], docs: ["docs_example"], notDocs: ["notDocs_example"], tags: ["tags_example"], notTags: ["notTags_example"], policy: "policy_example", asOf: Date(), versions: "versions_example"), prefer: [KbPreferGroup(tags: ["tags_example"], always: false)], exclude: ["exclude_example"]) // KbSearchRequest | 
+let kbSearchRequest = KbSearchRequest(query: "query_example", limit: 123, hops: 123, docs: ["docs_example"], queries: ["queries_example"], about: ["about_example"], rerank: false, tables: false, count: ["count_example"], budgetMs: 123, filters: KbFilters(pages: [123], label: "label_example", section: "section_example", form: "form_example", types: ["types_example"], docs: ["docs_example"], notDocs: ["notDocs_example"], tags: ["tags_example"], notTags: ["notTags_example"], policy: "policy_example", asOf: Date(), versions: "versions_example"), prefer: [KbPreferGroup(tags: ["tags_example"], always: false)], exclude: ["exclude_example"]) // KbSearchRequest | 
 
 // The passages that answer a question — words, meaning and graph fused, a reranker on top, each with its citation.
 KnowledgeAPI.knowledgeSearch(id: id, kbSearchRequest: kbSearchRequest) { (response, error) in
@@ -1554,6 +1604,58 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**KbAccessResponse**](KbAccessResponse.md)
+
+### Authorization
+
+[tokenHeader](../README.md#tokenHeader), [gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **knowledgeSetCatalog**
+```swift
+    open class func knowledgeSetCatalog(id: String, kbCatalog: KbCatalog, completion: @escaping (_ data: KbCatalogResponse?, _ error: Error?) -> Void)
+```
+
+Keep a field catalog with the base; an empty object clears it.
+
+Write once what the documents are read for. `knowledge.extract` then needs no field list: it picks from the catalog by `groups`, `roles`, `core` or `only`. A search whose question names a field is searched in the words documents use for it too. `guide` is how to read, in plain words - a skill's instructions - for the whole catalog, a group or one field. 
+
+### Example
+```swift
+// The following code samples are still beta. For any issue, please report via http://github.com/OpenAPITools/openapi-generator/issues/new
+import ChatPanel
+
+let id = "id_example" // String | The base id.
+let kbCatalog = KbCatalog(id: "id_example", version: "version_example", title: "title_example", guide: "guide_example", groups: [KbCatalogGroup(id: "id_example", title: "title_example", role: "role_example", roleTitle: "roleTitle_example", guide: "guide_example")], fields: [KbCatalogField(id: "id_example", title: "title_example", meaning: "meaning_example", group: "group_example", type: "type_example", unit: "unit_example", values: [KbCatalogField_values_inner(value: "value_example", meaning: "meaning_example")], means: "TODO", many: false, min: 123, max: 123, core: false, terms: ["terms_example"], avoid: ["avoid_example"], guide: "guide_example", sameAs: "sameAs_example")]) // KbCatalog | 
+
+// Keep a field catalog with the base; an empty object clears it.
+KnowledgeAPI.knowledgeSetCatalog(id: id, kbCatalog: kbCatalog) { (response, error) in
+    guard error == nil else {
+        print(error)
+        return
+    }
+
+    if (response) {
+        dump(response)
+    }
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String** | The base id. | 
+ **kbCatalog** | [**KbCatalog**](KbCatalog.md) |  | 
+
+### Return type
+
+[**KbCatalogResponse**](KbCatalogResponse.md)
 
 ### Authorization
 

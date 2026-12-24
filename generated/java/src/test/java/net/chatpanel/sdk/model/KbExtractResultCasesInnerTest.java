@@ -18,7 +18,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -51,6 +53,14 @@ class KbExtractResultCasesInnerTest {
     @Test
     void stateTest() {
         // TODO: test state
+    }
+
+    /**
+     * Test the property 'passages'
+     */
+    @Test
+    void passagesTest() {
+        // TODO: test passages
     }
 
 }

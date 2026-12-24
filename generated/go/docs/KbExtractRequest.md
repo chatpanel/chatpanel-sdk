@@ -4,8 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Schema** | Pointer to **map[string]interface{}** | Any JSON Schema; its leaves are the fields, each &#x60;id&#x60; its path (&#x60;fees[].amount&#x60;). &#x60;x-unit&#x60;, &#x60;x-terms&#x60; (the words documents use) and &#x60;x-same-as&#x60; (the path of the field it repeats) are read too. | [optional] 
+**Schema** | Pointer to **map[string]interface{}** | Any JSON Schema; its leaves are the fields, each &#x60;id&#x60; its path (&#x60;fees[].amount&#x60;). &#x60;x-unit&#x60;, &#x60;x-terms&#x60; (the words documents use), &#x60;x-avoid&#x60; (what it is mistaken for), &#x60;x-guide&#x60; (how to read it) and &#x60;x-same-as&#x60; (the path of the field it repeats) are read too. | [optional] 
 **Fields** | Pointer to [**[]KbExtractField**](KbExtractField.md) |  | [optional] 
+**Catalog** | Pointer to [**KbCatalog**](KbCatalog.md) |  | [optional] 
+**Groups** | Pointer to **[]string** | From a catalog: only the fields of these groups. | [optional] 
+**Roles** | Pointer to **[]string** | From a catalog: only the fields these roles read. | [optional] 
+**Core** | Pointer to **bool** | From a catalog: only the ones marked &#x60;core&#x60;. | [optional] [default to false]
 **Only** | Pointer to **[]string** | Only these: an id and everything under it, a pattern (&#x60;*.amount&#x60;), or a section&#39;s title (gateway 0.204.0+). A name that is no field is an error, never an empty run. | [optional] 
 **Cases** | Pointer to [**[]KbExtractRequestCasesInner**](KbExtractRequestCasesInner.md) | What every field is wanted for — plans, regions, models: a name, or &#x60;{ id, names, places }&#x60; where the documents write one several ways or set it out in a part of its own. Each is answered by itself (gateway 0.204.0+). | [optional] 
 **Scope** | Pointer to **string** | What every field is about, in the documents&#39; words — searched, and told to the model. | [optional] 
@@ -90,6 +94,106 @@ SetFields sets Fields field to given value.
 `func (o *KbExtractRequest) HasFields() bool`
 
 HasFields returns a boolean if a field has been set.
+
+### GetCatalog
+
+`func (o *KbExtractRequest) GetCatalog() KbCatalog`
+
+GetCatalog returns the Catalog field if non-nil, zero value otherwise.
+
+### GetCatalogOk
+
+`func (o *KbExtractRequest) GetCatalogOk() (*KbCatalog, bool)`
+
+GetCatalogOk returns a tuple with the Catalog field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCatalog
+
+`func (o *KbExtractRequest) SetCatalog(v KbCatalog)`
+
+SetCatalog sets Catalog field to given value.
+
+### HasCatalog
+
+`func (o *KbExtractRequest) HasCatalog() bool`
+
+HasCatalog returns a boolean if a field has been set.
+
+### GetGroups
+
+`func (o *KbExtractRequest) GetGroups() []string`
+
+GetGroups returns the Groups field if non-nil, zero value otherwise.
+
+### GetGroupsOk
+
+`func (o *KbExtractRequest) GetGroupsOk() (*[]string, bool)`
+
+GetGroupsOk returns a tuple with the Groups field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetGroups
+
+`func (o *KbExtractRequest) SetGroups(v []string)`
+
+SetGroups sets Groups field to given value.
+
+### HasGroups
+
+`func (o *KbExtractRequest) HasGroups() bool`
+
+HasGroups returns a boolean if a field has been set.
+
+### GetRoles
+
+`func (o *KbExtractRequest) GetRoles() []string`
+
+GetRoles returns the Roles field if non-nil, zero value otherwise.
+
+### GetRolesOk
+
+`func (o *KbExtractRequest) GetRolesOk() (*[]string, bool)`
+
+GetRolesOk returns a tuple with the Roles field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRoles
+
+`func (o *KbExtractRequest) SetRoles(v []string)`
+
+SetRoles sets Roles field to given value.
+
+### HasRoles
+
+`func (o *KbExtractRequest) HasRoles() bool`
+
+HasRoles returns a boolean if a field has been set.
+
+### GetCore
+
+`func (o *KbExtractRequest) GetCore() bool`
+
+GetCore returns the Core field if non-nil, zero value otherwise.
+
+### GetCoreOk
+
+`func (o *KbExtractRequest) GetCoreOk() (*bool, bool)`
+
+GetCoreOk returns a tuple with the Core field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCore
+
+`func (o *KbExtractRequest) SetCore(v bool)`
+
+SetCore sets Core field to given value.
+
+### HasCore
+
+`func (o *KbExtractRequest) HasCore() bool`
+
+HasCore returns a boolean if a field has been set.
 
 ### GetOnly
 

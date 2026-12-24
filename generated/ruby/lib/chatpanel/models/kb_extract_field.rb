@@ -39,8 +39,14 @@ module ChatPanel
 
     attr_accessor :unit
 
-    # Other words documents use for it.
+    # Other words documents use for it: the first 15 are searched.
     attr_accessor :terms
+
+    # What it is mistaken for: told to the model, never searched.
+    attr_accessor :avoid
+
+    # How to read it, in plain words: told to the model.
+    attr_accessor :guide
 
     # The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+).
     attr_accessor :same_as
@@ -81,6 +87,8 @@ module ChatPanel
         :'max' => :'max',
         :'unit' => :'unit',
         :'terms' => :'terms',
+        :'avoid' => :'avoid',
+        :'guide' => :'guide',
         :'same_as' => :'sameAs'
       }
     end
@@ -109,6 +117,8 @@ module ChatPanel
         :'max' => :'Float',
         :'unit' => :'String',
         :'terms' => :'Array<String>',
+        :'avoid' => :'Array<String>',
+        :'guide' => :'String',
         :'same_as' => :'String'
       }
     end
@@ -189,6 +199,16 @@ module ChatPanel
         end
       end
 
+      if attributes.key?(:'avoid')
+        if (value = attributes[:'avoid']).is_a?(Array)
+          self.avoid = value
+        end
+      end
+
+      if attributes.key?(:'guide')
+        self.guide = attributes[:'guide']
+      end
+
       if attributes.key?(:'same_as')
         self.same_as = attributes[:'same_as']
       end
@@ -207,8 +227,16 @@ module ChatPanel
         invalid_properties.push('invalid value for "id", the character length must be smaller than or equal to 300.')
       end
 
-      if !@terms.nil? && @terms.length > 12
-        invalid_properties.push('invalid value for "terms", number of items must be less than or equal to 12.')
+      if !@terms.nil? && @terms.length > 24
+        invalid_properties.push('invalid value for "terms", number of items must be less than or equal to 24.')
+      end
+
+      if !@avoid.nil? && @avoid.length > 12
+        invalid_properties.push('invalid value for "avoid", number of items must be less than or equal to 12.')
+      end
+
+      if !@guide.nil? && @guide.to_s.length > 8000
+        invalid_properties.push('invalid value for "guide", the character length must be smaller than or equal to 8000.')
       end
 
       invalid_properties
@@ -222,7 +250,9 @@ module ChatPanel
       return false if @id.to_s.length > 300
       type_validator = EnumAttributeValidator.new('String', ["string", "number", "integer", "boolean", "enum", "date"])
       return false unless type_validator.valid?(@type)
-      return false if !@terms.nil? && @terms.length > 12
+      return false if !@terms.nil? && @terms.length > 24
+      return false if !@avoid.nil? && @avoid.length > 12
+      return false if !@guide.nil? && @guide.to_s.length > 8000
       true
     end
 
@@ -257,11 +287,39 @@ module ChatPanel
         fail ArgumentError, 'terms cannot be nil'
       end
 
-      if terms.length > 12
-        fail ArgumentError, 'invalid value for "terms", number of items must be less than or equal to 12.'
+      if terms.length > 24
+        fail ArgumentError, 'invalid value for "terms", number of items must be less than or equal to 24.'
       end
 
       @terms = terms
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] avoid Value to be assigned
+    def avoid=(avoid)
+      if avoid.nil?
+        fail ArgumentError, 'avoid cannot be nil'
+      end
+
+      if avoid.length > 12
+        fail ArgumentError, 'invalid value for "avoid", number of items must be less than or equal to 12.'
+      end
+
+      @avoid = avoid
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] guide Value to be assigned
+    def guide=(guide)
+      if guide.nil?
+        fail ArgumentError, 'guide cannot be nil'
+      end
+
+      if guide.to_s.length > 8000
+        fail ArgumentError, 'invalid value for "guide", the character length must be smaller than or equal to 8000.'
+      end
+
+      @guide = guide
     end
 
     # Checks equality by comparing each attribute.
@@ -280,6 +338,8 @@ module ChatPanel
           max == o.max &&
           unit == o.unit &&
           terms == o.terms &&
+          avoid == o.avoid &&
+          guide == o.guide &&
           same_as == o.same_as
     end
 
@@ -292,7 +352,7 @@ module ChatPanel
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, title, description, section, type, values, many, min, max, unit, terms, same_as].hash
+      [id, title, description, section, type, values, many, min, max, unit, terms, avoid, guide, same_as].hash
     end
 
     # Builds the object from hash

@@ -14,7 +14,9 @@ Name | Type | Description | Notes
 **min** | **float** |  | [optional]
 **max** | **float** |  | [optional]
 **unit** | **string** |  | [optional]
-**terms** | **string[]** | Other words documents use for it. | [optional]
+**terms** | **string[]** | Other words documents use for it: the first 15 are searched. | [optional]
+**avoid** | **string[]** | What it is mistaken for: told to the model, never searched. | [optional]
+**guide** | **string** | How to read it, in plain words: told to the model. | [optional]
 **same_as** | **string** | The id of the field it repeats: looked up once, answered for both (gateway 0.201.0+). | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
