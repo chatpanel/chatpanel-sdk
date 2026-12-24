@@ -70,7 +70,7 @@ class ExtractResponseTest : ShouldSpec() {
             //modelInstance.title shouldBe ("TODO")
         }
 
-        // to test the property `scanned` - A PDF with no text layer: its pages are empty and need OCR, which this does not do.
+        // to test the property `scanned` - A PDF with no text layer: its pages are empty and need OCR: `/v1/ocr` reads them.
         should("test scanned") {
             // uncomment below to test the property
             //modelInstance.scanned shouldBe ("TODO")

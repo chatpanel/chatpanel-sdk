@@ -385,6 +385,11 @@ namespace ChatPanel.Sdk.Client
             _jsonOptions.Converters.Add(new MemorySyncResponseJsonConverter());
             _jsonOptions.Converters.Add(new ModelJsonConverter());
             _jsonOptions.Converters.Add(new ModelListJsonConverter());
+            _jsonOptions.Converters.Add(new OcrPageJsonConverter());
+            _jsonOptions.Converters.Add(new OcrReadersJsonConverter());
+            _jsonOptions.Converters.Add(new OcrReadersReadersInnerJsonConverter());
+            _jsonOptions.Converters.Add(new OcrRequestJsonConverter());
+            _jsonOptions.Converters.Add(new OcrResponseJsonConverter());
             _jsonOptions.Converters.Add(new PairedJsonConverter());
             _jsonOptions.Converters.Add(new PairingCodeJsonConverter());
             _jsonOptions.Converters.Add(new PrefSectionJsonConverter());

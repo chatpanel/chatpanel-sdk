@@ -19,6 +19,9 @@ import net.chatpanel.sdk.model.ExtractContextRequest;
 import net.chatpanel.sdk.model.ExtractContextResponse;
 import net.chatpanel.sdk.model.ExtractRequest;
 import net.chatpanel.sdk.model.ExtractResponse;
+import net.chatpanel.sdk.model.OcrReaders;
+import net.chatpanel.sdk.model.OcrRequest;
+import net.chatpanel.sdk.model.OcrResponse;
 import net.chatpanel.sdk.model.ReadRequest;
 import net.chatpanel.sdk.model.ReadResponse;
 import net.chatpanel.sdk.model.RetrievalReadAlias200Response;
@@ -81,6 +84,39 @@ public class RetrievalApiTest {
         ExtractContextRequest extractContextRequest = null;
         ExtractContextResponse response = 
         api.retrievalExtractContext(extractContextRequest);
+        
+        // TODO: test validations
+    }
+    
+    /**
+     * A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns.
+     *
+     * &#x60;/v1/extract&#x60; gives the text a document holds; this reads what it only shows. Send a PDF or an image (PNG, JPEG, GIF, WebP) base64 and, for a longer document, which &#x60;pages&#x60; (at most 10 a call; the first 10 when left out). &#x60;reader&#x60; picks who reads: &#x60;auto&#x60; — the OCR model when it is on, else the system&#39;s; &#x60;system&#x60;; or a model by its name, as &#x60;retrieval.ocrReaders&#x60; lists them.  A page is a picture, so nothing on it can be redacted before a model sees it. A reader outside this machine and network is refused (400 &#x60;leaves_machine&#x60;) unless the request says &#x60;cloud: true&#x60;; &#x60;auto&#x60; never picks one by itself.  A model takes seconds over a page and minutes over ten: set the client&#39;s timeout accordingly. What a model writes is its reading of the page, not the document&#39;s own text. A page that could not be read carries &#x60;error&#x60;; when none could, the call is a 502. 
+     *
+     * @throws ApiException
+     *          if the Api call fails
+     */
+    @Test
+    public void retrievalOcrTest() throws ApiException {
+        OcrRequest ocrRequest = null;
+        OcrResponse response = 
+        api.retrievalOcr(ocrRequest);
+        
+        // TODO: test validations
+    }
+    
+    /**
+     * Who can read a page that is a picture here, and which one &#x60;auto&#x60; means.
+     *
+     * The OCR model this gateway runs (Settings › Runtime › OCR, LightOnOCR by default) or is pointed at, the system&#39;s own text recognition when it has one, and every model of the model list that sees. &#x60;where&#x60; says where a page would go: &#x60;device&#x60;, &#x60;trusted&#x60; (the private network) or &#x60;any&#x60; (outside, refused without &#x60;cloud: true&#x60;). &#x60;default&#x60; is what &#x60;auto&#x60; means now; &#x60;null&#x60; when nothing here reads. 
+     *
+     * @throws ApiException
+     *          if the Api call fails
+     */
+    @Test
+    public void retrievalOcrReadersTest() throws ApiException {
+        OcrReaders response = 
+        api.retrievalOcrReaders();
         
         // TODO: test validations
     }

@@ -6,6 +6,8 @@ All URIs are relative to *http://127.0.0.1:4320*
 | ------ | ------------ | ----------- |
 | [**retrieval_extract**](RetrievalApi.md#retrieval_extract) | **POST** /v1/extract | A document&#39;s pages from its bytes — a PDF, a Word file, a sheet, a deck — parsed once, paged by hash. |
 | [**retrieval_extract_context**](RetrievalApi.md#retrieval_extract_context) | **POST** /v1/extract/context | The attached document(s) read FOR a question — one cited block to put before the question, as ChatPanel&#39;s own clients do. |
+| [**retrieval_ocr**](RetrievalApi.md#retrieval_ocr) | **POST** /v1/ocr | A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns. |
+| [**retrieval_ocr_readers**](RetrievalApi.md#retrieval_ocr_readers) | **GET** /v1/ocr | Who can read a page that is a picture here, and which one &#x60;auto&#x60; means. |
 | [**retrieval_read**](RetrievalApi.md#retrieval_read) | **POST** /v1/read | Read one public page as LLM-ready Markdown, cited where it landed, with its sections. |
 | [**retrieval_read_alias**](RetrievalApi.md#retrieval_read_alias) | **GET** /v1/read/{url} | The r.jina.ai-shaped alias — &#x60;GET /v1/read/https://…&#x60; — for clients that already speak it. |
 | [**retrieval_search**](RetrievalApi.md#retrieval_search) | **POST** /v1/search | Search the web through the provider this gateway is configured with; optionally read the top results in the same request. |
@@ -151,6 +153,141 @@ end
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## retrieval_ocr
+
+> <OcrResponse> retrieval_ocr(ocr_request)
+
+A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns.
+
+`/v1/extract` gives the text a document holds; this reads what it only shows. Send a PDF or an image (PNG, JPEG, GIF, WebP) base64 and, for a longer document, which `pages` (at most 10 a call; the first 10 when left out). `reader` picks who reads: `auto` — the OCR model when it is on, else the system's; `system`; or a model by its name, as `retrieval.ocrReaders` lists them.  A page is a picture, so nothing on it can be redacted before a model sees it. A reader outside this machine and network is refused (400 `leaves_machine`) unless the request says `cloud: true`; `auto` never picks one by itself.  A model takes seconds over a page and minutes over ten: set the client's timeout accordingly. What a model writes is its reading of the page, not the document's own text. A page that could not be read carries `error`; when none could, the call is a 502. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::RetrievalApi.new
+ocr_request = ChatPanel::OcrRequest.new({data: 'data_example'}) # OcrRequest | 
+
+begin
+  # A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns.
+  result = api_instance.retrieval_ocr(ocr_request)
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling RetrievalApi->retrieval_ocr: #{e}"
+end
+```
+
+#### Using the retrieval_ocr_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<OcrResponse>, Integer, Hash)> retrieval_ocr_with_http_info(ocr_request)
+
+```ruby
+begin
+  # A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns.
+  data, status_code, headers = api_instance.retrieval_ocr_with_http_info(ocr_request)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <OcrResponse>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling RetrievalApi->retrieval_ocr_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **ocr_request** | [**OcrRequest**](OcrRequest.md) |  |  |
+
+### Return type
+
+[**OcrResponse**](OcrResponse.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## retrieval_ocr_readers
+
+> <OcrReaders> retrieval_ocr_readers
+
+Who can read a page that is a picture here, and which one `auto` means.
+
+The OCR model this gateway runs (Settings › Runtime › OCR, LightOnOCR by default) or is pointed at, the system's own text recognition when it has one, and every model of the model list that sees. `where` says where a page would go: `device`, `trusted` (the private network) or `any` (outside, refused without `cloud: true`). `default` is what `auto` means now; `null` when nothing here reads. 
+
+### Examples
+
+```ruby
+require 'time'
+require 'chatpanel'
+# setup authorization
+ChatPanel.configure do |config|
+  # Configure Bearer authorization: gatewayToken
+  config.access_token = 'YOUR_BEARER_TOKEN'
+end
+
+api_instance = ChatPanel::RetrievalApi.new
+
+begin
+  # Who can read a page that is a picture here, and which one `auto` means.
+  result = api_instance.retrieval_ocr_readers
+  p result
+rescue ChatPanel::ApiError => e
+  puts "Error when calling RetrievalApi->retrieval_ocr_readers: #{e}"
+end
+```
+
+#### Using the retrieval_ocr_readers_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<OcrReaders>, Integer, Hash)> retrieval_ocr_readers_with_http_info
+
+```ruby
+begin
+  # Who can read a page that is a picture here, and which one `auto` means.
+  data, status_code, headers = api_instance.retrieval_ocr_readers_with_http_info
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <OcrReaders>
+rescue ChatPanel::ApiError => e
+  puts "Error when calling RetrievalApi->retrieval_ocr_readers_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**OcrReaders**](OcrReaders.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 

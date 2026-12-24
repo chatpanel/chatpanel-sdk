@@ -32,6 +32,9 @@ import net.chatpanel.sdk.models.ExtractContextRequest
 import net.chatpanel.sdk.models.ExtractContextResponse
 import net.chatpanel.sdk.models.ExtractRequest
 import net.chatpanel.sdk.models.ExtractResponse
+import net.chatpanel.sdk.models.OcrReaders
+import net.chatpanel.sdk.models.OcrRequest
+import net.chatpanel.sdk.models.OcrResponse
 import net.chatpanel.sdk.models.ReadRequest
 import net.chatpanel.sdk.models.ReadResponse
 import net.chatpanel.sdk.models.RetrievalReadAlias200Response
@@ -211,6 +214,150 @@ open class RetrievalApi(basePath: kotlin.String = defaultBasePath, client: Call.
         return RequestConfig(
             method = RequestMethod.POST,
             path = "/v1/extract/context",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * POST /v1/ocr
+     * A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns.
+     * &#x60;/v1/extract&#x60; gives the text a document holds; this reads what it only shows. Send a PDF or an image (PNG, JPEG, GIF, WebP) base64 and, for a longer document, which &#x60;pages&#x60; (at most 10 a call; the first 10 when left out). &#x60;reader&#x60; picks who reads: &#x60;auto&#x60; — the OCR model when it is on, else the system&#39;s; &#x60;system&#x60;; or a model by its name, as &#x60;retrieval.ocrReaders&#x60; lists them.  A page is a picture, so nothing on it can be redacted before a model sees it. A reader outside this machine and network is refused (400 &#x60;leaves_machine&#x60;) unless the request says &#x60;cloud: true&#x60;; &#x60;auto&#x60; never picks one by itself.  A model takes seconds over a page and minutes over ten: set the client&#39;s timeout accordingly. What a model writes is its reading of the page, not the document&#39;s own text. A page that could not be read carries &#x60;error&#x60;; when none could, the call is a 502. 
+     * @param ocrRequest 
+     * @return OcrResponse
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun retrievalOcr(ocrRequest: OcrRequest) : OcrResponse {
+        val localVarResponse = retrievalOcrWithHttpInfo(ocrRequest = ocrRequest)
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as OcrResponse
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * POST /v1/ocr
+     * A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns.
+     * &#x60;/v1/extract&#x60; gives the text a document holds; this reads what it only shows. Send a PDF or an image (PNG, JPEG, GIF, WebP) base64 and, for a longer document, which &#x60;pages&#x60; (at most 10 a call; the first 10 when left out). &#x60;reader&#x60; picks who reads: &#x60;auto&#x60; — the OCR model when it is on, else the system&#39;s; &#x60;system&#x60;; or a model by its name, as &#x60;retrieval.ocrReaders&#x60; lists them.  A page is a picture, so nothing on it can be redacted before a model sees it. A reader outside this machine and network is refused (400 &#x60;leaves_machine&#x60;) unless the request says &#x60;cloud: true&#x60;; &#x60;auto&#x60; never picks one by itself.  A model takes seconds over a page and minutes over ten: set the client&#39;s timeout accordingly. What a model writes is its reading of the page, not the document&#39;s own text. A page that could not be read carries &#x60;error&#x60;; when none could, the call is a 502. 
+     * @param ocrRequest 
+     * @return ApiResponse<OcrResponse?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun retrievalOcrWithHttpInfo(ocrRequest: OcrRequest) : ApiResponse<OcrResponse?> {
+        val localVariableConfig = retrievalOcrRequestConfig(ocrRequest = ocrRequest)
+
+        return request<OcrRequest, OcrResponse>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation retrievalOcr
+     *
+     * @param ocrRequest 
+     * @return RequestConfig
+     */
+    fun retrievalOcrRequestConfig(ocrRequest: OcrRequest) : RequestConfig<OcrRequest> {
+        val localVariableBody = ocrRequest
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Content-Type"] = "application/json"
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.POST,
+            path = "/v1/ocr",
+            query = localVariableQuery,
+            headers = localVariableHeaders,
+            requiresAuthentication = true,
+            body = localVariableBody
+        )
+    }
+
+    /**
+     * GET /v1/ocr
+     * Who can read a page that is a picture here, and which one &#x60;auto&#x60; means.
+     * The OCR model this gateway runs (Settings › Runtime › OCR, LightOnOCR by default) or is pointed at, the system&#39;s own text recognition when it has one, and every model of the model list that sees. &#x60;where&#x60; says where a page would go: &#x60;device&#x60;, &#x60;trusted&#x60; (the private network) or &#x60;any&#x60; (outside, refused without &#x60;cloud: true&#x60;). &#x60;default&#x60; is what &#x60;auto&#x60; means now; &#x60;null&#x60; when nothing here reads. 
+     * @return OcrReaders
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     * @throws UnsupportedOperationException If the API returns an informational or redirection response
+     * @throws ClientException If the API returns a client error response
+     * @throws ServerException If the API returns a server error response
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
+    fun retrievalOcrReaders() : OcrReaders {
+        val localVarResponse = retrievalOcrReadersWithHttpInfo()
+
+        return when (localVarResponse.responseType) {
+            ResponseType.Success -> (localVarResponse as Success<*>).data as OcrReaders
+            ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
+            ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
+            ResponseType.ClientError -> {
+                val localVarError = localVarResponse as ClientError<*>
+                throw ClientException("Client error : ${localVarError.statusCode} ${localVarError.message.orEmpty()}", localVarError.statusCode, localVarResponse)
+            }
+            ResponseType.ServerError -> {
+                val localVarError = localVarResponse as ServerError<*>
+                throw ServerException("Server error : ${localVarError.statusCode} ${localVarError.message.orEmpty()} ${localVarError.body}", localVarError.statusCode, localVarResponse)
+            }
+        }
+    }
+
+    /**
+     * GET /v1/ocr
+     * Who can read a page that is a picture here, and which one &#x60;auto&#x60; means.
+     * The OCR model this gateway runs (Settings › Runtime › OCR, LightOnOCR by default) or is pointed at, the system&#39;s own text recognition when it has one, and every model of the model list that sees. &#x60;where&#x60; says where a page would go: &#x60;device&#x60;, &#x60;trusted&#x60; (the private network) or &#x60;any&#x60; (outside, refused without &#x60;cloud: true&#x60;). &#x60;default&#x60; is what &#x60;auto&#x60; means now; &#x60;null&#x60; when nothing here reads. 
+     * @return ApiResponse<OcrReaders?>
+     * @throws IllegalStateException If the request is not correctly configured
+     * @throws IOException Rethrows the OkHttp execute method exception
+     */
+    @Suppress("UNCHECKED_CAST")
+    @Throws(IllegalStateException::class, IOException::class)
+    fun retrievalOcrReadersWithHttpInfo() : ApiResponse<OcrReaders?> {
+        val localVariableConfig = retrievalOcrReadersRequestConfig()
+
+        return request<Unit, OcrReaders>(
+            localVariableConfig
+        )
+    }
+
+    /**
+     * To obtain the request config of the operation retrievalOcrReaders
+     *
+     * @return RequestConfig
+     */
+    fun retrievalOcrReadersRequestConfig() : RequestConfig<Unit> {
+        val localVariableBody = null
+        val localVariableQuery: MultiValueMap = mutableMapOf()
+        val localVariableHeaders: MutableMap<String, String> = mutableMapOf()
+        localVariableHeaders["Accept"] = "application/json"
+
+        return RequestConfig(
+            method = RequestMethod.GET,
+            path = "/v1/ocr",
             query = localVariableQuery,
             headers = localVariableHeaders,
             requiresAuthentication = true,

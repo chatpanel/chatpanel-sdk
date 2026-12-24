@@ -75,6 +75,29 @@ namespace ChatPanel.Sdk.Test.Api
         }
 
         /// <summary>
+        /// Test RetrievalOcr
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task RetrievalOcrAsyncTest()
+        {
+            OcrRequest ocrRequest = default!;
+            var response = await _instance.RetrievalOcrAsync(ocrRequest);
+            var model = response.Ok();
+            Assert.IsType<ChatPanel.Sdk.Model.OcrResponse>(model);
+        }
+
+        /// <summary>
+        /// Test RetrievalOcrReaders
+        /// </summary>
+        [Fact (Skip = "not implemented")]
+        public async Task RetrievalOcrReadersAsyncTest()
+        {
+            var response = await _instance.RetrievalOcrReadersAsync();
+            var model = response.Ok();
+            Assert.IsType<ChatPanel.Sdk.Model.OcrReaders>(model);
+        }
+
+        /// <summary>
         /// Test RetrievalRead
         /// </summary>
         [Fact (Skip = "not implemented")]

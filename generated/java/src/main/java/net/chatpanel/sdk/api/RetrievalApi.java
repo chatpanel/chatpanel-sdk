@@ -23,6 +23,9 @@ import net.chatpanel.sdk.model.ExtractContextRequest;
 import net.chatpanel.sdk.model.ExtractContextResponse;
 import net.chatpanel.sdk.model.ExtractRequest;
 import net.chatpanel.sdk.model.ExtractResponse;
+import net.chatpanel.sdk.model.OcrReaders;
+import net.chatpanel.sdk.model.OcrRequest;
+import net.chatpanel.sdk.model.OcrResponse;
 import net.chatpanel.sdk.model.ReadRequest;
 import net.chatpanel.sdk.model.ReadResponse;
 import net.chatpanel.sdk.model.RetrievalReadAlias200Response;
@@ -420,6 +423,238 @@ public class RetrievalApi {
     } catch (IOException e) {
       throw new ApiException(e);
     }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns.
+   * &#x60;/v1/extract&#x60; gives the text a document holds; this reads what it only shows. Send a PDF or an image (PNG, JPEG, GIF, WebP) base64 and, for a longer document, which &#x60;pages&#x60; (at most 10 a call; the first 10 when left out). &#x60;reader&#x60; picks who reads: &#x60;auto&#x60; — the OCR model when it is on, else the system&#39;s; &#x60;system&#x60;; or a model by its name, as &#x60;retrieval.ocrReaders&#x60; lists them.  A page is a picture, so nothing on it can be redacted before a model sees it. A reader outside this machine and network is refused (400 &#x60;leaves_machine&#x60;) unless the request says &#x60;cloud: true&#x60;; &#x60;auto&#x60; never picks one by itself.  A model takes seconds over a page and minutes over ten: set the client&#39;s timeout accordingly. What a model writes is its reading of the page, not the document&#39;s own text. A page that could not be read carries &#x60;error&#x60;; when none could, the call is a 502. 
+   * @param ocrRequest  (required)
+   * @return OcrResponse
+   * @throws ApiException if fails to make API call
+   */
+  public OcrResponse retrievalOcr(@jakarta.annotation.Nonnull OcrRequest ocrRequest) throws ApiException {
+    return retrievalOcr(ocrRequest, null);
+  }
+
+  /**
+   * A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns.
+   * &#x60;/v1/extract&#x60; gives the text a document holds; this reads what it only shows. Send a PDF or an image (PNG, JPEG, GIF, WebP) base64 and, for a longer document, which &#x60;pages&#x60; (at most 10 a call; the first 10 when left out). &#x60;reader&#x60; picks who reads: &#x60;auto&#x60; — the OCR model when it is on, else the system&#39;s; &#x60;system&#x60;; or a model by its name, as &#x60;retrieval.ocrReaders&#x60; lists them.  A page is a picture, so nothing on it can be redacted before a model sees it. A reader outside this machine and network is refused (400 &#x60;leaves_machine&#x60;) unless the request says &#x60;cloud: true&#x60;; &#x60;auto&#x60; never picks one by itself.  A model takes seconds over a page and minutes over ten: set the client&#39;s timeout accordingly. What a model writes is its reading of the page, not the document&#39;s own text. A page that could not be read carries &#x60;error&#x60;; when none could, the call is a 502. 
+   * @param ocrRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return OcrResponse
+   * @throws ApiException if fails to make API call
+   */
+  public OcrResponse retrievalOcr(@jakarta.annotation.Nonnull OcrRequest ocrRequest, Map<String, String> headers) throws ApiException {
+    ApiResponse<OcrResponse> localVarResponse = retrievalOcrWithHttpInfo(ocrRequest, headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns.
+   * &#x60;/v1/extract&#x60; gives the text a document holds; this reads what it only shows. Send a PDF or an image (PNG, JPEG, GIF, WebP) base64 and, for a longer document, which &#x60;pages&#x60; (at most 10 a call; the first 10 when left out). &#x60;reader&#x60; picks who reads: &#x60;auto&#x60; — the OCR model when it is on, else the system&#39;s; &#x60;system&#x60;; or a model by its name, as &#x60;retrieval.ocrReaders&#x60; lists them.  A page is a picture, so nothing on it can be redacted before a model sees it. A reader outside this machine and network is refused (400 &#x60;leaves_machine&#x60;) unless the request says &#x60;cloud: true&#x60;; &#x60;auto&#x60; never picks one by itself.  A model takes seconds over a page and minutes over ten: set the client&#39;s timeout accordingly. What a model writes is its reading of the page, not the document&#39;s own text. A page that could not be read carries &#x60;error&#x60;; when none could, the call is a 502. 
+   * @param ocrRequest  (required)
+   * @return ApiResponse&lt;OcrResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<OcrResponse> retrievalOcrWithHttpInfo(@jakarta.annotation.Nonnull OcrRequest ocrRequest) throws ApiException {
+    return retrievalOcrWithHttpInfo(ocrRequest, null);
+  }
+
+  /**
+   * A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns.
+   * &#x60;/v1/extract&#x60; gives the text a document holds; this reads what it only shows. Send a PDF or an image (PNG, JPEG, GIF, WebP) base64 and, for a longer document, which &#x60;pages&#x60; (at most 10 a call; the first 10 when left out). &#x60;reader&#x60; picks who reads: &#x60;auto&#x60; — the OCR model when it is on, else the system&#39;s; &#x60;system&#x60;; or a model by its name, as &#x60;retrieval.ocrReaders&#x60; lists them.  A page is a picture, so nothing on it can be redacted before a model sees it. A reader outside this machine and network is refused (400 &#x60;leaves_machine&#x60;) unless the request says &#x60;cloud: true&#x60;; &#x60;auto&#x60; never picks one by itself.  A model takes seconds over a page and minutes over ten: set the client&#39;s timeout accordingly. What a model writes is its reading of the page, not the document&#39;s own text. A page that could not be read carries &#x60;error&#x60;; when none could, the call is a 502. 
+   * @param ocrRequest  (required)
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;OcrResponse&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<OcrResponse> retrievalOcrWithHttpInfo(@jakarta.annotation.Nonnull OcrRequest ocrRequest, Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = retrievalOcrRequestBuilder(ocrRequest, headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("retrievalOcr", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<OcrResponse>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        OcrResponse responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<OcrResponse>() {});
+        
+
+        return new ApiResponse<OcrResponse>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder retrievalOcrRequestBuilder(@jakarta.annotation.Nonnull OcrRequest ocrRequest, Map<String, String> headers) throws ApiException {
+    // verify the required parameter 'ocrRequest' is set
+    if (ocrRequest == null) {
+      throw new ApiException(400, "Missing the required parameter 'ocrRequest' when calling retrievalOcr");
+    }
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/v1/ocr";
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Content-Type", "application/json");
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    try {
+      byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(ocrRequest);
+      localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    if (memberVarReadTimeout != null) {
+      localVarRequestBuilder.timeout(memberVarReadTimeout);
+    }
+    // Add custom headers if provided
+    localVarRequestBuilder = HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
+    if (memberVarInterceptor != null) {
+      memberVarInterceptor.accept(localVarRequestBuilder);
+    }
+    return localVarRequestBuilder;
+  }
+
+  /**
+   * Who can read a page that is a picture here, and which one &#x60;auto&#x60; means.
+   * The OCR model this gateway runs (Settings › Runtime › OCR, LightOnOCR by default) or is pointed at, the system&#39;s own text recognition when it has one, and every model of the model list that sees. &#x60;where&#x60; says where a page would go: &#x60;device&#x60;, &#x60;trusted&#x60; (the private network) or &#x60;any&#x60; (outside, refused without &#x60;cloud: true&#x60;). &#x60;default&#x60; is what &#x60;auto&#x60; means now; &#x60;null&#x60; when nothing here reads. 
+   * @return OcrReaders
+   * @throws ApiException if fails to make API call
+   */
+  public OcrReaders retrievalOcrReaders() throws ApiException {
+    return retrievalOcrReaders(null);
+  }
+
+  /**
+   * Who can read a page that is a picture here, and which one &#x60;auto&#x60; means.
+   * The OCR model this gateway runs (Settings › Runtime › OCR, LightOnOCR by default) or is pointed at, the system&#39;s own text recognition when it has one, and every model of the model list that sees. &#x60;where&#x60; says where a page would go: &#x60;device&#x60;, &#x60;trusted&#x60; (the private network) or &#x60;any&#x60; (outside, refused without &#x60;cloud: true&#x60;). &#x60;default&#x60; is what &#x60;auto&#x60; means now; &#x60;null&#x60; when nothing here reads. 
+   * @param headers Optional headers to include in the request
+   * @return OcrReaders
+   * @throws ApiException if fails to make API call
+   */
+  public OcrReaders retrievalOcrReaders(Map<String, String> headers) throws ApiException {
+    ApiResponse<OcrReaders> localVarResponse = retrievalOcrReadersWithHttpInfo(headers);
+    return localVarResponse.getData();
+  }
+
+  /**
+   * Who can read a page that is a picture here, and which one &#x60;auto&#x60; means.
+   * The OCR model this gateway runs (Settings › Runtime › OCR, LightOnOCR by default) or is pointed at, the system&#39;s own text recognition when it has one, and every model of the model list that sees. &#x60;where&#x60; says where a page would go: &#x60;device&#x60;, &#x60;trusted&#x60; (the private network) or &#x60;any&#x60; (outside, refused without &#x60;cloud: true&#x60;). &#x60;default&#x60; is what &#x60;auto&#x60; means now; &#x60;null&#x60; when nothing here reads. 
+   * @return ApiResponse&lt;OcrReaders&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<OcrReaders> retrievalOcrReadersWithHttpInfo() throws ApiException {
+    return retrievalOcrReadersWithHttpInfo(null);
+  }
+
+  /**
+   * Who can read a page that is a picture here, and which one &#x60;auto&#x60; means.
+   * The OCR model this gateway runs (Settings › Runtime › OCR, LightOnOCR by default) or is pointed at, the system&#39;s own text recognition when it has one, and every model of the model list that sees. &#x60;where&#x60; says where a page would go: &#x60;device&#x60;, &#x60;trusted&#x60; (the private network) or &#x60;any&#x60; (outside, refused without &#x60;cloud: true&#x60;). &#x60;default&#x60; is what &#x60;auto&#x60; means now; &#x60;null&#x60; when nothing here reads. 
+   * @param headers Optional headers to include in the request
+   * @return ApiResponse&lt;OcrReaders&gt;
+   * @throws ApiException if fails to make API call
+   */
+  public ApiResponse<OcrReaders> retrievalOcrReadersWithHttpInfo(Map<String, String> headers) throws ApiException {
+    HttpRequest.Builder localVarRequestBuilder = retrievalOcrReadersRequestBuilder(headers);
+    try {
+      HttpResponse<InputStream> localVarResponse = memberVarHttpClient.send(
+          localVarRequestBuilder.build(),
+          HttpResponse.BodyHandlers.ofInputStream());
+      if (memberVarResponseInterceptor != null) {
+        memberVarResponseInterceptor.accept(localVarResponse);
+      }
+      InputStream localVarResponseBody = null;
+      try {
+        if (localVarResponse.statusCode()/ 100 != 2) {
+          throw getApiException("retrievalOcrReaders", localVarResponse);
+        }
+        localVarResponseBody = ApiClient.getResponseBody(localVarResponse);
+        if (localVarResponseBody == null) {
+          return new ApiResponse<OcrReaders>(
+              localVarResponse.statusCode(),
+              localVarResponse.headers().map(),
+              null
+          );
+        }
+
+        
+        
+        String responseBody = new String(localVarResponseBody.readAllBytes());
+        OcrReaders responseValue = responseBody.isBlank()? null: memberVarObjectMapper.readValue(responseBody, new TypeReference<OcrReaders>() {});
+        
+
+        return new ApiResponse<OcrReaders>(
+            localVarResponse.statusCode(),
+            localVarResponse.headers().map(),
+            responseValue
+        );
+      } finally {
+        if (localVarResponseBody != null) {
+          localVarResponseBody.close();
+        }
+      }
+    } catch (IOException e) {
+      throw new ApiException(e);
+    }
+    catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new ApiException(e);
+    }
+  }
+
+  private HttpRequest.Builder retrievalOcrReadersRequestBuilder(Map<String, String> headers) throws ApiException {
+
+    HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+    String localVarPath = "/v1/ocr";
+
+    localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+    localVarRequestBuilder.header("Accept", "application/json");
+
+    localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
     if (memberVarReadTimeout != null) {
       localVarRequestBuilder.timeout(memberVarReadTimeout);
     }

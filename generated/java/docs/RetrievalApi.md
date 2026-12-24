@@ -8,6 +8,10 @@ All URIs are relative to *http://127.0.0.1:4320*
 | [**retrievalExtractWithHttpInfo**](RetrievalApi.md#retrievalExtractWithHttpInfo) | **POST** /v1/extract | A document&#39;s pages from its bytes — a PDF, a Word file, a sheet, a deck — parsed once, paged by hash. |
 | [**retrievalExtractContext**](RetrievalApi.md#retrievalExtractContext) | **POST** /v1/extract/context | The attached document(s) read FOR a question — one cited block to put before the question, as ChatPanel&#39;s own clients do. |
 | [**retrievalExtractContextWithHttpInfo**](RetrievalApi.md#retrievalExtractContextWithHttpInfo) | **POST** /v1/extract/context | The attached document(s) read FOR a question — one cited block to put before the question, as ChatPanel&#39;s own clients do. |
+| [**retrievalOcr**](RetrievalApi.md#retrievalOcr) | **POST** /v1/ocr | A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns. |
+| [**retrievalOcrWithHttpInfo**](RetrievalApi.md#retrievalOcrWithHttpInfo) | **POST** /v1/ocr | A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns. |
+| [**retrievalOcrReaders**](RetrievalApi.md#retrievalOcrReaders) | **GET** /v1/ocr | Who can read a page that is a picture here, and which one &#x60;auto&#x60; means. |
+| [**retrievalOcrReadersWithHttpInfo**](RetrievalApi.md#retrievalOcrReadersWithHttpInfo) | **GET** /v1/ocr | Who can read a page that is a picture here, and which one &#x60;auto&#x60; means. |
 | [**retrievalRead**](RetrievalApi.md#retrievalRead) | **POST** /v1/read | Read one public page as LLM-ready Markdown, cited where it landed, with its sections. |
 | [**retrievalReadWithHttpInfo**](RetrievalApi.md#retrievalReadWithHttpInfo) | **POST** /v1/read | Read one public page as LLM-ready Markdown, cited where it landed, with its sections. |
 | [**retrievalReadAlias**](RetrievalApi.md#retrievalReadAlias) | **GET** /v1/read/{url} | The r.jina.ai-shaped alias — &#x60;GET /v1/read/https://…&#x60; — for clients that already speak it. |
@@ -333,6 +337,294 @@ ApiResponse<[**ExtractContextResponse**](ExtractContextResponse.md)>
 | **404** | A &#x60;hash&#x60; is not open in the worker (&#x60;unknown_document&#x60;) — send the bytes again. |  -  |
 | **413** | A document is over the 64 MB limit (&#x60;too_large&#x60;). |  -  |
 | **415** | No reader for these bytes (&#x60;unsupported&#x60;). |  -  |
+
+
+## retrievalOcr
+
+> OcrResponse retrievalOcr(ocrRequest)
+
+A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns.
+
+&#x60;/v1/extract&#x60; gives the text a document holds; this reads what it only shows. Send a PDF or an image (PNG, JPEG, GIF, WebP) base64 and, for a longer document, which &#x60;pages&#x60; (at most 10 a call; the first 10 when left out). &#x60;reader&#x60; picks who reads: &#x60;auto&#x60; — the OCR model when it is on, else the system&#39;s; &#x60;system&#x60;; or a model by its name, as &#x60;retrieval.ocrReaders&#x60; lists them.  A page is a picture, so nothing on it can be redacted before a model sees it. A reader outside this machine and network is refused (400 &#x60;leaves_machine&#x60;) unless the request says &#x60;cloud: true&#x60;; &#x60;auto&#x60; never picks one by itself.  A model takes seconds over a page and minutes over ten: set the client&#39;s timeout accordingly. What a model writes is its reading of the page, not the document&#39;s own text. A page that could not be read carries &#x60;error&#x60;; when none could, the call is a 502. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.RetrievalApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        RetrievalApi apiInstance = new RetrievalApi(defaultClient);
+        OcrRequest ocrRequest = new OcrRequest(); // OcrRequest | 
+        try {
+            OcrResponse result = apiInstance.retrievalOcr(ocrRequest);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling RetrievalApi#retrievalOcr");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **ocrRequest** | [**OcrRequest**](OcrRequest.md)|  | |
+
+### Return type
+
+[**OcrResponse**](OcrResponse.md)
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The pages, in the order asked. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **409** | Nothing here can read as asked (&#x60;no_reader&#x60;) — no OCR model on, or no such model. |  -  |
+| **415** | No pages can be drawn from these bytes (&#x60;unsupported&#x60;). |  -  |
+| **502** | The reader failed on every page (&#x60;reader_error&#x60;). |  -  |
+
+## retrievalOcrWithHttpInfo
+
+> ApiResponse<OcrResponse> retrievalOcrWithHttpInfo(ocrRequest)
+
+A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns.
+
+&#x60;/v1/extract&#x60; gives the text a document holds; this reads what it only shows. Send a PDF or an image (PNG, JPEG, GIF, WebP) base64 and, for a longer document, which &#x60;pages&#x60; (at most 10 a call; the first 10 when left out). &#x60;reader&#x60; picks who reads: &#x60;auto&#x60; — the OCR model when it is on, else the system&#39;s; &#x60;system&#x60;; or a model by its name, as &#x60;retrieval.ocrReaders&#x60; lists them.  A page is a picture, so nothing on it can be redacted before a model sees it. A reader outside this machine and network is refused (400 &#x60;leaves_machine&#x60;) unless the request says &#x60;cloud: true&#x60;; &#x60;auto&#x60; never picks one by itself.  A model takes seconds over a page and minutes over ten: set the client&#39;s timeout accordingly. What a model writes is its reading of the page, not the document&#39;s own text. A page that could not be read carries &#x60;error&#x60;; when none could, the call is a 502. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.RetrievalApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        RetrievalApi apiInstance = new RetrievalApi(defaultClient);
+        OcrRequest ocrRequest = new OcrRequest(); // OcrRequest | 
+        try {
+            ApiResponse<OcrResponse> response = apiInstance.retrievalOcrWithHttpInfo(ocrRequest);
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling RetrievalApi#retrievalOcr");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **ocrRequest** | [**OcrRequest**](OcrRequest.md)|  | |
+
+### Return type
+
+ApiResponse<[**OcrResponse**](OcrResponse.md)>
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The pages, in the order asked. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **409** | Nothing here can read as asked (&#x60;no_reader&#x60;) — no OCR model on, or no such model. |  -  |
+| **415** | No pages can be drawn from these bytes (&#x60;unsupported&#x60;). |  -  |
+| **502** | The reader failed on every page (&#x60;reader_error&#x60;). |  -  |
+
+
+## retrievalOcrReaders
+
+> OcrReaders retrievalOcrReaders()
+
+Who can read a page that is a picture here, and which one &#x60;auto&#x60; means.
+
+The OCR model this gateway runs (Settings › Runtime › OCR, LightOnOCR by default) or is pointed at, the system&#39;s own text recognition when it has one, and every model of the model list that sees. &#x60;where&#x60; says where a page would go: &#x60;device&#x60;, &#x60;trusted&#x60; (the private network) or &#x60;any&#x60; (outside, refused without &#x60;cloud: true&#x60;). &#x60;default&#x60; is what &#x60;auto&#x60; means now; &#x60;null&#x60; when nothing here reads. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.RetrievalApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        RetrievalApi apiInstance = new RetrievalApi(defaultClient);
+        try {
+            OcrReaders result = apiInstance.retrievalOcrReaders();
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling RetrievalApi#retrievalOcrReaders");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**OcrReaders**](OcrReaders.md)
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The readers. |  -  |
+
+## retrievalOcrReadersWithHttpInfo
+
+> ApiResponse<OcrReaders> retrievalOcrReadersWithHttpInfo()
+
+Who can read a page that is a picture here, and which one &#x60;auto&#x60; means.
+
+The OCR model this gateway runs (Settings › Runtime › OCR, LightOnOCR by default) or is pointed at, the system&#39;s own text recognition when it has one, and every model of the model list that sees. &#x60;where&#x60; says where a page would go: &#x60;device&#x60;, &#x60;trusted&#x60; (the private network) or &#x60;any&#x60; (outside, refused without &#x60;cloud: true&#x60;). &#x60;default&#x60; is what &#x60;auto&#x60; means now; &#x60;null&#x60; when nothing here reads. 
+
+### Example
+
+```java
+// Import classes:
+import net.chatpanel.sdk.ApiClient;
+import net.chatpanel.sdk.ApiException;
+import net.chatpanel.sdk.ApiResponse;
+import net.chatpanel.sdk.Configuration;
+import net.chatpanel.sdk.auth.*;
+import net.chatpanel.sdk.models.*;
+import net.chatpanel.sdk.api.RetrievalApi;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("http://127.0.0.1:4320");
+        
+        // Configure HTTP bearer authorization: gatewayToken
+        HttpBearerAuth gatewayToken = (HttpBearerAuth) defaultClient.getAuthentication("gatewayToken");
+        gatewayToken.setBearerToken("BEARER TOKEN");
+
+        RetrievalApi apiInstance = new RetrievalApi(defaultClient);
+        try {
+            ApiResponse<OcrReaders> response = apiInstance.retrievalOcrReadersWithHttpInfo();
+            System.out.println("Status code: " + response.getStatusCode());
+            System.out.println("Response headers: " + response.getHeaders());
+            System.out.println("Response body: " + response.getData());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling RetrievalApi#retrievalOcrReaders");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+ApiResponse<[**OcrReaders**](OcrReaders.md)>
+
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The readers. |  -  |
 
 
 ## retrievalRead

@@ -26,7 +26,7 @@ module ChatPanel
     # The document's own title, when it declares one; else empty.
     attr_accessor :title
 
-    # A PDF with no text layer: its pages are empty and need OCR, which this does not do.
+    # A PDF with no text layer: its pages are empty and need OCR: `/v1/ocr` reads them.
     attr_accessor :scanned
 
     # Present on a page call.

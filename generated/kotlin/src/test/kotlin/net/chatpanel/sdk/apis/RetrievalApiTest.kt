@@ -32,6 +32,9 @@ import net.chatpanel.sdk.models.ExtractContextRequest
 import net.chatpanel.sdk.models.ExtractContextResponse
 import net.chatpanel.sdk.models.ExtractRequest
 import net.chatpanel.sdk.models.ExtractResponse
+import net.chatpanel.sdk.models.OcrReaders
+import net.chatpanel.sdk.models.OcrRequest
+import net.chatpanel.sdk.models.OcrResponse
 import net.chatpanel.sdk.models.ReadRequest
 import net.chatpanel.sdk.models.ReadResponse
 import net.chatpanel.sdk.models.RetrievalReadAlias200Response
@@ -64,6 +67,21 @@ class RetrievalApiTest : ShouldSpec() {
             // uncomment below to test retrievalExtractContext
             //val extractContextRequest : ExtractContextRequest =  // ExtractContextRequest | 
             //val result : ExtractContextResponse = apiInstance.retrievalExtractContext(extractContextRequest)
+            //result shouldBe ("TODO")
+        }
+
+        // to test retrievalOcr
+        should("test retrievalOcr") {
+            // uncomment below to test retrievalOcr
+            //val ocrRequest : OcrRequest =  // OcrRequest | 
+            //val result : OcrResponse = apiInstance.retrievalOcr(ocrRequest)
+            //result shouldBe ("TODO")
+        }
+
+        // to test retrievalOcrReaders
+        should("test retrievalOcrReaders") {
+            // uncomment below to test retrievalOcrReaders
+            //val result : OcrReaders = apiInstance.retrievalOcrReaders()
             //result shouldBe ("TODO")
         }
 

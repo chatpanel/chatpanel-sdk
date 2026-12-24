@@ -6,6 +6,8 @@ All URIs are relative to *http://127.0.0.1:4320*
 |--------|--------------|-------------|
 | [**RetrievalExtract**](RetrievalApi.md#retrievalextract) | **POST** /v1/extract | A document&#39;s pages from its bytes — a PDF, a Word file, a sheet, a deck — parsed once, paged by hash. |
 | [**RetrievalExtractContext**](RetrievalApi.md#retrievalextractcontext) | **POST** /v1/extract/context | The attached document(s) read FOR a question — one cited block to put before the question, as ChatPanel&#39;s own clients do. |
+| [**RetrievalOcr**](RetrievalApi.md#retrievalocr) | **POST** /v1/ocr | A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns. |
+| [**RetrievalOcrReaders**](RetrievalApi.md#retrievalocrreaders) | **GET** /v1/ocr | Who can read a page that is a picture here, and which one &#x60;auto&#x60; means. |
 | [**RetrievalRead**](RetrievalApi.md#retrievalread) | **POST** /v1/read | Read one public page as LLM-ready Markdown, cited where it landed, with its sections. |
 | [**RetrievalReadAlias**](RetrievalApi.md#retrievalreadalias) | **GET** /v1/read/{url} | The r.jina.ai-shaped alias — &#x60;GET /v1/read/https://…&#x60; — for clients that already speak it. |
 | [**RetrievalSearch**](RetrievalApi.md#retrievalsearch) | **POST** /v1/search | Search the web through the provider this gateway is configured with; optionally read the top results in the same request. |
@@ -94,6 +96,78 @@ The turn pipeline's document stage as an API. Every ChatPanel client reads a fil
 | **404** | A &#x60;hash&#x60; is not open in the worker (&#x60;unknown_document&#x60;) — send the bytes again. |  -  |
 | **413** | A document is over the 64 MB limit (&#x60;too_large&#x60;). |  -  |
 | **415** | No reader for these bytes (&#x60;unsupported&#x60;). |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="retrievalocr"></a>
+# **RetrievalOcr**
+> OcrResponse RetrievalOcr (OcrRequest ocrRequest)
+
+A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns.
+
+`/v1/extract` gives the text a document holds; this reads what it only shows. Send a PDF or an image (PNG, JPEG, GIF, WebP) base64 and, for a longer document, which `pages` (at most 10 a call; the first 10 when left out). `reader` picks who reads: `auto` — the OCR model when it is on, else the system's; `system`; or a model by its name, as `retrieval.ocrReaders` lists them.  A page is a picture, so nothing on it can be redacted before a model sees it. A reader outside this machine and network is refused (400 `leaves_machine`) unless the request says `cloud: true`; `auto` never picks one by itself.  A model takes seconds over a page and minutes over ten: set the client's timeout accordingly. What a model writes is its reading of the page, not the document's own text. A page that could not be read carries `error`; when none could, the call is a 502. 
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **ocrRequest** | [**OcrRequest**](OcrRequest.md) |  |  |
+
+### Return type
+
+[**OcrResponse**](OcrResponse.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The pages, in the order asked. |  -  |
+| **400** | An error, in the gateway&#39;s words. |  -  |
+| **409** | Nothing here can read as asked (&#x60;no_reader&#x60;) — no OCR model on, or no such model. |  -  |
+| **415** | No pages can be drawn from these bytes (&#x60;unsupported&#x60;). |  -  |
+| **502** | The reader failed on every page (&#x60;reader_error&#x60;). |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
+<a id="retrievalocrreaders"></a>
+# **RetrievalOcrReaders**
+> OcrReaders RetrievalOcrReaders ()
+
+Who can read a page that is a picture here, and which one `auto` means.
+
+The OCR model this gateway runs (Settings › Runtime › OCR, LightOnOCR by default) or is pointed at, the system's own text recognition when it has one, and every model of the model list that sees. `where` says where a page would go: `device`, `trusted` (the private network) or `any` (outside, refused without `cloud: true`). `default` is what `auto` means now; `null` when nothing here reads. 
+
+
+### Parameters
+This endpoint does not need any parameter.
+### Return type
+
+[**OcrReaders**](OcrReaders.md)
+
+### Authorization
+
+[gatewayToken](../README.md#gatewayToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The readers. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 

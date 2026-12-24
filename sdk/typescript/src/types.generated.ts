@@ -376,7 +376,7 @@ export interface CapabilitiesDocument {
 }
 
 export interface Capability {
-  id: "detect" | "decide" | "rerank" | "embed" | "stt" | "tts" | "search" | "read";
+  id: "detect" | "decide" | "rerank" | "embed" | "stt" | "tts" | "search" | "read" | "ocr";
   /** The standard route for this capability on this provider. */
   route: string;
   /** Model capabilities (detect, decide, rerank, embed, stt, tts): the models offered. Required for those. */
@@ -822,6 +822,59 @@ export interface SearchTrailResting {
   until: number;
 }
 
+export interface OcrReaders {
+  readers: Array<{
+    /** What `reader` takes. */
+    id: string;
+    label?: string;
+    where: "device" | "trusted" | "any";
+    /** `ocr` (a model made to read pages), `system` or `model` (a chat model that sees). More may come. */
+    kind: string;
+  }>;
+  /** What `auto` means now. */
+  default?: string | null;
+  /** The most pages one call reads. */
+  maxPages: number;
+}
+
+export interface OcrRequest {
+  /** The file name; the bytes decide what it is. */
+  name?: string;
+  /** The PDF or image, base64. At most 64 MB decoded. */
+  data: string;
+  /** Which pages, 1-based. Absent: the first ones. */
+  pages?: Array<number>;
+  /** `auto` (the default), `system`, or a reader's `id`. */
+  reader?: string;
+  /** `true` allows a reader outside this machine and network to be sent the page. */
+  cloud?: boolean;
+}
+
+export interface OcrPage {
+  page: number;
+  /** Markdown, each table where it stood. */
+  text: string;
+  /** The page's tables as data: `rows` and `cols` (how many), `head` (how many rows are the heading) and `cells`, each `{ r, c, rs?, cs?, text }`. */
+  tables?: Array<{
+    [key: string]: unknown;
+  }>;
+  /** Why this page has no text. */
+  error?: string;
+}
+
+export interface OcrResponse {
+  /** SHA-256 of the bytes. */
+  hash: string;
+  /** Who read. */
+  reader: string;
+  /** Where it runs. */
+  where: "device" | "trusted" | "any";
+  /** How many pages the document has. */
+  of: number;
+  pages: Array<OcrPage>;
+  ms: number;
+}
+
 /** Either `name` + `data` (open a document) or `hash` + `page` (read one page of an open document). */
 export interface ExtractRequest {
   /** The file name — its extension helps tell office formats apart. */
@@ -846,7 +899,7 @@ export interface ExtractResponse {
   pages: number;
   /** The document's own title, when it declares one; else empty. */
   title?: string;
-  /** A PDF with no text layer: its pages are empty and need OCR, which this does not do. */
+  /** A PDF with no text layer: its pages are empty and need OCR: `/v1/ocr` reads them. */
   scanned?: boolean;
   /** Present on a page call. */
   page?: number;

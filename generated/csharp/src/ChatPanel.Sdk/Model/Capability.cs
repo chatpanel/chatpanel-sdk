@@ -108,7 +108,12 @@ namespace ChatPanel.Sdk.Model
             /// <summary>
             /// Enum Read for value: read
             /// </summary>
-            Read = 8
+            Read = 8,
+
+            /// <summary>
+            /// Enum Ocr for value: ocr
+            /// </summary>
+            Ocr = 9
         }
 
         /// <summary>
@@ -142,6 +147,9 @@ namespace ChatPanel.Sdk.Model
 
             if (value.Equals("read"))
                 return IdEnum.Read;
+
+            if (value.Equals("ocr"))
+                return IdEnum.Ocr;
 
             throw new NotImplementedException($"Could not convert value to type IdEnum: '{value}'");
         }
@@ -177,6 +185,9 @@ namespace ChatPanel.Sdk.Model
             if (value.Equals("read"))
                 return IdEnum.Read;
 
+            if (value.Equals("ocr"))
+                return IdEnum.Ocr;
+
             return null;
         }
 
@@ -211,6 +222,9 @@ namespace ChatPanel.Sdk.Model
 
             if (value == IdEnum.Read)
                 return "read";
+
+            if (value == IdEnum.Ocr)
+                return "ocr";
 
             throw new NotImplementedException($"Value could not be handled: '{value}'");
         }

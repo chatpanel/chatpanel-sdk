@@ -76,6 +76,51 @@ guessed from. Parsed in the same worker as `/v1/extract`, on this machine; nothi
 	RetrievalExtractContextExecute(r ApiRetrievalExtractContextRequest) (*ExtractContextResponse, *http.Response, error)
 
 	/*
+	RetrievalOcr A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns.
+
+	`/v1/extract` gives the text a document holds; this reads what it only shows. Send a PDF or an
+image (PNG, JPEG, GIF, WebP) base64 and, for a longer document, which `pages` (at most 10 a
+call; the first 10 when left out). `reader` picks who reads: `auto` — the OCR model when it is
+on, else the system's; `system`; or a model by its name, as `retrieval.ocrReaders` lists them.
+
+A page is a picture, so nothing on it can be redacted before a model sees it. A reader outside
+this machine and network is refused (400 `leaves_machine`) unless the request says
+`cloud: true`; `auto` never picks one by itself.
+
+A model takes seconds over a page and minutes over ten: set the client's timeout accordingly.
+What a model writes is its reading of the page, not the document's own text.
+A page that could not be read carries `error`; when none could, the call is a 502.
+
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiRetrievalOcrRequest
+	*/
+	RetrievalOcr(ctx context.Context) ApiRetrievalOcrRequest
+
+	// RetrievalOcrExecute executes the request
+	//  @return OcrResponse
+	RetrievalOcrExecute(r ApiRetrievalOcrRequest) (*OcrResponse, *http.Response, error)
+
+	/*
+	RetrievalOcrReaders Who can read a page that is a picture here, and which one `auto` means.
+
+	The OCR model this gateway runs (Settings › Runtime › OCR, LightOnOCR by default) or is pointed
+at, the system's own text recognition when it has one, and every model of the model list that
+sees. `where` says where a page would go: `device`, `trusted` (the private network) or `any`
+(outside, refused without `cloud: true`). `default` is what `auto` means now; `null` when
+nothing here reads.
+
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiRetrievalOcrReadersRequest
+	*/
+	RetrievalOcrReaders(ctx context.Context) ApiRetrievalOcrReadersRequest
+
+	// RetrievalOcrReadersExecute executes the request
+	//  @return OcrReaders
+	RetrievalOcrReadersExecute(r ApiRetrievalOcrReadersRequest) (*OcrReaders, *http.Response, error)
+
+	/*
 	RetrievalRead Read one public page as LLM-ready Markdown, cited where it landed, with its sections.
 
 	The `read` capability (docs/web-retrieval.md §4.2). The page is fetched from this
@@ -661,6 +706,275 @@ func (a *RetrievalAPIService) RetrievalExtractContextExecute(r ApiRetrievalExtra
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiRetrievalOcrRequest struct {
+	ctx context.Context
+	ApiService RetrievalAPI
+	ocrRequest *OcrRequest
+}
+
+func (r ApiRetrievalOcrRequest) OcrRequest(ocrRequest OcrRequest) ApiRetrievalOcrRequest {
+	r.ocrRequest = &ocrRequest
+	return r
+}
+
+func (r ApiRetrievalOcrRequest) Execute() (*OcrResponse, *http.Response, error) {
+	return r.ApiService.RetrievalOcrExecute(r)
+}
+
+/*
+RetrievalOcr A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns.
+
+`/v1/extract` gives the text a document holds; this reads what it only shows. Send a PDF or an
+image (PNG, JPEG, GIF, WebP) base64 and, for a longer document, which `pages` (at most 10 a
+call; the first 10 when left out). `reader` picks who reads: `auto` — the OCR model when it is
+on, else the system's; `system`; or a model by its name, as `retrieval.ocrReaders` lists them.
+
+A page is a picture, so nothing on it can be redacted before a model sees it. A reader outside
+this machine and network is refused (400 `leaves_machine`) unless the request says
+`cloud: true`; `auto` never picks one by itself.
+
+A model takes seconds over a page and minutes over ten: set the client's timeout accordingly.
+What a model writes is its reading of the page, not the document's own text.
+A page that could not be read carries `error`; when none could, the call is a 502.
+
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiRetrievalOcrRequest
+*/
+func (a *RetrievalAPIService) RetrievalOcr(ctx context.Context) ApiRetrievalOcrRequest {
+	return ApiRetrievalOcrRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return OcrResponse
+func (a *RetrievalAPIService) RetrievalOcrExecute(r ApiRetrievalOcrRequest) (*OcrResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OcrResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RetrievalAPIService.RetrievalOcr")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/ocr"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.ocrRequest == nil {
+		return localVarReturnValue, nil, reportError("ocrRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.ocrRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 415 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 502 {
+			var v ErrorResponse
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiRetrievalOcrReadersRequest struct {
+	ctx context.Context
+	ApiService RetrievalAPI
+}
+
+func (r ApiRetrievalOcrReadersRequest) Execute() (*OcrReaders, *http.Response, error) {
+	return r.ApiService.RetrievalOcrReadersExecute(r)
+}
+
+/*
+RetrievalOcrReaders Who can read a page that is a picture here, and which one `auto` means.
+
+The OCR model this gateway runs (Settings › Runtime › OCR, LightOnOCR by default) or is pointed
+at, the system's own text recognition when it has one, and every model of the model list that
+sees. `where` says where a page would go: `device`, `trusted` (the private network) or `any`
+(outside, refused without `cloud: true`). `default` is what `auto` means now; `null` when
+nothing here reads.
+
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiRetrievalOcrReadersRequest
+*/
+func (a *RetrievalAPIService) RetrievalOcrReaders(ctx context.Context) ApiRetrievalOcrReadersRequest {
+	return ApiRetrievalOcrReadersRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return OcrReaders
+func (a *RetrievalAPIService) RetrievalOcrReadersExecute(r ApiRetrievalOcrReadersRequest) (*OcrReaders, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OcrReaders
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RetrievalAPIService.RetrievalOcrReaders")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/ocr"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

@@ -39,7 +39,7 @@ namespace ChatPanel.Sdk.Model
         /// <param name="provider">&#x60;chatpanel-extract&#x60;.</param>
         /// <param name="ms">ms</param>
         /// <param name="title">The document&#39;s own title, when it declares one; else empty.</param>
-        /// <param name="scanned">A PDF with no text layer: its pages are empty and need OCR, which this does not do.</param>
+        /// <param name="scanned">A PDF with no text layer: its pages are empty and need OCR: &#x60;/v1/ocr&#x60; reads them.</param>
         /// <param name="page">Present on a page call.</param>
         /// <param name="text">The page&#39;s text, on a page call. May be empty. With &#x60;markdown&#x60;, headings are Markdown (&#x60;## Section&#x60;).</param>
         /// <param name="markdown">The pages&#39; headings are written as Markdown (&#x60;##&#x60;, &#x60;###&#x60; …) — a PDF&#39;s headings found by size, by its own outline and by numbered titles; its running headers and footers are left out of the text. Absent: plain text.</param>
@@ -120,9 +120,9 @@ namespace ChatPanel.Sdk.Model
         public Option<bool?> ScannedOption { get; private set; }
 
         /// <summary>
-        /// A PDF with no text layer: its pages are empty and need OCR, which this does not do.
+        /// A PDF with no text layer: its pages are empty and need OCR: &#x60;/v1/ocr&#x60; reads them.
         /// </summary>
-        /// <value>A PDF with no text layer: its pages are empty and need OCR, which this does not do.</value>
+        /// <value>A PDF with no text layer: its pages are empty and need OCR: &#x60;/v1/ocr&#x60; reads them.</value>
         [JsonPropertyName("scanned")]
         public bool? Scanned { get { return this.ScannedOption.Value; } set { this.ScannedOption = new(value); } }
 

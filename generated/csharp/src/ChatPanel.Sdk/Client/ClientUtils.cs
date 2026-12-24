@@ -342,6 +342,10 @@ namespace ChatPanel.Sdk.Client
                 return Model.ReachEnumToJsonValue(modelReachEnum);
             if (obj is ModelList.ObjectEnum modelListObjectEnum)
                 return ModelList.ObjectEnumToJsonValue(modelListObjectEnum);
+            if (obj is OcrReadersReadersInner.WhereEnum ocrReadersReadersInnerWhereEnum)
+                return OcrReadersReadersInner.WhereEnumToJsonValue(ocrReadersReadersInnerWhereEnum);
+            if (obj is OcrResponse.WhereEnum ocrResponseWhereEnum)
+                return OcrResponse.WhereEnumToJsonValue(ocrResponseWhereEnum);
             if (obj is PrefsEvent.TypeEnum prefsEventTypeEnum)
                 return PrefsEvent.TypeEnumToJsonValue(prefsEventTypeEnum);
             if (obj is QuarantinedSkill.VerdictEnum quarantinedSkillVerdictEnum)

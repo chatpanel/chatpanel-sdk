@@ -24,7 +24,7 @@ pub struct ExtractResponse {
     /// The document's own title, when it declares one; else empty.
     #[serde(rename = "title", skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
-    /// A PDF with no text layer: its pages are empty and need OCR, which this does not do.
+    /// A PDF with no text layer: its pages are empty and need OCR: `/v1/ocr` reads them.
     #[serde(rename = "scanned", skip_serializing_if = "Option::is_none")]
     pub scanned: Option<bool>,
     /// Present on a page call.

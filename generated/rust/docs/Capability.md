@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **Id** |  (enum: detect, decide, rerank, embed, stt, tts, search, read) | 
+**id** | **Id** |  (enum: detect, decide, rerank, embed, stt, tts, search, read, ocr) | 
 **route** | **String** | The standard route for this capability on this provider. | 
 **models** | Option<**Vec<String>**> | Model capabilities (detect, decide, rerank, embed, stt, tts): the models offered. Required for those. | [optional]
 **providers** | Option<**Vec<String>**> | Provider capabilities (search, read): the providers offered — a SearXNG, a SERP scraper, an extractor. Required for those. | [optional]

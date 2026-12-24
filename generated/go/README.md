@@ -262,6 +262,8 @@ Class | Method | HTTP request | Description
 *RedactionAPI* | [**RedactionPreview**](docs/RedactionAPI.md#redactionpreview) | **Post** /redact | What the model would receive if this text were sent now.
 *RetrievalAPI* | [**RetrievalExtract**](docs/RetrievalAPI.md#retrievalextract) | **Post** /v1/extract | A document&#39;s pages from its bytes — a PDF, a Word file, a sheet, a deck — parsed once, paged by hash.
 *RetrievalAPI* | [**RetrievalExtractContext**](docs/RetrievalAPI.md#retrievalextractcontext) | **Post** /v1/extract/context | The attached document(s) read FOR a question — one cited block to put before the question, as ChatPanel&#39;s own clients do.
+*RetrievalAPI* | [**RetrievalOcr**](docs/RetrievalAPI.md#retrievalocr) | **Post** /v1/ocr | A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns.
+*RetrievalAPI* | [**RetrievalOcrReaders**](docs/RetrievalAPI.md#retrievalocrreaders) | **Get** /v1/ocr | Who can read a page that is a picture here, and which one &#x60;auto&#x60; means.
 *RetrievalAPI* | [**RetrievalRead**](docs/RetrievalAPI.md#retrievalread) | **Post** /v1/read | Read one public page as LLM-ready Markdown, cited where it landed, with its sections.
 *RetrievalAPI* | [**RetrievalReadAlias**](docs/RetrievalAPI.md#retrievalreadalias) | **Get** /v1/read/{url} | The r.jina.ai-shaped alias — &#x60;GET /v1/read/https://…&#x60; — for clients that already speak it.
 *RetrievalAPI* | [**RetrievalSearch**](docs/RetrievalAPI.md#retrievalsearch) | **Post** /v1/search | Search the web through the provider this gateway is configured with; optionally read the top results in the same request.
@@ -665,6 +667,11 @@ Class | Method | HTTP request | Description
  - [MemorySyncResponse](docs/MemorySyncResponse.md)
  - [Model](docs/Model.md)
  - [ModelList](docs/ModelList.md)
+ - [OcrPage](docs/OcrPage.md)
+ - [OcrReaders](docs/OcrReaders.md)
+ - [OcrReadersReadersInner](docs/OcrReadersReadersInner.md)
+ - [OcrRequest](docs/OcrRequest.md)
+ - [OcrResponse](docs/OcrResponse.md)
  - [Paired](docs/Paired.md)
  - [PairingCode](docs/PairingCode.md)
  - [PrefSection](docs/PrefSection.md)

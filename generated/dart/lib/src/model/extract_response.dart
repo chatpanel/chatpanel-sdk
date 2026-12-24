@@ -17,7 +17,7 @@ part 'extract_response.g.dart';
 /// * [type] - What the bytes are: pdf, docx, xlsx, pptx, odt, ods, odp, md, txt, csv, html.
 /// * [pages] 
 /// * [title] - The document's own title, when it declares one; else empty.
-/// * [scanned] - A PDF with no text layer: its pages are empty and need OCR, which this does not do.
+/// * [scanned] - A PDF with no text layer: its pages are empty and need OCR: `/v1/ocr` reads them.
 /// * [page] - Present on a page call.
 /// * [text] - The page's text, on a page call. May be empty. With `markdown`, headings are Markdown (`## Section`).
 /// * [markdown] - The pages' headings are written as Markdown (`##`, `###` …) — a PDF's headings found by size, by its own outline and by numbered titles; its running headers and footers are left out of the text. Absent: plain text.
@@ -42,7 +42,7 @@ abstract class ExtractResponse implements Built<ExtractResponse, ExtractResponse
   @BuiltValueField(wireName: r'title')
   String? get title;
 
-  /// A PDF with no text layer: its pages are empty and need OCR, which this does not do.
+  /// A PDF with no text layer: its pages are empty and need OCR: `/v1/ocr` reads them.
   @BuiltValueField(wireName: r'scanned')
   bool? get scanned;
 

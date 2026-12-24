@@ -241,7 +241,7 @@ class CapabilitiesDocument(TypedDict, total=False):
 
 class Capability(TypedDict, total=False):
     """Capability"""
-    id: Literal["detect", "decide", "rerank", "embed", "stt", "tts", "search", "read"]
+    id: Literal["detect", "decide", "rerank", "embed", "stt", "tts", "search", "read", "ocr"]
     route: str  # The standard route for this capability on this provider.
     models: NotRequired[List[str]]  # Model capabilities (detect, decide, rerank, embed, stt, tts): the models offered. Required for those.
     providers: NotRequired[List[str]]  # Provider capabilities (search, read): the providers offered — a SearXNG, a SERP scraper, an extractor. Required for those.
@@ -522,6 +522,40 @@ class SearchTrailResting(TypedDict, total=False):
     until: int  # When it may be asked again, ms since epoch.
 
 
+class OcrReaders(TypedDict, total=False):
+    """OcrReaders"""
+    readers: List[Dict[str, Any]]
+    default: NotRequired[Union[str, None]]  # What `auto` means now.
+    maxPages: int  # The most pages one call reads.
+
+
+class OcrRequest(TypedDict, total=False):
+    """OcrRequest"""
+    name: NotRequired[str]  # The file name; the bytes decide what it is.
+    data: str  # The PDF or image, base64. At most 64 MB decoded.
+    pages: NotRequired[List[int]]  # Which pages, 1-based. Absent: the first ones.
+    reader: NotRequired[str]  # `auto` (the default), `system`, or a reader's `id`.
+    cloud: NotRequired[bool]  # `true` allows a reader outside this machine and network to be sent the page.
+
+
+class OcrPage(TypedDict, total=False):
+    """OcrPage"""
+    page: int
+    text: str  # Markdown, each table where it stood.
+    tables: NotRequired[List[Dict[str, Any]]]  # The page's tables as data: `rows` and `cols` (how many), `head` (how many rows are the heading) and `cells`, each `{ r, c, rs?, cs?, text }`.
+    error: NotRequired[str]  # Why this page has no text.
+
+
+class OcrResponse(TypedDict, total=False):
+    """OcrResponse"""
+    hash: str  # SHA-256 of the bytes.
+    reader: str  # Who read.
+    where: Literal["device", "trusted", "any"]  # Where it runs.
+    of: int  # How many pages the document has.
+    pages: List["OcrPage"]
+    ms: float
+
+
 class ExtractRequest(TypedDict, total=False):
     """Either `name` + `data` (open a document) or `hash` + `page` (read one page of an open document)."""
     name: NotRequired[str]  # The file name — its extension helps tell office formats apart.
@@ -538,7 +572,7 @@ class ExtractResponse(TypedDict, total=False):
     type: str  # What the bytes are: pdf, docx, xlsx, pptx, odt, ods, odp, md, txt, csv, html.
     pages: int
     title: NotRequired[str]  # The document's own title, when it declares one; else empty.
-    scanned: NotRequired[bool]  # A PDF with no text layer: its pages are empty and need OCR, which this does not do.
+    scanned: NotRequired[bool]  # A PDF with no text layer: its pages are empty and need OCR: `/v1/ocr` reads them.
     page: NotRequired[int]  # Present on a page call.
     text: NotRequired[str]  # The page's text, on a page call. May be empty. With `markdown`, headings are Markdown (`## Section`).
     markdown: NotRequired[bool]  # The pages' headings are written as Markdown (`##`, `###` …) — a PDF's headings found by size, by its own outline and by numbered titles; its running headers and footers are left out of the text. Absent: plain text.

@@ -224,7 +224,7 @@ module ChatPanel
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @id.nil?
-      id_validator = EnumAttributeValidator.new('String', ["detect", "decide", "rerank", "embed", "stt", "tts", "search", "read"])
+      id_validator = EnumAttributeValidator.new('String', ["detect", "decide", "rerank", "embed", "stt", "tts", "search", "read", "ocr"])
       return false unless id_validator.valid?(@id)
       return false if @route.nil?
       true
@@ -233,7 +233,7 @@ module ChatPanel
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] id Object to be assigned
     def id=(id)
-      validator = EnumAttributeValidator.new('String', ["detect", "decide", "rerank", "embed", "stt", "tts", "search", "read"])
+      validator = EnumAttributeValidator.new('String', ["detect", "decide", "rerank", "embed", "stt", "tts", "search", "read", "ocr"])
       unless validator.valid?(id)
         fail ArgumentError, "invalid value for \"id\", must be one of #{validator.allowable_values}."
       end

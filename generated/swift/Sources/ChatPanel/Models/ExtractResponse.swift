@@ -19,7 +19,7 @@ public struct ExtractResponse: Sendable, Codable, Hashable {
     public var pages: Int
     /** The document's own title, when it declares one; else empty. */
     public var title: String?
-    /** A PDF with no text layer: its pages are empty and need OCR, which this does not do. */
+    /** A PDF with no text layer: its pages are empty and need OCR: `/v1/ocr` reads them. */
     public var scanned: Bool?
     /** Present on a page call. */
     public var page: Int?

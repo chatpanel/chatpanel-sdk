@@ -302,6 +302,7 @@ class Capability implements ModelInterface, ArrayAccess, \JsonSerializable
     public const ID_TTS = 'tts';
     public const ID_SEARCH = 'search';
     public const ID_READ = 'read';
+    public const ID_OCR = 'ocr';
 
     /**
      * Gets allowable values of the enum
@@ -319,6 +320,7 @@ class Capability implements ModelInterface, ArrayAccess, \JsonSerializable
             self::ID_TTS,
             self::ID_SEARCH,
             self::ID_READ,
+            self::ID_OCR,
         ];
     }
 

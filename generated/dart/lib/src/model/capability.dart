@@ -30,7 +30,7 @@ part 'capability.g.dart';
 abstract class Capability implements Built<Capability, CapabilityBuilder> {
   @BuiltValueField(wireName: r'id')
   CapabilityIdEnum get id;
-  // enum idEnum {  detect,  decide,  rerank,  embed,  stt,  tts,  search,  read,  };
+  // enum idEnum {  detect,  decide,  rerank,  embed,  stt,  tts,  search,  read,  ocr,  };
 
   /// The standard route for this capability on this provider.
   @BuiltValueField(wireName: r'route')
@@ -343,6 +343,8 @@ class CapabilityIdEnum extends EnumClass {
   static const CapabilityIdEnum search = _$capabilityIdEnum_search;
   @BuiltValueEnumConst(wireName: r'read')
   static const CapabilityIdEnum read = _$capabilityIdEnum_read;
+  @BuiltValueEnumConst(wireName: r'ocr')
+  static const CapabilityIdEnum ocr = _$capabilityIdEnum_ocr;
 
   static Serializer<CapabilityIdEnum> get serializer => _$capabilityIdEnumSerializer;
 

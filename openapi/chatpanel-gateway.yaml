@@ -2984,6 +2984,60 @@ paths:
         '504':
           description: The parse took too long and the worker was restarted (`extract_timeout`).
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+  /v1/ocr:
+    get:
+      operationId: retrieval.ocrReaders
+      tags: [retrieval]
+      summary: Who can read a page that is a picture here, and which one `auto` means.
+      description: |
+        The OCR model this gateway runs (Settings › Runtime › OCR, LightOnOCR by default) or is pointed
+        at, the system's own text recognition when it has one, and every model of the model list that
+        sees. `where` says where a page would go: `device`, `trusted` (the private network) or `any`
+        (outside, refused without `cloud: true`). `default` is what `auto` means now; `null` when
+        nothing here reads.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.271.0'
+      responses:
+        '200':
+          description: The readers.
+          content: { application/json: { schema: { $ref: '#/components/schemas/OcrReaders' } } }
+    post:
+      operationId: retrieval.ocr
+      tags: [retrieval]
+      summary: A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns.
+      description: |
+        `/v1/extract` gives the text a document holds; this reads what it only shows. Send a PDF or an
+        image (PNG, JPEG, GIF, WebP) base64 and, for a longer document, which `pages` (at most 10 a
+        call; the first 10 when left out). `reader` picks who reads: `auto` — the OCR model when it is
+        on, else the system's; `system`; or a model by its name, as `retrieval.ocrReaders` lists them.
+
+        A page is a picture, so nothing on it can be redacted before a model sees it. A reader outside
+        this machine and network is refused (400 `leaves_machine`) unless the request says
+        `cloud: true`; `auto` never picks one by itself.
+
+        A model takes seconds over a page and minutes over ten: set the client's timeout accordingly.
+        What a model writes is its reading of the page, not the document's own text.
+        A page that could not be read carries `error`; when none could, the call is a 502.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.271.0'
+      x-chatpanel-scope: the pages sent, read on this machine unless the request names a model elsewhere with `cloud` true
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/OcrRequest' } } }
+      responses:
+        '200':
+          description: The pages, in the order asked.
+          content: { application/json: { schema: { $ref: '#/components/schemas/OcrResponse' } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '409':
+          description: Nothing here can read as asked (`no_reader`) — no OCR model on, or no such model.
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+        '415':
+          description: No pages can be drawn from these bytes (`unsupported`).
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+        '502':
+          description: The reader failed on every page (`reader_error`).
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
   # ------------------------------------------------------------------ knowledge
   /v1/kb:
     get:
@@ -6188,7 +6242,7 @@ components:
       type: object
       required: [id, route]
       properties:
-        id: { type: string, enum: [detect, decide, rerank, embed, stt, tts, search, read] }
+        id: { type: string, enum: [detect, decide, rerank, embed, stt, tts, search, read, ocr] }
         route: { type: string, description: "The standard route for this capability on this provider." }
         models: { type: array, items: { type: string }, description: "Model capabilities (detect, decide, rerank, embed, stt, tts): the models offered. Required for those." }
         providers: { type: array, items: { type: string }, description: "Provider capabilities (search, read): the providers offered — a SearXNG, a SERP scraper, an extractor. Required for those." }
@@ -6568,6 +6622,53 @@ components:
       properties:
         id: { type: string, description: "The resting engine." }
         until: { type: integer, format: int64, description: "When it may be asked again, ms since epoch." }
+    OcrReaders:
+      type: object
+      x-chatpanel-since: '0.271.0'
+      required: [readers, maxPages]
+      properties:
+        readers:
+          type: array
+          items:
+            type: object
+            required: [id, where, kind]
+            properties:
+              id: { type: string, description: "What `reader` takes." }
+              label: { type: string }
+              where: { type: string, enum: [device, trusted, any] }
+              kind: { type: string, description: "`ocr` (a model made to read pages), `system` or `model` (a chat model that sees). More may come." }
+        default: { type: [string, 'null'], description: "What `auto` means now." }
+        maxPages: { type: integer, description: "The most pages one call reads." }
+    OcrRequest:
+      type: object
+      x-chatpanel-since: '0.271.0'
+      required: [data]
+      properties:
+        name: { type: string, description: "The file name; the bytes decide what it is." }
+        data: { type: string, format: byte, description: "The PDF or image, base64. At most 64 MB decoded." }
+        pages: { type: array, minItems: 1, maxItems: 10, items: { type: integer, minimum: 1 }, description: "Which pages, 1-based. Absent: the first ones." }
+        reader: { type: string, maxLength: 200, description: "`auto` (the default), `system`, or a reader's `id`." }
+        cloud: { type: boolean, description: "`true` allows a reader outside this machine and network to be sent the page." }
+    OcrPage:
+      type: object
+      x-chatpanel-since: '0.271.0'
+      required: [page, text]
+      properties:
+        page: { type: integer, minimum: 1 }
+        text: { type: string, description: "Markdown, each table where it stood." }
+        tables: { type: array, items: { type: object, additionalProperties: true }, description: "The page's tables as data: `rows` and `cols` (how many), `head` (how many rows are the heading) and `cells`, each `{ r, c, rs?, cs?, text }`." }
+        error: { type: string, description: "Why this page has no text." }
+    OcrResponse:
+      type: object
+      x-chatpanel-since: '0.271.0'
+      required: [hash, reader, where, of, pages, ms]
+      properties:
+        hash: { type: string, description: "SHA-256 of the bytes." }
+        reader: { type: string, description: "Who read." }
+        where: { type: string, enum: [device, trusted, any], description: "Where it runs." }
+        of: { type: integer, minimum: 1, description: "How many pages the document has." }
+        pages: { type: array, items: { $ref: '#/components/schemas/OcrPage' } }
+        ms: { type: number }
     ExtractRequest:
       type: object
       description: "Either `name` + `data` (open a document) or `hash` + `page` (read one page of an open document)."
@@ -6586,7 +6687,7 @@ components:
         type: { type: string, description: "What the bytes are: pdf, docx, xlsx, pptx, odt, ods, odp, md, txt, csv, html." }
         pages: { type: integer, minimum: 0 }
         title: { type: string, description: "The document's own title, when it declares one; else empty." }
-        scanned: { type: boolean, description: "A PDF with no text layer: its pages are empty and need OCR, which this does not do." }
+        scanned: { type: boolean, description: "A PDF with no text layer: its pages are empty and need OCR: `/v1/ocr` reads them." }
         page: { type: integer, minimum: 1, description: "Present on a page call." }
         text: { type: string, description: "The page's text, on a page call. May be empty. With `markdown`, headings are Markdown (`## Section`)." }
         markdown:

@@ -30,7 +30,7 @@ describe ChatPanel::Capability do
   describe 'test attribute "id"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
-      # validator = Petstore::EnumTest::EnumAttributeValidator.new('String', ["detect", "decide", "rerank", "embed", "stt", "tts", "search", "read"])
+      # validator = Petstore::EnumTest::EnumAttributeValidator.new('String', ["detect", "decide", "rerank", "embed", "stt", "tts", "search", "read", "ocr"])
       # validator.allowable_values.each do |value|
       #   expect { instance.id = value }.not_to raise_error
       # end

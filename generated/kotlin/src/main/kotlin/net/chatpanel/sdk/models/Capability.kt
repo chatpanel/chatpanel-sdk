@@ -99,7 +99,7 @@ data class Capability (
     /**
      * 
      *
-     * Values: detect,decide,rerank,embed,stt,tts,search,read
+     * Values: detect,decide,rerank,embed,stt,tts,search,read,ocr
      */
     @JsonClass(generateAdapter = false)
     enum class Id(val value: kotlin.String) {
@@ -110,7 +110,8 @@ data class Capability (
         @Json(name = "stt") stt("stt"),
         @Json(name = "tts") tts("tts"),
         @Json(name = "search") search("search"),
-        @Json(name = "read") read("read");
+        @Json(name = "read") read("read"),
+        @Json(name = "ocr") ocr("ocr");
     }
 
 }

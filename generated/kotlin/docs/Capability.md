@@ -22,7 +22,7 @@
 ## Enum: id
 | Name | Value |
 | ---- | ----- |
-| id | detect, decide, rerank, embed, stt, tts, search, read |
+| id | detect, decide, rerank, embed, stt, tts, search, read, ocr |
 
 
 

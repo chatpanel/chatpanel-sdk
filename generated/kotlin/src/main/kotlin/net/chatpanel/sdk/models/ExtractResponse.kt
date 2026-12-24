@@ -37,7 +37,7 @@ import com.squareup.moshi.JsonClass
  * @param provider `chatpanel-extract`.
  * @param ms 
  * @param title The document's own title, when it declares one; else empty.
- * @param scanned A PDF with no text layer: its pages are empty and need OCR, which this does not do.
+ * @param scanned A PDF with no text layer: its pages are empty and need OCR: `/v1/ocr` reads them.
  * @param page Present on a page call.
  * @param text The page's text, on a page call. May be empty. With `markdown`, headings are Markdown (`## Section`).
  * @param markdown The pages' headings are written as Markdown (`##`, `###` …) — a PDF's headings found by size, by its own outline and by numbered titles; its running headers and footers are left out of the text. Absent: plain text.
@@ -70,7 +70,7 @@ data class ExtractResponse (
     @Json(name = "title")
     val title: kotlin.String? = null,
 
-    /* A PDF with no text layer: its pages are empty and need OCR, which this does not do. */
+    /* A PDF with no text layer: its pages are empty and need OCR: `/v1/ocr` reads them. */
     @Json(name = "scanned")
     val scanned: kotlin.Boolean? = null,
 

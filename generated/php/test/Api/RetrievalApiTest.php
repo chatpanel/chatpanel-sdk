@@ -96,6 +96,30 @@ class RetrievalApiTest extends TestCase
     }
 
     /**
+     * Test case for retrievalOcr
+     *
+     * A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns..
+     *
+     */
+    public function testRetrievalOcr()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test case for retrievalOcrReaders
+     *
+     * Who can read a page that is a picture here, and which one `auto` means..
+     *
+     */
+    public function testRetrievalOcrReaders()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for retrievalRead
      *
      * Read one public page as LLM-ready Markdown, cited where it landed, with its sections..

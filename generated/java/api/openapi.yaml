@@ -4177,6 +4177,89 @@ paths:
       x-content-type: application/json
       x-accepts:
       - application/json
+  /v1/ocr:
+    get:
+      description: |
+        The OCR model this gateway runs (Settings › Runtime › OCR, LightOnOCR by default) or is pointed
+        at, the system's own text recognition when it has one, and every model of the model list that
+        sees. `where` says where a page would go: `device`, `trusted` (the private network) or `any`
+        (outside, refused without `cloud: true`). `default` is what `auto` means now; `null` when
+        nothing here reads.
+      operationId: retrieval.ocrReaders
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OcrReaders"
+          description: The readers.
+      summary: "Who can read a page that is a picture here, and which one `auto` means."
+      tags:
+      - retrieval
+      x-chatpanel-auth: open
+      x-chatpanel-since: 0.271.0
+      x-accepts:
+      - application/json
+    post:
+      description: |
+        `/v1/extract` gives the text a document holds; this reads what it only shows. Send a PDF or an
+        image (PNG, JPEG, GIF, WebP) base64 and, for a longer document, which `pages` (at most 10 a
+        call; the first 10 when left out). `reader` picks who reads: `auto` — the OCR model when it is
+        on, else the system's; `system`; or a model by its name, as `retrieval.ocrReaders` lists them.
+
+        A page is a picture, so nothing on it can be redacted before a model sees it. A reader outside
+        this machine and network is refused (400 `leaves_machine`) unless the request says
+        `cloud: true`; `auto` never picks one by itself.
+
+        A model takes seconds over a page and minutes over ten: set the client's timeout accordingly.
+        What a model writes is its reading of the page, not the document's own text.
+        A page that could not be read carries `error`; when none could, the call is a 502.
+      operationId: retrieval.ocr
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OcrRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OcrResponse"
+          description: "The pages, in the order asked."
+        "400":
+          $ref: "#/components/responses/Error"
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: "Nothing here can read as asked (`no_reader`) — no OCR model\
+            \ on, or no such model."
+        "415":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: No pages can be drawn from these bytes (`unsupported`).
+        "502":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: The reader failed on every page (`reader_error`).
+      summary: "A scan, a photographed page or an image, written out — its text as\
+        \ Markdown and its tables as rows and columns."
+      tags:
+      - retrieval
+      x-chatpanel-auth: open
+      x-chatpanel-since: 0.271.0
+      x-chatpanel-scope: "the pages sent, read on this machine unless the request\
+        \ names a model elsewhere with `cloud` true"
+      x-content-type: application/json
+      x-accepts:
+      - application/json
   /v1/kb:
     get:
       description: |
@@ -10157,6 +10240,7 @@ components:
           - tts
           - search
           - read
+          - ocr
           type: string
         route:
           description: The standard route for this capability on this provider.
@@ -11412,6 +11496,160 @@ components:
       - id
       - until
       x-chatpanel-since: 0.79.0
+    OcrReaders:
+      example:
+        readers:
+        - id: id
+          label: label
+          where: device
+          kind: kind
+        - id: id
+          label: label
+          where: device
+          kind: kind
+        default: default
+        maxPages: 0
+      properties:
+        readers:
+          items:
+            $ref: "#/components/schemas/OcrReaders_readers_inner"
+          type: array
+          default: null
+        default:
+          description: What `auto` means now.
+          nullable: true
+          type: string
+        maxPages:
+          description: The most pages one call reads.
+          type: integer
+      required:
+      - maxPages
+      - readers
+      x-chatpanel-since: 0.271.0
+    OcrRequest:
+      example:
+        name: name
+        data: data
+        pages:
+        - 1
+        - 1
+        - 1
+        - 1
+        - 1
+        reader: reader
+        cloud: true
+      properties:
+        name:
+          description: The file name; the bytes decide what it is.
+          type: string
+        data:
+          description: "The PDF or image, base64. At most 64 MB decoded."
+          format: byte
+          type: string
+        pages:
+          description: "Which pages, 1-based. Absent: the first ones."
+          items:
+            minimum: 1
+            type: integer
+          maxItems: 10
+          minItems: 1
+          type: array
+          default: null
+        reader:
+          description: "`auto` (the default), `system`, or a reader's `id`."
+          maxLength: 200
+          type: string
+        cloud:
+          description: '`true` allows a reader outside this machine and network to
+            be sent the page.'
+          type: boolean
+      required:
+      - data
+      x-chatpanel-since: 0.271.0
+    OcrPage:
+      example:
+        page: 1
+        text: text
+        tables:
+        - key: ""
+        - key: ""
+        error: error
+      properties:
+        page:
+          minimum: 1
+          type: integer
+        text:
+          description: "Markdown, each table where it stood."
+          type: string
+        tables:
+          description: "The page's tables as data: `rows` and `cols` (how many), `head`\
+            \ (how many rows are the heading) and `cells`, each `{ r, c, rs?, cs?,\
+            \ text }`."
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          default: null
+        error:
+          description: Why this page has no text.
+          type: string
+      required:
+      - page
+      - text
+      x-chatpanel-since: 0.271.0
+    OcrResponse:
+      example:
+        hash: hash
+        reader: reader
+        where: device
+        of: 1
+        pages:
+        - page: 1
+          text: text
+          tables:
+          - key: ""
+          - key: ""
+          error: error
+        - page: 1
+          text: text
+          tables:
+          - key: ""
+          - key: ""
+          error: error
+        ms: 1.4658129805029452
+      properties:
+        hash:
+          description: SHA-256 of the bytes.
+          type: string
+        reader:
+          description: Who read.
+          type: string
+        where:
+          description: Where it runs.
+          enum:
+          - device
+          - trusted
+          - any
+          type: string
+        of:
+          description: How many pages the document has.
+          minimum: 1
+          type: integer
+        pages:
+          items:
+            $ref: "#/components/schemas/OcrPage"
+          type: array
+          default: null
+        ms:
+          type: number
+      required:
+      - hash
+      - ms
+      - of
+      - pages
+      - reader
+      - where
+      x-chatpanel-since: 0.271.0
     ExtractRequest:
       description: Either `name` + `data` (open a document) or `hash` + `page` (read
         one page of an open document).
@@ -11485,8 +11723,8 @@ components:
           description: "The document's own title, when it declares one; else empty."
           type: string
         scanned:
-          description: "A PDF with no text layer: its pages are empty and need OCR,\
-            \ which this does not do."
+          description: "A PDF with no text layer: its pages are empty and need OCR:\
+            \ `/v1/ocr` reads them."
           type: boolean
         page:
           description: Present on a page call.
@@ -31613,6 +31851,32 @@ components:
           $ref: "#/components/schemas/SearchStatus_browser_own"
         separate:
           $ref: "#/components/schemas/SearchStatus_browser_separate"
+    OcrReaders_readers_inner:
+      example:
+        id: id
+        label: label
+        where: device
+        kind: kind
+      properties:
+        id:
+          description: What `reader` takes.
+          type: string
+        label:
+          type: string
+        where:
+          enum:
+          - device
+          - trusted
+          - any
+          type: string
+        kind:
+          description: "`ocr` (a model made to read pages), `system` or `model` (a\
+            \ chat model that sees). More may come."
+          type: string
+      required:
+      - id
+      - kind
+      - where
     ExtractContextRequest_documents_inner:
       example:
         name: name

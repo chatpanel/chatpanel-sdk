@@ -30,7 +30,7 @@ void main() {
       // TODO
     });
 
-    // A PDF with no text layer: its pages are empty and need OCR, which this does not do.
+    // A PDF with no text layer: its pages are empty and need OCR: `/v1/ocr` reads them.
     // bool scanned
     test('to test the property `scanned`', () async {
       // TODO

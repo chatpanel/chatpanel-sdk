@@ -523,7 +523,7 @@ class ExtractResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets scanned
      *
-     * @param bool|null $scanned A PDF with no text layer: its pages are empty and need OCR, which this does not do.
+     * @param bool|null $scanned A PDF with no text layer: its pages are empty and need OCR: `/v1/ocr` reads them.
      *
      * @return self
      */

@@ -34,6 +34,7 @@
 | TTS | &quot;tts&quot; |
 | SEARCH | &quot;search&quot; |
 | READ | &quot;read&quot; |
+| OCR | &quot;ocr&quot; |
 
 
 

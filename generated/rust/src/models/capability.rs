@@ -86,6 +86,8 @@ pub enum Id {
     Search,
     #[serde(rename = "read")]
     Read,
+    #[serde(rename = "ocr")]
+    Ocr,
 }
 
 impl Default for Id {

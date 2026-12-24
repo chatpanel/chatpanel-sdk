@@ -18,6 +18,7 @@ public struct Capability: Sendable, Codable, Hashable {
         case tts = "tts"
         case search = "search"
         case read = "read"
+        case ocr = "ocr"
     }
     public var id: Id
     /** The standard route for this capability on this provider. */

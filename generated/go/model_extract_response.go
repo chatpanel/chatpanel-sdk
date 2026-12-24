@@ -27,7 +27,7 @@ type ExtractResponse struct {
 	Pages int32 `json:"pages"`
 	// The document's own title, when it declares one; else empty.
 	Title *string `json:"title,omitempty"`
-	// A PDF with no text layer: its pages are empty and need OCR, which this does not do.
+	// A PDF with no text layer: its pages are empty and need OCR: `/v1/ocr` reads them.
 	Scanned *bool `json:"scanned,omitempty"`
 	// Present on a page call.
 	Page *int32 `json:"page,omitempty"`

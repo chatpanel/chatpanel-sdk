@@ -75,7 +75,9 @@ public class Capability {
     
     SEARCH(String.valueOf("search")),
     
-    READ(String.valueOf("read"));
+    READ(String.valueOf("read")),
+    
+    OCR(String.valueOf("ocr"));
 
     private String value;
 

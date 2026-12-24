@@ -206,7 +206,7 @@ public class ExtractResponse {
   }
 
   /**
-   * A PDF with no text layer: its pages are empty and need OCR, which this does not do.
+   * A PDF with no text layer: its pages are empty and need OCR: &#x60;/v1/ocr&#x60; reads them.
    * @return scanned
    */
   @jakarta.annotation.Nullable

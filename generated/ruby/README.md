@@ -279,6 +279,8 @@ Class | Method | HTTP request | Description
 *ChatPanel::RedactionApi* | [**redaction_preview**](docs/RedactionApi.md#redaction_preview) | **POST** /redact | What the model would receive if this text were sent now.
 *ChatPanel::RetrievalApi* | [**retrieval_extract**](docs/RetrievalApi.md#retrieval_extract) | **POST** /v1/extract | A document's pages from its bytes — a PDF, a Word file, a sheet, a deck — parsed once, paged by hash.
 *ChatPanel::RetrievalApi* | [**retrieval_extract_context**](docs/RetrievalApi.md#retrieval_extract_context) | **POST** /v1/extract/context | The attached document(s) read FOR a question — one cited block to put before the question, as ChatPanel's own clients do.
+*ChatPanel::RetrievalApi* | [**retrieval_ocr**](docs/RetrievalApi.md#retrieval_ocr) | **POST** /v1/ocr | A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns.
+*ChatPanel::RetrievalApi* | [**retrieval_ocr_readers**](docs/RetrievalApi.md#retrieval_ocr_readers) | **GET** /v1/ocr | Who can read a page that is a picture here, and which one `auto` means.
 *ChatPanel::RetrievalApi* | [**retrieval_read**](docs/RetrievalApi.md#retrieval_read) | **POST** /v1/read | Read one public page as LLM-ready Markdown, cited where it landed, with its sections.
 *ChatPanel::RetrievalApi* | [**retrieval_read_alias**](docs/RetrievalApi.md#retrieval_read_alias) | **GET** /v1/read/{url} | The r.jina.ai-shaped alias — `GET /v1/read/https://…` — for clients that already speak it.
 *ChatPanel::RetrievalApi* | [**retrieval_search**](docs/RetrievalApi.md#retrieval_search) | **POST** /v1/search | Search the web through the provider this gateway is configured with; optionally read the top results in the same request.
@@ -682,6 +684,11 @@ Class | Method | HTTP request | Description
  - [ChatPanel::MemorySyncResponse](docs/MemorySyncResponse.md)
  - [ChatPanel::Model](docs/Model.md)
  - [ChatPanel::ModelList](docs/ModelList.md)
+ - [ChatPanel::OcrPage](docs/OcrPage.md)
+ - [ChatPanel::OcrReaders](docs/OcrReaders.md)
+ - [ChatPanel::OcrReadersReadersInner](docs/OcrReadersReadersInner.md)
+ - [ChatPanel::OcrRequest](docs/OcrRequest.md)
+ - [ChatPanel::OcrResponse](docs/OcrResponse.md)
  - [ChatPanel::Paired](docs/Paired.md)
  - [ChatPanel::PairingCode](docs/PairingCode.md)
  - [ChatPanel::PrefSection](docs/PrefSection.md)

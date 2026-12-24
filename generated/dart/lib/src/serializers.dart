@@ -356,6 +356,11 @@ import 'package:chatpanel/src/model/memory_sync_request.dart';
 import 'package:chatpanel/src/model/memory_sync_response.dart';
 import 'package:chatpanel/src/model/model.dart';
 import 'package:chatpanel/src/model/model_list.dart';
+import 'package:chatpanel/src/model/ocr_page.dart';
+import 'package:chatpanel/src/model/ocr_readers.dart';
+import 'package:chatpanel/src/model/ocr_readers_readers_inner.dart';
+import 'package:chatpanel/src/model/ocr_request.dart';
+import 'package:chatpanel/src/model/ocr_response.dart';
 import 'package:chatpanel/src/model/paired.dart';
 import 'package:chatpanel/src/model/pairing_code.dart';
 import 'package:chatpanel/src/model/pref_section.dart';
@@ -871,6 +876,11 @@ part 'serializers.g.dart';
   MemorySyncResponse,
   Model,
   ModelList,
+  OcrPage,
+  OcrReaders,
+  OcrReadersReadersInner,
+  OcrRequest,
+  OcrResponse,
   Paired,
   PairingCode,
   PrefSection,
@@ -1153,6 +1163,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(DecideAnswerOption)]),
         () => ListBuilder<DecideAnswerOption>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(OcrPage)]),
+        () => ListBuilder<OcrPage>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(RecordGuideFacetsInnerValuesInner)]),
@@ -1521,6 +1535,10 @@ Serializers serializers = (_$serializers.toBuilder()
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(ContextsGet200ResponseItemsInner)]),
         () => ListBuilder<ContextsGet200ResponseItemsInner>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(OcrReadersReadersInner)]),
+        () => ListBuilder<OcrReadersReadersInner>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(KbCatalogGroup)]),

@@ -270,6 +270,8 @@ Class | Method | HTTP request | Description
 *RedactionApi* | [**redactionPreview**](docs/Api/RedactionApi.md#redactionpreview) | **POST** /redact | What the model would receive if this text were sent now.
 *RetrievalApi* | [**retrievalExtract**](docs/Api/RetrievalApi.md#retrievalextract) | **POST** /v1/extract | A document&#39;s pages from its bytes — a PDF, a Word file, a sheet, a deck — parsed once, paged by hash.
 *RetrievalApi* | [**retrievalExtractContext**](docs/Api/RetrievalApi.md#retrievalextractcontext) | **POST** /v1/extract/context | The attached document(s) read FOR a question — one cited block to put before the question, as ChatPanel&#39;s own clients do.
+*RetrievalApi* | [**retrievalOcr**](docs/Api/RetrievalApi.md#retrievalocr) | **POST** /v1/ocr | A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns.
+*RetrievalApi* | [**retrievalOcrReaders**](docs/Api/RetrievalApi.md#retrievalocrreaders) | **GET** /v1/ocr | Who can read a page that is a picture here, and which one &#x60;auto&#x60; means.
 *RetrievalApi* | [**retrievalRead**](docs/Api/RetrievalApi.md#retrievalread) | **POST** /v1/read | Read one public page as LLM-ready Markdown, cited where it landed, with its sections.
 *RetrievalApi* | [**retrievalReadAlias**](docs/Api/RetrievalApi.md#retrievalreadalias) | **GET** /v1/read/{url} | The r.jina.ai-shaped alias — &#x60;GET /v1/read/https://…&#x60; — for clients that already speak it.
 *RetrievalApi* | [**retrievalSearch**](docs/Api/RetrievalApi.md#retrievalsearch) | **POST** /v1/search | Search the web through the provider this gateway is configured with; optionally read the top results in the same request.
@@ -672,6 +674,11 @@ Class | Method | HTTP request | Description
 - [MemorySyncResponse](docs/Model/MemorySyncResponse.md)
 - [Model](docs/Model/Model.md)
 - [ModelList](docs/Model/ModelList.md)
+- [OcrPage](docs/Model/OcrPage.md)
+- [OcrReaders](docs/Model/OcrReaders.md)
+- [OcrReadersReadersInner](docs/Model/OcrReadersReadersInner.md)
+- [OcrRequest](docs/Model/OcrRequest.md)
+- [OcrResponse](docs/Model/OcrResponse.md)
 - [Paired](docs/Model/Paired.md)
 - [PairingCode](docs/Model/PairingCode.md)
 - [PrefSection](docs/Model/PrefSection.md)

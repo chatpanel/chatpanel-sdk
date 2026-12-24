@@ -236,6 +236,8 @@ All URIs are relative to *http://127.0.0.1:4320*
 | *RedactionApi* | [**redactionPreview**](docs/RedactionApi.md#redactionpreview) | **POST** /redact | What the model would receive if this text were sent now. |
 | *RetrievalApi* | [**retrievalExtract**](docs/RetrievalApi.md#retrievalextract) | **POST** /v1/extract | A document's pages from its bytes — a PDF, a Word file, a sheet, a deck — parsed once, paged by hash. |
 | *RetrievalApi* | [**retrievalExtractContext**](docs/RetrievalApi.md#retrievalextractcontext) | **POST** /v1/extract/context | The attached document(s) read FOR a question — one cited block to put before the question, as ChatPanel's own clients do. |
+| *RetrievalApi* | [**retrievalOcr**](docs/RetrievalApi.md#retrievalocr) | **POST** /v1/ocr | A scan, a photographed page or an image, written out — its text as Markdown and its tables as rows and columns. |
+| *RetrievalApi* | [**retrievalOcrReaders**](docs/RetrievalApi.md#retrievalocrreaders) | **GET** /v1/ocr | Who can read a page that is a picture here, and which one `auto` means. |
 | *RetrievalApi* | [**retrievalRead**](docs/RetrievalApi.md#retrievalread) | **POST** /v1/read | Read one public page as LLM-ready Markdown, cited where it landed, with its sections. |
 | *RetrievalApi* | [**retrievalReadAlias**](docs/RetrievalApi.md#retrievalreadalias) | **GET** /v1/read/{url} | The r.jina.ai-shaped alias — `GET /v1/read/https://…` — for clients that already speak it. |
 | *RetrievalApi* | [**retrievalSearch**](docs/RetrievalApi.md#retrievalsearch) | **POST** /v1/search | Search the web through the provider this gateway is configured with; optionally read the top results in the same request. |
@@ -640,6 +642,11 @@ All URIs are relative to *http://127.0.0.1:4320*
  - [net.chatpanel.sdk.models.MemorySyncResponse](docs/MemorySyncResponse.md)
  - [net.chatpanel.sdk.models.Model](docs/Model.md)
  - [net.chatpanel.sdk.models.ModelList](docs/ModelList.md)
+ - [net.chatpanel.sdk.models.OcrPage](docs/OcrPage.md)
+ - [net.chatpanel.sdk.models.OcrReaders](docs/OcrReaders.md)
+ - [net.chatpanel.sdk.models.OcrReadersReadersInner](docs/OcrReadersReadersInner.md)
+ - [net.chatpanel.sdk.models.OcrRequest](docs/OcrRequest.md)
+ - [net.chatpanel.sdk.models.OcrResponse](docs/OcrResponse.md)
  - [net.chatpanel.sdk.models.Paired](docs/Paired.md)
  - [net.chatpanel.sdk.models.PairingCode](docs/PairingCode.md)
  - [net.chatpanel.sdk.models.PrefSection](docs/PrefSection.md)
