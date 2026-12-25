@@ -660,6 +660,26 @@ class KbSightResponse(TypedDict, total=False):
     waiting: int  # Pages still to be shown to it.
 
 
+class KbStructureRequest(TypedDict, total=False):
+    """KbStructureRequest"""
+    model: str  # Model id used to map document structure (e.g. claude/haiku).
+    docs: NotRequired[List[str]]  # Optional subset of document ids to map; defaults to all documents in the base.
+    force: NotRequired[bool]  # Rebuild even when stored anchors match the current document hash and structure version.
+
+
+class KbStructureResponse(TypedDict, total=False):
+    """KbStructureResponse"""
+    anchors: Dict[str, Any]  # Persisted document structure objects keyed by document id.
+
+
+class KbStructureBuildResponse(TypedDict, total=False):
+    """KbStructureBuildResponse"""
+    built: int
+    skipped: int
+    errors: List[Dict[str, Any]]
+    anchors: Dict[str, Any]
+
+
 class KbInstructionsRequest(TypedDict, total=False):
     """KbInstructionsRequest"""
     text: NotRequired[str]  # '' clears them.

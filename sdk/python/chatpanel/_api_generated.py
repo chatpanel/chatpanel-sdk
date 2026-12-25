@@ -154,6 +154,8 @@ OPERATIONS: Dict[str, Operation] = {
     "knowledge.setInstructions": Operation(id="knowledge.setInstructions", method="POST", path="/v1/kb/{id}/instructions", auth="token", since="0.155.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.sight": Operation(id="knowledge.sight", method="GET", path="/v1/kb/{id}/sight", auth="token", since="0.270.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.setSight": Operation(id="knowledge.setSight", method="POST", path="/v1/kb/{id}/sight", auth="token", since="0.270.0", stream=None, path_params=("id",), query_params=()),
+    "knowledge.structure": Operation(id="knowledge.structure", method="GET", path="/v1/kb/{id}/structure", auth="token", since="0.273.0", stream=None, path_params=("id",), query_params=()),
+    "knowledge.buildStructure": Operation(id="knowledge.buildStructure", method="POST", path="/v1/kb/{id}/structure", auth="token", since="0.273.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.rename": Operation(id="knowledge.rename", method="POST", path="/v1/kb/{id}/name", auth="token", since="0.170.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.embed": Operation(id="knowledge.embed", method="POST", path="/v1/kb/{id}/embed", auth="open", since="0.101.0", stream=None, path_params=("id",), query_params=()),
     "knowledge.sync": Operation(id="knowledge.sync", method="POST", path="/v1/kb/{id}/sync", auth="token", since="0.142.0", stream=None, path_params=("id",), query_params=()),
@@ -977,6 +979,14 @@ class KnowledgeApi:
     def set_sight(self, id: str, body: "T.KbSight", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbSightResponse":
         """Name the model that looks at a base's pages. `auto`, the default, is a model on this machine that sees, shown doubtful tables only. A model named by its id is shown the base's scanned pages too (`offPicture`), and writes them out whole; what the gateway's own OCR read is held against it. A page cannot be redacted: a model that runs outside this machine and network is refused (400 `leaves_machine`) unless `cloud` is true, and the word holds for this base alone. `off` shows them to nobody. — Requires the gateway token. Gateway 0.270.0+."""
         return self._rt.request(OPERATIONS["knowledge.setSight"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def structure(self, id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbStructureResponse":
+        """The AI-mapped structural anchors for each document in a knowledge base. Returns the persisted document structure anchors (`anchors.json`) keyed by document id — master tables, definitions, section hubs, appendices, cross-references, and noise ranges discovered on a first pass over each document's skeleton. — Requires the gateway token. Gateway 0.273.0+."""
+        return self._rt.request(OPERATIONS["knowledge.structure"], path={"id": id}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def build_structure(self, id: str, body: "T.KbStructureRequest", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbStructureBuildResponse":
+        """Run an AI first-pass structural map over documents in a knowledge base. Samples each document's table of contents, outline, tables, and end (windowed automatically for large documents), asks the named model for structured anchors, grounds every anchor against real passages, and persists `anchors.json` beside the base so search and graph traversal can use them. — Requires the gateway token. Gateway 0.273.0+."""
+        return self._rt.request(OPERATIONS["knowledge.buildStructure"], path={"id": id}, query=query, headers=headers, body=body, timeout=timeout)
 
     def rename(self, id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.KbStatusResponse":
         """Rename a base — the owner's act (this gateway's token). The name is what a person calls the base (`@name` in a chat); a base made from an uploaded file starts with the file's name. Whitespace is collapsed; 1–120 characters. The id never changes, so binders, chats and agent grants keep pointing at the base. A team base answers 409 `read_only`: its name is its bucket's. — Requires the gateway token. Gateway 0.170.0+."""

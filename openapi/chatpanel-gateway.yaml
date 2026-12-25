@@ -3848,6 +3848,54 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/Error' }
         '409': { $ref: '#/components/responses/Error' }
+  /v1/kb/{id}/structure:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' }, description: The base id. }
+    get:
+      operationId: knowledge.structure
+      tags: [knowledge]
+      summary: The AI-mapped structural anchors for each document in a knowledge base.
+      description: |
+        Returns the persisted document structure anchors (`anchors.json`) keyed by document id — master tables,
+        definitions, section hubs, appendices, cross-references, and noise ranges discovered on a first pass over
+        each document's skeleton.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.273.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      responses:
+        '200':
+          description: Stored structural anchors keyed by document id.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KbStructureResponse' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+    post:
+      operationId: knowledge.buildStructure
+      tags: [knowledge]
+      summary: Run an AI first-pass structural map over documents in a knowledge base.
+      description: |
+        Samples each document's table of contents, outline, tables, and end (windowed automatically for large
+        documents), asks the named model for structured anchors, grounds every anchor against real passages,
+        and persists `anchors.json` beside the base so search and graph traversal can use them.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.273.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/KbStructureRequest' }
+      responses:
+        '200':
+          description: Build counts, any per-document errors, and the updated anchors map.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/KbStructureBuildResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
   /v1/kb/{id}/name:
     parameters:
       - { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' }, description: The base id. }
@@ -6843,6 +6891,40 @@ components:
         sight: { $ref: '#/components/schemas/KbSight' }
         by: { type: string, description: "The model that would be asked now; '' when none can." }
         waiting: { type: integer, description: Pages still to be shown to it. }
+    KbStructureRequest:
+      type: object
+      required: [model]
+      x-chatpanel-since: '0.273.0'
+      properties:
+        model: { type: string, maxLength: 200, description: "Model id used to map document structure (e.g. claude/haiku)." }
+        docs: { type: array, items: { type: string }, description: "Optional subset of document ids to map; defaults to all documents in the base." }
+        force: { type: boolean, default: false, description: "Rebuild even when stored anchors match the current document hash and structure version." }
+    KbStructureResponse:
+      type: object
+      required: [anchors]
+      x-chatpanel-since: '0.273.0'
+      properties:
+        anchors:
+          type: object
+          additionalProperties: true
+          description: "Persisted document structure objects keyed by document id."
+    KbStructureBuildResponse:
+      type: object
+      required: [built, skipped, errors, anchors]
+      x-chatpanel-since: '0.273.0'
+      properties:
+        built: { type: integer }
+        skipped: { type: integer }
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              doc: { type: string }
+              error: { type: string }
+        anchors:
+          type: object
+          additionalProperties: true
     KbInstructionsRequest:
       type: object
       properties:

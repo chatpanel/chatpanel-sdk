@@ -1048,6 +1048,34 @@ export interface KbSightResponse {
   waiting: number;
 }
 
+export interface KbStructureRequest {
+  /** Model id used to map document structure (e.g. claude/haiku). */
+  model: string;
+  /** Optional subset of document ids to map; defaults to all documents in the base. */
+  docs?: Array<string>;
+  /** Rebuild even when stored anchors match the current document hash and structure version. */
+  force?: boolean;
+}
+
+export interface KbStructureResponse {
+  /** Persisted document structure objects keyed by document id. */
+  anchors: {
+    [key: string]: unknown;
+  };
+}
+
+export interface KbStructureBuildResponse {
+  built: number;
+  skipped: number;
+  errors: Array<{
+    doc?: string;
+    error?: string;
+  }>;
+  anchors: {
+    [key: string]: unknown;
+  };
+}
+
 export interface KbInstructionsRequest {
   /** '' clears them. */
   text?: string;

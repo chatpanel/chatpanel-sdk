@@ -154,6 +154,8 @@ export const OPERATIONS = {
   "knowledge.setInstructions": { id: "knowledge.setInstructions", method: "POST", path: "/v1/kb/{id}/instructions", auth: "token", since: "0.155.0", stream: null, pathParams: ["id"], queryParams: [] },
   "knowledge.sight": { id: "knowledge.sight", method: "GET", path: "/v1/kb/{id}/sight", auth: "token", since: "0.270.0", stream: null, pathParams: ["id"], queryParams: [] },
   "knowledge.setSight": { id: "knowledge.setSight", method: "POST", path: "/v1/kb/{id}/sight", auth: "token", since: "0.270.0", stream: null, pathParams: ["id"], queryParams: [] },
+  "knowledge.structure": { id: "knowledge.structure", method: "GET", path: "/v1/kb/{id}/structure", auth: "token", since: "0.273.0", stream: null, pathParams: ["id"], queryParams: [] },
+  "knowledge.buildStructure": { id: "knowledge.buildStructure", method: "POST", path: "/v1/kb/{id}/structure", auth: "token", since: "0.273.0", stream: null, pathParams: ["id"], queryParams: [] },
   "knowledge.rename": { id: "knowledge.rename", method: "POST", path: "/v1/kb/{id}/name", auth: "token", since: "0.170.0", stream: null, pathParams: ["id"], queryParams: [] },
   "knowledge.embed": { id: "knowledge.embed", method: "POST", path: "/v1/kb/{id}/embed", auth: "open", since: "0.101.0", stream: null, pathParams: ["id"], queryParams: [] },
   "knowledge.sync": { id: "knowledge.sync", method: "POST", path: "/v1/kb/{id}/sync", auth: "token", since: "0.142.0", stream: null, pathParams: ["id"], queryParams: [] },
@@ -1331,6 +1333,14 @@ export class KnowledgeApi {
   /** Name the model that looks at a base's pages. `auto`, the default, is a model on this machine that sees, shown doubtful tables only. A model named by its id is shown the base's scanned pages too (`offPicture`), and writes them out whole; what the gateway's own OCR read is held against it. A page cannot be redacted: a model that runs outside this machine and network is refused (400 `leaves_machine`) unless `cloud` is true, and the word holds for this base alone. `off` shows them to nobody. — Requires the gateway token. Gateway 0.270.0+. */
   setSight(id: string, body: T.KbSight, opts?: RequestOptions): Promise<T.KbSightResponse> {
     return this.rt.request(OPERATIONS["knowledge.setSight"], { path: { id }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** The AI-mapped structural anchors for each document in a knowledge base. Returns the persisted document structure anchors (`anchors.json`) keyed by document id — master tables, definitions, section hubs, appendices, cross-references, and noise ranges discovered on a first pass over each document's skeleton. — Requires the gateway token. Gateway 0.273.0+. */
+  structure(id: string, opts?: RequestOptions): Promise<T.KbStructureResponse> {
+    return this.rt.request(OPERATIONS["knowledge.structure"], { path: { id }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Run an AI first-pass structural map over documents in a knowledge base. Samples each document's table of contents, outline, tables, and end (windowed automatically for large documents), asks the named model for structured anchors, grounds every anchor against real passages, and persists `anchors.json` beside the base so search and graph traversal can use them. — Requires the gateway token. Gateway 0.273.0+. */
+  buildStructure(id: string, body: T.KbStructureRequest, opts?: RequestOptions): Promise<T.KbStructureBuildResponse> {
+    return this.rt.request(OPERATIONS["knowledge.buildStructure"], { path: { id }, query: undefined, headers: opts?.headers, body: body, opts });
   }
   /** Rename a base — the owner's act (this gateway's token). The name is what a person calls the base (`@name` in a chat); a base made from an uploaded file starts with the file's name. Whitespace is collapsed; 1–120 characters. The id never changes, so binders, chats and agent grants keep pointing at the base. A team base answers 409 `read_only`: its name is its bucket's. — Requires the gateway token. Gateway 0.170.0+. */
   rename(id: string, body: {
