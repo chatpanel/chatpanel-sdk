@@ -6219,6 +6219,49 @@ components:
         tool_choice: {}
         temperature: { type: number }
         max_tokens: { type: integer }
+        chatpanel: { $ref: '#/components/schemas/ChapTurnOptions' }
+    ChapTurnInstructions:
+      type: object
+      properties:
+        language: { type: boolean, description: Include the user's preferred response language from shared prefs (default true). }
+        agent: { type: boolean, description: Include the matching Coding Agents card systemPrompt when targeting an agent (default true). }
+        clock: { type: boolean, description: Include today's date in system context and current time when the user asks for it (default true). }
+        kb:
+          description: Knowledge base id or list of ids whose administrator instructions should be folded in.
+          oneOf:
+            - { type: string }
+            - { type: array, items: { type: string } }
+        text: { type: string, description: Additional custom instruction text for this turn. }
+    ChapTurnOptions:
+      type: object
+      description: Optional ChatPanel gateway turn envelope (stripped before forwarding upstream). Enables gateway-side Chap context assembly — binders, memory recall, and instructions — for any OpenAI-compatible or SDK caller (gateway 0.274.0+).
+      properties:
+        destination: { type: string, description: Pin routing to a specific destination id. }
+        reach: { type: string, description: Reach ceiling for this turn (device | trusted | any). }
+        run: { $ref: '#/components/schemas/AnyObject' }
+        binder:
+          description: Binder (context) id, list of ids, or true to resolve binders for `chatId`.
+          oneOf:
+            - { type: boolean }
+            - { type: string }
+            - { type: array, items: { type: string } }
+        chatId: { type: string, description: Optional chat record id used when resolving binders for a conversation. }
+        closedFolders:
+          type: array
+          items: { type: string }
+          description: Binder folder ref keys out of reach on the calling device.
+        memory:
+          description: Recall and fold the user's durable memory into this turn (`true` uses prefs mode; `'all'`, `'preferences'`, `'instructions'`, or `'off'` overrides).
+          oneOf:
+            - { type: boolean }
+            - { type: string, enum: [all, preferences, instructions, off] }
+        instructions:
+          description: Fold clock, response language, agent card prompt, KB instructions, and/or custom text into the turn's system message.
+          oneOf:
+            - { type: boolean }
+            - { type: string }
+            - { $ref: '#/components/schemas/ChapTurnInstructions' }
+        tzOffsetMinutes: { type: integer, description: Caller timezone offset in minutes (same sign as Date.getTimezoneOffset()) for date/time lines. }
     ChatCompletion:
       type: object
       required: [id, object, choices]

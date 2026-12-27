@@ -151,6 +151,29 @@ class ChatCompletionRequest(TypedDict, total=False):
     tool_choice: NotRequired[Any]
     temperature: NotRequired[float]
     max_tokens: NotRequired[int]
+    chatpanel: NotRequired["ChapTurnOptions"]
+
+
+class ChapTurnInstructions(TypedDict, total=False):
+    """ChapTurnInstructions"""
+    language: NotRequired[bool]  # Include the user's preferred response language from shared prefs (default true).
+    agent: NotRequired[bool]  # Include the matching Coding Agents card systemPrompt when targeting an agent (default true).
+    clock: NotRequired[bool]  # Include today's date in system context and current time when the user asks for it (default true).
+    kb: NotRequired[Union[str, List[str]]]  # Knowledge base id or list of ids whose administrator instructions should be folded in.
+    text: NotRequired[str]  # Additional custom instruction text for this turn.
+
+
+class ChapTurnOptions(TypedDict, total=False):
+    """Optional ChatPanel gateway turn envelope (stripped before forwarding upstream). Enables gateway-side Chap context assembly — binders, memory recall, and instructions — for any OpenAI-compatible or SDK caller (gateway 0.274.0+)."""
+    destination: NotRequired[str]  # Pin routing to a specific destination id.
+    reach: NotRequired[str]  # Reach ceiling for this turn (device | trusted | any).
+    run: NotRequired["AnyObject"]
+    binder: NotRequired[Union[bool, str, List[str]]]  # Binder (context) id, list of ids, or true to resolve binders for `chatId`.
+    chatId: NotRequired[str]  # Optional chat record id used when resolving binders for a conversation.
+    closedFolders: NotRequired[List[str]]  # Binder folder ref keys out of reach on the calling device.
+    memory: NotRequired[Union[bool, Literal["all", "preferences", "instructions", "off"]]]  # Recall and fold the user's durable memory into this turn (`true` uses prefs mode; `'all'`, `'preferences'`, `'instructions'`, or `'off'` overrides).
+    instructions: NotRequired[Union[bool, str, "ChapTurnInstructions"]]  # Fold clock, response language, agent card prompt, KB instructions, and/or custom text into the turn's system message.
+    tzOffsetMinutes: NotRequired[int]  # Caller timezone offset in minutes (same sign as Date.getTimezoneOffset()) for date/time lines.
 
 
 class ChatCompletion(TypedDict, total=False):

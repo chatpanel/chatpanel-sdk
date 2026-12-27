@@ -222,7 +222,42 @@ export interface ChatCompletionRequest {
   tool_choice?: unknown;
   temperature?: number;
   max_tokens?: number;
+  chatpanel?: ChapTurnOptions;
   [key: string]: unknown;
+}
+
+export interface ChapTurnInstructions {
+  /** Include the user's preferred response language from shared prefs (default true). */
+  language?: boolean;
+  /** Include the matching Coding Agents card systemPrompt when targeting an agent (default true). */
+  agent?: boolean;
+  /** Include today's date in system context and current time when the user asks for it (default true). */
+  clock?: boolean;
+  /** Knowledge base id or list of ids whose administrator instructions should be folded in. */
+  kb?: string | Array<string>;
+  /** Additional custom instruction text for this turn. */
+  text?: string;
+}
+
+/** Optional ChatPanel gateway turn envelope (stripped before forwarding upstream). Enables gateway-side Chap context assembly — binders, memory recall, and instructions — for any OpenAI-compatible or SDK caller (gateway 0.274.0+). */
+export interface ChapTurnOptions {
+  /** Pin routing to a specific destination id. */
+  destination?: string;
+  /** Reach ceiling for this turn (device | trusted | any). */
+  reach?: string;
+  run?: AnyObject;
+  /** Binder (context) id, list of ids, or true to resolve binders for `chatId`. */
+  binder?: boolean | string | Array<string>;
+  /** Optional chat record id used when resolving binders for a conversation. */
+  chatId?: string;
+  /** Binder folder ref keys out of reach on the calling device. */
+  closedFolders?: Array<string>;
+  /** Recall and fold the user's durable memory into this turn (`true` uses prefs mode; `'all'`, `'preferences'`, `'instructions'`, or `'off'` overrides). */
+  memory?: boolean | "all" | "preferences" | "instructions" | "off";
+  /** Fold clock, response language, agent card prompt, KB instructions, and/or custom text into the turn's system message. */
+  instructions?: boolean | string | ChapTurnInstructions;
+  /** Caller timezone offset in minutes (same sign as Date.getTimezoneOffset()) for date/time lines. */
+  tzOffsetMinutes?: number;
 }
 
 export interface ChatCompletion {
