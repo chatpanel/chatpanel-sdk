@@ -2682,3 +2682,59 @@ class BrowserResult(TypedDict, total=False):
     result: Union[str, Dict[str, Any]]
 
 
+class McpServerSummary(TypedDict, total=False):
+    """McpServerSummary"""
+    id: str
+    name: str
+    transport: Literal["http", "stdio"]
+    enabled: bool
+    url: NotRequired[str]  # Origin and pathname only (query and credentials stripped).
+    policyBlocked: NotRequired[bool]
+    backoffUntil: NotRequired[int]
+    lastError: NotRequired[str]
+    oauth: NotRequired[Dict[str, Any]]
+
+
+class McpServersResponse(TypedDict, total=False):
+    """McpServersResponse"""
+    ok: bool
+    servers: List["McpServerSummary"]
+
+
+class McpToolSpec(TypedDict, total=False):
+    """McpToolSpec"""
+    name: str  # Globally unique prefixed name (`mcp_<server>_<tool>`).
+    rawName: str  # Native tool name advertised by the MCP server.
+    server: str
+    serverId: str
+    description: NotRequired[str]
+    inputSchema: NotRequired[Dict[str, Any]]
+    annotations: NotRequired[Dict[str, Any]]
+
+
+class McpToolsResponse(TypedDict, total=False):
+    """McpToolsResponse"""
+    ok: bool
+    servers: List["McpServerSummary"]
+    tools: List["McpToolSpec"]
+
+
+class McpCallRequest(TypedDict, total=False):
+    """McpCallRequest"""
+    server: NotRequired[str]  # Optional server id
+    tool: str  # Prefixed (`mcp_<server>_<tool>`) or raw server tool name.
+    arguments: NotRequired[Dict[str, Any]]  # JSON arguments for the tool.
+
+
+class McpCallResponse(TypedDict, total=False):
+    """McpCallResponse"""
+    ok: bool
+    server: str
+    serverId: str
+    tool: str
+    prefixedTool: NotRequired[str]
+    text: str
+    isError: NotRequired[bool]
+    signIn: NotRequired[Dict[str, Any]]
+
+

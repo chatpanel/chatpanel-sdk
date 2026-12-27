@@ -107,6 +107,8 @@ tags:
     description: Attested per-agent scorecards.
   - name: a2a
     description: Remote agents reached over the Agent2Agent protocol — discovery, messages, tasks.
+  - name: mcp
+    description: MCP Hub — the user's configured MCP servers connected once in the gateway (HTTP/OAuth and sandboxed stdio through the bridge) and invoked through one policy-checked, access-logged surface.
   - name: engines
     description: The model ledger — every engine's card.
   - name: capabilities
@@ -5789,6 +5791,82 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/Error' }
 
+  # ------------------------------------------------------------------ mcp hub
+  /v1/mcp/servers:
+    get:
+      operationId: mcp.servers
+      tags: [mcp]
+      summary: List configured MCP servers (sanitized metadata, OAuth connection state, and policy status; never headers, env, or tokens).
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.274.0'
+      x-chatpanel-scope: mcp
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      responses:
+        '200':
+          description: Configured MCP servers.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/McpServersResponse' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /v1/mcp/tools:
+    get:
+      operationId: mcp.tools
+      tags: [mcp]
+      summary: List tools offered by enabled, policy-allowed MCP servers (armed from shared inventory or connected within the budget).
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.274.0'
+      x-chatpanel-scope: mcp
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      parameters:
+        - name: server
+          in: query
+          required: false
+          schema: { type: string }
+          description: Optional server id or name to narrow the tool list to one server.
+        - name: refresh
+          in: query
+          required: false
+          schema: { type: boolean }
+          description: When true, clears cached backoff and bypasses remembered inventory to connect live.
+        - name: budgetMs
+          in: query
+          required: false
+          schema: { type: integer, minimum: 100, maximum: 20000 }
+          description: Maximum milliseconds to wait for cold servers (default 4000).
+      responses:
+        '200':
+          description: Available MCP tools grouped across servers.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/McpToolsResponse' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /v1/mcp/call:
+    post:
+      operationId: mcp.call
+      tags: [mcp]
+      summary: Invoke a tool on a configured MCP server through the gateway (enforces org egress policy, OAuth token refresh, and access logging).
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.274.0'
+      x-chatpanel-scope: mcp
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/McpCallRequest' }
+      responses:
+        '200':
+          description: Tool result.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/McpCallResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+        '502': { $ref: '#/components/responses/Error' }
+
 components:
   securitySchemes:
     gatewayToken:
@@ -9753,3 +9831,71 @@ components:
               properties:
                 text: { type: string }
                 image: { type: string }
+    McpServerSummary:
+      type: object
+      required: [id, name, transport, enabled]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        transport: { type: string, enum: [http, stdio] }
+        enabled: { type: boolean }
+        url: { type: string, description: Origin and pathname only (query and credentials stripped). }
+        policyBlocked: { type: boolean }
+        backoffUntil: { type: integer }
+        lastError: { type: string }
+        oauth:
+          type: object
+          properties:
+            connected: { type: boolean }
+            issuer: { type: string }
+            stale: { type: boolean }
+            by: { type: string }
+    McpServersResponse:
+      type: object
+      required: [ok, servers]
+      properties:
+        ok: { type: boolean }
+        servers:
+          type: array
+          items: { $ref: '#/components/schemas/McpServerSummary' }
+    McpToolSpec:
+      type: object
+      required: [name, rawName, server, serverId]
+      properties:
+        name: { type: string, description: Globally unique prefixed name (`mcp_<server>_<tool>`). }
+        rawName: { type: string, description: Native tool name advertised by the MCP server. }
+        server: { type: string }
+        serverId: { type: string }
+        description: { type: string }
+        inputSchema: { type: object, additionalProperties: true }
+        annotations: { type: object, additionalProperties: true }
+    McpToolsResponse:
+      type: object
+      required: [ok, servers, tools]
+      properties:
+        ok: { type: boolean }
+        servers:
+          type: array
+          items: { $ref: '#/components/schemas/McpServerSummary' }
+        tools:
+          type: array
+          items: { $ref: '#/components/schemas/McpToolSpec' }
+    McpCallRequest:
+      type: object
+      required: [tool]
+      properties:
+        server: { type: string, description: Optional server id, name, or tool prefix. Required when `tool` is not prefixed with `mcp_<server>_`. }
+        tool: { type: string, description: Prefixed (`mcp_<server>_<tool>`) or raw server tool name. }
+        arguments: { type: object, additionalProperties: true, description: JSON arguments for the tool. }
+    McpCallResponse:
+      type: object
+      required: [ok, server, serverId, tool, text]
+      properties:
+        ok: { type: boolean }
+        server: { type: string }
+        serverId: { type: string }
+        tool: { type: string }
+        prefixedTool: { type: string }
+        text: { type: string }
+        isError: { type: boolean }
+        signIn: { type: object, additionalProperties: true }

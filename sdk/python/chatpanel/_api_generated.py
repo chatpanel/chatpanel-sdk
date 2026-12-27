@@ -220,6 +220,9 @@ OPERATIONS: Dict[str, Operation] = {
     "link.approvalsStream": Operation(id="link.approvalsStream", method="GET", path="/v1/link/approvals/stream", auth="token", since="0.91.0", stream="sse", path_params=(), query_params=()),
     "link.answerApproval": Operation(id="link.answerApproval", method="POST", path="/v1/link/approvals/{approvalId}", auth="token", since="0.91.0", stream=None, path_params=("approvalId",), query_params=()),
     "link.listFiles": Operation(id="link.listFiles", method="GET", path="/v1/link/files", auth="token", since="0.92.0", stream=None, path_params=(), query_params=()),
+    "mcp.servers": Operation(id="mcp.servers", method="GET", path="/v1/mcp/servers", auth="token", since="0.274.0", stream=None, path_params=(), query_params=()),
+    "mcp.tools": Operation(id="mcp.tools", method="GET", path="/v1/mcp/tools", auth="token", since="0.274.0", stream=None, path_params=(), query_params=("server", "refresh", "budgetMs",)),
+    "mcp.call": Operation(id="mcp.call", method="POST", path="/v1/mcp/call", auth="token", since="0.274.0", stream=None, path_params=(), query_params=()),
 }
 """Every operation in the contract, keyed by operationId — the route table the runtime executes."""
 
@@ -1280,6 +1283,25 @@ class LinkApi:
         return self._rt.request(OPERATIONS["link.listFiles"], path={}, query=None, headers=headers, body=None, timeout=timeout)
 
 
+class McpApi:
+    """MCP Hub — the user's configured MCP servers connected once in the gateway (HTTP/OAuth and sandboxed stdio through the bridge) and invoked through one policy-checked, access-logged surface."""
+
+    def __init__(self, rt: Runtime) -> None:
+        self._rt = rt
+
+    def servers(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.McpServersResponse":
+        """List configured MCP servers (sanitized metadata, OAuth connection state, and policy status; never headers, env, or tokens). — Requires the gateway token. Gateway 0.274.0+."""
+        return self._rt.request(OPERATIONS["mcp.servers"], path={}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def tools(self, query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.McpToolsResponse":
+        """List tools offered by enabled, policy-allowed MCP servers (armed from shared inventory or connected within the budget). — Requires the gateway token. Gateway 0.274.0+."""
+        return self._rt.request(OPERATIONS["mcp.tools"], path={}, query=query, headers=headers, body=None, timeout=timeout)
+
+    def call(self, body: "T.McpCallRequest", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.McpCallResponse":
+        """Invoke a tool on a configured MCP server through the gateway (enforces org egress policy, OAuth token refresh, and access logging). — Requires the gateway token. Gateway 0.274.0+."""
+        return self._rt.request(OPERATIONS["mcp.call"], path={}, query=query, headers=headers, body=body, timeout=timeout)
+
+
 class Api:
     """The namespaces a client exposes, built on one runtime."""
 
@@ -1311,3 +1333,4 @@ class Api:
         self.fusions = FusionsApi(rt)
         self.browser = BrowserApi(rt)
         self.link = LinkApi(rt)
+        self.mcp = McpApi(rt)

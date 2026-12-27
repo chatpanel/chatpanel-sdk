@@ -220,6 +220,9 @@ export const OPERATIONS = {
   "link.approvalsStream": { id: "link.approvalsStream", method: "GET", path: "/v1/link/approvals/stream", auth: "token", since: "0.91.0", stream: "sse", pathParams: [], queryParams: [] },
   "link.answerApproval": { id: "link.answerApproval", method: "POST", path: "/v1/link/approvals/{approvalId}", auth: "token", since: "0.91.0", stream: null, pathParams: ["approvalId"], queryParams: [] },
   "link.listFiles": { id: "link.listFiles", method: "GET", path: "/v1/link/files", auth: "token", since: "0.92.0", stream: null, pathParams: [], queryParams: [] },
+  "mcp.servers": { id: "mcp.servers", method: "GET", path: "/v1/mcp/servers", auth: "token", since: "0.274.0", stream: null, pathParams: [], queryParams: [] },
+  "mcp.tools": { id: "mcp.tools", method: "GET", path: "/v1/mcp/tools", auth: "token", since: "0.274.0", stream: null, pathParams: [], queryParams: ["server","refresh","budgetMs"] },
+  "mcp.call": { id: "mcp.call", method: "POST", path: "/v1/mcp/call", auth: "token", since: "0.274.0", stream: null, pathParams: [], queryParams: [] },
 } as const satisfies Record<string, Operation>;
 
 export type OperationId = keyof typeof OPERATIONS;
@@ -1801,6 +1804,24 @@ export class LinkApi {
   }
 }
 
+/** MCP Hub — the user's configured MCP servers connected once in the gateway (HTTP/OAuth and sandboxed stdio through the bridge) and invoked through one policy-checked, access-logged surface. */
+export class McpApi {
+  private readonly rt: Runtime;
+  constructor(rt: Runtime) { this.rt = rt; }
+  /** List configured MCP servers (sanitized metadata, OAuth connection state, and policy status; never headers, env, or tokens). — Requires the gateway token. Gateway 0.274.0+. */
+  servers(opts?: RequestOptions): Promise<T.McpServersResponse> {
+    return this.rt.request(OPERATIONS["mcp.servers"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** List tools offered by enabled, policy-allowed MCP servers (armed from shared inventory or connected within the budget). — Requires the gateway token. Gateway 0.274.0+. */
+  tools(query?: { server?: string; refresh?: boolean; budgetMs?: number }, opts?: RequestOptions): Promise<T.McpToolsResponse> {
+    return this.rt.request(OPERATIONS["mcp.tools"], { path: {  }, query: query, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Invoke a tool on a configured MCP server through the gateway (enforces org egress policy, OAuth token refresh, and access logging). — Requires the gateway token. Gateway 0.274.0+. */
+  call(body: T.McpCallRequest, opts?: RequestOptions): Promise<T.McpCallResponse> {
+    return this.rt.request(OPERATIONS["mcp.call"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+}
+
 /** The namespaces a client exposes, built on one runtime. */
 export function buildApi(rt: Runtime) {
   return {
@@ -1831,5 +1852,6 @@ export function buildApi(rt: Runtime) {
     fusions: new FusionsApi(rt),
     browser: new BrowserApi(rt),
     link: new LinkApi(rt),
+    mcp: new McpApi(rt),
   };
 }

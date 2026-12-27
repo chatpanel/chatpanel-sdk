@@ -4099,3 +4099,72 @@ export interface BrowserResult {
   };
 }
 
+export interface McpServerSummary {
+  id: string;
+  name: string;
+  transport: "http" | "stdio";
+  enabled: boolean;
+  /** Origin and pathname only (query and credentials stripped). */
+  url?: string;
+  policyBlocked?: boolean;
+  backoffUntil?: number;
+  lastError?: string;
+  oauth?: {
+    connected?: boolean;
+    issuer?: string;
+    stale?: boolean;
+    by?: string;
+  };
+}
+
+export interface McpServersResponse {
+  ok: boolean;
+  servers: Array<McpServerSummary>;
+}
+
+export interface McpToolSpec {
+  /** Globally unique prefixed name (`mcp_<server>_<tool>`). */
+  name: string;
+  /** Native tool name advertised by the MCP server. */
+  rawName: string;
+  server: string;
+  serverId: string;
+  description?: string;
+  inputSchema?: {
+    [key: string]: unknown;
+  };
+  annotations?: {
+    [key: string]: unknown;
+  };
+}
+
+export interface McpToolsResponse {
+  ok: boolean;
+  servers: Array<McpServerSummary>;
+  tools: Array<McpToolSpec>;
+}
+
+export interface McpCallRequest {
+  /** Optional server id */
+  server?: string;
+  /** Prefixed (`mcp_<server>_<tool>`) or raw server tool name. */
+  tool: string;
+  /** JSON arguments for the tool. */
+  arguments?: {
+    [key: string]: unknown;
+  };
+}
+
+export interface McpCallResponse {
+  ok: boolean;
+  server: string;
+  serverId: string;
+  tool: string;
+  prefixedTool?: string;
+  text: string;
+  isError?: boolean;
+  signIn?: {
+    [key: string]: unknown;
+  };
+}
+
