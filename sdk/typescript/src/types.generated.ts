@@ -147,6 +147,45 @@ export interface WhoAmI {
   version: string;
 }
 
+export interface PolicySummary {
+  org?: string;
+  name?: string;
+  signed: boolean;
+  policyHash?: string;
+  locks: Array<string>;
+  enforces: {
+    endpoints?: boolean;
+    models?: boolean;
+    agents?: boolean;
+    routing?: boolean;
+    redactionFloor?: "off" | "basic" | "full";
+    egress?: boolean;
+    sandbox?: boolean;
+    [key: string]: unknown;
+  };
+  agents?: {
+    allow?: Array<string>;
+    deny?: Array<string>;
+    permissionModeCap?: "default" | "acceptEdits" | "bypassPermissions";
+  };
+  redaction?: {
+    floor?: "off" | "basic" | "full";
+    holdOnDetectFailure?: boolean;
+  };
+  sandbox?: {
+    mode?: string;
+    reads?: string;
+    required?: boolean;
+  };
+  [key: string]: unknown;
+}
+
+export interface PolicyResponse {
+  ok: boolean;
+  managed: boolean;
+  policy: (PolicySummary);
+}
+
 export interface PairingCode {
   ok: boolean;
   code: string;

@@ -7,6 +7,7 @@ from ._runtime import Operation, Runtime, SseFrame
 OPERATIONS: Dict[str, Operation] = {
     "gateway.health": Operation(id="gateway.health", method="GET", path="/health", auth="open", since=None, stream=None, path_params=(), query_params=()),
     "gateway.whoami": Operation(id="gateway.whoami", method="POST", path="/whoami", auth="open", since="0.9.0", stream=None, path_params=(), query_params=()),
+    "gateway.policy": Operation(id="gateway.policy", method="GET", path="/v1/policy", auth="open", since="0.274.0", stream=None, path_params=(), query_params=()),
     "gateway.pairCode": Operation(id="gateway.pairCode", method="POST", path="/pair/code", auth="token", since="0.9.0", stream=None, path_params=(), query_params=()),
     "gateway.pair": Operation(id="gateway.pair", method="POST", path="/pair", auth="open", since="0.9.0", stream=None, path_params=(), query_params=()),
     "gateway.audit": Operation(id="gateway.audit", method="GET", path="/audit", auth="token", since=None, stream=None, path_params=(), query_params=()),
@@ -239,6 +240,10 @@ class GatewayApi:
     def whoami(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.WhoAmI":
         """What the gateway makes of this caller. — Gateway 0.9.0+."""
         return self._rt.request(OPERATIONS["gateway.whoami"], path={}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def policy(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.PolicyResponse":
+        """Safe read-only summary of the active organisation policy, or null when unmanaged. Returns whether this gateway is managed by an organisation policy, which client settings are locked, and the client-visible enforcement rules (`agents`, `redaction`, `sandbox`). Never exposes host filesystem paths, credentials, or redaction dictionary terms. — Gateway 0.274.0+."""
+        return self._rt.request(OPERATIONS["gateway.policy"], path={}, query=None, headers=headers, body=None, timeout=timeout)
 
     def pair_code(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.PairingCode":
         """Mint a one-time pairing code (5 minutes, one use, 5 attempts). Only a caller that already holds the token may mint one — pairing widens nothing. — Requires the gateway token. Gateway 0.9.0+."""

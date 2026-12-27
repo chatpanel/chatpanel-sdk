@@ -7,6 +7,7 @@ import type { Runtime, RequestOptions, Operation, SseFrame } from './runtime.js'
 export const OPERATIONS = {
   "gateway.health": { id: "gateway.health", method: "GET", path: "/health", auth: "open", since: null, stream: null, pathParams: [], queryParams: [] },
   "gateway.whoami": { id: "gateway.whoami", method: "POST", path: "/whoami", auth: "open", since: "0.9.0", stream: null, pathParams: [], queryParams: [] },
+  "gateway.policy": { id: "gateway.policy", method: "GET", path: "/v1/policy", auth: "open", since: "0.274.0", stream: null, pathParams: [], queryParams: [] },
   "gateway.pairCode": { id: "gateway.pairCode", method: "POST", path: "/pair/code", auth: "token", since: "0.9.0", stream: null, pathParams: [], queryParams: [] },
   "gateway.pair": { id: "gateway.pair", method: "POST", path: "/pair", auth: "open", since: "0.9.0", stream: null, pathParams: [], queryParams: [] },
   "gateway.audit": { id: "gateway.audit", method: "GET", path: "/audit", auth: "token", since: null, stream: null, pathParams: [], queryParams: [] },
@@ -238,6 +239,10 @@ export class GatewayApi {
   /** What the gateway makes of this caller. — Gateway 0.9.0+. */
   whoami(opts?: RequestOptions): Promise<T.WhoAmI> {
     return this.rt.request(OPERATIONS["gateway.whoami"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Safe read-only summary of the active organisation policy, or null when unmanaged. Returns whether this gateway is managed by an organisation policy, which client settings are locked, and the client-visible enforcement rules (`agents`, `redaction`, `sandbox`). Never exposes host filesystem paths, credentials, or redaction dictionary terms. — Gateway 0.274.0+. */
+  policy(opts?: RequestOptions): Promise<T.PolicyResponse> {
+    return this.rt.request(OPERATIONS["gateway.policy"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
   }
   /** Mint a one-time pairing code (5 minutes, one use, 5 attempts). Only a caller that already holds the token may mint one — pairing widens nothing. — Requires the gateway token. Gateway 0.9.0+. */
   pairCode(opts?: RequestOptions): Promise<T.PairingCode> {

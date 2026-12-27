@@ -82,6 +82,26 @@ class WhoAmI(TypedDict, total=False):
     version: str
 
 
+class PolicySummary(TypedDict, total=False):
+    """PolicySummary"""
+    org: NotRequired[str]
+    name: NotRequired[str]
+    signed: bool
+    policyHash: NotRequired[str]
+    locks: List[str]
+    enforces: Dict[str, Any]
+    agents: NotRequired[Dict[str, Any]]
+    redaction: NotRequired[Dict[str, Any]]
+    sandbox: NotRequired[Dict[str, Any]]
+
+
+class PolicyResponse(TypedDict, total=False):
+    """PolicyResponse"""
+    ok: bool
+    managed: bool
+    policy: Dict[str, Any]
+
+
 class PairingCode(TypedDict, total=False):
     """PairingCode"""
     ok: bool

@@ -79,6 +79,9 @@ export class ChatPanel {
   /** POST /whoami — the trust class this client's credential earns. */
   whoami(): Promise<T.WhoAmI> { return this.gateway.whoami(); }
 
+  /** GET /v1/policy — active organisation policy summary, or null when unmanaged. */
+  policy(): Promise<T.PolicyResponse> { return this.gateway.policy(); }
+
   /**
    * Exchange a one-time code (from `chatpanel-gateway pair`, or the desktop app) for the
    * token, and start using it. The token is RETURNED so the application can persist it —

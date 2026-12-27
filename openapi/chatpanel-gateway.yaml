@@ -158,6 +158,20 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/WhoAmI' }
+  /v1/policy:
+    get:
+      operationId: gateway.policy
+      tags: [gateway]
+      summary: Safe read-only summary of the active organisation policy, or null when unmanaged.
+      description: Returns whether this gateway is managed by an organisation policy, which client settings are locked, and the client-visible enforcement rules (`agents`, `redaction`, `sandbox`). Never exposes host filesystem paths, credentials, or redaction dictionary terms.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.274.0'
+      responses:
+        '200':
+          description: "Active policy state (`managed: false, policy: null` on an unmanaged gateway)."
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PolicyResponse' }
   /pair/code:
     post:
       operationId: gateway.pairCode
@@ -6133,6 +6147,56 @@ components:
         trust: { type: string, enum: [token, pinned, unpaired, local, web] }
         paired: { type: boolean, description: "True when this caller may reach token-gated routes." }
         version: { type: string }
+
+    PolicySummary:
+      type: object
+      required: [signed, locks, enforces]
+      additionalProperties: true
+      properties:
+        org: { type: string, nullable: true }
+        name: { type: string, nullable: true }
+        signed: { type: boolean }
+        policyHash: { type: string, nullable: true }
+        locks: { type: array, items: { type: string } }
+        enforces:
+          type: object
+          additionalProperties: true
+          properties:
+            endpoints: { type: boolean }
+            models: { type: boolean }
+            agents: { type: boolean }
+            routing: { type: boolean }
+            redactionFloor: { type: string, nullable: true, enum: [off, basic, full] }
+            egress: { type: boolean }
+            sandbox: { type: boolean }
+        agents:
+          type: object
+          properties:
+            allow: { type: array, items: { type: string } }
+            deny: { type: array, items: { type: string } }
+            permissionModeCap: { type: string, enum: [default, acceptEdits, bypassPermissions] }
+        redaction:
+          type: object
+          properties:
+            floor: { type: string, enum: [off, basic, full] }
+            holdOnDetectFailure: { type: boolean }
+        sandbox:
+          type: object
+          properties:
+            mode: { type: string }
+            reads: { type: string }
+            required: { type: boolean }
+
+    PolicyResponse:
+      type: object
+      required: [ok, managed, policy]
+      properties:
+        ok: { type: boolean }
+        managed: { type: boolean }
+        policy:
+          allOf:
+            - $ref: '#/components/schemas/PolicySummary'
+          nullable: true
 
     PairingCode:
       type: object

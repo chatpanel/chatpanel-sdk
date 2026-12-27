@@ -47,6 +47,8 @@ export interface RuntimeOptions {
   baseUrl?: string;
   /** The gateway token, or a function that produces it (a keychain read, for instance). */
   token?: TokenSource;
+  /** Header carrying `token`: `'Authorization'` (`Bearer <token>`, default) or `'X-ChatPanel-Token'` (for remote gateways behind auth proxies). */
+  tokenHeader?: 'Authorization' | 'X-ChatPanel-Token';
   /** A non-loopback `baseUrl` is refused unless this is true — and then it must be https. */
   allowRemote?: boolean;
   /** Default 20 000 ms. Streams are not subject to it once the headers have arrived. */
@@ -100,6 +102,7 @@ export function normaliseBaseUrl(raw: string | undefined, allowRemote: boolean):
 export class Runtime {
   readonly baseUrl: string;
   private readonly tokenSource: TokenSource;
+  private readonly tokenHeader: 'Authorization' | 'X-ChatPanel-Token';
   private readonly timeoutMs: number;
   private readonly retries: number;
   private readonly versionGate: boolean;
@@ -111,6 +114,7 @@ export class Runtime {
   constructor(options: RuntimeOptions = {}) {
     this.baseUrl = normaliseBaseUrl(options.baseUrl, !!options.allowRemote);
     this.tokenSource = options.token;
+    this.tokenHeader = options.tokenHeader === 'X-ChatPanel-Token' ? 'X-ChatPanel-Token' : 'Authorization';
     this.timeoutMs = options.timeoutMs ?? 20_000;
     this.retries = Math.max(0, Math.min(5, options.retries ?? 2));
     this.versionGate = options.versionGate !== false;
@@ -140,7 +144,7 @@ export class Runtime {
     // With the credential when there is one: a gateway reached through a tunnel (Tailscale serve) answers
     // /health only to a caller holding its token or an app key, and an unanswered probe reads as unreachable.
     const token = await this.token();
-    const headers: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : {};
+    const headers: Record<string, string> = token ? this.authHeader(token) : {};
     const res = await this.send('GET', `${this.baseUrl}/health`, headers, undefined, 4000, undefined, 'gateway.health');
     const text = await res.text();
     let version = '';
@@ -151,6 +155,12 @@ export class Runtime {
 
   /** Forget the cached version — after restarting or replacing the gateway. */
   forgetVersion(): void { this.versionCache = { at: 0, version: '' }; }
+
+  private authHeader(token: string): Record<string, string> {
+    return this.tokenHeader === 'X-ChatPanel-Token'
+      ? { 'X-ChatPanel-Token': token }
+      : { Authorization: `Bearer ${token}` };
+  }
 
   /** One JSON request. Resolves to the parsed body; rejects with a ChatPanelError subclass. */
   async request<R = unknown>(op: Operation, args: CallArgs = {}): Promise<R> {
@@ -223,7 +233,7 @@ export class Runtime {
     const headers: Record<string, string> = {};
     if (this.userAgent) headers['User-Agent'] = this.userAgent;
     const token = await this.token();
-    if (token) headers['Authorization'] = `Bearer ${token}`;
+    if (token) Object.assign(headers, this.authHeader(token));
     else if (op.auth === 'token') {
       throw new ForbiddenError(`${op.id} needs the gateway token and this client has none — pass { token }, set CHATPANEL_GATEWAY_TOKEN, or pair with a code from \`chatpanel-gateway pair\``, op.id);
     }
