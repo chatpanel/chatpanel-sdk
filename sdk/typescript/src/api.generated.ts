@@ -66,6 +66,8 @@ export const OPERATIONS = {
   "tasks.setApprovals": { id: "tasks.setApprovals", method: "POST", path: "/v1/tasks/{taskId}/approvals", auth: "token", since: "0.188.0", stream: null, pathParams: ["taskId"], queryParams: [] },
   "tasks.resume": { id: "tasks.resume", method: "POST", path: "/v1/tasks/{taskId}/resume", auth: "token", since: "0.187.0", stream: null, pathParams: ["taskId"], queryParams: [] },
   "tasks.followUp": { id: "tasks.followUp", method: "POST", path: "/v1/tasks/{taskId}/follow-up", auth: "token", since: "0.228.0", stream: null, pathParams: ["taskId"], queryParams: [] },
+  "teams.compose": { id: "teams.compose", method: "POST", path: "/v1/teams/compose", auth: "token", since: "0.276.0", stream: null, pathParams: [], queryParams: [] },
+  "teams.start": { id: "teams.start", method: "POST", path: "/v1/teams/runs/start", auth: "token", since: "0.276.0", stream: null, pathParams: [], queryParams: [] },
   "teams.listRuns": { id: "teams.listRuns", method: "GET", path: "/v1/teams/runs", auth: "open", since: "0.6.78", stream: null, pathParams: [], queryParams: ["limit","team"] },
   "teams.createRun": { id: "teams.createRun", method: "POST", path: "/v1/teams/runs", auth: "open", since: "0.6.78", stream: null, pathParams: [], queryParams: [] },
   "teams.stream": { id: "teams.stream", method: "GET", path: "/v1/teams/stream", auth: "token", since: "0.55.0", stream: "sse", pathParams: [], queryParams: [] },
@@ -77,10 +79,17 @@ export const OPERATIONS = {
   "teams.answer": { id: "teams.answer", method: "POST", path: "/v1/teams/runs/{runId}/answer", auth: "open", since: "0.6.81", stream: null, pathParams: ["runId"], queryParams: [] },
   "teams.decide": { id: "teams.decide", method: "POST", path: "/v1/teams/runs/{runId}/decide", auth: "open", since: "0.6.81", stream: null, pathParams: ["runId"], queryParams: [] },
   "teams.post": { id: "teams.post", method: "POST", path: "/v1/teams/runs/{runId}/post", auth: "open", since: "0.6.81", stream: null, pathParams: ["runId"], queryParams: [] },
+  "teams.openThread": { id: "teams.openThread", method: "POST", path: "/v1/teams/runs/{runId}/threads", auth: "token", since: "0.275.0", stream: null, pathParams: ["runId"], queryParams: [] },
+  "teams.reply": { id: "teams.reply", method: "POST", path: "/v1/teams/runs/{runId}/threads/{threadId}/reply", auth: "token", since: "0.276.0", stream: null, pathParams: ["runId","threadId"], queryParams: [] },
   "teams.removeThread": { id: "teams.removeThread", method: "DELETE", path: "/v1/teams/runs/{runId}/threads/{threadId}", auth: "open", since: "0.6.106", stream: null, pathParams: ["runId","threadId"], queryParams: [] },
   "teams.handoff": { id: "teams.handoff", method: "POST", path: "/v1/teams/runs/{runId}/handoff", auth: "open", since: "0.6.85", stream: null, pathParams: ["runId"], queryParams: [] },
   "teams.checkpoint": { id: "teams.checkpoint", method: "GET", path: "/v1/teams/runs/{runId}/checkpoint", auth: "open", since: "0.6.85", stream: null, pathParams: ["runId"], queryParams: [] },
   "teams.claim": { id: "teams.claim", method: "POST", path: "/v1/teams/runs/{runId}/claim", auth: "open", since: "0.6.85", stream: null, pathParams: ["runId"], queryParams: [] },
+  "teams.lease": { id: "teams.lease", method: "POST", path: "/v1/teams/runs/{runId}/lease", auth: "token", since: "0.275.0", stream: null, pathParams: ["runId"], queryParams: [] },
+  "teams.wake": { id: "teams.wake", method: "POST", path: "/v1/teams/runs/{runId}/wake", auth: "token", since: "0.275.0", stream: null, pathParams: ["runId"], queryParams: [] },
+  "teams.resume": { id: "teams.resume", method: "POST", path: "/v1/teams/runs/{runId}/resume", auth: "token", since: "0.276.0", stream: null, pathParams: ["runId"], queryParams: [] },
+  "teams.context": { id: "teams.context", method: "GET", path: "/v1/teams/runs/{runId}/context", auth: "token", since: "0.276.0", stream: null, pathParams: ["runId"], queryParams: ["scope","threadId","max"] },
+  "teams.view": { id: "teams.view", method: "GET", path: "/v1/teams/runs/{runId}/view", auth: "token", since: "0.276.0", stream: null, pathParams: ["runId"], queryParams: [] },
   "projects.list": { id: "projects.list", method: "GET", path: "/v1/projects", auth: "open", since: "0.6.90", stream: null, pathParams: [], queryParams: ["limit","status"] },
   "projects.create": { id: "projects.create", method: "POST", path: "/v1/projects", auth: "open", since: "0.6.90", stream: null, pathParams: [], queryParams: [] },
   "projects.jobBoard": { id: "projects.jobBoard", method: "GET", path: "/v1/projects/jobs", auth: "open", since: "0.6.90", stream: null, pathParams: [], queryParams: [] },
@@ -187,6 +196,8 @@ export const OPERATIONS = {
   "a2a.stream": { id: "a2a.stream", method: "POST", path: "/a2a/message/stream", auth: "token", since: "0.53.0", stream: "sse", pathParams: [], queryParams: [] },
   "a2a.task": { id: "a2a.task", method: "POST", path: "/a2a/task", auth: "token", since: "0.53.0", stream: null, pathParams: [], queryParams: [] },
   "a2a.agents": { id: "a2a.agents", method: "GET", path: "/a2a/agents", auth: "token", since: "0.53.0", stream: null, pathParams: [], queryParams: [] },
+  "a2a.serverCard": { id: "a2a.serverCard", method: "GET", path: "/v1/a2a/agent-card.json", auth: "token", since: "0.275.0", stream: null, pathParams: [], queryParams: [] },
+  "a2a.rpc": { id: "a2a.rpc", method: "POST", path: "/v1/a2a/rpc", auth: "token", since: "0.275.0", stream: null, pathParams: [], queryParams: [] },
   "agents.listDefs": { id: "agents.listDefs", method: "GET", path: "/agent-defs", auth: "open", since: "0.48.0", stream: null, pathParams: [], queryParams: ["workdir","dir"] },
   "agents.getDef": { id: "agents.getDef", method: "GET", path: "/agent-defs/{agentId}", auth: "open", since: "0.48.0", stream: null, pathParams: ["agentId"], queryParams: ["workdir"] },
   "agents.exportPlan": { id: "agents.exportPlan", method: "POST", path: "/agent-defs/export-plan", auth: "token", since: "0.48.0", stream: null, pathParams: [], queryParams: [] },
@@ -707,6 +718,38 @@ export class RoutinesApi {
 export class TeamsApi {
   private readonly rt: Runtime;
   constructor(rt: Runtime) { this.rt = rt; }
+  /** Auto-compose a multi-agent team for a goal and preview model appointments. — Requires the gateway token. Gateway 0.276.0+. */
+  compose(body: {
+    goal: string;
+    budget?: T.AnyObject;
+    maxRoles?: number;
+    name?: string;
+  }, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    team: T.AnyObject;
+    domain: string;
+    reasons: Array<T.AnyObject>;
+    dryRun: T.AnyObject;
+  }> {
+    return this.rt.request(OPERATIONS["teams.compose"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Start a gateway-hosted multi-agent team run for a goal or saved team. Executes the team server-side on the gateway (surviving browser/app closes) and returns immediately with `runId` so clients can follow live progress over `GET /v1/teams/runs/{runId}/events`. — Requires the gateway token. Gateway 0.276.0+. */
+  start(body: {
+    goal?: string;
+    request?: string;
+    teamName?: string;
+    team?: T.AnyObject;
+    budget?: T.AnyObject;
+    runId?: string;
+    client?: string;
+  }, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    runId: string;
+    run: T.AnyObject;
+    team?: T.AnyObject;
+  }> {
+    return this.rt.request(OPERATIONS["teams.start"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
   /** The board — recent runs, newest first. — Gateway 0.6.78+. */
   listRuns(query?: { limit?: number; team?: string }, opts?: RequestOptions): Promise<{
     ok: boolean;
@@ -794,6 +837,34 @@ export class TeamsApi {
   }> {
     return this.rt.request(OPERATIONS["teams.post"], { path: { runId }, query: undefined, headers: opts?.headers, body: body, opts });
   }
+  /** Open a new discussion thread on a run's board. — Requires the gateway token. Gateway 0.275.0+. */
+  openThread(runId: string, body: {
+    title?: string;
+    kind?: string;
+    text?: string;
+    by?: string;
+    refs?: Array<string>;
+  }, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    run: T.AnyObject;
+    thread: T.AnyObject;
+  }> {
+    return this.rt.request(OPERATIONS["teams.openThread"], { path: { runId }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Post a follow-up in a board thread and wake an agent to research and answer in-thread. — Requires the gateway token. Gateway 0.276.0+. */
+  reply(runId: string, threadId: string, body: {
+    text: string;
+    replyTo?: string;
+    by?: string;
+    postUserMessage?: boolean;
+  }, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    run: T.AnyObject;
+    reply: string;
+    by: string;
+  }> {
+    return this.rt.request(OPERATIONS["teams.reply"], { path: { runId, threadId }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
   /** A person removes a thread from the board. — Gateway 0.6.106+. */
   removeThread(runId: string, threadId: string, opts?: RequestOptions): Promise<{
     ok: boolean;
@@ -828,6 +899,64 @@ export class TeamsApi {
     run: T.TeamRun;
   }> {
     return this.rt.request(OPERATIONS["teams.claim"], { path: { runId }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Claim, renew, or release a fenced epoch lease on a team run. — Requires the gateway token. Gateway 0.275.0+. */
+  lease(runId: string, body: {
+    action?: "claim" | "renew" | "release";
+    client?: string;
+    ttlMs?: number;
+    epoch?: number;
+    force?: boolean;
+    reason?: string;
+  }, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    run: T.TeamRun;
+  }> {
+    return this.rt.request(OPERATIONS["teams.lease"], { path: { runId }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Wake a waiting or paused task on a team run. — Requires the gateway token. Gateway 0.275.0+. */
+  wake(runId: string, body: {
+    taskId?: string;
+    reason?: string;
+    by?: string;
+  }, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    run: T.TeamRun;
+  }> {
+    return this.rt.request(OPERATIONS["teams.wake"], { path: { runId }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Resume a stalled, waiting, or checkpointed run server-side on the gateway. — Requires the gateway token. Gateway 0.276.0+. */
+  resume(runId: string, body: {
+    client?: string;
+  }, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    runId: string;
+    run?: T.AnyObject;
+  }> {
+    return this.rt.request(OPERATIONS["teams.resume"], { path: { runId }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Build a structured markdown context document for chatting about a board or thread. — Requires the gateway token. Gateway 0.276.0+. */
+  context(runId: string, query?: { scope?: "board" | "thread"; threadId?: string; max?: number }, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    context: {
+      title: string;
+      text: string;
+      chars: number;
+      scope: string;
+      runId?: string;
+      threadId?: string;
+      threadCount?: number;
+      postCount?: number;
+    };
+  }> {
+    return this.rt.request(OPERATIONS["teams.context"], { path: { runId }, query: query, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Pre-folded UI view model of a board run (plan, cited Final Answer, waiting asks, feed). — Requires the gateway token. Gateway 0.276.0+. */
+  view(runId: string, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    view: T.AnyObject;
+  }> {
+    return this.rt.request(OPERATIONS["teams.view"], { path: { runId }, query: undefined, headers: opts?.headers, body: undefined, opts });
   }
 }
 
@@ -1596,6 +1725,19 @@ export class A2aApi {
     }>;
   }> {
     return this.rt.request(OPERATIONS["a2a.agents"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** ChatPanel's A2A 1.0 Agent Card exposing local teams and agents for external orchestrators. — Requires the gateway token. Gateway 0.275.0+. */
+  serverCard(opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["a2a.serverCard"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** A2A 1.0 JSON-RPC 2.0 endpoint (message/send, tasks/get, tasks/cancel) backed by the Message Board. — Requires the gateway token. Gateway 0.275.0+. */
+  rpc(body: {
+    jsonrpc: string;
+    id?: string | number | null;
+    method: string;
+    params?: T.AnyObject;
+  }, opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["a2a.rpc"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
   }
 }
 

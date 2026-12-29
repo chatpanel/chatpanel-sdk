@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.95.0
+  version: 0.276.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -1543,6 +1543,82 @@ paths:
         '404': { $ref: '#/components/responses/Error' }
         '409': { $ref: '#/components/responses/Error' }
         '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/teams/compose:
+    post:
+      operationId: teams.compose
+      tags: [teams]
+      summary: Auto-compose a multi-agent team for a goal and preview model appointments.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.276.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [goal]
+              properties:
+                goal: { type: string }
+                budget: { $ref: '#/components/schemas/AnyObject' }
+                maxRoles: { type: integer, minimum: 1, maximum: 6 }
+                name: { type: string }
+      responses:
+        '200':
+          description: Composed team, selection rationale, and dry-run appointment preview.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, team, domain, reasons, dryRun]
+                properties:
+                  ok: { type: boolean }
+                  team: { $ref: '#/components/schemas/AnyObject' }
+                  domain: { type: string }
+                  reasons: { type: array, items: { $ref: '#/components/schemas/AnyObject' } }
+                  dryRun: { $ref: '#/components/schemas/AnyObject' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/teams/runs/start:
+    post:
+      operationId: teams.start
+      tags: [teams]
+      summary: Start a gateway-hosted multi-agent team run for a goal or saved team.
+      description: |
+        Executes the team server-side on the gateway (surviving browser/app closes) and returns
+        immediately with `runId` so clients can follow live progress over `GET /v1/teams/runs/{runId}/events`.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.276.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                goal: { type: string }
+                request: { type: string }
+                teamName: { type: string }
+                team: { $ref: '#/components/schemas/AnyObject' }
+                budget: { $ref: '#/components/schemas/AnyObject' }
+                runId: { type: string }
+                client: { type: string }
+      responses:
+        '200':
+          description: Run started on the gateway.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, runId, run]
+                properties:
+                  ok: { type: boolean }
+                  runId: { type: string }
+                  run: { $ref: '#/components/schemas/AnyObject' }
+                  team: { $ref: '#/components/schemas/AnyObject' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
   /v1/teams/runs:
     get:
       operationId: teams.listRuns
@@ -1743,6 +1819,82 @@ paths:
       responses:
         '200': { $ref: '#/components/responses/TeamRunResult' }
         '404': { $ref: '#/components/responses/Error' }
+  /v1/teams/runs/{runId}/threads:
+    parameters:
+      - $ref: '#/components/parameters/RunId'
+    post:
+      operationId: teams.openThread
+      tags: [teams]
+      summary: Open a new discussion thread on a run's board.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.275.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title: { type: string }
+                kind: { type: string }
+                text: { type: string }
+                by: { type: string, maxLength: 40, default: person }
+                refs: { type: array, items: { type: string } }
+      responses:
+        '200':
+          description: The updated run and created thread.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, run, thread]
+                properties:
+                  ok: { type: boolean }
+                  run: { $ref: '#/components/schemas/AnyObject' }
+                  thread: { $ref: '#/components/schemas/AnyObject' }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/teams/runs/{runId}/threads/{threadId}/reply:
+    parameters:
+      - $ref: '#/components/parameters/RunId'
+      - { name: threadId, in: path, required: true, schema: { type: string, pattern: '^[a-zA-Z0-9_:-]{1,80}$' } }
+    post:
+      operationId: teams.reply
+      tags: [teams]
+      summary: Post a follow-up in a board thread and wake an agent to research and answer in-thread.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.276.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                text: { type: string }
+                replyTo: { type: string }
+                by: { type: string, maxLength: 40, default: person }
+                postUserMessage: { type: boolean, default: true }
+      responses:
+        '200':
+          description: The agent's reply and updated run.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, run, reply, by]
+                properties:
+                  ok: { type: boolean }
+                  run: { $ref: '#/components/schemas/AnyObject' }
+                  reply: { type: string }
+                  by: { type: string }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
   /v1/teams/runs/{runId}/threads/{threadId}:
     parameters:
       - $ref: '#/components/parameters/RunId'
@@ -1822,6 +1974,152 @@ paths:
       responses:
         '200': { $ref: '#/components/responses/TeamRunResult' }
         '404': { $ref: '#/components/responses/Error' }
+  /v1/teams/runs/{runId}/lease:
+    parameters:
+      - $ref: '#/components/parameters/RunId'
+    post:
+      operationId: teams.lease
+      tags: [teams]
+      summary: Claim, renew, or release a fenced epoch lease on a team run.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.275.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                action: { type: string, enum: [claim, renew, release], default: claim }
+                client: { type: string }
+                ttlMs: { type: integer }
+                epoch: { type: integer }
+                force: { type: boolean }
+                reason: { type: string }
+      responses:
+        '200': { $ref: '#/components/responses/TeamRunResult' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/teams/runs/{runId}/wake:
+    parameters:
+      - $ref: '#/components/parameters/RunId'
+    post:
+      operationId: teams.wake
+      tags: [teams]
+      summary: Wake a waiting or paused task on a team run.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.275.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                taskId: { type: string }
+                reason: { type: string }
+                by: { type: string, maxLength: 40, default: person }
+      responses:
+        '200': { $ref: '#/components/responses/TeamRunResult' }
+        '404': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/teams/runs/{runId}/resume:
+    parameters:
+      - $ref: '#/components/parameters/RunId'
+    post:
+      operationId: teams.resume
+      tags: [teams]
+      summary: Resume a stalled, waiting, or checkpointed run server-side on the gateway.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.276.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                client: { type: string }
+      responses:
+        '200':
+          description: Resumed run.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, runId]
+                properties:
+                  ok: { type: boolean }
+                  runId: { type: string }
+                  run: { $ref: '#/components/schemas/AnyObject' }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/teams/runs/{runId}/context:
+    parameters:
+      - $ref: '#/components/parameters/RunId'
+    get:
+      operationId: teams.context
+      tags: [teams]
+      summary: Build a structured markdown context document for chatting about a board or thread.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.276.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      parameters:
+        - { name: scope, in: query, schema: { type: string, enum: [board, thread], default: board } }
+        - { name: threadId, in: query, schema: { type: string } }
+        - { name: max, in: query, schema: { type: integer, minimum: 1000, maximum: 60000, default: 14000 } }
+      responses:
+        '200':
+          description: The board or thread context payload ready to attach to chat.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, context]
+                properties:
+                  ok: { type: boolean }
+                  context:
+                    type: object
+                    required: [title, text, chars, scope]
+                    properties:
+                      title: { type: string }
+                      text: { type: string }
+                      chars: { type: integer }
+                      scope: { type: string }
+                      runId: { type: string }
+                      threadId: { type: string }
+                      threadCount: { type: integer }
+                      postCount: { type: integer }
+        '404': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/teams/runs/{runId}/view:
+    parameters:
+      - $ref: '#/components/parameters/RunId'
+    get:
+      operationId: teams.view
+      tags: [teams]
+      summary: Pre-folded UI view model of a board run (plan, cited Final Answer, waiting asks, feed).
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.276.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      responses:
+        '200':
+          description: UI-ready projection of the board run.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, view]
+                properties:
+                  ok: { type: boolean }
+                  view: { $ref: '#/components/schemas/AnyObject' }
+        '404': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
 
   # ------------------------------------------------------------------ projects
   /v1/projects:
@@ -4753,6 +5051,49 @@ paths:
                 properties:
                   agents: { type: array, items: { type: object, additionalProperties: true } }
         '403': { $ref: '#/components/responses/Error' }
+  /v1/a2a/agent-card.json:
+    get:
+      operationId: a2a.serverCard
+      tags: [a2a]
+      summary: ChatPanel's A2A 1.0 Agent Card exposing local teams and agents for external orchestrators.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.275.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      responses:
+        '200':
+          description: The A2A 1.0 Agent Card document.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/a2a/rpc:
+    post:
+      operationId: a2a.rpc
+      tags: [a2a]
+      summary: A2A 1.0 JSON-RPC 2.0 endpoint (message/send, tasks/get, tasks/cancel) backed by the Message Board.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.275.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [jsonrpc, method]
+              properties:
+                jsonrpc: { type: string, default: '2.0' }
+                id: { type: [string, integer, 'null'] }
+                method: { type: string }
+                params: { $ref: '#/components/schemas/AnyObject' }
+      responses:
+        '200':
+          description: JSON-RPC 2.0 response.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
   /agent-defs:
     get:
       operationId: agents.listDefs

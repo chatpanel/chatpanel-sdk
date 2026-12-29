@@ -17,6 +17,7 @@ from typing import Any, Dict, Iterator, Optional
 
 from . import _types_generated as types
 from ._api_generated import OPERATIONS, Api
+from ._orchestrate import BoardRun, normalize_board_event
 from ._runtime import (
     DEFAULT_BASE_URL,
     TOKEN_ENV,
@@ -43,7 +44,7 @@ from .errors import (
 )
 
 __all__ = [
-    "ChatPanel", "Runtime", "Operation", "OPERATIONS", "SseFrame", "types",
+    "ChatPanel", "BoardRun", "normalize_board_event", "Runtime", "Operation", "OPERATIONS", "SseFrame", "types",
     "ChatPanelError", "ForbiddenError", "GatewayTooOldError", "GatewayUnreachableError", "InvalidRequestError", "NotFoundError", "SourcesClosedError",
     "compare_versions", "normalise_base_url", "parse_frame", "delta_text",
     "discover_base_url", "discover_token", "DEFAULT_BASE_URL", "TOKEN_ENV", "TOKEN_PATH_ENV", "URL_ENV",
@@ -80,6 +81,25 @@ class _Chat:
                 yield t
 
 
+class _Teams:
+    """The generated teams namespace plus ``launch()`` and ``attach()`` returning ``BoardRun`` handles."""
+
+    def __init__(self, inner: Any) -> None:
+        self._inner = inner
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._inner, name)
+
+    def launch(self, body: Dict[str, Any], **kwargs: Any) -> BoardRun:
+        """Start a gateway-hosted multi-agent run for a goal or team and return a live ``BoardRun``."""
+        res = self._inner.start(body, **kwargs)
+        return BoardRun(self._inner, res["runId"])
+
+    def attach(self, run_id: str) -> BoardRun:
+        """Attach to an existing Board run by id and return a ``BoardRun`` handle."""
+        return BoardRun(self._inner, run_id)
+
+
 class ChatPanel:
     def __init__(
         self,
@@ -102,9 +122,10 @@ class ChatPanel:
         self.history = api.history
         self.memory = api.memory
         self.prefs = api.prefs
-        self.teams = api.teams
+        self.teams = _Teams(api.teams)
         self.projects = api.projects
         self.agents = api.agents
+        self.a2a = api.a2a
         self.engines = api.engines
         self.skills = api.skills
 

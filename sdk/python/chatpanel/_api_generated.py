@@ -66,6 +66,8 @@ OPERATIONS: Dict[str, Operation] = {
     "tasks.setApprovals": Operation(id="tasks.setApprovals", method="POST", path="/v1/tasks/{taskId}/approvals", auth="token", since="0.188.0", stream=None, path_params=("taskId",), query_params=()),
     "tasks.resume": Operation(id="tasks.resume", method="POST", path="/v1/tasks/{taskId}/resume", auth="token", since="0.187.0", stream=None, path_params=("taskId",), query_params=()),
     "tasks.followUp": Operation(id="tasks.followUp", method="POST", path="/v1/tasks/{taskId}/follow-up", auth="token", since="0.228.0", stream=None, path_params=("taskId",), query_params=()),
+    "teams.compose": Operation(id="teams.compose", method="POST", path="/v1/teams/compose", auth="token", since="0.276.0", stream=None, path_params=(), query_params=()),
+    "teams.start": Operation(id="teams.start", method="POST", path="/v1/teams/runs/start", auth="token", since="0.276.0", stream=None, path_params=(), query_params=()),
     "teams.listRuns": Operation(id="teams.listRuns", method="GET", path="/v1/teams/runs", auth="open", since="0.6.78", stream=None, path_params=(), query_params=("limit", "team",)),
     "teams.createRun": Operation(id="teams.createRun", method="POST", path="/v1/teams/runs", auth="open", since="0.6.78", stream=None, path_params=(), query_params=()),
     "teams.stream": Operation(id="teams.stream", method="GET", path="/v1/teams/stream", auth="token", since="0.55.0", stream="sse", path_params=(), query_params=()),
@@ -77,10 +79,17 @@ OPERATIONS: Dict[str, Operation] = {
     "teams.answer": Operation(id="teams.answer", method="POST", path="/v1/teams/runs/{runId}/answer", auth="open", since="0.6.81", stream=None, path_params=("runId",), query_params=()),
     "teams.decide": Operation(id="teams.decide", method="POST", path="/v1/teams/runs/{runId}/decide", auth="open", since="0.6.81", stream=None, path_params=("runId",), query_params=()),
     "teams.post": Operation(id="teams.post", method="POST", path="/v1/teams/runs/{runId}/post", auth="open", since="0.6.81", stream=None, path_params=("runId",), query_params=()),
+    "teams.openThread": Operation(id="teams.openThread", method="POST", path="/v1/teams/runs/{runId}/threads", auth="token", since="0.275.0", stream=None, path_params=("runId",), query_params=()),
+    "teams.reply": Operation(id="teams.reply", method="POST", path="/v1/teams/runs/{runId}/threads/{threadId}/reply", auth="token", since="0.276.0", stream=None, path_params=("runId", "threadId",), query_params=()),
     "teams.removeThread": Operation(id="teams.removeThread", method="DELETE", path="/v1/teams/runs/{runId}/threads/{threadId}", auth="open", since="0.6.106", stream=None, path_params=("runId", "threadId",), query_params=()),
     "teams.handoff": Operation(id="teams.handoff", method="POST", path="/v1/teams/runs/{runId}/handoff", auth="open", since="0.6.85", stream=None, path_params=("runId",), query_params=()),
     "teams.checkpoint": Operation(id="teams.checkpoint", method="GET", path="/v1/teams/runs/{runId}/checkpoint", auth="open", since="0.6.85", stream=None, path_params=("runId",), query_params=()),
     "teams.claim": Operation(id="teams.claim", method="POST", path="/v1/teams/runs/{runId}/claim", auth="open", since="0.6.85", stream=None, path_params=("runId",), query_params=()),
+    "teams.lease": Operation(id="teams.lease", method="POST", path="/v1/teams/runs/{runId}/lease", auth="token", since="0.275.0", stream=None, path_params=("runId",), query_params=()),
+    "teams.wake": Operation(id="teams.wake", method="POST", path="/v1/teams/runs/{runId}/wake", auth="token", since="0.275.0", stream=None, path_params=("runId",), query_params=()),
+    "teams.resume": Operation(id="teams.resume", method="POST", path="/v1/teams/runs/{runId}/resume", auth="token", since="0.276.0", stream=None, path_params=("runId",), query_params=()),
+    "teams.context": Operation(id="teams.context", method="GET", path="/v1/teams/runs/{runId}/context", auth="token", since="0.276.0", stream=None, path_params=("runId",), query_params=("scope", "threadId", "max",)),
+    "teams.view": Operation(id="teams.view", method="GET", path="/v1/teams/runs/{runId}/view", auth="token", since="0.276.0", stream=None, path_params=("runId",), query_params=()),
     "projects.list": Operation(id="projects.list", method="GET", path="/v1/projects", auth="open", since="0.6.90", stream=None, path_params=(), query_params=("limit", "status",)),
     "projects.create": Operation(id="projects.create", method="POST", path="/v1/projects", auth="open", since="0.6.90", stream=None, path_params=(), query_params=()),
     "projects.jobBoard": Operation(id="projects.jobBoard", method="GET", path="/v1/projects/jobs", auth="open", since="0.6.90", stream=None, path_params=(), query_params=()),
@@ -187,6 +196,8 @@ OPERATIONS: Dict[str, Operation] = {
     "a2a.stream": Operation(id="a2a.stream", method="POST", path="/a2a/message/stream", auth="token", since="0.53.0", stream="sse", path_params=(), query_params=()),
     "a2a.task": Operation(id="a2a.task", method="POST", path="/a2a/task", auth="token", since="0.53.0", stream=None, path_params=(), query_params=()),
     "a2a.agents": Operation(id="a2a.agents", method="GET", path="/a2a/agents", auth="token", since="0.53.0", stream=None, path_params=(), query_params=()),
+    "a2a.serverCard": Operation(id="a2a.serverCard", method="GET", path="/v1/a2a/agent-card.json", auth="token", since="0.275.0", stream=None, path_params=(), query_params=()),
+    "a2a.rpc": Operation(id="a2a.rpc", method="POST", path="/v1/a2a/rpc", auth="token", since="0.275.0", stream=None, path_params=(), query_params=()),
     "agents.listDefs": Operation(id="agents.listDefs", method="GET", path="/agent-defs", auth="open", since="0.48.0", stream=None, path_params=(), query_params=("workdir", "dir",)),
     "agents.getDef": Operation(id="agents.getDef", method="GET", path="/agent-defs/{agentId}", auth="open", since="0.48.0", stream=None, path_params=("agentId",), query_params=("workdir",)),
     "agents.exportPlan": Operation(id="agents.exportPlan", method="POST", path="/agent-defs/export-plan", auth="token", since="0.48.0", stream=None, path_params=(), query_params=()),
@@ -558,6 +569,14 @@ class TeamsApi:
     def __init__(self, rt: Runtime) -> None:
         self._rt = rt
 
+    def compose(self, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Auto-compose a multi-agent team for a goal and preview model appointments. — Requires the gateway token. Gateway 0.276.0+."""
+        return self._rt.request(OPERATIONS["teams.compose"], path={}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def start(self, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Start a gateway-hosted multi-agent team run for a goal or saved team. Executes the team server-side on the gateway (surviving browser/app closes) and returns immediately with `runId` so clients can follow live progress over `GET /v1/teams/runs/{runId}/events`. — Requires the gateway token. Gateway 0.276.0+."""
+        return self._rt.request(OPERATIONS["teams.start"], path={}, query=query, headers=headers, body=body, timeout=timeout)
+
     def list_runs(self, query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
         """The board — recent runs, newest first. — Gateway 0.6.78+."""
         return self._rt.request(OPERATIONS["teams.listRuns"], path={}, query=query, headers=headers, body=None, timeout=timeout)
@@ -602,6 +621,14 @@ class TeamsApi:
         """Post a note to a thread. — Gateway 0.6.81+."""
         return self._rt.request(OPERATIONS["teams.post"], path={"runId": run_id}, query=query, headers=headers, body=body, timeout=timeout)
 
+    def open_thread(self, run_id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Open a new discussion thread on a run's board. — Requires the gateway token. Gateway 0.275.0+."""
+        return self._rt.request(OPERATIONS["teams.openThread"], path={"runId": run_id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def reply(self, run_id: str, thread_id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Post a follow-up in a board thread and wake an agent to research and answer in-thread. — Requires the gateway token. Gateway 0.276.0+."""
+        return self._rt.request(OPERATIONS["teams.reply"], path={"runId": run_id, "threadId": thread_id}, query=query, headers=headers, body=body, timeout=timeout)
+
     def remove_thread(self, run_id: str, thread_id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
         """A person removes a thread from the board. — Gateway 0.6.106+."""
         return self._rt.request(OPERATIONS["teams.removeThread"], path={"runId": run_id, "threadId": thread_id}, query=None, headers=headers, body=None, timeout=timeout)
@@ -617,6 +644,26 @@ class TeamsApi:
     def claim(self, run_id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
         """A client takes a stopped or stale run over. — Gateway 0.6.85+."""
         return self._rt.request(OPERATIONS["teams.claim"], path={"runId": run_id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def lease(self, run_id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Claim, renew, or release a fenced epoch lease on a team run. — Requires the gateway token. Gateway 0.275.0+."""
+        return self._rt.request(OPERATIONS["teams.lease"], path={"runId": run_id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def wake(self, run_id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Wake a waiting or paused task on a team run. — Requires the gateway token. Gateway 0.275.0+."""
+        return self._rt.request(OPERATIONS["teams.wake"], path={"runId": run_id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def resume(self, run_id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Resume a stalled, waiting, or checkpointed run server-side on the gateway. — Requires the gateway token. Gateway 0.276.0+."""
+        return self._rt.request(OPERATIONS["teams.resume"], path={"runId": run_id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def context(self, run_id: str, query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Build a structured markdown context document for chatting about a board or thread. — Requires the gateway token. Gateway 0.276.0+."""
+        return self._rt.request(OPERATIONS["teams.context"], path={"runId": run_id}, query=query, headers=headers, body=None, timeout=timeout)
+
+    def view(self, run_id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Pre-folded UI view model of a board run (plan, cited Final Answer, waiting asks, feed). — Requires the gateway token. Gateway 0.276.0+."""
+        return self._rt.request(OPERATIONS["teams.view"], path={"runId": run_id}, query=None, headers=headers, body=None, timeout=timeout)
 
 
 class ProjectsApi:
@@ -1150,6 +1197,14 @@ class A2aApi:
     def agents(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
         """Every remote agent this gateway has spoken to. What the audit lists — an agent a person connected is a host this machine talks to. — Requires the gateway token. Gateway 0.53.0+."""
         return self._rt.request(OPERATIONS["a2a.agents"], path={}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def server_card(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """ChatPanel's A2A 1.0 Agent Card exposing local teams and agents for external orchestrators. — Requires the gateway token. Gateway 0.275.0+."""
+        return self._rt.request(OPERATIONS["a2a.serverCard"], path={}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def rpc(self, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """A2A 1.0 JSON-RPC 2.0 endpoint (message/send, tasks/get, tasks/cancel) backed by the Message Board. — Requires the gateway token. Gateway 0.275.0+."""
+        return self._rt.request(OPERATIONS["a2a.rpc"], path={}, query=query, headers=headers, body=body, timeout=timeout)
 
 
 class ContextsApi:

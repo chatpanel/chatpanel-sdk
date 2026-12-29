@@ -11,11 +11,14 @@
 import { buildApi, OPERATIONS, type OperationId } from './api.generated.js';
 import { discoverBaseUrl, discoverToken } from './discover.js';
 import { Runtime, type RuntimeOptions, type CallArgs, type SseFrame } from './runtime.js';
+import { BoardRun, normalizeBoardEvent, type BoardEvent, type BoardAskEvent, type BoardPostEvent, type BoardDoneEvent, type WaitOptions } from './orchestrate.js';
 import type * as T from './types.generated.js';
 
 export * from './errors.js';
 export * from './api.generated.js';
 export * as types from './types.generated.js';
+export { BoardRun, normalizeBoardEvent } from './orchestrate.js';
+export type { BoardEvent, BoardAskEvent, BoardPostEvent, BoardDoneEvent, WaitOptions } from './orchestrate.js';
 export { Runtime, compareVersions, normaliseBaseUrl } from './runtime.js';
 export type { RuntimeOptions, RequestOptions, Operation, SseFrame, TokenSource } from './runtime.js';
 export { parseFrame, readSse } from './sse.js';
@@ -34,13 +37,19 @@ export function deltaText(frame: SseFrame<T.ChatCompletionChunk>): string {
 }
 
 /** The generated groups (`history`, `knowledge`, `capabilities`, …), attached by the constructor. */
-export interface ChatPanel extends Omit<Api, 'chat' | 'runtime'> {}
+export interface ChatPanel extends Omit<Api, 'chat' | 'runtime' | 'teams'> {}
 
 export class ChatPanel {
   readonly runtime: Runtime;
   readonly chat: Api['chat'] & {
     /** Stream just the text of a reply. Tool calls and usage frames are skipped; use `completionsStream` for those. */
     text(body: T.ChatCompletionRequest, opts?: Parameters<Api['chat']['completionsStream']>[1]): AsyncGenerator<string>;
+  };
+  readonly teams: Api['teams'] & {
+    /** Start a gateway-hosted multi-agent run for a goal or team and return a live `BoardRun` handle. */
+    launch(body: Parameters<Api['teams']['start']>[0], opts?: Parameters<Api['teams']['start']>[1]): Promise<BoardRun>;
+    /** Attach to an existing Board run by id and return a `BoardRun` handle. */
+    attach(runId: string): BoardRun;
   };
   /** The generated `runtime` group (the gateway's model runtime), under this name because `runtime` is the transport. */
   readonly engineRuntime: Api['runtime'];
@@ -50,7 +59,7 @@ export class ChatPanel {
     const api = buildApi(this.runtime);
     // Every generated group, so one added to the contract is never missing here: `knowledge`, `capabilities` and
     // `retrieval` were generated and documented, yet undefined on the client, because this list was typed by hand.
-    const { chat, runtime, ...groups } = api;
+    const { chat, runtime, teams, ...groups } = api;
     Object.assign(this, groups);
     this.engineRuntime = runtime;
     this.chat = Object.assign(chat, {
@@ -59,6 +68,15 @@ export class ChatPanel {
           const t = deltaText(frame);
           if (t) yield t;
         }
+      },
+    });
+    this.teams = Object.assign(teams, {
+      async launch(body: Parameters<Api['teams']['start']>[0], opts?: Parameters<Api['teams']['start']>[1]) {
+        const res = await teams.start(body, opts);
+        return new BoardRun(teams, res.runId);
+      },
+      attach(runId: string) {
+        return new BoardRun(teams, runId);
       },
     });
   }
