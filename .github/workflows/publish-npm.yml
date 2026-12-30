@@ -28,6 +28,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24, registry-url: https://registry.npmjs.org }
+      - name: Ensure npm supports trusted publishing (>= 11.5.1)
+        run: npm install -g npm@latest
       - run: npm ci && npm --prefix sdk/typescript ci
       - run: npm test
       - id: v
@@ -36,6 +38,10 @@ jobs:
           remote=$(npm view @chatpanel/sdk version 2>/dev/null || echo none)
           echo "local=$local remote=$remote"; echo "publish=$([ "$local" != "$remote" ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
       - if: steps.v.outputs.publish == 'yes'
+        env:
+          # Override setup-node's placeholder XXXXX-XXXXX-XXXXX-XXXXX with empty string on hosted
+          # runners (so OIDC trusted publishing activates cleanly) or the repo NPM_TOKEN if set.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           # npm's lookup above can lag a publish by minutes; a version just published from the owner's
           # machine reads as new and npm answers 409. It IS on npm: a pass.
