@@ -66,6 +66,12 @@ export const OPERATIONS = {
   "tasks.setApprovals": { id: "tasks.setApprovals", method: "POST", path: "/v1/tasks/{taskId}/approvals", auth: "token", since: "0.188.0", stream: null, pathParams: ["taskId"], queryParams: [] },
   "tasks.resume": { id: "tasks.resume", method: "POST", path: "/v1/tasks/{taskId}/resume", auth: "token", since: "0.187.0", stream: null, pathParams: ["taskId"], queryParams: [] },
   "tasks.followUp": { id: "tasks.followUp", method: "POST", path: "/v1/tasks/{taskId}/follow-up", auth: "token", since: "0.228.0", stream: null, pathParams: ["taskId"], queryParams: [] },
+  "teams.list": { id: "teams.list", method: "GET", path: "/v1/teams", auth: "token", since: "0.277.0", stream: null, pathParams: [], queryParams: [] },
+  "teams.save": { id: "teams.save", method: "POST", path: "/v1/teams", auth: "token", since: "0.277.0", stream: null, pathParams: [], queryParams: [] },
+  "teams.delete": { id: "teams.delete", method: "DELETE", path: "/v1/teams/{teamName}", auth: "token", since: "0.277.0", stream: null, pathParams: ["teamName"], queryParams: [] },
+  "teams.listHooks": { id: "teams.listHooks", method: "GET", path: "/v1/teams/hooks", auth: "token", since: "0.277.0", stream: null, pathParams: [], queryParams: [] },
+  "teams.addHook": { id: "teams.addHook", method: "POST", path: "/v1/teams/hooks", auth: "token", since: "0.277.0", stream: null, pathParams: [], queryParams: [] },
+  "teams.deleteHook": { id: "teams.deleteHook", method: "DELETE", path: "/v1/teams/hooks/{hookId}", auth: "token", since: "0.277.0", stream: null, pathParams: ["hookId"], queryParams: [] },
   "teams.compose": { id: "teams.compose", method: "POST", path: "/v1/teams/compose", auth: "token", since: "0.276.0", stream: null, pathParams: [], queryParams: [] },
   "teams.start": { id: "teams.start", method: "POST", path: "/v1/teams/runs/start", auth: "token", since: "0.276.0", stream: null, pathParams: [], queryParams: [] },
   "teams.listRuns": { id: "teams.listRuns", method: "GET", path: "/v1/teams/runs", auth: "open", since: "0.6.78", stream: null, pathParams: [], queryParams: ["limit","team"] },
@@ -90,6 +96,9 @@ export const OPERATIONS = {
   "teams.resume": { id: "teams.resume", method: "POST", path: "/v1/teams/runs/{runId}/resume", auth: "token", since: "0.276.0", stream: null, pathParams: ["runId"], queryParams: [] },
   "teams.context": { id: "teams.context", method: "GET", path: "/v1/teams/runs/{runId}/context", auth: "token", since: "0.276.0", stream: null, pathParams: ["runId"], queryParams: ["scope","threadId","max"] },
   "teams.view": { id: "teams.view", method: "GET", path: "/v1/teams/runs/{runId}/view", auth: "token", since: "0.276.0", stream: null, pathParams: ["runId"], queryParams: [] },
+  "teams.fork": { id: "teams.fork", method: "POST", path: "/v1/teams/runs/{runId}/fork", auth: "token", since: "0.277.0", stream: null, pathParams: ["runId"], queryParams: [] },
+  "teams.export": { id: "teams.export", method: "GET", path: "/v1/teams/runs/{runId}/export", auth: "token", since: "0.277.0", stream: null, pathParams: ["runId"], queryParams: ["format"] },
+  "projects.start": { id: "projects.start", method: "POST", path: "/v1/projects/start", auth: "token", since: "0.277.0", stream: null, pathParams: [], queryParams: [] },
   "projects.list": { id: "projects.list", method: "GET", path: "/v1/projects", auth: "open", since: "0.6.90", stream: null, pathParams: [], queryParams: ["limit","status"] },
   "projects.create": { id: "projects.create", method: "POST", path: "/v1/projects", auth: "open", since: "0.6.90", stream: null, pathParams: [], queryParams: [] },
   "projects.jobBoard": { id: "projects.jobBoard", method: "GET", path: "/v1/projects/jobs", auth: "open", since: "0.6.90", stream: null, pathParams: [], queryParams: [] },
@@ -101,6 +110,9 @@ export const OPERATIONS = {
   "projects.patchJob": { id: "projects.patchJob", method: "POST", path: "/v1/projects/{projectId}/jobs/{jobId}", auth: "open", since: "0.6.90", stream: null, pathParams: ["projectId","jobId"], queryParams: [] },
   "projects.applications": { id: "projects.applications", method: "GET", path: "/v1/projects/{projectId}/jobs/{jobId}/applications", auth: "open", since: "0.6.90", stream: null, pathParams: ["projectId","jobId"], queryParams: ["reach","chatModel"] },
   "projects.recruit": { id: "projects.recruit", method: "POST", path: "/v1/projects/{projectId}/jobs/{jobId}/recruit", auth: "open", since: "0.6.90", stream: null, pathParams: ["projectId","jobId"], queryParams: [] },
+  "agents.list": { id: "agents.list", method: "GET", path: "/v1/agents", auth: "token", since: "0.277.0", stream: null, pathParams: [], queryParams: [] },
+  "agents.save": { id: "agents.save", method: "POST", path: "/v1/agents", auth: "token", since: "0.277.0", stream: null, pathParams: [], queryParams: [] },
+  "agents.delete": { id: "agents.delete", method: "DELETE", path: "/v1/agents/{agentId}", auth: "token", since: "0.277.0", stream: null, pathParams: ["agentId"], queryParams: [] },
   "agents.scorecards": { id: "agents.scorecards", method: "GET", path: "/v1/agents/scorecards", auth: "open", since: "0.6.87", stream: null, pathParams: [], queryParams: [] },
   "agents.scorecard": { id: "agents.scorecard", method: "GET", path: "/v1/agents/{agentId}/scorecard", auth: "open", since: "0.6.87", stream: null, pathParams: ["agentId"], queryParams: [] },
   "agents.rate": { id: "agents.rate", method: "POST", path: "/v1/agents/{agentId}/scorecard", auth: "open", since: "0.6.87", stream: null, pathParams: ["agentId"], queryParams: [] },
@@ -718,6 +730,56 @@ export class RoutinesApi {
 export class TeamsApi {
   private readonly rt: Runtime;
   constructor(rt: Runtime) { this.rt = rt; }
+  /** List all configured teams (built-ins + custom) and starter project templates. — Requires the gateway token. Gateway 0.277.0+. */
+  list(opts?: RequestOptions): Promise<{
+    ok: boolean;
+    teams: Array<T.AnyObject>;
+    templates?: Array<T.AnyObject>;
+  }> {
+    return this.rt.request(OPERATIONS["teams.list"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Validate and save a team (promoting inline roles to agent cards). — Requires the gateway token. Gateway 0.277.0+. */
+  save(body: T.AnyObject, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    team: T.AnyObject;
+    promotedAgents?: Array<T.AnyObject>;
+  }> {
+    return this.rt.request(OPERATIONS["teams.save"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Delete a custom team definition. — Requires the gateway token. Gateway 0.277.0+. */
+  delete(teamName: string, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    removed: boolean;
+  }> {
+    return this.rt.request(OPERATIONS["teams.delete"], { path: { teamName }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** List configured HITL webhooks and recent delivery attempts. — Requires the gateway token. Gateway 0.277.0+. */
+  listHooks(opts?: RequestOptions): Promise<{
+    ok: boolean;
+    hooks: Array<T.AnyObject>;
+    deliveries?: Array<T.AnyObject>;
+  }> {
+    return this.rt.request(OPERATIONS["teams.listHooks"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Register a webhook for away-from-desk human-in-the-loop board notifications (ask, done, failed, post). — Requires the gateway token. Gateway 0.277.0+. */
+  addHook(body: {
+    url: string;
+    name?: string;
+    events?: Array<"ask" | "done" | "failed" | "post">;
+    secret?: string;
+  }, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    hook: T.AnyObject;
+  }> {
+    return this.rt.request(OPERATIONS["teams.addHook"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Remove a registered board webhook. — Requires the gateway token. Gateway 0.277.0+. */
+  deleteHook(hookId: string, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    removed: boolean;
+  }> {
+    return this.rt.request(OPERATIONS["teams.deleteHook"], { path: { hookId }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
   /** Auto-compose a multi-agent team for a goal and preview model appointments. — Requires the gateway token. Gateway 0.276.0+. */
   compose(body: {
     goal: string;
@@ -958,12 +1020,52 @@ export class TeamsApi {
   }> {
     return this.rt.request(OPERATIONS["teams.view"], { path: { runId }, query: undefined, headers: opts?.headers, body: undefined, opts });
   }
+  /** Fork an existing board with a refined direction, carrying forward approved findings and Final Answer. — Requires the gateway token. Gateway 0.277.0+. */
+  fork(runId: string, body: {
+    request?: string;
+    goal?: string;
+    teamName?: string;
+    budget?: T.AnyObject;
+    carryFindings?: boolean;
+    client?: string;
+  }, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    runId: string;
+    parentRunId: string;
+    run?: T.AnyObject;
+    team?: T.AnyObject;
+  }> {
+    return this.rt.request(OPERATIONS["teams.fork"], { path: { runId }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Export a board as a standalone Markdown report (with numbered citations) or JSON bundle. — Requires the gateway token. Gateway 0.277.0+. */
+  export(runId: string, query?: { format?: "markdown" | "json" }, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    format: string;
+    filename: string;
+    markdown?: string;
+    data?: T.AnyObject;
+  }> {
+    return this.rt.request(OPERATIONS["teams.export"], { path: { runId }, query: query, headers: opts?.headers, body: undefined, opts });
+  }
 }
 
 /** The project record — the page a goal starts on and everything done for it. */
 export class ProjectsApi {
   private readonly rt: Runtime;
   constructor(rt: Runtime) { this.rt = rt; }
+  /** Start a long-running multi-round Project loop (Executive → Jobs → Board Runs) directly on the gateway. — Requires the gateway token. Gateway 0.277.0+. */
+  start(body: {
+    goal: string;
+    title?: string;
+    doneWhen?: string;
+    budget?: T.AnyObject;
+  }, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    projectId: string;
+    project?: T.AnyObject;
+  }> {
+    return this.rt.request(OPERATIONS["projects.start"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
   /** Projects, newest activity first, jobs counted. — Gateway 0.6.90+. */
   list(query?: { limit?: number; status?: string }, opts?: RequestOptions): Promise<{
     ok: boolean;
@@ -1056,6 +1158,28 @@ export class ProjectsApi {
 export class AgentsApi {
   private readonly rt: Runtime;
   constructor(rt: Runtime) { this.rt = rt; }
+  /** List all available agent cards (built-in pool + custom agents). — Requires the gateway token. Gateway 0.277.0+. */
+  list(opts?: RequestOptions): Promise<{
+    ok: boolean;
+    agents: Array<T.AnyObject>;
+  }> {
+    return this.rt.request(OPERATIONS["agents.list"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Create or update an agent card in the shared pool. — Requires the gateway token. Gateway 0.277.0+. */
+  save(body: T.AnyObject, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    agent: T.AnyObject;
+    agents?: Array<T.AnyObject>;
+  }> {
+    return this.rt.request(OPERATIONS["agents.save"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Delete a custom agent card from the shared pool. — Requires the gateway token. Gateway 0.277.0+. */
+  delete(agentId: string, opts?: RequestOptions): Promise<{
+    ok: boolean;
+    removed: boolean;
+  }> {
+    return this.rt.request(OPERATIONS["agents.delete"], { path: { agentId }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
   /** Every agent's scorecard. — Gateway 0.6.87+. */
   scorecards(opts?: RequestOptions): Promise<{
     ok: boolean;

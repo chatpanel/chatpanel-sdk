@@ -66,6 +66,12 @@ OPERATIONS: Dict[str, Operation] = {
     "tasks.setApprovals": Operation(id="tasks.setApprovals", method="POST", path="/v1/tasks/{taskId}/approvals", auth="token", since="0.188.0", stream=None, path_params=("taskId",), query_params=()),
     "tasks.resume": Operation(id="tasks.resume", method="POST", path="/v1/tasks/{taskId}/resume", auth="token", since="0.187.0", stream=None, path_params=("taskId",), query_params=()),
     "tasks.followUp": Operation(id="tasks.followUp", method="POST", path="/v1/tasks/{taskId}/follow-up", auth="token", since="0.228.0", stream=None, path_params=("taskId",), query_params=()),
+    "teams.list": Operation(id="teams.list", method="GET", path="/v1/teams", auth="token", since="0.277.0", stream=None, path_params=(), query_params=()),
+    "teams.save": Operation(id="teams.save", method="POST", path="/v1/teams", auth="token", since="0.277.0", stream=None, path_params=(), query_params=()),
+    "teams.delete": Operation(id="teams.delete", method="DELETE", path="/v1/teams/{teamName}", auth="token", since="0.277.0", stream=None, path_params=("teamName",), query_params=()),
+    "teams.listHooks": Operation(id="teams.listHooks", method="GET", path="/v1/teams/hooks", auth="token", since="0.277.0", stream=None, path_params=(), query_params=()),
+    "teams.addHook": Operation(id="teams.addHook", method="POST", path="/v1/teams/hooks", auth="token", since="0.277.0", stream=None, path_params=(), query_params=()),
+    "teams.deleteHook": Operation(id="teams.deleteHook", method="DELETE", path="/v1/teams/hooks/{hookId}", auth="token", since="0.277.0", stream=None, path_params=("hookId",), query_params=()),
     "teams.compose": Operation(id="teams.compose", method="POST", path="/v1/teams/compose", auth="token", since="0.276.0", stream=None, path_params=(), query_params=()),
     "teams.start": Operation(id="teams.start", method="POST", path="/v1/teams/runs/start", auth="token", since="0.276.0", stream=None, path_params=(), query_params=()),
     "teams.listRuns": Operation(id="teams.listRuns", method="GET", path="/v1/teams/runs", auth="open", since="0.6.78", stream=None, path_params=(), query_params=("limit", "team",)),
@@ -90,6 +96,9 @@ OPERATIONS: Dict[str, Operation] = {
     "teams.resume": Operation(id="teams.resume", method="POST", path="/v1/teams/runs/{runId}/resume", auth="token", since="0.276.0", stream=None, path_params=("runId",), query_params=()),
     "teams.context": Operation(id="teams.context", method="GET", path="/v1/teams/runs/{runId}/context", auth="token", since="0.276.0", stream=None, path_params=("runId",), query_params=("scope", "threadId", "max",)),
     "teams.view": Operation(id="teams.view", method="GET", path="/v1/teams/runs/{runId}/view", auth="token", since="0.276.0", stream=None, path_params=("runId",), query_params=()),
+    "teams.fork": Operation(id="teams.fork", method="POST", path="/v1/teams/runs/{runId}/fork", auth="token", since="0.277.0", stream=None, path_params=("runId",), query_params=()),
+    "teams.export": Operation(id="teams.export", method="GET", path="/v1/teams/runs/{runId}/export", auth="token", since="0.277.0", stream=None, path_params=("runId",), query_params=("format",)),
+    "projects.start": Operation(id="projects.start", method="POST", path="/v1/projects/start", auth="token", since="0.277.0", stream=None, path_params=(), query_params=()),
     "projects.list": Operation(id="projects.list", method="GET", path="/v1/projects", auth="open", since="0.6.90", stream=None, path_params=(), query_params=("limit", "status",)),
     "projects.create": Operation(id="projects.create", method="POST", path="/v1/projects", auth="open", since="0.6.90", stream=None, path_params=(), query_params=()),
     "projects.jobBoard": Operation(id="projects.jobBoard", method="GET", path="/v1/projects/jobs", auth="open", since="0.6.90", stream=None, path_params=(), query_params=()),
@@ -101,6 +110,9 @@ OPERATIONS: Dict[str, Operation] = {
     "projects.patchJob": Operation(id="projects.patchJob", method="POST", path="/v1/projects/{projectId}/jobs/{jobId}", auth="open", since="0.6.90", stream=None, path_params=("projectId", "jobId",), query_params=()),
     "projects.applications": Operation(id="projects.applications", method="GET", path="/v1/projects/{projectId}/jobs/{jobId}/applications", auth="open", since="0.6.90", stream=None, path_params=("projectId", "jobId",), query_params=("reach", "chatModel",)),
     "projects.recruit": Operation(id="projects.recruit", method="POST", path="/v1/projects/{projectId}/jobs/{jobId}/recruit", auth="open", since="0.6.90", stream=None, path_params=("projectId", "jobId",), query_params=()),
+    "agents.list": Operation(id="agents.list", method="GET", path="/v1/agents", auth="token", since="0.277.0", stream=None, path_params=(), query_params=()),
+    "agents.save": Operation(id="agents.save", method="POST", path="/v1/agents", auth="token", since="0.277.0", stream=None, path_params=(), query_params=()),
+    "agents.delete": Operation(id="agents.delete", method="DELETE", path="/v1/agents/{agentId}", auth="token", since="0.277.0", stream=None, path_params=("agentId",), query_params=()),
     "agents.scorecards": Operation(id="agents.scorecards", method="GET", path="/v1/agents/scorecards", auth="open", since="0.6.87", stream=None, path_params=(), query_params=()),
     "agents.scorecard": Operation(id="agents.scorecard", method="GET", path="/v1/agents/{agentId}/scorecard", auth="open", since="0.6.87", stream=None, path_params=("agentId",), query_params=()),
     "agents.rate": Operation(id="agents.rate", method="POST", path="/v1/agents/{agentId}/scorecard", auth="open", since="0.6.87", stream=None, path_params=("agentId",), query_params=()),
@@ -569,6 +581,30 @@ class TeamsApi:
     def __init__(self, rt: Runtime) -> None:
         self._rt = rt
 
+    def list(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """List all configured teams (built-ins + custom) and starter project templates. — Requires the gateway token. Gateway 0.277.0+."""
+        return self._rt.request(OPERATIONS["teams.list"], path={}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def save(self, body: "T.AnyObject", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Validate and save a team (promoting inline roles to agent cards). — Requires the gateway token. Gateway 0.277.0+."""
+        return self._rt.request(OPERATIONS["teams.save"], path={}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def delete(self, team_name: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Delete a custom team definition. — Requires the gateway token. Gateway 0.277.0+."""
+        return self._rt.request(OPERATIONS["teams.delete"], path={"teamName": team_name}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def list_hooks(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """List configured HITL webhooks and recent delivery attempts. — Requires the gateway token. Gateway 0.277.0+."""
+        return self._rt.request(OPERATIONS["teams.listHooks"], path={}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def add_hook(self, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Register a webhook for away-from-desk human-in-the-loop board notifications (ask, done, failed, post). — Requires the gateway token. Gateway 0.277.0+."""
+        return self._rt.request(OPERATIONS["teams.addHook"], path={}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def delete_hook(self, hook_id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Remove a registered board webhook. — Requires the gateway token. Gateway 0.277.0+."""
+        return self._rt.request(OPERATIONS["teams.deleteHook"], path={"hookId": hook_id}, query=None, headers=headers, body=None, timeout=timeout)
+
     def compose(self, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
         """Auto-compose a multi-agent team for a goal and preview model appointments. — Requires the gateway token. Gateway 0.276.0+."""
         return self._rt.request(OPERATIONS["teams.compose"], path={}, query=query, headers=headers, body=body, timeout=timeout)
@@ -665,12 +701,24 @@ class TeamsApi:
         """Pre-folded UI view model of a board run (plan, cited Final Answer, waiting asks, feed). — Requires the gateway token. Gateway 0.276.0+."""
         return self._rt.request(OPERATIONS["teams.view"], path={"runId": run_id}, query=None, headers=headers, body=None, timeout=timeout)
 
+    def fork(self, run_id: str, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Fork an existing board with a refined direction, carrying forward approved findings and Final Answer. — Requires the gateway token. Gateway 0.277.0+."""
+        return self._rt.request(OPERATIONS["teams.fork"], path={"runId": run_id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def export(self, run_id: str, query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Export a board as a standalone Markdown report (with numbered citations) or JSON bundle. — Requires the gateway token. Gateway 0.277.0+."""
+        return self._rt.request(OPERATIONS["teams.export"], path={"runId": run_id}, query=query, headers=headers, body=None, timeout=timeout)
+
 
 class ProjectsApi:
     """The project record — the page a goal starts on and everything done for it."""
 
     def __init__(self, rt: Runtime) -> None:
         self._rt = rt
+
+    def start(self, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Start a long-running multi-round Project loop (Executive → Jobs → Board Runs) directly on the gateway. — Requires the gateway token. Gateway 0.277.0+."""
+        return self._rt.request(OPERATIONS["projects.start"], path={}, query=query, headers=headers, body=body, timeout=timeout)
 
     def list(self, query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
         """Projects, newest activity first, jobs counted. — Gateway 0.6.90+."""
@@ -722,6 +770,18 @@ class AgentsApi:
 
     def __init__(self, rt: Runtime) -> None:
         self._rt = rt
+
+    def list(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """List all available agent cards (built-in pool + custom agents). — Requires the gateway token. Gateway 0.277.0+."""
+        return self._rt.request(OPERATIONS["agents.list"], path={}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def save(self, body: "T.AnyObject", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Create or update an agent card in the shared pool. — Requires the gateway token. Gateway 0.277.0+."""
+        return self._rt.request(OPERATIONS["agents.save"], path={}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def delete(self, agent_id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
+        """Delete a custom agent card from the shared pool. — Requires the gateway token. Gateway 0.277.0+."""
+        return self._rt.request(OPERATIONS["agents.delete"], path={"agentId": agent_id}, query=None, headers=headers, body=None, timeout=timeout)
 
     def scorecards(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
         """Every agent's scorecard. — Gateway 0.6.87+."""

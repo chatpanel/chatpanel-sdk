@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.276.0
+  version: 0.277.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -1543,6 +1543,150 @@ paths:
         '404': { $ref: '#/components/responses/Error' }
         '409': { $ref: '#/components/responses/Error' }
         '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/teams:
+    get:
+      operationId: teams.list
+      tags: [teams]
+      summary: List all configured teams (built-ins + custom) and starter project templates.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.277.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      responses:
+        '200':
+          description: Teams and starter templates.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, teams]
+                properties:
+                  ok: { type: boolean }
+                  teams: { type: array, items: { $ref: '#/components/schemas/AnyObject' } }
+                  templates: { type: array, items: { $ref: '#/components/schemas/AnyObject' } }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      operationId: teams.save
+      tags: [teams]
+      summary: Validate and save a team (promoting inline roles to agent cards).
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.277.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AnyObject' }
+      responses:
+        '200':
+          description: Saved team and promoted agent cards.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, team]
+                properties:
+                  ok: { type: boolean }
+                  team: { $ref: '#/components/schemas/AnyObject' }
+                  promotedAgents: { type: array, items: { $ref: '#/components/schemas/AnyObject' } }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/teams/{teamName}:
+    parameters:
+      - { name: teamName, in: path, required: true, schema: { type: string, pattern: '^[a-zA-Z0-9_-]{1,64}$' } }
+    delete:
+      operationId: teams.delete
+      tags: [teams]
+      summary: Delete a custom team definition.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.277.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      responses:
+        '200':
+          description: Removal status.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, removed]
+                properties:
+                  ok: { type: boolean }
+                  removed: { type: boolean }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/teams/hooks:
+    get:
+      operationId: teams.listHooks
+      tags: [teams]
+      summary: List configured HITL webhooks and recent delivery attempts.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.277.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      responses:
+        '200':
+          description: Webhooks and recent deliveries.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, hooks]
+                properties:
+                  ok: { type: boolean }
+                  hooks: { type: array, items: { $ref: '#/components/schemas/AnyObject' } }
+                  deliveries: { type: array, items: { $ref: '#/components/schemas/AnyObject' } }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      operationId: teams.addHook
+      tags: [teams]
+      summary: Register a webhook for away-from-desk human-in-the-loop board notifications (ask, done, failed, post).
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.277.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [url]
+              properties:
+                url: { type: string }
+                name: { type: string }
+                events: { type: array, items: { type: string, enum: [ask, done, failed, post] } }
+                secret: { type: string }
+      responses:
+        '200':
+          description: Registered webhook.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, hook]
+                properties:
+                  ok: { type: boolean }
+                  hook: { $ref: '#/components/schemas/AnyObject' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/teams/hooks/{hookId}:
+    parameters:
+      - { name: hookId, in: path, required: true, schema: { type: string, pattern: '^[a-zA-Z0-9_-]{4,64}$' } }
+    delete:
+      operationId: teams.deleteHook
+      tags: [teams]
+      summary: Remove a registered board webhook.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.277.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      responses:
+        '200':
+          description: Removal status.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, removed]
+                properties:
+                  ok: { type: boolean }
+                  removed: { type: boolean }
+        '403': { $ref: '#/components/responses/Forbidden' }
   /v1/teams/compose:
     post:
       operationId: teams.compose
@@ -2120,8 +2264,110 @@ paths:
                   view: { $ref: '#/components/schemas/AnyObject' }
         '404': { $ref: '#/components/responses/Error' }
         '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/teams/runs/{runId}/fork:
+    parameters:
+      - $ref: '#/components/parameters/RunId'
+    post:
+      operationId: teams.fork
+      tags: [teams]
+      summary: Fork an existing board with a refined direction, carrying forward approved findings and Final Answer.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.277.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                request: { type: string }
+                goal: { type: string }
+                teamName: { type: string }
+                budget: { $ref: '#/components/schemas/AnyObject' }
+                carryFindings: { type: boolean, default: true }
+                client: { type: string }
+      responses:
+        '200':
+          description: Newly forked board run.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, runId, parentRunId]
+                properties:
+                  ok: { type: boolean }
+                  runId: { type: string }
+                  parentRunId: { type: string }
+                  run: { $ref: '#/components/schemas/AnyObject' }
+                  team: { $ref: '#/components/schemas/AnyObject' }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/teams/runs/{runId}/export:
+    parameters:
+      - $ref: '#/components/parameters/RunId'
+    get:
+      operationId: teams.export
+      tags: [teams]
+      summary: Export a board as a standalone Markdown report (with numbered citations) or JSON bundle.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.277.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      parameters:
+        - { name: format, in: query, schema: { type: string, enum: [markdown, json], default: markdown } }
+      responses:
+        '200':
+          description: Exported board report.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, format, filename]
+                properties:
+                  ok: { type: boolean }
+                  format: { type: string }
+                  filename: { type: string }
+                  markdown: { type: string }
+                  data: { $ref: '#/components/schemas/AnyObject' }
+        '404': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
 
   # ------------------------------------------------------------------ projects
+  /v1/projects/start:
+    post:
+      operationId: projects.start
+      tags: [projects]
+      summary: Start a long-running multi-round Project loop (Executive → Jobs → Board Runs) directly on the gateway.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.277.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [goal]
+              properties:
+                goal: { type: string }
+                title: { type: string }
+                doneWhen: { type: string }
+                budget: { $ref: '#/components/schemas/AnyObject' }
+      responses:
+        '200':
+          description: Started project.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, projectId]
+                properties:
+                  ok: { type: boolean }
+                  projectId: { type: string }
+                  project: { $ref: '#/components/schemas/AnyObject' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
   /v1/projects:
     get:
       operationId: projects.list
@@ -2336,6 +2582,74 @@ paths:
         '404': { $ref: '#/components/responses/Error' }
 
   # ------------------------------------------------------------------ agents / engines
+  /v1/agents:
+    get:
+      operationId: agents.list
+      tags: [agents]
+      summary: List all available agent cards (built-in pool + custom agents).
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.277.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      responses:
+        '200':
+          description: Agent pool.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, agents]
+                properties:
+                  ok: { type: boolean }
+                  agents: { type: array, items: { $ref: '#/components/schemas/AnyObject' } }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      operationId: agents.save
+      tags: [agents]
+      summary: Create or update an agent card in the shared pool.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.277.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AnyObject' }
+      responses:
+        '200':
+          description: Saved agent card.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, agent]
+                properties:
+                  ok: { type: boolean }
+                  agent: { $ref: '#/components/schemas/AnyObject' }
+                  agents: { type: array, items: { $ref: '#/components/schemas/AnyObject' } }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/agents/{agentId}:
+    parameters:
+      - { name: agentId, in: path, required: true, schema: { type: string, maxLength: 120 } }
+    delete:
+      operationId: agents.delete
+      tags: [agents]
+      summary: Delete a custom agent card from the shared pool.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.277.0'
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      responses:
+        '200':
+          description: Removal status.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, removed]
+                properties:
+                  ok: { type: boolean }
+                  removed: { type: boolean }
+        '403': { $ref: '#/components/responses/Forbidden' }
   /v1/agents/scorecards:
     get:
       operationId: agents.scorecards

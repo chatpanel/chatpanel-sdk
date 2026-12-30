@@ -173,6 +173,17 @@ export class BoardRun {
     return this.teams.resume(this.id, body, opts);
   }
 
+  /** Fork this Board with a refined direction (carrying approved findings & Final Answer forward). */
+  async fork(body: { request?: string; goal?: string; teamName?: string; budget?: Record<string, unknown>; carryFindings?: boolean; client?: string }, opts?: RequestOptions) {
+    const res = await this.teams.fork(this.id, body, opts);
+    return new BoardRun(this.teams, res.runId);
+  }
+
+  /** Export this Board as a standalone Markdown report (with numbered sources) or JSON bundle. */
+  export(query?: { format?: 'markdown' | 'json' }, opts?: RequestOptions) {
+    return this.teams.export(this.id, query, opts);
+  }
+
   /** Request that a live run stop cleanly. */
   stop(opts?: RequestOptions) {
     return this.teams.stopRun(this.id, opts);

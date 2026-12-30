@@ -32,9 +32,11 @@ class TestOrchestrate(unittest.TestCase):
             "POST /v1/teams/runs/run_py1/threads/th_ans/reply": json_reply(200, {
                 "ok": True, "run": {"id": "run_py1"}, "reply": "PCM pad works best.", "by": "researcher",
             }),
+            "POST /v1/teams/runs/run_py1/fork": json_reply(200, {"ok": True, "runId": "run_py2", "parentRunId": "run_py1"}),
+            "GET /v1/teams/runs/run_py1/export": json_reply(200, {"ok": True, "format": "markdown", "filename": "run_py1.md", "markdown": "# Report\n"}),
         }
 
-        with ScriptedGateway(routes, version="0.276.0") as gw:
+        with ScriptedGateway(routes, version="0.277.0") as gw:
             cp = ChatPanel(base_url=gw.url, token="tok_py")
             run = cp.teams.launch({"goal": "Find passive cooling"})
             self.assertEqual(run.id, "run_py1")
@@ -56,6 +58,12 @@ class TestOrchestrate(unittest.TestCase):
             rep = run.reply("th_ans", "Passive conduction only?")
             self.assertEqual(rep["by"], "researcher")
             self.assertIn("PCM pad", rep["reply"])
+
+            forked = run.fork("Compare aluminum vs PCM")
+            self.assertEqual(forked.id, "run_py2")
+
+            exp = run.export(format="markdown")
+            self.assertEqual(exp["filename"], "run_py1.md")
 
 
 if __name__ == "__main__":

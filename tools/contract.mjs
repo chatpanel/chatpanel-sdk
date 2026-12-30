@@ -128,6 +128,10 @@ if (!existsSync(join(GATEWAY, 'src', 'server.js'))) {
     // The Context API (0.147.0): one family under /v1/context/, src/context.js decides the sub-route.
     ['/v1/context/providers', /pathname\.startsWith\('\/v1\/context\/'\)/.test(src)],
     ['/v1/context/profiles', /pathname\.startsWith\('\/v1\/context\/'\)/.test(src)],
+    // Agents & Teams CRUD + HITL webhooks (0.277.0).
+    ['/v1/agents/{agentId}', /\/v1\\\/agents\\\/\(\[a-zA-Z0-9_\.:@\+-\]\{1,120\}\)\$/.test(src)],
+    ['/v1/teams/{teamName}', /\/v1\\\/teams\\\/\(\[a-zA-Z0-9_-\]\{1,64\}\)\$/.test(src)],
+    ['/v1/teams/hooks/{hookId}', /\/v1\\\/teams\\\/hooks\\\/\(\[a-zA-Z0-9_-\]\{4,64\}\)\$/.test(src)],
   ];
   console.log(`contract: gateway ${GATEWAY} — ${literal.size} literal routes, ${regexRoutes.filter(([, on]) => on).length} regex families`);
   for (const p of literal) {

@@ -172,6 +172,28 @@ class BoardRun:
         body = {"client": client} if client else {}
         return self._teams.resume(self.id, body, **kwargs)
 
+    def fork(
+        self,
+        request: str,
+        *,
+        team_name: Optional[str] = None,
+        carry_findings: bool = True,
+        client: Optional[str] = None,
+        **kwargs: Any,
+    ) -> "BoardRun":
+        """Fork this Board with a refined direction and return a new ``BoardRun`` handle."""
+        body: Dict[str, Any] = {"request": request, "carryFindings": carry_findings}
+        if team_name:
+            body["teamName"] = team_name
+        if client:
+            body["client"] = client
+        res = self._teams.fork(self.id, body, **kwargs)
+        return BoardRun(self._teams, res["runId"])
+
+    def export(self, *, format: str = "markdown", **kwargs: Any) -> Dict[str, Any]:
+        """Export this Board as a standalone Markdown report or JSON bundle."""
+        return self._teams.export(self.id, {"format": format}, **kwargs)
+
     def stop(self, **kwargs: Any) -> Dict[str, Any]:
         return self._teams.stop_run(self.id, **kwargs)
 

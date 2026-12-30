@@ -35,7 +35,9 @@ describe('teams.launch & BoardRun orchestration helper', () => {
         by: 'researcher',
       }),
       'POST /v1/teams/runs/run_sdk1/resume': json(200, { ok: true, runId: 'run_sdk1', run: { id: 'run_sdk1', status: 'running' } }),
-    }, { version: '0.276.0' });
+      'POST /v1/teams/runs/run_sdk1/fork': json(200, { ok: true, runId: 'run_sdk2', parentRunId: 'run_sdk1' }),
+      'GET /v1/teams/runs/run_sdk1/export': json(200, { ok: true, format: 'markdown', filename: 'run_sdk1.md', markdown: '# Compare cooling pads\n' }),
+    }, { version: '0.277.0' });
 
     try {
       const cp = new ChatPanel({ baseUrl: gw.url, token: 'tok_test' });
@@ -69,6 +71,13 @@ describe('teams.launch & BoardRun orchestration helper', () => {
 
       const resumed = await cp.teams.attach('run_sdk1').resume();
       assert.equal(resumed.ok, true);
+
+      const forked = await run.fork({ request: 'Compare travel weight' });
+      assert.equal(forked.id, 'run_sdk2');
+
+      const exported = await run.export({ format: 'markdown' });
+      assert.equal(exported.filename, 'run_sdk1.md');
+      assert.match(exported.markdown, /Compare cooling pads/);
     } finally {
       await gw.close();
     }
