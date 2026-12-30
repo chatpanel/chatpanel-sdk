@@ -2781,3 +2781,68 @@ class McpCallResponse(TypedDict, total=False):
     signIn: NotRequired[Dict[str, Any]]
 
 
+class TeamQuorum(TypedDict, total=False):
+    """Consensus configuration for quorum-pattern teams."""
+    mode: NotRequired[Literal["majority", "unanimous", "judge"]]
+    threshold: NotRequired[int]
+
+
+class TeamLoop(TypedDict, total=False):
+    """Bounded maker-checker critique loop settings."""
+    maxRounds: NotRequired[int]
+    targetRole: NotRequired[str]
+    reviewerRole: NotRequired[str]
+
+
+class TeamWorkspace(TypedDict, total=False):
+    """Shared Knowledge Bases, Binders, and automatic output publishing settings for a team."""
+    kbIds: NotRequired[List[str]]
+    binderIds: NotRequired[List[str]]
+    autoSaveNote: NotRequired[bool]
+    outputBinderId: NotRequired[str]
+    outputBinderTitle: NotRequired[str]
+
+
+class TeamRoleContext(TypedDict, total=False):
+    """Scoped Knowledge Bases and Binders attached to a specific role node."""
+    kbIds: NotRequired[List[str]]
+    binderIds: NotRequired[List[str]]
+
+
+class TeamRole(TypedDict, total=False):
+    """TeamRole"""
+    id: str
+    name: NotRequired[str]
+    mode: NotRequired[Literal["model", "subagent", "recipe", "team"]]
+    prefer: NotRequired[Literal["cheap", "balanced", "strong"]]
+    model: NotRequired[str]
+    agent: NotRequired[str]
+    recipe: NotRequired[str]
+    subteam: NotRequired[str]
+    prompt: NotRequired[str]
+    output: NotRequired[str]  # Concise expected deliverable handed off by this role.
+    grants: NotRequired[List[str]]
+    dependsOn: NotRequired[List[str]]
+    listen: NotRequired[List[Literal["mention", "finding", "draft", "question", "decision", "revision_requested"]]]  # Board events that wake this role asynchronously (event-driven blackboard).
+    maxRuns: NotRequired[int]
+    context: NotRequired["TeamRoleContext"]
+
+
+class TeamDefinition(TypedDict, total=False):
+    """TeamDefinition"""
+    name: str
+    description: NotRequired[str]
+    pattern: NotRequired[Literal["dag", "quorum", "event", "loop", "router", "hierarchy"]]  # Orchestration topology pattern.
+    plan: NotRequired[Literal["fixed", "planner"]]
+    merge: NotRequired[Literal["judge", "converge", "concat", "first"]]
+    judge: NotRequired[str]
+    quorum: NotRequired["TeamQuorum"]
+    loop: NotRequired["TeamLoop"]
+    workspace: NotRequired["TeamWorkspace"]
+    roles: List["TeamRole"]
+    budget: "AnyObject"
+    enabled: NotRequired[bool]
+    builtin: NotRequired[bool]
+    createdAt: NotRequired[float]
+
+

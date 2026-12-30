@@ -4242,3 +4242,71 @@ export interface McpCallResponse {
   };
 }
 
+/** Consensus configuration for quorum-pattern teams. */
+export interface TeamQuorum {
+  mode?: "majority" | "unanimous" | "judge";
+  threshold?: number;
+}
+
+/** Bounded maker-checker critique loop settings. */
+export interface TeamLoop {
+  maxRounds?: number;
+  targetRole?: string;
+  reviewerRole?: string;
+}
+
+/** Shared Knowledge Bases, Binders, and automatic output publishing settings for a team. */
+export interface TeamWorkspace {
+  kbIds?: Array<string>;
+  binderIds?: Array<string>;
+  autoSaveNote?: boolean;
+  outputBinderId?: string;
+  outputBinderTitle?: string;
+}
+
+/** Scoped Knowledge Bases and Binders attached to a specific role node. */
+export interface TeamRoleContext {
+  kbIds?: Array<string>;
+  binderIds?: Array<string>;
+}
+
+export interface TeamRole {
+  id: string;
+  name?: string;
+  mode?: "model" | "subagent" | "recipe" | "team";
+  prefer?: "cheap" | "balanced" | "strong";
+  model?: string;
+  agent?: string;
+  recipe?: string;
+  subteam?: string;
+  prompt?: string;
+  /** Concise expected deliverable handed off by this role. */
+  output?: string;
+  grants?: Array<string>;
+  dependsOn?: Array<string>;
+  /** Board events that wake this role asynchronously (event-driven blackboard). */
+  listen?: Array<"mention" | "finding" | "draft" | "question" | "decision" | "revision_requested">;
+  maxRuns?: number;
+  context?: TeamRoleContext;
+  [key: string]: unknown;
+}
+
+export interface TeamDefinition {
+  name: string;
+  description?: string;
+  /** Orchestration topology pattern. */
+  pattern?: "dag" | "quorum" | "event" | "loop" | "router" | "hierarchy";
+  plan?: "fixed" | "planner";
+  merge?: "judge" | "converge" | "concat" | "first";
+  judge?: string;
+  quorum?: TeamQuorum;
+  loop?: TeamLoop;
+  workspace?: TeamWorkspace;
+  roles: Array<TeamRole>;
+  budget: AnyObject;
+  enabled?: boolean;
+  builtin?: boolean;
+  createdAt?: number;
+  [key: string]: unknown;
+}
+
