@@ -1487,6 +1487,8 @@ export interface ContextRequest {
   limit?: number;
   deadline_ms?: number;
   rerank?: boolean;
+  /** When set to fast/strict/formal, attaches a cryptographic Evidence Manifest and provider completeness certificate. */
+  verify?: "off" | "fast" | "strict" | "formal";
 }
 
 export interface ContextChunk {
@@ -1533,6 +1535,7 @@ export interface ContextResponse {
   };
   reranked?: boolean;
   ms?: number;
+  certificate?: VerificationCertificate;
 }
 
 export interface CloudProfileList {
@@ -2592,6 +2595,12 @@ export interface KbResearchRequest {
   earlier?: string;
   /** Only these documents. */
   docs?: Array<string>;
+  /** Formal verification tier for the researched passages and optional summary. */
+  verify?: "off" | "fast" | "strict" | "formal";
+  /** When true with `model`, produces and formally verifies a Proof-Carrying Summary. */
+  summarize?: boolean;
+  /** Effective date (YYYY-MM-DD) for standing checks. */
+  asOf?: string;
 }
 
 export interface KbResearchResponse {
@@ -2634,6 +2643,10 @@ export interface KbResearchResponse {
   };
   /** How it was searched, in words. */
   how?: string;
+  /** Verified summary prose when `summarize: true` was requested. */
+  summary?: string;
+  verification?: VerifyResponse;
+  certificate?: VerificationCertificate;
   frame?: {
     whole?: boolean;
     docs?: Array<string>;
@@ -4308,5 +4321,135 @@ export interface TeamDefinition {
   builtin?: boolean;
   createdAt?: number;
   [key: string]: unknown;
+}
+
+export interface VerifyRequest {
+  action?: "verify" | "check_certificate";
+  mode?: "off" | "fast" | "strict" | "formal";
+  summary?: string;
+  question?: string;
+  claims?: Array<{
+    [key: string]: unknown;
+  }>;
+  passages?: Array<{
+    [key: string]: unknown;
+  }>;
+  docs?: Array<{
+    [key: string]: unknown;
+  }>;
+  rules?: Array<{
+    [key: string]: unknown;
+  }>;
+  facts?: Array<{
+    [key: string]: unknown;
+  }>;
+  datalogRules?: Array<{
+    [key: string]: unknown;
+  }>;
+  bindings?: {
+    [key: string]: unknown;
+  };
+  kb?: string;
+  contextId?: string;
+  model?: string;
+  asOf?: string;
+  conformalAlpha?: 0.01 | 0.05 | 0.1;
+  layers?: {
+    [key: string]: boolean;
+  };
+  closedOrDenied?: Array<{
+    [key: string]: unknown;
+  }>;
+  hiddenRefs?: Array<{
+    [key: string]: unknown;
+  }>;
+  complete?: boolean;
+  sign?: boolean;
+  playground?: boolean;
+  certificate?: VerificationCertificate;
+  evidence?: Array<{
+    [key: string]: unknown;
+  }>;
+  [key: string]: unknown;
+}
+
+export interface VerificationCertificate {
+  version: number;
+  mode?: "off" | "fast" | "strict" | "formal";
+  verdict: "verified" | "provisional" | "issues_found" | "unverified" | "skipped";
+  completeness: "complete" | "bounded" | "partial";
+  manifestHash?: string;
+  merkleRoot?: string;
+  queryHash?: string;
+  counts?: {
+    [key: string]: number;
+  };
+  scope?: {
+    [key: string]: unknown;
+  };
+  standing?: {
+    [key: string]: unknown;
+  };
+  nonInterference?: {
+    [key: string]: unknown;
+  };
+  issuedAt?: number;
+  signature?: {
+    alg?: string;
+    keyId?: string;
+    value?: string;
+  };
+  [key: string]: unknown;
+}
+
+export interface VerifyResponse {
+  ok?: boolean;
+  mode?: "off" | "fast" | "strict" | "formal";
+  summary?: string;
+  claims?: Array<{
+    [key: string]: unknown;
+  }>;
+  conflicts?: Array<{
+    [key: string]: unknown;
+  }>;
+  evidence?: Array<{
+    [key: string]: unknown;
+  }>;
+  smtLib2?: string;
+  certificate?: VerificationCertificate;
+  note?: string;
+  quotaExceeded?: boolean;
+  quota?: {
+    [key: string]: unknown;
+  };
+  signature?: {
+    [key: string]: unknown;
+  };
+  drift?: {
+    [key: string]: unknown;
+  };
+  valid?: boolean;
+  [key: string]: unknown;
+}
+
+export interface VerifyUsageResponse {
+  ok: boolean;
+  plan: "free" | "pro" | "team";
+  usage: {
+    [key: string]: unknown;
+  };
+  quota: {
+    [key: string]: unknown;
+  };
+  config: {
+    [key: string]: unknown;
+  };
+}
+
+export interface VerifyPresetsResponse {
+  ok: boolean;
+  presets: Array<{
+    [key: string]: unknown;
+  }>;
 }
 

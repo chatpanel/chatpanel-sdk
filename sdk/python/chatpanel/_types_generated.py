@@ -944,6 +944,7 @@ class ContextRequest(TypedDict, total=False):
     limit: NotRequired[int]
     deadline_ms: NotRequired[int]
     rerank: NotRequired[bool]
+    verify: NotRequired[Literal["off", "fast", "strict", "formal"]]  # When set to fast/strict/formal, attaches a cryptographic Evidence Manifest and provider completeness certificate.
 
 
 class ContextChunk(TypedDict, total=False):
@@ -968,6 +969,7 @@ class ContextResponse(TypedDict, total=False):
     providers: Dict[str, Dict[str, Any]]
     reranked: NotRequired[bool]
     ms: NotRequired[float]
+    certificate: NotRequired["VerificationCertificate"]
 
 
 class CloudProfileList(TypedDict, total=False):
@@ -1635,6 +1637,9 @@ class KbResearchRequest(TypedDict, total=False):
     previous: NotRequired[Dict[str, Any]]  # The previous response's `frame`, for a follow-up.
     earlier: NotRequired[str]  # What the person asked before this: a message that only points back ("are you sure?", "why did we miss it?") is searched as that question. One with a subject of its own is not.
     docs: NotRequired[List[str]]  # Only these documents.
+    verify: NotRequired[Literal["off", "fast", "strict", "formal"]]  # Formal verification tier for the researched passages and optional summary.
+    summarize: NotRequired[bool]  # When true with `model`, produces and formally verifies a Proof-Carrying Summary.
+    asOf: NotRequired[str]  # Effective date (YYYY-MM-DD) for standing checks.
 
 
 class KbResearchResponse(TypedDict, total=False):
@@ -1647,6 +1652,9 @@ class KbResearchResponse(TypedDict, total=False):
     rounds: int
     ask: NotRequired[Dict[str, Any]]  # The question for the person, when the hits split evenly across documents.
     how: NotRequired[str]  # How it was searched, in words.
+    summary: NotRequired[str]  # Verified summary prose when `summarize: true` was requested.
+    verification: NotRequired["VerifyResponse"]
+    certificate: NotRequired["VerificationCertificate"]
     frame: NotRequired[Dict[str, Any]]
     setOut: NotRequired[Dict[str, Any]]  # Asked for ALL of something ("how many zones are there", "list all permit types"): the one place in the documents that establishes it (events kb-setout.js). `n` and `marks` are its list counted by code, given only when the rows are certain — a name and its short mark each, under a heading. To find every form the documents write of each mark, pass `marks` as `count` to the search. The list is what the documents set out: forms that exist only on a map or in a register outside them are not in it.
     family: NotRequired[Dict[str, Any]]  # The table family read for the question, as data (events kb-research.js readFamily): when the answer is a row of one kind of table repeated per schedule — the same title line, or with none the same columns — every such table in the document, in page order, each schedule with its name (its lead-in lines), page and citation, and only the rows the question names (`rowsOnly`). Identical rows are one group whose `also` names every other schedule they serve. Complete even when the block had room for only some of it. Null when the question asked of no such family.
@@ -2844,5 +2852,83 @@ class TeamDefinition(TypedDict, total=False):
     enabled: NotRequired[bool]
     builtin: NotRequired[bool]
     createdAt: NotRequired[float]
+
+
+class VerifyRequest(TypedDict, total=False):
+    """VerifyRequest"""
+    action: NotRequired[Literal["verify", "check_certificate"]]
+    mode: NotRequired[Literal["off", "fast", "strict", "formal"]]
+    summary: NotRequired[str]
+    question: NotRequired[str]
+    claims: NotRequired[List[Dict[str, Any]]]
+    passages: NotRequired[List[Dict[str, Any]]]
+    docs: NotRequired[List[Dict[str, Any]]]
+    rules: NotRequired[List[Dict[str, Any]]]
+    facts: NotRequired[List[Dict[str, Any]]]
+    datalogRules: NotRequired[List[Dict[str, Any]]]
+    bindings: NotRequired[Dict[str, Any]]
+    kb: NotRequired[str]
+    contextId: NotRequired[str]
+    model: NotRequired[str]
+    asOf: NotRequired[str]
+    conformalAlpha: NotRequired[Literal[0.01, 0.05, 0.1]]
+    layers: NotRequired[Dict[str, bool]]
+    closedOrDenied: NotRequired[List[Dict[str, Any]]]
+    hiddenRefs: NotRequired[List[Dict[str, Any]]]
+    complete: NotRequired[bool]
+    sign: NotRequired[bool]
+    playground: NotRequired[bool]
+    certificate: NotRequired["VerificationCertificate"]
+    evidence: NotRequired[List[Dict[str, Any]]]
+
+
+class VerificationCertificate(TypedDict, total=False):
+    """VerificationCertificate"""
+    version: int
+    mode: NotRequired[Literal["off", "fast", "strict", "formal"]]
+    verdict: Literal["verified", "provisional", "issues_found", "unverified", "skipped"]
+    completeness: Literal["complete", "bounded", "partial"]
+    manifestHash: NotRequired[str]
+    merkleRoot: NotRequired[str]
+    queryHash: NotRequired[str]
+    counts: NotRequired[Dict[str, int]]
+    scope: NotRequired[Dict[str, Any]]
+    standing: NotRequired[Dict[str, Any]]
+    nonInterference: NotRequired[Dict[str, Any]]
+    issuedAt: NotRequired[int]
+    signature: NotRequired[Dict[str, Any]]
+
+
+class VerifyResponse(TypedDict, total=False):
+    """VerifyResponse"""
+    ok: NotRequired[bool]
+    mode: NotRequired[Literal["off", "fast", "strict", "formal"]]
+    summary: NotRequired[str]
+    claims: NotRequired[List[Dict[str, Any]]]
+    conflicts: NotRequired[List[Dict[str, Any]]]
+    evidence: NotRequired[List[Dict[str, Any]]]
+    smtLib2: NotRequired[str]
+    certificate: NotRequired["VerificationCertificate"]
+    note: NotRequired[str]
+    quotaExceeded: NotRequired[bool]
+    quota: NotRequired[Dict[str, Any]]
+    signature: NotRequired[Dict[str, Any]]
+    drift: NotRequired[Dict[str, Any]]
+    valid: NotRequired[bool]
+
+
+class VerifyUsageResponse(TypedDict, total=False):
+    """VerifyUsageResponse"""
+    ok: bool
+    plan: Literal["free", "pro", "team"]
+    usage: Dict[str, Any]
+    quota: Dict[str, Any]
+    config: Dict[str, Any]
+
+
+class VerifyPresetsResponse(TypedDict, total=False):
+    """VerifyPresetsResponse"""
+    ok: bool
+    presets: List[Dict[str, Any]]
 
 

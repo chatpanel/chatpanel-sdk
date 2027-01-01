@@ -159,6 +159,10 @@ export const OPERATIONS = {
   "knowledge.outline": { id: "knowledge.outline", method: "GET", path: "/v1/kb/{id}/outline", auth: "open", since: "0.101.0", stream: null, pathParams: ["id"], queryParams: ["doc"] },
   "knowledge.search": { id: "knowledge.search", method: "POST", path: "/v1/kb/{id}/search", auth: "open", since: "0.101.0", stream: null, pathParams: ["id"], queryParams: [] },
   "knowledge.research": { id: "knowledge.research", method: "POST", path: "/v1/kb/{id}/research", auth: "open", since: "0.101.0", stream: null, pathParams: ["id"], queryParams: [] },
+  "knowledge.verify": { id: "knowledge.verify", method: "POST", path: "/v1/kb/{id}/verify", auth: "open", since: "0.291.0", stream: null, pathParams: ["id"], queryParams: [] },
+  "verify.run": { id: "verify.run", method: "POST", path: "/v1/verify", auth: "open", since: "0.291.0", stream: null, pathParams: [], queryParams: [] },
+  "verify.usage": { id: "verify.usage", method: "GET", path: "/v1/verify/usage", auth: "open", since: "0.291.0", stream: null, pathParams: [], queryParams: [] },
+  "verify.presets": { id: "verify.presets", method: "GET", path: "/v1/verify/presets", auth: "open", since: "0.291.0", stream: null, pathParams: [], queryParams: [] },
   "knowledge.extract": { id: "knowledge.extract", method: "POST", path: "/v1/kb/{id}/extract", auth: "open", since: "0.199.0", stream: "sse-when-stream", pathParams: ["id"], queryParams: [] },
   "knowledge.pictures": { id: "knowledge.pictures", method: "POST", path: "/v1/kb/{id}/pictures", auth: "token", since: "0.201.0", stream: null, pathParams: ["id"], queryParams: [] },
   "knowledge.versions": { id: "knowledge.versions", method: "GET", path: "/v1/kb/{id}/versions", auth: "open", since: "0.203.0", stream: null, pathParams: ["id"], queryParams: ["asOf"] },
@@ -232,6 +236,7 @@ export const OPERATIONS = {
   "contexts.resources": { id: "contexts.resources", method: "POST", path: "/v1/contexts/{contextId}/resources", auth: "token", since: "0.156.0", stream: null, pathParams: ["contextId"], queryParams: [] },
   "contexts.people": { id: "contexts.people", method: "POST", path: "/v1/contexts/{contextId}/people", auth: "token", since: "0.156.0", stream: null, pathParams: ["contextId"], queryParams: [] },
   "contexts.scope": { id: "contexts.scope", method: "GET", path: "/v1/contexts/{contextId}/scope", auth: "token", since: "0.141.0", stream: null, pathParams: ["contextId"], queryParams: [] },
+  "contexts.verify": { id: "contexts.verify", method: "POST", path: "/v1/contexts/{contextId}/verify", auth: "token", since: "0.291.0", stream: null, pathParams: ["contextId"], queryParams: [] },
   "fusions.list": { id: "fusions.list", method: "GET", path: "/v1/fusions", auth: "open", since: "0.33.0", stream: null, pathParams: [], queryParams: [] },
   "browser.status": { id: "browser.status", method: "GET", path: "/v1/browser", auth: "token", since: "0.59.0", stream: null, pathParams: [], queryParams: [] },
   "browser.call": { id: "browser.call", method: "POST", path: "/v1/browser/call", auth: "token", since: "0.59.0", stream: null, pathParams: [], queryParams: [] },
@@ -1533,6 +1538,10 @@ export class KnowledgeApi {
   research(id: string, body: T.KbResearchRequest, opts?: RequestOptions): Promise<T.KbResearchResponse> {
     return this.rt.request(OPERATIONS["knowledge.research"], { path: { id }, query: undefined, headers: opts?.headers, body: body, opts });
   }
+  /** Formally verify a summary, claims, expressions, or rules against a knowledge base — or re-verify a certificate for drift. Runs Chap's tiered formal verification pipeline (`fast`, `strict`, `formal`) against the passages, document standing, struck-text rules, and policy of base `{id}`. Pass `action: "check_certificate"` to verify a previously issued certificate's signature and check whether any backing passage has drifted or been superseded. — Gateway 0.291.0+. */
+  verify(id: string, body: T.VerifyRequest, opts?: RequestOptions): Promise<T.VerifyResponse> {
+    return this.rt.request(OPERATIONS["knowledge.verify"], { path: { id }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
   /** A JSON Schema filled from a base — every value with the words that state it and where they are. Each field of the schema is searched, read by `model` (TOKEN-GATED: the reading runs on this gateway's own chat route) and checked in code: the quote is in the passage it cites, the value is in the quote, its type, choices and bounds hold, and the words are not struck or repealed. A second look then asks whether the quote is about the field at all. What fails comes back in `rejected` with the reason. Every field ends in one `state`; a field the documents do not answer is `not_stated`, never a guess, and two values for one case are a `conflict`, both returned. A quote that stands is evidence, not proof: check what matters. A number the documents state as a rule in words ("85% of the base", "the average of its neighbours") is never put among the values: it comes back in `rules`, cited the same way (gateway 0.261.0+). Asked for a case (a district, a plan, a model), the parts of the documents written for others only are set aside first and named in `reach`; a value that holds on a condition says it in `when` (0.262.0+). A field nothing answered is looked for again where the model points (`seek`); `more: true` says its passages ran out while they were still giving values. With no `model` the answer is the map — the passages where each field is answered, no model called. One call takes 60 fields and about four minutes; `next` names the rest, for `only`. With `stream: true` (gateway 0.210.0+) the answer is `text/event-stream`: a `step` frame as each stage of a field begins and ends, a `field` frame when one is done, then `done` with the report. An older gateway ignores `stream` and answers with JSON, so check its version first. — Gateway 0.199.0+. */
   extract(id: string, body: T.KbExtractRequest, opts?: RequestOptions): Promise<T.KbExtractResponse> {
     return this.rt.request(OPERATIONS["knowledge.extract"], { path: { id }, query: undefined, headers: opts?.headers, body: body, opts });
@@ -1688,6 +1697,24 @@ export class KnowledgeApi {
   /** Show a document, a kept folder or the base's own folder in the file manager of the computer the gateway runs on. Ids in, never a path: the gateway resolves the path from the base's own records and opens Finder / Explorer / the Linux file manager without a shell. A LOCAL action — the owner's client on this computer only (403 without the token, 501 `local_only` from a linked device or a remote gateway's members, 403 `confined` under `--confined`); a team base has nothing on disk (409 `not_on_disk`); a file moved since the last sync is 410 `gone`. — Requires the gateway token. Gateway 0.147.0+. */
   reveal(id: string, body: T.KbRevealRequest, opts?: RequestOptions): Promise<T.KbRevealResponse> {
     return this.rt.request(OPERATIONS["knowledge.reveal"], { path: { id }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+}
+
+/** Formal verification for knowledge base and binder search & summaries — Proof-Carrying Summaries, Merkle evidence manifests, temporal standing & completeness certificates, unit-checked computation, SMT-lite/Datalog rules, calibrated NLI, quotas, and playground presets (docs/formal-verification.md). */
+export class VerifyApi {
+  private readonly rt: Runtime;
+  constructor(rt: Runtime) { this.rt = rt; }
+  /** Verify a summary or claims against inline passages, a knowledge base, or a binder — or re-verify a certificate. General-purpose formal verification primitive (hub docs/formal-verification.md). Supports `mode: "fast" | "strict" | "formal"`, Proof-Carrying Summaries, Merkle evidence manifests, typed math/unit checks, SMT-lite constraint entailment & UNSAT conflict cores, Defeasible Datalog proof trees, local ONNX NLI with split-conformal abstention, and certificate drift checks. Set `playground: true` for unlimited interactive trials. — Gateway 0.291.0+. */
+  run(body: T.VerifyRequest, opts?: RequestOptions): Promise<T.VerifyResponse> {
+    return this.rt.request(OPERATIONS["verify.run"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Current plan, daily verification counts, remaining Free/Pro quota, and active verification settings. — Gateway 0.291.0+. */
+  usage(opts?: RequestOptions): Promise<T.VerifyUsageResponse> {
+    return this.rt.request(OPERATIONS["verify.usage"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Built-in interactive Verification Playground presets (zoning SMT, financial math, struck ordinance, binder Datalog). — Gateway 0.291.0+. */
+  presets(opts?: RequestOptions): Promise<T.VerifyPresetsResponse> {
+    return this.rt.request(OPERATIONS["verify.presets"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
   }
 }
 
@@ -1996,6 +2023,10 @@ export class ContextsApi {
   }> {
     return this.rt.request(OPERATIONS["contexts.scope"], { path: { contextId }, query: undefined, headers: opts?.headers, body: undefined, opts });
   }
+  /** Formally verify a summary or claims within a Binder's authorized members and refs. Enforces Binder authorization (`contextAllows`), collects accessible member records and KB refs, explicitly records locked/closed/unreachable refs in the completeness certificate, and checks hidden-ref non-interference before returning the Proof-Carrying Summary. — Requires the gateway token. Gateway 0.291.0+. */
+  verify(contextId: string, body: T.VerifyRequest, opts?: RequestOptions): Promise<T.VerifyResponse> {
+    return this.rt.request(OPERATIONS["contexts.verify"], { path: { contextId }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
 }
 
 /** Several models as one — union, draft + target, fallback. */
@@ -2140,6 +2171,7 @@ export function buildApi(rt: Runtime) {
     runtime: new RuntimeApi(rt),
     retrieval: new RetrievalApi(rt),
     knowledge: new KnowledgeApi(rt),
+    verify: new VerifyApi(rt),
     context: new ContextApi(rt),
     destinations: new DestinationsApi(rt),
     engines: new EnginesApi(rt),

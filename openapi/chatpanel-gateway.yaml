@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.281.0
+  version: 0.291.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -121,6 +121,8 @@ tags:
     description: The Context API — one search across every knowledge provider at once (this gateway's bases, team bases replicated from a bucket, the web search, a cloud knowledge base the person brought, other ChatPanel gateways), ranked across sources and packed to a token budget; a remote provider is asked only with the redacted query.
   - name: knowledge
     description: Knowledge bases — the user's documents (PDFs, office files, folders, pages) indexed on this machine and searched by words, meaning and graph; researched by the harness loop; annotated over time (docs/knowledge-base.md).
+  - name: verify
+    description: Formal verification for knowledge base and binder search & summaries — Proof-Carrying Summaries, Merkle evidence manifests, temporal standing & completeness certificates, unit-checked computation, SMT-lite/Datalog rules, calibrated NLI, quotas, and playground presets (docs/formal-verification.md).
   - name: runtime
     description: What runs processes for the user and how — the process sandbox (through the bridge), the container engine on this machine, and the services the gateway runs for the user (docs/sandboxing.md S1).
   - name: browser
@@ -4029,6 +4031,86 @@ paths:
           description: '`model` from a caller without the token (`forbidden`).'
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
         '404': { $ref: '#/components/responses/Error' }
+  /v1/kb/{id}/verify:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' }, description: The base id. }
+    post:
+      operationId: knowledge.verify
+      tags: [knowledge, verify]
+      summary: Formally verify a summary, claims, expressions, or rules against a knowledge base — or re-verify a certificate for drift.
+      description: |
+        Runs Chap's tiered formal verification pipeline (`fast`, `strict`, `formal`) against the
+        passages, document standing, struck-text rules, and policy of base `{id}`. Pass
+        `action: "check_certificate"` to verify a previously issued certificate's signature and
+        check whether any backing passage has drifted or been superseded.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.291.0'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/VerifyRequest' }
+      responses:
+        '200':
+          description: Verification result with claim proofs and Verification Certificate.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VerifyResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/verify:
+    post:
+      operationId: verify.run
+      tags: [verify]
+      summary: Verify a summary or claims against inline passages, a knowledge base, or a binder — or re-verify a certificate.
+      description: |
+        General-purpose formal verification primitive (hub docs/formal-verification.md). Supports
+        `mode: "fast" | "strict" | "formal"`, Proof-Carrying Summaries, Merkle evidence manifests,
+        typed math/unit checks, SMT-lite constraint entailment & UNSAT conflict cores, Defeasible
+        Datalog proof trees, local ONNX NLI with split-conformal abstention, and certificate drift checks.
+        Set `playground: true` for unlimited interactive trials.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.291.0'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/VerifyRequest' }
+      responses:
+        '200':
+          description: Verification result and certificate.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VerifyResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+  /v1/verify/usage:
+    get:
+      operationId: verify.usage
+      tags: [verify]
+      summary: Current plan, daily verification counts, remaining Free/Pro quota, and active verification settings.
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.291.0'
+      responses:
+        '200':
+          description: Quota status and verification configuration.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VerifyUsageResponse' }
+  /v1/verify/presets:
+    get:
+      operationId: verify.presets
+      tags: [verify]
+      summary: Built-in interactive Verification Playground presets (zoning SMT, financial math, struck ordinance, binder Datalog).
+      x-chatpanel-auth: open
+      x-chatpanel-since: '0.291.0'
+      responses:
+        '200':
+          description: List of ready-to-run verification presets.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VerifyPresetsResponse' }
   /v1/kb/{id}/extract:
     parameters:
       - { name: id, in: path, required: true, schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$' }, description: The base id. }
@@ -6036,6 +6118,35 @@ paths:
                   line: { type: string }
         '404': { $ref: '#/components/responses/Error' }
         '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/contexts/{contextId}/verify:
+    parameters:
+      - $ref: '#/components/parameters/ContextId'
+    post:
+      operationId: contexts.verify
+      tags: [contexts, verify]
+      summary: Formally verify a summary or claims within a Binder's authorized members and refs.
+      description: |
+        Enforces Binder authorization (`contextAllows`), collects accessible member records and
+        KB refs, explicitly records locked/closed/unreachable refs in the completeness certificate,
+        and checks hidden-ref non-interference before returning the Proof-Carrying Summary.
+      x-chatpanel-since: '0.291.0'
+      x-chatpanel-auth: token
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      x-chatpanel-scope: on this machine
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/VerifyRequest' }
+      responses:
+        '200':
+          description: Binder-scoped verification result and certificate.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VerifyResponse' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
   /v1/voice/embed:
     post:
       operationId: voice.embed
@@ -8113,6 +8224,7 @@ components:
         limit: { type: integer, minimum: 1, maximum: 50, default: 8 }
         deadline_ms: { type: integer, minimum: 100, maximum: 20000, default: 4000 }
         rerank: { type: boolean, default: true }
+        verify: { type: string, enum: [off, fast, strict, formal], x-chatpanel-since: '0.291.0', description: "When set to fast/strict/formal, attaches a cryptographic Evidence Manifest and provider completeness certificate." }
     ContextChunk:
       type: object
       required: [id, source, content, score, tokens]
@@ -8145,6 +8257,7 @@ components:
         providers: { type: object, additionalProperties: { type: object, properties: { ms: { type: number }, count: { type: integer }, error: { type: string }, timedOut: { type: boolean }, redacted: { type: boolean } } } }
         reranked: { type: boolean }
         ms: { type: number }
+        certificate: { $ref: '#/components/schemas/VerificationCertificate' }
     CloudProfileList:
       type: object
       required: [profiles]
@@ -9053,6 +9166,9 @@ components:
         previous: { type: object, additionalProperties: true, description: "The previous response's `frame`, for a follow-up." }
         earlier: { type: string, maxLength: 2000, x-chatpanel-since: '0.257.0', description: "What the person asked before this: a message that only points back (\"are you sure?\", \"why did we miss it?\") is searched as that question. One with a subject of its own is not." }
         docs: { type: array, items: { type: string }, description: "Only these documents." }
+        verify: { type: string, enum: [off, fast, strict, formal], x-chatpanel-since: '0.291.0', description: "Formal verification tier for the researched passages and optional summary." }
+        summarize: { type: boolean, x-chatpanel-since: '0.291.0', description: "When true with `model`, produces and formally verifies a Proof-Carrying Summary." }
+        asOf: { type: string, pattern: '^\\d{4}-\\d{2}-\\d{2}$', x-chatpanel-since: '0.291.0', description: "Effective date (YYYY-MM-DD) for standing checks." }
     KbResearchResponse:
       type: object
       required: [read, hits, queries, rounds, ms]
@@ -9099,6 +9215,9 @@ components:
             kind: { type: string }
             step: { type: string }
         how: { type: string, description: "How it was searched, in words." }
+        summary: { type: string, x-chatpanel-since: '0.291.0', description: "Verified summary prose when `summarize: true` was requested." }
+        verification: { $ref: '#/components/schemas/VerifyResponse' }
+        certificate: { $ref: '#/components/schemas/VerificationCertificate' }
         frame:
           type: object
           properties:
@@ -10809,3 +10928,87 @@ components:
         enabled: { type: boolean }
         builtin: { type: boolean }
         createdAt: { type: number }
+    VerifyRequest:
+      type: object
+      additionalProperties: true
+      properties:
+        action: { type: string, enum: [verify, check_certificate], default: verify }
+        mode: { type: string, enum: [off, fast, strict, formal], default: fast }
+        summary: { type: string, maxLength: 40000 }
+        question: { type: string, maxLength: 2000 }
+        claims: { type: array, items: { type: object, additionalProperties: true }, maxItems: 100 }
+        passages: { type: array, items: { type: object, additionalProperties: true }, maxItems: 120 }
+        docs: { type: array, items: { type: object, additionalProperties: true }, maxItems: 200 }
+        rules: { type: array, items: { type: object, additionalProperties: true }, maxItems: 200 }
+        facts: { type: array, items: { type: object, additionalProperties: true }, maxItems: 500 }
+        datalogRules: { type: array, items: { type: object, additionalProperties: true }, maxItems: 100 }
+        bindings: { type: object, additionalProperties: true }
+        kb: { type: string }
+        contextId: { type: string }
+        model: { type: string }
+        asOf: { type: string, pattern: '^\\d{4}-\\d{2}-\\d{2}$' }
+        conformalAlpha: { type: number, enum: [0.01, 0.05, 0.1] }
+        layers: { type: object, additionalProperties: { type: boolean } }
+        closedOrDenied: { type: array, items: { type: object, additionalProperties: true } }
+        hiddenRefs: { type: array, items: { type: object, additionalProperties: true } }
+        complete: { type: boolean }
+        sign: { type: boolean }
+        playground: { type: boolean }
+        certificate: { $ref: '#/components/schemas/VerificationCertificate' }
+        evidence: { type: array, items: { type: object, additionalProperties: true } }
+    VerificationCertificate:
+      type: object
+      additionalProperties: true
+      required: [version, verdict, completeness]
+      properties:
+        version: { type: integer }
+        mode: { type: string, enum: [off, fast, strict, formal] }
+        verdict: { type: string, enum: [verified, provisional, issues_found, unverified, skipped] }
+        completeness: { type: string, enum: [complete, bounded, partial] }
+        manifestHash: { type: string }
+        merkleRoot: { type: string }
+        queryHash: { type: string }
+        counts: { type: object, additionalProperties: { type: integer } }
+        scope: { type: object, additionalProperties: true }
+        standing: { type: object, additionalProperties: true }
+        nonInterference: { type: object, additionalProperties: true }
+        issuedAt: { type: integer, format: int64 }
+        signature:
+          type: object
+          properties:
+            alg: { type: string }
+            keyId: { type: string }
+            value: { type: string }
+    VerifyResponse:
+      type: object
+      additionalProperties: true
+      properties:
+        ok: { type: boolean }
+        mode: { type: string, enum: [off, fast, strict, formal] }
+        summary: { type: string }
+        claims: { type: array, items: { type: object, additionalProperties: true } }
+        conflicts: { type: array, items: { type: object, additionalProperties: true } }
+        evidence: { type: array, items: { type: object, additionalProperties: true } }
+        smtLib2: { type: string }
+        certificate: { $ref: '#/components/schemas/VerificationCertificate' }
+        note: { type: string }
+        quotaExceeded: { type: boolean }
+        quota: { type: object, additionalProperties: true }
+        signature: { type: object, additionalProperties: true }
+        drift: { type: object, additionalProperties: true }
+        valid: { type: boolean }
+    VerifyUsageResponse:
+      type: object
+      required: [ok, plan, usage, quota, config]
+      properties:
+        ok: { type: boolean }
+        plan: { type: string, enum: [free, pro, team] }
+        usage: { type: object, additionalProperties: true }
+        quota: { type: object, additionalProperties: true }
+        config: { type: object, additionalProperties: true }
+    VerifyPresetsResponse:
+      type: object
+      required: [ok, presets]
+      properties:
+        ok: { type: boolean }
+        presets: { type: array, items: { type: object, additionalProperties: true } }
