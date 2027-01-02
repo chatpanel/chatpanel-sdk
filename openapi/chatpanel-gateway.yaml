@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.297.0
+  version: 0.298.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -6216,6 +6216,75 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/FusionList' }
+
+  /v1/workflows/run:
+    post:
+      operationId: chat.runWorkflow
+      tags: [chat]
+      summary: Run a composable slash workflow (`/advisor`, `/loop`, or `/committee`).
+      description: |
+        Executes a multi-step slash workflow over the gateway's loopback chat lane so policy,
+        routing, and on-device PII redaction apply identically across Extension, Desktop, CLI,
+        and SDK clients. Pass either `command` (e.g. `"/advisor ..."` ) or structured `kind`
+        plus parameters.
+      x-chatpanel-since: '0.298.0'
+      x-chatpanel-auth: open
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AnyObject' }
+      responses:
+        '200':
+          description: Structured workflow result (`advisor`, `loop`, or `committee`).
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+        '400': { $ref: '#/components/responses/Error' }
+
+  /v1/router/quota:
+    get:
+      operationId: models.quota
+      tags: [models]
+      summary: 3-tier rate-limit cascade and cooldown telemetry across configured destinations.
+      x-chatpanel-since: '0.298.0'
+      x-chatpanel-auth: open
+      responses:
+        '200':
+          description: Current readiness, cooldown windows, and 429 counters per destination tier.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+
+  /v1/cache/stats:
+    get:
+      operationId: gateway.cacheStats
+      tags: [gateway]
+      summary: Deterministic response cache statistics (entries, hit rate, estimated saved tokens).
+      x-chatpanel-since: '0.298.0'
+      x-chatpanel-auth: open
+      responses:
+        '200':
+          description: Bounded LRU+TTL response cache counters.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+
+  /v1/cache:
+    delete:
+      operationId: gateway.cacheClear
+      tags: [gateway]
+      summary: Clear all entries from the deterministic response cache.
+      x-chatpanel-since: '0.298.0'
+      x-chatpanel-auth: token
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      responses:
+        '200':
+          description: Cleared cache counters.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+        '403': { $ref: '#/components/responses/Forbidden' }
 
   # ------------------------------------------------------------------ browser
   /v1/browser:

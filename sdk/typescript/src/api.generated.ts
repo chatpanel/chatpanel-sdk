@@ -238,6 +238,10 @@ export const OPERATIONS = {
   "contexts.scope": { id: "contexts.scope", method: "GET", path: "/v1/contexts/{contextId}/scope", auth: "token", since: "0.141.0", stream: null, pathParams: ["contextId"], queryParams: [] },
   "contexts.verify": { id: "contexts.verify", method: "POST", path: "/v1/contexts/{contextId}/verify", auth: "token", since: "0.291.0", stream: null, pathParams: ["contextId"], queryParams: [] },
   "fusions.list": { id: "fusions.list", method: "GET", path: "/v1/fusions", auth: "open", since: "0.33.0", stream: null, pathParams: [], queryParams: [] },
+  "chat.runWorkflow": { id: "chat.runWorkflow", method: "POST", path: "/v1/workflows/run", auth: "open", since: "0.298.0", stream: null, pathParams: [], queryParams: [] },
+  "models.quota": { id: "models.quota", method: "GET", path: "/v1/router/quota", auth: "open", since: "0.298.0", stream: null, pathParams: [], queryParams: [] },
+  "gateway.cacheStats": { id: "gateway.cacheStats", method: "GET", path: "/v1/cache/stats", auth: "open", since: "0.298.0", stream: null, pathParams: [], queryParams: [] },
+  "gateway.cacheClear": { id: "gateway.cacheClear", method: "DELETE", path: "/v1/cache", auth: "token", since: "0.298.0", stream: null, pathParams: [], queryParams: [] },
   "browser.status": { id: "browser.status", method: "GET", path: "/v1/browser", auth: "token", since: "0.59.0", stream: null, pathParams: [], queryParams: [] },
   "browser.call": { id: "browser.call", method: "POST", path: "/v1/browser/call", auth: "token", since: "0.59.0", stream: null, pathParams: [], queryParams: [] },
   "browser.stream": { id: "browser.stream", method: "GET", path: "/v1/browser/stream", auth: "token", since: "0.59.0", stream: "sse", pathParams: [], queryParams: [] },
@@ -316,6 +320,14 @@ export class GatewayApi {
   curatorRun(body: T.AnyObject, opts?: RequestOptions): Promise<T.AnyObject> {
     return this.rt.request(OPERATIONS["gateway.curatorRun"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
   }
+  /** Deterministic response cache statistics (entries, hit rate, estimated saved tokens). — Gateway 0.298.0+. */
+  cacheStats(opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["gateway.cacheStats"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Clear all entries from the deterministic response cache. — Requires the gateway token. Gateway 0.298.0+. */
+  cacheClear(opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["gateway.cacheClear"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
 }
 
 /** What the gateway can route to. */
@@ -325,6 +337,10 @@ export class ModelsApi {
   /** Every model the gateway can route to. Describes the routing table, not the disk: a bridge agent is listed whether or not the CLI is installed. From 0.6.64 each agent carries `available`; from 0.6.66 a cloud model carries `configured: false` when a turn is known to fail for something the user can fix. */
   list(opts?: RequestOptions): Promise<T.ModelList> {
     return this.rt.request(OPERATIONS["models.list"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** 3-tier rate-limit cascade and cooldown telemetry across configured destinations. — Gateway 0.298.0+. */
+  quota(opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["models.quota"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
   }
 }
 
@@ -339,6 +355,10 @@ export class ChatApi {
   /** The same call with `stream: true` — one frame per chunk until `[DONE]`. */
   completionsStream(body: T.ChatCompletionRequest, opts?: RequestOptions & { headers?: { "X-ChatPanel-Redaction"?: "off"; "X-ChatPanel-Names"?: "required" | "send-anyway"; "X-ChatPanel-Run"?: string } }): AsyncIterable<SseFrame<T.ChatCompletionChunk>> {
     return this.rt.stream<T.ChatCompletionChunk>(OPERATIONS["chat.completions"], { path: {  }, query: undefined, headers: opts?.headers, body: { ...(body as object), stream: true }, opts });
+  }
+  /** Run a composable slash workflow (`/advisor`, `/loop`, or `/committee`). Executes a multi-step slash workflow over the gateway's loopback chat lane so policy, routing, and on-device PII redaction apply identically across Extension, Desktop, CLI, and SDK clients. Pass either `command` (e.g. `"/advisor ..."` ) or structured `kind` plus parameters. — Gateway 0.298.0+. */
+  runWorkflow(body: T.AnyObject, opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["chat.runWorkflow"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
   }
 }
 

@@ -238,6 +238,10 @@ OPERATIONS: Dict[str, Operation] = {
     "contexts.scope": Operation(id="contexts.scope", method="GET", path="/v1/contexts/{contextId}/scope", auth="token", since="0.141.0", stream=None, path_params=("contextId",), query_params=()),
     "contexts.verify": Operation(id="contexts.verify", method="POST", path="/v1/contexts/{contextId}/verify", auth="token", since="0.291.0", stream=None, path_params=("contextId",), query_params=()),
     "fusions.list": Operation(id="fusions.list", method="GET", path="/v1/fusions", auth="open", since="0.33.0", stream=None, path_params=(), query_params=()),
+    "chat.runWorkflow": Operation(id="chat.runWorkflow", method="POST", path="/v1/workflows/run", auth="open", since="0.298.0", stream=None, path_params=(), query_params=()),
+    "models.quota": Operation(id="models.quota", method="GET", path="/v1/router/quota", auth="open", since="0.298.0", stream=None, path_params=(), query_params=()),
+    "gateway.cacheStats": Operation(id="gateway.cacheStats", method="GET", path="/v1/cache/stats", auth="open", since="0.298.0", stream=None, path_params=(), query_params=()),
+    "gateway.cacheClear": Operation(id="gateway.cacheClear", method="DELETE", path="/v1/cache", auth="token", since="0.298.0", stream=None, path_params=(), query_params=()),
     "browser.status": Operation(id="browser.status", method="GET", path="/v1/browser", auth="token", since="0.59.0", stream=None, path_params=(), query_params=()),
     "browser.call": Operation(id="browser.call", method="POST", path="/v1/browser/call", auth="token", since="0.59.0", stream=None, path_params=(), query_params=()),
     "browser.stream": Operation(id="browser.stream", method="GET", path="/v1/browser/stream", auth="token", since="0.59.0", stream="sse", path_params=(), query_params=()),
@@ -308,6 +312,14 @@ class GatewayApi:
         """Trigger one immediate pass of the background curator. — Requires the gateway token. Gateway 0.281.0+."""
         return self._rt.request(OPERATIONS["gateway.curatorRun"], path={}, query=query, headers=headers, body=body, timeout=timeout)
 
+    def cache_stats(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """Deterministic response cache statistics (entries, hit rate, estimated saved tokens). — Gateway 0.298.0+."""
+        return self._rt.request(OPERATIONS["gateway.cacheStats"], path={}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def cache_clear(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """Clear all entries from the deterministic response cache. — Requires the gateway token. Gateway 0.298.0+."""
+        return self._rt.request(OPERATIONS["gateway.cacheClear"], path={}, query=None, headers=headers, body=None, timeout=timeout)
+
 
 class ModelsApi:
     """What the gateway can route to."""
@@ -318,6 +330,10 @@ class ModelsApi:
     def list(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.ModelList":
         """Every model the gateway can route to. Describes the routing table, not the disk: a bridge agent is listed whether or not the CLI is installed. From 0.6.64 each agent carries `available`; from 0.6.66 a cloud model carries `configured: false` when a turn is known to fail for something the user can fix."""
         return self._rt.request(OPERATIONS["models.list"], path={}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def quota(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """3-tier rate-limit cascade and cooldown telemetry across configured destinations. — Gateway 0.298.0+."""
+        return self._rt.request(OPERATIONS["models.quota"], path={}, query=None, headers=headers, body=None, timeout=timeout)
 
 
 class ChatApi:
@@ -333,6 +349,10 @@ class ChatApi:
     def completions_stream(self, body: "T.ChatCompletionRequest", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Iterator[SseFrame["T.ChatCompletionChunk"]]:
         """The same call with `stream: true` — one frame per chunk until `[DONE]`."""
         return self._rt.stream(OPERATIONS["chat.completions"], path={}, query=query, headers=headers, body={**dict(body), "stream": True}, timeout=timeout)
+
+    def run_workflow(self, body: "T.AnyObject", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """Run a composable slash workflow (`/advisor`, `/loop`, or `/committee`). Executes a multi-step slash workflow over the gateway's loopback chat lane so policy, routing, and on-device PII redaction apply identically across Extension, Desktop, CLI, and SDK clients. Pass either `command` (e.g. `"/advisor ..."` ) or structured `kind` plus parameters. — Gateway 0.298.0+."""
+        return self._rt.request(OPERATIONS["chat.runWorkflow"], path={}, query=query, headers=headers, body=body, timeout=timeout)
 
 
 class RedactionApi:
