@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.298.0
+  version: 0.299.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -6285,6 +6285,339 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/AnyObject' }
         '403': { $ref: '#/components/responses/Forbidden' }
+
+  /v1/plugins:
+    get:
+      operationId: gateway.pluginsList
+      tags: [gateway]
+      summary: List installed malleable workspace plugins and projected UI slots for a surface.
+      x-chatpanel-since: '0.299.0'
+      x-chatpanel-auth: open
+      parameters:
+        - name: surface
+          in: query
+          schema: { type: string, enum: [desktop, extension, cli, android, ios] }
+      responses:
+        '200':
+          description: Installed plugins, refused manifests, and active UI slots.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+
+  /v1/plugins/catalog/validate:
+    post:
+      operationId: gateway.validatePluginCatalog
+      tags: [gateway]
+      summary: Validate a decentralized marketplace.json plugin catalog.
+      x-chatpanel-since: '0.299.0'
+      x-chatpanel-auth: open
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AnyObject' }
+      responses:
+        '200':
+          description: Normalized valid entries and any refused entries.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+        '400': { $ref: '#/components/responses/Error' }
+
+  /v1/artifacts:
+    get:
+      operationId: contexts.artifactsList
+      tags: [contexts]
+      summary: List versioned local-first Binder artifacts.
+      x-chatpanel-since: '0.299.0'
+      x-chatpanel-auth: open
+      parameters:
+        - name: binderId
+          in: query
+          schema: { type: string, maxLength: 80 }
+      responses:
+        '200':
+          description: Artifact summaries ordered by latest revision.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+    post:
+      operationId: contexts.artifactUpsert
+      tags: [contexts]
+      summary: Create a Binder artifact or append a new immutable revision.
+      x-chatpanel-since: '0.299.0'
+      x-chatpanel-auth: open
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AnyObject' }
+      responses:
+        '200':
+          description: Stored artifact record and revision diff summary.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+        '400': { $ref: '#/components/responses/Error' }
+
+  /v1/artifacts/{artifactId}:
+    get:
+      operationId: contexts.artifactGet
+      tags: [contexts]
+      summary: Read a Binder artifact and optionally its CSP-safe preview HTML.
+      x-chatpanel-since: '0.299.0'
+      x-chatpanel-auth: open
+      parameters:
+        - name: artifactId
+          in: path
+          required: true
+          schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$', maxLength: 80 }
+        - name: preview
+          in: query
+          schema: { type: boolean }
+      responses:
+        '200':
+          description: Full artifact with version history and optional previewHtml.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+        '404': { $ref: '#/components/responses/Error' }
+    delete:
+      operationId: contexts.artifactDelete
+      tags: [contexts]
+      summary: Delete a local Binder artifact.
+      x-chatpanel-since: '0.299.0'
+      x-chatpanel-auth: open
+      parameters:
+        - name: artifactId
+          in: path
+          required: true
+          schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$', maxLength: 80 }
+      responses:
+        '200':
+          description: Confirmation of deletion.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /v1/artifacts/{artifactId}/export:
+    post:
+      operationId: contexts.artifactExport
+      tags: [contexts]
+      summary: Export a zero-server AES-256-GCM encrypted shareable bundle for a Binder artifact.
+      x-chatpanel-since: '0.299.0'
+      x-chatpanel-auth: open
+      parameters:
+        - name: artifactId
+          in: path
+          required: true
+          schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$', maxLength: 80 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AnyObject' }
+      responses:
+        '200':
+          description: Encrypted `cp-art-v1.` share bundle.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /v1/fleet/hosts:
+    get:
+      operationId: gateway.fleetHosts
+      tags: [gateway]
+      summary: List local and remote paired daemon hosts in the user's fleet.
+      x-chatpanel-since: '0.299.0'
+      x-chatpanel-auth: open
+      responses:
+        '200':
+          description: Online/offline daemon hosts with GPU, agent, and sandbox capabilities.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+    post:
+      operationId: gateway.fleetUpsertHost
+      tags: [gateway]
+      summary: Register or update a remote host daemon in the fleet.
+      x-chatpanel-since: '0.299.0'
+      x-chatpanel-auth: token
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AnyObject' }
+      responses:
+        '200':
+          description: Updated host entry and fleet list.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /v1/fleet/hosts/{hostId}:
+    delete:
+      operationId: gateway.fleetRemoveHost
+      tags: [gateway]
+      summary: Remove a remote host daemon from the fleet.
+      x-chatpanel-since: '0.299.0'
+      x-chatpanel-auth: token
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      parameters:
+        - name: hostId
+          in: path
+          required: true
+          schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$', maxLength: 63 }
+      responses:
+        '200':
+          description: Confirmation of host removal.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /v1/fleet/select:
+    post:
+      operationId: gateway.fleetSelect
+      tags: [gateway]
+      summary: Select the best online daemon host matching required GPU, agent, or sandbox capabilities.
+      x-chatpanel-since: '0.299.0'
+      x-chatpanel-auth: open
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AnyObject' }
+      responses:
+        '200':
+          description: Selected host and ranked candidates.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+
+  /v1/sessions/shared:
+    get:
+      operationId: chat.sharedSessionsList
+      tags: [chat]
+      summary: List multiplayer shared live sessions and member roles.
+      x-chatpanel-since: '0.299.0'
+      x-chatpanel-auth: open
+      responses:
+        '200':
+          description: Shared session records.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+    post:
+      operationId: chat.sharedSessionCreate
+      tags: [chat]
+      summary: Create a multiplayer shared live session with viewer/participant/approver roles.
+      x-chatpanel-since: '0.299.0'
+      x-chatpanel-auth: open
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AnyObject' }
+      responses:
+        '200':
+          description: Created shared session record.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+
+  /v1/sessions/shared/{sessionId}/members:
+    post:
+      operationId: chat.sharedSessionUpsertMember
+      tags: [chat]
+      summary: Add or update a member's role in a multiplayer shared session (owner-only).
+      x-chatpanel-since: '0.299.0'
+      x-chatpanel-auth: open
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$', maxLength: 63 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AnyObject' }
+      responses:
+        '200':
+          description: Updated shared session.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /v1/sessions/shared/{sessionId}/authorize:
+    post:
+      operationId: chat.sharedSessionAuthorize
+      tags: [chat]
+      summary: Check whether a member's role permits an action inside a shared session.
+      x-chatpanel-since: '0.299.0'
+      x-chatpanel-auth: open
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          schema: { type: string, pattern: '^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$', maxLength: 63 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AnyObject' }
+      responses:
+        '200':
+          description: Action permitted.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /v1/privacy/tee:
+    get:
+      operationId: redaction.teeStatus
+      tags: [redaction]
+      summary: Evaluate privacy regimes (local-on-device, pii-redacted-cloud, hardware-attested-tee) across destinations.
+      x-chatpanel-since: '0.299.0'
+      x-chatpanel-auth: open
+      responses:
+        '200':
+          description: Per-destination privacy regime and TEE attestation verification state.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+
+  /v1/privacy/tee/verify:
+    post:
+      operationId: redaction.teeVerify
+      tags: [redaction]
+      summary: Verify a hardware TEE attestation quote and optionally seal an encrypted prompt envelope.
+      x-chatpanel-since: '0.299.0'
+      x-chatpanel-auth: open
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AnyObject' }
+      responses:
+        '200':
+          description: Verified attestation metadata and optional ECDH/AES-GCM prompt envelope.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+        '422': { $ref: '#/components/responses/Error' }
 
   # ------------------------------------------------------------------ browser
   /v1/browser:

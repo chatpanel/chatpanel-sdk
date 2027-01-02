@@ -242,6 +242,23 @@ OPERATIONS: Dict[str, Operation] = {
     "models.quota": Operation(id="models.quota", method="GET", path="/v1/router/quota", auth="open", since="0.298.0", stream=None, path_params=(), query_params=()),
     "gateway.cacheStats": Operation(id="gateway.cacheStats", method="GET", path="/v1/cache/stats", auth="open", since="0.298.0", stream=None, path_params=(), query_params=()),
     "gateway.cacheClear": Operation(id="gateway.cacheClear", method="DELETE", path="/v1/cache", auth="token", since="0.298.0", stream=None, path_params=(), query_params=()),
+    "gateway.pluginsList": Operation(id="gateway.pluginsList", method="GET", path="/v1/plugins", auth="open", since="0.299.0", stream=None, path_params=(), query_params=("surface",)),
+    "gateway.validatePluginCatalog": Operation(id="gateway.validatePluginCatalog", method="POST", path="/v1/plugins/catalog/validate", auth="open", since="0.299.0", stream=None, path_params=(), query_params=()),
+    "contexts.artifactsList": Operation(id="contexts.artifactsList", method="GET", path="/v1/artifacts", auth="open", since="0.299.0", stream=None, path_params=(), query_params=("binderId",)),
+    "contexts.artifactUpsert": Operation(id="contexts.artifactUpsert", method="POST", path="/v1/artifacts", auth="open", since="0.299.0", stream=None, path_params=(), query_params=()),
+    "contexts.artifactGet": Operation(id="contexts.artifactGet", method="GET", path="/v1/artifacts/{artifactId}", auth="open", since="0.299.0", stream=None, path_params=("artifactId",), query_params=("preview",)),
+    "contexts.artifactDelete": Operation(id="contexts.artifactDelete", method="DELETE", path="/v1/artifacts/{artifactId}", auth="open", since="0.299.0", stream=None, path_params=("artifactId",), query_params=()),
+    "contexts.artifactExport": Operation(id="contexts.artifactExport", method="POST", path="/v1/artifacts/{artifactId}/export", auth="open", since="0.299.0", stream=None, path_params=("artifactId",), query_params=()),
+    "gateway.fleetHosts": Operation(id="gateway.fleetHosts", method="GET", path="/v1/fleet/hosts", auth="open", since="0.299.0", stream=None, path_params=(), query_params=()),
+    "gateway.fleetUpsertHost": Operation(id="gateway.fleetUpsertHost", method="POST", path="/v1/fleet/hosts", auth="token", since="0.299.0", stream=None, path_params=(), query_params=()),
+    "gateway.fleetRemoveHost": Operation(id="gateway.fleetRemoveHost", method="DELETE", path="/v1/fleet/hosts/{hostId}", auth="token", since="0.299.0", stream=None, path_params=("hostId",), query_params=()),
+    "gateway.fleetSelect": Operation(id="gateway.fleetSelect", method="POST", path="/v1/fleet/select", auth="open", since="0.299.0", stream=None, path_params=(), query_params=()),
+    "chat.sharedSessionsList": Operation(id="chat.sharedSessionsList", method="GET", path="/v1/sessions/shared", auth="open", since="0.299.0", stream=None, path_params=(), query_params=()),
+    "chat.sharedSessionCreate": Operation(id="chat.sharedSessionCreate", method="POST", path="/v1/sessions/shared", auth="open", since="0.299.0", stream=None, path_params=(), query_params=()),
+    "chat.sharedSessionUpsertMember": Operation(id="chat.sharedSessionUpsertMember", method="POST", path="/v1/sessions/shared/{sessionId}/members", auth="open", since="0.299.0", stream=None, path_params=("sessionId",), query_params=()),
+    "chat.sharedSessionAuthorize": Operation(id="chat.sharedSessionAuthorize", method="POST", path="/v1/sessions/shared/{sessionId}/authorize", auth="open", since="0.299.0", stream=None, path_params=("sessionId",), query_params=()),
+    "redaction.teeStatus": Operation(id="redaction.teeStatus", method="GET", path="/v1/privacy/tee", auth="open", since="0.299.0", stream=None, path_params=(), query_params=()),
+    "redaction.teeVerify": Operation(id="redaction.teeVerify", method="POST", path="/v1/privacy/tee/verify", auth="open", since="0.299.0", stream=None, path_params=(), query_params=()),
     "browser.status": Operation(id="browser.status", method="GET", path="/v1/browser", auth="token", since="0.59.0", stream=None, path_params=(), query_params=()),
     "browser.call": Operation(id="browser.call", method="POST", path="/v1/browser/call", auth="token", since="0.59.0", stream=None, path_params=(), query_params=()),
     "browser.stream": Operation(id="browser.stream", method="GET", path="/v1/browser/stream", auth="token", since="0.59.0", stream="sse", path_params=(), query_params=()),
@@ -320,6 +337,30 @@ class GatewayApi:
         """Clear all entries from the deterministic response cache. — Requires the gateway token. Gateway 0.298.0+."""
         return self._rt.request(OPERATIONS["gateway.cacheClear"], path={}, query=None, headers=headers, body=None, timeout=timeout)
 
+    def plugins_list(self, query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """List installed malleable workspace plugins and projected UI slots for a surface. — Gateway 0.299.0+."""
+        return self._rt.request(OPERATIONS["gateway.pluginsList"], path={}, query=query, headers=headers, body=None, timeout=timeout)
+
+    def validate_plugin_catalog(self, body: "T.AnyObject", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """Validate a decentralized marketplace.json plugin catalog. — Gateway 0.299.0+."""
+        return self._rt.request(OPERATIONS["gateway.validatePluginCatalog"], path={}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def fleet_hosts(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """List local and remote paired daemon hosts in the user's fleet. — Gateway 0.299.0+."""
+        return self._rt.request(OPERATIONS["gateway.fleetHosts"], path={}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def fleet_upsert_host(self, body: "T.AnyObject", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """Register or update a remote host daemon in the fleet. — Requires the gateway token. Gateway 0.299.0+."""
+        return self._rt.request(OPERATIONS["gateway.fleetUpsertHost"], path={}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def fleet_remove_host(self, host_id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """Remove a remote host daemon from the fleet. — Requires the gateway token. Gateway 0.299.0+."""
+        return self._rt.request(OPERATIONS["gateway.fleetRemoveHost"], path={"hostId": host_id}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def fleet_select(self, body: "T.AnyObject", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """Select the best online daemon host matching required GPU, agent, or sandbox capabilities. — Gateway 0.299.0+."""
+        return self._rt.request(OPERATIONS["gateway.fleetSelect"], path={}, query=query, headers=headers, body=body, timeout=timeout)
+
 
 class ModelsApi:
     """What the gateway can route to."""
@@ -354,6 +395,22 @@ class ChatApi:
         """Run a composable slash workflow (`/advisor`, `/loop`, or `/committee`). Executes a multi-step slash workflow over the gateway's loopback chat lane so policy, routing, and on-device PII redaction apply identically across Extension, Desktop, CLI, and SDK clients. Pass either `command` (e.g. `"/advisor ..."` ) or structured `kind` plus parameters. — Gateway 0.298.0+."""
         return self._rt.request(OPERATIONS["chat.runWorkflow"], path={}, query=query, headers=headers, body=body, timeout=timeout)
 
+    def shared_sessions_list(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """List multiplayer shared live sessions and member roles. — Gateway 0.299.0+."""
+        return self._rt.request(OPERATIONS["chat.sharedSessionsList"], path={}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def shared_session_create(self, body: "T.AnyObject", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """Create a multiplayer shared live session with viewer/participant/approver roles. — Gateway 0.299.0+."""
+        return self._rt.request(OPERATIONS["chat.sharedSessionCreate"], path={}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def shared_session_upsert_member(self, session_id: str, body: "T.AnyObject", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """Add or update a member's role in a multiplayer shared session (owner-only). — Gateway 0.299.0+."""
+        return self._rt.request(OPERATIONS["chat.sharedSessionUpsertMember"], path={"sessionId": session_id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def shared_session_authorize(self, session_id: str, body: "T.AnyObject", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """Check whether a member's role permits an action inside a shared session. — Gateway 0.299.0+."""
+        return self._rt.request(OPERATIONS["chat.sharedSessionAuthorize"], path={"sessionId": session_id}, query=query, headers=headers, body=body, timeout=timeout)
+
 
 class RedactionApi:
     """Preview what the model would receive."""
@@ -364,6 +421,14 @@ class RedactionApi:
     def preview(self, body: Dict[str, Any], query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.RedactionPreview":
         """What the model would receive if this text were sent now. Runs the same redaction path as a real turn. The reply carries placeholder types, never the real values. — Gateway 0.6.62+."""
         return self._rt.request(OPERATIONS["redaction.preview"], path={}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def tee_status(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """Evaluate privacy regimes (local-on-device, pii-redacted-cloud, hardware-attested-tee) across destinations. — Gateway 0.299.0+."""
+        return self._rt.request(OPERATIONS["redaction.teeStatus"], path={}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def tee_verify(self, body: "T.AnyObject", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """Verify a hardware TEE attestation quote and optionally seal an encrypted prompt envelope. — Gateway 0.299.0+."""
+        return self._rt.request(OPERATIONS["redaction.teeVerify"], path={}, query=query, headers=headers, body=body, timeout=timeout)
 
 
 class HistoryApi:
@@ -1391,6 +1456,26 @@ class ContextsApi:
     def verify(self, context_id: str, body: "T.VerifyRequest", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.VerifyResponse":
         """Formally verify a summary or claims within a Binder's authorized members and refs. Enforces Binder authorization (`contextAllows`), collects accessible member records and KB refs, explicitly records locked/closed/unreachable refs in the completeness certificate, and checks hidden-ref non-interference before returning the Proof-Carrying Summary. — Requires the gateway token. Gateway 0.291.0+."""
         return self._rt.request(OPERATIONS["contexts.verify"], path={"contextId": context_id}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def artifacts_list(self, query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """List versioned local-first Binder artifacts. — Gateway 0.299.0+."""
+        return self._rt.request(OPERATIONS["contexts.artifactsList"], path={}, query=query, headers=headers, body=None, timeout=timeout)
+
+    def artifact_upsert(self, body: "T.AnyObject", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """Create a Binder artifact or append a new immutable revision. — Gateway 0.299.0+."""
+        return self._rt.request(OPERATIONS["contexts.artifactUpsert"], path={}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def artifact_get(self, artifact_id: str, query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """Read a Binder artifact and optionally its CSP-safe preview HTML. — Gateway 0.299.0+."""
+        return self._rt.request(OPERATIONS["contexts.artifactGet"], path={"artifactId": artifact_id}, query=query, headers=headers, body=None, timeout=timeout)
+
+    def artifact_delete(self, artifact_id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """Delete a local Binder artifact. — Gateway 0.299.0+."""
+        return self._rt.request(OPERATIONS["contexts.artifactDelete"], path={"artifactId": artifact_id}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def artifact_export(self, artifact_id: str, body: "T.AnyObject", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """Export a zero-server AES-256-GCM encrypted shareable bundle for a Binder artifact. — Gateway 0.299.0+."""
+        return self._rt.request(OPERATIONS["contexts.artifactExport"], path={"artifactId": artifact_id}, query=query, headers=headers, body=body, timeout=timeout)
 
 
 class FusionsApi:

@@ -242,6 +242,23 @@ export const OPERATIONS = {
   "models.quota": { id: "models.quota", method: "GET", path: "/v1/router/quota", auth: "open", since: "0.298.0", stream: null, pathParams: [], queryParams: [] },
   "gateway.cacheStats": { id: "gateway.cacheStats", method: "GET", path: "/v1/cache/stats", auth: "open", since: "0.298.0", stream: null, pathParams: [], queryParams: [] },
   "gateway.cacheClear": { id: "gateway.cacheClear", method: "DELETE", path: "/v1/cache", auth: "token", since: "0.298.0", stream: null, pathParams: [], queryParams: [] },
+  "gateway.pluginsList": { id: "gateway.pluginsList", method: "GET", path: "/v1/plugins", auth: "open", since: "0.299.0", stream: null, pathParams: [], queryParams: ["surface"] },
+  "gateway.validatePluginCatalog": { id: "gateway.validatePluginCatalog", method: "POST", path: "/v1/plugins/catalog/validate", auth: "open", since: "0.299.0", stream: null, pathParams: [], queryParams: [] },
+  "contexts.artifactsList": { id: "contexts.artifactsList", method: "GET", path: "/v1/artifacts", auth: "open", since: "0.299.0", stream: null, pathParams: [], queryParams: ["binderId"] },
+  "contexts.artifactUpsert": { id: "contexts.artifactUpsert", method: "POST", path: "/v1/artifacts", auth: "open", since: "0.299.0", stream: null, pathParams: [], queryParams: [] },
+  "contexts.artifactGet": { id: "contexts.artifactGet", method: "GET", path: "/v1/artifacts/{artifactId}", auth: "open", since: "0.299.0", stream: null, pathParams: ["artifactId"], queryParams: ["preview"] },
+  "contexts.artifactDelete": { id: "contexts.artifactDelete", method: "DELETE", path: "/v1/artifacts/{artifactId}", auth: "open", since: "0.299.0", stream: null, pathParams: ["artifactId"], queryParams: [] },
+  "contexts.artifactExport": { id: "contexts.artifactExport", method: "POST", path: "/v1/artifacts/{artifactId}/export", auth: "open", since: "0.299.0", stream: null, pathParams: ["artifactId"], queryParams: [] },
+  "gateway.fleetHosts": { id: "gateway.fleetHosts", method: "GET", path: "/v1/fleet/hosts", auth: "open", since: "0.299.0", stream: null, pathParams: [], queryParams: [] },
+  "gateway.fleetUpsertHost": { id: "gateway.fleetUpsertHost", method: "POST", path: "/v1/fleet/hosts", auth: "token", since: "0.299.0", stream: null, pathParams: [], queryParams: [] },
+  "gateway.fleetRemoveHost": { id: "gateway.fleetRemoveHost", method: "DELETE", path: "/v1/fleet/hosts/{hostId}", auth: "token", since: "0.299.0", stream: null, pathParams: ["hostId"], queryParams: [] },
+  "gateway.fleetSelect": { id: "gateway.fleetSelect", method: "POST", path: "/v1/fleet/select", auth: "open", since: "0.299.0", stream: null, pathParams: [], queryParams: [] },
+  "chat.sharedSessionsList": { id: "chat.sharedSessionsList", method: "GET", path: "/v1/sessions/shared", auth: "open", since: "0.299.0", stream: null, pathParams: [], queryParams: [] },
+  "chat.sharedSessionCreate": { id: "chat.sharedSessionCreate", method: "POST", path: "/v1/sessions/shared", auth: "open", since: "0.299.0", stream: null, pathParams: [], queryParams: [] },
+  "chat.sharedSessionUpsertMember": { id: "chat.sharedSessionUpsertMember", method: "POST", path: "/v1/sessions/shared/{sessionId}/members", auth: "open", since: "0.299.0", stream: null, pathParams: ["sessionId"], queryParams: [] },
+  "chat.sharedSessionAuthorize": { id: "chat.sharedSessionAuthorize", method: "POST", path: "/v1/sessions/shared/{sessionId}/authorize", auth: "open", since: "0.299.0", stream: null, pathParams: ["sessionId"], queryParams: [] },
+  "redaction.teeStatus": { id: "redaction.teeStatus", method: "GET", path: "/v1/privacy/tee", auth: "open", since: "0.299.0", stream: null, pathParams: [], queryParams: [] },
+  "redaction.teeVerify": { id: "redaction.teeVerify", method: "POST", path: "/v1/privacy/tee/verify", auth: "open", since: "0.299.0", stream: null, pathParams: [], queryParams: [] },
   "browser.status": { id: "browser.status", method: "GET", path: "/v1/browser", auth: "token", since: "0.59.0", stream: null, pathParams: [], queryParams: [] },
   "browser.call": { id: "browser.call", method: "POST", path: "/v1/browser/call", auth: "token", since: "0.59.0", stream: null, pathParams: [], queryParams: [] },
   "browser.stream": { id: "browser.stream", method: "GET", path: "/v1/browser/stream", auth: "token", since: "0.59.0", stream: "sse", pathParams: [], queryParams: [] },
@@ -328,6 +345,30 @@ export class GatewayApi {
   cacheClear(opts?: RequestOptions): Promise<T.AnyObject> {
     return this.rt.request(OPERATIONS["gateway.cacheClear"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
   }
+  /** List installed malleable workspace plugins and projected UI slots for a surface. — Gateway 0.299.0+. */
+  pluginsList(query?: { surface?: "desktop" | "extension" | "cli" | "android" | "ios" }, opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["gateway.pluginsList"], { path: {  }, query: query, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Validate a decentralized marketplace.json plugin catalog. — Gateway 0.299.0+. */
+  validatePluginCatalog(body: T.AnyObject, opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["gateway.validatePluginCatalog"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** List local and remote paired daemon hosts in the user's fleet. — Gateway 0.299.0+. */
+  fleetHosts(opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["gateway.fleetHosts"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Register or update a remote host daemon in the fleet. — Requires the gateway token. Gateway 0.299.0+. */
+  fleetUpsertHost(body: T.AnyObject, opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["gateway.fleetUpsertHost"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Remove a remote host daemon from the fleet. — Requires the gateway token. Gateway 0.299.0+. */
+  fleetRemoveHost(hostId: string, opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["gateway.fleetRemoveHost"], { path: { hostId }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Select the best online daemon host matching required GPU, agent, or sandbox capabilities. — Gateway 0.299.0+. */
+  fleetSelect(body: T.AnyObject, opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["gateway.fleetSelect"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
 }
 
 /** What the gateway can route to. */
@@ -360,6 +401,22 @@ export class ChatApi {
   runWorkflow(body: T.AnyObject, opts?: RequestOptions): Promise<T.AnyObject> {
     return this.rt.request(OPERATIONS["chat.runWorkflow"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
   }
+  /** List multiplayer shared live sessions and member roles. — Gateway 0.299.0+. */
+  sharedSessionsList(opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["chat.sharedSessionsList"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Create a multiplayer shared live session with viewer/participant/approver roles. — Gateway 0.299.0+. */
+  sharedSessionCreate(body: T.AnyObject, opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["chat.sharedSessionCreate"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Add or update a member's role in a multiplayer shared session (owner-only). — Gateway 0.299.0+. */
+  sharedSessionUpsertMember(sessionId: string, body: T.AnyObject, opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["chat.sharedSessionUpsertMember"], { path: { sessionId }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Check whether a member's role permits an action inside a shared session. — Gateway 0.299.0+. */
+  sharedSessionAuthorize(sessionId: string, body: T.AnyObject, opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["chat.sharedSessionAuthorize"], { path: { sessionId }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
 }
 
 /** Preview what the model would receive. */
@@ -371,6 +428,14 @@ export class RedactionApi {
     text: string;
   }, opts?: RequestOptions): Promise<T.RedactionPreview> {
     return this.rt.request(OPERATIONS["redaction.preview"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Evaluate privacy regimes (local-on-device, pii-redacted-cloud, hardware-attested-tee) across destinations. — Gateway 0.299.0+. */
+  teeStatus(opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["redaction.teeStatus"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Verify a hardware TEE attestation quote and optionally seal an encrypted prompt envelope. — Gateway 0.299.0+. */
+  teeVerify(body: T.AnyObject, opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["redaction.teeVerify"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
   }
 }
 
@@ -2049,6 +2114,26 @@ export class ContextsApi {
   /** Formally verify a summary or claims within a Binder's authorized members and refs. Enforces Binder authorization (`contextAllows`), collects accessible member records and KB refs, explicitly records locked/closed/unreachable refs in the completeness certificate, and checks hidden-ref non-interference before returning the Proof-Carrying Summary. — Requires the gateway token. Gateway 0.291.0+. */
   verify(contextId: string, body: T.VerifyRequest, opts?: RequestOptions): Promise<T.VerifyResponse> {
     return this.rt.request(OPERATIONS["contexts.verify"], { path: { contextId }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** List versioned local-first Binder artifacts. — Gateway 0.299.0+. */
+  artifactsList(query?: { binderId?: string }, opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["contexts.artifactsList"], { path: {  }, query: query, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Create a Binder artifact or append a new immutable revision. — Gateway 0.299.0+. */
+  artifactUpsert(body: T.AnyObject, opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["contexts.artifactUpsert"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** Read a Binder artifact and optionally its CSP-safe preview HTML. — Gateway 0.299.0+. */
+  artifactGet(artifactId: string, query?: { preview?: boolean }, opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["contexts.artifactGet"], { path: { artifactId }, query: query, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Delete a local Binder artifact. — Gateway 0.299.0+. */
+  artifactDelete(artifactId: string, opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["contexts.artifactDelete"], { path: { artifactId }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Export a zero-server AES-256-GCM encrypted shareable bundle for a Binder artifact. — Gateway 0.299.0+. */
+  artifactExport(artifactId: string, body: T.AnyObject, opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["contexts.artifactExport"], { path: { artifactId }, query: undefined, headers: opts?.headers, body: body, opts });
   }
 }
 
