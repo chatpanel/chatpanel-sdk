@@ -24,7 +24,7 @@ openapi: 3.1.0
 # ---------------------------------------------------------------------------------------
 info:
   title: ChatPanel Gateway API
-  version: 0.291.0
+  version: 0.297.0
   summary: The local privacy gateway's HTTP API — chat, history, memory, preferences, agent tasks, teams, projects, skills.
   description: |
     The ChatPanel gateway runs on the user's machine (loopback only, port 4320 by default). It
@@ -1102,12 +1102,17 @@ paths:
     post:
       operationId: tasks.create
       tags: [tasks]
-      summary: Start a task — a goal the agent carries out on its own, in a browser of its own.
+      summary: Start a task — a durable turn or autonomous background job on the gateway.
       description: |
         Queued at once and picked up by the gateway's task host, which runs it with every window
-        closed and resumes it after a restart. The model is the one named here, else the
-        gateway's `tasks.model`. A payment, a booking or sending the person's details waits for
-        their Allow; a sign-in or a bot check shows the browser window and waits for I'm done.
+        closed and resumes it after a restart. Set `tier: "turn"` for a fast durable turn that
+        promotes in-place to a background job only when it uses browser control, a coding agent,
+        an ask, or sustained multi-step work, or `tier: "job"` to start directly as a background
+        job. Pass a specific model id, `"auto"` / `"router:auto"` to let the gateway choose via
+        its model router, or omit `model` to use `tasks.model` (falling back to auto-routing over
+        available gateway models when `tasks.model` is empty). A payment, a booking or sending the
+        person's details waits for their Allow; a sign-in or a bot check shows the browser window
+        and waits for I'm done.
       x-chatpanel-auth: token
       security: [{ gatewayToken: [] }, { tokenHeader: [] }]
       x-chatpanel-since: '0.187.0'
@@ -6717,10 +6722,118 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/McpCallResponse' }
+        '202':
+          description: Slow tool call moved to the background; poll `/v1/mcp/tasks/{taskId}` or call `mcp_task_result`.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
         '400': { $ref: '#/components/responses/Error' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/Error' }
         '502': { $ref: '#/components/responses/Error' }
+
+  /v1/mcp/tasks:
+    get:
+      operationId: mcp.tasks
+      tags: [mcp]
+      summary: List active and recent backgrounded MCP tool task tickets.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.297.0'
+      x-chatpanel-scope: mcp
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      responses:
+        '200':
+          description: Active and recent MCP task tickets.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /v1/mcp/tasks/{taskId}:
+    get:
+      operationId: mcp.taskGet
+      tags: [mcp]
+      summary: Inspect or collect the result of a backgrounded MCP tool task ticket.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.297.0'
+      x-chatpanel-scope: mcp
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      parameters:
+        - name: taskId
+          in: path
+          required: true
+          schema: { type: string, pattern: '^[A-Za-z0-9_.-]{1,64}$', maxLength: 64 }
+      responses:
+        '200':
+          description: Task status and result when completed.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+    delete:
+      operationId: mcp.taskCancel
+      tags: [mcp]
+      summary: Cancel a running backgrounded MCP tool task.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.297.0'
+      x-chatpanel-scope: mcp
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      parameters:
+        - name: taskId
+          in: path
+          required: true
+          schema: { type: string, pattern: '^[A-Za-z0-9_.-]{1,64}$', maxLength: 64 }
+      responses:
+        '200':
+          description: Cancelled task snapshot.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+
+  /mcp:
+    post:
+      operationId: mcp.rpc
+      tags: [mcp]
+      summary: Streamable-HTTP MCP JSON-RPC 2.0 endpoint (single or batch requests; tracks Mcp-Session-Id).
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.297.0'
+      x-chatpanel-scope: mcp
+      x-chatpanel-sdk: manual
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AnyObject' }
+      responses:
+        '200':
+          description: JSON-RPC 2.0 response or batch response.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnyObject' }
+        '202':
+          description: Notification accepted (no response payload).
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
+    delete:
+      operationId: mcp.sessionDelete
+      tags: [mcp]
+      summary: Terminate an active Streamable-HTTP MCP session by Mcp-Session-Id header.
+      x-chatpanel-auth: token
+      x-chatpanel-since: '0.297.0'
+      x-chatpanel-scope: mcp
+      x-chatpanel-sdk: manual
+      security: [{ gatewayToken: [] }, { tokenHeader: [] }]
+      responses:
+        '204':
+          description: Session terminated.
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/Error' }
 
 components:
   securitySchemes:
@@ -10029,12 +10142,33 @@ components:
       type: object
       required: [goal]
       properties:
-        goal: { type: string, maxLength: 4000, description: The person's own words. }
-        model: { type: string, description: The model to run it with; absent means the gateway's tasks.model. }
-        from: { type: string, enum: [panel, desktop, cli, channel, schedule, mcp], default: panel }
+        goal: { type: string, maxLength: 20000, description: The person's own words. }
+        tier: { type: string, enum: [turn, job], default: job, description: "`turn` starts as a fast durable turn and promotes in-place to `job` only when browser control, a coding agent, an ask, or sustained multi-step work is needed; `job` starts directly as a background job." }
+        model: { type: string, description: "The model to run it with, or `auto` / `router:auto` to let the gateway route across available models; absent uses `tasks.model` if set, else auto-routes among available models." }
+        effort: { type: string, enum: [low, medium, high, max], description: "Optional reasoning and harness effort level (`low`, `medium`, `high`, `max`)." }
+        from: { type: string, enum: [panel, desktop, cli, channel, phone, schedule, mcp], default: panel }
         approvals: { $ref: '#/components/schemas/TaskApprovals' }
         browser: { $ref: '#/components/schemas/TaskBrowser' }
         sources: { $ref: '#/components/schemas/TaskSources' }
+        instructions: { type: string, description: Optional extra instructions scoped to this task. }
+        runner: { type: string, enum: [agent], description: "Set `agent` to hand the job directly to the named coding agent in its own session (`takes` includes `agent`)." }
+        thread: { $ref: '#/components/schemas/AnyObject', description: "Chat thread metadata (`id`, `title`, `ids`, `answerId`, `workingDir`) used when `runner: agent` resumes the chat's coding-agent session." }
+        pages:
+          type: array
+          description: Open page snapshots attached beside the goal (`takes` includes `pages`).
+          items: { $ref: '#/components/schemas/AnyObject' }
+        earlier:
+          type: array
+          description: Earlier conversation turns (`{ role, text }`) carried beside the goal (`takes` includes `earlier`).
+          items: { $ref: '#/components/schemas/AnyObject' }
+        bases:
+          type: array
+          description: Knowledge bases (`{ id, name }`) attached to this task (`takes` includes `bases`).
+          items: { $ref: '#/components/schemas/AnyObject' }
+        attachments:
+          type: array
+          description: Inline text attachments (`{ kind, title, text, url?, mime? }`) carried directly into the durable turn (`takes` includes `attachments`).
+          items: { $ref: '#/components/schemas/AnyObject' }
         budget:
           type: object
           properties:
@@ -10060,7 +10194,7 @@ components:
         goal: { type: string, maxLength: 4000, description: The person's own words — each run's goal. }
         schedule: { $ref: '#/components/schemas/Schedule' }
         approvals: { $ref: '#/components/schemas/TaskApprovals' }
-        model: { type: string, description: The model each run uses; absent means the gateway's tasks.model. }
+        model: { type: string, description: "The model each run uses, or `auto` / `router:auto` to pick dynamically on each run; absent uses `tasks.model` if set, else auto-routes among available models." }
         onMissed: { type: string, enum: [skip, runOnce, runAll], default: runOnce }
         budget:
           type: object

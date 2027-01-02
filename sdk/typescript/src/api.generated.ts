@@ -256,6 +256,9 @@ export const OPERATIONS = {
   "mcp.servers": { id: "mcp.servers", method: "GET", path: "/v1/mcp/servers", auth: "token", since: "0.274.0", stream: null, pathParams: [], queryParams: [] },
   "mcp.tools": { id: "mcp.tools", method: "GET", path: "/v1/mcp/tools", auth: "token", since: "0.274.0", stream: null, pathParams: [], queryParams: ["server","refresh","budgetMs"] },
   "mcp.call": { id: "mcp.call", method: "POST", path: "/v1/mcp/call", auth: "token", since: "0.274.0", stream: null, pathParams: [], queryParams: [] },
+  "mcp.tasks": { id: "mcp.tasks", method: "GET", path: "/v1/mcp/tasks", auth: "token", since: "0.297.0", stream: null, pathParams: [], queryParams: [] },
+  "mcp.taskGet": { id: "mcp.taskGet", method: "GET", path: "/v1/mcp/tasks/{taskId}", auth: "token", since: "0.297.0", stream: null, pathParams: ["taskId"], queryParams: [] },
+  "mcp.taskCancel": { id: "mcp.taskCancel", method: "DELETE", path: "/v1/mcp/tasks/{taskId}", auth: "token", since: "0.297.0", stream: null, pathParams: ["taskId"], queryParams: [] },
 } as const satisfies Record<string, Operation>;
 
 export type OperationId = keyof typeof OPERATIONS;
@@ -592,7 +595,7 @@ export class TasksApi {
   }> {
     return this.rt.request(OPERATIONS["tasks.list"], { path: {  }, query: query, headers: opts?.headers, body: undefined, opts });
   }
-  /** Start a task — a goal the agent carries out on its own, in a browser of its own. Queued at once and picked up by the gateway's task host, which runs it with every window closed and resumes it after a restart. The model is the one named here, else the gateway's `tasks.model`. A payment, a booking or sending the person's details waits for their Allow; a sign-in or a bot check shows the browser window and waits for I'm done. — Requires the gateway token. Gateway 0.187.0+. */
+  /** Start a task — a durable turn or autonomous background job on the gateway. Queued at once and picked up by the gateway's task host, which runs it with every window closed and resumes it after a restart. Set `tier: "turn"` for a fast durable turn that promotes in-place to a background job only when it uses browser control, a coding agent, an ask, or sustained multi-step work, or `tier: "job"` to start directly as a background job. Pass a specific model id, `"auto"` / `"router:auto"` to let the gateway choose via its model router, or omit `model` to use `tasks.model` (falling back to auto-routing over available gateway models when `tasks.model` is empty). A payment, a booking or sending the person's details waits for their Allow; a sign-in or a bot check shows the browser window and waits for I'm done. — Requires the gateway token. Gateway 0.187.0+. */
   create(body: T.TaskCreate, opts?: RequestOptions): Promise<{
     ok: boolean;
     task: T.TaskSummary;
@@ -2147,6 +2150,18 @@ export class McpApi {
   /** Invoke a tool on a configured MCP server through the gateway (enforces org egress policy, OAuth token refresh, and access logging). — Requires the gateway token. Gateway 0.274.0+. */
   call(body: T.McpCallRequest, opts?: RequestOptions): Promise<T.McpCallResponse> {
     return this.rt.request(OPERATIONS["mcp.call"], { path: {  }, query: undefined, headers: opts?.headers, body: body, opts });
+  }
+  /** List active and recent backgrounded MCP tool task tickets. — Requires the gateway token. Gateway 0.297.0+. */
+  tasks(opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["mcp.tasks"], { path: {  }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Inspect or collect the result of a backgrounded MCP tool task ticket. — Requires the gateway token. Gateway 0.297.0+. */
+  taskGet(taskId: string, opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["mcp.taskGet"], { path: { taskId }, query: undefined, headers: opts?.headers, body: undefined, opts });
+  }
+  /** Cancel a running backgrounded MCP tool task. — Requires the gateway token. Gateway 0.297.0+. */
+  taskCancel(taskId: string, opts?: RequestOptions): Promise<T.AnyObject> {
+    return this.rt.request(OPERATIONS["mcp.taskCancel"], { path: { taskId }, query: undefined, headers: opts?.headers, body: undefined, opts });
   }
 }
 

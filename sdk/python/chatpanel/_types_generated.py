@@ -2165,11 +2165,20 @@ TaskSources = str
 
 TaskCreate = TypedDict("TaskCreate", {
     "goal": str,  # The person's own words.
-    "model": NotRequired[str],  # The model to run it with; absent means the gateway's tasks.model.
-    "from": NotRequired[Literal["panel", "desktop", "cli", "channel", "schedule", "mcp"]],
+    "tier": NotRequired[Literal["turn", "job"]],  # `turn` starts as a fast durable turn and promotes in-place to `job` only when browser control, a coding agent, an ask, or sustained multi-step work is needed; `job` starts directly as a background job.
+    "model": NotRequired[str],  # The model to run it with, or `auto` / `router:auto` to let the gateway route across available models; absent uses `tasks.model` if set, else auto-routes among available models.
+    "effort": NotRequired[Literal["low", "medium", "high", "max"]],  # Optional reasoning and harness effort level (`low`, `medium`, `high`, `max`).
+    "from": NotRequired[Literal["panel", "desktop", "cli", "channel", "phone", "schedule", "mcp"]],
     "approvals": NotRequired["TaskApprovals"],
     "browser": NotRequired["TaskBrowser"],
     "sources": NotRequired["TaskSources"],
+    "instructions": NotRequired[str],  # Optional extra instructions scoped to this task.
+    "runner": NotRequired[Literal["agent"]],  # Set `agent` to hand the job directly to the named coding agent in its own session (`takes` includes `agent`).
+    "thread": NotRequired["AnyObject"],  # Chat thread metadata (`id`, `title`, `ids`, `answerId`, `workingDir`) used when `runner: agent` resumes the chat's coding-agent session.
+    "pages": NotRequired[List["AnyObject"]],  # Open page snapshots attached beside the goal (`takes` includes `pages`).
+    "earlier": NotRequired[List["AnyObject"]],  # Earlier conversation turns (`{ role, text }`) carried beside the goal (`takes` includes `earlier`).
+    "bases": NotRequired[List["AnyObject"]],  # Knowledge bases (`{ id, name }`) attached to this task (`takes` includes `bases`).
+    "attachments": NotRequired[List["AnyObject"]],  # Inline text attachments (`{ kind, title, text, url?, mime? }`) carried directly into the durable turn (`takes` includes `attachments`).
     "budget": NotRequired[Dict[str, Any]],
 }, total=False)
 """TaskCreate"""
@@ -2192,7 +2201,7 @@ class RoutineCreate(TypedDict, total=False):
     goal: str  # The person's own words — each run's goal.
     schedule: "Schedule"
     approvals: NotRequired["TaskApprovals"]
-    model: NotRequired[str]  # The model each run uses; absent means the gateway's tasks.model.
+    model: NotRequired[str]  # The model each run uses, or `auto` / `router:auto` to pick dynamically on each run; absent uses `tasks.model` if set, else auto-routes among available models.
     onMissed: NotRequired[Literal["skip", "runOnce", "runAll"]]
     budget: NotRequired[Dict[str, Any]]
 

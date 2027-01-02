@@ -3412,12 +3412,30 @@ export type TaskSources = string;
 export interface TaskCreate {
   /** The person's own words. */
   goal: string;
-  /** The model to run it with; absent means the gateway's tasks.model. */
+  /** `turn` starts as a fast durable turn and promotes in-place to `job` only when browser control, a coding agent, an ask, or sustained multi-step work is needed; `job` starts directly as a background job. */
+  tier?: "turn" | "job";
+  /** The model to run it with, or `auto` / `router:auto` to let the gateway route across available models; absent uses `tasks.model` if set, else auto-routes among available models. */
   model?: string;
-  from?: "panel" | "desktop" | "cli" | "channel" | "schedule" | "mcp";
+  /** Optional reasoning and harness effort level (`low`, `medium`, `high`, `max`). */
+  effort?: "low" | "medium" | "high" | "max";
+  from?: "panel" | "desktop" | "cli" | "channel" | "phone" | "schedule" | "mcp";
   approvals?: TaskApprovals;
   browser?: TaskBrowser;
   sources?: TaskSources;
+  /** Optional extra instructions scoped to this task. */
+  instructions?: string;
+  /** Set `agent` to hand the job directly to the named coding agent in its own session (`takes` includes `agent`). */
+  runner?: "agent";
+  /** Chat thread metadata (`id`, `title`, `ids`, `answerId`, `workingDir`) used when `runner: agent` resumes the chat's coding-agent session. */
+  thread?: AnyObject;
+  /** Open page snapshots attached beside the goal (`takes` includes `pages`). */
+  pages?: Array<AnyObject>;
+  /** Earlier conversation turns (`{ role, text }`) carried beside the goal (`takes` includes `earlier`). */
+  earlier?: Array<AnyObject>;
+  /** Knowledge bases (`{ id, name }`) attached to this task (`takes` includes `bases`). */
+  bases?: Array<AnyObject>;
+  /** Inline text attachments (`{ kind, title, text, url?, mime? }`) carried directly into the durable turn (`takes` includes `attachments`). */
+  attachments?: Array<AnyObject>;
   budget?: {
     steps?: number;
     /** Active minutes; time spent waiting on the person does not count. */
@@ -3442,7 +3460,7 @@ export interface RoutineCreate {
   goal: string;
   schedule: Schedule;
   approvals?: TaskApprovals;
-  /** The model each run uses; absent means the gateway's tasks.model. */
+  /** The model each run uses, or `auto` / `router:auto` to pick dynamically on each run; absent uses `tasks.model` if set, else auto-routes among available models. */
   model?: string;
   onMissed?: "skip" | "runOnce" | "runAll";
   budget?: {

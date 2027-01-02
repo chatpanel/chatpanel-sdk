@@ -256,6 +256,9 @@ OPERATIONS: Dict[str, Operation] = {
     "mcp.servers": Operation(id="mcp.servers", method="GET", path="/v1/mcp/servers", auth="token", since="0.274.0", stream=None, path_params=(), query_params=()),
     "mcp.tools": Operation(id="mcp.tools", method="GET", path="/v1/mcp/tools", auth="token", since="0.274.0", stream=None, path_params=(), query_params=("server", "refresh", "budgetMs",)),
     "mcp.call": Operation(id="mcp.call", method="POST", path="/v1/mcp/call", auth="token", since="0.274.0", stream=None, path_params=(), query_params=()),
+    "mcp.tasks": Operation(id="mcp.tasks", method="GET", path="/v1/mcp/tasks", auth="token", since="0.297.0", stream=None, path_params=(), query_params=()),
+    "mcp.taskGet": Operation(id="mcp.taskGet", method="GET", path="/v1/mcp/tasks/{taskId}", auth="token", since="0.297.0", stream=None, path_params=("taskId",), query_params=()),
+    "mcp.taskCancel": Operation(id="mcp.taskCancel", method="DELETE", path="/v1/mcp/tasks/{taskId}", auth="token", since="0.297.0", stream=None, path_params=("taskId",), query_params=()),
 }
 """Every operation in the contract, keyed by operationId — the route table the runtime executes."""
 
@@ -517,7 +520,7 @@ class TasksApi:
         return self._rt.request(OPERATIONS["tasks.list"], path={}, query=query, headers=headers, body=None, timeout=timeout)
 
     def create(self, body: "T.TaskCreate", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Dict[str, Any]:
-        """Start a task — a goal the agent carries out on its own, in a browser of its own. Queued at once and picked up by the gateway's task host, which runs it with every window closed and resumes it after a restart. The model is the one named here, else the gateway's `tasks.model`. A payment, a booking or sending the person's details waits for their Allow; a sign-in or a bot check shows the browser window and waits for I'm done. — Requires the gateway token. Gateway 0.187.0+."""
+        """Start a task — a durable turn or autonomous background job on the gateway. Queued at once and picked up by the gateway's task host, which runs it with every window closed and resumes it after a restart. Set `tier: "turn"` for a fast durable turn that promotes in-place to a background job only when it uses browser control, a coding agent, an ask, or sustained multi-step work, or `tier: "job"` to start directly as a background job. Pass a specific model id, `"auto"` / `"router:auto"` to let the gateway choose via its model router, or omit `model` to use `tasks.model` (falling back to auto-routing over available gateway models when `tasks.model` is empty). A payment, a booking or sending the person's details waits for their Allow; a sign-in or a bot check shows the browser window and waits for I'm done. — Requires the gateway token. Gateway 0.187.0+."""
         return self._rt.request(OPERATIONS["tasks.create"], path={}, query=query, headers=headers, body=body, timeout=timeout)
 
     def stream(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> Iterator[SseFrame["T.TasksStreamEvent"]]:
@@ -1472,6 +1475,18 @@ class McpApi:
     def call(self, body: "T.McpCallRequest", query: Optional[Dict[str, Any]] = None, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.McpCallResponse":
         """Invoke a tool on a configured MCP server through the gateway (enforces org egress policy, OAuth token refresh, and access logging). — Requires the gateway token. Gateway 0.274.0+."""
         return self._rt.request(OPERATIONS["mcp.call"], path={}, query=query, headers=headers, body=body, timeout=timeout)
+
+    def tasks(self, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """List active and recent backgrounded MCP tool task tickets. — Requires the gateway token. Gateway 0.297.0+."""
+        return self._rt.request(OPERATIONS["mcp.tasks"], path={}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def task_get(self, task_id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """Inspect or collect the result of a backgrounded MCP tool task ticket. — Requires the gateway token. Gateway 0.297.0+."""
+        return self._rt.request(OPERATIONS["mcp.taskGet"], path={"taskId": task_id}, query=None, headers=headers, body=None, timeout=timeout)
+
+    def task_cancel(self, task_id: str, *, headers: Optional[Dict[str, str]] = None, timeout: Optional[float] = None) -> "T.AnyObject":
+        """Cancel a running backgrounded MCP tool task. — Requires the gateway token. Gateway 0.297.0+."""
+        return self._rt.request(OPERATIONS["mcp.taskCancel"], path={"taskId": task_id}, query=None, headers=headers, body=None, timeout=timeout)
 
 
 class Api:

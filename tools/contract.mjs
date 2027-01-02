@@ -53,6 +53,10 @@ const NOT_IN_SDK = {
   '/v1/history/ingest-backup': 'admin: re-ingest the encrypted archives',
   '/v1/memory/clear': 'destructive — wipes every memory',
   '/v1/files/write': 'writes the person\'s disk — the panel\'s write_file behind its approval card; an embedding app is never handed that (gateway 0.104.0)',
+  '/v1/files/edit': 'anchored hashline edits on the person\'s disk — same local admin boundary as /v1/files/write (gateway 0.297.0)',
+  '/v1/checkpoints/capture': 'per-turn Git working-tree snapshot on the person\'s disk — local admin client only (gateway 0.297.0)',
+  '/v1/checkpoints/diff': 'per-turn Git working-tree diff on the person\'s disk — local admin client only (gateway 0.297.0)',
+  '/v1/checkpoints/revert': 'reverts the person\'s local working tree to a prior checkpoint — local admin client only (gateway 0.297.0)',
   '/v1/files/fs': 'reads the person\'s disk — the panel\'s `files` over a path the person typed in the chat; an embedding app is never handed that (gateway 0.139.0)',
   '/v1/files/exists': 'the same card\'s Create / Replace — the panel only (gateway 0.104.0)',
   '/v1/files/pick-folder': 'opens the system\'s folder chooser on this screen — the panel\'s "Index a folder…" learning a path a browser picker never hands it; an embedding app never opens dialogs on the person\'s screen (gateway 0.143.0)',
@@ -132,6 +136,8 @@ if (!existsSync(join(GATEWAY, 'src', 'server.js'))) {
     ['/v1/agents/{agentId}', /\/v1\\\/agents\\\/\(\[a-zA-Z0-9_\.:@\+-\]\{1,120\}\)\$/.test(src)],
     ['/v1/teams/{teamName}', /\/v1\\\/teams\\\/\(\[a-zA-Z0-9_-\]\{1,64\}\)\$/.test(src)],
     ['/v1/teams/hooks/{hookId}', /\/v1\\\/teams\\\/hooks\\\/\(\[a-zA-Z0-9_-\]\{4,64\}\)\$/.test(src)],
+    // Async Coatcheck tickets for slow MCP hub tool calls (0.297.0).
+    ['/v1/mcp/tasks/{taskId}', /\/v1\\\/mcp\\\/tasks\\\/\(\[\^\/\]\+\)\$/.test(src)],
   ];
   console.log(`contract: gateway ${GATEWAY} — ${literal.size} literal routes, ${regexRoutes.filter(([, on]) => on).length} regex families`);
   for (const p of literal) {
