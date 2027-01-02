@@ -1,0 +1,35 @@
+{
+  "name": "@chatpanel/plugin-sdk",
+  "version": "0.1.0",
+  "description": "Typed SDK for building sandboxed ChatPanel plugins — manifests, UI surfaces (sidebar, composer, command palette), capability-gated APIs, and single-file HTML packaging. Zero dependencies.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node ../../sdk/typescript/node_modules/typescript/bin/tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "chatpanel",
+    "plugin",
+    "sdk",
+    "widget",
+    "typescript"
+  ],
+  "license": "Apache-2.0"
+}
